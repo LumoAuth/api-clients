@@ -3,7 +3,7 @@
 """
     LumoAuth API
 
-    LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+    LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
     The version of the OpenAPI document: 1.0.0
     Contact: sdk@lumoauth.dev
@@ -60,7 +60,8 @@ class RegisterClientResponse(BaseModel):
     backchannel_logout_uri: Optional[StrictStr] = None
     backchannel_logout_session_required: Optional[StrictBool] = Field(default=None, description="Only when true.")
     audience_uris: Optional[List[StrictStr]] = Field(default=None, description="RFC 8707 resource indicators the client may request: at most 20 absolute https URLs without a fragment (http only for localhost). A registration with any other value is refused with invalid_client_metadata.")
-    __properties: ClassVar[List[str]] = ["client_id", "client_secret", "client_secret_expires_at", "client_id_issued_at", "registration_access_token", "registration_client_uri", "client_name", "redirect_uris", "response_types", "grant_types", "application_type", "token_endpoint_auth_method", "contacts", "client_uri", "logo_uri", "policy_uri", "tos_uri", "jwks_uri", "jwks", "post_logout_redirect_uris", "initiate_login_uri", "scope", "id_token_signed_response_alg", "request_object_signing_alg", "token_endpoint_auth_signing_alg", "default_max_age", "require_auth_time", "default_acr_values", "frontchannel_logout_uri", "frontchannel_logout_session_required", "backchannel_logout_uri", "backchannel_logout_session_required", "audience_uris"]
+    authorization_details_types: Optional[List[StrictStr]] = Field(default=None, description="RFC 9396 §10: the authorization details types that the client may request. Only when it has any.")
+    __properties: ClassVar[List[str]] = ["client_id", "client_secret", "client_secret_expires_at", "client_id_issued_at", "registration_access_token", "registration_client_uri", "client_name", "redirect_uris", "response_types", "grant_types", "application_type", "token_endpoint_auth_method", "contacts", "client_uri", "logo_uri", "policy_uri", "tos_uri", "jwks_uri", "jwks", "post_logout_redirect_uris", "initiate_login_uri", "scope", "id_token_signed_response_alg", "request_object_signing_alg", "token_endpoint_auth_signing_alg", "default_max_age", "require_auth_time", "default_acr_values", "frontchannel_logout_uri", "frontchannel_logout_session_required", "backchannel_logout_uri", "backchannel_logout_session_required", "audience_uris", "authorization_details_types"]
 
     @field_validator('application_type')
     def application_type_validate_enum(cls, value):
@@ -157,7 +158,8 @@ class RegisterClientResponse(BaseModel):
             "frontchannel_logout_session_required": obj.get("frontchannel_logout_session_required"),
             "backchannel_logout_uri": obj.get("backchannel_logout_uri"),
             "backchannel_logout_session_required": obj.get("backchannel_logout_session_required"),
-            "audience_uris": obj.get("audience_uris")
+            "audience_uris": obj.get("audience_uris"),
+            "authorization_details_types": obj.get("authorization_details_types")
         })
         return _obj
 

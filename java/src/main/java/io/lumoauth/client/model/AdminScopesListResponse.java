@@ -1,6 +1,6 @@
 /*
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -19,7 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import io.lumoauth.client.model.AdminScopesListResponseMeta;
+import io.lumoauth.client.model.ListAuthorizationDetailsTypesResponseMeta;
 import io.lumoauth.client.model.OAuthScope;
 import io.lumoauth.client.model.PaginationMeta;
 import java.io.IOException;
@@ -53,7 +53,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminScopesListResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-26T09:17:26.252888759-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AdminScopesListResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
@@ -63,7 +63,7 @@ public class AdminScopesListResponse {
   public static final String SERIALIZED_NAME_META = "meta";
   @SerializedName(SERIALIZED_NAME_META)
   @javax.annotation.Nullable
-  private AdminScopesListResponseMeta meta;
+  private ListAuthorizationDetailsTypesResponseMeta meta;
 
   public static final String SERIALIZED_NAME_PAGINATION = "pagination";
   @SerializedName(SERIALIZED_NAME_PAGINATION)
@@ -100,7 +100,7 @@ public class AdminScopesListResponse {
   }
 
 
-  public AdminScopesListResponse meta(@javax.annotation.Nullable AdminScopesListResponseMeta meta) {
+  public AdminScopesListResponse meta(@javax.annotation.Nullable ListAuthorizationDetailsTypesResponseMeta meta) {
     this.meta = meta;
     return this;
   }
@@ -110,11 +110,11 @@ public class AdminScopesListResponse {
    * @return meta
    */
   @javax.annotation.Nullable
-  public AdminScopesListResponseMeta getMeta() {
+  public ListAuthorizationDetailsTypesResponseMeta getMeta() {
     return meta;
   }
 
-  public void setMeta(@javax.annotation.Nullable AdminScopesListResponseMeta meta) {
+  public void setMeta(@javax.annotation.Nullable ListAuthorizationDetailsTypesResponseMeta meta) {
     this.meta = meta;
   }
 
@@ -229,7 +229,7 @@ public class AdminScopesListResponse {
       }
       // validate the optional field `meta`
       if (jsonObj.get("meta") != null && !jsonObj.get("meta").isJsonNull()) {
-        AdminScopesListResponseMeta.validateJsonElement(jsonObj.get("meta"));
+        ListAuthorizationDetailsTypesResponseMeta.validateJsonElement(jsonObj.get("meta"));
       }
       // validate the optional field `pagination`
       if (jsonObj.get("pagination") != null && !jsonObj.get("pagination").isJsonNull()) {

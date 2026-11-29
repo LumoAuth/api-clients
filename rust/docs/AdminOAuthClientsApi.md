@@ -6,11 +6,15 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**admin_clients_cimd_check**](AdminOAuthClientsApi.md#admin_clients_cimd_check) | **POST** /orgs/{orgId}/api/v1/admin/clients/cimd/check | Check a Client ID Metadata Document
 [**admin_clients_get_branding**](AdminOAuthClientsApi.md#admin_clients_get_branding) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Get an OAuth client's login and consent page branding
+[**create_authorization_details_type**](AdminOAuthClientsApi.md#create_authorization_details_type) | **POST** /orgs/{orgId}/api/v1/admin/authorization-details-types | Create an authorization details type
 [**create_client**](AdminOAuthClientsApi.md#create_client) | **POST** /orgs/{orgId}/api/v1/admin/clients | Create an OAuth client
+[**delete_authorization_details_type**](AdminOAuthClientsApi.md#delete_authorization_details_type) | **DELETE** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Delete an authorization details type
 [**delete_client**](AdminOAuthClientsApi.md#delete_client) | **DELETE** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Delete an OAuth client
 [**disable_client**](AdminOAuthClientsApi.md#disable_client) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/disable | Disable an OAuth client
 [**enable_client**](AdminOAuthClientsApi.md#enable_client) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/enable | Enable an OAuth client
+[**get_authorization_details_type**](AdminOAuthClientsApi.md#get_authorization_details_type) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Get an authorization details type
 [**get_client**](AdminOAuthClientsApi.md#get_client) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Get an OAuth client
+[**list_authorization_details_types**](AdminOAuthClientsApi.md#list_authorization_details_types) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types | List the organization's authorization details types
 [**list_client_scopes**](AdminOAuthClientsApi.md#list_client_scopes) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | List the scopes granted to an OAuth client
 [**list_clients**](AdminOAuthClientsApi.md#list_clients) | **GET** /orgs/{orgId}/api/v1/admin/clients | List OAuth clients
 [**patch_admin_clients_update_branding**](AdminOAuthClientsApi.md#patch_admin_clients_update_branding) | **PATCH** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Change keys of an OAuth client's login and/or consent page branding
@@ -18,6 +22,7 @@ Method | HTTP request | Description
 [**put_admin_clients_update_branding**](AdminOAuthClientsApi.md#put_admin_clients_update_branding) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Replace an OAuth client's login and/or consent page branding
 [**rotate_client_secret**](AdminOAuthClientsApi.md#rotate_client_secret) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/rotate-secret | Rotate an OAuth client secret
 [**set_client_scopes**](AdminOAuthClientsApi.md#set_client_scopes) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | Replace the scopes granted to an OAuth client
+[**update_authorization_details_type**](AdminOAuthClientsApi.md#update_authorization_details_type) | **PATCH** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Update an authorization details type (only the fields that are sent change; type cannot change)
 [**update_client**](AdminOAuthClientsApi.md#update_client) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Update an OAuth client (same as PATCH: only the fields that are sent change)
 
 
@@ -84,9 +89,38 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## create_authorization_details_type
+
+> models::CreateAuthorizationDetailsTypeResponse create_authorization_details_type(org_id, authorization_details_type_write)
+Create an authorization details type
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | **String** |  | [required] |
+**authorization_details_type_write** | [**AuthorizationDetailsTypeWrite**](AuthorizationDetailsTypeWrite.md) |  | [required] |
+
+### Return type
+
+[**models::CreateAuthorizationDetailsTypeResponse**](CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## create_client
 
-> models::CreateClientResponse create_client(org_id)
+> models::CreateClientResponse create_client(org_id, o_auth_client_write)
 Create an OAuth client
 
 ### Parameters
@@ -95,10 +129,42 @@ Create an OAuth client
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
+**o_auth_client_write** | [**OAuthClientWrite**](OAuthClientWrite.md) |  | [required] |
 
 ### Return type
 
 [**models::CreateClientResponse**](CreateClientResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## delete_authorization_details_type
+
+> models::MessageResponse delete_authorization_details_type(org_id, type_id)
+Delete an authorization details type
+
+Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | **String** |  | [required] |
+**type_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::MessageResponse**](MessageResponse.md)
 
 ### Authorization
 
@@ -203,6 +269,35 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_authorization_details_type
+
+> models::GetAuthorizationDetailsTypeResponse get_authorization_details_type(org_id, type_id)
+Get an authorization details type
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | **String** |  | [required] |
+**type_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::GetAuthorizationDetailsTypeResponse**](GetAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_client
 
 > models::GetClientResponse get_client(org_id, client_id)
@@ -219,6 +314,36 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::GetClientResponse**](GetClientResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_authorization_details_types
+
+> models::ListAuthorizationDetailsTypesResponse list_authorization_details_types(org_id)
+List the organization's authorization details types
+
+The RFC 9396 authorization details types that the organization's applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::ListAuthorizationDetailsTypesResponse**](ListAuthorizationDetailsTypesResponse.md)
 
 ### Authorization
 
@@ -323,7 +448,7 @@ Name | Type | Description  | Required | Notes
 
 ## patch_client
 
-> models::UpdateClientResponse patch_client(org_id, client_id)
+> models::UpdateClientResponse patch_client(org_id, client_id, o_auth_client_write)
 Update an OAuth client
 
 A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
@@ -335,6 +460,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
 **client_id** | **String** |  | [required] |
+**o_auth_client_write** | [**OAuthClientWrite**](OAuthClientWrite.md) |  | [required] |
 
 ### Return type
 
@@ -346,7 +472,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -417,7 +543,7 @@ Name | Type | Description  | Required | Notes
 
 ## set_client_scopes
 
-> models::SetClientScopesResponse set_client_scopes(org_id, client_id)
+> models::SetClientScopesResponse set_client_scopes(org_id, client_id, set_client_scopes_request)
 Replace the scopes granted to an OAuth client
 
 A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403. Adding such a scope needs the same standing.
@@ -429,6 +555,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
 **client_id** | **String** |  | [required] |
+**set_client_scopes_request** | [**SetClientScopesRequest**](SetClientScopesRequest.md) |  | [required] |
 
 ### Return type
 
@@ -440,7 +567,37 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## update_authorization_details_type
+
+> models::CreateAuthorizationDetailsTypeResponse update_authorization_details_type(org_id, type_id, authorization_details_type_write)
+Update an authorization details type (only the fields that are sent change; type cannot change)
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | **String** |  | [required] |
+**type_id** | **String** |  | [required] |
+**authorization_details_type_write** | [**AuthorizationDetailsTypeWrite**](AuthorizationDetailsTypeWrite.md) |  | [required] |
+
+### Return type
+
+[**models::CreateAuthorizationDetailsTypeResponse**](CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -448,7 +605,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_client
 
-> models::UpdateClientResponse update_client(org_id, client_id)
+> models::UpdateClientResponse update_client(org_id, client_id, o_auth_client_write)
 Update an OAuth client (same as PATCH: only the fields that are sent change)
 
 A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
@@ -460,6 +617,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
 **client_id** | **String** |  | [required] |
+**o_auth_client_write** | [**OAuthClientWrite**](OAuthClientWrite.md) |  | [required] |
 
 ### Return type
 
@@ -471,7 +629,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Data** | Pointer to [**[]UserSession**](UserSession.md) |  | [optional] 
-**Meta** | Pointer to [**AdminScopesListResponseMeta**](AdminScopesListResponseMeta.md) |  | [optional] 
+**Meta** | Pointer to [**ListAuthorizationDetailsTypesResponseMeta**](ListAuthorizationDetailsTypesResponseMeta.md) |  | [optional] 
 **Pagination** | Pointer to [**PaginationMeta**](PaginationMeta.md) |  | [optional] 
 
 ## Methods
@@ -54,20 +54,20 @@ HasData returns a boolean if a field has been set.
 
 ### GetMeta
 
-`func (o *AdminUserSessionsListResponse) GetMeta() AdminScopesListResponseMeta`
+`func (o *AdminUserSessionsListResponse) GetMeta() ListAuthorizationDetailsTypesResponseMeta`
 
 GetMeta returns the Meta field if non-nil, zero value otherwise.
 
 ### GetMetaOk
 
-`func (o *AdminUserSessionsListResponse) GetMetaOk() (*AdminScopesListResponseMeta, bool)`
+`func (o *AdminUserSessionsListResponse) GetMetaOk() (*ListAuthorizationDetailsTypesResponseMeta, bool)`
 
 GetMetaOk returns a tuple with the Meta field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMeta
 
-`func (o *AdminUserSessionsListResponse) SetMeta(v AdminScopesListResponseMeta)`
+`func (o *AdminUserSessionsListResponse) SetMeta(v ListAuthorizationDetailsTypesResponseMeta)`
 
 SetMeta sets Meta field to given value.
 

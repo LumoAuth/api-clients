@@ -6,11 +6,15 @@ All URIs are relative to *https://app.lumoauth.dev*
 | ------ | ------------ | ----------- |
 | [**admin_clients_cimd_check**](AdminOAuthClientsApi.md#admin_clients_cimd_check) | **POST** /orgs/{orgId}/api/v1/admin/clients/cimd/check | Check a Client ID Metadata Document |
 | [**admin_clients_get_branding**](AdminOAuthClientsApi.md#admin_clients_get_branding) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Get an OAuth client&#39;s login and consent page branding |
+| [**create_authorization_details_type**](AdminOAuthClientsApi.md#create_authorization_details_type) | **POST** /orgs/{orgId}/api/v1/admin/authorization-details-types | Create an authorization details type |
 | [**create_client**](AdminOAuthClientsApi.md#create_client) | **POST** /orgs/{orgId}/api/v1/admin/clients | Create an OAuth client |
+| [**delete_authorization_details_type**](AdminOAuthClientsApi.md#delete_authorization_details_type) | **DELETE** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Delete an authorization details type |
 | [**delete_client**](AdminOAuthClientsApi.md#delete_client) | **DELETE** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Delete an OAuth client |
 | [**disable_client**](AdminOAuthClientsApi.md#disable_client) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/disable | Disable an OAuth client |
 | [**enable_client**](AdminOAuthClientsApi.md#enable_client) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/enable | Enable an OAuth client |
+| [**get_authorization_details_type**](AdminOAuthClientsApi.md#get_authorization_details_type) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Get an authorization details type |
 | [**get_client**](AdminOAuthClientsApi.md#get_client) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Get an OAuth client |
+| [**list_authorization_details_types**](AdminOAuthClientsApi.md#list_authorization_details_types) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types | List the organization&#39;s authorization details types |
 | [**list_client_scopes**](AdminOAuthClientsApi.md#list_client_scopes) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | List the scopes granted to an OAuth client |
 | [**list_clients**](AdminOAuthClientsApi.md#list_clients) | **GET** /orgs/{orgId}/api/v1/admin/clients | List OAuth clients |
 | [**patch_admin_clients_update_branding**](AdminOAuthClientsApi.md#patch_admin_clients_update_branding) | **PATCH** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Change keys of an OAuth client&#39;s login and/or consent page branding |
@@ -18,6 +22,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**put_admin_clients_update_branding**](AdminOAuthClientsApi.md#put_admin_clients_update_branding) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Replace an OAuth client&#39;s login and/or consent page branding |
 | [**rotate_client_secret**](AdminOAuthClientsApi.md#rotate_client_secret) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/rotate-secret | Rotate an OAuth client secret |
 | [**set_client_scopes**](AdminOAuthClientsApi.md#set_client_scopes) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | Replace the scopes granted to an OAuth client |
+| [**update_authorization_details_type**](AdminOAuthClientsApi.md#update_authorization_details_type) | **PATCH** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Update an authorization details type (only the fields that are sent change; type cannot change) |
 | [**update_client**](AdminOAuthClientsApi.md#update_client) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Update an OAuth client (same as PATCH: only the fields that are sent change) |
 
 
@@ -173,9 +178,83 @@ end
 - **Accept**: application/json
 
 
+## create_authorization_details_type
+
+> <CreateAuthorizationDetailsTypeResponse> create_authorization_details_type(org_id, authorization_details_type_write)
+
+Create an authorization details type
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+# setup authorization
+LumoAuthApiClient.configure do |config|
+  # Configure API key authorization: ApiKeyAuth
+  config.api_key['X-API-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-API-Key'] = 'Bearer'
+
+  # Configure Bearer authorization (JWT): BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LumoAuthApiClient::AdminOAuthClientsApi.new
+org_id = 'org_id_example' # String | 
+authorization_details_type_write = LumoAuthApiClient::AuthorizationDetailsTypeWrite.new # AuthorizationDetailsTypeWrite | 
+
+begin
+  # Create an authorization details type
+  result = api_instance.create_authorization_details_type(org_id, authorization_details_type_write)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminOAuthClientsApi->create_authorization_details_type: #{e}"
+end
+```
+
+#### Using the create_authorization_details_type_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateAuthorizationDetailsTypeResponse>, Integer, Hash)> create_authorization_details_type_with_http_info(org_id, authorization_details_type_write)
+
+```ruby
+begin
+  # Create an authorization details type
+  data, status_code, headers = api_instance.create_authorization_details_type_with_http_info(org_id, authorization_details_type_write)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateAuthorizationDetailsTypeResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminOAuthClientsApi->create_authorization_details_type_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+| **authorization_details_type_write** | [**AuthorizationDetailsTypeWrite**](AuthorizationDetailsTypeWrite.md) |  |  |
+
+### Return type
+
+[**CreateAuthorizationDetailsTypeResponse**](CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## create_client
 
-> <CreateClientResponse> create_client(org_id)
+> <CreateClientResponse> create_client(org_id, o_auth_client_write)
 
 Create an OAuth client
 
@@ -197,10 +276,11 @@ end
 
 api_instance = LumoAuthApiClient::AdminOAuthClientsApi.new
 org_id = 'org_id_example' # String | 
+o_auth_client_write = LumoAuthApiClient::OAuthClientWrite.new # OAuthClientWrite | 
 
 begin
   # Create an OAuth client
-  result = api_instance.create_client(org_id)
+  result = api_instance.create_client(org_id, o_auth_client_write)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminOAuthClientsApi->create_client: #{e}"
@@ -211,12 +291,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateClientResponse>, Integer, Hash)> create_client_with_http_info(org_id)
+> <Array(<CreateClientResponse>, Integer, Hash)> create_client_with_http_info(org_id, o_auth_client_write)
 
 ```ruby
 begin
   # Create an OAuth client
-  data, status_code, headers = api_instance.create_client_with_http_info(org_id)
+  data, status_code, headers = api_instance.create_client_with_http_info(org_id, o_auth_client_write)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <CreateClientResponse>
@@ -230,10 +310,87 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
+| **o_auth_client_write** | [**OAuthClientWrite**](OAuthClientWrite.md) |  |  |
 
 ### Return type
 
 [**CreateClientResponse**](CreateClientResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## delete_authorization_details_type
+
+> <MessageResponse> delete_authorization_details_type(org_id, type_id)
+
+Delete an authorization details type
+
+Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+# setup authorization
+LumoAuthApiClient.configure do |config|
+  # Configure API key authorization: ApiKeyAuth
+  config.api_key['X-API-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-API-Key'] = 'Bearer'
+
+  # Configure Bearer authorization (JWT): BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LumoAuthApiClient::AdminOAuthClientsApi.new
+org_id = 'org_id_example' # String | 
+type_id = 'type_id_example' # String | 
+
+begin
+  # Delete an authorization details type
+  result = api_instance.delete_authorization_details_type(org_id, type_id)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminOAuthClientsApi->delete_authorization_details_type: #{e}"
+end
+```
+
+#### Using the delete_authorization_details_type_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<MessageResponse>, Integer, Hash)> delete_authorization_details_type_with_http_info(org_id, type_id)
+
+```ruby
+begin
+  # Delete an authorization details type
+  data, status_code, headers = api_instance.delete_authorization_details_type_with_http_info(org_id, type_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <MessageResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminOAuthClientsApi->delete_authorization_details_type_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+| **type_id** | **String** |  |  |
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
 
 ### Authorization
 
@@ -471,6 +628,80 @@ end
 - **Accept**: application/json
 
 
+## get_authorization_details_type
+
+> <GetAuthorizationDetailsTypeResponse> get_authorization_details_type(org_id, type_id)
+
+Get an authorization details type
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+# setup authorization
+LumoAuthApiClient.configure do |config|
+  # Configure API key authorization: ApiKeyAuth
+  config.api_key['X-API-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-API-Key'] = 'Bearer'
+
+  # Configure Bearer authorization (JWT): BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LumoAuthApiClient::AdminOAuthClientsApi.new
+org_id = 'org_id_example' # String | 
+type_id = 'type_id_example' # String | 
+
+begin
+  # Get an authorization details type
+  result = api_instance.get_authorization_details_type(org_id, type_id)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminOAuthClientsApi->get_authorization_details_type: #{e}"
+end
+```
+
+#### Using the get_authorization_details_type_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetAuthorizationDetailsTypeResponse>, Integer, Hash)> get_authorization_details_type_with_http_info(org_id, type_id)
+
+```ruby
+begin
+  # Get an authorization details type
+  data, status_code, headers = api_instance.get_authorization_details_type_with_http_info(org_id, type_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetAuthorizationDetailsTypeResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminOAuthClientsApi->get_authorization_details_type_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+| **type_id** | **String** |  |  |
+
+### Return type
+
+[**GetAuthorizationDetailsTypeResponse**](GetAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_client
 
 > <GetClientResponse> get_client(org_id, client_id)
@@ -534,6 +765,80 @@ end
 ### Return type
 
 [**GetClientResponse**](GetClientResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_authorization_details_types
+
+> <ListAuthorizationDetailsTypesResponse> list_authorization_details_types(org_id)
+
+List the organization's authorization details types
+
+The RFC 9396 authorization details types that the organization's applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+# setup authorization
+LumoAuthApiClient.configure do |config|
+  # Configure API key authorization: ApiKeyAuth
+  config.api_key['X-API-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-API-Key'] = 'Bearer'
+
+  # Configure Bearer authorization (JWT): BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LumoAuthApiClient::AdminOAuthClientsApi.new
+org_id = 'org_id_example' # String | 
+
+begin
+  # List the organization's authorization details types
+  result = api_instance.list_authorization_details_types(org_id)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminOAuthClientsApi->list_authorization_details_types: #{e}"
+end
+```
+
+#### Using the list_authorization_details_types_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListAuthorizationDetailsTypesResponse>, Integer, Hash)> list_authorization_details_types_with_http_info(org_id)
+
+```ruby
+begin
+  # List the organization's authorization details types
+  data, status_code, headers = api_instance.list_authorization_details_types_with_http_info(org_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListAuthorizationDetailsTypesResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminOAuthClientsApi->list_authorization_details_types_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+
+### Return type
+
+[**ListAuthorizationDetailsTypesResponse**](ListAuthorizationDetailsTypesResponse.md)
 
 ### Authorization
 
@@ -773,7 +1078,7 @@ end
 
 ## patch_client
 
-> <UpdateClientResponse> patch_client(org_id, client_id)
+> <UpdateClientResponse> patch_client(org_id, client_id, o_auth_client_write)
 
 Update an OAuth client
 
@@ -798,10 +1103,11 @@ end
 api_instance = LumoAuthApiClient::AdminOAuthClientsApi.new
 org_id = 'org_id_example' # String | 
 client_id = 'client_id_example' # String | 
+o_auth_client_write = LumoAuthApiClient::OAuthClientWrite.new # OAuthClientWrite | 
 
 begin
   # Update an OAuth client
-  result = api_instance.patch_client(org_id, client_id)
+  result = api_instance.patch_client(org_id, client_id, o_auth_client_write)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminOAuthClientsApi->patch_client: #{e}"
@@ -812,12 +1118,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateClientResponse>, Integer, Hash)> patch_client_with_http_info(org_id, client_id)
+> <Array(<UpdateClientResponse>, Integer, Hash)> patch_client_with_http_info(org_id, client_id, o_auth_client_write)
 
 ```ruby
 begin
   # Update an OAuth client
-  data, status_code, headers = api_instance.patch_client_with_http_info(org_id, client_id)
+  data, status_code, headers = api_instance.patch_client_with_http_info(org_id, client_id, o_auth_client_write)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <UpdateClientResponse>
@@ -832,6 +1138,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
 | **client_id** | **String** |  |  |
+| **o_auth_client_write** | [**OAuthClientWrite**](OAuthClientWrite.md) |  |  |
 
 ### Return type
 
@@ -843,7 +1150,7 @@ end
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
@@ -1005,7 +1312,7 @@ end
 
 ## set_client_scopes
 
-> <SetClientScopesResponse> set_client_scopes(org_id, client_id)
+> <SetClientScopesResponse> set_client_scopes(org_id, client_id, set_client_scopes_request)
 
 Replace the scopes granted to an OAuth client
 
@@ -1030,10 +1337,11 @@ end
 api_instance = LumoAuthApiClient::AdminOAuthClientsApi.new
 org_id = 'org_id_example' # String | 
 client_id = 'client_id_example' # String | 
+set_client_scopes_request = LumoAuthApiClient::SetClientScopesRequest.new({scopes: ['scopes_example']}) # SetClientScopesRequest | 
 
 begin
   # Replace the scopes granted to an OAuth client
-  result = api_instance.set_client_scopes(org_id, client_id)
+  result = api_instance.set_client_scopes(org_id, client_id, set_client_scopes_request)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminOAuthClientsApi->set_client_scopes: #{e}"
@@ -1044,12 +1352,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<SetClientScopesResponse>, Integer, Hash)> set_client_scopes_with_http_info(org_id, client_id)
+> <Array(<SetClientScopesResponse>, Integer, Hash)> set_client_scopes_with_http_info(org_id, client_id, set_client_scopes_request)
 
 ```ruby
 begin
   # Replace the scopes granted to an OAuth client
-  data, status_code, headers = api_instance.set_client_scopes_with_http_info(org_id, client_id)
+  data, status_code, headers = api_instance.set_client_scopes_with_http_info(org_id, client_id, set_client_scopes_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <SetClientScopesResponse>
@@ -1064,6 +1372,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
 | **client_id** | **String** |  |  |
+| **set_client_scopes_request** | [**SetClientScopesRequest**](SetClientScopesRequest.md) |  |  |
 
 ### Return type
 
@@ -1075,13 +1384,89 @@ end
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_authorization_details_type
+
+> <CreateAuthorizationDetailsTypeResponse> update_authorization_details_type(org_id, type_id, authorization_details_type_write)
+
+Update an authorization details type (only the fields that are sent change; type cannot change)
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+# setup authorization
+LumoAuthApiClient.configure do |config|
+  # Configure API key authorization: ApiKeyAuth
+  config.api_key['X-API-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-API-Key'] = 'Bearer'
+
+  # Configure Bearer authorization (JWT): BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LumoAuthApiClient::AdminOAuthClientsApi.new
+org_id = 'org_id_example' # String | 
+type_id = 'type_id_example' # String | 
+authorization_details_type_write = LumoAuthApiClient::AuthorizationDetailsTypeWrite.new # AuthorizationDetailsTypeWrite | 
+
+begin
+  # Update an authorization details type (only the fields that are sent change; type cannot change)
+  result = api_instance.update_authorization_details_type(org_id, type_id, authorization_details_type_write)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminOAuthClientsApi->update_authorization_details_type: #{e}"
+end
+```
+
+#### Using the update_authorization_details_type_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateAuthorizationDetailsTypeResponse>, Integer, Hash)> update_authorization_details_type_with_http_info(org_id, type_id, authorization_details_type_write)
+
+```ruby
+begin
+  # Update an authorization details type (only the fields that are sent change; type cannot change)
+  data, status_code, headers = api_instance.update_authorization_details_type_with_http_info(org_id, type_id, authorization_details_type_write)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateAuthorizationDetailsTypeResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminOAuthClientsApi->update_authorization_details_type_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+| **type_id** | **String** |  |  |
+| **authorization_details_type_write** | [**AuthorizationDetailsTypeWrite**](AuthorizationDetailsTypeWrite.md) |  |  |
+
+### Return type
+
+[**CreateAuthorizationDetailsTypeResponse**](CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
 ## update_client
 
-> <UpdateClientResponse> update_client(org_id, client_id)
+> <UpdateClientResponse> update_client(org_id, client_id, o_auth_client_write)
 
 Update an OAuth client (same as PATCH: only the fields that are sent change)
 
@@ -1106,10 +1491,11 @@ end
 api_instance = LumoAuthApiClient::AdminOAuthClientsApi.new
 org_id = 'org_id_example' # String | 
 client_id = 'client_id_example' # String | 
+o_auth_client_write = LumoAuthApiClient::OAuthClientWrite.new # OAuthClientWrite | 
 
 begin
   # Update an OAuth client (same as PATCH: only the fields that are sent change)
-  result = api_instance.update_client(org_id, client_id)
+  result = api_instance.update_client(org_id, client_id, o_auth_client_write)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminOAuthClientsApi->update_client: #{e}"
@@ -1120,12 +1506,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateClientResponse>, Integer, Hash)> update_client_with_http_info(org_id, client_id)
+> <Array(<UpdateClientResponse>, Integer, Hash)> update_client_with_http_info(org_id, client_id, o_auth_client_write)
 
 ```ruby
 begin
   # Update an OAuth client (same as PATCH: only the fields that are sent change)
-  data, status_code, headers = api_instance.update_client_with_http_info(org_id, client_id)
+  data, status_code, headers = api_instance.update_client_with_http_info(org_id, client_id, o_auth_client_write)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <UpdateClientResponse>
@@ -1140,6 +1526,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
 | **client_id** | **String** |  |  |
+| **o_auth_client_write** | [**OAuthClientWrite**](OAuthClientWrite.md) |  |  |
 
 ### Return type
 
@@ -1151,6 +1538,6 @@ end
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 

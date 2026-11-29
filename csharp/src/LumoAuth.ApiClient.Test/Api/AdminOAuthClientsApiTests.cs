@@ -1,7 +1,7 @@
 /*
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -81,6 +81,19 @@ namespace LumoAuth.ApiClient.Test.Api
         }
 
         /// <summary>
+        /// Test CreateAuthorizationDetailsType
+        /// </summary>
+        [Fact]
+        public void CreateAuthorizationDetailsTypeTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite = null;
+            //var response = instance.CreateAuthorizationDetailsType(orgId, authorizationDetailsTypeWrite);
+            //Assert.IsType<CreateAuthorizationDetailsTypeResponse>(response);
+        }
+
+        /// <summary>
         /// Test CreateClient
         /// </summary>
         [Fact]
@@ -88,8 +101,22 @@ namespace LumoAuth.ApiClient.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
-            //var response = instance.CreateClient(orgId);
+            //OAuthClientWrite oAuthClientWrite = null;
+            //var response = instance.CreateClient(orgId, oAuthClientWrite);
             //Assert.IsType<CreateClientResponse>(response);
+        }
+
+        /// <summary>
+        /// Test DeleteAuthorizationDetailsType
+        /// </summary>
+        [Fact]
+        public void DeleteAuthorizationDetailsTypeTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string typeId = null;
+            //var response = instance.DeleteAuthorizationDetailsType(orgId, typeId);
+            //Assert.IsType<MessageResponse>(response);
         }
 
         /// <summary>
@@ -132,6 +159,19 @@ namespace LumoAuth.ApiClient.Test.Api
         }
 
         /// <summary>
+        /// Test GetAuthorizationDetailsType
+        /// </summary>
+        [Fact]
+        public void GetAuthorizationDetailsTypeTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string typeId = null;
+            //var response = instance.GetAuthorizationDetailsType(orgId, typeId);
+            //Assert.IsType<GetAuthorizationDetailsTypeResponse>(response);
+        }
+
+        /// <summary>
         /// Test GetClient
         /// </summary>
         [Fact]
@@ -142,6 +182,18 @@ namespace LumoAuth.ApiClient.Test.Api
             //string clientId = null;
             //var response = instance.GetClient(orgId, clientId);
             //Assert.IsType<GetClientResponse>(response);
+        }
+
+        /// <summary>
+        /// Test ListAuthorizationDetailsTypes
+        /// </summary>
+        [Fact]
+        public void ListAuthorizationDetailsTypesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //var response = instance.ListAuthorizationDetailsTypes(orgId);
+            //Assert.IsType<ListAuthorizationDetailsTypesResponse>(response);
         }
 
         /// <summary>
@@ -192,7 +244,8 @@ namespace LumoAuth.ApiClient.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
             //string clientId = null;
-            //var response = instance.PatchClient(orgId, clientId);
+            //OAuthClientWrite oAuthClientWrite = null;
+            //var response = instance.PatchClient(orgId, clientId, oAuthClientWrite);
             //Assert.IsType<UpdateClientResponse>(response);
         }
 
@@ -232,8 +285,23 @@ namespace LumoAuth.ApiClient.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
             //string clientId = null;
-            //var response = instance.SetClientScopes(orgId, clientId);
+            //SetClientScopesRequest setClientScopesRequest = null;
+            //var response = instance.SetClientScopes(orgId, clientId, setClientScopesRequest);
             //Assert.IsType<SetClientScopesResponse>(response);
+        }
+
+        /// <summary>
+        /// Test UpdateAuthorizationDetailsType
+        /// </summary>
+        [Fact]
+        public void UpdateAuthorizationDetailsTypeTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string typeId = null;
+            //AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite = null;
+            //var response = instance.UpdateAuthorizationDetailsType(orgId, typeId, authorizationDetailsTypeWrite);
+            //Assert.IsType<CreateAuthorizationDetailsTypeResponse>(response);
         }
 
         /// <summary>
@@ -245,7 +313,8 @@ namespace LumoAuth.ApiClient.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
             //string clientId = null;
-            //var response = instance.UpdateClient(orgId, clientId);
+            //OAuthClientWrite oAuthClientWrite = null;
+            //var response = instance.UpdateClient(orgId, clientId, oAuthClientWrite);
             //Assert.IsType<UpdateClientResponse>(response);
         }
     }

@@ -6,11 +6,15 @@ All URIs are relative to *https://app.lumoauth.dev*
 |------------- | ------------- | -------------|
 | [**adminClientsCimdCheck**](AdminOAuthClientsApi.md#adminClientsCimdCheck) | **POST** /orgs/{orgId}/api/v1/admin/clients/cimd/check | Check a Client ID Metadata Document |
 | [**adminClientsGetBranding**](AdminOAuthClientsApi.md#adminClientsGetBranding) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Get an OAuth client&#39;s login and consent page branding |
+| [**createAuthorizationDetailsType**](AdminOAuthClientsApi.md#createAuthorizationDetailsType) | **POST** /orgs/{orgId}/api/v1/admin/authorization-details-types | Create an authorization details type |
 | [**createClient**](AdminOAuthClientsApi.md#createClient) | **POST** /orgs/{orgId}/api/v1/admin/clients | Create an OAuth client |
+| [**deleteAuthorizationDetailsType**](AdminOAuthClientsApi.md#deleteAuthorizationDetailsType) | **DELETE** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Delete an authorization details type |
 | [**deleteClient**](AdminOAuthClientsApi.md#deleteClient) | **DELETE** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Delete an OAuth client |
 | [**disableClient**](AdminOAuthClientsApi.md#disableClient) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/disable | Disable an OAuth client |
 | [**enableClient**](AdminOAuthClientsApi.md#enableClient) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/enable | Enable an OAuth client |
+| [**getAuthorizationDetailsType**](AdminOAuthClientsApi.md#getAuthorizationDetailsType) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Get an authorization details type |
 | [**getClient**](AdminOAuthClientsApi.md#getClient) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Get an OAuth client |
+| [**listAuthorizationDetailsTypes**](AdminOAuthClientsApi.md#listAuthorizationDetailsTypes) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types | List the organization&#39;s authorization details types |
 | [**listClientScopes**](AdminOAuthClientsApi.md#listClientScopes) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | List the scopes granted to an OAuth client |
 | [**listClients**](AdminOAuthClientsApi.md#listClients) | **GET** /orgs/{orgId}/api/v1/admin/clients | List OAuth clients |
 | [**patchAdminClientsUpdateBranding**](AdminOAuthClientsApi.md#patchAdminClientsUpdateBranding) | **PATCH** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Change keys of an OAuth client&#39;s login and/or consent page branding |
@@ -18,6 +22,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**putAdminClientsUpdateBranding**](AdminOAuthClientsApi.md#putAdminClientsUpdateBranding) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Replace an OAuth client&#39;s login and/or consent page branding |
 | [**rotateClientSecret**](AdminOAuthClientsApi.md#rotateClientSecret) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/rotate-secret | Rotate an OAuth client secret |
 | [**setClientScopes**](AdminOAuthClientsApi.md#setClientScopes) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | Replace the scopes granted to an OAuth client |
+| [**updateAuthorizationDetailsType**](AdminOAuthClientsApi.md#updateAuthorizationDetailsType) | **PATCH** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Update an authorization details type (only the fields that are sent change; type cannot change) |
 | [**updateClient**](AdminOAuthClientsApi.md#updateClient) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Update an OAuth client (same as PATCH: only the fields that are sent change) |
 
 
@@ -173,9 +178,84 @@ public class Example {
 | **200** | Branding of the application |  -  |
 | **404** | OAuth client not found |  -  |
 
+<a id="createAuthorizationDetailsType"></a>
+# **createAuthorizationDetailsType**
+> CreateAuthorizationDetailsTypeResponse createAuthorizationDetailsType(orgId, authorizationDetailsTypeWrite)
+
+Create an authorization details type
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.AdminOAuthClientsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure API key authorization: ApiKeyAuth
+    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
+    ApiKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //ApiKeyAuth.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    AdminOAuthClientsApi apiInstance = new AdminOAuthClientsApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite = new AuthorizationDetailsTypeWrite(); // AuthorizationDetailsTypeWrite | 
+    try {
+      CreateAuthorizationDetailsTypeResponse result = apiInstance.createAuthorizationDetailsType(orgId, authorizationDetailsTypeWrite);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AdminOAuthClientsApi#createAuthorizationDetailsType");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+| **authorizationDetailsTypeWrite** | [**AuthorizationDetailsTypeWrite**](AuthorizationDetailsTypeWrite.md)|  | |
+
+### Return type
+
+[**CreateAuthorizationDetailsTypeResponse**](CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Created |  -  |
+| **400** | A field is missing or invalid (the message says which). |  -  |
+| **409** | The organization already has a type with this identifier, or has 50 types. |  -  |
+
 <a id="createClient"></a>
 # **createClient**
-> CreateClientResponse createClient(orgId)
+> CreateClientResponse createClient(orgId, oauthClientWrite)
 
 Create an OAuth client
 
@@ -206,8 +286,9 @@ public class Example {
 
     AdminOAuthClientsApi apiInstance = new AdminOAuthClientsApi(defaultClient);
     String orgId = "orgId_example"; // String | 
+    OAuthClientWrite oauthClientWrite = new OAuthClientWrite(); // OAuthClientWrite | 
     try {
-      CreateClientResponse result = apiInstance.createClient(orgId);
+      CreateClientResponse result = apiInstance.createClient(orgId, oauthClientWrite);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminOAuthClientsApi#createClient");
@@ -225,10 +306,86 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
+| **oauthClientWrite** | [**OAuthClientWrite**](OAuthClientWrite.md)|  | |
 
 ### Return type
 
 [**CreateClientResponse**](CreateClientResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Created. For a confidential client the plaintext secret is included once and never shown again; a public client (isConfidential false) has no secret and the field is absent |  -  |
+
+<a id="deleteAuthorizationDetailsType"></a>
+# **deleteAuthorizationDetailsType**
+> MessageResponse deleteAuthorizationDetailsType(orgId, typeId)
+
+Delete an authorization details type
+
+Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.AdminOAuthClientsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure API key authorization: ApiKeyAuth
+    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
+    ApiKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //ApiKeyAuth.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    AdminOAuthClientsApi apiInstance = new AdminOAuthClientsApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    String typeId = "typeId_example"; // String | 
+    try {
+      MessageResponse result = apiInstance.deleteAuthorizationDetailsType(orgId, typeId);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AdminOAuthClientsApi#deleteAuthorizationDetailsType");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+| **typeId** | **String**|  | |
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
 
 ### Authorization
 
@@ -242,7 +399,8 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Created. For a confidential client the plaintext secret is included once and never shown again; a public client (isConfidential false) has no secret and the field is absent |  -  |
+| **200** | Deleted |  -  |
+| **404** | Not found |  -  |
 
 <a id="deleteClient"></a>
 # **deleteClient**
@@ -473,6 +631,80 @@ public class Example {
 | **403** | The client holds a privilege that the caller may not hand out |  -  |
 | **404** | Client not found |  -  |
 
+<a id="getAuthorizationDetailsType"></a>
+# **getAuthorizationDetailsType**
+> GetAuthorizationDetailsTypeResponse getAuthorizationDetailsType(orgId, typeId)
+
+Get an authorization details type
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.AdminOAuthClientsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure API key authorization: ApiKeyAuth
+    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
+    ApiKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //ApiKeyAuth.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    AdminOAuthClientsApi apiInstance = new AdminOAuthClientsApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    String typeId = "typeId_example"; // String | 
+    try {
+      GetAuthorizationDetailsTypeResponse result = apiInstance.getAuthorizationDetailsType(orgId, typeId);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AdminOAuthClientsApi#getAuthorizationDetailsType");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+| **typeId** | **String**|  | |
+
+### Return type
+
+[**GetAuthorizationDetailsTypeResponse**](GetAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The type |  -  |
+| **404** | Not found |  -  |
+
 <a id="getClient"></a>
 # **getClient**
 > GetClientResponse getClient(orgId, clientId)
@@ -546,6 +778,79 @@ public class Example {
 |-------------|-------------|------------------|
 | **200** | OAuth client (detailed) |  -  |
 | **404** | OAuth client not found |  -  |
+
+<a id="listAuthorizationDetailsTypes"></a>
+# **listAuthorizationDetailsTypes**
+> ListAuthorizationDetailsTypesResponse listAuthorizationDetailsTypes(orgId)
+
+List the organization&#39;s authorization details types
+
+The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.AdminOAuthClientsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure API key authorization: ApiKeyAuth
+    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
+    ApiKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //ApiKeyAuth.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    AdminOAuthClientsApi apiInstance = new AdminOAuthClientsApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    try {
+      ListAuthorizationDetailsTypesResponse result = apiInstance.listAuthorizationDetailsTypes(orgId);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AdminOAuthClientsApi#listAuthorizationDetailsTypes");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+
+### Return type
+
+[**ListAuthorizationDetailsTypesResponse**](ListAuthorizationDetailsTypesResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Types, ordered by identifier |  -  |
 
 <a id="listClientScopes"></a>
 # **listClientScopes**
@@ -772,7 +1077,7 @@ public class Example {
 
 <a id="patchClient"></a>
 # **patchClient**
-> UpdateClientResponse patchClient(orgId, clientId)
+> UpdateClientResponse patchClient(orgId, clientId, oauthClientWrite)
 
 Update an OAuth client
 
@@ -806,8 +1111,9 @@ public class Example {
     AdminOAuthClientsApi apiInstance = new AdminOAuthClientsApi(defaultClient);
     String orgId = "orgId_example"; // String | 
     String clientId = "clientId_example"; // String | 
+    OAuthClientWrite oauthClientWrite = new OAuthClientWrite(); // OAuthClientWrite | 
     try {
-      UpdateClientResponse result = apiInstance.patchClient(orgId, clientId);
+      UpdateClientResponse result = apiInstance.patchClient(orgId, clientId, oauthClientWrite);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminOAuthClientsApi#patchClient");
@@ -826,6 +1132,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
 | **clientId** | **String**|  | |
+| **oauthClientWrite** | [**OAuthClientWrite**](OAuthClientWrite.md)|  | |
 
 ### Return type
 
@@ -837,7 +1144,7 @@ public class Example {
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -999,12 +1306,13 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Rotated — the new plaintext secret is included once and never shown again |  -  |
+| **400** | The client authenticates with a key (private_key_jwt, or a FAPI 2.0 profile) and has no client secret |  -  |
 | **403** | The client holds a privilege that the caller may not hand out |  -  |
 | **404** | OAuth client not found |  -  |
 
 <a id="setClientScopes"></a>
 # **setClientScopes**
-> SetClientScopesResponse setClientScopes(orgId, clientId)
+> SetClientScopesResponse setClientScopes(orgId, clientId, setClientScopesRequest)
 
 Replace the scopes granted to an OAuth client
 
@@ -1038,8 +1346,9 @@ public class Example {
     AdminOAuthClientsApi apiInstance = new AdminOAuthClientsApi(defaultClient);
     String orgId = "orgId_example"; // String | 
     String clientId = "clientId_example"; // String | 
+    SetClientScopesRequest setClientScopesRequest = new SetClientScopesRequest(); // SetClientScopesRequest | 
     try {
-      SetClientScopesResponse result = apiInstance.setClientScopes(orgId, clientId);
+      SetClientScopesResponse result = apiInstance.setClientScopes(orgId, clientId, setClientScopesRequest);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminOAuthClientsApi#setClientScopes");
@@ -1058,6 +1367,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
 | **clientId** | **String**|  | |
+| **setClientScopesRequest** | [**SetClientScopesRequest**](SetClientScopesRequest.md)|  | |
 
 ### Return type
 
@@ -1069,7 +1379,7 @@ public class Example {
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -1079,9 +1389,86 @@ public class Example {
 | **200** | Updated scope names |  -  |
 | **404** | OAuth client not found |  -  |
 
+<a id="updateAuthorizationDetailsType"></a>
+# **updateAuthorizationDetailsType**
+> CreateAuthorizationDetailsTypeResponse updateAuthorizationDetailsType(orgId, typeId, authorizationDetailsTypeWrite)
+
+Update an authorization details type (only the fields that are sent change; type cannot change)
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.AdminOAuthClientsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure API key authorization: ApiKeyAuth
+    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
+    ApiKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //ApiKeyAuth.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    AdminOAuthClientsApi apiInstance = new AdminOAuthClientsApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    String typeId = "typeId_example"; // String | 
+    AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite = new AuthorizationDetailsTypeWrite(); // AuthorizationDetailsTypeWrite | 
+    try {
+      CreateAuthorizationDetailsTypeResponse result = apiInstance.updateAuthorizationDetailsType(orgId, typeId, authorizationDetailsTypeWrite);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AdminOAuthClientsApi#updateAuthorizationDetailsType");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+| **typeId** | **String**|  | |
+| **authorizationDetailsTypeWrite** | [**AuthorizationDetailsTypeWrite**](AuthorizationDetailsTypeWrite.md)|  | |
+
+### Return type
+
+[**CreateAuthorizationDetailsTypeResponse**](CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Updated |  -  |
+| **400** | A field is invalid, or the request tries to change type. |  -  |
+| **404** | Not found |  -  |
+
 <a id="updateClient"></a>
 # **updateClient**
-> UpdateClientResponse updateClient(orgId, clientId)
+> UpdateClientResponse updateClient(orgId, clientId, oauthClientWrite)
 
 Update an OAuth client (same as PATCH: only the fields that are sent change)
 
@@ -1115,8 +1502,9 @@ public class Example {
     AdminOAuthClientsApi apiInstance = new AdminOAuthClientsApi(defaultClient);
     String orgId = "orgId_example"; // String | 
     String clientId = "clientId_example"; // String | 
+    OAuthClientWrite oauthClientWrite = new OAuthClientWrite(); // OAuthClientWrite | 
     try {
-      UpdateClientResponse result = apiInstance.updateClient(orgId, clientId);
+      UpdateClientResponse result = apiInstance.updateClient(orgId, clientId, oauthClientWrite);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminOAuthClientsApi#updateClient");
@@ -1135,6 +1523,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
 | **clientId** | **String**|  | |
+| **oauthClientWrite** | [**OAuthClientWrite**](OAuthClientWrite.md)|  | |
 
 ### Return type
 
@@ -1146,7 +1535,7 @@ public class Example {
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

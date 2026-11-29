@@ -1,6 +1,6 @@
 /*
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -272,7 +272,7 @@ public class OidcApi {
 
     /**
      * RP-initiated logout (OIDC RP-Initiated Logout 1.0)
-     * end_session_endpoint. Accepts id_token_hint, post_logout_redirect_uri and state. Logs out immediately only when id_token_hint proves the request is about the signed-in user; otherwise the user confirms through a CSRF-protected POST. Triggers front-channel and back-channel logout for the session&#39;s clients. Not a JSON API.
+     * end_session_endpoint. Accepts id_token_hint, post_logout_redirect_uri and state. Logs out immediately only when id_token_hint proves the request is about the signed-in user and this session (its &#x60;sid&#x60; is that of the session, or, without &#x60;sid&#x60;, its client took part in the session); otherwise the user confirms through a CSRF-protected POST, whose answer is a page that continues to post_logout_redirect_uri (no redirect after a form submission). Triggers front-channel and back-channel logout for the session&#39;s clients. Not a JSON API.
      * @param orgId  (required)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -292,7 +292,7 @@ public class OidcApi {
 
     /**
      * RP-initiated logout (OIDC RP-Initiated Logout 1.0)
-     * end_session_endpoint. Accepts id_token_hint, post_logout_redirect_uri and state. Logs out immediately only when id_token_hint proves the request is about the signed-in user; otherwise the user confirms through a CSRF-protected POST. Triggers front-channel and back-channel logout for the session&#39;s clients. Not a JSON API.
+     * end_session_endpoint. Accepts id_token_hint, post_logout_redirect_uri and state. Logs out immediately only when id_token_hint proves the request is about the signed-in user and this session (its &#x60;sid&#x60; is that of the session, or, without &#x60;sid&#x60;, its client took part in the session); otherwise the user confirms through a CSRF-protected POST, whose answer is a page that continues to post_logout_redirect_uri (no redirect after a form submission). Triggers front-channel and back-channel logout for the session&#39;s clients. Not a JSON API.
      * @param orgId  (required)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -313,7 +313,7 @@ public class OidcApi {
 
     /**
      * RP-initiated logout (OIDC RP-Initiated Logout 1.0) (asynchronously)
-     * end_session_endpoint. Accepts id_token_hint, post_logout_redirect_uri and state. Logs out immediately only when id_token_hint proves the request is about the signed-in user; otherwise the user confirms through a CSRF-protected POST. Triggers front-channel and back-channel logout for the session&#39;s clients. Not a JSON API.
+     * end_session_endpoint. Accepts id_token_hint, post_logout_redirect_uri and state. Logs out immediately only when id_token_hint proves the request is about the signed-in user and this session (its &#x60;sid&#x60; is that of the session, or, without &#x60;sid&#x60;, its client took part in the session); otherwise the user confirms through a CSRF-protected POST, whose answer is a page that continues to post_logout_redirect_uri (no redirect after a form submission). Triggers front-channel and back-channel logout for the session&#39;s clients. Not a JSON API.
      * @param orgId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -479,7 +479,7 @@ public class OidcApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus tenant — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, tenant, identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus &#x60;tenant&#x60; (the organization slug) — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, &#x60;tenant&#x60; (the organization slug), identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_request — Authorization header missing or malformed. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> invalid_token (invalid, expired, wrong DPoP binding, or a client credentials token, which names no user) or invalid_dpop_proof. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the openid scope is required. </td><td>  -  </td></tr>
@@ -551,7 +551,7 @@ public class OidcApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus tenant — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, tenant, identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus &#x60;tenant&#x60; (the organization slug) — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, &#x60;tenant&#x60; (the organization slug), identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_request — Authorization header missing or malformed. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> invalid_token (invalid, expired, wrong DPoP binding, or a client credentials token, which names no user) or invalid_dpop_proof. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the openid scope is required. </td><td>  -  </td></tr>
@@ -572,7 +572,7 @@ public class OidcApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus tenant — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, tenant, identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus &#x60;tenant&#x60; (the organization slug) — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, &#x60;tenant&#x60; (the organization slug), identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_request — Authorization header missing or malformed. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> invalid_token (invalid, expired, wrong DPoP binding, or a client credentials token, which names no user) or invalid_dpop_proof. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the openid scope is required. </td><td>  -  </td></tr>
@@ -595,7 +595,7 @@ public class OidcApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus tenant — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, tenant, identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus &#x60;tenant&#x60; (the organization slug) — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, &#x60;tenant&#x60; (the organization slug), identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_request — Authorization header missing or malformed. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> invalid_token (invalid, expired, wrong DPoP binding, or a client credentials token, which names no user) or invalid_dpop_proof. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the openid scope is required. </td><td>  -  </td></tr>
@@ -618,7 +618,7 @@ public class OidcApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus tenant — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, tenant, identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus &#x60;tenant&#x60; (the organization slug) — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, &#x60;tenant&#x60; (the organization slug), identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_request — Authorization header missing or malformed. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> invalid_token (invalid, expired, wrong DPoP binding, or a client credentials token, which names no user) or invalid_dpop_proof. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the openid scope is required. </td><td>  -  </td></tr>
@@ -690,7 +690,7 @@ public class OidcApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus tenant — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, tenant, identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus &#x60;tenant&#x60; (the organization slug) — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, &#x60;tenant&#x60; (the organization slug), identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_request — Authorization header missing or malformed. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> invalid_token (invalid, expired, wrong DPoP binding, or a client credentials token, which names no user) or invalid_dpop_proof. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the openid scope is required. </td><td>  -  </td></tr>
@@ -711,7 +711,7 @@ public class OidcApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus tenant — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, tenant, identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus &#x60;tenant&#x60; (the organization slug) — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, &#x60;tenant&#x60; (the organization slug), identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_request — Authorization header missing or malformed. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> invalid_token (invalid, expired, wrong DPoP binding, or a client credentials token, which names no user) or invalid_dpop_proof. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the openid scope is required. </td><td>  -  </td></tr>
@@ -734,7 +734,7 @@ public class OidcApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus tenant — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, tenant, identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Claims for the token&#39;s principal. The shape depends on the identity type: a user token yields standard OIDC claims gated by scope (profile, email, phone, address), roles only when the client enabled the roles claim, plus &#x60;tenant&#x60; (the organization slug) — null-valued claims are omitted; an agent token (no openid scope needed: an agent is not an End-User and reads only its own record) yields sub&#x3D;agent_&lt;id&gt;, name, agent_id, workload_identity, capabilities, budget_policy, &#x60;tenant&#x60; (the organization slug), identity_type&#x3D;agent. A token from the client credentials grant of an OAuth client names neither and is refused with 401 invalid_token, as a JWT and as an opaque token. Sent with Cache-Control: no-store. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_request — Authorization header missing or malformed. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> invalid_token (invalid, expired, wrong DPoP binding, or a client credentials token, which names no user) or invalid_dpop_proof. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the openid scope is required. </td><td>  -  </td></tr>

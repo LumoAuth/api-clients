@@ -1,7 +1,7 @@
 /*
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -92,9 +92,10 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="clientIdMetadataDocumentSupported">Present (true) unless the organization switched Client ID Metadata Documents off..</param>
         /// <param name="protectedResources">Personal Agent Protocol: https://{domain} for each of the organization&#39;s Company domains, then the other resources that it offers personal agents. Only while the protocol is switched on, and only in the document of the issuer that the organization chose as its Company identifier..</param>
         /// <param name="authorizationGrantProfilesSupported">Only when the organization accepts ID-JAGs..</param>
+        /// <param name="authorizationDetailsTypesSupported">RFC 9396 §10: the organization&#39;s authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one..</param>
         /// <param name="opPolicyUri">The Privacy policy URL of the organization&#39;s login page settings. Only when it is set..</param>
         /// <param name="opTosUri">The Terms of service URL of the organization&#39;s login page settings. Only when it is set..</param>
-        public OpenIdConfiguration(string issuer = default, string authorizationEndpoint = default, string tokenEndpoint = default, string jwksUri = default, List<string> responseTypesSupported = default, List<string> subjectTypesSupported = default, List<string> idTokenSigningAlgValuesSupported = default, string userinfoEndpoint = default, string registrationEndpoint = default, List<string> scopesSupported = default, List<string> claimsSupported = default, List<string> responseModesSupported = default, List<string> authorizationSigningAlgValuesSupported = default, List<string> grantTypesSupported = default, string deviceAuthorizationEndpoint = default, List<string> tokenEndpointAuthMethodsSupported = default, List<string> tokenEndpointAuthSigningAlgValuesSupported = default, List<string> claimTypesSupported = default, bool claimsParameterSupported = default, bool requestParameterSupported = default, bool requestUriParameterSupported = default, bool requireRequestUriRegistration = default, bool requireSignedRequestObject = default, List<string> requestObjectSigningAlgValuesSupported = default, List<string> uiLocalesSupported = default, List<string> promptValuesSupported = default, List<string> acrValuesSupported = default, List<string> codeChallengeMethodsSupported = default, bool authorizationResponseIssParameterSupported = default, string pushedAuthorizationRequestEndpoint = default, bool requirePushedAuthorizationRequests = default, List<string> dpopSigningAlgValuesSupported = default, string introspectionEndpoint = default, List<string> introspectionEndpointAuthMethodsSupported = default, string revocationEndpoint = default, List<string> revocationEndpointAuthMethodsSupported = default, bool resourceIndicatorsSupported = default, string endSessionEndpoint = default, string checkSessionIframe = default, bool frontchannelLogoutSupported = default, bool frontchannelLogoutSessionSupported = default, bool backchannelLogoutSupported = default, bool backchannelLogoutSessionSupported = default, string backchannelAuthenticationEndpoint = default, List<string> backchannelTokenDeliveryModesSupported = default, bool backchannelUserCodeParameterSupported = default, string serviceDocumentation = default, List<string> entityProfilesSupported = default, bool clientIdMetadataDocumentSupported = default, List<string> protectedResources = default, List<string> authorizationGrantProfilesSupported = default, string opPolicyUri = default, string opTosUri = default)
+        public OpenIdConfiguration(string issuer = default, string authorizationEndpoint = default, string tokenEndpoint = default, string jwksUri = default, List<string> responseTypesSupported = default, List<string> subjectTypesSupported = default, List<string> idTokenSigningAlgValuesSupported = default, string userinfoEndpoint = default, string registrationEndpoint = default, List<string> scopesSupported = default, List<string> claimsSupported = default, List<string> responseModesSupported = default, List<string> authorizationSigningAlgValuesSupported = default, List<string> grantTypesSupported = default, string deviceAuthorizationEndpoint = default, List<string> tokenEndpointAuthMethodsSupported = default, List<string> tokenEndpointAuthSigningAlgValuesSupported = default, List<string> claimTypesSupported = default, bool claimsParameterSupported = default, bool requestParameterSupported = default, bool requestUriParameterSupported = default, bool requireRequestUriRegistration = default, bool requireSignedRequestObject = default, List<string> requestObjectSigningAlgValuesSupported = default, List<string> uiLocalesSupported = default, List<string> promptValuesSupported = default, List<string> acrValuesSupported = default, List<string> codeChallengeMethodsSupported = default, bool authorizationResponseIssParameterSupported = default, string pushedAuthorizationRequestEndpoint = default, bool requirePushedAuthorizationRequests = default, List<string> dpopSigningAlgValuesSupported = default, string introspectionEndpoint = default, List<string> introspectionEndpointAuthMethodsSupported = default, string revocationEndpoint = default, List<string> revocationEndpointAuthMethodsSupported = default, bool resourceIndicatorsSupported = default, string endSessionEndpoint = default, string checkSessionIframe = default, bool frontchannelLogoutSupported = default, bool frontchannelLogoutSessionSupported = default, bool backchannelLogoutSupported = default, bool backchannelLogoutSessionSupported = default, string backchannelAuthenticationEndpoint = default, List<string> backchannelTokenDeliveryModesSupported = default, bool backchannelUserCodeParameterSupported = default, string serviceDocumentation = default, List<string> entityProfilesSupported = default, bool clientIdMetadataDocumentSupported = default, List<string> protectedResources = default, List<string> authorizationGrantProfilesSupported = default, List<string> authorizationDetailsTypesSupported = default, string opPolicyUri = default, string opTosUri = default)
         {
             // to ensure "issuer" is required (not null)
             if (issuer == null)
@@ -182,6 +183,7 @@ namespace LumoAuth.ApiClient.Model
             this.ClientIdMetadataDocumentSupported = clientIdMetadataDocumentSupported;
             this.ProtectedResources = protectedResources;
             this.AuthorizationGrantProfilesSupported = authorizationGrantProfilesSupported;
+            this.AuthorizationDetailsTypesSupported = authorizationDetailsTypesSupported;
             this.OpPolicyUri = opPolicyUri;
             this.OpTosUri = opTosUri;
         }
@@ -568,6 +570,13 @@ namespace LumoAuth.ApiClient.Model
         public List<string> AuthorizationGrantProfilesSupported { get; set; }
 
         /// <summary>
+        /// RFC 9396 §10: the organization&#39;s authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one.
+        /// </summary>
+        /// <value>RFC 9396 §10: the organization&#39;s authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one.</value>
+        [DataMember(Name = "authorization_details_types_supported", EmitDefaultValue = false)]
+        public List<string> AuthorizationDetailsTypesSupported { get; set; }
+
+        /// <summary>
         /// The Privacy policy URL of the organization&#39;s login page settings. Only when it is set.
         /// </summary>
         /// <value>The Privacy policy URL of the organization&#39;s login page settings. Only when it is set.</value>
@@ -640,6 +649,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  ClientIdMetadataDocumentSupported: ").Append(ClientIdMetadataDocumentSupported).Append("\n");
             sb.Append("  ProtectedResources: ").Append(ProtectedResources).Append("\n");
             sb.Append("  AuthorizationGrantProfilesSupported: ").Append(AuthorizationGrantProfilesSupported).Append("\n");
+            sb.Append("  AuthorizationDetailsTypesSupported: ").Append(AuthorizationDetailsTypesSupported).Append("\n");
             sb.Append("  OpPolicyUri: ").Append(OpPolicyUri).Append("\n");
             sb.Append("  OpTosUri: ").Append(OpTosUri).Append("\n");
             sb.Append("}\n");

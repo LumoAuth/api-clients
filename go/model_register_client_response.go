@@ -1,7 +1,7 @@
 /*
 LumoAuth API
 
-LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
 API version: 1.0.0
 Contact: sdk@lumoauth.dev
@@ -65,6 +65,8 @@ type RegisterClientResponse struct {
 	BackchannelLogoutSessionRequired *bool `json:"backchannel_logout_session_required,omitempty"`
 	// RFC 8707 resource indicators the client may request: at most 20 absolute https URLs without a fragment (http only for localhost). A registration with any other value is refused with invalid_client_metadata.
 	AudienceUris []string `json:"audience_uris,omitempty"`
+	// RFC 9396 §10: the authorization details types that the client may request. Only when it has any.
+	AuthorizationDetailsTypes []string `json:"authorization_details_types,omitempty"`
 }
 
 type _RegisterClientResponse RegisterClientResponse
@@ -1088,6 +1090,38 @@ func (o *RegisterClientResponse) SetAudienceUris(v []string) {
 	o.AudienceUris = v
 }
 
+// GetAuthorizationDetailsTypes returns the AuthorizationDetailsTypes field value if set, zero value otherwise.
+func (o *RegisterClientResponse) GetAuthorizationDetailsTypes() []string {
+	if o == nil || IsNil(o.AuthorizationDetailsTypes) {
+		var ret []string
+		return ret
+	}
+	return o.AuthorizationDetailsTypes
+}
+
+// GetAuthorizationDetailsTypesOk returns a tuple with the AuthorizationDetailsTypes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RegisterClientResponse) GetAuthorizationDetailsTypesOk() ([]string, bool) {
+	if o == nil || IsNil(o.AuthorizationDetailsTypes) {
+		return nil, false
+	}
+	return o.AuthorizationDetailsTypes, true
+}
+
+// HasAuthorizationDetailsTypes returns a boolean if a field has been set.
+func (o *RegisterClientResponse) HasAuthorizationDetailsTypes() bool {
+	if o != nil && !IsNil(o.AuthorizationDetailsTypes) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthorizationDetailsTypes gets a reference to the given []string and assigns it to the AuthorizationDetailsTypes field.
+func (o *RegisterClientResponse) SetAuthorizationDetailsTypes(v []string) {
+	o.AuthorizationDetailsTypes = v
+}
+
 func (o RegisterClientResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1180,6 +1214,9 @@ func (o RegisterClientResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AudienceUris) {
 		toSerialize["audience_uris"] = o.AudienceUris
+	}
+	if !IsNil(o.AuthorizationDetailsTypes) {
+		toSerialize["authorization_details_types"] = o.AuthorizationDetailsTypes
 	}
 	return toSerialize, nil
 }

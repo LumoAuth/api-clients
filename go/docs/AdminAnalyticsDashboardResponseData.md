@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Users** | Pointer to [**AdminAnalyticsDashboardResponseDataUsers**](AdminAnalyticsDashboardResponseDataUsers.md) |  | [optional] 
-**Clients** | Pointer to [**AdminScopesListResponseMeta**](AdminScopesListResponseMeta.md) |  | [optional] 
+**Clients** | Pointer to [**ListAuthorizationDetailsTypesResponseMeta**](ListAuthorizationDetailsTypesResponseMeta.md) |  | [optional] 
 **Authentication** | Pointer to [**AdminAnalyticsDashboardResponseDataAuthentication**](AdminAnalyticsDashboardResponseDataAuthentication.md) |  | [optional] 
 **Audit** | Pointer to [**AdminAnalyticsDashboardResponseDataAudit**](AdminAnalyticsDashboardResponseDataAudit.md) |  | [optional] 
 **GeneratedAt** | Pointer to **time.Time** |  | [optional] 
@@ -56,20 +56,20 @@ HasUsers returns a boolean if a field has been set.
 
 ### GetClients
 
-`func (o *AdminAnalyticsDashboardResponseData) GetClients() AdminScopesListResponseMeta`
+`func (o *AdminAnalyticsDashboardResponseData) GetClients() ListAuthorizationDetailsTypesResponseMeta`
 
 GetClients returns the Clients field if non-nil, zero value otherwise.
 
 ### GetClientsOk
 
-`func (o *AdminAnalyticsDashboardResponseData) GetClientsOk() (*AdminScopesListResponseMeta, bool)`
+`func (o *AdminAnalyticsDashboardResponseData) GetClientsOk() (*ListAuthorizationDetailsTypesResponseMeta, bool)`
 
 GetClientsOk returns a tuple with the Clients field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetClients
 
-`func (o *AdminAnalyticsDashboardResponseData) SetClients(v AdminScopesListResponseMeta)`
+`func (o *AdminAnalyticsDashboardResponseData) SetClients(v ListAuthorizationDetailsTypesResponseMeta)`
 
 SetClients sets Clients field to given value.
 

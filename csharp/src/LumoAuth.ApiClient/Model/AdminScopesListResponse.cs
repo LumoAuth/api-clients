@@ -1,7 +1,7 @@
 /*
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -39,7 +39,7 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="data">data.</param>
         /// <param name="meta">meta.</param>
         /// <param name="pagination">pagination.</param>
-        public AdminScopesListResponse(List<OAuthScope> data = default, AdminScopesListResponseMeta meta = default, PaginationMeta pagination = default)
+        public AdminScopesListResponse(List<OAuthScope> data = default, ListAuthorizationDetailsTypesResponseMeta meta = default, PaginationMeta pagination = default)
         {
             this.Data = data;
             this.Meta = meta;
@@ -56,7 +56,7 @@ namespace LumoAuth.ApiClient.Model
         /// Gets or Sets Meta
         /// </summary>
         [DataMember(Name = "meta", EmitDefaultValue = false)]
-        public AdminScopesListResponseMeta Meta { get; set; }
+        public ListAuthorizationDetailsTypesResponseMeta Meta { get; set; }
 
         /// <summary>
         /// Gets or Sets Pagination

@@ -12,7 +12,7 @@
 /**
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`.
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`.
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -81,7 +81,13 @@ class AdminOAuthClientsApi
         'adminClientsGetBranding' => [
             'application/json',
         ],
+        'createAuthorizationDetailsType' => [
+            'application/json',
+        ],
         'createClient' => [
+            'application/json',
+        ],
+        'deleteAuthorizationDetailsType' => [
             'application/json',
         ],
         'deleteClient' => [
@@ -93,7 +99,13 @@ class AdminOAuthClientsApi
         'enableClient' => [
             'application/json',
         ],
+        'getAuthorizationDetailsType' => [
+            'application/json',
+        ],
         'getClient' => [
+            'application/json',
+        ],
+        'listAuthorizationDetailsTypes' => [
             'application/json',
         ],
         'listClientScopes' => [
@@ -115,6 +127,9 @@ class AdminOAuthClientsApi
             'application/json',
         ],
         'setClientScopes' => [
+            'application/json',
+        ],
+        'updateAuthorizationDetailsType' => [
             'application/json',
         ],
         'updateClient' => [
@@ -762,20 +777,317 @@ class AdminOAuthClientsApi
     }
 
     /**
+     * Operation createAuthorizationDetailsType
+     *
+     * Create an authorization details type
+     *
+     * @param  string $orgId orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite $authorizationDetailsTypeWrite authorizationDetailsTypeWrite (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse
+     */
+    public function createAuthorizationDetailsType($orgId, $authorizationDetailsTypeWrite, string $contentType = self::contentTypes['createAuthorizationDetailsType'][0])
+    {
+        list($response) = $this->createAuthorizationDetailsTypeWithHttpInfo($orgId, $authorizationDetailsTypeWrite, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation createAuthorizationDetailsTypeWithHttpInfo
+     *
+     * Create an authorization details type
+     *
+     * @param  string $orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite $authorizationDetailsTypeWrite (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createAuthorizationDetailsTypeWithHttpInfo($orgId, $authorizationDetailsTypeWrite, string $contentType = self::contentTypes['createAuthorizationDetailsType'][0])
+    {
+        $request = $this->createAuthorizationDetailsTypeRequest($orgId, $authorizationDetailsTypeWrite, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 201:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createAuthorizationDetailsTypeAsync
+     *
+     * Create an authorization details type
+     *
+     * @param  string $orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite $authorizationDetailsTypeWrite (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createAuthorizationDetailsTypeAsync($orgId, $authorizationDetailsTypeWrite, string $contentType = self::contentTypes['createAuthorizationDetailsType'][0])
+    {
+        return $this->createAuthorizationDetailsTypeAsyncWithHttpInfo($orgId, $authorizationDetailsTypeWrite, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createAuthorizationDetailsTypeAsyncWithHttpInfo
+     *
+     * Create an authorization details type
+     *
+     * @param  string $orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite $authorizationDetailsTypeWrite (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createAuthorizationDetailsTypeAsyncWithHttpInfo($orgId, $authorizationDetailsTypeWrite, string $contentType = self::contentTypes['createAuthorizationDetailsType'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse';
+        $request = $this->createAuthorizationDetailsTypeRequest($orgId, $authorizationDetailsTypeWrite, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createAuthorizationDetailsType'
+     *
+     * @param  string $orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite $authorizationDetailsTypeWrite (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createAuthorizationDetailsTypeRequest($orgId, $authorizationDetailsTypeWrite, string $contentType = self::contentTypes['createAuthorizationDetailsType'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling createAuthorizationDetailsType'
+            );
+        }
+
+        // verify the required parameter 'authorizationDetailsTypeWrite' is set
+        if ($authorizationDetailsTypeWrite === null || (is_array($authorizationDetailsTypeWrite) && count($authorizationDetailsTypeWrite) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $authorizationDetailsTypeWrite when calling createAuthorizationDetailsType'
+            );
+        }
+
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/authorization-details-types';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($authorizationDetailsTypeWrite)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($authorizationDetailsTypeWrite));
+            } else {
+                $httpBody = $authorizationDetailsTypeWrite;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation createClient
      *
      * Create an OAuth client
      *
      * @param  string $orgId orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createClient'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\CreateClientResponse
      */
-    public function createClient($orgId, string $contentType = self::contentTypes['createClient'][0])
+    public function createClient($orgId, $oAuthClientWrite, string $contentType = self::contentTypes['createClient'][0])
     {
-        list($response) = $this->createClientWithHttpInfo($orgId, $contentType);
+        list($response) = $this->createClientWithHttpInfo($orgId, $oAuthClientWrite, $contentType);
         return $response;
     }
 
@@ -785,15 +1097,16 @@ class AdminOAuthClientsApi
      * Create an OAuth client
      *
      * @param  string $orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createClient'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\CreateClientResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createClientWithHttpInfo($orgId, string $contentType = self::contentTypes['createClient'][0])
+    public function createClientWithHttpInfo($orgId, $oAuthClientWrite, string $contentType = self::contentTypes['createClient'][0])
     {
-        $request = $this->createClientRequest($orgId, $contentType);
+        $request = $this->createClientRequest($orgId, $oAuthClientWrite, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -870,14 +1183,15 @@ class AdminOAuthClientsApi
      * Create an OAuth client
      *
      * @param  string $orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createClient'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createClientAsync($orgId, string $contentType = self::contentTypes['createClient'][0])
+    public function createClientAsync($orgId, $oAuthClientWrite, string $contentType = self::contentTypes['createClient'][0])
     {
-        return $this->createClientAsyncWithHttpInfo($orgId, $contentType)
+        return $this->createClientAsyncWithHttpInfo($orgId, $oAuthClientWrite, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -891,15 +1205,16 @@ class AdminOAuthClientsApi
      * Create an OAuth client
      *
      * @param  string $orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createClient'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createClientAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['createClient'][0])
+    public function createClientAsyncWithHttpInfo($orgId, $oAuthClientWrite, string $contentType = self::contentTypes['createClient'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\CreateClientResponse';
-        $request = $this->createClientRequest($orgId, $contentType);
+        $request = $this->createClientRequest($orgId, $oAuthClientWrite, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -941,18 +1256,26 @@ class AdminOAuthClientsApi
      * Create request for operation 'createClient'
      *
      * @param  string $orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createClient'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createClientRequest($orgId, string $contentType = self::contentTypes['createClient'][0])
+    public function createClientRequest($orgId, $oAuthClientWrite, string $contentType = self::contentTypes['createClient'][0])
     {
 
         // verify the required parameter 'orgId' is set
         if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $orgId when calling createClient'
+            );
+        }
+
+        // verify the required parameter 'oAuthClientWrite' is set
+        if ($oAuthClientWrite === null || (is_array($oAuthClientWrite) && count($oAuthClientWrite) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $oAuthClientWrite when calling createClient'
             );
         }
 
@@ -971,6 +1294,313 @@ class AdminOAuthClientsApi
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
                 ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($oAuthClientWrite)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($oAuthClientWrite));
+            } else {
+                $httpBody = $oAuthClientWrite;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation deleteAuthorizationDetailsType
+     *
+     * Delete an authorization details type
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $typeId typeId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\MessageResponse
+     */
+    public function deleteAuthorizationDetailsType($orgId, $typeId, string $contentType = self::contentTypes['deleteAuthorizationDetailsType'][0])
+    {
+        list($response) = $this->deleteAuthorizationDetailsTypeWithHttpInfo($orgId, $typeId, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation deleteAuthorizationDetailsTypeWithHttpInfo
+     *
+     * Delete an authorization details type
+     *
+     * @param  string $orgId (required)
+     * @param  string $typeId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\MessageResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function deleteAuthorizationDetailsTypeWithHttpInfo($orgId, $typeId, string $contentType = self::contentTypes['deleteAuthorizationDetailsType'][0])
+    {
+        $request = $this->deleteAuthorizationDetailsTypeRequest($orgId, $typeId, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\MessageResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\MessageResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\MessageResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation deleteAuthorizationDetailsTypeAsync
+     *
+     * Delete an authorization details type
+     *
+     * @param  string $orgId (required)
+     * @param  string $typeId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function deleteAuthorizationDetailsTypeAsync($orgId, $typeId, string $contentType = self::contentTypes['deleteAuthorizationDetailsType'][0])
+    {
+        return $this->deleteAuthorizationDetailsTypeAsyncWithHttpInfo($orgId, $typeId, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation deleteAuthorizationDetailsTypeAsyncWithHttpInfo
+     *
+     * Delete an authorization details type
+     *
+     * @param  string $orgId (required)
+     * @param  string $typeId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function deleteAuthorizationDetailsTypeAsyncWithHttpInfo($orgId, $typeId, string $contentType = self::contentTypes['deleteAuthorizationDetailsType'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\MessageResponse';
+        $request = $this->deleteAuthorizationDetailsTypeRequest($orgId, $typeId, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'deleteAuthorizationDetailsType'
+     *
+     * @param  string $orgId (required)
+     * @param  string $typeId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function deleteAuthorizationDetailsTypeRequest($orgId, $typeId, string $contentType = self::contentTypes['deleteAuthorizationDetailsType'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling deleteAuthorizationDetailsType'
+            );
+        }
+
+        // verify the required parameter 'typeId' is set
+        if ($typeId === null || (is_array($typeId) && count($typeId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $typeId when calling deleteAuthorizationDetailsType'
+            );
+        }
+        if (!preg_match("/[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]/", $typeId)) {
+            throw new \InvalidArgumentException("invalid value for \"typeId\" when calling AdminOAuthClientsApi.deleteAuthorizationDetailsType, must conform to the pattern /[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]/.");
+        }
+        
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($typeId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'typeId' . '}',
+                ObjectSerializer::toPathValue($typeId),
                 $resourcePath
             );
         }
@@ -1031,7 +1661,7 @@ class AdminOAuthClientsApi
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
-            'POST',
+            'DELETE',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -1930,6 +2560,306 @@ class AdminOAuthClientsApi
     }
 
     /**
+     * Operation getAuthorizationDetailsType
+     *
+     * Get an authorization details type
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $typeId typeId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\GetAuthorizationDetailsTypeResponse
+     */
+    public function getAuthorizationDetailsType($orgId, $typeId, string $contentType = self::contentTypes['getAuthorizationDetailsType'][0])
+    {
+        list($response) = $this->getAuthorizationDetailsTypeWithHttpInfo($orgId, $typeId, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getAuthorizationDetailsTypeWithHttpInfo
+     *
+     * Get an authorization details type
+     *
+     * @param  string $orgId (required)
+     * @param  string $typeId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\GetAuthorizationDetailsTypeResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getAuthorizationDetailsTypeWithHttpInfo($orgId, $typeId, string $contentType = self::contentTypes['getAuthorizationDetailsType'][0])
+    {
+        $request = $this->getAuthorizationDetailsTypeRequest($orgId, $typeId, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\GetAuthorizationDetailsTypeResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\GetAuthorizationDetailsTypeResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\GetAuthorizationDetailsTypeResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getAuthorizationDetailsTypeAsync
+     *
+     * Get an authorization details type
+     *
+     * @param  string $orgId (required)
+     * @param  string $typeId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getAuthorizationDetailsTypeAsync($orgId, $typeId, string $contentType = self::contentTypes['getAuthorizationDetailsType'][0])
+    {
+        return $this->getAuthorizationDetailsTypeAsyncWithHttpInfo($orgId, $typeId, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getAuthorizationDetailsTypeAsyncWithHttpInfo
+     *
+     * Get an authorization details type
+     *
+     * @param  string $orgId (required)
+     * @param  string $typeId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getAuthorizationDetailsTypeAsyncWithHttpInfo($orgId, $typeId, string $contentType = self::contentTypes['getAuthorizationDetailsType'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\GetAuthorizationDetailsTypeResponse';
+        $request = $this->getAuthorizationDetailsTypeRequest($orgId, $typeId, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getAuthorizationDetailsType'
+     *
+     * @param  string $orgId (required)
+     * @param  string $typeId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getAuthorizationDetailsTypeRequest($orgId, $typeId, string $contentType = self::contentTypes['getAuthorizationDetailsType'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling getAuthorizationDetailsType'
+            );
+        }
+
+        // verify the required parameter 'typeId' is set
+        if ($typeId === null || (is_array($typeId) && count($typeId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $typeId when calling getAuthorizationDetailsType'
+            );
+        }
+        if (!preg_match("/[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]/", $typeId)) {
+            throw new \InvalidArgumentException("invalid value for \"typeId\" when calling AdminOAuthClientsApi.getAuthorizationDetailsType, must conform to the pattern /[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]/.");
+        }
+        
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($typeId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'typeId' . '}',
+                ObjectSerializer::toPathValue($typeId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getClient
      *
      * Get an OAuth client
@@ -2159,6 +3089,283 @@ class AdminOAuthClientsApi
             $resourcePath = str_replace(
                 '{' . 'clientId' . '}',
                 ObjectSerializer::toPathValue($clientId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listAuthorizationDetailsTypes
+     *
+     * List the organization&#39;s authorization details types
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuthorizationDetailsTypes'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponse
+     */
+    public function listAuthorizationDetailsTypes($orgId, string $contentType = self::contentTypes['listAuthorizationDetailsTypes'][0])
+    {
+        list($response) = $this->listAuthorizationDetailsTypesWithHttpInfo($orgId, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listAuthorizationDetailsTypesWithHttpInfo
+     *
+     * List the organization&#39;s authorization details types
+     *
+     * @param  string $orgId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuthorizationDetailsTypes'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listAuthorizationDetailsTypesWithHttpInfo($orgId, string $contentType = self::contentTypes['listAuthorizationDetailsTypes'][0])
+    {
+        $request = $this->listAuthorizationDetailsTypesRequest($orgId, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listAuthorizationDetailsTypesAsync
+     *
+     * List the organization&#39;s authorization details types
+     *
+     * @param  string $orgId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuthorizationDetailsTypes'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listAuthorizationDetailsTypesAsync($orgId, string $contentType = self::contentTypes['listAuthorizationDetailsTypes'][0])
+    {
+        return $this->listAuthorizationDetailsTypesAsyncWithHttpInfo($orgId, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listAuthorizationDetailsTypesAsyncWithHttpInfo
+     *
+     * List the organization&#39;s authorization details types
+     *
+     * @param  string $orgId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuthorizationDetailsTypes'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listAuthorizationDetailsTypesAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['listAuthorizationDetailsTypes'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponse';
+        $request = $this->listAuthorizationDetailsTypesRequest($orgId, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listAuthorizationDetailsTypes'
+     *
+     * @param  string $orgId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listAuthorizationDetailsTypes'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listAuthorizationDetailsTypesRequest($orgId, string $contentType = self::contentTypes['listAuthorizationDetailsTypes'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling listAuthorizationDetailsTypes'
+            );
+        }
+
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/authorization-details-types';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
                 $resourcePath
             );
         }
@@ -3117,15 +4324,16 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId orgId (required)
      * @param  string $clientId clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchClient'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\UpdateClientResponse
      */
-    public function patchClient($orgId, $clientId, string $contentType = self::contentTypes['patchClient'][0])
+    public function patchClient($orgId, $clientId, $oAuthClientWrite, string $contentType = self::contentTypes['patchClient'][0])
     {
-        list($response) = $this->patchClientWithHttpInfo($orgId, $clientId, $contentType);
+        list($response) = $this->patchClientWithHttpInfo($orgId, $clientId, $oAuthClientWrite, $contentType);
         return $response;
     }
 
@@ -3136,15 +4344,16 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId (required)
      * @param  string $clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchClient'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\UpdateClientResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function patchClientWithHttpInfo($orgId, $clientId, string $contentType = self::contentTypes['patchClient'][0])
+    public function patchClientWithHttpInfo($orgId, $clientId, $oAuthClientWrite, string $contentType = self::contentTypes['patchClient'][0])
     {
-        $request = $this->patchClientRequest($orgId, $clientId, $contentType);
+        $request = $this->patchClientRequest($orgId, $clientId, $oAuthClientWrite, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3222,14 +4431,15 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId (required)
      * @param  string $clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchClient'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function patchClientAsync($orgId, $clientId, string $contentType = self::contentTypes['patchClient'][0])
+    public function patchClientAsync($orgId, $clientId, $oAuthClientWrite, string $contentType = self::contentTypes['patchClient'][0])
     {
-        return $this->patchClientAsyncWithHttpInfo($orgId, $clientId, $contentType)
+        return $this->patchClientAsyncWithHttpInfo($orgId, $clientId, $oAuthClientWrite, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3244,15 +4454,16 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId (required)
      * @param  string $clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchClient'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function patchClientAsyncWithHttpInfo($orgId, $clientId, string $contentType = self::contentTypes['patchClient'][0])
+    public function patchClientAsyncWithHttpInfo($orgId, $clientId, $oAuthClientWrite, string $contentType = self::contentTypes['patchClient'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\UpdateClientResponse';
-        $request = $this->patchClientRequest($orgId, $clientId, $contentType);
+        $request = $this->patchClientRequest($orgId, $clientId, $oAuthClientWrite, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3295,12 +4506,13 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId (required)
      * @param  string $clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchClient'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function patchClientRequest($orgId, $clientId, string $contentType = self::contentTypes['patchClient'][0])
+    public function patchClientRequest($orgId, $clientId, $oAuthClientWrite, string $contentType = self::contentTypes['patchClient'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -3314,6 +4526,13 @@ class AdminOAuthClientsApi
         if ($clientId === null || (is_array($clientId) && count($clientId) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $clientId when calling patchClient'
+            );
+        }
+
+        // verify the required parameter 'oAuthClientWrite' is set
+        if ($oAuthClientWrite === null || (is_array($oAuthClientWrite) && count($oAuthClientWrite) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $oAuthClientWrite when calling patchClient'
             );
         }
 
@@ -3352,7 +4571,14 @@ class AdminOAuthClientsApi
         );
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($oAuthClientWrite)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($oAuthClientWrite));
+            } else {
+                $httpBody = $oAuthClientWrite;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4021,15 +5247,16 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId orgId (required)
      * @param  string $clientId clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\SetClientScopesRequest $setClientScopesRequest setClientScopesRequest (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setClientScopes'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return |\LumoAuth\ApiClient\Model\SetClientScopesResponse
      */
-    public function setClientScopes($orgId, $clientId, string $contentType = self::contentTypes['setClientScopes'][0])
+    public function setClientScopes($orgId, $clientId, $setClientScopesRequest, string $contentType = self::contentTypes['setClientScopes'][0])
     {
-        list($response) = $this->setClientScopesWithHttpInfo($orgId, $clientId, $contentType);
+        list($response) = $this->setClientScopesWithHttpInfo($orgId, $clientId, $setClientScopesRequest, $contentType);
         return $response;
     }
 
@@ -4040,15 +5267,16 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId (required)
      * @param  string $clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\SetClientScopesRequest $setClientScopesRequest (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setClientScopes'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of |\LumoAuth\ApiClient\Model\SetClientScopesResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function setClientScopesWithHttpInfo($orgId, $clientId, string $contentType = self::contentTypes['setClientScopes'][0])
+    public function setClientScopesWithHttpInfo($orgId, $clientId, $setClientScopesRequest, string $contentType = self::contentTypes['setClientScopes'][0])
     {
-        $request = $this->setClientScopesRequest($orgId, $clientId, $contentType);
+        $request = $this->setClientScopesRequest($orgId, $clientId, $setClientScopesRequest, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4126,14 +5354,15 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId (required)
      * @param  string $clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\SetClientScopesRequest $setClientScopesRequest (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setClientScopes'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setClientScopesAsync($orgId, $clientId, string $contentType = self::contentTypes['setClientScopes'][0])
+    public function setClientScopesAsync($orgId, $clientId, $setClientScopesRequest, string $contentType = self::contentTypes['setClientScopes'][0])
     {
-        return $this->setClientScopesAsyncWithHttpInfo($orgId, $clientId, $contentType)
+        return $this->setClientScopesAsyncWithHttpInfo($orgId, $clientId, $setClientScopesRequest, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4148,15 +5377,16 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId (required)
      * @param  string $clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\SetClientScopesRequest $setClientScopesRequest (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setClientScopes'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function setClientScopesAsyncWithHttpInfo($orgId, $clientId, string $contentType = self::contentTypes['setClientScopes'][0])
+    public function setClientScopesAsyncWithHttpInfo($orgId, $clientId, $setClientScopesRequest, string $contentType = self::contentTypes['setClientScopes'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\SetClientScopesResponse';
-        $request = $this->setClientScopesRequest($orgId, $clientId, $contentType);
+        $request = $this->setClientScopesRequest($orgId, $clientId, $setClientScopesRequest, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4199,12 +5429,13 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId (required)
      * @param  string $clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\SetClientScopesRequest $setClientScopesRequest (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setClientScopes'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function setClientScopesRequest($orgId, $clientId, string $contentType = self::contentTypes['setClientScopes'][0])
+    public function setClientScopesRequest($orgId, $clientId, $setClientScopesRequest, string $contentType = self::contentTypes['setClientScopes'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -4218,6 +5449,13 @@ class AdminOAuthClientsApi
         if ($clientId === null || (is_array($clientId) && count($clientId) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $clientId when calling setClientScopes'
+            );
+        }
+
+        // verify the required parameter 'setClientScopesRequest' is set
+        if ($setClientScopesRequest === null || (is_array($setClientScopesRequest) && count($setClientScopesRequest) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $setClientScopesRequest when calling setClientScopes'
             );
         }
 
@@ -4256,7 +5494,14 @@ class AdminOAuthClientsApi
         );
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($setClientScopesRequest)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($setClientScopesRequest));
+            } else {
+                $httpBody = $setClientScopesRequest;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4312,21 +5557,341 @@ class AdminOAuthClientsApi
     }
 
     /**
+     * Operation updateAuthorizationDetailsType
+     *
+     * Update an authorization details type (only the fields that are sent change; type cannot change)
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $typeId typeId (required)
+     * @param  \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite $authorizationDetailsTypeWrite authorizationDetailsTypeWrite (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse
+     */
+    public function updateAuthorizationDetailsType($orgId, $typeId, $authorizationDetailsTypeWrite, string $contentType = self::contentTypes['updateAuthorizationDetailsType'][0])
+    {
+        list($response) = $this->updateAuthorizationDetailsTypeWithHttpInfo($orgId, $typeId, $authorizationDetailsTypeWrite, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateAuthorizationDetailsTypeWithHttpInfo
+     *
+     * Update an authorization details type (only the fields that are sent change; type cannot change)
+     *
+     * @param  string $orgId (required)
+     * @param  string $typeId (required)
+     * @param  \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite $authorizationDetailsTypeWrite (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateAuthorizationDetailsTypeWithHttpInfo($orgId, $typeId, $authorizationDetailsTypeWrite, string $contentType = self::contentTypes['updateAuthorizationDetailsType'][0])
+    {
+        $request = $this->updateAuthorizationDetailsTypeRequest($orgId, $typeId, $authorizationDetailsTypeWrite, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateAuthorizationDetailsTypeAsync
+     *
+     * Update an authorization details type (only the fields that are sent change; type cannot change)
+     *
+     * @param  string $orgId (required)
+     * @param  string $typeId (required)
+     * @param  \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite $authorizationDetailsTypeWrite (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAuthorizationDetailsTypeAsync($orgId, $typeId, $authorizationDetailsTypeWrite, string $contentType = self::contentTypes['updateAuthorizationDetailsType'][0])
+    {
+        return $this->updateAuthorizationDetailsTypeAsyncWithHttpInfo($orgId, $typeId, $authorizationDetailsTypeWrite, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateAuthorizationDetailsTypeAsyncWithHttpInfo
+     *
+     * Update an authorization details type (only the fields that are sent change; type cannot change)
+     *
+     * @param  string $orgId (required)
+     * @param  string $typeId (required)
+     * @param  \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite $authorizationDetailsTypeWrite (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAuthorizationDetailsTypeAsyncWithHttpInfo($orgId, $typeId, $authorizationDetailsTypeWrite, string $contentType = self::contentTypes['updateAuthorizationDetailsType'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse';
+        $request = $this->updateAuthorizationDetailsTypeRequest($orgId, $typeId, $authorizationDetailsTypeWrite, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateAuthorizationDetailsType'
+     *
+     * @param  string $orgId (required)
+     * @param  string $typeId (required)
+     * @param  \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite $authorizationDetailsTypeWrite (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateAuthorizationDetailsType'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateAuthorizationDetailsTypeRequest($orgId, $typeId, $authorizationDetailsTypeWrite, string $contentType = self::contentTypes['updateAuthorizationDetailsType'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling updateAuthorizationDetailsType'
+            );
+        }
+
+        // verify the required parameter 'typeId' is set
+        if ($typeId === null || (is_array($typeId) && count($typeId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $typeId when calling updateAuthorizationDetailsType'
+            );
+        }
+        if (!preg_match("/[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]/", $typeId)) {
+            throw new \InvalidArgumentException("invalid value for \"typeId\" when calling AdminOAuthClientsApi.updateAuthorizationDetailsType, must conform to the pattern /[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]/.");
+        }
+        
+        // verify the required parameter 'authorizationDetailsTypeWrite' is set
+        if ($authorizationDetailsTypeWrite === null || (is_array($authorizationDetailsTypeWrite) && count($authorizationDetailsTypeWrite) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $authorizationDetailsTypeWrite when calling updateAuthorizationDetailsType'
+            );
+        }
+
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($typeId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'typeId' . '}',
+                ObjectSerializer::toPathValue($typeId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($authorizationDetailsTypeWrite)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($authorizationDetailsTypeWrite));
+            } else {
+                $httpBody = $authorizationDetailsTypeWrite;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PATCH',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation updateClient
      *
      * Update an OAuth client (same as PATCH: only the fields that are sent change)
      *
      * @param  string $orgId orgId (required)
      * @param  string $clientId clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateClient'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\UpdateClientResponse
      */
-    public function updateClient($orgId, $clientId, string $contentType = self::contentTypes['updateClient'][0])
+    public function updateClient($orgId, $clientId, $oAuthClientWrite, string $contentType = self::contentTypes['updateClient'][0])
     {
-        list($response) = $this->updateClientWithHttpInfo($orgId, $clientId, $contentType);
+        list($response) = $this->updateClientWithHttpInfo($orgId, $clientId, $oAuthClientWrite, $contentType);
         return $response;
     }
 
@@ -4337,15 +5902,16 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId (required)
      * @param  string $clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateClient'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\UpdateClientResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateClientWithHttpInfo($orgId, $clientId, string $contentType = self::contentTypes['updateClient'][0])
+    public function updateClientWithHttpInfo($orgId, $clientId, $oAuthClientWrite, string $contentType = self::contentTypes['updateClient'][0])
     {
-        $request = $this->updateClientRequest($orgId, $clientId, $contentType);
+        $request = $this->updateClientRequest($orgId, $clientId, $oAuthClientWrite, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4423,14 +5989,15 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId (required)
      * @param  string $clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateClient'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateClientAsync($orgId, $clientId, string $contentType = self::contentTypes['updateClient'][0])
+    public function updateClientAsync($orgId, $clientId, $oAuthClientWrite, string $contentType = self::contentTypes['updateClient'][0])
     {
-        return $this->updateClientAsyncWithHttpInfo($orgId, $clientId, $contentType)
+        return $this->updateClientAsyncWithHttpInfo($orgId, $clientId, $oAuthClientWrite, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4445,15 +6012,16 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId (required)
      * @param  string $clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateClient'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateClientAsyncWithHttpInfo($orgId, $clientId, string $contentType = self::contentTypes['updateClient'][0])
+    public function updateClientAsyncWithHttpInfo($orgId, $clientId, $oAuthClientWrite, string $contentType = self::contentTypes['updateClient'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\UpdateClientResponse';
-        $request = $this->updateClientRequest($orgId, $clientId, $contentType);
+        $request = $this->updateClientRequest($orgId, $clientId, $oAuthClientWrite, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4496,12 +6064,13 @@ class AdminOAuthClientsApi
      *
      * @param  string $orgId (required)
      * @param  string $clientId (required)
+     * @param  \LumoAuth\ApiClient\Model\OAuthClientWrite $oAuthClientWrite (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateClient'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateClientRequest($orgId, $clientId, string $contentType = self::contentTypes['updateClient'][0])
+    public function updateClientRequest($orgId, $clientId, $oAuthClientWrite, string $contentType = self::contentTypes['updateClient'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -4515,6 +6084,13 @@ class AdminOAuthClientsApi
         if ($clientId === null || (is_array($clientId) && count($clientId) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $clientId when calling updateClient'
+            );
+        }
+
+        // verify the required parameter 'oAuthClientWrite' is set
+        if ($oAuthClientWrite === null || (is_array($oAuthClientWrite) && count($oAuthClientWrite) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $oAuthClientWrite when calling updateClient'
             );
         }
 
@@ -4553,7 +6129,14 @@ class AdminOAuthClientsApi
         );
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($oAuthClientWrite)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($oAuthClientWrite));
+            } else {
+                $httpBody = $oAuthClientWrite;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

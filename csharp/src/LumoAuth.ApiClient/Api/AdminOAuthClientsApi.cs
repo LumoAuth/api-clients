@@ -1,7 +1,7 @@
 /*
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -75,12 +75,33 @@ namespace LumoAuth.ApiClient.Api
         /// <returns>ApiResponse of AdminClientsGetBrandingResponse</returns>
         ApiResponse<AdminClientsGetBrandingResponse> AdminClientsGetBrandingWithHttpInfo(string orgId, string clientId);
         /// <summary>
+        /// Create an authorization details type
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <returns>CreateAuthorizationDetailsTypeResponse</returns>
+        CreateAuthorizationDetailsTypeResponse CreateAuthorizationDetailsType(string orgId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite);
+
+        /// <summary>
+        /// Create an authorization details type
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <returns>ApiResponse of CreateAuthorizationDetailsTypeResponse</returns>
+        ApiResponse<CreateAuthorizationDetailsTypeResponse> CreateAuthorizationDetailsTypeWithHttpInfo(string orgId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite);
+        /// <summary>
         /// Create an OAuth client
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <returns>CreateClientResponse</returns>
-        CreateClientResponse CreateClient(string orgId);
+        CreateClientResponse CreateClient(string orgId, OAuthClientWrite oAuthClientWrite);
 
         /// <summary>
         /// Create an OAuth client
@@ -90,8 +111,32 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <returns>ApiResponse of CreateClientResponse</returns>
-        ApiResponse<CreateClientResponse> CreateClientWithHttpInfo(string orgId);
+        ApiResponse<CreateClientResponse> CreateClientWithHttpInfo(string orgId, OAuthClientWrite oAuthClientWrite);
+        /// <summary>
+        /// Delete an authorization details type
+        /// </summary>
+        /// <remarks>
+        /// Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <returns>MessageResponse</returns>
+        MessageResponse DeleteAuthorizationDetailsType(string orgId, string typeId);
+
+        /// <summary>
+        /// Delete an authorization details type
+        /// </summary>
+        /// <remarks>
+        /// Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <returns>ApiResponse of MessageResponse</returns>
+        ApiResponse<MessageResponse> DeleteAuthorizationDetailsTypeWithHttpInfo(string orgId, string typeId);
         /// <summary>
         /// Delete an OAuth client
         /// </summary>
@@ -159,6 +204,26 @@ namespace LumoAuth.ApiClient.Api
         /// <returns>ApiResponse of UpdateClientResponse</returns>
         ApiResponse<UpdateClientResponse> EnableClientWithHttpInfo(string orgId, string clientId);
         /// <summary>
+        /// Get an authorization details type
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <returns>GetAuthorizationDetailsTypeResponse</returns>
+        GetAuthorizationDetailsTypeResponse GetAuthorizationDetailsType(string orgId, string typeId);
+
+        /// <summary>
+        /// Get an authorization details type
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <returns>ApiResponse of GetAuthorizationDetailsTypeResponse</returns>
+        ApiResponse<GetAuthorizationDetailsTypeResponse> GetAuthorizationDetailsTypeWithHttpInfo(string orgId, string typeId);
+        /// <summary>
         /// Get an OAuth client
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
@@ -178,6 +243,27 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="clientId"></param>
         /// <returns>ApiResponse of GetClientResponse</returns>
         ApiResponse<GetClientResponse> GetClientWithHttpInfo(string orgId, string clientId);
+        /// <summary>
+        /// List the organization&#39;s authorization details types
+        /// </summary>
+        /// <remarks>
+        /// The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <returns>ListAuthorizationDetailsTypesResponse</returns>
+        ListAuthorizationDetailsTypesResponse ListAuthorizationDetailsTypes(string orgId);
+
+        /// <summary>
+        /// List the organization&#39;s authorization details types
+        /// </summary>
+        /// <remarks>
+        /// The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <returns>ApiResponse of ListAuthorizationDetailsTypesResponse</returns>
+        ApiResponse<ListAuthorizationDetailsTypesResponse> ListAuthorizationDetailsTypesWithHttpInfo(string orgId);
         /// <summary>
         /// List the scopes granted to an OAuth client
         /// </summary>
@@ -250,8 +336,9 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <returns>UpdateClientResponse</returns>
-        UpdateClientResponse PatchClient(string orgId, string clientId);
+        UpdateClientResponse PatchClient(string orgId, string clientId, OAuthClientWrite oAuthClientWrite);
 
         /// <summary>
         /// Update an OAuth client
@@ -262,8 +349,9 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <returns>ApiResponse of UpdateClientResponse</returns>
-        ApiResponse<UpdateClientResponse> PatchClientWithHttpInfo(string orgId, string clientId);
+        ApiResponse<UpdateClientResponse> PatchClientWithHttpInfo(string orgId, string clientId, OAuthClientWrite oAuthClientWrite);
         /// <summary>
         /// Replace an OAuth client&#39;s login and/or consent page branding
         /// </summary>
@@ -321,8 +409,9 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="setClientScopesRequest"></param>
         /// <returns>SetClientScopesResponse</returns>
-        SetClientScopesResponse SetClientScopes(string orgId, string clientId);
+        SetClientScopesResponse SetClientScopes(string orgId, string clientId, SetClientScopesRequest setClientScopesRequest);
 
         /// <summary>
         /// Replace the scopes granted to an OAuth client
@@ -333,8 +422,31 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="setClientScopesRequest"></param>
         /// <returns>ApiResponse of SetClientScopesResponse</returns>
-        ApiResponse<SetClientScopesResponse> SetClientScopesWithHttpInfo(string orgId, string clientId);
+        ApiResponse<SetClientScopesResponse> SetClientScopesWithHttpInfo(string orgId, string clientId, SetClientScopesRequest setClientScopesRequest);
+        /// <summary>
+        /// Update an authorization details type (only the fields that are sent change; type cannot change)
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <returns>CreateAuthorizationDetailsTypeResponse</returns>
+        CreateAuthorizationDetailsTypeResponse UpdateAuthorizationDetailsType(string orgId, string typeId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite);
+
+        /// <summary>
+        /// Update an authorization details type (only the fields that are sent change; type cannot change)
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <returns>ApiResponse of CreateAuthorizationDetailsTypeResponse</returns>
+        ApiResponse<CreateAuthorizationDetailsTypeResponse> UpdateAuthorizationDetailsTypeWithHttpInfo(string orgId, string typeId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite);
         /// <summary>
         /// Update an OAuth client (same as PATCH: only the fields that are sent change)
         /// </summary>
@@ -344,8 +456,9 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <returns>UpdateClientResponse</returns>
-        UpdateClientResponse UpdateClient(string orgId, string clientId);
+        UpdateClientResponse UpdateClient(string orgId, string clientId, OAuthClientWrite oAuthClientWrite);
 
         /// <summary>
         /// Update an OAuth client (same as PATCH: only the fields that are sent change)
@@ -356,8 +469,9 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <returns>ApiResponse of UpdateClientResponse</returns>
-        ApiResponse<UpdateClientResponse> UpdateClientWithHttpInfo(string orgId, string clientId);
+        ApiResponse<UpdateClientResponse> UpdateClientWithHttpInfo(string orgId, string clientId, OAuthClientWrite oAuthClientWrite);
         #endregion Synchronous Operations
     }
 
@@ -418,6 +532,31 @@ namespace LumoAuth.ApiClient.Api
         /// <returns>Task of ApiResponse (AdminClientsGetBrandingResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<AdminClientsGetBrandingResponse>> AdminClientsGetBrandingWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Create an authorization details type
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of CreateAuthorizationDetailsTypeResponse</returns>
+        System.Threading.Tasks.Task<CreateAuthorizationDetailsTypeResponse> CreateAuthorizationDetailsTypeAsync(string orgId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create an authorization details type
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (CreateAuthorizationDetailsTypeResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<CreateAuthorizationDetailsTypeResponse>> CreateAuthorizationDetailsTypeWithHttpInfoAsync(string orgId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Create an OAuth client
         /// </summary>
         /// <remarks>
@@ -425,9 +564,10 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CreateClientResponse</returns>
-        System.Threading.Tasks.Task<CreateClientResponse> CreateClientAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<CreateClientResponse> CreateClientAsync(string orgId, OAuthClientWrite oAuthClientWrite, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create an OAuth client
@@ -437,9 +577,35 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CreateClientResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CreateClientResponse>> CreateClientWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<CreateClientResponse>> CreateClientWithHttpInfoAsync(string orgId, OAuthClientWrite oAuthClientWrite, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Delete an authorization details type
+        /// </summary>
+        /// <remarks>
+        /// Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MessageResponse</returns>
+        System.Threading.Tasks.Task<MessageResponse> DeleteAuthorizationDetailsTypeAsync(string orgId, string typeId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete an authorization details type
+        /// </summary>
+        /// <remarks>
+        /// Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MessageResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<MessageResponse>> DeleteAuthorizationDetailsTypeWithHttpInfoAsync(string orgId, string typeId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete an OAuth client
         /// </summary>
@@ -516,6 +682,31 @@ namespace LumoAuth.ApiClient.Api
         /// <returns>Task of ApiResponse (UpdateClientResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<UpdateClientResponse>> EnableClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Get an authorization details type
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetAuthorizationDetailsTypeResponse</returns>
+        System.Threading.Tasks.Task<GetAuthorizationDetailsTypeResponse> GetAuthorizationDetailsTypeAsync(string orgId, string typeId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get an authorization details type
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetAuthorizationDetailsTypeResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GetAuthorizationDetailsTypeResponse>> GetAuthorizationDetailsTypeWithHttpInfoAsync(string orgId, string typeId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Get an OAuth client
         /// </summary>
         /// <remarks>
@@ -540,6 +731,29 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (GetClientResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<GetClientResponse>> GetClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List the organization&#39;s authorization details types
+        /// </summary>
+        /// <remarks>
+        /// The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListAuthorizationDetailsTypesResponse</returns>
+        System.Threading.Tasks.Task<ListAuthorizationDetailsTypesResponse> ListAuthorizationDetailsTypesAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List the organization&#39;s authorization details types
+        /// </summary>
+        /// <remarks>
+        /// The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListAuthorizationDetailsTypesResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ListAuthorizationDetailsTypesResponse>> ListAuthorizationDetailsTypesWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List the scopes granted to an OAuth client
         /// </summary>
@@ -624,9 +838,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of UpdateClientResponse</returns>
-        System.Threading.Tasks.Task<UpdateClientResponse> PatchClientAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<UpdateClientResponse> PatchClientAsync(string orgId, string clientId, OAuthClientWrite oAuthClientWrite, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update an OAuth client
@@ -637,9 +852,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (UpdateClientResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UpdateClientResponse>> PatchClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<UpdateClientResponse>> PatchClientWithHttpInfoAsync(string orgId, string clientId, OAuthClientWrite oAuthClientWrite, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Replace an OAuth client&#39;s login and/or consent page branding
         /// </summary>
@@ -701,9 +917,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="setClientScopesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SetClientScopesResponse</returns>
-        System.Threading.Tasks.Task<SetClientScopesResponse> SetClientScopesAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<SetClientScopesResponse> SetClientScopesAsync(string orgId, string clientId, SetClientScopesRequest setClientScopesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Replace the scopes granted to an OAuth client
@@ -714,9 +931,37 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="setClientScopesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SetClientScopesResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<SetClientScopesResponse>> SetClientScopesWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<SetClientScopesResponse>> SetClientScopesWithHttpInfoAsync(string orgId, string clientId, SetClientScopesRequest setClientScopesRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Update an authorization details type (only the fields that are sent change; type cannot change)
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of CreateAuthorizationDetailsTypeResponse</returns>
+        System.Threading.Tasks.Task<CreateAuthorizationDetailsTypeResponse> UpdateAuthorizationDetailsTypeAsync(string orgId, string typeId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Update an authorization details type (only the fields that are sent change; type cannot change)
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (CreateAuthorizationDetailsTypeResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<CreateAuthorizationDetailsTypeResponse>> UpdateAuthorizationDetailsTypeWithHttpInfoAsync(string orgId, string typeId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update an OAuth client (same as PATCH: only the fields that are sent change)
         /// </summary>
@@ -726,9 +971,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of UpdateClientResponse</returns>
-        System.Threading.Tasks.Task<UpdateClientResponse> UpdateClientAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<UpdateClientResponse> UpdateClientAsync(string orgId, string clientId, OAuthClientWrite oAuthClientWrite, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update an OAuth client (same as PATCH: only the fields that are sent change)
@@ -739,9 +985,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (UpdateClientResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UpdateClientResponse>> UpdateClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<UpdateClientResponse>> UpdateClientWithHttpInfoAsync(string orgId, string clientId, OAuthClientWrite oAuthClientWrite, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -1260,32 +1507,39 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Create an OAuth client 
+        /// Create an authorization details type 
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
-        /// <returns>CreateClientResponse</returns>
-        public CreateClientResponse CreateClient(string orgId)
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <returns>CreateAuthorizationDetailsTypeResponse</returns>
+        public CreateAuthorizationDetailsTypeResponse CreateAuthorizationDetailsType(string orgId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<CreateClientResponse> localVarResponse = CreateClientWithHttpInfo(orgId);
+            LumoAuth.ApiClient.Client.ApiResponse<CreateAuthorizationDetailsTypeResponse> localVarResponse = CreateAuthorizationDetailsTypeWithHttpInfo(orgId, authorizationDetailsTypeWrite);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create an OAuth client 
+        /// Create an authorization details type 
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
-        /// <returns>ApiResponse of CreateClientResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<CreateClientResponse> CreateClientWithHttpInfo(string orgId)
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <returns>ApiResponse of CreateAuthorizationDetailsTypeResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<CreateAuthorizationDetailsTypeResponse> CreateAuthorizationDetailsTypeWithHttpInfo(string orgId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
-                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminOAuthClientsApi->CreateClient");
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminOAuthClientsApi->CreateAuthorizationDetailsType");
+
+            // verify the required parameter 'authorizationDetailsTypeWrite' is set
+            if (authorizationDetailsTypeWrite == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'authorizationDetailsTypeWrite' when calling AdminOAuthClientsApi->CreateAuthorizationDetailsType");
 
             LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -1300,6 +1554,160 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.Data = authorizationDetailsTypeWrite;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<CreateAuthorizationDetailsTypeResponse>("/orgs/{orgId}/api/v1/admin/authorization-details-types", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateAuthorizationDetailsType", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create an authorization details type 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of CreateAuthorizationDetailsTypeResponse</returns>
+        public async System.Threading.Tasks.Task<CreateAuthorizationDetailsTypeResponse> CreateAuthorizationDetailsTypeAsync(string orgId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<CreateAuthorizationDetailsTypeResponse> localVarResponse = await CreateAuthorizationDetailsTypeWithHttpInfoAsync(orgId, authorizationDetailsTypeWrite, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create an authorization details type 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (CreateAuthorizationDetailsTypeResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<CreateAuthorizationDetailsTypeResponse>> CreateAuthorizationDetailsTypeWithHttpInfoAsync(string orgId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminOAuthClientsApi->CreateAuthorizationDetailsType");
+
+            // verify the required parameter 'authorizationDetailsTypeWrite' is set
+            if (authorizationDetailsTypeWrite == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'authorizationDetailsTypeWrite' when calling AdminOAuthClientsApi->CreateAuthorizationDetailsType");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.Data = authorizationDetailsTypeWrite;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CreateAuthorizationDetailsTypeResponse>("/orgs/{orgId}/api/v1/admin/authorization-details-types", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateAuthorizationDetailsType", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create an OAuth client 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="oAuthClientWrite"></param>
+        /// <returns>CreateClientResponse</returns>
+        public CreateClientResponse CreateClient(string orgId, OAuthClientWrite oAuthClientWrite)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<CreateClientResponse> localVarResponse = CreateClientWithHttpInfo(orgId, oAuthClientWrite);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create an OAuth client 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="oAuthClientWrite"></param>
+        /// <returns>ApiResponse of CreateClientResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<CreateClientResponse> CreateClientWithHttpInfo(string orgId, OAuthClientWrite oAuthClientWrite)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminOAuthClientsApi->CreateClient");
+
+            // verify the required parameter 'oAuthClientWrite' is set
+            if (oAuthClientWrite == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'oAuthClientWrite' when calling AdminOAuthClientsApi->CreateClient");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.Data = oAuthClientWrite;
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1330,11 +1738,12 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CreateClientResponse</returns>
-        public async System.Threading.Tasks.Task<CreateClientResponse> CreateClientAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<CreateClientResponse> CreateClientAsync(string orgId, OAuthClientWrite oAuthClientWrite, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<CreateClientResponse> localVarResponse = await CreateClientWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<CreateClientResponse> localVarResponse = await CreateClientWithHttpInfoAsync(orgId, oAuthClientWrite, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1343,18 +1752,24 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CreateClientResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<CreateClientResponse>> CreateClientWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<CreateClientResponse>> CreateClientWithHttpInfoAsync(string orgId, OAuthClientWrite oAuthClientWrite, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
                 throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminOAuthClientsApi->CreateClient");
 
+            // verify the required parameter 'oAuthClientWrite' is set
+            if (oAuthClientWrite == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'oAuthClientWrite' when calling AdminOAuthClientsApi->CreateClient");
+
 
             LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -1370,6 +1785,7 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.Data = oAuthClientWrite;
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1390,6 +1806,157 @@ namespace LumoAuth.ApiClient.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CreateClient", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete an authorization details type Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <returns>MessageResponse</returns>
+        public MessageResponse DeleteAuthorizationDetailsType(string orgId, string typeId)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> localVarResponse = DeleteAuthorizationDetailsTypeWithHttpInfo(orgId, typeId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete an authorization details type Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <returns>ApiResponse of MessageResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> DeleteAuthorizationDetailsTypeWithHttpInfo(string orgId, string typeId)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminOAuthClientsApi->DeleteAuthorizationDetailsType");
+
+            // verify the required parameter 'typeId' is set
+            if (typeId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'typeId' when calling AdminOAuthClientsApi->DeleteAuthorizationDetailsType");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("typeId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(typeId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Delete<MessageResponse>("/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteAuthorizationDetailsType", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete an authorization details type Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MessageResponse</returns>
+        public async System.Threading.Tasks.Task<MessageResponse> DeleteAuthorizationDetailsTypeAsync(string orgId, string typeId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> localVarResponse = await DeleteAuthorizationDetailsTypeWithHttpInfoAsync(orgId, typeId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete an authorization details type Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MessageResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<MessageResponse>> DeleteAuthorizationDetailsTypeWithHttpInfoAsync(string orgId, string typeId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminOAuthClientsApi->DeleteAuthorizationDetailsType");
+
+            // verify the required parameter 'typeId' is set
+            if (typeId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'typeId' when calling AdminOAuthClientsApi->DeleteAuthorizationDetailsType");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("typeId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(typeId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.DeleteAsync<MessageResponse>("/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteAuthorizationDetailsType", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -1850,6 +2417,157 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
+        /// Get an authorization details type 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <returns>GetAuthorizationDetailsTypeResponse</returns>
+        public GetAuthorizationDetailsTypeResponse GetAuthorizationDetailsType(string orgId, string typeId)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<GetAuthorizationDetailsTypeResponse> localVarResponse = GetAuthorizationDetailsTypeWithHttpInfo(orgId, typeId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get an authorization details type 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <returns>ApiResponse of GetAuthorizationDetailsTypeResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<GetAuthorizationDetailsTypeResponse> GetAuthorizationDetailsTypeWithHttpInfo(string orgId, string typeId)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminOAuthClientsApi->GetAuthorizationDetailsType");
+
+            // verify the required parameter 'typeId' is set
+            if (typeId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'typeId' when calling AdminOAuthClientsApi->GetAuthorizationDetailsType");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("typeId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(typeId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<GetAuthorizationDetailsTypeResponse>("/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetAuthorizationDetailsType", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get an authorization details type 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetAuthorizationDetailsTypeResponse</returns>
+        public async System.Threading.Tasks.Task<GetAuthorizationDetailsTypeResponse> GetAuthorizationDetailsTypeAsync(string orgId, string typeId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<GetAuthorizationDetailsTypeResponse> localVarResponse = await GetAuthorizationDetailsTypeWithHttpInfoAsync(orgId, typeId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get an authorization details type 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetAuthorizationDetailsTypeResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<GetAuthorizationDetailsTypeResponse>> GetAuthorizationDetailsTypeWithHttpInfoAsync(string orgId, string typeId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminOAuthClientsApi->GetAuthorizationDetailsType");
+
+            // verify the required parameter 'typeId' is set
+            if (typeId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'typeId' when calling AdminOAuthClientsApi->GetAuthorizationDetailsType");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("typeId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(typeId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<GetAuthorizationDetailsTypeResponse>("/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetAuthorizationDetailsType", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Get an OAuth client 
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1994,6 +2712,143 @@ namespace LumoAuth.ApiClient.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetClient", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the organization&#39;s authorization details types The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <returns>ListAuthorizationDetailsTypesResponse</returns>
+        public ListAuthorizationDetailsTypesResponse ListAuthorizationDetailsTypes(string orgId)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<ListAuthorizationDetailsTypesResponse> localVarResponse = ListAuthorizationDetailsTypesWithHttpInfo(orgId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the organization&#39;s authorization details types The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <returns>ApiResponse of ListAuthorizationDetailsTypesResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<ListAuthorizationDetailsTypesResponse> ListAuthorizationDetailsTypesWithHttpInfo(string orgId)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminOAuthClientsApi->ListAuthorizationDetailsTypes");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ListAuthorizationDetailsTypesResponse>("/orgs/{orgId}/api/v1/admin/authorization-details-types", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListAuthorizationDetailsTypes", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the organization&#39;s authorization details types The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListAuthorizationDetailsTypesResponse</returns>
+        public async System.Threading.Tasks.Task<ListAuthorizationDetailsTypesResponse> ListAuthorizationDetailsTypesAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<ListAuthorizationDetailsTypesResponse> localVarResponse = await ListAuthorizationDetailsTypesWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the organization&#39;s authorization details types The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListAuthorizationDetailsTypesResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<ListAuthorizationDetailsTypesResponse>> ListAuthorizationDetailsTypesWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminOAuthClientsApi->ListAuthorizationDetailsTypes");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ListAuthorizationDetailsTypesResponse>("/orgs/{orgId}/api/v1/admin/authorization-details-types", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListAuthorizationDetailsTypes", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -2453,10 +3308,11 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <returns>UpdateClientResponse</returns>
-        public UpdateClientResponse PatchClient(string orgId, string clientId)
+        public UpdateClientResponse PatchClient(string orgId, string clientId, OAuthClientWrite oAuthClientWrite)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> localVarResponse = PatchClientWithHttpInfo(orgId, clientId);
+            LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> localVarResponse = PatchClientWithHttpInfo(orgId, clientId, oAuthClientWrite);
             return localVarResponse.Data;
         }
 
@@ -2466,8 +3322,9 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <returns>ApiResponse of UpdateClientResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> PatchClientWithHttpInfo(string orgId, string clientId)
+        public LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> PatchClientWithHttpInfo(string orgId, string clientId, OAuthClientWrite oAuthClientWrite)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2477,9 +3334,14 @@ namespace LumoAuth.ApiClient.Api
             if (clientId == null)
                 throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'clientId' when calling AdminOAuthClientsApi->PatchClient");
 
+            // verify the required parameter 'oAuthClientWrite' is set
+            if (oAuthClientWrite == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'oAuthClientWrite' when calling AdminOAuthClientsApi->PatchClient");
+
             LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -2495,6 +3357,7 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("clientId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(clientId)); // path parameter
+            localVarRequestOptions.Data = oAuthClientWrite;
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -2526,11 +3389,12 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of UpdateClientResponse</returns>
-        public async System.Threading.Tasks.Task<UpdateClientResponse> PatchClientAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<UpdateClientResponse> PatchClientAsync(string orgId, string clientId, OAuthClientWrite oAuthClientWrite, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> localVarResponse = await PatchClientWithHttpInfoAsync(orgId, clientId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> localVarResponse = await PatchClientWithHttpInfoAsync(orgId, clientId, oAuthClientWrite, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2540,9 +3404,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (UpdateClientResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse>> PatchClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse>> PatchClientWithHttpInfoAsync(string orgId, string clientId, OAuthClientWrite oAuthClientWrite, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2552,10 +3417,15 @@ namespace LumoAuth.ApiClient.Api
             if (clientId == null)
                 throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'clientId' when calling AdminOAuthClientsApi->PatchClient");
 
+            // verify the required parameter 'oAuthClientWrite' is set
+            if (oAuthClientWrite == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'oAuthClientWrite' when calling AdminOAuthClientsApi->PatchClient");
+
 
             LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -2572,6 +3442,7 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("clientId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(clientId)); // path parameter
+            localVarRequestOptions.Data = oAuthClientWrite;
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -2914,10 +3785,11 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="setClientScopesRequest"></param>
         /// <returns>SetClientScopesResponse</returns>
-        public SetClientScopesResponse SetClientScopes(string orgId, string clientId)
+        public SetClientScopesResponse SetClientScopes(string orgId, string clientId, SetClientScopesRequest setClientScopesRequest)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<SetClientScopesResponse> localVarResponse = SetClientScopesWithHttpInfo(orgId, clientId);
+            LumoAuth.ApiClient.Client.ApiResponse<SetClientScopesResponse> localVarResponse = SetClientScopesWithHttpInfo(orgId, clientId, setClientScopesRequest);
             return localVarResponse.Data;
         }
 
@@ -2927,8 +3799,9 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="setClientScopesRequest"></param>
         /// <returns>ApiResponse of SetClientScopesResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<SetClientScopesResponse> SetClientScopesWithHttpInfo(string orgId, string clientId)
+        public LumoAuth.ApiClient.Client.ApiResponse<SetClientScopesResponse> SetClientScopesWithHttpInfo(string orgId, string clientId, SetClientScopesRequest setClientScopesRequest)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2938,9 +3811,14 @@ namespace LumoAuth.ApiClient.Api
             if (clientId == null)
                 throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'clientId' when calling AdminOAuthClientsApi->SetClientScopes");
 
+            // verify the required parameter 'setClientScopesRequest' is set
+            if (setClientScopesRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'setClientScopesRequest' when calling AdminOAuthClientsApi->SetClientScopes");
+
             LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -2956,6 +3834,7 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("clientId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(clientId)); // path parameter
+            localVarRequestOptions.Data = setClientScopesRequest;
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -2987,11 +3866,12 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="setClientScopesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SetClientScopesResponse</returns>
-        public async System.Threading.Tasks.Task<SetClientScopesResponse> SetClientScopesAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<SetClientScopesResponse> SetClientScopesAsync(string orgId, string clientId, SetClientScopesRequest setClientScopesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<SetClientScopesResponse> localVarResponse = await SetClientScopesWithHttpInfoAsync(orgId, clientId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<SetClientScopesResponse> localVarResponse = await SetClientScopesWithHttpInfoAsync(orgId, clientId, setClientScopesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3001,9 +3881,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="setClientScopesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SetClientScopesResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<SetClientScopesResponse>> SetClientScopesWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<SetClientScopesResponse>> SetClientScopesWithHttpInfoAsync(string orgId, string clientId, SetClientScopesRequest setClientScopesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -3013,10 +3894,15 @@ namespace LumoAuth.ApiClient.Api
             if (clientId == null)
                 throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'clientId' when calling AdminOAuthClientsApi->SetClientScopes");
 
+            // verify the required parameter 'setClientScopesRequest' is set
+            if (setClientScopesRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'setClientScopesRequest' when calling AdminOAuthClientsApi->SetClientScopes");
+
 
             LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -3033,6 +3919,7 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("clientId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(clientId)); // path parameter
+            localVarRequestOptions.Data = setClientScopesRequest;
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -3060,15 +3947,183 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
+        /// Update an authorization details type (only the fields that are sent change; type cannot change) 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <returns>CreateAuthorizationDetailsTypeResponse</returns>
+        public CreateAuthorizationDetailsTypeResponse UpdateAuthorizationDetailsType(string orgId, string typeId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<CreateAuthorizationDetailsTypeResponse> localVarResponse = UpdateAuthorizationDetailsTypeWithHttpInfo(orgId, typeId, authorizationDetailsTypeWrite);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update an authorization details type (only the fields that are sent change; type cannot change) 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <returns>ApiResponse of CreateAuthorizationDetailsTypeResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<CreateAuthorizationDetailsTypeResponse> UpdateAuthorizationDetailsTypeWithHttpInfo(string orgId, string typeId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminOAuthClientsApi->UpdateAuthorizationDetailsType");
+
+            // verify the required parameter 'typeId' is set
+            if (typeId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'typeId' when calling AdminOAuthClientsApi->UpdateAuthorizationDetailsType");
+
+            // verify the required parameter 'authorizationDetailsTypeWrite' is set
+            if (authorizationDetailsTypeWrite == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'authorizationDetailsTypeWrite' when calling AdminOAuthClientsApi->UpdateAuthorizationDetailsType");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("typeId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(typeId)); // path parameter
+            localVarRequestOptions.Data = authorizationDetailsTypeWrite;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Patch<CreateAuthorizationDetailsTypeResponse>("/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateAuthorizationDetailsType", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update an authorization details type (only the fields that are sent change; type cannot change) 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of CreateAuthorizationDetailsTypeResponse</returns>
+        public async System.Threading.Tasks.Task<CreateAuthorizationDetailsTypeResponse> UpdateAuthorizationDetailsTypeAsync(string orgId, string typeId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<CreateAuthorizationDetailsTypeResponse> localVarResponse = await UpdateAuthorizationDetailsTypeWithHttpInfoAsync(orgId, typeId, authorizationDetailsTypeWrite, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update an authorization details type (only the fields that are sent change; type cannot change) 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="typeId"></param>
+        /// <param name="authorizationDetailsTypeWrite"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (CreateAuthorizationDetailsTypeResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<CreateAuthorizationDetailsTypeResponse>> UpdateAuthorizationDetailsTypeWithHttpInfoAsync(string orgId, string typeId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminOAuthClientsApi->UpdateAuthorizationDetailsType");
+
+            // verify the required parameter 'typeId' is set
+            if (typeId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'typeId' when calling AdminOAuthClientsApi->UpdateAuthorizationDetailsType");
+
+            // verify the required parameter 'authorizationDetailsTypeWrite' is set
+            if (authorizationDetailsTypeWrite == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'authorizationDetailsTypeWrite' when calling AdminOAuthClientsApi->UpdateAuthorizationDetailsType");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("typeId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(typeId)); // path parameter
+            localVarRequestOptions.Data = authorizationDetailsTypeWrite;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PatchAsync<CreateAuthorizationDetailsTypeResponse>("/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateAuthorizationDetailsType", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Update an OAuth client (same as PATCH: only the fields that are sent change) A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <returns>UpdateClientResponse</returns>
-        public UpdateClientResponse UpdateClient(string orgId, string clientId)
+        public UpdateClientResponse UpdateClient(string orgId, string clientId, OAuthClientWrite oAuthClientWrite)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> localVarResponse = UpdateClientWithHttpInfo(orgId, clientId);
+            LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> localVarResponse = UpdateClientWithHttpInfo(orgId, clientId, oAuthClientWrite);
             return localVarResponse.Data;
         }
 
@@ -3078,8 +4133,9 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <returns>ApiResponse of UpdateClientResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> UpdateClientWithHttpInfo(string orgId, string clientId)
+        public LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> UpdateClientWithHttpInfo(string orgId, string clientId, OAuthClientWrite oAuthClientWrite)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -3089,9 +4145,14 @@ namespace LumoAuth.ApiClient.Api
             if (clientId == null)
                 throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'clientId' when calling AdminOAuthClientsApi->UpdateClient");
 
+            // verify the required parameter 'oAuthClientWrite' is set
+            if (oAuthClientWrite == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'oAuthClientWrite' when calling AdminOAuthClientsApi->UpdateClient");
+
             LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -3107,6 +4168,7 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("clientId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(clientId)); // path parameter
+            localVarRequestOptions.Data = oAuthClientWrite;
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -3138,11 +4200,12 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of UpdateClientResponse</returns>
-        public async System.Threading.Tasks.Task<UpdateClientResponse> UpdateClientAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<UpdateClientResponse> UpdateClientAsync(string orgId, string clientId, OAuthClientWrite oAuthClientWrite, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> localVarResponse = await UpdateClientWithHttpInfoAsync(orgId, clientId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> localVarResponse = await UpdateClientWithHttpInfoAsync(orgId, clientId, oAuthClientWrite, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3152,9 +4215,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
+        /// <param name="oAuthClientWrite"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (UpdateClientResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse>> UpdateClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse>> UpdateClientWithHttpInfoAsync(string orgId, string clientId, OAuthClientWrite oAuthClientWrite, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -3164,10 +4228,15 @@ namespace LumoAuth.ApiClient.Api
             if (clientId == null)
                 throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'clientId' when calling AdminOAuthClientsApi->UpdateClient");
 
+            // verify the required parameter 'oAuthClientWrite' is set
+            if (oAuthClientWrite == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'oAuthClientWrite' when calling AdminOAuthClientsApi->UpdateClient");
+
 
             LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -3184,6 +4253,7 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("clientId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(clientId)); // path parameter
+            localVarRequestOptions.Data = oAuthClientWrite;
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))

@@ -13,7 +13,7 @@
 /**
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`.
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`.
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -95,6 +95,7 @@ class AuthorizationServerMetadata implements ModelInterface, ArrayAccess, \JsonS
         'clientIdMetadataDocumentSupported' => 'bool',
         'protectedResources' => 'string[]',
         'authorizationGrantProfilesSupported' => 'string[]',
+        'authorizationDetailsTypesSupported' => 'string[]',
         'opPolicyUri' => 'string',
         'opTosUri' => 'string'
     ];
@@ -144,6 +145,7 @@ class AuthorizationServerMetadata implements ModelInterface, ArrayAccess, \JsonS
         'clientIdMetadataDocumentSupported' => null,
         'protectedResources' => 'uri',
         'authorizationGrantProfilesSupported' => null,
+        'authorizationDetailsTypesSupported' => null,
         'opPolicyUri' => 'uri',
         'opTosUri' => 'uri'
     ];
@@ -191,6 +193,7 @@ class AuthorizationServerMetadata implements ModelInterface, ArrayAccess, \JsonS
         'clientIdMetadataDocumentSupported' => false,
         'protectedResources' => false,
         'authorizationGrantProfilesSupported' => false,
+        'authorizationDetailsTypesSupported' => false,
         'opPolicyUri' => false,
         'opTosUri' => false
     ];
@@ -318,6 +321,7 @@ class AuthorizationServerMetadata implements ModelInterface, ArrayAccess, \JsonS
         'clientIdMetadataDocumentSupported' => 'client_id_metadata_document_supported',
         'protectedResources' => 'protected_resources',
         'authorizationGrantProfilesSupported' => 'authorization_grant_profiles_supported',
+        'authorizationDetailsTypesSupported' => 'authorization_details_types_supported',
         'opPolicyUri' => 'op_policy_uri',
         'opTosUri' => 'op_tos_uri'
     ];
@@ -365,6 +369,7 @@ class AuthorizationServerMetadata implements ModelInterface, ArrayAccess, \JsonS
         'clientIdMetadataDocumentSupported' => 'setClientIdMetadataDocumentSupported',
         'protectedResources' => 'setProtectedResources',
         'authorizationGrantProfilesSupported' => 'setAuthorizationGrantProfilesSupported',
+        'authorizationDetailsTypesSupported' => 'setAuthorizationDetailsTypesSupported',
         'opPolicyUri' => 'setOpPolicyUri',
         'opTosUri' => 'setOpTosUri'
     ];
@@ -412,6 +417,7 @@ class AuthorizationServerMetadata implements ModelInterface, ArrayAccess, \JsonS
         'clientIdMetadataDocumentSupported' => 'getClientIdMetadataDocumentSupported',
         'protectedResources' => 'getProtectedResources',
         'authorizationGrantProfilesSupported' => 'getAuthorizationGrantProfilesSupported',
+        'authorizationDetailsTypesSupported' => 'getAuthorizationDetailsTypesSupported',
         'opPolicyUri' => 'getOpPolicyUri',
         'opTosUri' => 'getOpTosUri'
     ];
@@ -510,6 +516,7 @@ class AuthorizationServerMetadata implements ModelInterface, ArrayAccess, \JsonS
         $this->setIfExists('clientIdMetadataDocumentSupported', $data ?? [], null);
         $this->setIfExists('protectedResources', $data ?? [], null);
         $this->setIfExists('authorizationGrantProfilesSupported', $data ?? [], null);
+        $this->setIfExists('authorizationDetailsTypesSupported', $data ?? [], null);
         $this->setIfExists('opPolicyUri', $data ?? [], null);
         $this->setIfExists('opTosUri', $data ?? [], null);
     }
@@ -1566,6 +1573,33 @@ class AuthorizationServerMetadata implements ModelInterface, ArrayAccess, \JsonS
             throw new \InvalidArgumentException('non-nullable authorizationGrantProfilesSupported cannot be null');
         }
         $this->container['authorizationGrantProfilesSupported'] = $authorizationGrantProfilesSupported;
+
+        return $this;
+    }
+
+    /**
+     * Gets authorizationDetailsTypesSupported
+     *
+     * @return string[]|null
+     */
+    public function getAuthorizationDetailsTypesSupported()
+    {
+        return $this->container['authorizationDetailsTypesSupported'];
+    }
+
+    /**
+     * Sets authorizationDetailsTypesSupported
+     *
+     * @param string[]|null $authorizationDetailsTypesSupported RFC 9396 §10: the organization's authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one.
+     *
+     * @return self
+     */
+    public function setAuthorizationDetailsTypesSupported($authorizationDetailsTypesSupported)
+    {
+        if (is_null($authorizationDetailsTypesSupported)) {
+            throw new \InvalidArgumentException('non-nullable authorizationDetailsTypesSupported cannot be null');
+        }
+        $this->container['authorizationDetailsTypesSupported'] = $authorizationDetailsTypesSupported;
 
         return $this;
     }

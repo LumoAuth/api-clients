@@ -6,11 +6,15 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AdminClientsCimdCheck**](AdminOAuthClientsAPI.md#AdminClientsCimdCheck) | **Post** /orgs/{orgId}/api/v1/admin/clients/cimd/check | Check a Client ID Metadata Document
 [**AdminClientsGetBranding**](AdminOAuthClientsAPI.md#AdminClientsGetBranding) | **Get** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Get an OAuth client&#39;s login and consent page branding
+[**CreateAuthorizationDetailsType**](AdminOAuthClientsAPI.md#CreateAuthorizationDetailsType) | **Post** /orgs/{orgId}/api/v1/admin/authorization-details-types | Create an authorization details type
 [**CreateClient**](AdminOAuthClientsAPI.md#CreateClient) | **Post** /orgs/{orgId}/api/v1/admin/clients | Create an OAuth client
+[**DeleteAuthorizationDetailsType**](AdminOAuthClientsAPI.md#DeleteAuthorizationDetailsType) | **Delete** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Delete an authorization details type
 [**DeleteClient**](AdminOAuthClientsAPI.md#DeleteClient) | **Delete** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Delete an OAuth client
 [**DisableClient**](AdminOAuthClientsAPI.md#DisableClient) | **Post** /orgs/{orgId}/api/v1/admin/clients/{clientId}/disable | Disable an OAuth client
 [**EnableClient**](AdminOAuthClientsAPI.md#EnableClient) | **Post** /orgs/{orgId}/api/v1/admin/clients/{clientId}/enable | Enable an OAuth client
+[**GetAuthorizationDetailsType**](AdminOAuthClientsAPI.md#GetAuthorizationDetailsType) | **Get** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Get an authorization details type
 [**GetClient**](AdminOAuthClientsAPI.md#GetClient) | **Get** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Get an OAuth client
+[**ListAuthorizationDetailsTypes**](AdminOAuthClientsAPI.md#ListAuthorizationDetailsTypes) | **Get** /orgs/{orgId}/api/v1/admin/authorization-details-types | List the organization&#39;s authorization details types
 [**ListClientScopes**](AdminOAuthClientsAPI.md#ListClientScopes) | **Get** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | List the scopes granted to an OAuth client
 [**ListClients**](AdminOAuthClientsAPI.md#ListClients) | **Get** /orgs/{orgId}/api/v1/admin/clients | List OAuth clients
 [**PatchAdminClientsUpdateBranding**](AdminOAuthClientsAPI.md#PatchAdminClientsUpdateBranding) | **Patch** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Change keys of an OAuth client&#39;s login and/or consent page branding
@@ -18,6 +22,7 @@ Method | HTTP request | Description
 [**PutAdminClientsUpdateBranding**](AdminOAuthClientsAPI.md#PutAdminClientsUpdateBranding) | **Put** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Replace an OAuth client&#39;s login and/or consent page branding
 [**RotateClientSecret**](AdminOAuthClientsAPI.md#RotateClientSecret) | **Post** /orgs/{orgId}/api/v1/admin/clients/{clientId}/rotate-secret | Rotate an OAuth client secret
 [**SetClientScopes**](AdminOAuthClientsAPI.md#SetClientScopes) | **Put** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | Replace the scopes granted to an OAuth client
+[**UpdateAuthorizationDetailsType**](AdminOAuthClientsAPI.md#UpdateAuthorizationDetailsType) | **Patch** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Update an authorization details type (only the fields that are sent change; type cannot change)
 [**UpdateClient**](AdminOAuthClientsAPI.md#UpdateClient) | **Put** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Update an OAuth client (same as PATCH: only the fields that are sent change)
 
 
@@ -167,9 +172,79 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreateAuthorizationDetailsType
+
+> CreateAuthorizationDetailsTypeResponse CreateAuthorizationDetailsType(ctx, orgId).AuthorizationDetailsTypeWrite(authorizationDetailsTypeWrite).Execute()
+
+Create an authorization details type
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	authorizationDetailsTypeWrite := *openapiclient.NewAuthorizationDetailsTypeWrite() // AuthorizationDetailsTypeWrite | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminOAuthClientsAPI.CreateAuthorizationDetailsType(context.Background(), orgId).AuthorizationDetailsTypeWrite(authorizationDetailsTypeWrite).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminOAuthClientsAPI.CreateAuthorizationDetailsType``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateAuthorizationDetailsType`: CreateAuthorizationDetailsTypeResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminOAuthClientsAPI.CreateAuthorizationDetailsType`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateAuthorizationDetailsTypeRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **authorizationDetailsTypeWrite** | [**AuthorizationDetailsTypeWrite**](AuthorizationDetailsTypeWrite.md) |  | 
+
+### Return type
+
+[**CreateAuthorizationDetailsTypeResponse**](CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## CreateClient
 
-> CreateClientResponse CreateClient(ctx, orgId).Execute()
+> CreateClientResponse CreateClient(ctx, orgId).OAuthClientWrite(oAuthClientWrite).Execute()
 
 Create an OAuth client
 
@@ -187,10 +262,11 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | 
+	oAuthClientWrite := *openapiclient.NewOAuthClientWrite() // OAuthClientWrite | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminOAuthClientsAPI.CreateClient(context.Background(), orgId).Execute()
+	resp, r, err := apiClient.AdminOAuthClientsAPI.CreateClient(context.Background(), orgId).OAuthClientWrite(oAuthClientWrite).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminOAuthClientsAPI.CreateClient``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -216,10 +292,84 @@ Other parameters are passed through a pointer to a apiCreateClientRequest struct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **oAuthClientWrite** | [**OAuthClientWrite**](OAuthClientWrite.md) |  | 
 
 ### Return type
 
 [**CreateClientResponse**](CreateClientResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteAuthorizationDetailsType
+
+> MessageResponse DeleteAuthorizationDetailsType(ctx, orgId, typeId).Execute()
+
+Delete an authorization details type
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	typeId := "typeId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminOAuthClientsAPI.DeleteAuthorizationDetailsType(context.Background(), orgId, typeId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminOAuthClientsAPI.DeleteAuthorizationDetailsType``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteAuthorizationDetailsType`: MessageResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminOAuthClientsAPI.DeleteAuthorizationDetailsType`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**typeId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteAuthorizationDetailsTypeRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
 
 ### Authorization
 
@@ -452,6 +602,77 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetAuthorizationDetailsType
+
+> GetAuthorizationDetailsTypeResponse GetAuthorizationDetailsType(ctx, orgId, typeId).Execute()
+
+Get an authorization details type
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	typeId := "typeId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminOAuthClientsAPI.GetAuthorizationDetailsType(context.Background(), orgId, typeId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminOAuthClientsAPI.GetAuthorizationDetailsType``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetAuthorizationDetailsType`: GetAuthorizationDetailsTypeResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminOAuthClientsAPI.GetAuthorizationDetailsType`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**typeId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAuthorizationDetailsTypeRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**GetAuthorizationDetailsTypeResponse**](GetAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetClient
 
 > GetClientResponse GetClient(ctx, orgId, clientId).Execute()
@@ -508,6 +729,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**GetClientResponse**](GetClientResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListAuthorizationDetailsTypes
+
+> ListAuthorizationDetailsTypesResponse ListAuthorizationDetailsTypes(ctx, orgId).Execute()
+
+List the organization's authorization details types
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminOAuthClientsAPI.ListAuthorizationDetailsTypes(context.Background(), orgId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminOAuthClientsAPI.ListAuthorizationDetailsTypes``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListAuthorizationDetailsTypes`: ListAuthorizationDetailsTypesResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminOAuthClientsAPI.ListAuthorizationDetailsTypes`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListAuthorizationDetailsTypesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**ListAuthorizationDetailsTypesResponse**](ListAuthorizationDetailsTypesResponse.md)
 
 ### Authorization
 
@@ -739,7 +1030,7 @@ Name | Type | Description  | Notes
 
 ## PatchClient
 
-> UpdateClientResponse PatchClient(ctx, orgId, clientId).Execute()
+> UpdateClientResponse PatchClient(ctx, orgId, clientId).OAuthClientWrite(oAuthClientWrite).Execute()
 
 Update an OAuth client
 
@@ -760,10 +1051,11 @@ import (
 func main() {
 	orgId := "orgId_example" // string | 
 	clientId := "clientId_example" // string | 
+	oAuthClientWrite := *openapiclient.NewOAuthClientWrite() // OAuthClientWrite | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminOAuthClientsAPI.PatchClient(context.Background(), orgId, clientId).Execute()
+	resp, r, err := apiClient.AdminOAuthClientsAPI.PatchClient(context.Background(), orgId, clientId).OAuthClientWrite(oAuthClientWrite).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminOAuthClientsAPI.PatchClient``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -791,6 +1083,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **oAuthClientWrite** | [**OAuthClientWrite**](OAuthClientWrite.md) |  | 
 
 ### Return type
 
@@ -802,7 +1095,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -960,7 +1253,7 @@ Name | Type | Description  | Notes
 
 ## SetClientScopes
 
-> SetClientScopesResponse SetClientScopes(ctx, orgId, clientId).Execute()
+> SetClientScopesResponse SetClientScopes(ctx, orgId, clientId).SetClientScopesRequest(setClientScopesRequest).Execute()
 
 Replace the scopes granted to an OAuth client
 
@@ -981,10 +1274,11 @@ import (
 func main() {
 	orgId := "orgId_example" // string | 
 	clientId := "clientId_example" // string | 
+	setClientScopesRequest := *openapiclient.NewSetClientScopesRequest([]string{"Scopes_example"}) // SetClientScopesRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminOAuthClientsAPI.SetClientScopes(context.Background(), orgId, clientId).Execute()
+	resp, r, err := apiClient.AdminOAuthClientsAPI.SetClientScopes(context.Background(), orgId, clientId).SetClientScopesRequest(setClientScopesRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminOAuthClientsAPI.SetClientScopes``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1012,6 +1306,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **setClientScopesRequest** | [**SetClientScopesRequest**](SetClientScopesRequest.md) |  | 
 
 ### Return type
 
@@ -1023,7 +1318,80 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UpdateAuthorizationDetailsType
+
+> CreateAuthorizationDetailsTypeResponse UpdateAuthorizationDetailsType(ctx, orgId, typeId).AuthorizationDetailsTypeWrite(authorizationDetailsTypeWrite).Execute()
+
+Update an authorization details type (only the fields that are sent change; type cannot change)
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	typeId := "typeId_example" // string | 
+	authorizationDetailsTypeWrite := *openapiclient.NewAuthorizationDetailsTypeWrite() // AuthorizationDetailsTypeWrite | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminOAuthClientsAPI.UpdateAuthorizationDetailsType(context.Background(), orgId, typeId).AuthorizationDetailsTypeWrite(authorizationDetailsTypeWrite).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminOAuthClientsAPI.UpdateAuthorizationDetailsType``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UpdateAuthorizationDetailsType`: CreateAuthorizationDetailsTypeResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminOAuthClientsAPI.UpdateAuthorizationDetailsType`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**typeId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateAuthorizationDetailsTypeRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **authorizationDetailsTypeWrite** | [**AuthorizationDetailsTypeWrite**](AuthorizationDetailsTypeWrite.md) |  | 
+
+### Return type
+
+[**CreateAuthorizationDetailsTypeResponse**](CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1033,7 +1401,7 @@ Name | Type | Description  | Notes
 
 ## UpdateClient
 
-> UpdateClientResponse UpdateClient(ctx, orgId, clientId).Execute()
+> UpdateClientResponse UpdateClient(ctx, orgId, clientId).OAuthClientWrite(oAuthClientWrite).Execute()
 
 Update an OAuth client (same as PATCH: only the fields that are sent change)
 
@@ -1054,10 +1422,11 @@ import (
 func main() {
 	orgId := "orgId_example" // string | 
 	clientId := "clientId_example" // string | 
+	oAuthClientWrite := *openapiclient.NewOAuthClientWrite() // OAuthClientWrite | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminOAuthClientsAPI.UpdateClient(context.Background(), orgId, clientId).Execute()
+	resp, r, err := apiClient.AdminOAuthClientsAPI.UpdateClient(context.Background(), orgId, clientId).OAuthClientWrite(oAuthClientWrite).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminOAuthClientsAPI.UpdateClient``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1085,6 +1454,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **oAuthClientWrite** | [**OAuthClientWrite**](OAuthClientWrite.md) |  | 
 
 ### Return type
 
@@ -1096,7 +1466,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

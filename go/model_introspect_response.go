@@ -1,7 +1,7 @@
 /*
 LumoAuth API
 
-LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
 API version: 1.0.0
 Contact: sdk@lumoauth.dev
@@ -30,7 +30,7 @@ type IntrospectResponse struct {
 	ClientId NullableString `json:"client_id,omitempty"`
 	// User id, or client_… / agent_… for non-user subjects.
 	Sub *string `json:"sub,omitempty"`
-	// The user's email (user-bound tokens only).
+	// The user's e-mail address: only for a user token that carries the email scope (as UserInfo releases the address), opaque or JWT.
 	Username *string `json:"username,omitempty"`
 	// Expiry, Unix seconds.
 	Exp *int32 `json:"exp,omitempty"`
@@ -45,6 +45,8 @@ type IntrospectResponse struct {
 	Jti *string `json:"jti,omitempty"`
 	// RFC 8693 actor of a delegated access token (token exchange, or a redeemed identity assertion), with earlier actors nested under `act`. JWT and opaque tokens.
 	Act map[string]interface{} `json:"act,omitempty"`
+	// RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent's just-in-time token. JWT and opaque tokens.
+	AuthorizationDetails []map[string]interface{} `json:"authorization_details,omitempty"`
 }
 
 type _IntrospectResponse IntrospectResponse
@@ -485,6 +487,38 @@ func (o *IntrospectResponse) SetAct(v map[string]interface{}) {
 	o.Act = v
 }
 
+// GetAuthorizationDetails returns the AuthorizationDetails field value if set, zero value otherwise.
+func (o *IntrospectResponse) GetAuthorizationDetails() []map[string]interface{} {
+	if o == nil || IsNil(o.AuthorizationDetails) {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.AuthorizationDetails
+}
+
+// GetAuthorizationDetailsOk returns a tuple with the AuthorizationDetails field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IntrospectResponse) GetAuthorizationDetailsOk() ([]map[string]interface{}, bool) {
+	if o == nil || IsNil(o.AuthorizationDetails) {
+		return nil, false
+	}
+	return o.AuthorizationDetails, true
+}
+
+// HasAuthorizationDetails returns a boolean if a field has been set.
+func (o *IntrospectResponse) HasAuthorizationDetails() bool {
+	if o != nil && !IsNil(o.AuthorizationDetails) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthorizationDetails gets a reference to the given []map[string]interface{} and assigns it to the AuthorizationDetails field.
+func (o *IntrospectResponse) SetAuthorizationDetails(v []map[string]interface{}) {
+	o.AuthorizationDetails = v
+}
+
 func (o IntrospectResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -531,6 +565,9 @@ func (o IntrospectResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Act) {
 		toSerialize["act"] = o.Act
+	}
+	if !IsNil(o.AuthorizationDetails) {
+		toSerialize["authorization_details"] = o.AuthorizationDetails
 	}
 	return toSerialize, nil
 }

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -24,7 +24,7 @@ import type { AdminAnalyticsDashboardResponseDataAuthentication } from './admin-
 import type { AdminAnalyticsDashboardResponseDataUsers } from './admin-analytics-dashboard-response-data-users';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { AdminScopesListResponseMeta } from './admin-scopes-list-response-meta';
+import type { ListAuthorizationDetailsTypesResponseMeta } from './list-authorization-details-types-response-meta';
 
 /**
  * 
@@ -40,10 +40,10 @@ export interface AdminAnalyticsDashboardResponseData {
     'users'?: AdminAnalyticsDashboardResponseDataUsers;
     /**
      * 
-     * @type {AdminScopesListResponseMeta}
+     * @type {ListAuthorizationDetailsTypesResponseMeta}
      * @memberof AdminAnalyticsDashboardResponseData
      */
-    'clients'?: AdminScopesListResponseMeta;
+    'clients'?: ListAuthorizationDetailsTypesResponseMeta;
     /**
      * 
      * @type {AdminAnalyticsDashboardResponseDataAuthentication}

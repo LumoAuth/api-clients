@@ -3,7 +3,7 @@
 """
     LumoAuth API
 
-    LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+    LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
     The version of the OpenAPI document: 1.0.0
     Contact: sdk@lumoauth.dev
@@ -33,7 +33,7 @@ class IntrospectResponse(BaseModel):
     scope: Optional[StrictStr] = Field(default=None, description="Space-separated scopes.")
     client_id: Optional[StrictStr] = None
     sub: Optional[StrictStr] = Field(default=None, description="User id, or client_… / agent_… for non-user subjects.")
-    username: Optional[StrictStr] = Field(default=None, description="The user's email (user-bound tokens only).")
+    username: Optional[StrictStr] = Field(default=None, description="The user's e-mail address: only for a user token that carries the email scope (as UserInfo releases the address), opaque or JWT.")
     exp: Optional[StrictInt] = Field(default=None, description="Expiry, Unix seconds.")
     iat: Optional[StrictInt] = Field(default=None, description="Issued-at, Unix seconds.")
     nbf: Optional[StrictInt] = Field(default=None, description="Not-before, Unix seconds (JWT tokens only).")
@@ -41,7 +41,8 @@ class IntrospectResponse(BaseModel):
     aud: Optional[IntrospectResponseAud] = None
     jti: Optional[StrictStr] = Field(default=None, description="JWT id (JWT tokens only).")
     act: Optional[Dict[str, Any]] = Field(default=None, description="RFC 8693 actor of a delegated access token (token exchange, or a redeemed identity assertion), with earlier actors nested under `act`. JWT and opaque tokens.")
-    __properties: ClassVar[List[str]] = ["active", "token_type", "scope", "client_id", "sub", "username", "exp", "iat", "nbf", "iss", "aud", "jti", "act"]
+    authorization_details: Optional[List[Dict[str, Any]]] = Field(default=None, description="RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent's just-in-time token. JWT and opaque tokens.")
+    __properties: ClassVar[List[str]] = ["active", "token_type", "scope", "client_id", "sub", "username", "exp", "iat", "nbf", "iss", "aud", "jti", "act", "authorization_details"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -114,7 +115,8 @@ class IntrospectResponse(BaseModel):
             "iss": obj.get("iss"),
             "aud": IntrospectResponseAud.from_dict(obj["aud"]) if obj.get("aud") is not None else None,
             "jti": obj.get("jti"),
-            "act": obj.get("act")
+            "act": obj.get("act"),
+            "authorization_details": obj.get("authorization_details")
         })
         return _obj
 

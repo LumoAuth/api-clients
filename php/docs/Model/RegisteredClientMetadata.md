@@ -35,5 +35,6 @@ Name | Type | Description | Notes
 **backchannelLogoutUri** | **string** |  | [optional]
 **backchannelLogoutSessionRequired** | **bool** | Only when true. | [optional]
 **audienceUris** | **string[]** | RFC 8707 resource indicators the client may request: at most 20 absolute https URLs without a fragment (http only for localhost). A registration with any other value is refused with invalid_client_metadata. | [optional]
+**authorizationDetailsTypes** | **string[]** | RFC 9396 §10: the authorization details types that the client may request. Only when it has any. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

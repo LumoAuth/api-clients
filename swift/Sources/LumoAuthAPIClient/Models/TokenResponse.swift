@@ -34,7 +34,7 @@ public struct TokenResponse: Codable, JSONEncodable, Hashable {
     public var idToken: String?
     /** Token exchange only (RFC 8693). */
     public var issuedTokenType: IssuedTokenType?
-    /** Agent-initiated CIBA only: the approved RFC 9396 authorization details. */
+    /** RFC 9396 §7: the authorization details of this access token. User grants (authorization code, refresh token, device code): what the person approved, or the subset that the token request named. Agent-initiated CIBA: the approved request. */
     public var authorizationDetails: [[String: AnyCodable]]?
     /** Agent-initiated CIBA only. */
     public var jitRequestId: String?

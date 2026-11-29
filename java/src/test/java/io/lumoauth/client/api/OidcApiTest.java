@@ -1,6 +1,6 @@
 /*
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -48,7 +48,7 @@ public class OidcApiTest {
     /**
      * RP-initiated logout (OIDC RP-Initiated Logout 1.0)
      *
-     * end_session_endpoint. Accepts id_token_hint, post_logout_redirect_uri and state. Logs out immediately only when id_token_hint proves the request is about the signed-in user; otherwise the user confirms through a CSRF-protected POST. Triggers front-channel and back-channel logout for the session&#39;s clients. Not a JSON API.
+     * end_session_endpoint. Accepts id_token_hint, post_logout_redirect_uri and state. Logs out immediately only when id_token_hint proves the request is about the signed-in user and this session (its &#x60;sid&#x60; is that of the session, or, without &#x60;sid&#x60;, its client took part in the session); otherwise the user confirms through a CSRF-protected POST, whose answer is a page that continues to post_logout_redirect_uri (no redirect after a form submission). Triggers front-channel and back-channel logout for the session&#39;s clients. Not a JSON API.
      *
      * @throws ApiException if the Api call fails
      */

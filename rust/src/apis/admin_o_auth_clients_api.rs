@@ -1,7 +1,7 @@
 /*
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -31,10 +31,27 @@ pub enum AdminClientsGetBrandingError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_authorization_details_type`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateAuthorizationDetailsTypeError {
+    Status400(),
+    Status409(),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_client`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateClientError {
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_authorization_details_type`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteAuthorizationDetailsTypeError {
+    Status404(),
     UnknownValue(serde_json::Value),
 }
 
@@ -65,11 +82,26 @@ pub enum EnableClientError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_authorization_details_type`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAuthorizationDetailsTypeError {
+    Status404(),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_client`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetClientError {
     Status404(),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_authorization_details_types`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListAuthorizationDetailsTypesError {
     UnknownValue(serde_json::Value),
 }
 
@@ -117,6 +149,7 @@ pub enum PutAdminClientsUpdateBrandingError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum RotateClientSecretError {
+    Status400(),
     Status403(),
     Status404(),
     UnknownValue(serde_json::Value),
@@ -127,6 +160,15 @@ pub enum RotateClientSecretError {
 #[serde(untagged)]
 pub enum SetClientScopesError {
     Status403(),
+    Status404(),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_authorization_details_type`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateAuthorizationDetailsTypeError {
+    Status400(),
     Status404(),
     UnknownValue(serde_json::Value),
 }
@@ -240,12 +282,112 @@ pub async fn admin_clients_get_branding(configuration: &configuration::Configura
     }
 }
 
-pub async fn create_client(configuration: &configuration::Configuration, org_id: &str) -> Result<models::CreateClientResponse, Error<CreateClientError>> {
+pub async fn create_authorization_details_type(configuration: &configuration::Configuration, org_id: &str, authorization_details_type_write: models::AuthorizationDetailsTypeWrite) -> Result<models::CreateAuthorizationDetailsTypeResponse, Error<CreateAuthorizationDetailsTypeError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
+    let p_authorization_details_type_write = authorization_details_type_write;
+
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/authorization-details-types", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("X-API-Key", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_authorization_details_type_write);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateAuthorizationDetailsTypeResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateAuthorizationDetailsTypeResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CreateAuthorizationDetailsTypeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn create_client(configuration: &configuration::Configuration, org_id: &str, o_auth_client_write: models::OAuthClientWrite) -> Result<models::CreateClientResponse, Error<CreateClientError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_org_id = org_id;
+    let p_o_auth_client_write = o_auth_client_write;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/clients", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("X-API-Key", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_o_auth_client_write);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateClientResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateClientResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CreateClientError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+pub async fn delete_authorization_details_type(configuration: &configuration::Configuration, org_id: &str, type_id: &str) -> Result<models::MessageResponse, Error<DeleteAuthorizationDetailsTypeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_org_id = org_id;
+    let p_type_id = type_id;
+
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), typeId=crate::apis::urlencode(p_type_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
@@ -277,12 +419,12 @@ pub async fn create_client(configuration: &configuration::Configuration, org_id:
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateClientResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateClientResponse`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::MessageResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::MessageResponse`")))),
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<CreateClientError> = serde_json::from_str(&content).ok();
+        let entity: Option<DeleteAuthorizationDetailsTypeError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -433,6 +575,54 @@ pub async fn enable_client(configuration: &configuration::Configuration, org_id:
     }
 }
 
+pub async fn get_authorization_details_type(configuration: &configuration::Configuration, org_id: &str, type_id: &str) -> Result<models::GetAuthorizationDetailsTypeResponse, Error<GetAuthorizationDetailsTypeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_org_id = org_id;
+    let p_type_id = type_id;
+
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), typeId=crate::apis::urlencode(p_type_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("X-API-Key", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetAuthorizationDetailsTypeResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetAuthorizationDetailsTypeResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetAuthorizationDetailsTypeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn get_client(configuration: &configuration::Configuration, org_id: &str, client_id: &str) -> Result<models::GetClientResponse, Error<GetClientError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
@@ -477,6 +667,54 @@ pub async fn get_client(configuration: &configuration::Configuration, org_id: &s
     } else {
         let content = resp.text().await?;
         let entity: Option<GetClientError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// The RFC 9396 authorization details types that the organization's applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+pub async fn list_authorization_details_types(configuration: &configuration::Configuration, org_id: &str) -> Result<models::ListAuthorizationDetailsTypesResponse, Error<ListAuthorizationDetailsTypesError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_org_id = org_id;
+
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/authorization-details-types", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("X-API-Key", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ListAuthorizationDetailsTypesResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ListAuthorizationDetailsTypesResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ListAuthorizationDetailsTypesError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -628,10 +866,11 @@ pub async fn patch_admin_clients_update_branding(configuration: &configuration::
 }
 
 /// A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
-pub async fn patch_client(configuration: &configuration::Configuration, org_id: &str, client_id: &str) -> Result<models::UpdateClientResponse, Error<PatchClientError>> {
+pub async fn patch_client(configuration: &configuration::Configuration, org_id: &str, client_id: &str, o_auth_client_write: models::OAuthClientWrite) -> Result<models::UpdateClientResponse, Error<PatchClientError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
     let p_client_id = client_id;
+    let p_o_auth_client_write = o_auth_client_write;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/clients/{clientId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), clientId=crate::apis::urlencode(p_client_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
@@ -650,6 +889,7 @@ pub async fn patch_client(configuration: &configuration::Configuration, org_id: 
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
     };
+    req_builder = req_builder.json(&p_o_auth_client_write);
 
     let req = req_builder.build()?;
     let resp = configuration.client.execute(req).await?;
@@ -777,10 +1017,11 @@ pub async fn rotate_client_secret(configuration: &configuration::Configuration, 
 }
 
 /// A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403. Adding such a scope needs the same standing.
-pub async fn set_client_scopes(configuration: &configuration::Configuration, org_id: &str, client_id: &str) -> Result<models::SetClientScopesResponse, Error<SetClientScopesError>> {
+pub async fn set_client_scopes(configuration: &configuration::Configuration, org_id: &str, client_id: &str, set_client_scopes_request: models::SetClientScopesRequest) -> Result<models::SetClientScopesResponse, Error<SetClientScopesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
     let p_client_id = client_id;
+    let p_set_client_scopes_request = set_client_scopes_request;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), clientId=crate::apis::urlencode(p_client_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
@@ -799,6 +1040,7 @@ pub async fn set_client_scopes(configuration: &configuration::Configuration, org
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
     };
+    req_builder = req_builder.json(&p_set_client_scopes_request);
 
     let req = req_builder.build()?;
     let resp = configuration.client.execute(req).await?;
@@ -825,11 +1067,62 @@ pub async fn set_client_scopes(configuration: &configuration::Configuration, org
     }
 }
 
+pub async fn update_authorization_details_type(configuration: &configuration::Configuration, org_id: &str, type_id: &str, authorization_details_type_write: models::AuthorizationDetailsTypeWrite) -> Result<models::CreateAuthorizationDetailsTypeResponse, Error<UpdateAuthorizationDetailsTypeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_org_id = org_id;
+    let p_type_id = type_id;
+    let p_authorization_details_type_write = authorization_details_type_write;
+
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), typeId=crate::apis::urlencode(p_type_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("X-API-Key", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_authorization_details_type_write);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreateAuthorizationDetailsTypeResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreateAuthorizationDetailsTypeResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<UpdateAuthorizationDetailsTypeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 /// A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
-pub async fn update_client(configuration: &configuration::Configuration, org_id: &str, client_id: &str) -> Result<models::UpdateClientResponse, Error<UpdateClientError>> {
+pub async fn update_client(configuration: &configuration::Configuration, org_id: &str, client_id: &str, o_auth_client_write: models::OAuthClientWrite) -> Result<models::UpdateClientResponse, Error<UpdateClientError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
     let p_client_id = client_id;
+    let p_o_auth_client_write = o_auth_client_write;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/clients/{clientId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), clientId=crate::apis::urlencode(p_client_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
@@ -848,6 +1141,7 @@ pub async fn update_client(configuration: &configuration::Configuration, org_id:
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
     };
+    req_builder = req_builder.json(&p_o_auth_client_write);
 
     let req = req_builder.build()?;
     let resp = configuration.client.execute(req).await?;

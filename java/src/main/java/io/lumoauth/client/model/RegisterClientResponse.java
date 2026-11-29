@@ -1,6 +1,6 @@
 /*
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -53,7 +53,7 @@ import io.lumoauth.client.JSON;
 /**
  * RegisterClientResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-26T09:17:26.252888759-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class RegisterClientResponse {
   public static final String SERIALIZED_NAME_CLIENT_ID = "client_id";
   @SerializedName(SERIALIZED_NAME_CLIENT_ID)
@@ -271,6 +271,11 @@ public class RegisterClientResponse {
   @SerializedName(SERIALIZED_NAME_AUDIENCE_URIS)
   @javax.annotation.Nullable
   private List<String> audienceUris = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_AUTHORIZATION_DETAILS_TYPES = "authorization_details_types";
+  @SerializedName(SERIALIZED_NAME_AUTHORIZATION_DETAILS_TYPES)
+  @javax.annotation.Nullable
+  private List<String> authorizationDetailsTypes = new ArrayList<>();
 
   public RegisterClientResponse() {
   }
@@ -966,6 +971,33 @@ public class RegisterClientResponse {
   }
 
 
+  public RegisterClientResponse authorizationDetailsTypes(@javax.annotation.Nullable List<String> authorizationDetailsTypes) {
+    this.authorizationDetailsTypes = authorizationDetailsTypes;
+    return this;
+  }
+
+  public RegisterClientResponse addAuthorizationDetailsTypesItem(String authorizationDetailsTypesItem) {
+    if (this.authorizationDetailsTypes == null) {
+      this.authorizationDetailsTypes = new ArrayList<>();
+    }
+    this.authorizationDetailsTypes.add(authorizationDetailsTypesItem);
+    return this;
+  }
+
+  /**
+   * RFC 9396 §10: the authorization details types that the client may request. Only when it has any.
+   * @return authorizationDetailsTypes
+   */
+  @javax.annotation.Nullable
+  public List<String> getAuthorizationDetailsTypes() {
+    return authorizationDetailsTypes;
+  }
+
+  public void setAuthorizationDetailsTypes(@javax.annotation.Nullable List<String> authorizationDetailsTypes) {
+    this.authorizationDetailsTypes = authorizationDetailsTypes;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -1008,12 +1040,13 @@ public class RegisterClientResponse {
         Objects.equals(this.frontchannelLogoutSessionRequired, registerClientResponse.frontchannelLogoutSessionRequired) &&
         Objects.equals(this.backchannelLogoutUri, registerClientResponse.backchannelLogoutUri) &&
         Objects.equals(this.backchannelLogoutSessionRequired, registerClientResponse.backchannelLogoutSessionRequired) &&
-        Objects.equals(this.audienceUris, registerClientResponse.audienceUris);
+        Objects.equals(this.audienceUris, registerClientResponse.audienceUris) &&
+        Objects.equals(this.authorizationDetailsTypes, registerClientResponse.authorizationDetailsTypes);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientId, clientSecret, clientSecretExpiresAt, clientIdIssuedAt, registrationAccessToken, registrationClientUri, clientName, redirectUris, responseTypes, grantTypes, applicationType, tokenEndpointAuthMethod, contacts, clientUri, logoUri, policyUri, tosUri, jwksUri, jwks, postLogoutRedirectUris, initiateLoginUri, scope, idTokenSignedResponseAlg, requestObjectSigningAlg, tokenEndpointAuthSigningAlg, defaultMaxAge, requireAuthTime, defaultAcrValues, frontchannelLogoutUri, frontchannelLogoutSessionRequired, backchannelLogoutUri, backchannelLogoutSessionRequired, audienceUris);
+    return Objects.hash(clientId, clientSecret, clientSecretExpiresAt, clientIdIssuedAt, registrationAccessToken, registrationClientUri, clientName, redirectUris, responseTypes, grantTypes, applicationType, tokenEndpointAuthMethod, contacts, clientUri, logoUri, policyUri, tosUri, jwksUri, jwks, postLogoutRedirectUris, initiateLoginUri, scope, idTokenSignedResponseAlg, requestObjectSigningAlg, tokenEndpointAuthSigningAlg, defaultMaxAge, requireAuthTime, defaultAcrValues, frontchannelLogoutUri, frontchannelLogoutSessionRequired, backchannelLogoutUri, backchannelLogoutSessionRequired, audienceUris, authorizationDetailsTypes);
   }
 
   @Override
@@ -1053,6 +1086,7 @@ public class RegisterClientResponse {
     sb.append("    backchannelLogoutUri: ").append(toIndentedString(backchannelLogoutUri)).append("\n");
     sb.append("    backchannelLogoutSessionRequired: ").append(toIndentedString(backchannelLogoutSessionRequired)).append("\n");
     sb.append("    audienceUris: ").append(toIndentedString(audienceUris)).append("\n");
+    sb.append("    authorizationDetailsTypes: ").append(toIndentedString(authorizationDetailsTypes)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1074,7 +1108,7 @@ public class RegisterClientResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("client_id", "client_secret", "client_secret_expires_at", "client_id_issued_at", "registration_access_token", "registration_client_uri", "client_name", "redirect_uris", "response_types", "grant_types", "application_type", "token_endpoint_auth_method", "contacts", "client_uri", "logo_uri", "policy_uri", "tos_uri", "jwks_uri", "jwks", "post_logout_redirect_uris", "initiate_login_uri", "scope", "id_token_signed_response_alg", "request_object_signing_alg", "token_endpoint_auth_signing_alg", "default_max_age", "require_auth_time", "default_acr_values", "frontchannel_logout_uri", "frontchannel_logout_session_required", "backchannel_logout_uri", "backchannel_logout_session_required", "audience_uris"));
+    openapiFields = new HashSet<String>(Arrays.asList("client_id", "client_secret", "client_secret_expires_at", "client_id_issued_at", "registration_access_token", "registration_client_uri", "client_name", "redirect_uris", "response_types", "grant_types", "application_type", "token_endpoint_auth_method", "contacts", "client_uri", "logo_uri", "policy_uri", "tos_uri", "jwks_uri", "jwks", "post_logout_redirect_uris", "initiate_login_uri", "scope", "id_token_signed_response_alg", "request_object_signing_alg", "token_endpoint_auth_signing_alg", "default_max_age", "require_auth_time", "default_acr_values", "frontchannel_logout_uri", "frontchannel_logout_session_required", "backchannel_logout_uri", "backchannel_logout_session_required", "audience_uris", "authorization_details_types"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("client_id", "client_id_issued_at", "client_name", "redirect_uris", "response_types", "grant_types", "application_type", "token_endpoint_auth_method"));
@@ -1200,6 +1234,10 @@ public class RegisterClientResponse {
       // ensure the optional json data is an array if present
       if (jsonObj.get("audience_uris") != null && !jsonObj.get("audience_uris").isJsonNull() && !jsonObj.get("audience_uris").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `audience_uris` to be an array in the JSON string but got `%s`", jsonObj.get("audience_uris").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("authorization_details_types") != null && !jsonObj.get("authorization_details_types").isJsonNull() && !jsonObj.get("authorization_details_types").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `authorization_details_types` to be an array in the JSON string but got `%s`", jsonObj.get("authorization_details_types").toString()));
       }
   }
 

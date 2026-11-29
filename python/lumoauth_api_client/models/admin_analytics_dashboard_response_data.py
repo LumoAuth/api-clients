@@ -3,7 +3,7 @@
 """
     LumoAuth API
 
-    LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+    LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
     The version of the OpenAPI document: 1.0.0
     Contact: sdk@lumoauth.dev
@@ -24,7 +24,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from lumoauth_api_client.models.admin_analytics_dashboard_response_data_audit import AdminAnalyticsDashboardResponseDataAudit
 from lumoauth_api_client.models.admin_analytics_dashboard_response_data_authentication import AdminAnalyticsDashboardResponseDataAuthentication
 from lumoauth_api_client.models.admin_analytics_dashboard_response_data_users import AdminAnalyticsDashboardResponseDataUsers
-from lumoauth_api_client.models.admin_scopes_list_response_meta import AdminScopesListResponseMeta
+from lumoauth_api_client.models.list_authorization_details_types_response_meta import ListAuthorizationDetailsTypesResponseMeta
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -33,7 +33,7 @@ class AdminAnalyticsDashboardResponseData(BaseModel):
     AdminAnalyticsDashboardResponseData
     """ # noqa: E501
     users: Optional[AdminAnalyticsDashboardResponseDataUsers] = None
-    clients: Optional[AdminScopesListResponseMeta] = None
+    clients: Optional[ListAuthorizationDetailsTypesResponseMeta] = None
     authentication: Optional[AdminAnalyticsDashboardResponseDataAuthentication] = None
     audit: Optional[AdminAnalyticsDashboardResponseDataAudit] = None
     generated_at: Optional[datetime] = Field(default=None, alias="generatedAt")
@@ -103,7 +103,7 @@ class AdminAnalyticsDashboardResponseData(BaseModel):
 
         _obj = cls.model_validate({
             "users": AdminAnalyticsDashboardResponseDataUsers.from_dict(obj["users"]) if obj.get("users") is not None else None,
-            "clients": AdminScopesListResponseMeta.from_dict(obj["clients"]) if obj.get("clients") is not None else None,
+            "clients": ListAuthorizationDetailsTypesResponseMeta.from_dict(obj["clients"]) if obj.get("clients") is not None else None,
             "authentication": AdminAnalyticsDashboardResponseDataAuthentication.from_dict(obj["authentication"]) if obj.get("authentication") is not None else None,
             "audit": AdminAnalyticsDashboardResponseDataAudit.from_dict(obj["audit"]) if obj.get("audit") is not None else None,
             "generatedAt": obj.get("generatedAt")

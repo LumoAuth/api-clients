@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -218,6 +218,12 @@ export interface RegisterClientResponse {
      * @memberof RegisterClientResponse
      */
     'audience_uris'?: Array<string>;
+    /**
+     * RFC 9396 §10: the authorization details types that the client may request. Only when it has any.
+     * @type {Array<string>}
+     * @memberof RegisterClientResponse
+     */
+    'authorization_details_types'?: Array<string>;
 }
 
 /**

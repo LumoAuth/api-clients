@@ -59,8 +59,10 @@ public struct RegisterClientResponse: Codable, JSONEncodable, Hashable {
     public var backchannelLogoutSessionRequired: Bool?
     /** RFC 8707 resource indicators the client may request: at most 20 absolute https URLs without a fragment (http only for localhost). A registration with any other value is refused with invalid_client_metadata. */
     public var audienceUris: [String]?
+    /** RFC 9396 §10: the authorization details types that the client may request. Only when it has any. */
+    public var authorizationDetailsTypes: [String]?
 
-    public init(clientId: String, clientSecret: String? = nil, clientSecretExpiresAt: Int? = nil, clientIdIssuedAt: Int, registrationAccessToken: String? = nil, registrationClientUri: String? = nil, clientName: String?, redirectUris: [String], responseTypes: [String], grantTypes: [String], applicationType: ApplicationType, tokenEndpointAuthMethod: String, contacts: [String]? = nil, clientUri: String? = nil, logoUri: String? = nil, policyUri: String? = nil, tosUri: String? = nil, jwksUri: String? = nil, jwks: [String: AnyCodable]? = nil, postLogoutRedirectUris: [String]? = nil, initiateLoginUri: String? = nil, scope: String? = nil, idTokenSignedResponseAlg: String? = nil, requestObjectSigningAlg: String? = nil, tokenEndpointAuthSigningAlg: String? = nil, defaultMaxAge: Int? = nil, requireAuthTime: Bool? = nil, defaultAcrValues: [String]? = nil, frontchannelLogoutUri: String? = nil, frontchannelLogoutSessionRequired: Bool? = nil, backchannelLogoutUri: String? = nil, backchannelLogoutSessionRequired: Bool? = nil, audienceUris: [String]? = nil) {
+    public init(clientId: String, clientSecret: String? = nil, clientSecretExpiresAt: Int? = nil, clientIdIssuedAt: Int, registrationAccessToken: String? = nil, registrationClientUri: String? = nil, clientName: String?, redirectUris: [String], responseTypes: [String], grantTypes: [String], applicationType: ApplicationType, tokenEndpointAuthMethod: String, contacts: [String]? = nil, clientUri: String? = nil, logoUri: String? = nil, policyUri: String? = nil, tosUri: String? = nil, jwksUri: String? = nil, jwks: [String: AnyCodable]? = nil, postLogoutRedirectUris: [String]? = nil, initiateLoginUri: String? = nil, scope: String? = nil, idTokenSignedResponseAlg: String? = nil, requestObjectSigningAlg: String? = nil, tokenEndpointAuthSigningAlg: String? = nil, defaultMaxAge: Int? = nil, requireAuthTime: Bool? = nil, defaultAcrValues: [String]? = nil, frontchannelLogoutUri: String? = nil, frontchannelLogoutSessionRequired: Bool? = nil, backchannelLogoutUri: String? = nil, backchannelLogoutSessionRequired: Bool? = nil, audienceUris: [String]? = nil, authorizationDetailsTypes: [String]? = nil) {
         self.clientId = clientId
         self.clientSecret = clientSecret
         self.clientSecretExpiresAt = clientSecretExpiresAt
@@ -94,6 +96,7 @@ public struct RegisterClientResponse: Codable, JSONEncodable, Hashable {
         self.backchannelLogoutUri = backchannelLogoutUri
         self.backchannelLogoutSessionRequired = backchannelLogoutSessionRequired
         self.audienceUris = audienceUris
+        self.authorizationDetailsTypes = authorizationDetailsTypes
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -130,6 +133,7 @@ public struct RegisterClientResponse: Codable, JSONEncodable, Hashable {
         case backchannelLogoutUri = "backchannel_logout_uri"
         case backchannelLogoutSessionRequired = "backchannel_logout_session_required"
         case audienceUris = "audience_uris"
+        case authorizationDetailsTypes = "authorization_details_types"
     }
 
     // Encodable protocol methods
@@ -169,6 +173,7 @@ public struct RegisterClientResponse: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(backchannelLogoutUri, forKey: .backchannelLogoutUri)
         try container.encodeIfPresent(backchannelLogoutSessionRequired, forKey: .backchannelLogoutSessionRequired)
         try container.encodeIfPresent(audienceUris, forKey: .audienceUris)
+        try container.encodeIfPresent(authorizationDetailsTypes, forKey: .authorizationDetailsTypes)
     }
 }
 

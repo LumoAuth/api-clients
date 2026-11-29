@@ -1,7 +1,7 @@
 /*
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -46,7 +46,7 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="scope">Space-separated scopes..</param>
         /// <param name="clientId">clientId.</param>
         /// <param name="sub">User id, or client_… / agent_… for non-user subjects..</param>
-        /// <param name="username">The user&#39;s email (user-bound tokens only)..</param>
+        /// <param name="username">The user&#39;s e-mail address: only for a user token that carries the email scope (as UserInfo releases the address), opaque or JWT..</param>
         /// <param name="exp">Expiry, Unix seconds..</param>
         /// <param name="iat">Issued-at, Unix seconds..</param>
         /// <param name="nbf">Not-before, Unix seconds (JWT tokens only)..</param>
@@ -54,7 +54,8 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="aud">aud.</param>
         /// <param name="jti">JWT id (JWT tokens only)..</param>
         /// <param name="act">RFC 8693 actor of a delegated access token (token exchange, or a redeemed identity assertion), with earlier actors nested under &#x60;act&#x60;. JWT and opaque tokens..</param>
-        public IntrospectResponse(bool active = default, string tokenType = default, string scope = default, string clientId = default, string sub = default, string username = default, int exp = default, int iat = default, int nbf = default, string iss = default, IntrospectResponseAud aud = default, string jti = default, Object act = default)
+        /// <param name="authorizationDetails">RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent&#39;s just-in-time token. JWT and opaque tokens..</param>
+        public IntrospectResponse(bool active = default, string tokenType = default, string scope = default, string clientId = default, string sub = default, string username = default, int exp = default, int iat = default, int nbf = default, string iss = default, IntrospectResponseAud aud = default, string jti = default, Object act = default, List<Dictionary<string, Object>> authorizationDetails = default)
         {
             this.Active = active;
             this.TokenType = tokenType;
@@ -69,6 +70,7 @@ namespace LumoAuth.ApiClient.Model
             this.Aud = aud;
             this.Jti = jti;
             this.Act = act;
+            this.AuthorizationDetails = authorizationDetails;
         }
 
         /// <summary>
@@ -111,9 +113,9 @@ namespace LumoAuth.ApiClient.Model
         public string Sub { get; set; }
 
         /// <summary>
-        /// The user&#39;s email (user-bound tokens only).
+        /// The user&#39;s e-mail address: only for a user token that carries the email scope (as UserInfo releases the address), opaque or JWT.
         /// </summary>
-        /// <value>The user&#39;s email (user-bound tokens only).</value>
+        /// <value>The user&#39;s e-mail address: only for a user token that carries the email scope (as UserInfo releases the address), opaque or JWT.</value>
         [DataMember(Name = "username", EmitDefaultValue = false)]
         public string Username { get; set; }
 
@@ -166,6 +168,13 @@ namespace LumoAuth.ApiClient.Model
         public Object Act { get; set; }
 
         /// <summary>
+        /// RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent&#39;s just-in-time token. JWT and opaque tokens.
+        /// </summary>
+        /// <value>RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent&#39;s just-in-time token. JWT and opaque tokens.</value>
+        [DataMember(Name = "authorization_details", EmitDefaultValue = false)]
+        public List<Dictionary<string, Object>> AuthorizationDetails { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -186,6 +195,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  Aud: ").Append(Aud).Append("\n");
             sb.Append("  Jti: ").Append(Jti).Append("\n");
             sb.Append("  Act: ").Append(Act).Append("\n");
+            sb.Append("  AuthorizationDetails: ").Append(AuthorizationDetails).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

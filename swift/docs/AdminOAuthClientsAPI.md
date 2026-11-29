@@ -6,11 +6,15 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**adminClientsCimdCheck**](AdminOAuthClientsAPI.md#adminclientscimdcheck) | **POST** /orgs/{orgId}/api/v1/admin/clients/cimd/check | Check a Client ID Metadata Document
 [**adminClientsGetBranding**](AdminOAuthClientsAPI.md#adminclientsgetbranding) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Get an OAuth client&#39;s login and consent page branding
+[**createAuthorizationDetailsType**](AdminOAuthClientsAPI.md#createauthorizationdetailstype) | **POST** /orgs/{orgId}/api/v1/admin/authorization-details-types | Create an authorization details type
 [**createClient**](AdminOAuthClientsAPI.md#createclient) | **POST** /orgs/{orgId}/api/v1/admin/clients | Create an OAuth client
+[**deleteAuthorizationDetailsType**](AdminOAuthClientsAPI.md#deleteauthorizationdetailstype) | **DELETE** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Delete an authorization details type
 [**deleteClient**](AdminOAuthClientsAPI.md#deleteclient) | **DELETE** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Delete an OAuth client
 [**disableClient**](AdminOAuthClientsAPI.md#disableclient) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/disable | Disable an OAuth client
 [**enableClient**](AdminOAuthClientsAPI.md#enableclient) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/enable | Enable an OAuth client
+[**getAuthorizationDetailsType**](AdminOAuthClientsAPI.md#getauthorizationdetailstype) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Get an authorization details type
 [**getClient**](AdminOAuthClientsAPI.md#getclient) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Get an OAuth client
+[**listAuthorizationDetailsTypes**](AdminOAuthClientsAPI.md#listauthorizationdetailstypes) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types | List the organization&#39;s authorization details types
 [**listClientScopes**](AdminOAuthClientsAPI.md#listclientscopes) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | List the scopes granted to an OAuth client
 [**listClients**](AdminOAuthClientsAPI.md#listclients) | **GET** /orgs/{orgId}/api/v1/admin/clients | List OAuth clients
 [**patchAdminClientsUpdateBranding**](AdminOAuthClientsAPI.md#patchadminclientsupdatebranding) | **PATCH** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Change keys of an OAuth client&#39;s login and/or consent page branding
@@ -18,6 +22,7 @@ Method | HTTP request | Description
 [**putAdminClientsUpdateBranding**](AdminOAuthClientsAPI.md#putadminclientsupdatebranding) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Replace an OAuth client&#39;s login and/or consent page branding
 [**rotateClientSecret**](AdminOAuthClientsAPI.md#rotateclientsecret) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/rotate-secret | Rotate an OAuth client secret
 [**setClientScopes**](AdminOAuthClientsAPI.md#setclientscopes) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | Replace the scopes granted to an OAuth client
+[**updateAuthorizationDetailsType**](AdminOAuthClientsAPI.md#updateauthorizationdetailstype) | **PATCH** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Update an authorization details type (only the fields that are sent change; type cannot change)
 [**updateClient**](AdminOAuthClientsAPI.md#updateclient) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Update an OAuth client (same as PATCH: only the fields that are sent change)
 
 
@@ -125,12 +130,12 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **createClient**
+# **createAuthorizationDetailsType**
 ```swift
-    open class func createClient(orgId: String, completion: @escaping (_ data: CreateClientResponse?, _ error: Error?) -> Void)
+    open class func createAuthorizationDetailsType(orgId: String, authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite, completion: @escaping (_ data: CreateAuthorizationDetailsTypeResponse?, _ error: Error?) -> Void)
 ```
 
-Create an OAuth client
+Create an authorization details type
 
 ### Example
 ```swift
@@ -138,9 +143,10 @@ Create an OAuth client
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
+let authorizationDetailsTypeWrite = AuthorizationDetailsTypeWrite(type: "type_example", name: "name_example", description: "description_example", allowedFields: ["allowedFields_example"], allowedActions: ["allowedActions_example"]) // AuthorizationDetailsTypeWrite | 
 
-// Create an OAuth client
-AdminOAuthClientsAPI.createClient(orgId: orgId) { (response, error) in
+// Create an authorization details type
+AdminOAuthClientsAPI.createAuthorizationDetailsType(orgId: orgId, authorizationDetailsTypeWrite: authorizationDetailsTypeWrite) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -157,10 +163,113 @@ AdminOAuthClientsAPI.createClient(orgId: orgId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
+ **authorizationDetailsTypeWrite** | [**AuthorizationDetailsTypeWrite**](AuthorizationDetailsTypeWrite.md) |  | 
+
+### Return type
+
+[**CreateAuthorizationDetailsTypeResponse**](CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **createClient**
+```swift
+    open class func createClient(orgId: String, oAuthClientWrite: OAuthClientWrite, completion: @escaping (_ data: CreateClientResponse?, _ error: Error?) -> Void)
+```
+
+Create an OAuth client
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let oAuthClientWrite = OAuthClientWrite(name: "name_example", redirectUris: ["redirectUris_example"], scopes: ["scopes_example"], grantTypes: ["grantTypes_example"], isConfidential: false, requiresPkce: false, cibaEnabled: false, allowedOrigins: ["allowedOrigins_example"], postLogoutRedirectUris: ["postLogoutRedirectUris_example"], frontchannelLogoutUri: "frontchannelLogoutUri_example", backchannelLogoutUri: "backchannelLogoutUri_example", accessTokenFormat: "accessTokenFormat_example", tokenEndpointAuthMethod: "tokenEndpointAuthMethod_example", jwksUri: "jwksUri_example", jwks: "TODO", fapiMode: "fapiMode_example", requirePar: false, dpopBoundAccessTokens: false, attestationBasedAuthEnabled: false, attesterIssuer: "attesterIssuer_example", attesterJwksUri: "attesterJwksUri_example", tokenExchangeEnabled: false, authorizationDetailsTypes: ["authorizationDetailsTypes_example"]) // OAuthClientWrite | 
+
+// Create an OAuth client
+AdminOAuthClientsAPI.createClient(orgId: orgId, oAuthClientWrite: oAuthClientWrite) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **oAuthClientWrite** | [**OAuthClientWrite**](OAuthClientWrite.md) |  | 
 
 ### Return type
 
 [**CreateClientResponse**](CreateClientResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deleteAuthorizationDetailsType**
+```swift
+    open class func deleteAuthorizationDetailsType(orgId: String, typeId: String, completion: @escaping (_ data: MessageResponse?, _ error: Error?) -> Void)
+```
+
+Delete an authorization details type
+
+Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let typeId = "typeId_example" // String | 
+
+// Delete an authorization details type
+AdminOAuthClientsAPI.deleteAuthorizationDetailsType(orgId: orgId, typeId: typeId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **typeId** | **String** |  | 
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
 
 ### Authorization
 
@@ -327,6 +436,56 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getAuthorizationDetailsType**
+```swift
+    open class func getAuthorizationDetailsType(orgId: String, typeId: String, completion: @escaping (_ data: GetAuthorizationDetailsTypeResponse?, _ error: Error?) -> Void)
+```
+
+Get an authorization details type
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let typeId = "typeId_example" // String | 
+
+// Get an authorization details type
+AdminOAuthClientsAPI.getAuthorizationDetailsType(orgId: orgId, typeId: typeId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **typeId** | **String** |  | 
+
+### Return type
+
+[**GetAuthorizationDetailsTypeResponse**](GetAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getClient**
 ```swift
     open class func getClient(orgId: String, clientId: String, completion: @escaping (_ data: GetClientResponse?, _ error: Error?) -> Void)
@@ -365,6 +524,56 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**GetClientResponse**](GetClientResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **listAuthorizationDetailsTypes**
+```swift
+    open class func listAuthorizationDetailsTypes(orgId: String, completion: @escaping (_ data: ListAuthorizationDetailsTypesResponse?, _ error: Error?) -> Void)
+```
+
+List the organization's authorization details types
+
+The RFC 9396 authorization details types that the organization's applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+
+// List the organization's authorization details types
+AdminOAuthClientsAPI.listAuthorizationDetailsTypes(orgId: orgId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+
+### Return type
+
+[**ListAuthorizationDetailsTypesResponse**](ListAuthorizationDetailsTypesResponse.md)
 
 ### Authorization
 
@@ -531,7 +740,7 @@ Name | Type | Description  | Notes
 
 # **patchClient**
 ```swift
-    open class func patchClient(orgId: String, clientId: String, completion: @escaping (_ data: UpdateClientResponse?, _ error: Error?) -> Void)
+    open class func patchClient(orgId: String, clientId: String, oAuthClientWrite: OAuthClientWrite, completion: @escaping (_ data: UpdateClientResponse?, _ error: Error?) -> Void)
 ```
 
 Update an OAuth client
@@ -545,9 +754,10 @@ import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
 let clientId = "clientId_example" // String | 
+let oAuthClientWrite = OAuthClientWrite(name: "name_example", redirectUris: ["redirectUris_example"], scopes: ["scopes_example"], grantTypes: ["grantTypes_example"], isConfidential: false, requiresPkce: false, cibaEnabled: false, allowedOrigins: ["allowedOrigins_example"], postLogoutRedirectUris: ["postLogoutRedirectUris_example"], frontchannelLogoutUri: "frontchannelLogoutUri_example", backchannelLogoutUri: "backchannelLogoutUri_example", accessTokenFormat: "accessTokenFormat_example", tokenEndpointAuthMethod: "tokenEndpointAuthMethod_example", jwksUri: "jwksUri_example", jwks: "TODO", fapiMode: "fapiMode_example", requirePar: false, dpopBoundAccessTokens: false, attestationBasedAuthEnabled: false, attesterIssuer: "attesterIssuer_example", attesterJwksUri: "attesterJwksUri_example", tokenExchangeEnabled: false, authorizationDetailsTypes: ["authorizationDetailsTypes_example"]) // OAuthClientWrite | 
 
 // Update an OAuth client
-AdminOAuthClientsAPI.patchClient(orgId: orgId, clientId: clientId) { (response, error) in
+AdminOAuthClientsAPI.patchClient(orgId: orgId, clientId: clientId, oAuthClientWrite: oAuthClientWrite) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -565,6 +775,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
  **clientId** | **String** |  | 
+ **oAuthClientWrite** | [**OAuthClientWrite**](OAuthClientWrite.md) |  | 
 
 ### Return type
 
@@ -576,7 +787,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -689,7 +900,7 @@ Name | Type | Description  | Notes
 
 # **setClientScopes**
 ```swift
-    open class func setClientScopes(orgId: String, clientId: String, completion: @escaping (_ data: SetClientScopesResponse?, _ error: Error?) -> Void)
+    open class func setClientScopes(orgId: String, clientId: String, setClientScopesRequest: SetClientScopesRequest, completion: @escaping (_ data: SetClientScopesResponse?, _ error: Error?) -> Void)
 ```
 
 Replace the scopes granted to an OAuth client
@@ -703,9 +914,10 @@ import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
 let clientId = "clientId_example" // String | 
+let setClientScopesRequest = SetClientScopesRequest(scopes: ["scopes_example"]) // SetClientScopesRequest | 
 
 // Replace the scopes granted to an OAuth client
-AdminOAuthClientsAPI.setClientScopes(orgId: orgId, clientId: clientId) { (response, error) in
+AdminOAuthClientsAPI.setClientScopes(orgId: orgId, clientId: clientId, setClientScopesRequest: setClientScopesRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -723,6 +935,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
  **clientId** | **String** |  | 
+ **setClientScopesRequest** | [**SetClientScopesRequest**](SetClientScopesRequest.md) |  | 
 
 ### Return type
 
@@ -734,14 +947,66 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **updateAuthorizationDetailsType**
+```swift
+    open class func updateAuthorizationDetailsType(orgId: String, typeId: String, authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite, completion: @escaping (_ data: CreateAuthorizationDetailsTypeResponse?, _ error: Error?) -> Void)
+```
+
+Update an authorization details type (only the fields that are sent change; type cannot change)
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let typeId = "typeId_example" // String | 
+let authorizationDetailsTypeWrite = AuthorizationDetailsTypeWrite(type: "type_example", name: "name_example", description: "description_example", allowedFields: ["allowedFields_example"], allowedActions: ["allowedActions_example"]) // AuthorizationDetailsTypeWrite | 
+
+// Update an authorization details type (only the fields that are sent change; type cannot change)
+AdminOAuthClientsAPI.updateAuthorizationDetailsType(orgId: orgId, typeId: typeId, authorizationDetailsTypeWrite: authorizationDetailsTypeWrite) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **typeId** | **String** |  | 
+ **authorizationDetailsTypeWrite** | [**AuthorizationDetailsTypeWrite**](AuthorizationDetailsTypeWrite.md) |  | 
+
+### Return type
+
+[**CreateAuthorizationDetailsTypeResponse**](CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateClient**
 ```swift
-    open class func updateClient(orgId: String, clientId: String, completion: @escaping (_ data: UpdateClientResponse?, _ error: Error?) -> Void)
+    open class func updateClient(orgId: String, clientId: String, oAuthClientWrite: OAuthClientWrite, completion: @escaping (_ data: UpdateClientResponse?, _ error: Error?) -> Void)
 ```
 
 Update an OAuth client (same as PATCH: only the fields that are sent change)
@@ -755,9 +1020,10 @@ import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
 let clientId = "clientId_example" // String | 
+let oAuthClientWrite = OAuthClientWrite(name: "name_example", redirectUris: ["redirectUris_example"], scopes: ["scopes_example"], grantTypes: ["grantTypes_example"], isConfidential: false, requiresPkce: false, cibaEnabled: false, allowedOrigins: ["allowedOrigins_example"], postLogoutRedirectUris: ["postLogoutRedirectUris_example"], frontchannelLogoutUri: "frontchannelLogoutUri_example", backchannelLogoutUri: "backchannelLogoutUri_example", accessTokenFormat: "accessTokenFormat_example", tokenEndpointAuthMethod: "tokenEndpointAuthMethod_example", jwksUri: "jwksUri_example", jwks: "TODO", fapiMode: "fapiMode_example", requirePar: false, dpopBoundAccessTokens: false, attestationBasedAuthEnabled: false, attesterIssuer: "attesterIssuer_example", attesterJwksUri: "attesterJwksUri_example", tokenExchangeEnabled: false, authorizationDetailsTypes: ["authorizationDetailsTypes_example"]) // OAuthClientWrite | 
 
 // Update an OAuth client (same as PATCH: only the fields that are sent change)
-AdminOAuthClientsAPI.updateClient(orgId: orgId, clientId: clientId) { (response, error) in
+AdminOAuthClientsAPI.updateClient(orgId: orgId, clientId: clientId, oAuthClientWrite: oAuthClientWrite) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -775,6 +1041,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
  **clientId** | **String** |  | 
+ **oAuthClientWrite** | [**OAuthClientWrite**](OAuthClientWrite.md) |  | 
 
 ### Return type
 
@@ -786,7 +1053,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

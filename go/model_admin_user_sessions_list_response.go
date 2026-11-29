@@ -1,7 +1,7 @@
 /*
 LumoAuth API
 
-LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
 API version: 1.0.0
 Contact: sdk@lumoauth.dev
@@ -21,7 +21,7 @@ var _ MappedNullable = &AdminUserSessionsListResponse{}
 // AdminUserSessionsListResponse struct for AdminUserSessionsListResponse
 type AdminUserSessionsListResponse struct {
 	Data []UserSession `json:"data,omitempty"`
-	Meta *AdminScopesListResponseMeta `json:"meta,omitempty"`
+	Meta *ListAuthorizationDetailsTypesResponseMeta `json:"meta,omitempty"`
 	Pagination *PaginationMeta `json:"pagination,omitempty"`
 }
 
@@ -75,9 +75,9 @@ func (o *AdminUserSessionsListResponse) SetData(v []UserSession) {
 }
 
 // GetMeta returns the Meta field value if set, zero value otherwise.
-func (o *AdminUserSessionsListResponse) GetMeta() AdminScopesListResponseMeta {
+func (o *AdminUserSessionsListResponse) GetMeta() ListAuthorizationDetailsTypesResponseMeta {
 	if o == nil || IsNil(o.Meta) {
-		var ret AdminScopesListResponseMeta
+		var ret ListAuthorizationDetailsTypesResponseMeta
 		return ret
 	}
 	return *o.Meta
@@ -85,7 +85,7 @@ func (o *AdminUserSessionsListResponse) GetMeta() AdminScopesListResponseMeta {
 
 // GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AdminUserSessionsListResponse) GetMetaOk() (*AdminScopesListResponseMeta, bool) {
+func (o *AdminUserSessionsListResponse) GetMetaOk() (*ListAuthorizationDetailsTypesResponseMeta, bool) {
 	if o == nil || IsNil(o.Meta) {
 		return nil, false
 	}
@@ -101,8 +101,8 @@ func (o *AdminUserSessionsListResponse) HasMeta() bool {
 	return false
 }
 
-// SetMeta gets a reference to the given AdminScopesListResponseMeta and assigns it to the Meta field.
-func (o *AdminUserSessionsListResponse) SetMeta(v AdminScopesListResponseMeta) {
+// SetMeta gets a reference to the given ListAuthorizationDetailsTypesResponseMeta and assigns it to the Meta field.
+func (o *AdminUserSessionsListResponse) SetMeta(v ListAuthorizationDetailsTypesResponseMeta) {
 	o.Meta = &v
 }
 

@@ -1,6 +1,6 @@
 /*
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -18,15 +18,21 @@ import io.lumoauth.client.model.AdminClientsCimdCheckRequest;
 import io.lumoauth.client.model.AdminClientsCimdCheckResponse;
 import io.lumoauth.client.model.AdminClientsGetBrandingResponse;
 import io.lumoauth.client.model.AdminClientsGetBrandingResponseData;
+import io.lumoauth.client.model.AuthorizationDetailsTypeWrite;
+import io.lumoauth.client.model.CreateAuthorizationDetailsTypeResponse;
 import io.lumoauth.client.model.CreateClientResponse;
+import io.lumoauth.client.model.GetAuthorizationDetailsTypeResponse;
 import io.lumoauth.client.model.GetClientResponse;
+import io.lumoauth.client.model.ListAuthorizationDetailsTypesResponse;
 import io.lumoauth.client.model.ListClientScopesResponse;
 import io.lumoauth.client.model.ListClientsResponse;
 import io.lumoauth.client.model.MessageResponse;
+import io.lumoauth.client.model.OAuthClientWrite;
 import io.lumoauth.client.model.PatchAdminClientsUpdateBrandingResponse;
 import io.lumoauth.client.model.PutAdminClientsUpdateBrandingRequest;
 import io.lumoauth.client.model.PutAdminClientsUpdateBrandingResponse;
 import io.lumoauth.client.model.RotateClientSecretResponse;
+import io.lumoauth.client.model.SetClientScopesRequest;
 import io.lumoauth.client.model.SetClientScopesResponse;
 import io.lumoauth.client.model.UpdateClientResponse;
 import org.junit.jupiter.api.Disabled;
@@ -76,6 +82,19 @@ public class AdminOAuthClientsApiTest {
     }
 
     /**
+     * Create an authorization details type
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void createAuthorizationDetailsTypeTest() throws ApiException {
+        String orgId = null;
+        AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite = null;
+        CreateAuthorizationDetailsTypeResponse response = api.createAuthorizationDetailsType(orgId, authorizationDetailsTypeWrite);
+        // TODO: test validations
+    }
+
+    /**
      * Create an OAuth client
      *
      * @throws ApiException if the Api call fails
@@ -83,7 +102,23 @@ public class AdminOAuthClientsApiTest {
     @Test
     public void createClientTest() throws ApiException {
         String orgId = null;
-        CreateClientResponse response = api.createClient(orgId);
+        OAuthClientWrite oauthClientWrite = null;
+        CreateClientResponse response = api.createClient(orgId, oauthClientWrite);
+        // TODO: test validations
+    }
+
+    /**
+     * Delete an authorization details type
+     *
+     * Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteAuthorizationDetailsTypeTest() throws ApiException {
+        String orgId = null;
+        String typeId = null;
+        MessageResponse response = api.deleteAuthorizationDetailsType(orgId, typeId);
         // TODO: test validations
     }
 
@@ -131,6 +166,19 @@ public class AdminOAuthClientsApiTest {
     }
 
     /**
+     * Get an authorization details type
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getAuthorizationDetailsTypeTest() throws ApiException {
+        String orgId = null;
+        String typeId = null;
+        GetAuthorizationDetailsTypeResponse response = api.getAuthorizationDetailsType(orgId, typeId);
+        // TODO: test validations
+    }
+
+    /**
      * Get an OAuth client
      *
      * @throws ApiException if the Api call fails
@@ -140,6 +188,20 @@ public class AdminOAuthClientsApiTest {
         String orgId = null;
         String clientId = null;
         GetClientResponse response = api.getClient(orgId, clientId);
+        // TODO: test validations
+    }
+
+    /**
+     * List the organization&#39;s authorization details types
+     *
+     * The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void listAuthorizationDetailsTypesTest() throws ApiException {
+        String orgId = null;
+        ListAuthorizationDetailsTypesResponse response = api.listAuthorizationDetailsTypes(orgId);
         // TODO: test validations
     }
 
@@ -195,7 +257,8 @@ public class AdminOAuthClientsApiTest {
     public void patchClientTest() throws ApiException {
         String orgId = null;
         String clientId = null;
-        UpdateClientResponse response = api.patchClient(orgId, clientId);
+        OAuthClientWrite oauthClientWrite = null;
+        UpdateClientResponse response = api.patchClient(orgId, clientId, oauthClientWrite);
         // TODO: test validations
     }
 
@@ -241,7 +304,22 @@ public class AdminOAuthClientsApiTest {
     public void setClientScopesTest() throws ApiException {
         String orgId = null;
         String clientId = null;
-        SetClientScopesResponse response = api.setClientScopes(orgId, clientId);
+        SetClientScopesRequest setClientScopesRequest = null;
+        SetClientScopesResponse response = api.setClientScopes(orgId, clientId, setClientScopesRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Update an authorization details type (only the fields that are sent change; type cannot change)
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void updateAuthorizationDetailsTypeTest() throws ApiException {
+        String orgId = null;
+        String typeId = null;
+        AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite = null;
+        CreateAuthorizationDetailsTypeResponse response = api.updateAuthorizationDetailsType(orgId, typeId, authorizationDetailsTypeWrite);
         // TODO: test validations
     }
 
@@ -256,7 +334,8 @@ public class AdminOAuthClientsApiTest {
     public void updateClientTest() throws ApiException {
         String orgId = null;
         String clientId = null;
-        UpdateClientResponse response = api.updateClient(orgId, clientId);
+        OAuthClientWrite oauthClientWrite = null;
+        UpdateClientResponse response = api.updateClient(orgId, clientId, oauthClientWrite);
         // TODO: test validations
     }
 

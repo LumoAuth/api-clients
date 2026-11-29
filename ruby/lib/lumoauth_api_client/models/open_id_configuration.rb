@@ -1,7 +1,7 @@
 =begin
 #LumoAuth API
 
-#LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+#LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
 The version of the OpenAPI document: 1.0.0
 Contact: sdk@lumoauth.dev
@@ -123,6 +123,9 @@ module LumoAuthApiClient
     # Only when the organization accepts ID-JAGs.
     attr_accessor :authorization_grant_profiles_supported
 
+    # RFC 9396 §10: the organization's authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one.
+    attr_accessor :authorization_details_types_supported
+
     # The Privacy policy URL of the organization's login page settings. Only when it is set.
     attr_accessor :op_policy_uri
 
@@ -183,6 +186,7 @@ module LumoAuthApiClient
         :'client_id_metadata_document_supported' => :'client_id_metadata_document_supported',
         :'protected_resources' => :'protected_resources',
         :'authorization_grant_profiles_supported' => :'authorization_grant_profiles_supported',
+        :'authorization_details_types_supported' => :'authorization_details_types_supported',
         :'op_policy_uri' => :'op_policy_uri',
         :'op_tos_uri' => :'op_tos_uri'
       }
@@ -252,6 +256,7 @@ module LumoAuthApiClient
         :'client_id_metadata_document_supported' => :'Boolean',
         :'protected_resources' => :'Array<String>',
         :'authorization_grant_profiles_supported' => :'Array<String>',
+        :'authorization_details_types_supported' => :'Array<String>',
         :'op_policy_uri' => :'String',
         :'op_tos_uri' => :'String'
       }
@@ -543,6 +548,12 @@ module LumoAuthApiClient
         end
       end
 
+      if attributes.key?(:'authorization_details_types_supported')
+        if (value = attributes[:'authorization_details_types_supported']).is_a?(Array)
+          self.authorization_details_types_supported = value
+        end
+      end
+
       if attributes.key?(:'op_policy_uri')
         self.op_policy_uri = attributes[:'op_policy_uri']
       end
@@ -728,6 +739,7 @@ module LumoAuthApiClient
           client_id_metadata_document_supported == o.client_id_metadata_document_supported &&
           protected_resources == o.protected_resources &&
           authorization_grant_profiles_supported == o.authorization_grant_profiles_supported &&
+          authorization_details_types_supported == o.authorization_details_types_supported &&
           op_policy_uri == o.op_policy_uri &&
           op_tos_uri == o.op_tos_uri
     end
@@ -741,7 +753,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [issuer, authorization_endpoint, token_endpoint, jwks_uri, response_types_supported, subject_types_supported, id_token_signing_alg_values_supported, userinfo_endpoint, registration_endpoint, scopes_supported, claims_supported, response_modes_supported, authorization_signing_alg_values_supported, grant_types_supported, device_authorization_endpoint, token_endpoint_auth_methods_supported, token_endpoint_auth_signing_alg_values_supported, claim_types_supported, claims_parameter_supported, request_parameter_supported, request_uri_parameter_supported, require_request_uri_registration, require_signed_request_object, request_object_signing_alg_values_supported, ui_locales_supported, prompt_values_supported, acr_values_supported, code_challenge_methods_supported, authorization_response_iss_parameter_supported, pushed_authorization_request_endpoint, require_pushed_authorization_requests, dpop_signing_alg_values_supported, introspection_endpoint, introspection_endpoint_auth_methods_supported, revocation_endpoint, revocation_endpoint_auth_methods_supported, resource_indicators_supported, end_session_endpoint, check_session_iframe, frontchannel_logout_supported, frontchannel_logout_session_supported, backchannel_logout_supported, backchannel_logout_session_supported, backchannel_authentication_endpoint, backchannel_token_delivery_modes_supported, backchannel_user_code_parameter_supported, service_documentation, entity_profiles_supported, client_id_metadata_document_supported, protected_resources, authorization_grant_profiles_supported, op_policy_uri, op_tos_uri].hash
+      [issuer, authorization_endpoint, token_endpoint, jwks_uri, response_types_supported, subject_types_supported, id_token_signing_alg_values_supported, userinfo_endpoint, registration_endpoint, scopes_supported, claims_supported, response_modes_supported, authorization_signing_alg_values_supported, grant_types_supported, device_authorization_endpoint, token_endpoint_auth_methods_supported, token_endpoint_auth_signing_alg_values_supported, claim_types_supported, claims_parameter_supported, request_parameter_supported, request_uri_parameter_supported, require_request_uri_registration, require_signed_request_object, request_object_signing_alg_values_supported, ui_locales_supported, prompt_values_supported, acr_values_supported, code_challenge_methods_supported, authorization_response_iss_parameter_supported, pushed_authorization_request_endpoint, require_pushed_authorization_requests, dpop_signing_alg_values_supported, introspection_endpoint, introspection_endpoint_auth_methods_supported, revocation_endpoint, revocation_endpoint_auth_methods_supported, resource_indicators_supported, end_session_endpoint, check_session_iframe, frontchannel_logout_supported, frontchannel_logout_session_supported, backchannel_logout_supported, backchannel_logout_session_supported, backchannel_authentication_endpoint, backchannel_token_delivery_modes_supported, backchannel_user_code_parameter_supported, service_documentation, entity_profiles_supported, client_id_metadata_document_supported, protected_resources, authorization_grant_profiles_supported, authorization_details_types_supported, op_policy_uri, op_tos_uri].hash
     end
 
     # Builds the object from hash

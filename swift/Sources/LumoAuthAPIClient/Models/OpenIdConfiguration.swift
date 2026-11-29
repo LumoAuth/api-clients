@@ -69,12 +69,14 @@ public struct OpenIdConfiguration: Codable, JSONEncodable, Hashable {
     public var protectedResources: [String]?
     /** Only when the organization accepts ID-JAGs. */
     public var authorizationGrantProfilesSupported: [String]?
+    /** RFC 9396 §10: the organization's authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one. */
+    public var authorizationDetailsTypesSupported: [String]?
     /** The Privacy policy URL of the organization's login page settings. Only when it is set. */
     public var opPolicyUri: String?
     /** The Terms of service URL of the organization's login page settings. Only when it is set. */
     public var opTosUri: String?
 
-    public init(issuer: String, authorizationEndpoint: String, tokenEndpoint: String, jwksUri: String, responseTypesSupported: [String], subjectTypesSupported: [String], idTokenSigningAlgValuesSupported: [String], userinfoEndpoint: String? = nil, registrationEndpoint: String? = nil, scopesSupported: [String]? = nil, claimsSupported: [String]? = nil, responseModesSupported: [String]? = nil, authorizationSigningAlgValuesSupported: [String]? = nil, grantTypesSupported: [String]? = nil, deviceAuthorizationEndpoint: String? = nil, tokenEndpointAuthMethodsSupported: [String]? = nil, tokenEndpointAuthSigningAlgValuesSupported: [String]? = nil, claimTypesSupported: [String]? = nil, claimsParameterSupported: Bool? = nil, requestParameterSupported: Bool? = nil, requestUriParameterSupported: Bool? = nil, requireRequestUriRegistration: Bool? = nil, requireSignedRequestObject: Bool? = nil, requestObjectSigningAlgValuesSupported: [String]? = nil, uiLocalesSupported: [String]? = nil, promptValuesSupported: [String]? = nil, acrValuesSupported: [String]? = nil, codeChallengeMethodsSupported: [String]? = nil, authorizationResponseIssParameterSupported: Bool? = nil, pushedAuthorizationRequestEndpoint: String? = nil, requirePushedAuthorizationRequests: Bool? = nil, dpopSigningAlgValuesSupported: [String]? = nil, introspectionEndpoint: String? = nil, introspectionEndpointAuthMethodsSupported: [String]? = nil, revocationEndpoint: String? = nil, revocationEndpointAuthMethodsSupported: [String]? = nil, resourceIndicatorsSupported: Bool? = nil, endSessionEndpoint: String? = nil, checkSessionIframe: String? = nil, frontchannelLogoutSupported: Bool? = nil, frontchannelLogoutSessionSupported: Bool? = nil, backchannelLogoutSupported: Bool? = nil, backchannelLogoutSessionSupported: Bool? = nil, backchannelAuthenticationEndpoint: String? = nil, backchannelTokenDeliveryModesSupported: [String]? = nil, backchannelUserCodeParameterSupported: Bool? = nil, serviceDocumentation: String? = nil, entityProfilesSupported: [String]? = nil, clientIdMetadataDocumentSupported: Bool? = nil, protectedResources: [String]? = nil, authorizationGrantProfilesSupported: [String]? = nil, opPolicyUri: String? = nil, opTosUri: String? = nil) {
+    public init(issuer: String, authorizationEndpoint: String, tokenEndpoint: String, jwksUri: String, responseTypesSupported: [String], subjectTypesSupported: [String], idTokenSigningAlgValuesSupported: [String], userinfoEndpoint: String? = nil, registrationEndpoint: String? = nil, scopesSupported: [String]? = nil, claimsSupported: [String]? = nil, responseModesSupported: [String]? = nil, authorizationSigningAlgValuesSupported: [String]? = nil, grantTypesSupported: [String]? = nil, deviceAuthorizationEndpoint: String? = nil, tokenEndpointAuthMethodsSupported: [String]? = nil, tokenEndpointAuthSigningAlgValuesSupported: [String]? = nil, claimTypesSupported: [String]? = nil, claimsParameterSupported: Bool? = nil, requestParameterSupported: Bool? = nil, requestUriParameterSupported: Bool? = nil, requireRequestUriRegistration: Bool? = nil, requireSignedRequestObject: Bool? = nil, requestObjectSigningAlgValuesSupported: [String]? = nil, uiLocalesSupported: [String]? = nil, promptValuesSupported: [String]? = nil, acrValuesSupported: [String]? = nil, codeChallengeMethodsSupported: [String]? = nil, authorizationResponseIssParameterSupported: Bool? = nil, pushedAuthorizationRequestEndpoint: String? = nil, requirePushedAuthorizationRequests: Bool? = nil, dpopSigningAlgValuesSupported: [String]? = nil, introspectionEndpoint: String? = nil, introspectionEndpointAuthMethodsSupported: [String]? = nil, revocationEndpoint: String? = nil, revocationEndpointAuthMethodsSupported: [String]? = nil, resourceIndicatorsSupported: Bool? = nil, endSessionEndpoint: String? = nil, checkSessionIframe: String? = nil, frontchannelLogoutSupported: Bool? = nil, frontchannelLogoutSessionSupported: Bool? = nil, backchannelLogoutSupported: Bool? = nil, backchannelLogoutSessionSupported: Bool? = nil, backchannelAuthenticationEndpoint: String? = nil, backchannelTokenDeliveryModesSupported: [String]? = nil, backchannelUserCodeParameterSupported: Bool? = nil, serviceDocumentation: String? = nil, entityProfilesSupported: [String]? = nil, clientIdMetadataDocumentSupported: Bool? = nil, protectedResources: [String]? = nil, authorizationGrantProfilesSupported: [String]? = nil, authorizationDetailsTypesSupported: [String]? = nil, opPolicyUri: String? = nil, opTosUri: String? = nil) {
         self.issuer = issuer
         self.authorizationEndpoint = authorizationEndpoint
         self.tokenEndpoint = tokenEndpoint
@@ -126,6 +128,7 @@ public struct OpenIdConfiguration: Codable, JSONEncodable, Hashable {
         self.clientIdMetadataDocumentSupported = clientIdMetadataDocumentSupported
         self.protectedResources = protectedResources
         self.authorizationGrantProfilesSupported = authorizationGrantProfilesSupported
+        self.authorizationDetailsTypesSupported = authorizationDetailsTypesSupported
         self.opPolicyUri = opPolicyUri
         self.opTosUri = opTosUri
     }
@@ -182,6 +185,7 @@ public struct OpenIdConfiguration: Codable, JSONEncodable, Hashable {
         case clientIdMetadataDocumentSupported = "client_id_metadata_document_supported"
         case protectedResources = "protected_resources"
         case authorizationGrantProfilesSupported = "authorization_grant_profiles_supported"
+        case authorizationDetailsTypesSupported = "authorization_details_types_supported"
         case opPolicyUri = "op_policy_uri"
         case opTosUri = "op_tos_uri"
     }
@@ -241,6 +245,7 @@ public struct OpenIdConfiguration: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(clientIdMetadataDocumentSupported, forKey: .clientIdMetadataDocumentSupported)
         try container.encodeIfPresent(protectedResources, forKey: .protectedResources)
         try container.encodeIfPresent(authorizationGrantProfilesSupported, forKey: .authorizationGrantProfilesSupported)
+        try container.encodeIfPresent(authorizationDetailsTypesSupported, forKey: .authorizationDetailsTypesSupported)
         try container.encodeIfPresent(opPolicyUri, forKey: .opPolicyUri)
         try container.encodeIfPresent(opTosUri, forKey: .opTosUri)
     }

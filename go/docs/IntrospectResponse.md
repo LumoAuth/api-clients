@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Scope** | Pointer to **string** | Space-separated scopes. | [optional] 
 **ClientId** | Pointer to **NullableString** |  | [optional] 
 **Sub** | Pointer to **string** | User id, or client_… / agent_… for non-user subjects. | [optional] 
-**Username** | Pointer to **string** | The user&#39;s email (user-bound tokens only). | [optional] 
+**Username** | Pointer to **string** | The user&#39;s e-mail address: only for a user token that carries the email scope (as UserInfo releases the address), opaque or JWT. | [optional] 
 **Exp** | Pointer to **int32** | Expiry, Unix seconds. | [optional] 
 **Iat** | Pointer to **int32** | Issued-at, Unix seconds. | [optional] 
 **Nbf** | Pointer to **int32** | Not-before, Unix seconds (JWT tokens only). | [optional] 
@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **Aud** | Pointer to [**IntrospectResponseAud**](IntrospectResponseAud.md) |  | [optional] 
 **Jti** | Pointer to **string** | JWT id (JWT tokens only). | [optional] 
 **Act** | Pointer to **map[string]interface{}** | RFC 8693 actor of a delegated access token (token exchange, or a redeemed identity assertion), with earlier actors nested under &#x60;act&#x60;. JWT and opaque tokens. | [optional] 
+**AuthorizationDetails** | Pointer to **[]map[string]interface{}** | RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent&#39;s just-in-time token. JWT and opaque tokens. | [optional] 
 
 ## Methods
 
@@ -366,6 +367,31 @@ SetAct sets Act field to given value.
 `func (o *IntrospectResponse) HasAct() bool`
 
 HasAct returns a boolean if a field has been set.
+
+### GetAuthorizationDetails
+
+`func (o *IntrospectResponse) GetAuthorizationDetails() []map[string]interface{}`
+
+GetAuthorizationDetails returns the AuthorizationDetails field if non-nil, zero value otherwise.
+
+### GetAuthorizationDetailsOk
+
+`func (o *IntrospectResponse) GetAuthorizationDetailsOk() (*[]map[string]interface{}, bool)`
+
+GetAuthorizationDetailsOk returns a tuple with the AuthorizationDetails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthorizationDetails
+
+`func (o *IntrospectResponse) SetAuthorizationDetails(v []map[string]interface{})`
+
+SetAuthorizationDetails sets AuthorizationDetails field to given value.
+
+### HasAuthorizationDetails
+
+`func (o *IntrospectResponse) HasAuthorizationDetails() bool`
+
+HasAuthorizationDetails returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

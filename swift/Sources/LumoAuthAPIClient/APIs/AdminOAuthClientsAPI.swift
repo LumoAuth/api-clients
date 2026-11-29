@@ -110,14 +110,61 @@ open class AdminOAuthClientsAPI {
     }
 
     /**
+     Create an authorization details type
+     
+     - parameter orgId: (path)  
+     - parameter authorizationDetailsTypeWrite: (body)  
+     - returns: CreateAuthorizationDetailsTypeResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func createAuthorizationDetailsType(orgId: String, authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite) async throws -> CreateAuthorizationDetailsTypeResponse {
+        return try await createAuthorizationDetailsTypeWithRequestBuilder(orgId: orgId, authorizationDetailsTypeWrite: authorizationDetailsTypeWrite).execute().body
+    }
+
+    /**
+     Create an authorization details type
+     - POST /orgs/{orgId}/api/v1/admin/authorization-details-types
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter authorizationDetailsTypeWrite: (body)  
+     - returns: RequestBuilder<CreateAuthorizationDetailsTypeResponse> 
+     */
+    open class func createAuthorizationDetailsTypeWithRequestBuilder(orgId: String, authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite) -> RequestBuilder<CreateAuthorizationDetailsTypeResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/authorization-details-types"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: authorizationDetailsTypeWrite)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateAuthorizationDetailsTypeResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Create an OAuth client
      
      - parameter orgId: (path)  
+     - parameter oAuthClientWrite: (body)  
      - returns: CreateClientResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func createClient(orgId: String) async throws -> CreateClientResponse {
-        return try await createClientWithRequestBuilder(orgId: orgId).execute().body
+    open class func createClient(orgId: String, oAuthClientWrite: OAuthClientWrite) async throws -> CreateClientResponse {
+        return try await createClientWithRequestBuilder(orgId: orgId, oAuthClientWrite: oAuthClientWrite).execute().body
     }
 
     /**
@@ -130,13 +177,64 @@ open class AdminOAuthClientsAPI {
        - type: http
        - name: BearerAuth
      - parameter orgId: (path)  
+     - parameter oAuthClientWrite: (body)  
      - returns: RequestBuilder<CreateClientResponse> 
      */
-    open class func createClientWithRequestBuilder(orgId: String) -> RequestBuilder<CreateClientResponse> {
+    open class func createClientWithRequestBuilder(orgId: String, oAuthClientWrite: OAuthClientWrite) -> RequestBuilder<CreateClientResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/clients"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: oAuthClientWrite)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateClientResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Delete an authorization details type
+     
+     - parameter orgId: (path)  
+     - parameter typeId: (path)  
+     - returns: MessageResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func deleteAuthorizationDetailsType(orgId: String, typeId: String) async throws -> MessageResponse {
+        return try await deleteAuthorizationDetailsTypeWithRequestBuilder(orgId: orgId, typeId: typeId).execute().body
+    }
+
+    /**
+     Delete an authorization details type
+     - DELETE /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}
+     - Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter typeId: (path)  
+     - returns: RequestBuilder<MessageResponse> 
+     */
+    open class func deleteAuthorizationDetailsTypeWithRequestBuilder(orgId: String, typeId: String) -> RequestBuilder<MessageResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let typeIdPreEscape = "\(APIHelper.mapValueToPathItem(typeId))"
+        let typeIdPostEscape = typeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{typeId}", with: typeIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
@@ -148,9 +246,9 @@ open class AdminOAuthClientsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<CreateClientResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<MessageResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
 
     /**
@@ -303,6 +401,55 @@ open class AdminOAuthClientsAPI {
     }
 
     /**
+     Get an authorization details type
+     
+     - parameter orgId: (path)  
+     - parameter typeId: (path)  
+     - returns: GetAuthorizationDetailsTypeResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func getAuthorizationDetailsType(orgId: String, typeId: String) async throws -> GetAuthorizationDetailsTypeResponse {
+        return try await getAuthorizationDetailsTypeWithRequestBuilder(orgId: orgId, typeId: typeId).execute().body
+    }
+
+    /**
+     Get an authorization details type
+     - GET /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter typeId: (path)  
+     - returns: RequestBuilder<GetAuthorizationDetailsTypeResponse> 
+     */
+    open class func getAuthorizationDetailsTypeWithRequestBuilder(orgId: String, typeId: String) -> RequestBuilder<GetAuthorizationDetailsTypeResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let typeIdPreEscape = "\(APIHelper.mapValueToPathItem(typeId))"
+        let typeIdPostEscape = typeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{typeId}", with: typeIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<GetAuthorizationDetailsTypeResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Get an OAuth client
      
      - parameter orgId: (path)  
@@ -347,6 +494,51 @@ open class AdminOAuthClientsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<GetClientResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     List the organization's authorization details types
+     
+     - parameter orgId: (path)  
+     - returns: ListAuthorizationDetailsTypesResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func listAuthorizationDetailsTypes(orgId: String) async throws -> ListAuthorizationDetailsTypesResponse {
+        return try await listAuthorizationDetailsTypesWithRequestBuilder(orgId: orgId).execute().body
+    }
+
+    /**
+     List the organization's authorization details types
+     - GET /orgs/{orgId}/api/v1/admin/authorization-details-types
+     - The RFC 9396 authorization details types that the organization's applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - returns: RequestBuilder<ListAuthorizationDetailsTypesResponse> 
+     */
+    open class func listAuthorizationDetailsTypesWithRequestBuilder(orgId: String) -> RequestBuilder<ListAuthorizationDetailsTypesResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/authorization-details-types"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ListAuthorizationDetailsTypesResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
@@ -501,11 +693,12 @@ open class AdminOAuthClientsAPI {
      
      - parameter orgId: (path)  
      - parameter clientId: (path)  
+     - parameter oAuthClientWrite: (body)  
      - returns: UpdateClientResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func patchClient(orgId: String, clientId: String) async throws -> UpdateClientResponse {
-        return try await patchClientWithRequestBuilder(orgId: orgId, clientId: clientId).execute().body
+    open class func patchClient(orgId: String, clientId: String, oAuthClientWrite: OAuthClientWrite) async throws -> UpdateClientResponse {
+        return try await patchClientWithRequestBuilder(orgId: orgId, clientId: clientId, oAuthClientWrite: oAuthClientWrite).execute().body
     }
 
     /**
@@ -520,9 +713,10 @@ open class AdminOAuthClientsAPI {
        - name: BearerAuth
      - parameter orgId: (path)  
      - parameter clientId: (path)  
+     - parameter oAuthClientWrite: (body)  
      - returns: RequestBuilder<UpdateClientResponse> 
      */
-    open class func patchClientWithRequestBuilder(orgId: String, clientId: String) -> RequestBuilder<UpdateClientResponse> {
+    open class func patchClientWithRequestBuilder(orgId: String, clientId: String, oAuthClientWrite: OAuthClientWrite) -> RequestBuilder<UpdateClientResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/clients/{clientId}"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -531,12 +725,12 @@ open class AdminOAuthClientsAPI {
         let clientIdPostEscape = clientIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{clientId}", with: clientIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: oAuthClientWrite)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
         let localVariableNillableHeaders: [String: Any?] = [
-            :
+            "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -653,11 +847,12 @@ open class AdminOAuthClientsAPI {
      
      - parameter orgId: (path)  
      - parameter clientId: (path)  
+     - parameter setClientScopesRequest: (body)  
      - returns: SetClientScopesResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func setClientScopes(orgId: String, clientId: String) async throws -> SetClientScopesResponse {
-        return try await setClientScopesWithRequestBuilder(orgId: orgId, clientId: clientId).execute().body
+    open class func setClientScopes(orgId: String, clientId: String, setClientScopesRequest: SetClientScopesRequest) async throws -> SetClientScopesResponse {
+        return try await setClientScopesWithRequestBuilder(orgId: orgId, clientId: clientId, setClientScopesRequest: setClientScopesRequest).execute().body
     }
 
     /**
@@ -672,9 +867,10 @@ open class AdminOAuthClientsAPI {
        - name: BearerAuth
      - parameter orgId: (path)  
      - parameter clientId: (path)  
+     - parameter setClientScopesRequest: (body)  
      - returns: RequestBuilder<SetClientScopesResponse> 
      */
-    open class func setClientScopesWithRequestBuilder(orgId: String, clientId: String) -> RequestBuilder<SetClientScopesResponse> {
+    open class func setClientScopesWithRequestBuilder(orgId: String, clientId: String, setClientScopesRequest: SetClientScopesRequest) -> RequestBuilder<SetClientScopesResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -683,12 +879,12 @@ open class AdminOAuthClientsAPI {
         let clientIdPostEscape = clientIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{clientId}", with: clientIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: setClientScopesRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
         let localVariableNillableHeaders: [String: Any?] = [
-            :
+            "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -699,15 +895,67 @@ open class AdminOAuthClientsAPI {
     }
 
     /**
+     Update an authorization details type (only the fields that are sent change; type cannot change)
+     
+     - parameter orgId: (path)  
+     - parameter typeId: (path)  
+     - parameter authorizationDetailsTypeWrite: (body)  
+     - returns: CreateAuthorizationDetailsTypeResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func updateAuthorizationDetailsType(orgId: String, typeId: String, authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite) async throws -> CreateAuthorizationDetailsTypeResponse {
+        return try await updateAuthorizationDetailsTypeWithRequestBuilder(orgId: orgId, typeId: typeId, authorizationDetailsTypeWrite: authorizationDetailsTypeWrite).execute().body
+    }
+
+    /**
+     Update an authorization details type (only the fields that are sent change; type cannot change)
+     - PATCH /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter typeId: (path)  
+     - parameter authorizationDetailsTypeWrite: (body)  
+     - returns: RequestBuilder<CreateAuthorizationDetailsTypeResponse> 
+     */
+    open class func updateAuthorizationDetailsTypeWithRequestBuilder(orgId: String, typeId: String, authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite) -> RequestBuilder<CreateAuthorizationDetailsTypeResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let typeIdPreEscape = "\(APIHelper.mapValueToPathItem(typeId))"
+        let typeIdPostEscape = typeIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{typeId}", with: typeIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: authorizationDetailsTypeWrite)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CreateAuthorizationDetailsTypeResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Update an OAuth client (same as PATCH: only the fields that are sent change)
      
      - parameter orgId: (path)  
      - parameter clientId: (path)  
+     - parameter oAuthClientWrite: (body)  
      - returns: UpdateClientResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func updateClient(orgId: String, clientId: String) async throws -> UpdateClientResponse {
-        return try await updateClientWithRequestBuilder(orgId: orgId, clientId: clientId).execute().body
+    open class func updateClient(orgId: String, clientId: String, oAuthClientWrite: OAuthClientWrite) async throws -> UpdateClientResponse {
+        return try await updateClientWithRequestBuilder(orgId: orgId, clientId: clientId, oAuthClientWrite: oAuthClientWrite).execute().body
     }
 
     /**
@@ -722,9 +970,10 @@ open class AdminOAuthClientsAPI {
        - name: BearerAuth
      - parameter orgId: (path)  
      - parameter clientId: (path)  
+     - parameter oAuthClientWrite: (body)  
      - returns: RequestBuilder<UpdateClientResponse> 
      */
-    open class func updateClientWithRequestBuilder(orgId: String, clientId: String) -> RequestBuilder<UpdateClientResponse> {
+    open class func updateClientWithRequestBuilder(orgId: String, clientId: String, oAuthClientWrite: OAuthClientWrite) -> RequestBuilder<UpdateClientResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/clients/{clientId}"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -733,12 +982,12 @@ open class AdminOAuthClientsAPI {
         let clientIdPostEscape = clientIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{clientId}", with: clientIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
-        let localVariableParameters: [String: Any]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: oAuthClientWrite)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
         let localVariableNillableHeaders: [String: Any?] = [
-            :
+            "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)

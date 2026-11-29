@@ -1,7 +1,7 @@
 =begin
 #LumoAuth API
 
-#LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+#LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
 The version of the OpenAPI document: 1.0.0
 Contact: sdk@lumoauth.dev
@@ -162,26 +162,104 @@ module LumoAuthApiClient
       return data, status_code, headers
     end
 
+    # Create an authorization details type
+    # @param org_id [String] 
+    # @param authorization_details_type_write [AuthorizationDetailsTypeWrite] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateAuthorizationDetailsTypeResponse]
+    def create_authorization_details_type(org_id, authorization_details_type_write, opts = {})
+      data, _status_code, _headers = create_authorization_details_type_with_http_info(org_id, authorization_details_type_write, opts)
+      data
+    end
+
+    # Create an authorization details type
+    # @param org_id [String] 
+    # @param authorization_details_type_write [AuthorizationDetailsTypeWrite] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateAuthorizationDetailsTypeResponse, Integer, Hash)>] CreateAuthorizationDetailsTypeResponse data, response status code and response headers
+    def create_authorization_details_type_with_http_info(org_id, authorization_details_type_write, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminOAuthClientsApi.create_authorization_details_type ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminOAuthClientsApi.create_authorization_details_type"
+      end
+      # verify the required parameter 'authorization_details_type_write' is set
+      if @api_client.config.client_side_validation && authorization_details_type_write.nil?
+        fail ArgumentError, "Missing the required parameter 'authorization_details_type_write' when calling AdminOAuthClientsApi.create_authorization_details_type"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(authorization_details_type_write)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateAuthorizationDetailsTypeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminOAuthClientsApi.create_authorization_details_type",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminOAuthClientsApi#create_authorization_details_type\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create an OAuth client
     # @param org_id [String] 
+    # @param o_auth_client_write [OAuthClientWrite] 
     # @param [Hash] opts the optional parameters
     # @return [CreateClientResponse]
-    def create_client(org_id, opts = {})
-      data, _status_code, _headers = create_client_with_http_info(org_id, opts)
+    def create_client(org_id, o_auth_client_write, opts = {})
+      data, _status_code, _headers = create_client_with_http_info(org_id, o_auth_client_write, opts)
       data
     end
 
     # Create an OAuth client
     # @param org_id [String] 
+    # @param o_auth_client_write [OAuthClientWrite] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateClientResponse, Integer, Hash)>] CreateClientResponse data, response status code and response headers
-    def create_client_with_http_info(org_id, opts = {})
+    def create_client_with_http_info(org_id, o_auth_client_write, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdminOAuthClientsApi.create_client ...'
       end
       # verify the required parameter 'org_id' is set
       if @api_client.config.client_side_validation && org_id.nil?
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminOAuthClientsApi.create_client"
+      end
+      # verify the required parameter 'o_auth_client_write' is set
+      if @api_client.config.client_side_validation && o_auth_client_write.nil?
+        fail ArgumentError, "Missing the required parameter 'o_auth_client_write' when calling AdminOAuthClientsApi.create_client"
       end
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/clients'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
@@ -193,12 +271,17 @@ module LumoAuthApiClient
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(o_auth_client_write)
 
       # return_type
       return_type = opts[:debug_return_type] || 'CreateClientResponse'
@@ -219,6 +302,80 @@ module LumoAuthApiClient
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AdminOAuthClientsApi#create_client\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete an authorization details type
+    # Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+    # @param org_id [String] 
+    # @param type_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [MessageResponse]
+    def delete_authorization_details_type(org_id, type_id, opts = {})
+      data, _status_code, _headers = delete_authorization_details_type_with_http_info(org_id, type_id, opts)
+      data
+    end
+
+    # Delete an authorization details type
+    # Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+    # @param org_id [String] 
+    # @param type_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(MessageResponse, Integer, Hash)>] MessageResponse data, response status code and response headers
+    def delete_authorization_details_type_with_http_info(org_id, type_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminOAuthClientsApi.delete_authorization_details_type ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminOAuthClientsApi.delete_authorization_details_type"
+      end
+      # verify the required parameter 'type_id' is set
+      if @api_client.config.client_side_validation && type_id.nil?
+        fail ArgumentError, "Missing the required parameter 'type_id' when calling AdminOAuthClientsApi.delete_authorization_details_type"
+      end
+      pattern = Regexp.new(/[1-9]\d{0,8}|1\d{9}|20\d{8}|21[0-3]\d{7}|214[0-6]\d{6}|2147[0-3]\d{5}|21474[0-7]\d{4}|214748[0-2]\d{3}|2147483[0-5]\d{2}|21474836[0-3]\d|214748364[0-7]/)
+      if @api_client.config.client_side_validation && type_id !~ pattern
+        fail ArgumentError, "invalid value for 'type_id' when calling AdminOAuthClientsApi.delete_authorization_details_type, must conform to the pattern #{pattern}."
+      end
+
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'typeId' + '}', CGI.escape(type_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MessageResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminOAuthClientsApi.delete_authorization_details_type",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminOAuthClientsApi#delete_authorization_details_type\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -428,6 +585,78 @@ module LumoAuthApiClient
       return data, status_code, headers
     end
 
+    # Get an authorization details type
+    # @param org_id [String] 
+    # @param type_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [GetAuthorizationDetailsTypeResponse]
+    def get_authorization_details_type(org_id, type_id, opts = {})
+      data, _status_code, _headers = get_authorization_details_type_with_http_info(org_id, type_id, opts)
+      data
+    end
+
+    # Get an authorization details type
+    # @param org_id [String] 
+    # @param type_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetAuthorizationDetailsTypeResponse, Integer, Hash)>] GetAuthorizationDetailsTypeResponse data, response status code and response headers
+    def get_authorization_details_type_with_http_info(org_id, type_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminOAuthClientsApi.get_authorization_details_type ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminOAuthClientsApi.get_authorization_details_type"
+      end
+      # verify the required parameter 'type_id' is set
+      if @api_client.config.client_side_validation && type_id.nil?
+        fail ArgumentError, "Missing the required parameter 'type_id' when calling AdminOAuthClientsApi.get_authorization_details_type"
+      end
+      pattern = Regexp.new(/[1-9]\d{0,8}|1\d{9}|20\d{8}|21[0-3]\d{7}|214[0-6]\d{6}|2147[0-3]\d{5}|21474[0-7]\d{4}|214748[0-2]\d{3}|2147483[0-5]\d{2}|21474836[0-3]\d|214748364[0-7]/)
+      if @api_client.config.client_side_validation && type_id !~ pattern
+        fail ArgumentError, "invalid value for 'type_id' when calling AdminOAuthClientsApi.get_authorization_details_type, must conform to the pattern #{pattern}."
+      end
+
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'typeId' + '}', CGI.escape(type_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'GetAuthorizationDetailsTypeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminOAuthClientsApi.get_authorization_details_type",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminOAuthClientsApi#get_authorization_details_type\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get an OAuth client
     # @param org_id [String] 
     # @param client_id [String] 
@@ -491,6 +720,69 @@ module LumoAuthApiClient
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AdminOAuthClientsApi#get_client\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List the organization's authorization details types
+    # The RFC 9396 authorization details types that the organization's applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+    # @param org_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [ListAuthorizationDetailsTypesResponse]
+    def list_authorization_details_types(org_id, opts = {})
+      data, _status_code, _headers = list_authorization_details_types_with_http_info(org_id, opts)
+      data
+    end
+
+    # List the organization&#39;s authorization details types
+    # The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+    # @param org_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListAuthorizationDetailsTypesResponse, Integer, Hash)>] ListAuthorizationDetailsTypesResponse data, response status code and response headers
+    def list_authorization_details_types_with_http_info(org_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminOAuthClientsApi.list_authorization_details_types ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminOAuthClientsApi.list_authorization_details_types"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListAuthorizationDetailsTypesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminOAuthClientsApi.list_authorization_details_types",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminOAuthClientsApi#list_authorization_details_types\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -703,10 +995,11 @@ module LumoAuthApiClient
     # A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
     # @param org_id [String] 
     # @param client_id [String] 
+    # @param o_auth_client_write [OAuthClientWrite] 
     # @param [Hash] opts the optional parameters
     # @return [UpdateClientResponse]
-    def patch_client(org_id, client_id, opts = {})
-      data, _status_code, _headers = patch_client_with_http_info(org_id, client_id, opts)
+    def patch_client(org_id, client_id, o_auth_client_write, opts = {})
+      data, _status_code, _headers = patch_client_with_http_info(org_id, client_id, o_auth_client_write, opts)
       data
     end
 
@@ -714,9 +1007,10 @@ module LumoAuthApiClient
     # A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403.
     # @param org_id [String] 
     # @param client_id [String] 
+    # @param o_auth_client_write [OAuthClientWrite] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(UpdateClientResponse, Integer, Hash)>] UpdateClientResponse data, response status code and response headers
-    def patch_client_with_http_info(org_id, client_id, opts = {})
+    def patch_client_with_http_info(org_id, client_id, o_auth_client_write, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdminOAuthClientsApi.patch_client ...'
       end
@@ -728,6 +1022,10 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && client_id.nil?
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminOAuthClientsApi.patch_client"
       end
+      # verify the required parameter 'o_auth_client_write' is set
+      if @api_client.config.client_side_validation && o_auth_client_write.nil?
+        fail ArgumentError, "Missing the required parameter 'o_auth_client_write' when calling AdminOAuthClientsApi.patch_client"
+      end
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
 
@@ -738,12 +1036,17 @@ module LumoAuthApiClient
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(o_auth_client_write)
 
       # return_type
       return_type = opts[:debug_return_type] || 'UpdateClientResponse'
@@ -917,10 +1220,11 @@ module LumoAuthApiClient
     # A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403. Adding such a scope needs the same standing.
     # @param org_id [String] 
     # @param client_id [String] 
+    # @param set_client_scopes_request [SetClientScopesRequest] 
     # @param [Hash] opts the optional parameters
     # @return [SetClientScopesResponse]
-    def set_client_scopes(org_id, client_id, opts = {})
-      data, _status_code, _headers = set_client_scopes_with_http_info(org_id, client_id, opts)
+    def set_client_scopes(org_id, client_id, set_client_scopes_request, opts = {})
+      data, _status_code, _headers = set_client_scopes_with_http_info(org_id, client_id, set_client_scopes_request, opts)
       data
     end
 
@@ -928,9 +1232,10 @@ module LumoAuthApiClient
     # A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403. Adding such a scope needs the same standing.
     # @param org_id [String] 
     # @param client_id [String] 
+    # @param set_client_scopes_request [SetClientScopesRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(SetClientScopesResponse, Integer, Hash)>] SetClientScopesResponse data, response status code and response headers
-    def set_client_scopes_with_http_info(org_id, client_id, opts = {})
+    def set_client_scopes_with_http_info(org_id, client_id, set_client_scopes_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdminOAuthClientsApi.set_client_scopes ...'
       end
@@ -942,6 +1247,10 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && client_id.nil?
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminOAuthClientsApi.set_client_scopes"
       end
+      # verify the required parameter 'set_client_scopes_request' is set
+      if @api_client.config.client_side_validation && set_client_scopes_request.nil?
+        fail ArgumentError, "Missing the required parameter 'set_client_scopes_request' when calling AdminOAuthClientsApi.set_client_scopes"
+      end
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
 
@@ -952,12 +1261,17 @@ module LumoAuthApiClient
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(set_client_scopes_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'SetClientScopesResponse'
@@ -982,14 +1296,98 @@ module LumoAuthApiClient
       return data, status_code, headers
     end
 
+    # Update an authorization details type (only the fields that are sent change; type cannot change)
+    # @param org_id [String] 
+    # @param type_id [String] 
+    # @param authorization_details_type_write [AuthorizationDetailsTypeWrite] 
+    # @param [Hash] opts the optional parameters
+    # @return [CreateAuthorizationDetailsTypeResponse]
+    def update_authorization_details_type(org_id, type_id, authorization_details_type_write, opts = {})
+      data, _status_code, _headers = update_authorization_details_type_with_http_info(org_id, type_id, authorization_details_type_write, opts)
+      data
+    end
+
+    # Update an authorization details type (only the fields that are sent change; type cannot change)
+    # @param org_id [String] 
+    # @param type_id [String] 
+    # @param authorization_details_type_write [AuthorizationDetailsTypeWrite] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CreateAuthorizationDetailsTypeResponse, Integer, Hash)>] CreateAuthorizationDetailsTypeResponse data, response status code and response headers
+    def update_authorization_details_type_with_http_info(org_id, type_id, authorization_details_type_write, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminOAuthClientsApi.update_authorization_details_type ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminOAuthClientsApi.update_authorization_details_type"
+      end
+      # verify the required parameter 'type_id' is set
+      if @api_client.config.client_side_validation && type_id.nil?
+        fail ArgumentError, "Missing the required parameter 'type_id' when calling AdminOAuthClientsApi.update_authorization_details_type"
+      end
+      pattern = Regexp.new(/[1-9]\d{0,8}|1\d{9}|20\d{8}|21[0-3]\d{7}|214[0-6]\d{6}|2147[0-3]\d{5}|21474[0-7]\d{4}|214748[0-2]\d{3}|2147483[0-5]\d{2}|21474836[0-3]\d|214748364[0-7]/)
+      if @api_client.config.client_side_validation && type_id !~ pattern
+        fail ArgumentError, "invalid value for 'type_id' when calling AdminOAuthClientsApi.update_authorization_details_type, must conform to the pattern #{pattern}."
+      end
+
+      # verify the required parameter 'authorization_details_type_write' is set
+      if @api_client.config.client_side_validation && authorization_details_type_write.nil?
+        fail ArgumentError, "Missing the required parameter 'authorization_details_type_write' when calling AdminOAuthClientsApi.update_authorization_details_type"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'typeId' + '}', CGI.escape(type_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(authorization_details_type_write)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CreateAuthorizationDetailsTypeResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminOAuthClientsApi.update_authorization_details_type",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminOAuthClientsApi#update_authorization_details_type\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Update an OAuth client (same as PATCH: only the fields that are sent change)
     # A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
     # @param org_id [String] 
     # @param client_id [String] 
+    # @param o_auth_client_write [OAuthClientWrite] 
     # @param [Hash] opts the optional parameters
     # @return [UpdateClientResponse]
-    def update_client(org_id, client_id, opts = {})
-      data, _status_code, _headers = update_client_with_http_info(org_id, client_id, opts)
+    def update_client(org_id, client_id, o_auth_client_write, opts = {})
+      data, _status_code, _headers = update_client_with_http_info(org_id, client_id, o_auth_client_write, opts)
       data
     end
 
@@ -997,9 +1395,10 @@ module LumoAuthApiClient
     # A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403.
     # @param org_id [String] 
     # @param client_id [String] 
+    # @param o_auth_client_write [OAuthClientWrite] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(UpdateClientResponse, Integer, Hash)>] UpdateClientResponse data, response status code and response headers
-    def update_client_with_http_info(org_id, client_id, opts = {})
+    def update_client_with_http_info(org_id, client_id, o_auth_client_write, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdminOAuthClientsApi.update_client ...'
       end
@@ -1011,6 +1410,10 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && client_id.nil?
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminOAuthClientsApi.update_client"
       end
+      # verify the required parameter 'o_auth_client_write' is set
+      if @api_client.config.client_side_validation && o_auth_client_write.nil?
+        fail ArgumentError, "Missing the required parameter 'o_auth_client_write' when calling AdminOAuthClientsApi.update_client"
+      end
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
 
@@ -1021,12 +1424,17 @@ module LumoAuthApiClient
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
 
       # form parameters
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body]
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(o_auth_client_write)
 
       # return_type
       return_type = opts[:debug_return_type] || 'UpdateClientResponse'

@@ -1,7 +1,7 @@
 /*
 LumoAuth API
 
-LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
 API version: 1.0.0
 Contact: sdk@lumoauth.dev
@@ -55,6 +55,19 @@ type AdminOAuthClientsAPI interface {
 	AdminClientsGetBrandingExecute(r ApiAdminClientsGetBrandingRequest) (*AdminClientsGetBrandingResponse, *http.Response, error)
 
 	/*
+	CreateAuthorizationDetailsType Create an authorization details type
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@return ApiCreateAuthorizationDetailsTypeRequest
+	*/
+	CreateAuthorizationDetailsType(ctx context.Context, orgId string) ApiCreateAuthorizationDetailsTypeRequest
+
+	// CreateAuthorizationDetailsTypeExecute executes the request
+	//  @return CreateAuthorizationDetailsTypeResponse
+	CreateAuthorizationDetailsTypeExecute(r ApiCreateAuthorizationDetailsTypeRequest) (*CreateAuthorizationDetailsTypeResponse, *http.Response, error)
+
+	/*
 	CreateClient Create an OAuth client
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -66,6 +79,22 @@ type AdminOAuthClientsAPI interface {
 	// CreateClientExecute executes the request
 	//  @return CreateClientResponse
 	CreateClientExecute(r ApiCreateClientRequest) (*CreateClientResponse, *http.Response, error)
+
+	/*
+	DeleteAuthorizationDetailsType Delete an authorization details type
+
+	Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param typeId
+	@return ApiDeleteAuthorizationDetailsTypeRequest
+	*/
+	DeleteAuthorizationDetailsType(ctx context.Context, orgId string, typeId string) ApiDeleteAuthorizationDetailsTypeRequest
+
+	// DeleteAuthorizationDetailsTypeExecute executes the request
+	//  @return MessageResponse
+	DeleteAuthorizationDetailsTypeExecute(r ApiDeleteAuthorizationDetailsTypeRequest) (*MessageResponse, *http.Response, error)
 
 	/*
 	DeleteClient Delete an OAuth client
@@ -114,6 +143,20 @@ type AdminOAuthClientsAPI interface {
 	EnableClientExecute(r ApiEnableClientRequest) (*UpdateClientResponse, *http.Response, error)
 
 	/*
+	GetAuthorizationDetailsType Get an authorization details type
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param typeId
+	@return ApiGetAuthorizationDetailsTypeRequest
+	*/
+	GetAuthorizationDetailsType(ctx context.Context, orgId string, typeId string) ApiGetAuthorizationDetailsTypeRequest
+
+	// GetAuthorizationDetailsTypeExecute executes the request
+	//  @return GetAuthorizationDetailsTypeResponse
+	GetAuthorizationDetailsTypeExecute(r ApiGetAuthorizationDetailsTypeRequest) (*GetAuthorizationDetailsTypeResponse, *http.Response, error)
+
+	/*
 	GetClient Get an OAuth client
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -126,6 +169,21 @@ type AdminOAuthClientsAPI interface {
 	// GetClientExecute executes the request
 	//  @return GetClientResponse
 	GetClientExecute(r ApiGetClientRequest) (*GetClientResponse, *http.Response, error)
+
+	/*
+	ListAuthorizationDetailsTypes List the organization's authorization details types
+
+	The RFC 9396 authorization details types that the organization's applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@return ApiListAuthorizationDetailsTypesRequest
+	*/
+	ListAuthorizationDetailsTypes(ctx context.Context, orgId string) ApiListAuthorizationDetailsTypesRequest
+
+	// ListAuthorizationDetailsTypesExecute executes the request
+	//  @return ListAuthorizationDetailsTypesResponse
+	ListAuthorizationDetailsTypesExecute(r ApiListAuthorizationDetailsTypesRequest) (*ListAuthorizationDetailsTypesResponse, *http.Response, error)
 
 	/*
 	ListClientScopes List the scopes granted to an OAuth client
@@ -233,6 +291,20 @@ type AdminOAuthClientsAPI interface {
 	// SetClientScopesExecute executes the request
 	//  @return SetClientScopesResponse
 	SetClientScopesExecute(r ApiSetClientScopesRequest) (*SetClientScopesResponse, *http.Response, error)
+
+	/*
+	UpdateAuthorizationDetailsType Update an authorization details type (only the fields that are sent change; type cannot change)
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param typeId
+	@return ApiUpdateAuthorizationDetailsTypeRequest
+	*/
+	UpdateAuthorizationDetailsType(ctx context.Context, orgId string, typeId string) ApiUpdateAuthorizationDetailsTypeRequest
+
+	// UpdateAuthorizationDetailsTypeExecute executes the request
+	//  @return CreateAuthorizationDetailsTypeResponse
+	UpdateAuthorizationDetailsTypeExecute(r ApiUpdateAuthorizationDetailsTypeRequest) (*CreateAuthorizationDetailsTypeResponse, *http.Response, error)
 
 	/*
 	UpdateClient Update an OAuth client (same as PATCH: only the fields that are sent change)
@@ -503,10 +575,142 @@ func (a *AdminOAuthClientsAPIService) AdminClientsGetBrandingExecute(r ApiAdminC
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiCreateAuthorizationDetailsTypeRequest struct {
+	ctx context.Context
+	ApiService AdminOAuthClientsAPI
+	orgId string
+	authorizationDetailsTypeWrite *AuthorizationDetailsTypeWrite
+}
+
+func (r ApiCreateAuthorizationDetailsTypeRequest) AuthorizationDetailsTypeWrite(authorizationDetailsTypeWrite AuthorizationDetailsTypeWrite) ApiCreateAuthorizationDetailsTypeRequest {
+	r.authorizationDetailsTypeWrite = &authorizationDetailsTypeWrite
+	return r
+}
+
+func (r ApiCreateAuthorizationDetailsTypeRequest) Execute() (*CreateAuthorizationDetailsTypeResponse, *http.Response, error) {
+	return r.ApiService.CreateAuthorizationDetailsTypeExecute(r)
+}
+
+/*
+CreateAuthorizationDetailsType Create an authorization details type
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @return ApiCreateAuthorizationDetailsTypeRequest
+*/
+func (a *AdminOAuthClientsAPIService) CreateAuthorizationDetailsType(ctx context.Context, orgId string) ApiCreateAuthorizationDetailsTypeRequest {
+	return ApiCreateAuthorizationDetailsTypeRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+	}
+}
+
+// Execute executes the request
+//  @return CreateAuthorizationDetailsTypeResponse
+func (a *AdminOAuthClientsAPIService) CreateAuthorizationDetailsTypeExecute(r ApiCreateAuthorizationDetailsTypeRequest) (*CreateAuthorizationDetailsTypeResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreateAuthorizationDetailsTypeResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminOAuthClientsAPIService.CreateAuthorizationDetailsType")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/authorization-details-types"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.authorizationDetailsTypeWrite == nil {
+		return localVarReturnValue, nil, reportError("authorizationDetailsTypeWrite is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.authorizationDetailsTypeWrite
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiCreateClientRequest struct {
 	ctx context.Context
 	ApiService AdminOAuthClientsAPI
 	orgId string
+	oAuthClientWrite *OAuthClientWrite
+}
+
+func (r ApiCreateClientRequest) OAuthClientWrite(oAuthClientWrite OAuthClientWrite) ApiCreateClientRequest {
+	r.oAuthClientWrite = &oAuthClientWrite
+	return r
 }
 
 func (r ApiCreateClientRequest) Execute() (*CreateClientResponse, *http.Response, error) {
@@ -545,6 +749,132 @@ func (a *AdminOAuthClientsAPIService) CreateClientExecute(r ApiCreateClientReque
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients"
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.oAuthClientWrite == nil {
+		return localVarReturnValue, nil, reportError("oAuthClientWrite is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.oAuthClientWrite
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDeleteAuthorizationDetailsTypeRequest struct {
+	ctx context.Context
+	ApiService AdminOAuthClientsAPI
+	orgId string
+	typeId string
+}
+
+func (r ApiDeleteAuthorizationDetailsTypeRequest) Execute() (*MessageResponse, *http.Response, error) {
+	return r.ApiService.DeleteAuthorizationDetailsTypeExecute(r)
+}
+
+/*
+DeleteAuthorizationDetailsType Delete an authorization details type
+
+Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param typeId
+ @return ApiDeleteAuthorizationDetailsTypeRequest
+*/
+func (a *AdminOAuthClientsAPIService) DeleteAuthorizationDetailsType(ctx context.Context, orgId string, typeId string) ApiDeleteAuthorizationDetailsTypeRequest {
+	return ApiDeleteAuthorizationDetailsTypeRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		typeId: typeId,
+	}
+}
+
+// Execute executes the request
+//  @return MessageResponse
+func (a *AdminOAuthClientsAPIService) DeleteAuthorizationDetailsTypeExecute(r ApiDeleteAuthorizationDetailsTypeRequest) (*MessageResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *MessageResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminOAuthClientsAPIService.DeleteAuthorizationDetailsType")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"typeId"+"}", url.PathEscape(parameterValueToString(r.typeId, "typeId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -979,6 +1309,125 @@ func (a *AdminOAuthClientsAPIService) EnableClientExecute(r ApiEnableClientReque
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGetAuthorizationDetailsTypeRequest struct {
+	ctx context.Context
+	ApiService AdminOAuthClientsAPI
+	orgId string
+	typeId string
+}
+
+func (r ApiGetAuthorizationDetailsTypeRequest) Execute() (*GetAuthorizationDetailsTypeResponse, *http.Response, error) {
+	return r.ApiService.GetAuthorizationDetailsTypeExecute(r)
+}
+
+/*
+GetAuthorizationDetailsType Get an authorization details type
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param typeId
+ @return ApiGetAuthorizationDetailsTypeRequest
+*/
+func (a *AdminOAuthClientsAPIService) GetAuthorizationDetailsType(ctx context.Context, orgId string, typeId string) ApiGetAuthorizationDetailsTypeRequest {
+	return ApiGetAuthorizationDetailsTypeRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		typeId: typeId,
+	}
+}
+
+// Execute executes the request
+//  @return GetAuthorizationDetailsTypeResponse
+func (a *AdminOAuthClientsAPIService) GetAuthorizationDetailsTypeExecute(r ApiGetAuthorizationDetailsTypeRequest) (*GetAuthorizationDetailsTypeResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetAuthorizationDetailsTypeResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminOAuthClientsAPIService.GetAuthorizationDetailsType")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"typeId"+"}", url.PathEscape(parameterValueToString(r.typeId, "typeId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGetClientRequest struct {
 	ctx context.Context
 	ApiService AdminOAuthClientsAPI
@@ -1025,6 +1474,123 @@ func (a *AdminOAuthClientsAPIService) GetClientExecute(r ApiGetClientRequest) (*
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiListAuthorizationDetailsTypesRequest struct {
+	ctx context.Context
+	ApiService AdminOAuthClientsAPI
+	orgId string
+}
+
+func (r ApiListAuthorizationDetailsTypesRequest) Execute() (*ListAuthorizationDetailsTypesResponse, *http.Response, error) {
+	return r.ApiService.ListAuthorizationDetailsTypesExecute(r)
+}
+
+/*
+ListAuthorizationDetailsTypes List the organization's authorization details types
+
+The RFC 9396 authorization details types that the organization's applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @return ApiListAuthorizationDetailsTypesRequest
+*/
+func (a *AdminOAuthClientsAPIService) ListAuthorizationDetailsTypes(ctx context.Context, orgId string) ApiListAuthorizationDetailsTypesRequest {
+	return ApiListAuthorizationDetailsTypesRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+	}
+}
+
+// Execute executes the request
+//  @return ListAuthorizationDetailsTypesResponse
+func (a *AdminOAuthClientsAPIService) ListAuthorizationDetailsTypesExecute(r ApiListAuthorizationDetailsTypesRequest) (*ListAuthorizationDetailsTypesResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListAuthorizationDetailsTypesResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminOAuthClientsAPIService.ListAuthorizationDetailsTypes")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/authorization-details-types"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1466,6 +2032,12 @@ type ApiPatchClientRequest struct {
 	ApiService AdminOAuthClientsAPI
 	orgId string
 	clientId string
+	oAuthClientWrite *OAuthClientWrite
+}
+
+func (r ApiPatchClientRequest) OAuthClientWrite(oAuthClientWrite OAuthClientWrite) ApiPatchClientRequest {
+	r.oAuthClientWrite = &oAuthClientWrite
+	return r
 }
 
 func (r ApiPatchClientRequest) Execute() (*UpdateClientResponse, *http.Response, error) {
@@ -1513,9 +2085,12 @@ func (a *AdminOAuthClientsAPIService) PatchClientExecute(r ApiPatchClientRequest
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.oAuthClientWrite == nil {
+		return localVarReturnValue, nil, reportError("oAuthClientWrite is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1531,6 +2106,8 @@ func (a *AdminOAuthClientsAPIService) PatchClientExecute(r ApiPatchClientRequest
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.oAuthClientWrite
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1837,6 +2414,12 @@ type ApiSetClientScopesRequest struct {
 	ApiService AdminOAuthClientsAPI
 	orgId string
 	clientId string
+	setClientScopesRequest *SetClientScopesRequest
+}
+
+func (r ApiSetClientScopesRequest) SetClientScopesRequest(setClientScopesRequest SetClientScopesRequest) ApiSetClientScopesRequest {
+	r.setClientScopesRequest = &setClientScopesRequest
+	return r
 }
 
 func (r ApiSetClientScopesRequest) Execute() (*SetClientScopesResponse, *http.Response, error) {
@@ -1884,9 +2467,12 @@ func (a *AdminOAuthClientsAPIService) SetClientScopesExecute(r ApiSetClientScope
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.setClientScopesRequest == nil {
+		return localVarReturnValue, nil, reportError("setClientScopesRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1902,6 +2488,138 @@ func (a *AdminOAuthClientsAPIService) SetClientScopesExecute(r ApiSetClientScope
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.setClientScopesRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdateAuthorizationDetailsTypeRequest struct {
+	ctx context.Context
+	ApiService AdminOAuthClientsAPI
+	orgId string
+	typeId string
+	authorizationDetailsTypeWrite *AuthorizationDetailsTypeWrite
+}
+
+func (r ApiUpdateAuthorizationDetailsTypeRequest) AuthorizationDetailsTypeWrite(authorizationDetailsTypeWrite AuthorizationDetailsTypeWrite) ApiUpdateAuthorizationDetailsTypeRequest {
+	r.authorizationDetailsTypeWrite = &authorizationDetailsTypeWrite
+	return r
+}
+
+func (r ApiUpdateAuthorizationDetailsTypeRequest) Execute() (*CreateAuthorizationDetailsTypeResponse, *http.Response, error) {
+	return r.ApiService.UpdateAuthorizationDetailsTypeExecute(r)
+}
+
+/*
+UpdateAuthorizationDetailsType Update an authorization details type (only the fields that are sent change; type cannot change)
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param typeId
+ @return ApiUpdateAuthorizationDetailsTypeRequest
+*/
+func (a *AdminOAuthClientsAPIService) UpdateAuthorizationDetailsType(ctx context.Context, orgId string, typeId string) ApiUpdateAuthorizationDetailsTypeRequest {
+	return ApiUpdateAuthorizationDetailsTypeRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		typeId: typeId,
+	}
+}
+
+// Execute executes the request
+//  @return CreateAuthorizationDetailsTypeResponse
+func (a *AdminOAuthClientsAPIService) UpdateAuthorizationDetailsTypeExecute(r ApiUpdateAuthorizationDetailsTypeRequest) (*CreateAuthorizationDetailsTypeResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreateAuthorizationDetailsTypeResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminOAuthClientsAPIService.UpdateAuthorizationDetailsType")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"typeId"+"}", url.PathEscape(parameterValueToString(r.typeId, "typeId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.authorizationDetailsTypeWrite == nil {
+		return localVarReturnValue, nil, reportError("authorizationDetailsTypeWrite is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.authorizationDetailsTypeWrite
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1958,6 +2676,12 @@ type ApiUpdateClientRequest struct {
 	ApiService AdminOAuthClientsAPI
 	orgId string
 	clientId string
+	oAuthClientWrite *OAuthClientWrite
+}
+
+func (r ApiUpdateClientRequest) OAuthClientWrite(oAuthClientWrite OAuthClientWrite) ApiUpdateClientRequest {
+	r.oAuthClientWrite = &oAuthClientWrite
+	return r
 }
 
 func (r ApiUpdateClientRequest) Execute() (*UpdateClientResponse, *http.Response, error) {
@@ -2005,9 +2729,12 @@ func (a *AdminOAuthClientsAPIService) UpdateClientExecute(r ApiUpdateClientReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.oAuthClientWrite == nil {
+		return localVarReturnValue, nil, reportError("oAuthClientWrite is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2023,6 +2750,8 @@ func (a *AdminOAuthClientsAPIService) UpdateClientExecute(r ApiUpdateClientReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.oAuthClientWrite
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

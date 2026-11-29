@@ -1,7 +1,7 @@
 /*
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -114,7 +114,7 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="refreshToken">Only when the client is registered for the refresh_token grant..</param>
         /// <param name="idToken">OpenID Connect ID Token (JWT) when the openid scope was granted..</param>
         /// <param name="issuedTokenType">Token exchange only (RFC 8693)..</param>
-        /// <param name="authorizationDetails">Agent-initiated CIBA only: the approved RFC 9396 authorization details..</param>
+        /// <param name="authorizationDetails">RFC 9396 §7: the authorization details of this access token. User grants (authorization code, refresh token, device code): what the person approved, or the subset that the token request named. Agent-initiated CIBA: the approved request..</param>
         /// <param name="jitRequestId">Agent-initiated CIBA only..</param>
         /// <param name="taskId">Agent-initiated CIBA only..</param>
         public TokenResponse(string accessToken = default, TokenTypeEnum tokenType = default, int expiresIn = default, string scope = default, string refreshToken = default, string idToken = default, IssuedTokenTypeEnum? issuedTokenType = default, List<Dictionary<string, Object>> authorizationDetails = default, string jitRequestId = default, string taskId = default)
@@ -176,9 +176,9 @@ namespace LumoAuth.ApiClient.Model
         public string IdToken { get; set; }
 
         /// <summary>
-        /// Agent-initiated CIBA only: the approved RFC 9396 authorization details.
+        /// RFC 9396 §7: the authorization details of this access token. User grants (authorization code, refresh token, device code): what the person approved, or the subset that the token request named. Agent-initiated CIBA: the approved request.
         /// </summary>
-        /// <value>Agent-initiated CIBA only: the approved RFC 9396 authorization details.</value>
+        /// <value>RFC 9396 §7: the authorization details of this access token. User grants (authorization code, refresh token, device code): what the person approved, or the subset that the token request named. Agent-initiated CIBA: the approved request.</value>
         [DataMember(Name = "authorization_details", EmitDefaultValue = false)]
         public List<Dictionary<string, Object>> AuthorizationDetails { get; set; }
 

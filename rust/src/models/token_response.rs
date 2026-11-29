@@ -1,7 +1,7 @@
 /*
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -32,7 +32,7 @@ pub struct TokenResponse {
     /// Token exchange only (RFC 8693).
     #[serde(rename = "issued_token_type", skip_serializing_if = "Option::is_none")]
     pub issued_token_type: Option<IssuedTokenType>,
-    /// Agent-initiated CIBA only: the approved RFC 9396 authorization details.
+    /// RFC 9396 §7: the authorization details of this access token. User grants (authorization code, refresh token, device code): what the person approved, or the subset that the token request named. Agent-initiated CIBA: the approved request.
     #[serde(rename = "authorization_details", skip_serializing_if = "Option::is_none")]
     pub authorization_details: Option<Vec<std::collections::HashMap<String, serde_json::Value>>>,
     /// Agent-initiated CIBA only.

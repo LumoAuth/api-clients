@@ -1,6 +1,6 @@
 /*
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonWriter;
 import io.lumoauth.client.model.AdminAnalyticsDashboardResponseDataAudit;
 import io.lumoauth.client.model.AdminAnalyticsDashboardResponseDataAuthentication;
 import io.lumoauth.client.model.AdminAnalyticsDashboardResponseDataUsers;
-import io.lumoauth.client.model.AdminScopesListResponseMeta;
+import io.lumoauth.client.model.ListAuthorizationDetailsTypesResponseMeta;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;

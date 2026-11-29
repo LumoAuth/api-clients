@@ -1,7 +1,7 @@
 /*
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -121,6 +121,9 @@ pub struct OpenIdConfiguration {
     /// Only when the organization accepts ID-JAGs.
     #[serde(rename = "authorization_grant_profiles_supported", skip_serializing_if = "Option::is_none")]
     pub authorization_grant_profiles_supported: Option<Vec<String>>,
+    /// RFC 9396 §10: the organization's authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one.
+    #[serde(rename = "authorization_details_types_supported", skip_serializing_if = "Option::is_none")]
+    pub authorization_details_types_supported: Option<Vec<String>>,
     /// The Privacy policy URL of the organization's login page settings. Only when it is set.
     #[serde(rename = "op_policy_uri", skip_serializing_if = "Option::is_none")]
     pub op_policy_uri: Option<String>,
@@ -183,6 +186,7 @@ impl OpenIdConfiguration {
             client_id_metadata_document_supported: None,
             protected_resources: None,
             authorization_grant_profiles_supported: None,
+            authorization_details_types_supported: None,
             op_policy_uri: None,
             op_tos_uri: None,
         }

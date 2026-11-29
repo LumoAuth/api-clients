@@ -35,6 +35,7 @@ Name | Type | Description | Notes
 **BackchannelLogoutUri** | Pointer to **string** |  | [optional] 
 **BackchannelLogoutSessionRequired** | Pointer to **bool** | Only when true. | [optional] 
 **AudienceUris** | Pointer to **[]string** | RFC 8707 resource indicators the client may request: at most 20 absolute https URLs without a fragment (http only for localhost). A registration with any other value is refused with invalid_client_metadata. | [optional] 
+**AuthorizationDetailsTypes** | Pointer to **[]string** | RFC 9396 §10: the authorization details types that the client may request. Only when it has any. | [optional] 
 
 ## Methods
 
@@ -799,6 +800,31 @@ SetAudienceUris sets AudienceUris field to given value.
 `func (o *RegisteredClientMetadata) HasAudienceUris() bool`
 
 HasAudienceUris returns a boolean if a field has been set.
+
+### GetAuthorizationDetailsTypes
+
+`func (o *RegisteredClientMetadata) GetAuthorizationDetailsTypes() []string`
+
+GetAuthorizationDetailsTypes returns the AuthorizationDetailsTypes field if non-nil, zero value otherwise.
+
+### GetAuthorizationDetailsTypesOk
+
+`func (o *RegisteredClientMetadata) GetAuthorizationDetailsTypesOk() (*[]string, bool)`
+
+GetAuthorizationDetailsTypesOk returns a tuple with the AuthorizationDetailsTypes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthorizationDetailsTypes
+
+`func (o *RegisteredClientMetadata) SetAuthorizationDetailsTypes(v []string)`
+
+SetAuthorizationDetailsTypes sets AuthorizationDetailsTypes field to given value.
+
+### HasAuthorizationDetailsTypes
+
+`func (o *RegisteredClientMetadata) HasAuthorizationDetailsTypes() bool`
+
+HasAuthorizationDetailsTypes returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

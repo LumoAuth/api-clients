@@ -3,7 +3,7 @@
 """
     LumoAuth API
 
-    LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+    LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
     The version of the OpenAPI document: 1.0.0
     Contact: sdk@lumoauth.dev
@@ -17,21 +17,28 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
+from pydantic import Field, StrictStr, field_validator
 from typing import Optional
+from typing_extensions import Annotated
 from lumoauth_api_client.models.admin_clients_cimd_check_request import AdminClientsCimdCheckRequest
 from lumoauth_api_client.models.admin_clients_cimd_check_response import AdminClientsCimdCheckResponse
 from lumoauth_api_client.models.admin_clients_get_branding_response import AdminClientsGetBrandingResponse
 from lumoauth_api_client.models.admin_clients_get_branding_response_data import AdminClientsGetBrandingResponseData
+from lumoauth_api_client.models.authorization_details_type_write import AuthorizationDetailsTypeWrite
+from lumoauth_api_client.models.create_authorization_details_type_response import CreateAuthorizationDetailsTypeResponse
 from lumoauth_api_client.models.create_client_response import CreateClientResponse
+from lumoauth_api_client.models.get_authorization_details_type_response import GetAuthorizationDetailsTypeResponse
 from lumoauth_api_client.models.get_client_response import GetClientResponse
+from lumoauth_api_client.models.list_authorization_details_types_response import ListAuthorizationDetailsTypesResponse
 from lumoauth_api_client.models.list_client_scopes_response import ListClientScopesResponse
 from lumoauth_api_client.models.list_clients_response import ListClientsResponse
 from lumoauth_api_client.models.message_response import MessageResponse
+from lumoauth_api_client.models.o_auth_client_write import OAuthClientWrite
 from lumoauth_api_client.models.patch_admin_clients_update_branding_response import PatchAdminClientsUpdateBrandingResponse
 from lumoauth_api_client.models.put_admin_clients_update_branding_request import PutAdminClientsUpdateBrandingRequest
 from lumoauth_api_client.models.put_admin_clients_update_branding_response import PutAdminClientsUpdateBrandingResponse
 from lumoauth_api_client.models.rotate_client_secret_response import RotateClientSecretResponse
+from lumoauth_api_client.models.set_client_scopes_request import SetClientScopesRequest
 from lumoauth_api_client.models.set_client_scopes_response import SetClientScopesResponse
 from lumoauth_api_client.models.update_client_response import UpdateClientResponse
 
@@ -627,9 +634,10 @@ class AdminOAuthClientsApi:
 
 
     @validate_call
-    def create_client(
+    def create_authorization_details_type(
         self,
         org_id: StrictStr,
+        authorization_details_type_write: AuthorizationDetailsTypeWrite,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -642,12 +650,14 @@ class AdminOAuthClientsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> CreateClientResponse:
-        """Create an OAuth client
+    ) -> CreateAuthorizationDetailsTypeResponse:
+        """Create an authorization details type
 
 
         :param org_id: (required)
         :type org_id: str
+        :param authorization_details_type_write: (required)
+        :type authorization_details_type_write: AuthorizationDetailsTypeWrite
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -670,8 +680,9 @@ class AdminOAuthClientsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_client_serialize(
+        _param = self._create_authorization_details_type_serialize(
             org_id=org_id,
+            authorization_details_type_write=authorization_details_type_write,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -679,7 +690,9 @@ class AdminOAuthClientsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CreateClientResponse",
+            '201': "CreateAuthorizationDetailsTypeResponse",
+            '400': None,
+            '409': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -693,9 +706,10 @@ class AdminOAuthClientsApi:
 
 
     @validate_call
-    def create_client_with_http_info(
+    def create_authorization_details_type_with_http_info(
         self,
         org_id: StrictStr,
+        authorization_details_type_write: AuthorizationDetailsTypeWrite,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -708,12 +722,14 @@ class AdminOAuthClientsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[CreateClientResponse]:
-        """Create an OAuth client
+    ) -> ApiResponse[CreateAuthorizationDetailsTypeResponse]:
+        """Create an authorization details type
 
 
         :param org_id: (required)
         :type org_id: str
+        :param authorization_details_type_write: (required)
+        :type authorization_details_type_write: AuthorizationDetailsTypeWrite
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -736,8 +752,9 @@ class AdminOAuthClientsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_client_serialize(
+        _param = self._create_authorization_details_type_serialize(
             org_id=org_id,
+            authorization_details_type_write=authorization_details_type_write,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -745,7 +762,9 @@ class AdminOAuthClientsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CreateClientResponse",
+            '201': "CreateAuthorizationDetailsTypeResponse",
+            '400': None,
+            '409': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -759,9 +778,10 @@ class AdminOAuthClientsApi:
 
 
     @validate_call
-    def create_client_without_preload_content(
+    def create_authorization_details_type_without_preload_content(
         self,
         org_id: StrictStr,
+        authorization_details_type_write: AuthorizationDetailsTypeWrite,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -775,11 +795,13 @@ class AdminOAuthClientsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create an OAuth client
+        """Create an authorization details type
 
 
         :param org_id: (required)
         :type org_id: str
+        :param authorization_details_type_write: (required)
+        :type authorization_details_type_write: AuthorizationDetailsTypeWrite
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -802,8 +824,9 @@ class AdminOAuthClientsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_client_serialize(
+        _param = self._create_authorization_details_type_serialize(
             org_id=org_id,
+            authorization_details_type_write=authorization_details_type_write,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -811,7 +834,9 @@ class AdminOAuthClientsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CreateClientResponse",
+            '201': "CreateAuthorizationDetailsTypeResponse",
+            '400': None,
+            '409': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -820,9 +845,10 @@ class AdminOAuthClientsApi:
         return response_data.response
 
 
-    def _create_client_serialize(
+    def _create_authorization_details_type_serialize(
         self,
         org_id,
+        authorization_details_type_write,
         _request_auth,
         _content_type,
         _headers,
@@ -850,6 +876,588 @@ class AdminOAuthClientsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if authorization_details_type_write is not None:
+            _body_params = authorization_details_type_write
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/orgs/{orgId}/api/v1/admin/authorization-details-types',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def create_client(
+        self,
+        org_id: StrictStr,
+        o_auth_client_write: OAuthClientWrite,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CreateClientResponse:
+        """Create an OAuth client
+
+
+        :param org_id: (required)
+        :type org_id: str
+        :param o_auth_client_write: (required)
+        :type o_auth_client_write: OAuthClientWrite
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_client_serialize(
+            org_id=org_id,
+            o_auth_client_write=o_auth_client_write,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "CreateClientResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def create_client_with_http_info(
+        self,
+        org_id: StrictStr,
+        o_auth_client_write: OAuthClientWrite,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CreateClientResponse]:
+        """Create an OAuth client
+
+
+        :param org_id: (required)
+        :type org_id: str
+        :param o_auth_client_write: (required)
+        :type o_auth_client_write: OAuthClientWrite
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_client_serialize(
+            org_id=org_id,
+            o_auth_client_write=o_auth_client_write,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "CreateClientResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def create_client_without_preload_content(
+        self,
+        org_id: StrictStr,
+        o_auth_client_write: OAuthClientWrite,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Create an OAuth client
+
+
+        :param org_id: (required)
+        :type org_id: str
+        :param o_auth_client_write: (required)
+        :type o_auth_client_write: OAuthClientWrite
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_client_serialize(
+            org_id=org_id,
+            o_auth_client_write=o_auth_client_write,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "CreateClientResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _create_client_serialize(
+        self,
+        org_id,
+        o_auth_client_write,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if o_auth_client_write is not None:
+            _body_params = o_auth_client_write
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/orgs/{orgId}/api/v1/admin/clients',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def delete_authorization_details_type(
+        self,
+        org_id: StrictStr,
+        type_id: Annotated[str, Field(strict=True)],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> MessageResponse:
+        """Delete an authorization details type
+
+        Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+
+        :param org_id: (required)
+        :type org_id: str
+        :param type_id: (required)
+        :type type_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_authorization_details_type_serialize(
+            org_id=org_id,
+            type_id=type_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MessageResponse",
+            '404': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def delete_authorization_details_type_with_http_info(
+        self,
+        org_id: StrictStr,
+        type_id: Annotated[str, Field(strict=True)],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[MessageResponse]:
+        """Delete an authorization details type
+
+        Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+
+        :param org_id: (required)
+        :type org_id: str
+        :param type_id: (required)
+        :type type_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_authorization_details_type_serialize(
+            org_id=org_id,
+            type_id=type_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MessageResponse",
+            '404': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def delete_authorization_details_type_without_preload_content(
+        self,
+        org_id: StrictStr,
+        type_id: Annotated[str, Field(strict=True)],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Delete an authorization details type
+
+        Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+
+        :param org_id: (required)
+        :type org_id: str
+        :param type_id: (required)
+        :type type_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_authorization_details_type_serialize(
+            org_id=org_id,
+            type_id=type_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MessageResponse",
+            '404': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _delete_authorization_details_type_serialize(
+        self,
+        org_id,
+        type_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if type_id is not None:
+            _path_params['typeId'] = type_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
 
 
         # set the HTTP header `Accept`
@@ -868,8 +1476,8 @@ class AdminOAuthClientsApi:
         ]
 
         return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/orgs/{orgId}/api/v1/admin/clients',
+            method='DELETE',
+            resource_path='/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1732,6 +2340,283 @@ class AdminOAuthClientsApi:
 
 
     @validate_call
+    def get_authorization_details_type(
+        self,
+        org_id: StrictStr,
+        type_id: Annotated[str, Field(strict=True)],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> GetAuthorizationDetailsTypeResponse:
+        """Get an authorization details type
+
+
+        :param org_id: (required)
+        :type org_id: str
+        :param type_id: (required)
+        :type type_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_authorization_details_type_serialize(
+            org_id=org_id,
+            type_id=type_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetAuthorizationDetailsTypeResponse",
+            '404': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_authorization_details_type_with_http_info(
+        self,
+        org_id: StrictStr,
+        type_id: Annotated[str, Field(strict=True)],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[GetAuthorizationDetailsTypeResponse]:
+        """Get an authorization details type
+
+
+        :param org_id: (required)
+        :type org_id: str
+        :param type_id: (required)
+        :type type_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_authorization_details_type_serialize(
+            org_id=org_id,
+            type_id=type_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetAuthorizationDetailsTypeResponse",
+            '404': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_authorization_details_type_without_preload_content(
+        self,
+        org_id: StrictStr,
+        type_id: Annotated[str, Field(strict=True)],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get an authorization details type
+
+
+        :param org_id: (required)
+        :type org_id: str
+        :param type_id: (required)
+        :type type_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_authorization_details_type_serialize(
+            org_id=org_id,
+            type_id=type_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "GetAuthorizationDetailsTypeResponse",
+            '404': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_authorization_details_type_serialize(
+        self,
+        org_id,
+        type_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if type_id is not None:
+            _path_params['typeId'] = type_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def get_client(
         self,
         org_id: StrictStr,
@@ -1993,6 +2878,268 @@ class AdminOAuthClientsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/orgs/{orgId}/api/v1/admin/clients/{clientId}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def list_authorization_details_types(
+        self,
+        org_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ListAuthorizationDetailsTypesResponse:
+        """List the organization's authorization details types
+
+        The RFC 9396 authorization details types that the organization's applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+
+        :param org_id: (required)
+        :type org_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_authorization_details_types_serialize(
+            org_id=org_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListAuthorizationDetailsTypesResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def list_authorization_details_types_with_http_info(
+        self,
+        org_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ListAuthorizationDetailsTypesResponse]:
+        """List the organization's authorization details types
+
+        The RFC 9396 authorization details types that the organization's applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+
+        :param org_id: (required)
+        :type org_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_authorization_details_types_serialize(
+            org_id=org_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListAuthorizationDetailsTypesResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def list_authorization_details_types_without_preload_content(
+        self,
+        org_id: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List the organization's authorization details types
+
+        The RFC 9396 authorization details types that the organization's applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+
+        :param org_id: (required)
+        :type org_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._list_authorization_details_types_serialize(
+            org_id=org_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListAuthorizationDetailsTypesResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _list_authorization_details_types_serialize(
+        self,
+        org_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/orgs/{orgId}/api/v1/admin/authorization-details-types',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -2857,6 +4004,7 @@ class AdminOAuthClientsApi:
         self,
         org_id: StrictStr,
         client_id: StrictStr,
+        o_auth_client_write: OAuthClientWrite,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2878,6 +4026,8 @@ class AdminOAuthClientsApi:
         :type org_id: str
         :param client_id: (required)
         :type client_id: str
+        :param o_auth_client_write: (required)
+        :type o_auth_client_write: OAuthClientWrite
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2903,6 +4053,7 @@ class AdminOAuthClientsApi:
         _param = self._patch_client_serialize(
             org_id=org_id,
             client_id=client_id,
+            o_auth_client_write=o_auth_client_write,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2930,6 +4081,7 @@ class AdminOAuthClientsApi:
         self,
         org_id: StrictStr,
         client_id: StrictStr,
+        o_auth_client_write: OAuthClientWrite,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2951,6 +4103,8 @@ class AdminOAuthClientsApi:
         :type org_id: str
         :param client_id: (required)
         :type client_id: str
+        :param o_auth_client_write: (required)
+        :type o_auth_client_write: OAuthClientWrite
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2976,6 +4130,7 @@ class AdminOAuthClientsApi:
         _param = self._patch_client_serialize(
             org_id=org_id,
             client_id=client_id,
+            o_auth_client_write=o_auth_client_write,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3003,6 +4158,7 @@ class AdminOAuthClientsApi:
         self,
         org_id: StrictStr,
         client_id: StrictStr,
+        o_auth_client_write: OAuthClientWrite,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3024,6 +4180,8 @@ class AdminOAuthClientsApi:
         :type org_id: str
         :param client_id: (required)
         :type client_id: str
+        :param o_auth_client_write: (required)
+        :type o_auth_client_write: OAuthClientWrite
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3049,6 +4207,7 @@ class AdminOAuthClientsApi:
         _param = self._patch_client_serialize(
             org_id=org_id,
             client_id=client_id,
+            o_auth_client_write=o_auth_client_write,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3071,6 +4230,7 @@ class AdminOAuthClientsApi:
         self,
         org_id,
         client_id,
+        o_auth_client_write,
         _request_auth,
         _content_type,
         _headers,
@@ -3100,6 +4260,8 @@ class AdminOAuthClientsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if o_auth_client_write is not None:
+            _body_params = o_auth_client_write
 
 
         # set the HTTP header `Accept`
@@ -3110,6 +4272,19 @@ class AdminOAuthClientsApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -3502,6 +4677,7 @@ class AdminOAuthClientsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RotateClientSecretResponse",
+            '400': None,
             '403': None,
             '404': None,
         }
@@ -3575,6 +4751,7 @@ class AdminOAuthClientsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RotateClientSecretResponse",
+            '400': None,
             '403': None,
             '404': None,
         }
@@ -3648,6 +4825,7 @@ class AdminOAuthClientsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RotateClientSecretResponse",
+            '400': None,
             '403': None,
             '404': None,
         }
@@ -3731,6 +4909,7 @@ class AdminOAuthClientsApi:
         self,
         org_id: StrictStr,
         client_id: StrictStr,
+        set_client_scopes_request: SetClientScopesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3752,6 +4931,8 @@ class AdminOAuthClientsApi:
         :type org_id: str
         :param client_id: (required)
         :type client_id: str
+        :param set_client_scopes_request: (required)
+        :type set_client_scopes_request: SetClientScopesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3777,6 +4958,7 @@ class AdminOAuthClientsApi:
         _param = self._set_client_scopes_serialize(
             org_id=org_id,
             client_id=client_id,
+            set_client_scopes_request=set_client_scopes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3804,6 +4986,7 @@ class AdminOAuthClientsApi:
         self,
         org_id: StrictStr,
         client_id: StrictStr,
+        set_client_scopes_request: SetClientScopesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3825,6 +5008,8 @@ class AdminOAuthClientsApi:
         :type org_id: str
         :param client_id: (required)
         :type client_id: str
+        :param set_client_scopes_request: (required)
+        :type set_client_scopes_request: SetClientScopesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3850,6 +5035,7 @@ class AdminOAuthClientsApi:
         _param = self._set_client_scopes_serialize(
             org_id=org_id,
             client_id=client_id,
+            set_client_scopes_request=set_client_scopes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3877,6 +5063,7 @@ class AdminOAuthClientsApi:
         self,
         org_id: StrictStr,
         client_id: StrictStr,
+        set_client_scopes_request: SetClientScopesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3898,6 +5085,8 @@ class AdminOAuthClientsApi:
         :type org_id: str
         :param client_id: (required)
         :type client_id: str
+        :param set_client_scopes_request: (required)
+        :type set_client_scopes_request: SetClientScopesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3923,6 +5112,7 @@ class AdminOAuthClientsApi:
         _param = self._set_client_scopes_serialize(
             org_id=org_id,
             client_id=client_id,
+            set_client_scopes_request=set_client_scopes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3945,6 +5135,7 @@ class AdminOAuthClientsApi:
         self,
         org_id,
         client_id,
+        set_client_scopes_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3974,6 +5165,8 @@ class AdminOAuthClientsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if set_client_scopes_request is not None:
+            _body_params = set_client_scopes_request
 
 
         # set the HTTP header `Accept`
@@ -3984,6 +5177,19 @@ class AdminOAuthClientsApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -4010,10 +5216,319 @@ class AdminOAuthClientsApi:
 
 
     @validate_call
+    def update_authorization_details_type(
+        self,
+        org_id: StrictStr,
+        type_id: Annotated[str, Field(strict=True)],
+        authorization_details_type_write: AuthorizationDetailsTypeWrite,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CreateAuthorizationDetailsTypeResponse:
+        """Update an authorization details type (only the fields that are sent change; type cannot change)
+
+
+        :param org_id: (required)
+        :type org_id: str
+        :param type_id: (required)
+        :type type_id: str
+        :param authorization_details_type_write: (required)
+        :type authorization_details_type_write: AuthorizationDetailsTypeWrite
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_authorization_details_type_serialize(
+            org_id=org_id,
+            type_id=type_id,
+            authorization_details_type_write=authorization_details_type_write,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CreateAuthorizationDetailsTypeResponse",
+            '400': None,
+            '404': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def update_authorization_details_type_with_http_info(
+        self,
+        org_id: StrictStr,
+        type_id: Annotated[str, Field(strict=True)],
+        authorization_details_type_write: AuthorizationDetailsTypeWrite,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CreateAuthorizationDetailsTypeResponse]:
+        """Update an authorization details type (only the fields that are sent change; type cannot change)
+
+
+        :param org_id: (required)
+        :type org_id: str
+        :param type_id: (required)
+        :type type_id: str
+        :param authorization_details_type_write: (required)
+        :type authorization_details_type_write: AuthorizationDetailsTypeWrite
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_authorization_details_type_serialize(
+            org_id=org_id,
+            type_id=type_id,
+            authorization_details_type_write=authorization_details_type_write,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CreateAuthorizationDetailsTypeResponse",
+            '400': None,
+            '404': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def update_authorization_details_type_without_preload_content(
+        self,
+        org_id: StrictStr,
+        type_id: Annotated[str, Field(strict=True)],
+        authorization_details_type_write: AuthorizationDetailsTypeWrite,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Update an authorization details type (only the fields that are sent change; type cannot change)
+
+
+        :param org_id: (required)
+        :type org_id: str
+        :param type_id: (required)
+        :type type_id: str
+        :param authorization_details_type_write: (required)
+        :type authorization_details_type_write: AuthorizationDetailsTypeWrite
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_authorization_details_type_serialize(
+            org_id=org_id,
+            type_id=type_id,
+            authorization_details_type_write=authorization_details_type_write,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CreateAuthorizationDetailsTypeResponse",
+            '400': None,
+            '404': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _update_authorization_details_type_serialize(
+        self,
+        org_id,
+        type_id,
+        authorization_details_type_write,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if org_id is not None:
+            _path_params['orgId'] = org_id
+        if type_id is not None:
+            _path_params['typeId'] = type_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if authorization_details_type_write is not None:
+            _body_params = authorization_details_type_write
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth', 
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PATCH',
+            resource_path='/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def update_client(
         self,
         org_id: StrictStr,
         client_id: StrictStr,
+        o_auth_client_write: OAuthClientWrite,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4035,6 +5550,8 @@ class AdminOAuthClientsApi:
         :type org_id: str
         :param client_id: (required)
         :type client_id: str
+        :param o_auth_client_write: (required)
+        :type o_auth_client_write: OAuthClientWrite
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4060,6 +5577,7 @@ class AdminOAuthClientsApi:
         _param = self._update_client_serialize(
             org_id=org_id,
             client_id=client_id,
+            o_auth_client_write=o_auth_client_write,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4087,6 +5605,7 @@ class AdminOAuthClientsApi:
         self,
         org_id: StrictStr,
         client_id: StrictStr,
+        o_auth_client_write: OAuthClientWrite,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4108,6 +5627,8 @@ class AdminOAuthClientsApi:
         :type org_id: str
         :param client_id: (required)
         :type client_id: str
+        :param o_auth_client_write: (required)
+        :type o_auth_client_write: OAuthClientWrite
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4133,6 +5654,7 @@ class AdminOAuthClientsApi:
         _param = self._update_client_serialize(
             org_id=org_id,
             client_id=client_id,
+            o_auth_client_write=o_auth_client_write,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4160,6 +5682,7 @@ class AdminOAuthClientsApi:
         self,
         org_id: StrictStr,
         client_id: StrictStr,
+        o_auth_client_write: OAuthClientWrite,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4181,6 +5704,8 @@ class AdminOAuthClientsApi:
         :type org_id: str
         :param client_id: (required)
         :type client_id: str
+        :param o_auth_client_write: (required)
+        :type o_auth_client_write: OAuthClientWrite
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4206,6 +5731,7 @@ class AdminOAuthClientsApi:
         _param = self._update_client_serialize(
             org_id=org_id,
             client_id=client_id,
+            o_auth_client_write=o_auth_client_write,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4228,6 +5754,7 @@ class AdminOAuthClientsApi:
         self,
         org_id,
         client_id,
+        o_auth_client_write,
         _request_auth,
         _content_type,
         _headers,
@@ -4257,6 +5784,8 @@ class AdminOAuthClientsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if o_auth_client_write is not None:
+            _body_params = o_auth_client_write
 
 
         # set the HTTP header `Accept`
@@ -4267,6 +5796,19 @@ class AdminOAuthClientsApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [

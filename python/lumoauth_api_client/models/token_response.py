@@ -3,7 +3,7 @@
 """
     LumoAuth API
 
-    LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+    LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
     The version of the OpenAPI document: 1.0.0
     Contact: sdk@lumoauth.dev
@@ -34,7 +34,7 @@ class TokenResponse(BaseModel):
     refresh_token: Optional[StrictStr] = Field(default=None, description="Only when the client is registered for the refresh_token grant.")
     id_token: Optional[StrictStr] = Field(default=None, description="OpenID Connect ID Token (JWT) when the openid scope was granted.")
     issued_token_type: Optional[StrictStr] = Field(default=None, description="Token exchange only (RFC 8693).")
-    authorization_details: Optional[List[Dict[str, Any]]] = Field(default=None, description="Agent-initiated CIBA only: the approved RFC 9396 authorization details.")
+    authorization_details: Optional[List[Dict[str, Any]]] = Field(default=None, description="RFC 9396 §7: the authorization details of this access token. User grants (authorization code, refresh token, device code): what the person approved, or the subset that the token request named. Agent-initiated CIBA: the approved request.")
     jit_request_id: Optional[StrictStr] = Field(default=None, description="Agent-initiated CIBA only.")
     task_id: Optional[StrictStr] = Field(default=None, description="Agent-initiated CIBA only.")
     __properties: ClassVar[List[str]] = ["access_token", "token_type", "expires_in", "scope", "refresh_token", "id_token", "issued_token_type", "authorization_details", "jit_request_id", "task_id"]

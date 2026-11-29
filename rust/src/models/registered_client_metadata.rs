@@ -1,7 +1,7 @@
 /*
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -83,6 +83,9 @@ pub struct RegisteredClientMetadata {
     /// RFC 8707 resource indicators the client may request: at most 20 absolute https URLs without a fragment (http only for localhost). A registration with any other value is refused with invalid_client_metadata.
     #[serde(rename = "audience_uris", skip_serializing_if = "Option::is_none")]
     pub audience_uris: Option<Vec<String>>,
+    /// RFC 9396 §10: the authorization details types that the client may request. Only when it has any.
+    #[serde(rename = "authorization_details_types", skip_serializing_if = "Option::is_none")]
+    pub authorization_details_types: Option<Vec<String>>,
 }
 
 impl RegisteredClientMetadata {
@@ -119,6 +122,7 @@ impl RegisteredClientMetadata {
             backchannel_logout_uri: None,
             backchannel_logout_session_required: None,
             audience_uris: None,
+            authorization_details_types: None,
         }
     }
 }
