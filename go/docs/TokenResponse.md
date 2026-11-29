@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **RefreshToken** | Pointer to **string** | Only when the client is registered for the refresh_token grant. | [optional] 
 **IdToken** | Pointer to **string** | OpenID Connect ID Token (JWT) when the openid scope was granted. | [optional] 
 **IssuedTokenType** | Pointer to **string** | Token exchange only (RFC 8693). | [optional] 
-**AuthorizationDetails** | Pointer to **[]map[string]interface{}** | Agent-initiated CIBA only: the approved RFC 9396 authorization details. | [optional] 
+**AuthorizationDetails** | Pointer to **[]map[string]interface{}** | RFC 9396 §7: the authorization details of this access token. User grants (authorization code, refresh token, device code): what the person approved, or the subset that the token request named. Agent-initiated CIBA: the approved request. | [optional] 
 **JitRequestId** | Pointer to **string** | Agent-initiated CIBA only. | [optional] 
 **TaskId** | Pointer to **string** | Agent-initiated CIBA only. | [optional] 
 

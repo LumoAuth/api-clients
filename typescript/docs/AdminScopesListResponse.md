@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **data** | [**Array&lt;OAuthScope&gt;**](OAuthScope.md) |  | [optional] [default to undefined]
-**meta** | [**AdminScopesListResponseMeta**](AdminScopesListResponseMeta.md) |  | [optional] [default to undefined]
+**meta** | [**ListAuthorizationDetailsTypesResponseMeta**](ListAuthorizationDetailsTypesResponseMeta.md) |  | [optional] [default to undefined]
 **pagination** | [**PaginationMeta**](PaginationMeta.md) |  | [optional] [default to undefined]
 
 ## Example

@@ -14,7 +14,7 @@
 |**refreshToken** | **String** | Only when the client is registered for the refresh_token grant. |  [optional] |
 |**idToken** | **String** | OpenID Connect ID Token (JWT) when the openid scope was granted. |  [optional] |
 |**issuedTokenType** | [**IssuedTokenTypeEnum**](#IssuedTokenTypeEnum) | Token exchange only (RFC 8693). |  [optional] |
-|**authorizationDetails** | **List&lt;Map&lt;String, Object&gt;&gt;** | Agent-initiated CIBA only: the approved RFC 9396 authorization details. |  [optional] |
+|**authorizationDetails** | **List&lt;Map&lt;String, Object&gt;&gt;** | RFC 9396 §7: the authorization details of this access token. User grants (authorization code, refresh token, device code): what the person approved, or the subset that the token request named. Agent-initiated CIBA: the approved request. |  [optional] |
 |**jitRequestId** | **String** | Agent-initiated CIBA only. |  [optional] |
 |**taskId** | **String** | Agent-initiated CIBA only. |  [optional] |
 

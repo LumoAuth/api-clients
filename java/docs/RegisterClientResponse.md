@@ -40,6 +40,7 @@
 |**backchannelLogoutUri** | **String** |  |  [optional] |
 |**backchannelLogoutSessionRequired** | **Boolean** | Only when true. |  [optional] |
 |**audienceUris** | **List&lt;String&gt;** | RFC 8707 resource indicators the client may request: at most 20 absolute https URLs without a fragment (http only for localhost). A registration with any other value is refused with invalid_client_metadata. |  [optional] |
+|**authorizationDetailsTypes** | **List&lt;String&gt;** | RFC 9396 §10: the authorization details types that the client may request. Only when it has any. |  [optional] |
 
 
 

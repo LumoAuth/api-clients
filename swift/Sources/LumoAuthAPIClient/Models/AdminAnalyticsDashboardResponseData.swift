@@ -13,12 +13,12 @@ import AnyCodable
 public struct AdminAnalyticsDashboardResponseData: Codable, JSONEncodable, Hashable {
 
     public var users: AdminAnalyticsDashboardResponseDataUsers?
-    public var clients: AdminScopesListResponseMeta?
+    public var clients: ListAuthorizationDetailsTypesResponseMeta?
     public var authentication: AdminAnalyticsDashboardResponseDataAuthentication?
     public var audit: AdminAnalyticsDashboardResponseDataAudit?
     public var generatedAt: Date?
 
-    public init(users: AdminAnalyticsDashboardResponseDataUsers? = nil, clients: AdminScopesListResponseMeta? = nil, authentication: AdminAnalyticsDashboardResponseDataAuthentication? = nil, audit: AdminAnalyticsDashboardResponseDataAudit? = nil, generatedAt: Date? = nil) {
+    public init(users: AdminAnalyticsDashboardResponseDataUsers? = nil, clients: ListAuthorizationDetailsTypesResponseMeta? = nil, authentication: AdminAnalyticsDashboardResponseDataAuthentication? = nil, audit: AdminAnalyticsDashboardResponseDataAudit? = nil, generatedAt: Date? = nil) {
         self.users = users
         self.clients = clients
         self.authentication = authentication

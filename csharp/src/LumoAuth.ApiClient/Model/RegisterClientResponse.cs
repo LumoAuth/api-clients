@@ -1,7 +1,7 @@
 /*
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -99,7 +99,8 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="backchannelLogoutUri">backchannelLogoutUri.</param>
         /// <param name="backchannelLogoutSessionRequired">Only when true..</param>
         /// <param name="audienceUris">RFC 8707 resource indicators the client may request: at most 20 absolute https URLs without a fragment (http only for localhost). A registration with any other value is refused with invalid_client_metadata..</param>
-        public RegisterClientResponse(string clientId = default, string clientSecret = default, int clientSecretExpiresAt = default, int clientIdIssuedAt = default, string registrationAccessToken = default, string registrationClientUri = default, string clientName = default, List<string> redirectUris = default, List<string> responseTypes = default, List<string> grantTypes = default, ApplicationTypeEnum applicationType = default, string tokenEndpointAuthMethod = default, List<string> contacts = default, string clientUri = default, string logoUri = default, string policyUri = default, string tosUri = default, string jwksUri = default, Dictionary<string, Object> jwks = default, List<string> postLogoutRedirectUris = default, string initiateLoginUri = default, string scope = default, string idTokenSignedResponseAlg = default, string requestObjectSigningAlg = default, string tokenEndpointAuthSigningAlg = default, int defaultMaxAge = default, bool requireAuthTime = default, List<string> defaultAcrValues = default, string frontchannelLogoutUri = default, bool frontchannelLogoutSessionRequired = default, string backchannelLogoutUri = default, bool backchannelLogoutSessionRequired = default, List<string> audienceUris = default)
+        /// <param name="authorizationDetailsTypes">RFC 9396 §10: the authorization details types that the client may request. Only when it has any..</param>
+        public RegisterClientResponse(string clientId = default, string clientSecret = default, int clientSecretExpiresAt = default, int clientIdIssuedAt = default, string registrationAccessToken = default, string registrationClientUri = default, string clientName = default, List<string> redirectUris = default, List<string> responseTypes = default, List<string> grantTypes = default, ApplicationTypeEnum applicationType = default, string tokenEndpointAuthMethod = default, List<string> contacts = default, string clientUri = default, string logoUri = default, string policyUri = default, string tosUri = default, string jwksUri = default, Dictionary<string, Object> jwks = default, List<string> postLogoutRedirectUris = default, string initiateLoginUri = default, string scope = default, string idTokenSignedResponseAlg = default, string requestObjectSigningAlg = default, string tokenEndpointAuthSigningAlg = default, int defaultMaxAge = default, bool requireAuthTime = default, List<string> defaultAcrValues = default, string frontchannelLogoutUri = default, bool frontchannelLogoutSessionRequired = default, string backchannelLogoutUri = default, bool backchannelLogoutSessionRequired = default, List<string> audienceUris = default, List<string> authorizationDetailsTypes = default)
         {
             // to ensure "clientId" is required (not null)
             if (clientId == null)
@@ -164,6 +165,7 @@ namespace LumoAuth.ApiClient.Model
             this.BackchannelLogoutUri = backchannelLogoutUri;
             this.BackchannelLogoutSessionRequired = backchannelLogoutSessionRequired;
             this.AudienceUris = audienceUris;
+            this.AuthorizationDetailsTypes = authorizationDetailsTypes;
         }
 
         /// <summary>
@@ -369,6 +371,13 @@ namespace LumoAuth.ApiClient.Model
         public List<string> AudienceUris { get; set; }
 
         /// <summary>
+        /// RFC 9396 §10: the authorization details types that the client may request. Only when it has any.
+        /// </summary>
+        /// <value>RFC 9396 §10: the authorization details types that the client may request. Only when it has any.</value>
+        [DataMember(Name = "authorization_details_types", EmitDefaultValue = false)]
+        public List<string> AuthorizationDetailsTypes { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -409,6 +418,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  BackchannelLogoutUri: ").Append(BackchannelLogoutUri).Append("\n");
             sb.Append("  BackchannelLogoutSessionRequired: ").Append(BackchannelLogoutSessionRequired).Append("\n");
             sb.Append("  AudienceUris: ").Append(AudienceUris).Append("\n");
+            sb.Append("  AuthorizationDetailsTypes: ").Append(AuthorizationDetailsTypes).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

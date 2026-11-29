@@ -13,7 +13,7 @@
 /**
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`.
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`.
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -59,7 +59,7 @@ class AdminAnalyticsDashboardResponseData implements ModelInterface, ArrayAccess
       */
     protected static $openAPITypes = [
         'users' => '\LumoAuth\ApiClient\Model\AdminAnalyticsDashboardResponseDataUsers',
-        'clients' => '\LumoAuth\ApiClient\Model\AdminScopesListResponseMeta',
+        'clients' => '\LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponseMeta',
         'authentication' => '\LumoAuth\ApiClient\Model\AdminAnalyticsDashboardResponseDataAuthentication',
         'audit' => '\LumoAuth\ApiClient\Model\AdminAnalyticsDashboardResponseDataAudit',
         'generatedAt' => '\DateTime'
@@ -348,7 +348,7 @@ class AdminAnalyticsDashboardResponseData implements ModelInterface, ArrayAccess
     /**
      * Gets clients
      *
-     * @return \LumoAuth\ApiClient\Model\AdminScopesListResponseMeta|null
+     * @return \LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponseMeta|null
      */
     public function getClients()
     {
@@ -358,7 +358,7 @@ class AdminAnalyticsDashboardResponseData implements ModelInterface, ArrayAccess
     /**
      * Sets clients
      *
-     * @param \LumoAuth\ApiClient\Model\AdminScopesListResponseMeta|null $clients clients
+     * @param \LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponseMeta|null $clients clients
      *
      * @return self
      */

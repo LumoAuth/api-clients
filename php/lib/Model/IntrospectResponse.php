@@ -13,7 +13,7 @@
 /**
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`.
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`.
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -70,7 +70,8 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'iss' => 'string',
         'aud' => '\LumoAuth\ApiClient\Model\IntrospectResponseAud',
         'jti' => 'string',
-        'act' => 'object'
+        'act' => 'object',
+        'authorizationDetails' => 'array<string,mixed>[]'
     ];
 
     /**
@@ -93,7 +94,8 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'iss' => null,
         'aud' => null,
         'jti' => null,
-        'act' => null
+        'act' => null,
+        'authorizationDetails' => null
     ];
 
     /**
@@ -114,7 +116,8 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'iss' => false,
         'aud' => false,
         'jti' => false,
-        'act' => false
+        'act' => false,
+        'authorizationDetails' => false
     ];
 
     /**
@@ -215,7 +218,8 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'iss' => 'iss',
         'aud' => 'aud',
         'jti' => 'jti',
-        'act' => 'act'
+        'act' => 'act',
+        'authorizationDetails' => 'authorization_details'
     ];
 
     /**
@@ -236,7 +240,8 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'iss' => 'setIss',
         'aud' => 'setAud',
         'jti' => 'setJti',
-        'act' => 'setAct'
+        'act' => 'setAct',
+        'authorizationDetails' => 'setAuthorizationDetails'
     ];
 
     /**
@@ -257,7 +262,8 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'iss' => 'getIss',
         'aud' => 'getAud',
         'jti' => 'getJti',
-        'act' => 'getAct'
+        'act' => 'getAct',
+        'authorizationDetails' => 'getAuthorizationDetails'
     ];
 
     /**
@@ -330,6 +336,7 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('aud', $data ?? [], null);
         $this->setIfExists('jti', $data ?? [], null);
         $this->setIfExists('act', $data ?? [], null);
+        $this->setIfExists('authorizationDetails', $data ?? [], null);
     }
 
     /**
@@ -532,7 +539,7 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets username
      *
-     * @param string|null $username The user's email (user-bound tokens only).
+     * @param string|null $username The user's e-mail address: only for a user token that carries the email scope (as UserInfo releases the address), opaque or JWT.
      *
      * @return self
      */
@@ -731,6 +738,33 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable act cannot be null');
         }
         $this->container['act'] = $act;
+
+        return $this;
+    }
+
+    /**
+     * Gets authorizationDetails
+     *
+     * @return array<string,mixed>[]|null
+     */
+    public function getAuthorizationDetails()
+    {
+        return $this->container['authorizationDetails'];
+    }
+
+    /**
+     * Sets authorizationDetails
+     *
+     * @param array<string,mixed>[]|null $authorizationDetails RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent's just-in-time token. JWT and opaque tokens.
+     *
+     * @return self
+     */
+    public function setAuthorizationDetails($authorizationDetails)
+    {
+        if (is_null($authorizationDetails)) {
+            throw new \InvalidArgumentException('non-nullable authorizationDetails cannot be null');
+        }
+        $this->container['authorizationDetails'] = $authorizationDetails;
 
         return $this;
     }

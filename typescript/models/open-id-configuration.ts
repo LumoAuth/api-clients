@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -326,6 +326,12 @@ export interface OpenIdConfiguration {
      * @memberof OpenIdConfiguration
      */
     'authorization_grant_profiles_supported'?: Array<string>;
+    /**
+     * RFC 9396 §10: the organization\'s authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one.
+     * @type {Array<string>}
+     * @memberof OpenIdConfiguration
+     */
+    'authorization_details_types_supported'?: Array<string>;
     /**
      * The Privacy policy URL of the organization\'s login page settings. Only when it is set.
      * @type {string}

@@ -41,6 +41,7 @@ Name | Type | Description | Notes
 **ClientIdMetadataDocumentSupported** | Pointer to **bool** | Present (true) unless the organization switched Client ID Metadata Documents off. | [optional] 
 **ProtectedResources** | Pointer to **[]string** | Personal Agent Protocol: https://{domain} for each of the organization&#39;s Company domains, then the other resources that it offers personal agents. Only while the protocol is switched on, and only in the document of the issuer that the organization chose as its Company identifier. | [optional] 
 **AuthorizationGrantProfilesSupported** | Pointer to **[]string** | Only when the organization accepts ID-JAGs. | [optional] 
+**AuthorizationDetailsTypesSupported** | Pointer to **[]string** | RFC 9396 §10: the organization&#39;s authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one. | [optional] 
 **OpPolicyUri** | Pointer to **string** | The Privacy policy URL of the organization&#39;s login page settings. Only when it is set. | [optional] 
 **OpTosUri** | Pointer to **string** | The Terms of service URL of the organization&#39;s login page settings. Only when it is set. | [optional] 
 
@@ -962,6 +963,31 @@ SetAuthorizationGrantProfilesSupported sets AuthorizationGrantProfilesSupported 
 `func (o *AuthorizationServerMetadata) HasAuthorizationGrantProfilesSupported() bool`
 
 HasAuthorizationGrantProfilesSupported returns a boolean if a field has been set.
+
+### GetAuthorizationDetailsTypesSupported
+
+`func (o *AuthorizationServerMetadata) GetAuthorizationDetailsTypesSupported() []string`
+
+GetAuthorizationDetailsTypesSupported returns the AuthorizationDetailsTypesSupported field if non-nil, zero value otherwise.
+
+### GetAuthorizationDetailsTypesSupportedOk
+
+`func (o *AuthorizationServerMetadata) GetAuthorizationDetailsTypesSupportedOk() (*[]string, bool)`
+
+GetAuthorizationDetailsTypesSupportedOk returns a tuple with the AuthorizationDetailsTypesSupported field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthorizationDetailsTypesSupported
+
+`func (o *AuthorizationServerMetadata) SetAuthorizationDetailsTypesSupported(v []string)`
+
+SetAuthorizationDetailsTypesSupported sets AuthorizationDetailsTypesSupported field to given value.
+
+### HasAuthorizationDetailsTypesSupported
+
+`func (o *AuthorizationServerMetadata) HasAuthorizationDetailsTypesSupported() bool`
+
+HasAuthorizationDetailsTypesSupported returns a boolean if a field has been set.
 
 ### GetOpPolicyUri
 

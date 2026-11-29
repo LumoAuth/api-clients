@@ -1,6 +1,6 @@
 /*
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -22,7 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import io.lumoauth.client.model.AdminAnalyticsDashboardResponseDataAudit;
 import io.lumoauth.client.model.AdminAnalyticsDashboardResponseDataAuthentication;
 import io.lumoauth.client.model.AdminAnalyticsDashboardResponseDataUsers;
-import io.lumoauth.client.model.AdminScopesListResponseMeta;
+import io.lumoauth.client.model.ListAuthorizationDetailsTypesResponseMeta;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
@@ -53,7 +53,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminAnalyticsDashboardResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-26T09:17:26.252888759-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AdminAnalyticsDashboardResponseData {
   public static final String SERIALIZED_NAME_USERS = "users";
   @SerializedName(SERIALIZED_NAME_USERS)
@@ -63,7 +63,7 @@ public class AdminAnalyticsDashboardResponseData {
   public static final String SERIALIZED_NAME_CLIENTS = "clients";
   @SerializedName(SERIALIZED_NAME_CLIENTS)
   @javax.annotation.Nullable
-  private AdminScopesListResponseMeta clients;
+  private ListAuthorizationDetailsTypesResponseMeta clients;
 
   public static final String SERIALIZED_NAME_AUTHENTICATION = "authentication";
   @SerializedName(SERIALIZED_NAME_AUTHENTICATION)
@@ -102,7 +102,7 @@ public class AdminAnalyticsDashboardResponseData {
   }
 
 
-  public AdminAnalyticsDashboardResponseData clients(@javax.annotation.Nullable AdminScopesListResponseMeta clients) {
+  public AdminAnalyticsDashboardResponseData clients(@javax.annotation.Nullable ListAuthorizationDetailsTypesResponseMeta clients) {
     this.clients = clients;
     return this;
   }
@@ -112,11 +112,11 @@ public class AdminAnalyticsDashboardResponseData {
    * @return clients
    */
   @javax.annotation.Nullable
-  public AdminScopesListResponseMeta getClients() {
+  public ListAuthorizationDetailsTypesResponseMeta getClients() {
     return clients;
   }
 
-  public void setClients(@javax.annotation.Nullable AdminScopesListResponseMeta clients) {
+  public void setClients(@javax.annotation.Nullable ListAuthorizationDetailsTypesResponseMeta clients) {
     this.clients = clients;
   }
 
@@ -263,7 +263,7 @@ public class AdminAnalyticsDashboardResponseData {
       }
       // validate the optional field `clients`
       if (jsonObj.get("clients") != null && !jsonObj.get("clients").isJsonNull()) {
-        AdminScopesListResponseMeta.validateJsonElement(jsonObj.get("clients"));
+        ListAuthorizationDetailsTypesResponseMeta.validateJsonElement(jsonObj.get("clients"));
       }
       // validate the optional field `authentication`
       if (jsonObj.get("authentication") != null && !jsonObj.get("authentication").isJsonNull()) {

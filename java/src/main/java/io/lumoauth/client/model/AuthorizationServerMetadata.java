@@ -1,6 +1,6 @@
 /*
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -51,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * AuthorizationServerMetadata
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-26T09:17:26.252888759-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AuthorizationServerMetadata {
   public static final String SERIALIZED_NAME_ISSUER = "issuer";
   @SerializedName(SERIALIZED_NAME_ISSUER)
@@ -237,6 +237,11 @@ public class AuthorizationServerMetadata {
   @SerializedName(SERIALIZED_NAME_AUTHORIZATION_GRANT_PROFILES_SUPPORTED)
   @javax.annotation.Nullable
   private List<String> authorizationGrantProfilesSupported = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_AUTHORIZATION_DETAILS_TYPES_SUPPORTED = "authorization_details_types_supported";
+  @SerializedName(SERIALIZED_NAME_AUTHORIZATION_DETAILS_TYPES_SUPPORTED)
+  @javax.annotation.Nullable
+  private List<String> authorizationDetailsTypesSupported = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_OP_POLICY_URI = "op_policy_uri";
   @SerializedName(SERIALIZED_NAME_OP_POLICY_URI)
@@ -1090,6 +1095,33 @@ public class AuthorizationServerMetadata {
   }
 
 
+  public AuthorizationServerMetadata authorizationDetailsTypesSupported(@javax.annotation.Nullable List<String> authorizationDetailsTypesSupported) {
+    this.authorizationDetailsTypesSupported = authorizationDetailsTypesSupported;
+    return this;
+  }
+
+  public AuthorizationServerMetadata addAuthorizationDetailsTypesSupportedItem(String authorizationDetailsTypesSupportedItem) {
+    if (this.authorizationDetailsTypesSupported == null) {
+      this.authorizationDetailsTypesSupported = new ArrayList<>();
+    }
+    this.authorizationDetailsTypesSupported.add(authorizationDetailsTypesSupportedItem);
+    return this;
+  }
+
+  /**
+   * RFC 9396 §10: the organization&#39;s authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one.
+   * @return authorizationDetailsTypesSupported
+   */
+  @javax.annotation.Nullable
+  public List<String> getAuthorizationDetailsTypesSupported() {
+    return authorizationDetailsTypesSupported;
+  }
+
+  public void setAuthorizationDetailsTypesSupported(@javax.annotation.Nullable List<String> authorizationDetailsTypesSupported) {
+    this.authorizationDetailsTypesSupported = authorizationDetailsTypesSupported;
+  }
+
+
   public AuthorizationServerMetadata opPolicyUri(@javax.annotation.Nullable URI opPolicyUri) {
     this.opPolicyUri = opPolicyUri;
     return this;
@@ -1175,13 +1207,14 @@ public class AuthorizationServerMetadata {
         Objects.equals(this.clientIdMetadataDocumentSupported, authorizationServerMetadata.clientIdMetadataDocumentSupported) &&
         Objects.equals(this.protectedResources, authorizationServerMetadata.protectedResources) &&
         Objects.equals(this.authorizationGrantProfilesSupported, authorizationServerMetadata.authorizationGrantProfilesSupported) &&
+        Objects.equals(this.authorizationDetailsTypesSupported, authorizationServerMetadata.authorizationDetailsTypesSupported) &&
         Objects.equals(this.opPolicyUri, authorizationServerMetadata.opPolicyUri) &&
         Objects.equals(this.opTosUri, authorizationServerMetadata.opTosUri);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(issuer, authorizationEndpoint, tokenEndpoint, responseTypesSupported, jwksUri, registrationEndpoint, scopesSupported, responseModesSupported, authorizationSigningAlgValuesSupported, grantTypesSupported, tokenEndpointAuthMethodsSupported, tokenEndpointAuthSigningAlgValuesSupported, serviceDocumentation, uiLocalesSupported, revocationEndpoint, revocationEndpointAuthMethodsSupported, introspectionEndpoint, introspectionEndpointAuthMethodsSupported, codeChallengeMethodsSupported, authorizationResponseIssParameterSupported, requestParameterSupported, requestUriParameterSupported, requireRequestUriRegistration, requireSignedRequestObject, requestObjectSigningAlgValuesSupported, deviceAuthorizationEndpoint, pushedAuthorizationRequestEndpoint, requirePushedAuthorizationRequests, dpopSigningAlgValuesSupported, backchannelAuthenticationEndpoint, backchannelTokenDeliveryModesSupported, backchannelUserCodeParameterSupported, resourceIndicatorsSupported, entityProfilesSupported, clientIdMetadataDocumentSupported, protectedResources, authorizationGrantProfilesSupported, opPolicyUri, opTosUri);
+    return Objects.hash(issuer, authorizationEndpoint, tokenEndpoint, responseTypesSupported, jwksUri, registrationEndpoint, scopesSupported, responseModesSupported, authorizationSigningAlgValuesSupported, grantTypesSupported, tokenEndpointAuthMethodsSupported, tokenEndpointAuthSigningAlgValuesSupported, serviceDocumentation, uiLocalesSupported, revocationEndpoint, revocationEndpointAuthMethodsSupported, introspectionEndpoint, introspectionEndpointAuthMethodsSupported, codeChallengeMethodsSupported, authorizationResponseIssParameterSupported, requestParameterSupported, requestUriParameterSupported, requireRequestUriRegistration, requireSignedRequestObject, requestObjectSigningAlgValuesSupported, deviceAuthorizationEndpoint, pushedAuthorizationRequestEndpoint, requirePushedAuthorizationRequests, dpopSigningAlgValuesSupported, backchannelAuthenticationEndpoint, backchannelTokenDeliveryModesSupported, backchannelUserCodeParameterSupported, resourceIndicatorsSupported, entityProfilesSupported, clientIdMetadataDocumentSupported, protectedResources, authorizationGrantProfilesSupported, authorizationDetailsTypesSupported, opPolicyUri, opTosUri);
   }
 
   @Override
@@ -1225,6 +1258,7 @@ public class AuthorizationServerMetadata {
     sb.append("    clientIdMetadataDocumentSupported: ").append(toIndentedString(clientIdMetadataDocumentSupported)).append("\n");
     sb.append("    protectedResources: ").append(toIndentedString(protectedResources)).append("\n");
     sb.append("    authorizationGrantProfilesSupported: ").append(toIndentedString(authorizationGrantProfilesSupported)).append("\n");
+    sb.append("    authorizationDetailsTypesSupported: ").append(toIndentedString(authorizationDetailsTypesSupported)).append("\n");
     sb.append("    opPolicyUri: ").append(toIndentedString(opPolicyUri)).append("\n");
     sb.append("    opTosUri: ").append(toIndentedString(opTosUri)).append("\n");
     sb.append("}");
@@ -1248,7 +1282,7 @@ public class AuthorizationServerMetadata {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("issuer", "authorization_endpoint", "token_endpoint", "response_types_supported", "jwks_uri", "registration_endpoint", "scopes_supported", "response_modes_supported", "authorization_signing_alg_values_supported", "grant_types_supported", "token_endpoint_auth_methods_supported", "token_endpoint_auth_signing_alg_values_supported", "service_documentation", "ui_locales_supported", "revocation_endpoint", "revocation_endpoint_auth_methods_supported", "introspection_endpoint", "introspection_endpoint_auth_methods_supported", "code_challenge_methods_supported", "authorization_response_iss_parameter_supported", "request_parameter_supported", "request_uri_parameter_supported", "require_request_uri_registration", "require_signed_request_object", "request_object_signing_alg_values_supported", "device_authorization_endpoint", "pushed_authorization_request_endpoint", "require_pushed_authorization_requests", "dpop_signing_alg_values_supported", "backchannel_authentication_endpoint", "backchannel_token_delivery_modes_supported", "backchannel_user_code_parameter_supported", "resource_indicators_supported", "entity_profiles_supported", "client_id_metadata_document_supported", "protected_resources", "authorization_grant_profiles_supported", "op_policy_uri", "op_tos_uri"));
+    openapiFields = new HashSet<String>(Arrays.asList("issuer", "authorization_endpoint", "token_endpoint", "response_types_supported", "jwks_uri", "registration_endpoint", "scopes_supported", "response_modes_supported", "authorization_signing_alg_values_supported", "grant_types_supported", "token_endpoint_auth_methods_supported", "token_endpoint_auth_signing_alg_values_supported", "service_documentation", "ui_locales_supported", "revocation_endpoint", "revocation_endpoint_auth_methods_supported", "introspection_endpoint", "introspection_endpoint_auth_methods_supported", "code_challenge_methods_supported", "authorization_response_iss_parameter_supported", "request_parameter_supported", "request_uri_parameter_supported", "require_request_uri_registration", "require_signed_request_object", "request_object_signing_alg_values_supported", "device_authorization_endpoint", "pushed_authorization_request_endpoint", "require_pushed_authorization_requests", "dpop_signing_alg_values_supported", "backchannel_authentication_endpoint", "backchannel_token_delivery_modes_supported", "backchannel_user_code_parameter_supported", "resource_indicators_supported", "entity_profiles_supported", "client_id_metadata_document_supported", "protected_resources", "authorization_grant_profiles_supported", "authorization_details_types_supported", "op_policy_uri", "op_tos_uri"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("issuer", "authorization_endpoint", "token_endpoint", "response_types_supported", "jwks_uri"));
@@ -1384,6 +1418,10 @@ public class AuthorizationServerMetadata {
       // ensure the optional json data is an array if present
       if (jsonObj.get("authorization_grant_profiles_supported") != null && !jsonObj.get("authorization_grant_profiles_supported").isJsonNull() && !jsonObj.get("authorization_grant_profiles_supported").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `authorization_grant_profiles_supported` to be an array in the JSON string but got `%s`", jsonObj.get("authorization_grant_profiles_supported").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("authorization_details_types_supported") != null && !jsonObj.get("authorization_details_types_supported").isJsonNull() && !jsonObj.get("authorization_details_types_supported").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `authorization_details_types_supported` to be an array in the JSON string but got `%s`", jsonObj.get("authorization_details_types_supported").toString()));
       }
       if ((jsonObj.get("op_policy_uri") != null && !jsonObj.get("op_policy_uri").isJsonNull()) && !jsonObj.get("op_policy_uri").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `op_policy_uri` to be a primitive type in the JSON string but got `%s`", jsonObj.get("op_policy_uri").toString()));

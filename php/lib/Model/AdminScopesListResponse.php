@@ -13,7 +13,7 @@
 /**
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`.
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`.
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -59,7 +59,7 @@ class AdminScopesListResponse implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static $openAPITypes = [
         'data' => '\LumoAuth\ApiClient\Model\OAuthScope[]',
-        'meta' => '\LumoAuth\ApiClient\Model\AdminScopesListResponseMeta',
+        'meta' => '\LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponseMeta',
         'pagination' => '\LumoAuth\ApiClient\Model\PaginationMeta'
     ];
 
@@ -334,7 +334,7 @@ class AdminScopesListResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets meta
      *
-     * @return \LumoAuth\ApiClient\Model\AdminScopesListResponseMeta|null
+     * @return \LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponseMeta|null
      */
     public function getMeta()
     {
@@ -344,7 +344,7 @@ class AdminScopesListResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets meta
      *
-     * @param \LumoAuth\ApiClient\Model\AdminScopesListResponseMeta|null $meta meta
+     * @param \LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponseMeta|null $meta meta
      *
      * @return self
      */

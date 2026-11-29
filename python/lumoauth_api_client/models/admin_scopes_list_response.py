@@ -3,7 +3,7 @@
 """
     LumoAuth API
 
-    LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+    LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
     The version of the OpenAPI document: 1.0.0
     Contact: sdk@lumoauth.dev
@@ -20,7 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List, Optional
-from lumoauth_api_client.models.admin_scopes_list_response_meta import AdminScopesListResponseMeta
+from lumoauth_api_client.models.list_authorization_details_types_response_meta import ListAuthorizationDetailsTypesResponseMeta
 from lumoauth_api_client.models.o_auth_scope import OAuthScope
 from lumoauth_api_client.models.pagination_meta import PaginationMeta
 from typing import Optional, Set
@@ -31,7 +31,7 @@ class AdminScopesListResponse(BaseModel):
     AdminScopesListResponse
     """ # noqa: E501
     data: Optional[List[OAuthScope]] = None
-    meta: Optional[AdminScopesListResponseMeta] = None
+    meta: Optional[ListAuthorizationDetailsTypesResponseMeta] = None
     pagination: Optional[PaginationMeta] = None
     __properties: ClassVar[List[str]] = ["data", "meta", "pagination"]
 
@@ -100,7 +100,7 @@ class AdminScopesListResponse(BaseModel):
 
         _obj = cls.model_validate({
             "data": [OAuthScope.from_dict(_item) for _item in obj["data"]] if obj.get("data") is not None else None,
-            "meta": AdminScopesListResponseMeta.from_dict(obj["meta"]) if obj.get("meta") is not None else None,
+            "meta": ListAuthorizationDetailsTypesResponseMeta.from_dict(obj["meta"]) if obj.get("meta") is not None else None,
             "pagination": PaginationMeta.from_dict(obj["pagination"]) if obj.get("pagination") is not None else None
         })
         return _obj

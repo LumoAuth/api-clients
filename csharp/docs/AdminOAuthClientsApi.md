@@ -6,11 +6,15 @@ All URIs are relative to *https://app.lumoauth.dev*
 |--------|--------------|-------------|
 | [**AdminClientsCimdCheck**](AdminOAuthClientsApi.md#adminclientscimdcheck) | **POST** /orgs/{orgId}/api/v1/admin/clients/cimd/check | Check a Client ID Metadata Document |
 | [**AdminClientsGetBranding**](AdminOAuthClientsApi.md#adminclientsgetbranding) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Get an OAuth client&#39;s login and consent page branding |
+| [**CreateAuthorizationDetailsType**](AdminOAuthClientsApi.md#createauthorizationdetailstype) | **POST** /orgs/{orgId}/api/v1/admin/authorization-details-types | Create an authorization details type |
 | [**CreateClient**](AdminOAuthClientsApi.md#createclient) | **POST** /orgs/{orgId}/api/v1/admin/clients | Create an OAuth client |
+| [**DeleteAuthorizationDetailsType**](AdminOAuthClientsApi.md#deleteauthorizationdetailstype) | **DELETE** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Delete an authorization details type |
 | [**DeleteClient**](AdminOAuthClientsApi.md#deleteclient) | **DELETE** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Delete an OAuth client |
 | [**DisableClient**](AdminOAuthClientsApi.md#disableclient) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/disable | Disable an OAuth client |
 | [**EnableClient**](AdminOAuthClientsApi.md#enableclient) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/enable | Enable an OAuth client |
+| [**GetAuthorizationDetailsType**](AdminOAuthClientsApi.md#getauthorizationdetailstype) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Get an authorization details type |
 | [**GetClient**](AdminOAuthClientsApi.md#getclient) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Get an OAuth client |
+| [**ListAuthorizationDetailsTypes**](AdminOAuthClientsApi.md#listauthorizationdetailstypes) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types | List the organization&#39;s authorization details types |
 | [**ListClientScopes**](AdminOAuthClientsApi.md#listclientscopes) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | List the scopes granted to an OAuth client |
 | [**ListClients**](AdminOAuthClientsApi.md#listclients) | **GET** /orgs/{orgId}/api/v1/admin/clients | List OAuth clients |
 | [**PatchAdminClientsUpdateBranding**](AdminOAuthClientsApi.md#patchadminclientsupdatebranding) | **PATCH** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Change keys of an OAuth client&#39;s login and/or consent page branding |
@@ -18,6 +22,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**PutAdminClientsUpdateBranding**](AdminOAuthClientsApi.md#putadminclientsupdatebranding) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Replace an OAuth client&#39;s login and/or consent page branding |
 | [**RotateClientSecret**](AdminOAuthClientsApi.md#rotateclientsecret) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/rotate-secret | Rotate an OAuth client secret |
 | [**SetClientScopes**](AdminOAuthClientsApi.md#setclientscopes) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | Replace the scopes granted to an OAuth client |
+| [**UpdateAuthorizationDetailsType**](AdminOAuthClientsApi.md#updateauthorizationdetailstype) | **PATCH** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Update an authorization details type (only the fields that are sent change; type cannot change) |
 | [**UpdateClient**](AdminOAuthClientsApi.md#updateclient) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Update an OAuth client (same as PATCH: only the fields that are sent change) |
 
 <a id="adminclientscimdcheck"></a>
@@ -230,9 +235,113 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="createauthorizationdetailstype"></a>
+# **CreateAuthorizationDetailsType**
+> CreateAuthorizationDetailsTypeResponse CreateAuthorizationDetailsType (string orgId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite)
+
+Create an authorization details type
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using LumoAuth.ApiClient.Api;
+using LumoAuth.ApiClient.Client;
+using LumoAuth.ApiClient.Model;
+
+namespace Example
+{
+    public class CreateAuthorizationDetailsTypeExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://app.lumoauth.dev";
+            // Configure API key authorization: ApiKeyAuth
+            config.AddApiKey("X-API-Key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-API-Key", "Bearer");
+            // Configure Bearer token for authorization: BearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdminOAuthClientsApi(httpClient, config, httpClientHandler);
+            var orgId = "orgId_example";  // string | 
+            var authorizationDetailsTypeWrite = new AuthorizationDetailsTypeWrite(); // AuthorizationDetailsTypeWrite | 
+
+            try
+            {
+                // Create an authorization details type
+                CreateAuthorizationDetailsTypeResponse result = apiInstance.CreateAuthorizationDetailsType(orgId, authorizationDetailsTypeWrite);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdminOAuthClientsApi.CreateAuthorizationDetailsType: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the CreateAuthorizationDetailsTypeWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Create an authorization details type
+    ApiResponse<CreateAuthorizationDetailsTypeResponse> response = apiInstance.CreateAuthorizationDetailsTypeWithHttpInfo(orgId, authorizationDetailsTypeWrite);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdminOAuthClientsApi.CreateAuthorizationDetailsTypeWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **orgId** | **string** |  |  |
+| **authorizationDetailsTypeWrite** | [**AuthorizationDetailsTypeWrite**](AuthorizationDetailsTypeWrite.md) |  |  |
+
+### Return type
+
+[**CreateAuthorizationDetailsTypeResponse**](CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Created |  -  |
+| **400** | A field is missing or invalid (the message says which). |  -  |
+| **409** | The organization already has a type with this identifier, or has 50 types. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="createclient"></a>
 # **CreateClient**
-> CreateClientResponse CreateClient (string orgId)
+> CreateClientResponse CreateClient (string orgId, OAuthClientWrite oAuthClientWrite)
 
 Create an OAuth client
 
@@ -265,11 +374,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdminOAuthClientsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
+            var oAuthClientWrite = new OAuthClientWrite(); // OAuthClientWrite | 
 
             try
             {
                 // Create an OAuth client
-                CreateClientResponse result = apiInstance.CreateClient(orgId);
+                CreateClientResponse result = apiInstance.CreateClient(orgId, oAuthClientWrite);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -290,7 +400,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Create an OAuth client
-    ApiResponse<CreateClientResponse> response = apiInstance.CreateClientWithHttpInfo(orgId);
+    ApiResponse<CreateClientResponse> response = apiInstance.CreateClientWithHttpInfo(orgId, oAuthClientWrite);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -308,10 +418,115 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
+| **oAuthClientWrite** | [**OAuthClientWrite**](OAuthClientWrite.md) |  |  |
 
 ### Return type
 
 [**CreateClientResponse**](CreateClientResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Created. For a confidential client the plaintext secret is included once and never shown again; a public client (isConfidential false) has no secret and the field is absent |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="deleteauthorizationdetailstype"></a>
+# **DeleteAuthorizationDetailsType**
+> MessageResponse DeleteAuthorizationDetailsType (string orgId, string typeId)
+
+Delete an authorization details type
+
+Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using LumoAuth.ApiClient.Api;
+using LumoAuth.ApiClient.Client;
+using LumoAuth.ApiClient.Model;
+
+namespace Example
+{
+    public class DeleteAuthorizationDetailsTypeExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://app.lumoauth.dev";
+            // Configure API key authorization: ApiKeyAuth
+            config.AddApiKey("X-API-Key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-API-Key", "Bearer");
+            // Configure Bearer token for authorization: BearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdminOAuthClientsApi(httpClient, config, httpClientHandler);
+            var orgId = "orgId_example";  // string | 
+            var typeId = "typeId_example";  // string | 
+
+            try
+            {
+                // Delete an authorization details type
+                MessageResponse result = apiInstance.DeleteAuthorizationDetailsType(orgId, typeId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdminOAuthClientsApi.DeleteAuthorizationDetailsType: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the DeleteAuthorizationDetailsTypeWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Delete an authorization details type
+    ApiResponse<MessageResponse> response = apiInstance.DeleteAuthorizationDetailsTypeWithHttpInfo(orgId, typeId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdminOAuthClientsApi.DeleteAuthorizationDetailsTypeWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **orgId** | **string** |  |  |
+| **typeId** | **string** |  |  |
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
 
 ### Authorization
 
@@ -326,7 +541,8 @@ catch (ApiException e)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Created. For a confidential client the plaintext secret is included once and never shown again; a public client (isConfidential false) has no secret and the field is absent |  -  |
+| **200** | Deleted |  -  |
+| **404** | Not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -646,6 +862,109 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="getauthorizationdetailstype"></a>
+# **GetAuthorizationDetailsType**
+> GetAuthorizationDetailsTypeResponse GetAuthorizationDetailsType (string orgId, string typeId)
+
+Get an authorization details type
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using LumoAuth.ApiClient.Api;
+using LumoAuth.ApiClient.Client;
+using LumoAuth.ApiClient.Model;
+
+namespace Example
+{
+    public class GetAuthorizationDetailsTypeExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://app.lumoauth.dev";
+            // Configure API key authorization: ApiKeyAuth
+            config.AddApiKey("X-API-Key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-API-Key", "Bearer");
+            // Configure Bearer token for authorization: BearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdminOAuthClientsApi(httpClient, config, httpClientHandler);
+            var orgId = "orgId_example";  // string | 
+            var typeId = "typeId_example";  // string | 
+
+            try
+            {
+                // Get an authorization details type
+                GetAuthorizationDetailsTypeResponse result = apiInstance.GetAuthorizationDetailsType(orgId, typeId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdminOAuthClientsApi.GetAuthorizationDetailsType: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the GetAuthorizationDetailsTypeWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Get an authorization details type
+    ApiResponse<GetAuthorizationDetailsTypeResponse> response = apiInstance.GetAuthorizationDetailsTypeWithHttpInfo(orgId, typeId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdminOAuthClientsApi.GetAuthorizationDetailsTypeWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **orgId** | **string** |  |  |
+| **typeId** | **string** |  |  |
+
+### Return type
+
+[**GetAuthorizationDetailsTypeResponse**](GetAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The type |  -  |
+| **404** | Not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="getclient"></a>
 # **GetClient**
 > GetClientResponse GetClient (string orgId, string clientId)
@@ -746,6 +1065,108 @@ catch (ApiException e)
 |-------------|-------------|------------------|
 | **200** | OAuth client (detailed) |  -  |
 | **404** | OAuth client not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="listauthorizationdetailstypes"></a>
+# **ListAuthorizationDetailsTypes**
+> ListAuthorizationDetailsTypesResponse ListAuthorizationDetailsTypes (string orgId)
+
+List the organization's authorization details types
+
+The RFC 9396 authorization details types that the organization's applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using LumoAuth.ApiClient.Api;
+using LumoAuth.ApiClient.Client;
+using LumoAuth.ApiClient.Model;
+
+namespace Example
+{
+    public class ListAuthorizationDetailsTypesExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://app.lumoauth.dev";
+            // Configure API key authorization: ApiKeyAuth
+            config.AddApiKey("X-API-Key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-API-Key", "Bearer");
+            // Configure Bearer token for authorization: BearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdminOAuthClientsApi(httpClient, config, httpClientHandler);
+            var orgId = "orgId_example";  // string | 
+
+            try
+            {
+                // List the organization's authorization details types
+                ListAuthorizationDetailsTypesResponse result = apiInstance.ListAuthorizationDetailsTypes(orgId);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdminOAuthClientsApi.ListAuthorizationDetailsTypes: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the ListAuthorizationDetailsTypesWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // List the organization's authorization details types
+    ApiResponse<ListAuthorizationDetailsTypesResponse> response = apiInstance.ListAuthorizationDetailsTypesWithHttpInfo(orgId);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdminOAuthClientsApi.ListAuthorizationDetailsTypesWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **orgId** | **string** |  |  |
+
+### Return type
+
+[**ListAuthorizationDetailsTypesResponse**](ListAuthorizationDetailsTypesResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Types, ordered by identifier |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1061,7 +1482,7 @@ catch (ApiException e)
 
 <a id="patchclient"></a>
 # **PatchClient**
-> UpdateClientResponse PatchClient (string orgId, string clientId)
+> UpdateClientResponse PatchClient (string orgId, string clientId, OAuthClientWrite oAuthClientWrite)
 
 Update an OAuth client
 
@@ -1097,11 +1518,12 @@ namespace Example
             var apiInstance = new AdminOAuthClientsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var clientId = "clientId_example";  // string | 
+            var oAuthClientWrite = new OAuthClientWrite(); // OAuthClientWrite | 
 
             try
             {
                 // Update an OAuth client
-                UpdateClientResponse result = apiInstance.PatchClient(orgId, clientId);
+                UpdateClientResponse result = apiInstance.PatchClient(orgId, clientId, oAuthClientWrite);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1122,7 +1544,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Update an OAuth client
-    ApiResponse<UpdateClientResponse> response = apiInstance.PatchClientWithHttpInfo(orgId, clientId);
+    ApiResponse<UpdateClientResponse> response = apiInstance.PatchClientWithHttpInfo(orgId, clientId, oAuthClientWrite);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1141,6 +1563,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
 | **clientId** | **string** |  |  |
+| **oAuthClientWrite** | [**OAuthClientWrite**](OAuthClientWrite.md) |  |  |
 
 ### Return type
 
@@ -1152,7 +1575,7 @@ catch (ApiException e)
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1373,6 +1796,7 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Rotated — the new plaintext secret is included once and never shown again |  -  |
+| **400** | The client authenticates with a key (private_key_jwt, or a FAPI 2.0 profile) and has no client secret |  -  |
 | **403** | The client holds a privilege that the caller may not hand out |  -  |
 | **404** | OAuth client not found |  -  |
 
@@ -1380,7 +1804,7 @@ catch (ApiException e)
 
 <a id="setclientscopes"></a>
 # **SetClientScopes**
-> SetClientScopesResponse SetClientScopes (string orgId, string clientId)
+> SetClientScopesResponse SetClientScopes (string orgId, string clientId, SetClientScopesRequest setClientScopesRequest)
 
 Replace the scopes granted to an OAuth client
 
@@ -1416,11 +1840,12 @@ namespace Example
             var apiInstance = new AdminOAuthClientsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var clientId = "clientId_example";  // string | 
+            var setClientScopesRequest = new SetClientScopesRequest(); // SetClientScopesRequest | 
 
             try
             {
                 // Replace the scopes granted to an OAuth client
-                SetClientScopesResponse result = apiInstance.SetClientScopes(orgId, clientId);
+                SetClientScopesResponse result = apiInstance.SetClientScopes(orgId, clientId, setClientScopesRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1441,7 +1866,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Replace the scopes granted to an OAuth client
-    ApiResponse<SetClientScopesResponse> response = apiInstance.SetClientScopesWithHttpInfo(orgId, clientId);
+    ApiResponse<SetClientScopesResponse> response = apiInstance.SetClientScopesWithHttpInfo(orgId, clientId, setClientScopesRequest);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1460,6 +1885,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
 | **clientId** | **string** |  |  |
+| **setClientScopesRequest** | [**SetClientScopesRequest**](SetClientScopesRequest.md) |  |  |
 
 ### Return type
 
@@ -1471,7 +1897,7 @@ catch (ApiException e)
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1484,9 +1910,115 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+<a id="updateauthorizationdetailstype"></a>
+# **UpdateAuthorizationDetailsType**
+> CreateAuthorizationDetailsTypeResponse UpdateAuthorizationDetailsType (string orgId, string typeId, AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite)
+
+Update an authorization details type (only the fields that are sent change; type cannot change)
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using LumoAuth.ApiClient.Api;
+using LumoAuth.ApiClient.Client;
+using LumoAuth.ApiClient.Model;
+
+namespace Example
+{
+    public class UpdateAuthorizationDetailsTypeExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://app.lumoauth.dev";
+            // Configure API key authorization: ApiKeyAuth
+            config.AddApiKey("X-API-Key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-API-Key", "Bearer");
+            // Configure Bearer token for authorization: BearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdminOAuthClientsApi(httpClient, config, httpClientHandler);
+            var orgId = "orgId_example";  // string | 
+            var typeId = "typeId_example";  // string | 
+            var authorizationDetailsTypeWrite = new AuthorizationDetailsTypeWrite(); // AuthorizationDetailsTypeWrite | 
+
+            try
+            {
+                // Update an authorization details type (only the fields that are sent change; type cannot change)
+                CreateAuthorizationDetailsTypeResponse result = apiInstance.UpdateAuthorizationDetailsType(orgId, typeId, authorizationDetailsTypeWrite);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdminOAuthClientsApi.UpdateAuthorizationDetailsType: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the UpdateAuthorizationDetailsTypeWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Update an authorization details type (only the fields that are sent change; type cannot change)
+    ApiResponse<CreateAuthorizationDetailsTypeResponse> response = apiInstance.UpdateAuthorizationDetailsTypeWithHttpInfo(orgId, typeId, authorizationDetailsTypeWrite);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdminOAuthClientsApi.UpdateAuthorizationDetailsTypeWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **orgId** | **string** |  |  |
+| **typeId** | **string** |  |  |
+| **authorizationDetailsTypeWrite** | [**AuthorizationDetailsTypeWrite**](AuthorizationDetailsTypeWrite.md) |  |  |
+
+### Return type
+
+[**CreateAuthorizationDetailsTypeResponse**](CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Updated |  -  |
+| **400** | A field is invalid, or the request tries to change type. |  -  |
+| **404** | Not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 <a id="updateclient"></a>
 # **UpdateClient**
-> UpdateClientResponse UpdateClient (string orgId, string clientId)
+> UpdateClientResponse UpdateClient (string orgId, string clientId, OAuthClientWrite oAuthClientWrite)
 
 Update an OAuth client (same as PATCH: only the fields that are sent change)
 
@@ -1522,11 +2054,12 @@ namespace Example
             var apiInstance = new AdminOAuthClientsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var clientId = "clientId_example";  // string | 
+            var oAuthClientWrite = new OAuthClientWrite(); // OAuthClientWrite | 
 
             try
             {
                 // Update an OAuth client (same as PATCH: only the fields that are sent change)
-                UpdateClientResponse result = apiInstance.UpdateClient(orgId, clientId);
+                UpdateClientResponse result = apiInstance.UpdateClient(orgId, clientId, oAuthClientWrite);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1547,7 +2080,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Update an OAuth client (same as PATCH: only the fields that are sent change)
-    ApiResponse<UpdateClientResponse> response = apiInstance.UpdateClientWithHttpInfo(orgId, clientId);
+    ApiResponse<UpdateClientResponse> response = apiInstance.UpdateClientWithHttpInfo(orgId, clientId, oAuthClientWrite);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1566,6 +2099,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
 | **clientId** | **string** |  |  |
+| **oAuthClientWrite** | [**OAuthClientWrite**](OAuthClientWrite.md) |  |  |
 
 ### Return type
 
@@ -1577,7 +2111,7 @@ catch (ApiException e)
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

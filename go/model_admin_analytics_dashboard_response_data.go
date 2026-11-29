@@ -1,7 +1,7 @@
 /*
 LumoAuth API
 
-LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
 API version: 1.0.0
 Contact: sdk@lumoauth.dev
@@ -22,7 +22,7 @@ var _ MappedNullable = &AdminAnalyticsDashboardResponseData{}
 // AdminAnalyticsDashboardResponseData struct for AdminAnalyticsDashboardResponseData
 type AdminAnalyticsDashboardResponseData struct {
 	Users *AdminAnalyticsDashboardResponseDataUsers `json:"users,omitempty"`
-	Clients *AdminScopesListResponseMeta `json:"clients,omitempty"`
+	Clients *ListAuthorizationDetailsTypesResponseMeta `json:"clients,omitempty"`
 	Authentication *AdminAnalyticsDashboardResponseDataAuthentication `json:"authentication,omitempty"`
 	Audit *AdminAnalyticsDashboardResponseDataAudit `json:"audit,omitempty"`
 	GeneratedAt *time.Time `json:"generatedAt,omitempty"`
@@ -78,9 +78,9 @@ func (o *AdminAnalyticsDashboardResponseData) SetUsers(v AdminAnalyticsDashboard
 }
 
 // GetClients returns the Clients field value if set, zero value otherwise.
-func (o *AdminAnalyticsDashboardResponseData) GetClients() AdminScopesListResponseMeta {
+func (o *AdminAnalyticsDashboardResponseData) GetClients() ListAuthorizationDetailsTypesResponseMeta {
 	if o == nil || IsNil(o.Clients) {
-		var ret AdminScopesListResponseMeta
+		var ret ListAuthorizationDetailsTypesResponseMeta
 		return ret
 	}
 	return *o.Clients
@@ -88,7 +88,7 @@ func (o *AdminAnalyticsDashboardResponseData) GetClients() AdminScopesListRespon
 
 // GetClientsOk returns a tuple with the Clients field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AdminAnalyticsDashboardResponseData) GetClientsOk() (*AdminScopesListResponseMeta, bool) {
+func (o *AdminAnalyticsDashboardResponseData) GetClientsOk() (*ListAuthorizationDetailsTypesResponseMeta, bool) {
 	if o == nil || IsNil(o.Clients) {
 		return nil, false
 	}
@@ -104,8 +104,8 @@ func (o *AdminAnalyticsDashboardResponseData) HasClients() bool {
 	return false
 }
 
-// SetClients gets a reference to the given AdminScopesListResponseMeta and assigns it to the Clients field.
-func (o *AdminAnalyticsDashboardResponseData) SetClients(v AdminScopesListResponseMeta) {
+// SetClients gets a reference to the given ListAuthorizationDetailsTypesResponseMeta and assigns it to the Clients field.
+func (o *AdminAnalyticsDashboardResponseData) SetClients(v ListAuthorizationDetailsTypesResponseMeta) {
 	o.Clients = &v
 }
 

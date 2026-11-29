@@ -36,6 +36,7 @@ Name | Type | Description | Notes
 **backchannel_logout_uri** | **string** |  | [optional] [default to undefined]
 **backchannel_logout_session_required** | **boolean** | Only when true. | [optional] [default to undefined]
 **audience_uris** | **Array&lt;string&gt;** | RFC 8707 resource indicators the client may request: at most 20 absolute https URLs without a fragment (http only for localhost). A registration with any other value is refused with invalid_client_metadata. | [optional] [default to undefined]
+**authorization_details_types** | **Array&lt;string&gt;** | RFC 9396 §10: the authorization details types that the client may request. Only when it has any. | [optional] [default to undefined]
 
 ## Example
 
@@ -74,6 +75,7 @@ const instance: RegisteredClientMetadata = {
     backchannel_logout_uri,
     backchannel_logout_session_required,
     audience_uris,
+    authorization_details_types,
 };
 ```
 

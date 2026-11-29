@@ -1,7 +1,7 @@
 =begin
 #LumoAuth API
 
-#LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+#LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
 The version of the OpenAPI document: 1.0.0
 Contact: sdk@lumoauth.dev
@@ -91,6 +91,9 @@ module LumoAuthApiClient
     # RFC 8707 resource indicators the client may request: at most 20 absolute https URLs without a fragment (http only for localhost). A registration with any other value is refused with invalid_client_metadata.
     attr_accessor :audience_uris
 
+    # RFC 9396 §10: the authorization details types that the client may request. Only when it has any.
+    attr_accessor :authorization_details_types
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -148,7 +151,8 @@ module LumoAuthApiClient
         :'frontchannel_logout_session_required' => :'frontchannel_logout_session_required',
         :'backchannel_logout_uri' => :'backchannel_logout_uri',
         :'backchannel_logout_session_required' => :'backchannel_logout_session_required',
-        :'audience_uris' => :'audience_uris'
+        :'audience_uris' => :'audience_uris',
+        :'authorization_details_types' => :'authorization_details_types'
       }
     end
 
@@ -197,7 +201,8 @@ module LumoAuthApiClient
         :'frontchannel_logout_session_required' => :'Boolean',
         :'backchannel_logout_uri' => :'String',
         :'backchannel_logout_session_required' => :'Boolean',
-        :'audience_uris' => :'Array<String>'
+        :'audience_uris' => :'Array<String>',
+        :'authorization_details_types' => :'Array<String>'
       }
     end
 
@@ -387,6 +392,12 @@ module LumoAuthApiClient
           self.audience_uris = value
         end
       end
+
+      if attributes.key?(:'authorization_details_types')
+        if (value = attributes[:'authorization_details_types']).is_a?(Array)
+          self.authorization_details_types = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -548,7 +559,8 @@ module LumoAuthApiClient
           frontchannel_logout_session_required == o.frontchannel_logout_session_required &&
           backchannel_logout_uri == o.backchannel_logout_uri &&
           backchannel_logout_session_required == o.backchannel_logout_session_required &&
-          audience_uris == o.audience_uris
+          audience_uris == o.audience_uris &&
+          authorization_details_types == o.authorization_details_types
     end
 
     # @see the `==` method
@@ -560,7 +572,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [client_id, client_secret, client_secret_expires_at, client_id_issued_at, registration_access_token, registration_client_uri, client_name, redirect_uris, response_types, grant_types, application_type, token_endpoint_auth_method, contacts, client_uri, logo_uri, policy_uri, tos_uri, jwks_uri, jwks, post_logout_redirect_uris, initiate_login_uri, scope, id_token_signed_response_alg, request_object_signing_alg, token_endpoint_auth_signing_alg, default_max_age, require_auth_time, default_acr_values, frontchannel_logout_uri, frontchannel_logout_session_required, backchannel_logout_uri, backchannel_logout_session_required, audience_uris].hash
+      [client_id, client_secret, client_secret_expires_at, client_id_issued_at, registration_access_token, registration_client_uri, client_name, redirect_uris, response_types, grant_types, application_type, token_endpoint_auth_method, contacts, client_uri, logo_uri, policy_uri, tos_uri, jwks_uri, jwks, post_logout_redirect_uris, initiate_login_uri, scope, id_token_signed_response_alg, request_object_signing_alg, token_endpoint_auth_signing_alg, default_max_age, require_auth_time, default_acr_values, frontchannel_logout_uri, frontchannel_logout_session_required, backchannel_logout_uri, backchannel_logout_session_required, audience_uris, authorization_details_types].hash
     end
 
     # Builds the object from hash

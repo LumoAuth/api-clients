@@ -42,6 +42,7 @@ Name | Type | Description | Notes
 **client_id_metadata_document_supported** | **boolean** | Present (true) unless the organization switched Client ID Metadata Documents off. | [optional] [default to undefined]
 **protected_resources** | **Array&lt;string&gt;** | Personal Agent Protocol: https://{domain} for each of the organization\&#39;s Company domains, then the other resources that it offers personal agents. Only while the protocol is switched on, and only in the document of the issuer that the organization chose as its Company identifier. | [optional] [default to undefined]
 **authorization_grant_profiles_supported** | **Array&lt;string&gt;** | Only when the organization accepts ID-JAGs. | [optional] [default to undefined]
+**authorization_details_types_supported** | **Array&lt;string&gt;** | RFC 9396 §10: the organization\&#39;s authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one. | [optional] [default to undefined]
 **op_policy_uri** | **string** | The Privacy policy URL of the organization\&#39;s login page settings. Only when it is set. | [optional] [default to undefined]
 **op_tos_uri** | **string** | The Terms of service URL of the organization\&#39;s login page settings. Only when it is set. | [optional] [default to undefined]
 
@@ -88,6 +89,7 @@ const instance: AuthorizationServerMetadata = {
     client_id_metadata_document_supported,
     protected_resources,
     authorization_grant_profiles_supported,
+    authorization_details_types_supported,
     op_policy_uri,
     op_tos_uri,
 };

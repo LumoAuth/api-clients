@@ -1,7 +1,7 @@
 /*
 LumoAuth API
 
-LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
 API version: 1.0.0
 Contact: sdk@lumoauth.dev
@@ -79,6 +79,8 @@ type OpenIdConfiguration struct {
 	ProtectedResources []string `json:"protected_resources,omitempty"`
 	// Only when the organization accepts ID-JAGs.
 	AuthorizationGrantProfilesSupported []string `json:"authorization_grant_profiles_supported,omitempty"`
+	// RFC 9396 §10: the organization's authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one.
+	AuthorizationDetailsTypesSupported []string `json:"authorization_details_types_supported,omitempty"`
 	// The Privacy policy URL of the organization's login page settings. Only when it is set.
 	OpPolicyUri *string `json:"op_policy_uri,omitempty"`
 	// The Terms of service URL of the organization's login page settings. Only when it is set.
@@ -1687,6 +1689,38 @@ func (o *OpenIdConfiguration) SetAuthorizationGrantProfilesSupported(v []string)
 	o.AuthorizationGrantProfilesSupported = v
 }
 
+// GetAuthorizationDetailsTypesSupported returns the AuthorizationDetailsTypesSupported field value if set, zero value otherwise.
+func (o *OpenIdConfiguration) GetAuthorizationDetailsTypesSupported() []string {
+	if o == nil || IsNil(o.AuthorizationDetailsTypesSupported) {
+		var ret []string
+		return ret
+	}
+	return o.AuthorizationDetailsTypesSupported
+}
+
+// GetAuthorizationDetailsTypesSupportedOk returns a tuple with the AuthorizationDetailsTypesSupported field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OpenIdConfiguration) GetAuthorizationDetailsTypesSupportedOk() ([]string, bool) {
+	if o == nil || IsNil(o.AuthorizationDetailsTypesSupported) {
+		return nil, false
+	}
+	return o.AuthorizationDetailsTypesSupported, true
+}
+
+// HasAuthorizationDetailsTypesSupported returns a boolean if a field has been set.
+func (o *OpenIdConfiguration) HasAuthorizationDetailsTypesSupported() bool {
+	if o != nil && !IsNil(o.AuthorizationDetailsTypesSupported) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthorizationDetailsTypesSupported gets a reference to the given []string and assigns it to the AuthorizationDetailsTypesSupported field.
+func (o *OpenIdConfiguration) SetAuthorizationDetailsTypesSupported(v []string) {
+	o.AuthorizationDetailsTypesSupported = v
+}
+
 // GetOpPolicyUri returns the OpPolicyUri field value if set, zero value otherwise.
 func (o *OpenIdConfiguration) GetOpPolicyUri() string {
 	if o == nil || IsNil(o.OpPolicyUri) {
@@ -1899,6 +1933,9 @@ func (o OpenIdConfiguration) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AuthorizationGrantProfilesSupported) {
 		toSerialize["authorization_grant_profiles_supported"] = o.AuthorizationGrantProfilesSupported
+	}
+	if !IsNil(o.AuthorizationDetailsTypesSupported) {
+		toSerialize["authorization_details_types_supported"] = o.AuthorizationDetailsTypesSupported
 	}
 	if !IsNil(o.OpPolicyUri) {
 		toSerialize["op_policy_uri"] = o.OpPolicyUri

@@ -20,7 +20,7 @@ public struct IntrospectResponse: Codable, JSONEncodable, Hashable {
     public var clientId: String?
     /** User id, or client_… / agent_… for non-user subjects. */
     public var sub: String?
-    /** The user's email (user-bound tokens only). */
+    /** The user's e-mail address: only for a user token that carries the email scope (as UserInfo releases the address), opaque or JWT. */
     public var username: String?
     /** Expiry, Unix seconds. */
     public var exp: Int?
@@ -35,8 +35,10 @@ public struct IntrospectResponse: Codable, JSONEncodable, Hashable {
     public var jti: String?
     /** RFC 8693 actor of a delegated access token (token exchange, or a redeemed identity assertion), with earlier actors nested under `act`. JWT and opaque tokens. */
     public var act: AnyCodable?
+    /** RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent's just-in-time token. JWT and opaque tokens. */
+    public var authorizationDetails: [[String: AnyCodable]]?
 
-    public init(active: Bool, tokenType: String? = nil, scope: String? = nil, clientId: String? = nil, sub: String? = nil, username: String? = nil, exp: Int? = nil, iat: Int? = nil, nbf: Int? = nil, iss: String? = nil, aud: IntrospectResponseAud? = nil, jti: String? = nil, act: AnyCodable? = nil) {
+    public init(active: Bool, tokenType: String? = nil, scope: String? = nil, clientId: String? = nil, sub: String? = nil, username: String? = nil, exp: Int? = nil, iat: Int? = nil, nbf: Int? = nil, iss: String? = nil, aud: IntrospectResponseAud? = nil, jti: String? = nil, act: AnyCodable? = nil, authorizationDetails: [[String: AnyCodable]]? = nil) {
         self.active = active
         self.tokenType = tokenType
         self.scope = scope
@@ -50,6 +52,7 @@ public struct IntrospectResponse: Codable, JSONEncodable, Hashable {
         self.aud = aud
         self.jti = jti
         self.act = act
+        self.authorizationDetails = authorizationDetails
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -66,6 +69,7 @@ public struct IntrospectResponse: Codable, JSONEncodable, Hashable {
         case aud
         case jti
         case act
+        case authorizationDetails = "authorization_details"
     }
 
     // Encodable protocol methods
@@ -85,6 +89,7 @@ public struct IntrospectResponse: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(aud, forKey: .aud)
         try container.encodeIfPresent(jti, forKey: .jti)
         try container.encodeIfPresent(act, forKey: .act)
+        try container.encodeIfPresent(authorizationDetails, forKey: .authorizationDetails)
     }
 }
 

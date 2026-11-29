@@ -13,7 +13,7 @@
 /**
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`.
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`.
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -90,7 +90,8 @@ class RegisterClientResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'frontchannelLogoutSessionRequired' => 'bool',
         'backchannelLogoutUri' => 'string',
         'backchannelLogoutSessionRequired' => 'bool',
-        'audienceUris' => 'string[]'
+        'audienceUris' => 'string[]',
+        'authorizationDetailsTypes' => 'string[]'
     ];
 
     /**
@@ -133,7 +134,8 @@ class RegisterClientResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'frontchannelLogoutSessionRequired' => null,
         'backchannelLogoutUri' => null,
         'backchannelLogoutSessionRequired' => null,
-        'audienceUris' => null
+        'audienceUris' => null,
+        'authorizationDetailsTypes' => null
     ];
 
     /**
@@ -174,7 +176,8 @@ class RegisterClientResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'frontchannelLogoutSessionRequired' => false,
         'backchannelLogoutUri' => false,
         'backchannelLogoutSessionRequired' => false,
-        'audienceUris' => false
+        'audienceUris' => false,
+        'authorizationDetailsTypes' => false
     ];
 
     /**
@@ -295,7 +298,8 @@ class RegisterClientResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'frontchannelLogoutSessionRequired' => 'frontchannel_logout_session_required',
         'backchannelLogoutUri' => 'backchannel_logout_uri',
         'backchannelLogoutSessionRequired' => 'backchannel_logout_session_required',
-        'audienceUris' => 'audience_uris'
+        'audienceUris' => 'audience_uris',
+        'authorizationDetailsTypes' => 'authorization_details_types'
     ];
 
     /**
@@ -336,7 +340,8 @@ class RegisterClientResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'frontchannelLogoutSessionRequired' => 'setFrontchannelLogoutSessionRequired',
         'backchannelLogoutUri' => 'setBackchannelLogoutUri',
         'backchannelLogoutSessionRequired' => 'setBackchannelLogoutSessionRequired',
-        'audienceUris' => 'setAudienceUris'
+        'audienceUris' => 'setAudienceUris',
+        'authorizationDetailsTypes' => 'setAuthorizationDetailsTypes'
     ];
 
     /**
@@ -377,7 +382,8 @@ class RegisterClientResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'frontchannelLogoutSessionRequired' => 'getFrontchannelLogoutSessionRequired',
         'backchannelLogoutUri' => 'getBackchannelLogoutUri',
         'backchannelLogoutSessionRequired' => 'getBackchannelLogoutSessionRequired',
-        'audienceUris' => 'getAudienceUris'
+        'audienceUris' => 'getAudienceUris',
+        'authorizationDetailsTypes' => 'getAuthorizationDetailsTypes'
     ];
 
     /**
@@ -485,6 +491,7 @@ class RegisterClientResponse implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('backchannelLogoutUri', $data ?? [], null);
         $this->setIfExists('backchannelLogoutSessionRequired', $data ?? [], null);
         $this->setIfExists('audienceUris', $data ?? [], null);
+        $this->setIfExists('authorizationDetailsTypes', $data ?? [], null);
     }
 
     /**
@@ -1466,6 +1473,33 @@ class RegisterClientResponse implements ModelInterface, ArrayAccess, \JsonSerial
             throw new \InvalidArgumentException('non-nullable audienceUris cannot be null');
         }
         $this->container['audienceUris'] = $audienceUris;
+
+        return $this;
+    }
+
+    /**
+     * Gets authorizationDetailsTypes
+     *
+     * @return string[]|null
+     */
+    public function getAuthorizationDetailsTypes()
+    {
+        return $this->container['authorizationDetailsTypes'];
+    }
+
+    /**
+     * Sets authorizationDetailsTypes
+     *
+     * @param string[]|null $authorizationDetailsTypes RFC 9396 §10: the authorization details types that the client may request. Only when it has any.
+     *
+     * @return self
+     */
+    public function setAuthorizationDetailsTypes($authorizationDetailsTypes)
+    {
+        if (is_null($authorizationDetailsTypes)) {
+            throw new \InvalidArgumentException('non-nullable authorizationDetailsTypes cannot be null');
+        }
+        $this->container['authorizationDetailsTypes'] = $authorizationDetailsTypes;
 
         return $this;
     }

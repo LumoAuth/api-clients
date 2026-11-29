@@ -13,7 +13,7 @@
 /**
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`.
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`.
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -636,7 +636,7 @@ class TokenResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets authorizationDetails
      *
-     * @param array<string,mixed>[]|null $authorizationDetails Agent-initiated CIBA only: the approved RFC 9396 authorization details.
+     * @param array<string,mixed>[]|null $authorizationDetails RFC 9396 §7: the authorization details of this access token. User grants (authorization code, refresh token, device code): what the person approved, or the subset that the token request named. Agent-initiated CIBA: the approved request.
      *
      * @return self
      */

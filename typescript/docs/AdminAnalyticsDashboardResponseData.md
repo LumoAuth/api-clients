@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **users** | [**AdminAnalyticsDashboardResponseDataUsers**](AdminAnalyticsDashboardResponseDataUsers.md) |  | [optional] [default to undefined]
-**clients** | [**AdminScopesListResponseMeta**](AdminScopesListResponseMeta.md) |  | [optional] [default to undefined]
+**clients** | [**ListAuthorizationDetailsTypesResponseMeta**](ListAuthorizationDetailsTypesResponseMeta.md) |  | [optional] [default to undefined]
 **authentication** | [**AdminAnalyticsDashboardResponseDataAuthentication**](AdminAnalyticsDashboardResponseDataAuthentication.md) |  | [optional] [default to undefined]
 **audit** | [**AdminAnalyticsDashboardResponseDataAudit**](AdminAnalyticsDashboardResponseDataAudit.md) |  | [optional] [default to undefined]
 **generatedAt** | **string** |  | [optional] [default to undefined]

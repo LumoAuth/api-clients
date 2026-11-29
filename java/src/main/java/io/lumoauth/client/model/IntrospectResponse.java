@@ -1,6 +1,6 @@
 /*
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -21,7 +21,10 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.lumoauth.client.model.IntrospectResponseAud;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -50,7 +53,7 @@ import io.lumoauth.client.JSON;
 /**
  * IntrospectResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-26T09:17:26.252888759-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class IntrospectResponse {
   public static final String SERIALIZED_NAME_ACTIVE = "active";
   @SerializedName(SERIALIZED_NAME_ACTIVE)
@@ -116,6 +119,11 @@ public class IntrospectResponse {
   @SerializedName(SERIALIZED_NAME_ACT)
   @javax.annotation.Nullable
   private Object act;
+
+  public static final String SERIALIZED_NAME_AUTHORIZATION_DETAILS = "authorization_details";
+  @SerializedName(SERIALIZED_NAME_AUTHORIZATION_DETAILS)
+  @javax.annotation.Nullable
+  private List<Map<String, Object>> authorizationDetails = new ArrayList<>();
 
   public IntrospectResponse() {
   }
@@ -221,7 +229,7 @@ public class IntrospectResponse {
   }
 
   /**
-   * The user&#39;s email (user-bound tokens only).
+   * The user&#39;s e-mail address: only for a user token that carries the email scope (as UserInfo releases the address), opaque or JWT.
    * @return username
    */
   @javax.annotation.Nullable
@@ -367,6 +375,33 @@ public class IntrospectResponse {
   }
 
 
+  public IntrospectResponse authorizationDetails(@javax.annotation.Nullable List<Map<String, Object>> authorizationDetails) {
+    this.authorizationDetails = authorizationDetails;
+    return this;
+  }
+
+  public IntrospectResponse addAuthorizationDetailsItem(Map<String, Object> authorizationDetailsItem) {
+    if (this.authorizationDetails == null) {
+      this.authorizationDetails = new ArrayList<>();
+    }
+    this.authorizationDetails.add(authorizationDetailsItem);
+    return this;
+  }
+
+  /**
+   * RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent&#39;s just-in-time token. JWT and opaque tokens.
+   * @return authorizationDetails
+   */
+  @javax.annotation.Nullable
+  public List<Map<String, Object>> getAuthorizationDetails() {
+    return authorizationDetails;
+  }
+
+  public void setAuthorizationDetails(@javax.annotation.Nullable List<Map<String, Object>> authorizationDetails) {
+    this.authorizationDetails = authorizationDetails;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -389,7 +424,8 @@ public class IntrospectResponse {
         Objects.equals(this.iss, introspectResponse.iss) &&
         Objects.equals(this.aud, introspectResponse.aud) &&
         Objects.equals(this.jti, introspectResponse.jti) &&
-        Objects.equals(this.act, introspectResponse.act);
+        Objects.equals(this.act, introspectResponse.act) &&
+        Objects.equals(this.authorizationDetails, introspectResponse.authorizationDetails);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -398,7 +434,7 @@ public class IntrospectResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(active, tokenType, scope, clientId, sub, username, exp, iat, nbf, iss, aud, jti, act);
+    return Objects.hash(active, tokenType, scope, clientId, sub, username, exp, iat, nbf, iss, aud, jti, act, authorizationDetails);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -425,6 +461,7 @@ public class IntrospectResponse {
     sb.append("    aud: ").append(toIndentedString(aud)).append("\n");
     sb.append("    jti: ").append(toIndentedString(jti)).append("\n");
     sb.append("    act: ").append(toIndentedString(act)).append("\n");
+    sb.append("    authorizationDetails: ").append(toIndentedString(authorizationDetails)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -446,7 +483,7 @@ public class IntrospectResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("active", "token_type", "scope", "client_id", "sub", "username", "exp", "iat", "nbf", "iss", "aud", "jti", "act"));
+    openapiFields = new HashSet<String>(Arrays.asList("active", "token_type", "scope", "client_id", "sub", "username", "exp", "iat", "nbf", "iss", "aud", "jti", "act", "authorization_details"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("active"));
@@ -504,6 +541,10 @@ public class IntrospectResponse {
       }
       if ((jsonObj.get("jti") != null && !jsonObj.get("jti").isJsonNull()) && !jsonObj.get("jti").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `jti` to be a primitive type in the JSON string but got `%s`", jsonObj.get("jti").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("authorization_details") != null && !jsonObj.get("authorization_details").isJsonNull() && !jsonObj.get("authorization_details").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `authorization_details` to be an array in the JSON string but got `%s`", jsonObj.get("authorization_details").toString()));
       }
   }
 

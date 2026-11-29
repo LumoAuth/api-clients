@@ -51,6 +51,20 @@ func Test_lumoauthclient_AdminOAuthClientsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AdminOAuthClientsAPIService CreateAuthorizationDetailsType", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.AdminOAuthClientsAPI.CreateAuthorizationDetailsType(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AdminOAuthClientsAPIService CreateClient", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -58,6 +72,21 @@ func Test_lumoauthclient_AdminOAuthClientsAPIService(t *testing.T) {
 		var orgId string
 
 		resp, httpRes, err := apiClient.AdminOAuthClientsAPI.CreateClient(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AdminOAuthClientsAPIService DeleteAuthorizationDetailsType", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var typeId string
+
+		resp, httpRes, err := apiClient.AdminOAuthClientsAPI.DeleteAuthorizationDetailsType(context.Background(), orgId, typeId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -110,6 +139,21 @@ func Test_lumoauthclient_AdminOAuthClientsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AdminOAuthClientsAPIService GetAuthorizationDetailsType", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var typeId string
+
+		resp, httpRes, err := apiClient.AdminOAuthClientsAPI.GetAuthorizationDetailsType(context.Background(), orgId, typeId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AdminOAuthClientsAPIService GetClient", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -118,6 +162,20 @@ func Test_lumoauthclient_AdminOAuthClientsAPIService(t *testing.T) {
 		var clientId string
 
 		resp, httpRes, err := apiClient.AdminOAuthClientsAPI.GetClient(context.Background(), orgId, clientId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AdminOAuthClientsAPIService ListAuthorizationDetailsTypes", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.AdminOAuthClientsAPI.ListAuthorizationDetailsTypes(context.Background(), orgId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -222,6 +280,21 @@ func Test_lumoauthclient_AdminOAuthClientsAPIService(t *testing.T) {
 		var clientId string
 
 		resp, httpRes, err := apiClient.AdminOAuthClientsAPI.SetClientScopes(context.Background(), orgId, clientId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AdminOAuthClientsAPIService UpdateAuthorizationDetailsType", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var typeId string
+
+		resp, httpRes, err := apiClient.AdminOAuthClientsAPI.UpdateAuthorizationDetailsType(context.Background(), orgId, typeId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

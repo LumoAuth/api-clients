@@ -13,10 +13,10 @@ import AnyCodable
 public struct AdminUserSessionsListResponse: Codable, JSONEncodable, Hashable {
 
     public var data: [UserSession]?
-    public var meta: AdminScopesListResponseMeta?
+    public var meta: ListAuthorizationDetailsTypesResponseMeta?
     public var pagination: PaginationMeta?
 
-    public init(data: [UserSession]? = nil, meta: AdminScopesListResponseMeta? = nil, pagination: PaginationMeta? = nil) {
+    public init(data: [UserSession]? = nil, meta: ListAuthorizationDetailsTypesResponseMeta? = nil, pagination: PaginationMeta? = nil) {
         self.data = data
         self.meta = meta
         self.pagination = pagination

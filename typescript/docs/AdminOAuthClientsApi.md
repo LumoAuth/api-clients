@@ -6,11 +6,15 @@ All URIs are relative to *https://app.lumoauth.dev*
 |------------- | ------------- | -------------|
 |[**adminClientsCimdCheck**](#adminclientscimdcheck) | **POST** /orgs/{orgId}/api/v1/admin/clients/cimd/check | Check a Client ID Metadata Document|
 |[**adminClientsGetBranding**](#adminclientsgetbranding) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Get an OAuth client\&#39;s login and consent page branding|
+|[**createAuthorizationDetailsType**](#createauthorizationdetailstype) | **POST** /orgs/{orgId}/api/v1/admin/authorization-details-types | Create an authorization details type|
 |[**createClient**](#createclient) | **POST** /orgs/{orgId}/api/v1/admin/clients | Create an OAuth client|
+|[**deleteAuthorizationDetailsType**](#deleteauthorizationdetailstype) | **DELETE** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Delete an authorization details type|
 |[**deleteClient**](#deleteclient) | **DELETE** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Delete an OAuth client|
 |[**disableClient**](#disableclient) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/disable | Disable an OAuth client|
 |[**enableClient**](#enableclient) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/enable | Enable an OAuth client|
+|[**getAuthorizationDetailsType**](#getauthorizationdetailstype) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Get an authorization details type|
 |[**getClient**](#getclient) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Get an OAuth client|
+|[**listAuthorizationDetailsTypes**](#listauthorizationdetailstypes) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types | List the organization\&#39;s authorization details types|
 |[**listClientScopes**](#listclientscopes) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | List the scopes granted to an OAuth client|
 |[**listClients**](#listclients) | **GET** /orgs/{orgId}/api/v1/admin/clients | List OAuth clients|
 |[**patchAdminClientsUpdateBranding**](#patchadminclientsupdatebranding) | **PATCH** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Change keys of an OAuth client\&#39;s login and/or consent page branding|
@@ -18,6 +22,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 |[**putAdminClientsUpdateBranding**](#putadminclientsupdatebranding) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Replace an OAuth client\&#39;s login and/or consent page branding|
 |[**rotateClientSecret**](#rotateclientsecret) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/rotate-secret | Rotate an OAuth client secret|
 |[**setClientScopes**](#setclientscopes) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | Replace the scopes granted to an OAuth client|
+|[**updateAuthorizationDetailsType**](#updateauthorizationdetailstype) | **PATCH** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Update an authorization details type (only the fields that are sent change; type cannot change)|
 |[**updateClient**](#updateclient) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Update an OAuth client (same as PATCH: only the fields that are sent change)|
 
 # **adminClientsCimdCheck**
@@ -131,9 +136,120 @@ const { status, data } = await apiInstance.adminClientsGetBranding(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **createClient**
-> CreateClientResponse createClient()
+# **createAuthorizationDetailsType**
+> CreateAuthorizationDetailsTypeResponse createAuthorizationDetailsType(authorizationDetailsTypeWrite)
 
+
+### Example
+
+```typescript
+import {
+    AdminOAuthClientsApi,
+    Configuration,
+    AuthorizationDetailsTypeWrite
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminOAuthClientsApi(configuration);
+
+let orgId: string; // (default to undefined)
+let authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite; //
+
+const { status, data } = await apiInstance.createAuthorizationDetailsType(
+    orgId,
+    authorizationDetailsTypeWrite
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authorizationDetailsTypeWrite** | **AuthorizationDetailsTypeWrite**|  | |
+| **orgId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**CreateAuthorizationDetailsTypeResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Created |  -  |
+|**400** | A field is missing or invalid (the message says which). |  -  |
+|**409** | The organization already has a type with this identifier, or has 50 types. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **createClient**
+> CreateClientResponse createClient(oAuthClientWrite)
+
+
+### Example
+
+```typescript
+import {
+    AdminOAuthClientsApi,
+    Configuration,
+    OAuthClientWrite
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminOAuthClientsApi(configuration);
+
+let orgId: string; // (default to undefined)
+let oAuthClientWrite: OAuthClientWrite; //
+
+const { status, data } = await apiInstance.createClient(
+    orgId,
+    oAuthClientWrite
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **oAuthClientWrite** | **OAuthClientWrite**|  | |
+| **orgId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**CreateClientResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | Created. For a confidential client the plaintext secret is included once and never shown again; a public client (isConfidential false) has no secret and the field is absent |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deleteAuthorizationDetailsType**
+> MessageResponse deleteAuthorizationDetailsType()
+
+Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
 
 ### Example
 
@@ -147,9 +263,11 @@ const configuration = new Configuration();
 const apiInstance = new AdminOAuthClientsApi(configuration);
 
 let orgId: string; // (default to undefined)
+let typeId: string; // (default to undefined)
 
-const { status, data } = await apiInstance.createClient(
-    orgId
+const { status, data } = await apiInstance.deleteAuthorizationDetailsType(
+    orgId,
+    typeId
 );
 ```
 
@@ -158,11 +276,12 @@ const { status, data } = await apiInstance.createClient(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | [**string**] |  | defaults to undefined|
+| **typeId** | [**string**] |  | defaults to undefined|
 
 
 ### Return type
 
-**CreateClientResponse**
+**MessageResponse**
 
 ### Authorization
 
@@ -177,7 +296,8 @@ const { status, data } = await apiInstance.createClient(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**201** | Created. For a confidential client the plaintext secret is included once and never shown again; a public client (isConfidential false) has no secret and the field is absent |  -  |
+|**200** | Deleted |  -  |
+|**404** | Not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -348,6 +468,60 @@ const { status, data } = await apiInstance.enableClient(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getAuthorizationDetailsType**
+> GetAuthorizationDetailsTypeResponse getAuthorizationDetailsType()
+
+
+### Example
+
+```typescript
+import {
+    AdminOAuthClientsApi,
+    Configuration
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminOAuthClientsApi(configuration);
+
+let orgId: string; // (default to undefined)
+let typeId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.getAuthorizationDetailsType(
+    orgId,
+    typeId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | [**string**] |  | defaults to undefined|
+| **typeId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**GetAuthorizationDetailsTypeResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | The type |  -  |
+|**404** | Not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getClient**
 > GetClientResponse getClient()
 
@@ -399,6 +573,57 @@ const { status, data } = await apiInstance.getClient(
 |-------------|-------------|------------------|
 |**200** | OAuth client (detailed) |  -  |
 |**404** | OAuth client not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **listAuthorizationDetailsTypes**
+> ListAuthorizationDetailsTypesResponse listAuthorizationDetailsTypes()
+
+The RFC 9396 authorization details types that the organization\'s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+
+### Example
+
+```typescript
+import {
+    AdminOAuthClientsApi,
+    Configuration
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminOAuthClientsApi(configuration);
+
+let orgId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.listAuthorizationDetailsTypes(
+    orgId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**ListAuthorizationDetailsTypesResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Types, ordered by identifier |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -566,7 +791,7 @@ const { status, data } = await apiInstance.patchAdminClientsUpdateBranding(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **patchClient**
-> UpdateClientResponse patchClient()
+> UpdateClientResponse patchClient(oAuthClientWrite)
 
 A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
 
@@ -575,7 +800,8 @@ A client that can administer the organization (it carries `admin` or an `admin:`
 ```typescript
 import {
     AdminOAuthClientsApi,
-    Configuration
+    Configuration,
+    OAuthClientWrite
 } from '@lumoauth/api-client';
 
 const configuration = new Configuration();
@@ -583,10 +809,12 @@ const apiInstance = new AdminOAuthClientsApi(configuration);
 
 let orgId: string; // (default to undefined)
 let clientId: string; // (default to undefined)
+let oAuthClientWrite: OAuthClientWrite; //
 
 const { status, data } = await apiInstance.patchClient(
     orgId,
-    clientId
+    clientId,
+    oAuthClientWrite
 );
 ```
 
@@ -594,6 +822,7 @@ const { status, data } = await apiInstance.patchClient(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **oAuthClientWrite** | **OAuthClientWrite**|  | |
 | **orgId** | [**string**] |  | defaults to undefined|
 | **clientId** | [**string**] |  | defaults to undefined|
 
@@ -608,7 +837,7 @@ const { status, data } = await apiInstance.patchClient(
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -731,13 +960,14 @@ const { status, data } = await apiInstance.rotateClientSecret(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Rotated — the new plaintext secret is included once and never shown again |  -  |
+|**400** | The client authenticates with a key (private_key_jwt, or a FAPI 2.0 profile) and has no client secret |  -  |
 |**403** | The client holds a privilege that the caller may not hand out |  -  |
 |**404** | OAuth client not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **setClientScopes**
-> SetClientScopesResponse setClientScopes()
+> SetClientScopesResponse setClientScopes(setClientScopesRequest)
 
 A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403. Adding such a scope needs the same standing.
 
@@ -746,7 +976,8 @@ A client that can administer the organization (it carries `admin` or an `admin:`
 ```typescript
 import {
     AdminOAuthClientsApi,
-    Configuration
+    Configuration,
+    SetClientScopesRequest
 } from '@lumoauth/api-client';
 
 const configuration = new Configuration();
@@ -754,10 +985,12 @@ const apiInstance = new AdminOAuthClientsApi(configuration);
 
 let orgId: string; // (default to undefined)
 let clientId: string; // (default to undefined)
+let setClientScopesRequest: SetClientScopesRequest; //
 
 const { status, data } = await apiInstance.setClientScopes(
     orgId,
-    clientId
+    clientId,
+    setClientScopesRequest
 );
 ```
 
@@ -765,6 +998,7 @@ const { status, data } = await apiInstance.setClientScopes(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **setClientScopesRequest** | **SetClientScopesRequest**|  | |
 | **orgId** | [**string**] |  | defaults to undefined|
 | **clientId** | [**string**] |  | defaults to undefined|
 
@@ -779,7 +1013,7 @@ const { status, data } = await apiInstance.setClientScopes(
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -792,8 +1026,67 @@ const { status, data } = await apiInstance.setClientScopes(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **updateAuthorizationDetailsType**
+> CreateAuthorizationDetailsTypeResponse updateAuthorizationDetailsType(authorizationDetailsTypeWrite)
+
+
+### Example
+
+```typescript
+import {
+    AdminOAuthClientsApi,
+    Configuration,
+    AuthorizationDetailsTypeWrite
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminOAuthClientsApi(configuration);
+
+let orgId: string; // (default to undefined)
+let typeId: string; // (default to undefined)
+let authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite; //
+
+const { status, data } = await apiInstance.updateAuthorizationDetailsType(
+    orgId,
+    typeId,
+    authorizationDetailsTypeWrite
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **authorizationDetailsTypeWrite** | **AuthorizationDetailsTypeWrite**|  | |
+| **orgId** | [**string**] |  | defaults to undefined|
+| **typeId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**CreateAuthorizationDetailsTypeResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Updated |  -  |
+|**400** | A field is invalid, or the request tries to change type. |  -  |
+|**404** | Not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **updateClient**
-> UpdateClientResponse updateClient()
+> UpdateClientResponse updateClient(oAuthClientWrite)
 
 A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
 
@@ -802,7 +1095,8 @@ A client that can administer the organization (it carries `admin` or an `admin:`
 ```typescript
 import {
     AdminOAuthClientsApi,
-    Configuration
+    Configuration,
+    OAuthClientWrite
 } from '@lumoauth/api-client';
 
 const configuration = new Configuration();
@@ -810,10 +1104,12 @@ const apiInstance = new AdminOAuthClientsApi(configuration);
 
 let orgId: string; // (default to undefined)
 let clientId: string; // (default to undefined)
+let oAuthClientWrite: OAuthClientWrite; //
 
 const { status, data } = await apiInstance.updateClient(
     orgId,
-    clientId
+    clientId,
+    oAuthClientWrite
 );
 ```
 
@@ -821,6 +1117,7 @@ const { status, data } = await apiInstance.updateClient(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
+| **oAuthClientWrite** | **OAuthClientWrite**|  | |
 | **orgId** | [**string**] |  | defaults to undefined|
 | **clientId** | [**string**] |  | defaults to undefined|
 
@@ -835,7 +1132,7 @@ const { status, data } = await apiInstance.updateClient(
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

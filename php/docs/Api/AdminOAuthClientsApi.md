@@ -6,11 +6,15 @@ All URIs are relative to https://app.lumoauth.dev, except if the operation defin
 | ------------- | ------------- | ------------- |
 | [**adminClientsCimdCheck()**](AdminOAuthClientsApi.md#adminClientsCimdCheck) | **POST** /orgs/{orgId}/api/v1/admin/clients/cimd/check | Check a Client ID Metadata Document |
 | [**adminClientsGetBranding()**](AdminOAuthClientsApi.md#adminClientsGetBranding) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Get an OAuth client&#39;s login and consent page branding |
+| [**createAuthorizationDetailsType()**](AdminOAuthClientsApi.md#createAuthorizationDetailsType) | **POST** /orgs/{orgId}/api/v1/admin/authorization-details-types | Create an authorization details type |
 | [**createClient()**](AdminOAuthClientsApi.md#createClient) | **POST** /orgs/{orgId}/api/v1/admin/clients | Create an OAuth client |
+| [**deleteAuthorizationDetailsType()**](AdminOAuthClientsApi.md#deleteAuthorizationDetailsType) | **DELETE** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Delete an authorization details type |
 | [**deleteClient()**](AdminOAuthClientsApi.md#deleteClient) | **DELETE** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Delete an OAuth client |
 | [**disableClient()**](AdminOAuthClientsApi.md#disableClient) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/disable | Disable an OAuth client |
 | [**enableClient()**](AdminOAuthClientsApi.md#enableClient) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/enable | Enable an OAuth client |
+| [**getAuthorizationDetailsType()**](AdminOAuthClientsApi.md#getAuthorizationDetailsType) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Get an authorization details type |
 | [**getClient()**](AdminOAuthClientsApi.md#getClient) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Get an OAuth client |
+| [**listAuthorizationDetailsTypes()**](AdminOAuthClientsApi.md#listAuthorizationDetailsTypes) | **GET** /orgs/{orgId}/api/v1/admin/authorization-details-types | List the organization&#39;s authorization details types |
 | [**listClientScopes()**](AdminOAuthClientsApi.md#listClientScopes) | **GET** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | List the scopes granted to an OAuth client |
 | [**listClients()**](AdminOAuthClientsApi.md#listClients) | **GET** /orgs/{orgId}/api/v1/admin/clients | List OAuth clients |
 | [**patchAdminClientsUpdateBranding()**](AdminOAuthClientsApi.md#patchAdminClientsUpdateBranding) | **PATCH** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Change keys of an OAuth client&#39;s login and/or consent page branding |
@@ -18,6 +22,7 @@ All URIs are relative to https://app.lumoauth.dev, except if the operation defin
 | [**putAdminClientsUpdateBranding()**](AdminOAuthClientsApi.md#putAdminClientsUpdateBranding) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/branding | Replace an OAuth client&#39;s login and/or consent page branding |
 | [**rotateClientSecret()**](AdminOAuthClientsApi.md#rotateClientSecret) | **POST** /orgs/{orgId}/api/v1/admin/clients/{clientId}/rotate-secret | Rotate an OAuth client secret |
 | [**setClientScopes()**](AdminOAuthClientsApi.md#setClientScopes) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes | Replace the scopes granted to an OAuth client |
+| [**updateAuthorizationDetailsType()**](AdminOAuthClientsApi.md#updateAuthorizationDetailsType) | **PATCH** /orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId} | Update an authorization details type (only the fields that are sent change; type cannot change) |
 | [**updateClient()**](AdminOAuthClientsApi.md#updateClient) | **PUT** /orgs/{orgId}/api/v1/admin/clients/{clientId} | Update an OAuth client (same as PATCH: only the fields that are sent change) |
 
 
@@ -155,10 +160,75 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `createAuthorizationDetailsType()`
+
+```php
+createAuthorizationDetailsType($orgId, $authorizationDetailsTypeWrite): \LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse
+```
+
+Create an authorization details type
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminOAuthClientsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$authorizationDetailsTypeWrite = new \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite(); // \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite
+
+try {
+    $result = $apiInstance->createAuthorizationDetailsType($orgId, $authorizationDetailsTypeWrite);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminOAuthClientsApi->createAuthorizationDetailsType: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **authorizationDetailsTypeWrite** | [**\LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite**](../Model/AuthorizationDetailsTypeWrite.md)|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse**](../Model/CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `createClient()`
 
 ```php
-createClient($orgId): \LumoAuth\ApiClient\Model\CreateClientResponse
+createClient($orgId, $oAuthClientWrite): \LumoAuth\ApiClient\Model\CreateClientResponse
 ```
 
 Create an OAuth client
@@ -186,9 +256,10 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminOAuthClientsApi(
     $config
 );
 $orgId = 'orgId_example'; // string
+$oAuthClientWrite = new \LumoAuth\ApiClient\Model\OAuthClientWrite(); // \LumoAuth\ApiClient\Model\OAuthClientWrite
 
 try {
-    $result = $apiInstance->createClient($orgId);
+    $result = $apiInstance->createClient($orgId, $oAuthClientWrite);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminOAuthClientsApi->createClient: ', $e->getMessage(), PHP_EOL;
@@ -200,10 +271,78 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
+| **oAuthClientWrite** | [**\LumoAuth\ApiClient\Model\OAuthClientWrite**](../Model/OAuthClientWrite.md)|  | |
 
 ### Return type
 
 [**\LumoAuth\ApiClient\Model\CreateClientResponse**](../Model/CreateClientResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `deleteAuthorizationDetailsType()`
+
+```php
+deleteAuthorizationDetailsType($orgId, $typeId): \LumoAuth\ApiClient\Model\MessageResponse
+```
+
+Delete an authorization details type
+
+Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminOAuthClientsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$typeId = 'typeId_example'; // string
+
+try {
+    $result = $apiInstance->deleteAuthorizationDetailsType($orgId, $typeId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminOAuthClientsApi->deleteAuthorizationDetailsType: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **typeId** | **string**|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\MessageResponse**](../Model/MessageResponse.md)
 
 ### Authorization
 
@@ -417,6 +556,71 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `getAuthorizationDetailsType()`
+
+```php
+getAuthorizationDetailsType($orgId, $typeId): \LumoAuth\ApiClient\Model\GetAuthorizationDetailsTypeResponse
+```
+
+Get an authorization details type
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminOAuthClientsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$typeId = 'typeId_example'; // string
+
+try {
+    $result = $apiInstance->getAuthorizationDetailsType($orgId, $typeId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminOAuthClientsApi->getAuthorizationDetailsType: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **typeId** | **string**|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\GetAuthorizationDetailsTypeResponse**](../Model/GetAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `getClient()`
 
 ```php
@@ -468,6 +672,71 @@ try {
 ### Return type
 
 [**\LumoAuth\ApiClient\Model\GetClientResponse**](../Model/GetClientResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `listAuthorizationDetailsTypes()`
+
+```php
+listAuthorizationDetailsTypes($orgId): \LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponse
+```
+
+List the organization's authorization details types
+
+The RFC 9396 authorization details types that the organization's applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminOAuthClientsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+
+try {
+    $result = $apiInstance->listAuthorizationDetailsTypes($orgId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminOAuthClientsApi->listAuthorizationDetailsTypes: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\ListAuthorizationDetailsTypesResponse**](../Model/ListAuthorizationDetailsTypesResponse.md)
 
 ### Authorization
 
@@ -682,7 +951,7 @@ try {
 ## `patchClient()`
 
 ```php
-patchClient($orgId, $clientId): \LumoAuth\ApiClient\Model\UpdateClientResponse
+patchClient($orgId, $clientId, $oAuthClientWrite): \LumoAuth\ApiClient\Model\UpdateClientResponse
 ```
 
 Update an OAuth client
@@ -713,9 +982,10 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminOAuthClientsApi(
 );
 $orgId = 'orgId_example'; // string
 $clientId = 'clientId_example'; // string
+$oAuthClientWrite = new \LumoAuth\ApiClient\Model\OAuthClientWrite(); // \LumoAuth\ApiClient\Model\OAuthClientWrite
 
 try {
-    $result = $apiInstance->patchClient($orgId, $clientId);
+    $result = $apiInstance->patchClient($orgId, $clientId, $oAuthClientWrite);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminOAuthClientsApi->patchClient: ', $e->getMessage(), PHP_EOL;
@@ -728,6 +998,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
 | **clientId** | **string**|  | |
+| **oAuthClientWrite** | [**\LumoAuth\ApiClient\Model\OAuthClientWrite**](../Model/OAuthClientWrite.md)|  | |
 
 ### Return type
 
@@ -739,7 +1010,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -885,7 +1156,7 @@ try {
 ## `setClientScopes()`
 
 ```php
-setClientScopes($orgId, $clientId): \LumoAuth\ApiClient\Model\SetClientScopesResponse
+setClientScopes($orgId, $clientId, $setClientScopesRequest): \LumoAuth\ApiClient\Model\SetClientScopesResponse
 ```
 
 Replace the scopes granted to an OAuth client
@@ -916,9 +1187,10 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminOAuthClientsApi(
 );
 $orgId = 'orgId_example'; // string
 $clientId = 'clientId_example'; // string
+$setClientScopesRequest = new \LumoAuth\ApiClient\Model\SetClientScopesRequest(); // \LumoAuth\ApiClient\Model\SetClientScopesRequest
 
 try {
-    $result = $apiInstance->setClientScopes($orgId, $clientId);
+    $result = $apiInstance->setClientScopes($orgId, $clientId, $setClientScopesRequest);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminOAuthClientsApi->setClientScopes: ', $e->getMessage(), PHP_EOL;
@@ -931,6 +1203,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
 | **clientId** | **string**|  | |
+| **setClientScopesRequest** | [**\LumoAuth\ApiClient\Model\SetClientScopesRequest**](../Model/SetClientScopesRequest.md)|  | |
 
 ### Return type
 
@@ -942,7 +1215,74 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updateAuthorizationDetailsType()`
+
+```php
+updateAuthorizationDetailsType($orgId, $typeId, $authorizationDetailsTypeWrite): \LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse
+```
+
+Update an authorization details type (only the fields that are sent change; type cannot change)
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminOAuthClientsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$typeId = 'typeId_example'; // string
+$authorizationDetailsTypeWrite = new \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite(); // \LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite
+
+try {
+    $result = $apiInstance->updateAuthorizationDetailsType($orgId, $typeId, $authorizationDetailsTypeWrite);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminOAuthClientsApi->updateAuthorizationDetailsType: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **typeId** | **string**|  | |
+| **authorizationDetailsTypeWrite** | [**\LumoAuth\ApiClient\Model\AuthorizationDetailsTypeWrite**](../Model/AuthorizationDetailsTypeWrite.md)|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\CreateAuthorizationDetailsTypeResponse**](../Model/CreateAuthorizationDetailsTypeResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -952,7 +1292,7 @@ try {
 ## `updateClient()`
 
 ```php
-updateClient($orgId, $clientId): \LumoAuth\ApiClient\Model\UpdateClientResponse
+updateClient($orgId, $clientId, $oAuthClientWrite): \LumoAuth\ApiClient\Model\UpdateClientResponse
 ```
 
 Update an OAuth client (same as PATCH: only the fields that are sent change)
@@ -983,9 +1323,10 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminOAuthClientsApi(
 );
 $orgId = 'orgId_example'; // string
 $clientId = 'clientId_example'; // string
+$oAuthClientWrite = new \LumoAuth\ApiClient\Model\OAuthClientWrite(); // \LumoAuth\ApiClient\Model\OAuthClientWrite
 
 try {
-    $result = $apiInstance->updateClient($orgId, $clientId);
+    $result = $apiInstance->updateClient($orgId, $clientId, $oAuthClientWrite);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminOAuthClientsApi->updateClient: ', $e->getMessage(), PHP_EOL;
@@ -998,6 +1339,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
 | **clientId** | **string**|  | |
+| **oAuthClientWrite** | [**\LumoAuth\ApiClient\Model\OAuthClientWrite**](../Model/OAuthClientWrite.md)|  | |
 
 ### Return type
 
@@ -1009,7 +1351,7 @@ try {
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

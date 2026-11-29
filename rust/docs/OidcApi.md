@@ -47,7 +47,7 @@ No authorization required
 > String logout(org_id)
 RP-initiated logout (OIDC RP-Initiated Logout 1.0)
 
-end_session_endpoint. Accepts id_token_hint, post_logout_redirect_uri and state. Logs out immediately only when id_token_hint proves the request is about the signed-in user; otherwise the user confirms through a CSRF-protected POST. Triggers front-channel and back-channel logout for the session's clients. Not a JSON API.
+end_session_endpoint. Accepts id_token_hint, post_logout_redirect_uri and state. Logs out immediately only when id_token_hint proves the request is about the signed-in user and this session (its `sid` is that of the session, or, without `sid`, its client took part in the session); otherwise the user confirms through a CSRF-protected POST, whose answer is a page that continues to post_logout_redirect_uri (no redirect after a form submission). Triggers front-channel and back-channel logout for the session's clients. Not a JSON API.
 
 ### Parameters
 

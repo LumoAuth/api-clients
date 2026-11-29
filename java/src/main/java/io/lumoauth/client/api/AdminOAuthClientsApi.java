@@ -1,6 +1,6 @@
 /*
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -31,15 +31,21 @@ import io.lumoauth.client.model.AdminClientsCimdCheckRequest;
 import io.lumoauth.client.model.AdminClientsCimdCheckResponse;
 import io.lumoauth.client.model.AdminClientsGetBrandingResponse;
 import io.lumoauth.client.model.AdminClientsGetBrandingResponseData;
+import io.lumoauth.client.model.AuthorizationDetailsTypeWrite;
+import io.lumoauth.client.model.CreateAuthorizationDetailsTypeResponse;
 import io.lumoauth.client.model.CreateClientResponse;
+import io.lumoauth.client.model.GetAuthorizationDetailsTypeResponse;
 import io.lumoauth.client.model.GetClientResponse;
+import io.lumoauth.client.model.ListAuthorizationDetailsTypesResponse;
 import io.lumoauth.client.model.ListClientScopesResponse;
 import io.lumoauth.client.model.ListClientsResponse;
 import io.lumoauth.client.model.MessageResponse;
+import io.lumoauth.client.model.OAuthClientWrite;
 import io.lumoauth.client.model.PatchAdminClientsUpdateBrandingResponse;
 import io.lumoauth.client.model.PutAdminClientsUpdateBrandingRequest;
 import io.lumoauth.client.model.PutAdminClientsUpdateBrandingResponse;
 import io.lumoauth.client.model.RotateClientSecretResponse;
+import io.lumoauth.client.model.SetClientScopesRequest;
 import io.lumoauth.client.model.SetClientScopesResponse;
 import io.lumoauth.client.model.UpdateClientResponse;
 
@@ -369,8 +375,154 @@ public class AdminOAuthClientsApi {
         return localVarCall;
     }
     /**
+     * Build call for createAuthorizationDetailsType
+     * @param orgId  (required)
+     * @param authorizationDetailsTypeWrite  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> A field is missing or invalid (the message says which). </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The organization already has a type with this identifier, or has 50 types. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createAuthorizationDetailsTypeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = authorizationDetailsTypeWrite;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/authorization-details-types"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAuthorizationDetailsTypeValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling createAuthorizationDetailsType(Async)");
+        }
+
+        // verify the required parameter 'authorizationDetailsTypeWrite' is set
+        if (authorizationDetailsTypeWrite == null) {
+            throw new ApiException("Missing the required parameter 'authorizationDetailsTypeWrite' when calling createAuthorizationDetailsType(Async)");
+        }
+
+        return createAuthorizationDetailsTypeCall(orgId, authorizationDetailsTypeWrite, _callback);
+
+    }
+
+    /**
+     * Create an authorization details type
+     * 
+     * @param orgId  (required)
+     * @param authorizationDetailsTypeWrite  (required)
+     * @return CreateAuthorizationDetailsTypeResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> A field is missing or invalid (the message says which). </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The organization already has a type with this identifier, or has 50 types. </td><td>  -  </td></tr>
+     </table>
+     */
+    public CreateAuthorizationDetailsTypeResponse createAuthorizationDetailsType(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite) throws ApiException {
+        ApiResponse<CreateAuthorizationDetailsTypeResponse> localVarResp = createAuthorizationDetailsTypeWithHttpInfo(orgId, authorizationDetailsTypeWrite);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create an authorization details type
+     * 
+     * @param orgId  (required)
+     * @param authorizationDetailsTypeWrite  (required)
+     * @return ApiResponse&lt;CreateAuthorizationDetailsTypeResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> A field is missing or invalid (the message says which). </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The organization already has a type with this identifier, or has 50 types. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<CreateAuthorizationDetailsTypeResponse> createAuthorizationDetailsTypeWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite) throws ApiException {
+        okhttp3.Call localVarCall = createAuthorizationDetailsTypeValidateBeforeCall(orgId, authorizationDetailsTypeWrite, null);
+        Type localVarReturnType = new TypeToken<CreateAuthorizationDetailsTypeResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create an authorization details type (asynchronously)
+     * 
+     * @param orgId  (required)
+     * @param authorizationDetailsTypeWrite  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> A field is missing or invalid (the message says which). </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The organization already has a type with this identifier, or has 50 types. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createAuthorizationDetailsTypeAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, final ApiCallback<CreateAuthorizationDetailsTypeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAuthorizationDetailsTypeValidateBeforeCall(orgId, authorizationDetailsTypeWrite, _callback);
+        Type localVarReturnType = new TypeToken<CreateAuthorizationDetailsTypeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for createClient
      * @param orgId  (required)
+     * @param oauthClientWrite  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -381,7 +533,145 @@ public class AdminOAuthClientsApi {
         <tr><td> 201 </td><td> Created. For a confidential client the plaintext secret is included once and never shown again; a public client (isConfidential false) has no secret and the field is absent </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createClientCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call createClientCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = oauthClientWrite;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/clients"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createClientValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling createClient(Async)");
+        }
+
+        // verify the required parameter 'oauthClientWrite' is set
+        if (oauthClientWrite == null) {
+            throw new ApiException("Missing the required parameter 'oauthClientWrite' when calling createClient(Async)");
+        }
+
+        return createClientCall(orgId, oauthClientWrite, _callback);
+
+    }
+
+    /**
+     * Create an OAuth client
+     * 
+     * @param orgId  (required)
+     * @param oauthClientWrite  (required)
+     * @return CreateClientResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Created. For a confidential client the plaintext secret is included once and never shown again; a public client (isConfidential false) has no secret and the field is absent </td><td>  -  </td></tr>
+     </table>
+     */
+    public CreateClientResponse createClient(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite) throws ApiException {
+        ApiResponse<CreateClientResponse> localVarResp = createClientWithHttpInfo(orgId, oauthClientWrite);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create an OAuth client
+     * 
+     * @param orgId  (required)
+     * @param oauthClientWrite  (required)
+     * @return ApiResponse&lt;CreateClientResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Created. For a confidential client the plaintext secret is included once and never shown again; a public client (isConfidential false) has no secret and the field is absent </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<CreateClientResponse> createClientWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite) throws ApiException {
+        okhttp3.Call localVarCall = createClientValidateBeforeCall(orgId, oauthClientWrite, null);
+        Type localVarReturnType = new TypeToken<CreateClientResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create an OAuth client (asynchronously)
+     * 
+     * @param orgId  (required)
+     * @param oauthClientWrite  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Created. For a confidential client the plaintext secret is included once and never shown again; a public client (isConfidential false) has no secret and the field is absent </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createClientAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite, final ApiCallback<CreateClientResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createClientValidateBeforeCall(orgId, oauthClientWrite, _callback);
+        Type localVarReturnType = new TypeToken<CreateClientResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for deleteAuthorizationDetailsType
+     * @param orgId  (required)
+     * @param typeId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Deleted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteAuthorizationDetailsTypeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -398,8 +688,9 @@ public class AdminOAuthClientsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/orgs/{orgId}/api/v1/admin/clients"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "typeId" + "}", localVarApiClient.escapeString(typeId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -423,61 +714,71 @@ public class AdminOAuthClientsApi {
         }
 
         String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createClientValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call deleteAuthorizationDetailsTypeValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
-            throw new ApiException("Missing the required parameter 'orgId' when calling createClient(Async)");
+            throw new ApiException("Missing the required parameter 'orgId' when calling deleteAuthorizationDetailsType(Async)");
         }
 
-        return createClientCall(orgId, _callback);
+        // verify the required parameter 'typeId' is set
+        if (typeId == null) {
+            throw new ApiException("Missing the required parameter 'typeId' when calling deleteAuthorizationDetailsType(Async)");
+        }
+
+        return deleteAuthorizationDetailsTypeCall(orgId, typeId, _callback);
 
     }
 
     /**
-     * Create an OAuth client
-     * 
+     * Delete an authorization details type
+     * Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
      * @param orgId  (required)
-     * @return CreateClientResponse
+     * @param typeId  (required)
+     * @return MessageResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 201 </td><td> Created. For a confidential client the plaintext secret is included once and never shown again; a public client (isConfidential false) has no secret and the field is absent </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Deleted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
      </table>
      */
-    public CreateClientResponse createClient(@javax.annotation.Nonnull String orgId) throws ApiException {
-        ApiResponse<CreateClientResponse> localVarResp = createClientWithHttpInfo(orgId);
+    public MessageResponse deleteAuthorizationDetailsType(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId) throws ApiException {
+        ApiResponse<MessageResponse> localVarResp = deleteAuthorizationDetailsTypeWithHttpInfo(orgId, typeId);
         return localVarResp.getData();
     }
 
     /**
-     * Create an OAuth client
-     * 
+     * Delete an authorization details type
+     * Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
      * @param orgId  (required)
-     * @return ApiResponse&lt;CreateClientResponse&gt;
+     * @param typeId  (required)
+     * @return ApiResponse&lt;MessageResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 201 </td><td> Created. For a confidential client the plaintext secret is included once and never shown again; a public client (isConfidential false) has no secret and the field is absent </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Deleted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<CreateClientResponse> createClientWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
-        okhttp3.Call localVarCall = createClientValidateBeforeCall(orgId, null);
-        Type localVarReturnType = new TypeToken<CreateClientResponse>(){}.getType();
+    public ApiResponse<MessageResponse> deleteAuthorizationDetailsTypeWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId) throws ApiException {
+        okhttp3.Call localVarCall = deleteAuthorizationDetailsTypeValidateBeforeCall(orgId, typeId, null);
+        Type localVarReturnType = new TypeToken<MessageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Create an OAuth client (asynchronously)
-     * 
+     * Delete an authorization details type (asynchronously)
+     * Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
      * @param orgId  (required)
+     * @param typeId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -485,13 +786,14 @@ public class AdminOAuthClientsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 201 </td><td> Created. For a confidential client the plaintext secret is included once and never shown again; a public client (isConfidential false) has no secret and the field is absent </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Deleted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createClientAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<CreateClientResponse> _callback) throws ApiException {
+    public okhttp3.Call deleteAuthorizationDetailsTypeAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId, final ApiCallback<MessageResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createClientValidateBeforeCall(orgId, _callback);
-        Type localVarReturnType = new TypeToken<CreateClientResponse>(){}.getType();
+        okhttp3.Call localVarCall = deleteAuthorizationDetailsTypeValidateBeforeCall(orgId, typeId, _callback);
+        Type localVarReturnType = new TypeToken<MessageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -931,6 +1233,147 @@ public class AdminOAuthClientsApi {
         return localVarCall;
     }
     /**
+     * Build call for getAuthorizationDetailsType
+     * @param orgId  (required)
+     * @param typeId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The type </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getAuthorizationDetailsTypeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "typeId" + "}", localVarApiClient.escapeString(typeId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAuthorizationDetailsTypeValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling getAuthorizationDetailsType(Async)");
+        }
+
+        // verify the required parameter 'typeId' is set
+        if (typeId == null) {
+            throw new ApiException("Missing the required parameter 'typeId' when calling getAuthorizationDetailsType(Async)");
+        }
+
+        return getAuthorizationDetailsTypeCall(orgId, typeId, _callback);
+
+    }
+
+    /**
+     * Get an authorization details type
+     * 
+     * @param orgId  (required)
+     * @param typeId  (required)
+     * @return GetAuthorizationDetailsTypeResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The type </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public GetAuthorizationDetailsTypeResponse getAuthorizationDetailsType(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId) throws ApiException {
+        ApiResponse<GetAuthorizationDetailsTypeResponse> localVarResp = getAuthorizationDetailsTypeWithHttpInfo(orgId, typeId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Get an authorization details type
+     * 
+     * @param orgId  (required)
+     * @param typeId  (required)
+     * @return ApiResponse&lt;GetAuthorizationDetailsTypeResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The type </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<GetAuthorizationDetailsTypeResponse> getAuthorizationDetailsTypeWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId) throws ApiException {
+        okhttp3.Call localVarCall = getAuthorizationDetailsTypeValidateBeforeCall(orgId, typeId, null);
+        Type localVarReturnType = new TypeToken<GetAuthorizationDetailsTypeResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Get an authorization details type (asynchronously)
+     * 
+     * @param orgId  (required)
+     * @param typeId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The type </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getAuthorizationDetailsTypeAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId, final ApiCallback<GetAuthorizationDetailsTypeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAuthorizationDetailsTypeValidateBeforeCall(orgId, typeId, _callback);
+        Type localVarReturnType = new TypeToken<GetAuthorizationDetailsTypeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for getClient
      * @param orgId  (required)
      * @param clientId  (required)
@@ -1068,6 +1511,133 @@ public class AdminOAuthClientsApi {
 
         okhttp3.Call localVarCall = getClientValidateBeforeCall(orgId, clientId, _callback);
         Type localVarReturnType = new TypeToken<GetClientResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for listAuthorizationDetailsTypes
+     * @param orgId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Types, ordered by identifier </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call listAuthorizationDetailsTypesCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/authorization-details-types"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listAuthorizationDetailsTypesValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling listAuthorizationDetailsTypes(Async)");
+        }
+
+        return listAuthorizationDetailsTypesCall(orgId, _callback);
+
+    }
+
+    /**
+     * List the organization&#39;s authorization details types
+     * The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+     * @param orgId  (required)
+     * @return ListAuthorizationDetailsTypesResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Types, ordered by identifier </td><td>  -  </td></tr>
+     </table>
+     */
+    public ListAuthorizationDetailsTypesResponse listAuthorizationDetailsTypes(@javax.annotation.Nonnull String orgId) throws ApiException {
+        ApiResponse<ListAuthorizationDetailsTypesResponse> localVarResp = listAuthorizationDetailsTypesWithHttpInfo(orgId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List the organization&#39;s authorization details types
+     * The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+     * @param orgId  (required)
+     * @return ApiResponse&lt;ListAuthorizationDetailsTypesResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Types, ordered by identifier </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ListAuthorizationDetailsTypesResponse> listAuthorizationDetailsTypesWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
+        okhttp3.Call localVarCall = listAuthorizationDetailsTypesValidateBeforeCall(orgId, null);
+        Type localVarReturnType = new TypeToken<ListAuthorizationDetailsTypesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List the organization&#39;s authorization details types (asynchronously)
+     * The RFC 9396 authorization details types that the organization&#39;s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+     * @param orgId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Types, ordered by identifier </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call listAuthorizationDetailsTypesAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<ListAuthorizationDetailsTypesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listAuthorizationDetailsTypesValidateBeforeCall(orgId, _callback);
+        Type localVarReturnType = new TypeToken<ListAuthorizationDetailsTypesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1489,6 +2059,7 @@ public class AdminOAuthClientsApi {
      * Build call for patchClient
      * @param orgId  (required)
      * @param clientId  (required)
+     * @param oauthClientWrite  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1501,7 +2072,7 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call patchClientCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call patchClientCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1515,7 +2086,7 @@ public class AdminOAuthClientsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = oauthClientWrite;
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/clients/{clientId}"
@@ -1537,6 +2108,7 @@ public class AdminOAuthClientsApi {
         }
 
         final String[] localVarContentTypes = {
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1548,7 +2120,7 @@ public class AdminOAuthClientsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call patchClientValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call patchClientValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling patchClient(Async)");
@@ -1559,7 +2131,12 @@ public class AdminOAuthClientsApi {
             throw new ApiException("Missing the required parameter 'clientId' when calling patchClient(Async)");
         }
 
-        return patchClientCall(orgId, clientId, _callback);
+        // verify the required parameter 'oauthClientWrite' is set
+        if (oauthClientWrite == null) {
+            throw new ApiException("Missing the required parameter 'oauthClientWrite' when calling patchClient(Async)");
+        }
+
+        return patchClientCall(orgId, clientId, oauthClientWrite, _callback);
 
     }
 
@@ -1568,6 +2145,7 @@ public class AdminOAuthClientsApi {
      * A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403.
      * @param orgId  (required)
      * @param clientId  (required)
+     * @param oauthClientWrite  (required)
      * @return UpdateClientResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1579,8 +2157,8 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
      */
-    public UpdateClientResponse patchClient(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
-        ApiResponse<UpdateClientResponse> localVarResp = patchClientWithHttpInfo(orgId, clientId);
+    public UpdateClientResponse patchClient(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite) throws ApiException {
+        ApiResponse<UpdateClientResponse> localVarResp = patchClientWithHttpInfo(orgId, clientId, oauthClientWrite);
         return localVarResp.getData();
     }
 
@@ -1589,6 +2167,7 @@ public class AdminOAuthClientsApi {
      * A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403.
      * @param orgId  (required)
      * @param clientId  (required)
+     * @param oauthClientWrite  (required)
      * @return ApiResponse&lt;UpdateClientResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1600,8 +2179,8 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<UpdateClientResponse> patchClientWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
-        okhttp3.Call localVarCall = patchClientValidateBeforeCall(orgId, clientId, null);
+    public ApiResponse<UpdateClientResponse> patchClientWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite) throws ApiException {
+        okhttp3.Call localVarCall = patchClientValidateBeforeCall(orgId, clientId, oauthClientWrite, null);
         Type localVarReturnType = new TypeToken<UpdateClientResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1611,6 +2190,7 @@ public class AdminOAuthClientsApi {
      * A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403.
      * @param orgId  (required)
      * @param clientId  (required)
+     * @param oauthClientWrite  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1623,9 +2203,9 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call patchClientAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, final ApiCallback<UpdateClientResponse> _callback) throws ApiException {
+    public okhttp3.Call patchClientAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite, final ApiCallback<UpdateClientResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = patchClientValidateBeforeCall(orgId, clientId, _callback);
+        okhttp3.Call localVarCall = patchClientValidateBeforeCall(orgId, clientId, oauthClientWrite, _callback);
         Type localVarReturnType = new TypeToken<UpdateClientResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1788,6 +2368,7 @@ public class AdminOAuthClientsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Rotated — the new plaintext secret is included once and never shown again </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The client authenticates with a key (private_key_jwt, or a FAPI 2.0 profile) and has no client secret </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The client holds a privilege that the caller may not hand out </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
@@ -1866,6 +2447,7 @@ public class AdminOAuthClientsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Rotated — the new plaintext secret is included once and never shown again </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The client authenticates with a key (private_key_jwt, or a FAPI 2.0 profile) and has no client secret </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The client holds a privilege that the caller may not hand out </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
@@ -1887,6 +2469,7 @@ public class AdminOAuthClientsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Rotated — the new plaintext secret is included once and never shown again </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The client authenticates with a key (private_key_jwt, or a FAPI 2.0 profile) and has no client secret </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The client holds a privilege that the caller may not hand out </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
@@ -1910,6 +2493,7 @@ public class AdminOAuthClientsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Rotated — the new plaintext secret is included once and never shown again </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The client authenticates with a key (private_key_jwt, or a FAPI 2.0 profile) and has no client secret </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The client holds a privilege that the caller may not hand out </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
@@ -1925,6 +2509,7 @@ public class AdminOAuthClientsApi {
      * Build call for setClientScopes
      * @param orgId  (required)
      * @param clientId  (required)
+     * @param setClientScopesRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1937,7 +2522,7 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call setClientScopesCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call setClientScopesCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull SetClientScopesRequest setClientScopesRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1951,7 +2536,7 @@ public class AdminOAuthClientsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = setClientScopesRequest;
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes"
@@ -1973,6 +2558,7 @@ public class AdminOAuthClientsApi {
         }
 
         final String[] localVarContentTypes = {
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -1984,7 +2570,7 @@ public class AdminOAuthClientsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call setClientScopesValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call setClientScopesValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull SetClientScopesRequest setClientScopesRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling setClientScopes(Async)");
@@ -1995,7 +2581,12 @@ public class AdminOAuthClientsApi {
             throw new ApiException("Missing the required parameter 'clientId' when calling setClientScopes(Async)");
         }
 
-        return setClientScopesCall(orgId, clientId, _callback);
+        // verify the required parameter 'setClientScopesRequest' is set
+        if (setClientScopesRequest == null) {
+            throw new ApiException("Missing the required parameter 'setClientScopesRequest' when calling setClientScopes(Async)");
+        }
+
+        return setClientScopesCall(orgId, clientId, setClientScopesRequest, _callback);
 
     }
 
@@ -2004,6 +2595,7 @@ public class AdminOAuthClientsApi {
      * A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403. Adding such a scope needs the same standing.
      * @param orgId  (required)
      * @param clientId  (required)
+     * @param setClientScopesRequest  (required)
      * @return SetClientScopesResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2015,8 +2607,8 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
      */
-    public SetClientScopesResponse setClientScopes(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
-        ApiResponse<SetClientScopesResponse> localVarResp = setClientScopesWithHttpInfo(orgId, clientId);
+    public SetClientScopesResponse setClientScopes(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull SetClientScopesRequest setClientScopesRequest) throws ApiException {
+        ApiResponse<SetClientScopesResponse> localVarResp = setClientScopesWithHttpInfo(orgId, clientId, setClientScopesRequest);
         return localVarResp.getData();
     }
 
@@ -2025,6 +2617,7 @@ public class AdminOAuthClientsApi {
      * A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403. Adding such a scope needs the same standing.
      * @param orgId  (required)
      * @param clientId  (required)
+     * @param setClientScopesRequest  (required)
      * @return ApiResponse&lt;SetClientScopesResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2036,8 +2629,8 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<SetClientScopesResponse> setClientScopesWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
-        okhttp3.Call localVarCall = setClientScopesValidateBeforeCall(orgId, clientId, null);
+    public ApiResponse<SetClientScopesResponse> setClientScopesWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull SetClientScopesRequest setClientScopesRequest) throws ApiException {
+        okhttp3.Call localVarCall = setClientScopesValidateBeforeCall(orgId, clientId, setClientScopesRequest, null);
         Type localVarReturnType = new TypeToken<SetClientScopesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -2047,6 +2640,7 @@ public class AdminOAuthClientsApi {
      * A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403. Adding such a scope needs the same standing.
      * @param orgId  (required)
      * @param clientId  (required)
+     * @param setClientScopesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2059,17 +2653,18 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call setClientScopesAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, final ApiCallback<SetClientScopesResponse> _callback) throws ApiException {
+    public okhttp3.Call setClientScopesAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull SetClientScopesRequest setClientScopesRequest, final ApiCallback<SetClientScopesResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = setClientScopesValidateBeforeCall(orgId, clientId, _callback);
+        okhttp3.Call localVarCall = setClientScopesValidateBeforeCall(orgId, clientId, setClientScopesRequest, _callback);
         Type localVarReturnType = new TypeToken<SetClientScopesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
-     * Build call for updateClient
+     * Build call for updateAuthorizationDetailsType
      * @param orgId  (required)
-     * @param clientId  (required)
+     * @param typeId  (required)
+     * @param authorizationDetailsTypeWrite  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2077,12 +2672,12 @@ public class AdminOAuthClientsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Updated OAuth client (detailed) </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> The client holds a privilege that the caller may not hand out, or the change itself is not allowed </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Updated </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> A field is invalid, or the request tries to change type. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateClientCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call updateAuthorizationDetailsTypeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId, @javax.annotation.Nonnull AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2096,7 +2691,162 @@ public class AdminOAuthClientsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = null;
+        Object localVarPostBody = authorizationDetailsTypeWrite;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "typeId" + "}", localVarApiClient.escapeString(typeId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateAuthorizationDetailsTypeValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId, @javax.annotation.Nonnull AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling updateAuthorizationDetailsType(Async)");
+        }
+
+        // verify the required parameter 'typeId' is set
+        if (typeId == null) {
+            throw new ApiException("Missing the required parameter 'typeId' when calling updateAuthorizationDetailsType(Async)");
+        }
+
+        // verify the required parameter 'authorizationDetailsTypeWrite' is set
+        if (authorizationDetailsTypeWrite == null) {
+            throw new ApiException("Missing the required parameter 'authorizationDetailsTypeWrite' when calling updateAuthorizationDetailsType(Async)");
+        }
+
+        return updateAuthorizationDetailsTypeCall(orgId, typeId, authorizationDetailsTypeWrite, _callback);
+
+    }
+
+    /**
+     * Update an authorization details type (only the fields that are sent change; type cannot change)
+     * 
+     * @param orgId  (required)
+     * @param typeId  (required)
+     * @param authorizationDetailsTypeWrite  (required)
+     * @return CreateAuthorizationDetailsTypeResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Updated </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> A field is invalid, or the request tries to change type. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public CreateAuthorizationDetailsTypeResponse updateAuthorizationDetailsType(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId, @javax.annotation.Nonnull AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite) throws ApiException {
+        ApiResponse<CreateAuthorizationDetailsTypeResponse> localVarResp = updateAuthorizationDetailsTypeWithHttpInfo(orgId, typeId, authorizationDetailsTypeWrite);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Update an authorization details type (only the fields that are sent change; type cannot change)
+     * 
+     * @param orgId  (required)
+     * @param typeId  (required)
+     * @param authorizationDetailsTypeWrite  (required)
+     * @return ApiResponse&lt;CreateAuthorizationDetailsTypeResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Updated </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> A field is invalid, or the request tries to change type. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<CreateAuthorizationDetailsTypeResponse> updateAuthorizationDetailsTypeWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId, @javax.annotation.Nonnull AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite) throws ApiException {
+        okhttp3.Call localVarCall = updateAuthorizationDetailsTypeValidateBeforeCall(orgId, typeId, authorizationDetailsTypeWrite, null);
+        Type localVarReturnType = new TypeToken<CreateAuthorizationDetailsTypeResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Update an authorization details type (only the fields that are sent change; type cannot change) (asynchronously)
+     * 
+     * @param orgId  (required)
+     * @param typeId  (required)
+     * @param authorizationDetailsTypeWrite  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Updated </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> A field is invalid, or the request tries to change type. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updateAuthorizationDetailsTypeAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String typeId, @javax.annotation.Nonnull AuthorizationDetailsTypeWrite authorizationDetailsTypeWrite, final ApiCallback<CreateAuthorizationDetailsTypeResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateAuthorizationDetailsTypeValidateBeforeCall(orgId, typeId, authorizationDetailsTypeWrite, _callback);
+        Type localVarReturnType = new TypeToken<CreateAuthorizationDetailsTypeResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for updateClient
+     * @param orgId  (required)
+     * @param clientId  (required)
+     * @param oauthClientWrite  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Updated OAuth client (detailed) </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The client holds a privilege that the caller may not hand out, or the change itself is not allowed </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updateClientCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = oauthClientWrite;
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/clients/{clientId}"
@@ -2118,6 +2868,7 @@ public class AdminOAuthClientsApi {
         }
 
         final String[] localVarContentTypes = {
+            "application/json"
         };
         final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
         if (localVarContentType != null) {
@@ -2129,7 +2880,7 @@ public class AdminOAuthClientsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateClientValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateClientValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling updateClient(Async)");
@@ -2140,7 +2891,12 @@ public class AdminOAuthClientsApi {
             throw new ApiException("Missing the required parameter 'clientId' when calling updateClient(Async)");
         }
 
-        return updateClientCall(orgId, clientId, _callback);
+        // verify the required parameter 'oauthClientWrite' is set
+        if (oauthClientWrite == null) {
+            throw new ApiException("Missing the required parameter 'oauthClientWrite' when calling updateClient(Async)");
+        }
+
+        return updateClientCall(orgId, clientId, oauthClientWrite, _callback);
 
     }
 
@@ -2149,6 +2905,7 @@ public class AdminOAuthClientsApi {
      * A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403.
      * @param orgId  (required)
      * @param clientId  (required)
+     * @param oauthClientWrite  (required)
      * @return UpdateClientResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2160,8 +2917,8 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
      */
-    public UpdateClientResponse updateClient(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
-        ApiResponse<UpdateClientResponse> localVarResp = updateClientWithHttpInfo(orgId, clientId);
+    public UpdateClientResponse updateClient(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite) throws ApiException {
+        ApiResponse<UpdateClientResponse> localVarResp = updateClientWithHttpInfo(orgId, clientId, oauthClientWrite);
         return localVarResp.getData();
     }
 
@@ -2170,6 +2927,7 @@ public class AdminOAuthClientsApi {
      * A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403.
      * @param orgId  (required)
      * @param clientId  (required)
+     * @param oauthClientWrite  (required)
      * @return ApiResponse&lt;UpdateClientResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2181,8 +2939,8 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<UpdateClientResponse> updateClientWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
-        okhttp3.Call localVarCall = updateClientValidateBeforeCall(orgId, clientId, null);
+    public ApiResponse<UpdateClientResponse> updateClientWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite) throws ApiException {
+        okhttp3.Call localVarCall = updateClientValidateBeforeCall(orgId, clientId, oauthClientWrite, null);
         Type localVarReturnType = new TypeToken<UpdateClientResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -2192,6 +2950,7 @@ public class AdminOAuthClientsApi {
      * A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403.
      * @param orgId  (required)
      * @param clientId  (required)
+     * @param oauthClientWrite  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2204,9 +2963,9 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> OAuth client not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateClientAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, final ApiCallback<UpdateClientResponse> _callback) throws ApiException {
+    public okhttp3.Call updateClientAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, @javax.annotation.Nonnull OAuthClientWrite oauthClientWrite, final ApiCallback<UpdateClientResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateClientValidateBeforeCall(orgId, clientId, _callback);
+        okhttp3.Call localVarCall = updateClientValidateBeforeCall(orgId, clientId, oauthClientWrite, _callback);
         Type localVarReturnType = new TypeToken<UpdateClientResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

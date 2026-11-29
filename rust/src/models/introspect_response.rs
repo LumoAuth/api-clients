@@ -1,7 +1,7 @@
 /*
  * LumoAuth API
  *
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -26,7 +26,7 @@ pub struct IntrospectResponse {
     /// User id, or client_… / agent_… for non-user subjects.
     #[serde(rename = "sub", skip_serializing_if = "Option::is_none")]
     pub sub: Option<String>,
-    /// The user's email (user-bound tokens only).
+    /// The user's e-mail address: only for a user token that carries the email scope (as UserInfo releases the address), opaque or JWT.
     #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
     /// Expiry, Unix seconds.
@@ -49,6 +49,9 @@ pub struct IntrospectResponse {
     /// RFC 8693 actor of a delegated access token (token exchange, or a redeemed identity assertion), with earlier actors nested under `act`. JWT and opaque tokens.
     #[serde(rename = "act", skip_serializing_if = "Option::is_none")]
     pub act: Option<serde_json::Value>,
+    /// RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent's just-in-time token. JWT and opaque tokens.
+    #[serde(rename = "authorization_details", skip_serializing_if = "Option::is_none")]
+    pub authorization_details: Option<Vec<std::collections::HashMap<String, serde_json::Value>>>,
 }
 
 impl IntrospectResponse {
@@ -67,6 +70,7 @@ impl IntrospectResponse {
             aud: None,
             jti: None,
             act: None,
+            authorization_details: None,
         }
     }
 }

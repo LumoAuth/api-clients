@@ -1,7 +1,7 @@
 =begin
 #LumoAuth API
 
-#LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+#LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
 
 The version of the OpenAPI document: 1.0.0
 Contact: sdk@lumoauth.dev
@@ -28,7 +28,7 @@ module LumoAuthApiClient
     # User id, or client_… / agent_… for non-user subjects.
     attr_accessor :sub
 
-    # The user's email (user-bound tokens only).
+    # The user's e-mail address: only for a user token that carries the email scope (as UserInfo releases the address), opaque or JWT.
     attr_accessor :username
 
     # Expiry, Unix seconds.
@@ -51,6 +51,9 @@ module LumoAuthApiClient
     # RFC 8693 actor of a delegated access token (token exchange, or a redeemed identity assertion), with earlier actors nested under `act`. JWT and opaque tokens.
     attr_accessor :act
 
+    # RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent's just-in-time token. JWT and opaque tokens.
+    attr_accessor :authorization_details
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -66,7 +69,8 @@ module LumoAuthApiClient
         :'iss' => :'iss',
         :'aud' => :'aud',
         :'jti' => :'jti',
-        :'act' => :'act'
+        :'act' => :'act',
+        :'authorization_details' => :'authorization_details'
       }
     end
 
@@ -95,7 +99,8 @@ module LumoAuthApiClient
         :'iss' => :'String',
         :'aud' => :'IntrospectResponseAud',
         :'jti' => :'String',
-        :'act' => :'Object'
+        :'act' => :'Object',
+        :'authorization_details' => :'Array<Hash<String, Object>>'
       }
     end
 
@@ -175,6 +180,12 @@ module LumoAuthApiClient
       if attributes.key?(:'act')
         self.act = attributes[:'act']
       end
+
+      if attributes.key?(:'authorization_details')
+        if (value = attributes[:'authorization_details']).is_a?(Array)
+          self.authorization_details = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -224,7 +235,8 @@ module LumoAuthApiClient
           iss == o.iss &&
           aud == o.aud &&
           jti == o.jti &&
-          act == o.act
+          act == o.act &&
+          authorization_details == o.authorization_details
     end
 
     # @see the `==` method
@@ -236,7 +248,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [active, token_type, scope, client_id, sub, username, exp, iat, nbf, iss, aud, jti, act].hash
+      [active, token_type, scope, client_id, sub, username, exp, iat, nbf, iss, aud, jti, act, authorization_details].hash
     end
 
     # Builds the object from hash

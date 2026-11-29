@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * LumoAuth API
- * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and tenant administration. Multi-tenant: most paths are scoped under `/orgs/{orgId}/api/v1/...`. 
+ * LumoAuth REST API — authentication, authorization, agent registry, MCP server authorization, and organization administration. Most paths are scoped to one organization under `/orgs/{orgId}/api/v1/...`. 
  *
  * The version of the OpenAPI document: 1.0.0
  * Contact: sdk@lumoauth.dev
@@ -30,15 +30,25 @@ import type { AdminClientsGetBrandingResponse } from '../models';
 // @ts-ignore
 import type { AdminClientsGetBrandingResponseData } from '../models';
 // @ts-ignore
+import type { AuthorizationDetailsTypeWrite } from '../models';
+// @ts-ignore
+import type { CreateAuthorizationDetailsTypeResponse } from '../models';
+// @ts-ignore
 import type { CreateClientResponse } from '../models';
 // @ts-ignore
+import type { GetAuthorizationDetailsTypeResponse } from '../models';
+// @ts-ignore
 import type { GetClientResponse } from '../models';
+// @ts-ignore
+import type { ListAuthorizationDetailsTypesResponse } from '../models';
 // @ts-ignore
 import type { ListClientScopesResponse } from '../models';
 // @ts-ignore
 import type { ListClientsResponse } from '../models';
 // @ts-ignore
 import type { MessageResponse } from '../models';
+// @ts-ignore
+import type { OAuthClientWrite } from '../models';
 // @ts-ignore
 import type { PatchAdminClientsUpdateBrandingResponse } from '../models';
 // @ts-ignore
@@ -47,6 +57,8 @@ import type { PutAdminClientsUpdateBrandingRequest } from '../models';
 import type { PutAdminClientsUpdateBrandingResponse } from '../models';
 // @ts-ignore
 import type { RotateClientSecretResponse } from '../models';
+// @ts-ignore
+import type { SetClientScopesRequest } from '../models';
 // @ts-ignore
 import type { SetClientScopesResponse } from '../models';
 // @ts-ignore
@@ -151,14 +163,64 @@ export const AdminOAuthClientsApiAxiosParamCreator = function (configuration?: C
         },
         /**
          * 
-         * @summary Create an OAuth client
+         * @summary Create an authorization details type
          * @param {string} orgId 
+         * @param {AuthorizationDetailsTypeWrite} authorizationDetailsTypeWrite 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createClient: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        createAuthorizationDetailsType: async (orgId: string, authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('createAuthorizationDetailsType', 'orgId', orgId)
+            // verify required parameter 'authorizationDetailsTypeWrite' is not null or undefined
+            assertParamExists('createAuthorizationDetailsType', 'authorizationDetailsTypeWrite', authorizationDetailsTypeWrite)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/authorization-details-types`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(authorizationDetailsTypeWrite, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Create an OAuth client
+         * @param {string} orgId 
+         * @param {OAuthClientWrite} oAuthClientWrite 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createClient: async (orgId: string, oAuthClientWrite: OAuthClientWrite, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('createClient', 'orgId', orgId)
+            // verify required parameter 'oAuthClientWrite' is not null or undefined
+            assertParamExists('createClient', 'oAuthClientWrite', oAuthClientWrite)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/clients`
                 .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -169,6 +231,54 @@ export const AdminOAuthClientsApiAxiosParamCreator = function (configuration?: C
             }
 
             const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(oAuthClientWrite, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+         * @summary Delete an authorization details type
+         * @param {string} orgId 
+         * @param {string} typeId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteAuthorizationDetailsType: async (orgId: string, typeId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('deleteAuthorizationDetailsType', 'orgId', orgId)
+            // verify required parameter 'typeId' is not null or undefined
+            assertParamExists('deleteAuthorizationDetailsType', 'typeId', typeId)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"typeId"}}`, encodeURIComponent(String(typeId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
@@ -327,6 +437,51 @@ export const AdminOAuthClientsApiAxiosParamCreator = function (configuration?: C
         },
         /**
          * 
+         * @summary Get an authorization details type
+         * @param {string} orgId 
+         * @param {string} typeId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAuthorizationDetailsType: async (orgId: string, typeId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('getAuthorizationDetailsType', 'orgId', orgId)
+            // verify required parameter 'typeId' is not null or undefined
+            assertParamExists('getAuthorizationDetailsType', 'typeId', typeId)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"typeId"}}`, encodeURIComponent(String(typeId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Get an OAuth client
          * @param {string} orgId 
          * @param {string} clientId 
@@ -341,6 +496,47 @@ export const AdminOAuthClientsApiAxiosParamCreator = function (configuration?: C
             const localVarPath = `/orgs/{orgId}/api/v1/admin/clients/{clientId}`
                 .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
                 .replace(`{${"clientId"}}`, encodeURIComponent(String(clientId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * The RFC 9396 authorization details types that the organization\'s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+         * @summary List the organization\'s authorization details types
+         * @param {string} orgId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listAuthorizationDetailsTypes: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('listAuthorizationDetailsTypes', 'orgId', orgId)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/authorization-details-types`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -510,14 +706,17 @@ export const AdminOAuthClientsApiAxiosParamCreator = function (configuration?: C
          * @summary Update an OAuth client
          * @param {string} orgId 
          * @param {string} clientId 
+         * @param {OAuthClientWrite} oAuthClientWrite 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        patchClient: async (orgId: string, clientId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        patchClient: async (orgId: string, clientId: string, oAuthClientWrite: OAuthClientWrite, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('patchClient', 'orgId', orgId)
             // verify required parameter 'clientId' is not null or undefined
             assertParamExists('patchClient', 'clientId', clientId)
+            // verify required parameter 'oAuthClientWrite' is not null or undefined
+            assertParamExists('patchClient', 'oAuthClientWrite', oAuthClientWrite)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/clients/{clientId}`
                 .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
                 .replace(`{${"clientId"}}`, encodeURIComponent(String(clientId)));
@@ -541,9 +740,12 @@ export const AdminOAuthClientsApiAxiosParamCreator = function (configuration?: C
 
 
     
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(oAuthClientWrite, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -649,14 +851,17 @@ export const AdminOAuthClientsApiAxiosParamCreator = function (configuration?: C
          * @summary Replace the scopes granted to an OAuth client
          * @param {string} orgId 
          * @param {string} clientId 
+         * @param {SetClientScopesRequest} setClientScopesRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        setClientScopes: async (orgId: string, clientId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        setClientScopes: async (orgId: string, clientId: string, setClientScopesRequest: SetClientScopesRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('setClientScopes', 'orgId', orgId)
             // verify required parameter 'clientId' is not null or undefined
             assertParamExists('setClientScopes', 'clientId', clientId)
+            // verify required parameter 'setClientScopesRequest' is not null or undefined
+            assertParamExists('setClientScopes', 'setClientScopesRequest', setClientScopesRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes`
                 .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
                 .replace(`{${"clientId"}}`, encodeURIComponent(String(clientId)));
@@ -680,9 +885,63 @@ export const AdminOAuthClientsApiAxiosParamCreator = function (configuration?: C
 
 
     
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(setClientScopesRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Update an authorization details type (only the fields that are sent change; type cannot change)
+         * @param {string} orgId 
+         * @param {string} typeId 
+         * @param {AuthorizationDetailsTypeWrite} authorizationDetailsTypeWrite 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateAuthorizationDetailsType: async (orgId: string, typeId: string, authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('updateAuthorizationDetailsType', 'orgId', orgId)
+            // verify required parameter 'typeId' is not null or undefined
+            assertParamExists('updateAuthorizationDetailsType', 'typeId', typeId)
+            // verify required parameter 'authorizationDetailsTypeWrite' is not null or undefined
+            assertParamExists('updateAuthorizationDetailsType', 'authorizationDetailsTypeWrite', authorizationDetailsTypeWrite)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"typeId"}}`, encodeURIComponent(String(typeId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(authorizationDetailsTypeWrite, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -694,14 +953,17 @@ export const AdminOAuthClientsApiAxiosParamCreator = function (configuration?: C
          * @summary Update an OAuth client (same as PATCH: only the fields that are sent change)
          * @param {string} orgId 
          * @param {string} clientId 
+         * @param {OAuthClientWrite} oAuthClientWrite 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateClient: async (orgId: string, clientId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateClient: async (orgId: string, clientId: string, oAuthClientWrite: OAuthClientWrite, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('updateClient', 'orgId', orgId)
             // verify required parameter 'clientId' is not null or undefined
             assertParamExists('updateClient', 'clientId', clientId)
+            // verify required parameter 'oAuthClientWrite' is not null or undefined
+            assertParamExists('updateClient', 'oAuthClientWrite', oAuthClientWrite)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/clients/{clientId}`
                 .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
                 .replace(`{${"clientId"}}`, encodeURIComponent(String(clientId)));
@@ -725,9 +987,12 @@ export const AdminOAuthClientsApiAxiosParamCreator = function (configuration?: C
 
 
     
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(oAuthClientWrite, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -774,15 +1039,44 @@ export const AdminOAuthClientsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Create an OAuth client
+         * @summary Create an authorization details type
          * @param {string} orgId 
+         * @param {AuthorizationDetailsTypeWrite} authorizationDetailsTypeWrite 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createClient(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateClientResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.createClient(orgId, options);
+        async createAuthorizationDetailsType(orgId: string, authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateAuthorizationDetailsTypeResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createAuthorizationDetailsType(orgId, authorizationDetailsTypeWrite, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminOAuthClientsApi.createAuthorizationDetailsType']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Create an OAuth client
+         * @param {string} orgId 
+         * @param {OAuthClientWrite} oAuthClientWrite 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createClient(orgId: string, oAuthClientWrite: OAuthClientWrite, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateClientResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createClient(orgId, oAuthClientWrite, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminOAuthClientsApi.createClient']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+         * @summary Delete an authorization details type
+         * @param {string} orgId 
+         * @param {string} typeId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteAuthorizationDetailsType(orgId: string, typeId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MessageResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteAuthorizationDetailsType(orgId, typeId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminOAuthClientsApi.deleteAuthorizationDetailsType']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -829,6 +1123,20 @@ export const AdminOAuthClientsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Get an authorization details type
+         * @param {string} orgId 
+         * @param {string} typeId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAuthorizationDetailsType(orgId: string, typeId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GetAuthorizationDetailsTypeResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAuthorizationDetailsType(orgId, typeId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminOAuthClientsApi.getAuthorizationDetailsType']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Get an OAuth client
          * @param {string} orgId 
          * @param {string} clientId 
@@ -839,6 +1147,19 @@ export const AdminOAuthClientsApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getClient(orgId, clientId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminOAuthClientsApi.getClient']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * The RFC 9396 authorization details types that the organization\'s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+         * @summary List the organization\'s authorization details types
+         * @param {string} orgId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listAuthorizationDetailsTypes(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListAuthorizationDetailsTypesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listAuthorizationDetailsTypes(orgId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminOAuthClientsApi.listAuthorizationDetailsTypes']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -888,11 +1209,12 @@ export const AdminOAuthClientsApiFp = function(configuration?: Configuration) {
          * @summary Update an OAuth client
          * @param {string} orgId 
          * @param {string} clientId 
+         * @param {OAuthClientWrite} oAuthClientWrite 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async patchClient(orgId: string, clientId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateClientResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.patchClient(orgId, clientId, options);
+        async patchClient(orgId: string, clientId: string, oAuthClientWrite: OAuthClientWrite, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateClientResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.patchClient(orgId, clientId, oAuthClientWrite, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminOAuthClientsApi.patchClient']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -931,13 +1253,29 @@ export const AdminOAuthClientsApiFp = function(configuration?: Configuration) {
          * @summary Replace the scopes granted to an OAuth client
          * @param {string} orgId 
          * @param {string} clientId 
+         * @param {SetClientScopesRequest} setClientScopesRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async setClientScopes(orgId: string, clientId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SetClientScopesResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.setClientScopes(orgId, clientId, options);
+        async setClientScopes(orgId: string, clientId: string, setClientScopesRequest: SetClientScopesRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SetClientScopesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.setClientScopes(orgId, clientId, setClientScopesRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminOAuthClientsApi.setClientScopes']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Update an authorization details type (only the fields that are sent change; type cannot change)
+         * @param {string} orgId 
+         * @param {string} typeId 
+         * @param {AuthorizationDetailsTypeWrite} authorizationDetailsTypeWrite 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateAuthorizationDetailsType(orgId: string, typeId: string, authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateAuthorizationDetailsTypeResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateAuthorizationDetailsType(orgId, typeId, authorizationDetailsTypeWrite, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminOAuthClientsApi.updateAuthorizationDetailsType']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -945,11 +1283,12 @@ export const AdminOAuthClientsApiFp = function(configuration?: Configuration) {
          * @summary Update an OAuth client (same as PATCH: only the fields that are sent change)
          * @param {string} orgId 
          * @param {string} clientId 
+         * @param {OAuthClientWrite} oAuthClientWrite 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateClient(orgId: string, clientId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateClientResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateClient(orgId, clientId, options);
+        async updateClient(orgId: string, clientId: string, oAuthClientWrite: OAuthClientWrite, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateClientResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateClient(orgId, clientId, oAuthClientWrite, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminOAuthClientsApi.updateClient']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -986,13 +1325,33 @@ export const AdminOAuthClientsApiFactory = function (configuration?: Configurati
         },
         /**
          * 
+         * @summary Create an authorization details type
+         * @param {AdminOAuthClientsApiCreateAuthorizationDetailsTypeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createAuthorizationDetailsType(requestParameters: AdminOAuthClientsApiCreateAuthorizationDetailsTypeRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreateAuthorizationDetailsTypeResponse> {
+            return localVarFp.createAuthorizationDetailsType(requestParameters.orgId, requestParameters.authorizationDetailsTypeWrite, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Create an OAuth client
          * @param {AdminOAuthClientsApiCreateClientRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         createClient(requestParameters: AdminOAuthClientsApiCreateClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreateClientResponse> {
-            return localVarFp.createClient(requestParameters.orgId, options).then((request) => request(axios, basePath));
+            return localVarFp.createClient(requestParameters.orgId, requestParameters.oAuthClientWrite, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+         * @summary Delete an authorization details type
+         * @param {AdminOAuthClientsApiDeleteAuthorizationDetailsTypeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteAuthorizationDetailsType(requestParameters: AdminOAuthClientsApiDeleteAuthorizationDetailsTypeRequest, options?: RawAxiosRequestConfig): AxiosPromise<MessageResponse> {
+            return localVarFp.deleteAuthorizationDetailsType(requestParameters.orgId, requestParameters.typeId, options).then((request) => request(axios, basePath));
         },
         /**
          * Deletes a registered client and revokes its tokens. A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403. A client that registered itself (an external client from a Client ID Metadata Document, or a connection to the LumoAuth MCP server) is never deleted (409): disable it to refuse it in the organization.
@@ -1026,6 +1385,16 @@ export const AdminOAuthClientsApiFactory = function (configuration?: Configurati
         },
         /**
          * 
+         * @summary Get an authorization details type
+         * @param {AdminOAuthClientsApiGetAuthorizationDetailsTypeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAuthorizationDetailsType(requestParameters: AdminOAuthClientsApiGetAuthorizationDetailsTypeRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetAuthorizationDetailsTypeResponse> {
+            return localVarFp.getAuthorizationDetailsType(requestParameters.orgId, requestParameters.typeId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Get an OAuth client
          * @param {AdminOAuthClientsApiGetClientRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1033,6 +1402,16 @@ export const AdminOAuthClientsApiFactory = function (configuration?: Configurati
          */
         getClient(requestParameters: AdminOAuthClientsApiGetClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetClientResponse> {
             return localVarFp.getClient(requestParameters.orgId, requestParameters.clientId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * The RFC 9396 authorization details types that the organization\'s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+         * @summary List the organization\'s authorization details types
+         * @param {AdminOAuthClientsApiListAuthorizationDetailsTypesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listAuthorizationDetailsTypes(requestParameters: AdminOAuthClientsApiListAuthorizationDetailsTypesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ListAuthorizationDetailsTypesResponse> {
+            return localVarFp.listAuthorizationDetailsTypes(requestParameters.orgId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1072,7 +1451,7 @@ export const AdminOAuthClientsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         patchClient(requestParameters: AdminOAuthClientsApiPatchClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<UpdateClientResponse> {
-            return localVarFp.patchClient(requestParameters.orgId, requestParameters.clientId, options).then((request) => request(axios, basePath));
+            return localVarFp.patchClient(requestParameters.orgId, requestParameters.clientId, requestParameters.oAuthClientWrite, options).then((request) => request(axios, basePath));
         },
         /**
          * Needs `branding.edit` and `clients.edit`, as the Branding tab of the application in the portal does.
@@ -1102,7 +1481,17 @@ export const AdminOAuthClientsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         setClientScopes(requestParameters: AdminOAuthClientsApiSetClientScopesRequest, options?: RawAxiosRequestConfig): AxiosPromise<SetClientScopesResponse> {
-            return localVarFp.setClientScopes(requestParameters.orgId, requestParameters.clientId, options).then((request) => request(axios, basePath));
+            return localVarFp.setClientScopes(requestParameters.orgId, requestParameters.clientId, requestParameters.setClientScopesRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Update an authorization details type (only the fields that are sent change; type cannot change)
+         * @param {AdminOAuthClientsApiUpdateAuthorizationDetailsTypeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateAuthorizationDetailsType(requestParameters: AdminOAuthClientsApiUpdateAuthorizationDetailsTypeRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreateAuthorizationDetailsTypeResponse> {
+            return localVarFp.updateAuthorizationDetailsType(requestParameters.orgId, requestParameters.typeId, requestParameters.authorizationDetailsTypeWrite, options).then((request) => request(axios, basePath));
         },
         /**
          * A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
@@ -1112,7 +1501,7 @@ export const AdminOAuthClientsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         updateClient(requestParameters: AdminOAuthClientsApiUpdateClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<UpdateClientResponse> {
-            return localVarFp.updateClient(requestParameters.orgId, requestParameters.clientId, options).then((request) => request(axios, basePath));
+            return localVarFp.updateClient(requestParameters.orgId, requestParameters.clientId, requestParameters.oAuthClientWrite, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -1145,6 +1534,16 @@ export interface AdminOAuthClientsApiInterface {
 
     /**
      * 
+     * @summary Create an authorization details type
+     * @param {AdminOAuthClientsApiCreateAuthorizationDetailsTypeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminOAuthClientsApiInterface
+     */
+    createAuthorizationDetailsType(requestParameters: AdminOAuthClientsApiCreateAuthorizationDetailsTypeRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreateAuthorizationDetailsTypeResponse>;
+
+    /**
+     * 
      * @summary Create an OAuth client
      * @param {AdminOAuthClientsApiCreateClientRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1152,6 +1551,16 @@ export interface AdminOAuthClientsApiInterface {
      * @memberof AdminOAuthClientsApiInterface
      */
     createClient(requestParameters: AdminOAuthClientsApiCreateClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreateClientResponse>;
+
+    /**
+     * Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+     * @summary Delete an authorization details type
+     * @param {AdminOAuthClientsApiDeleteAuthorizationDetailsTypeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminOAuthClientsApiInterface
+     */
+    deleteAuthorizationDetailsType(requestParameters: AdminOAuthClientsApiDeleteAuthorizationDetailsTypeRequest, options?: RawAxiosRequestConfig): AxiosPromise<MessageResponse>;
 
     /**
      * Deletes a registered client and revokes its tokens. A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403. A client that registered itself (an external client from a Client ID Metadata Document, or a connection to the LumoAuth MCP server) is never deleted (409): disable it to refuse it in the organization.
@@ -1185,6 +1594,16 @@ export interface AdminOAuthClientsApiInterface {
 
     /**
      * 
+     * @summary Get an authorization details type
+     * @param {AdminOAuthClientsApiGetAuthorizationDetailsTypeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminOAuthClientsApiInterface
+     */
+    getAuthorizationDetailsType(requestParameters: AdminOAuthClientsApiGetAuthorizationDetailsTypeRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetAuthorizationDetailsTypeResponse>;
+
+    /**
+     * 
      * @summary Get an OAuth client
      * @param {AdminOAuthClientsApiGetClientRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1192,6 +1611,16 @@ export interface AdminOAuthClientsApiInterface {
      * @memberof AdminOAuthClientsApiInterface
      */
     getClient(requestParameters: AdminOAuthClientsApiGetClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetClientResponse>;
+
+    /**
+     * The RFC 9396 authorization details types that the organization\'s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+     * @summary List the organization\'s authorization details types
+     * @param {AdminOAuthClientsApiListAuthorizationDetailsTypesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminOAuthClientsApiInterface
+     */
+    listAuthorizationDetailsTypes(requestParameters: AdminOAuthClientsApiListAuthorizationDetailsTypesRequest, options?: RawAxiosRequestConfig): AxiosPromise<ListAuthorizationDetailsTypesResponse>;
 
     /**
      * 
@@ -1264,6 +1693,16 @@ export interface AdminOAuthClientsApiInterface {
     setClientScopes(requestParameters: AdminOAuthClientsApiSetClientScopesRequest, options?: RawAxiosRequestConfig): AxiosPromise<SetClientScopesResponse>;
 
     /**
+     * 
+     * @summary Update an authorization details type (only the fields that are sent change; type cannot change)
+     * @param {AdminOAuthClientsApiUpdateAuthorizationDetailsTypeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminOAuthClientsApiInterface
+     */
+    updateAuthorizationDetailsType(requestParameters: AdminOAuthClientsApiUpdateAuthorizationDetailsTypeRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreateAuthorizationDetailsTypeResponse>;
+
+    /**
      * A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
      * @summary Update an OAuth client (same as PATCH: only the fields that are sent change)
      * @param {AdminOAuthClientsApiUpdateClientRequest} requestParameters Request parameters.
@@ -1318,6 +1757,27 @@ export interface AdminOAuthClientsApiAdminClientsGetBrandingRequest {
 }
 
 /**
+ * Request parameters for createAuthorizationDetailsType operation in AdminOAuthClientsApi.
+ * @export
+ * @interface AdminOAuthClientsApiCreateAuthorizationDetailsTypeRequest
+ */
+export interface AdminOAuthClientsApiCreateAuthorizationDetailsTypeRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminOAuthClientsApiCreateAuthorizationDetailsType
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {AuthorizationDetailsTypeWrite}
+     * @memberof AdminOAuthClientsApiCreateAuthorizationDetailsType
+     */
+    readonly authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite
+}
+
+/**
  * Request parameters for createClient operation in AdminOAuthClientsApi.
  * @export
  * @interface AdminOAuthClientsApiCreateClientRequest
@@ -1329,6 +1789,34 @@ export interface AdminOAuthClientsApiCreateClientRequest {
      * @memberof AdminOAuthClientsApiCreateClient
      */
     readonly orgId: string
+
+    /**
+     * 
+     * @type {OAuthClientWrite}
+     * @memberof AdminOAuthClientsApiCreateClient
+     */
+    readonly oAuthClientWrite: OAuthClientWrite
+}
+
+/**
+ * Request parameters for deleteAuthorizationDetailsType operation in AdminOAuthClientsApi.
+ * @export
+ * @interface AdminOAuthClientsApiDeleteAuthorizationDetailsTypeRequest
+ */
+export interface AdminOAuthClientsApiDeleteAuthorizationDetailsTypeRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminOAuthClientsApiDeleteAuthorizationDetailsType
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminOAuthClientsApiDeleteAuthorizationDetailsType
+     */
+    readonly typeId: string
 }
 
 /**
@@ -1395,6 +1883,27 @@ export interface AdminOAuthClientsApiEnableClientRequest {
 }
 
 /**
+ * Request parameters for getAuthorizationDetailsType operation in AdminOAuthClientsApi.
+ * @export
+ * @interface AdminOAuthClientsApiGetAuthorizationDetailsTypeRequest
+ */
+export interface AdminOAuthClientsApiGetAuthorizationDetailsTypeRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminOAuthClientsApiGetAuthorizationDetailsType
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminOAuthClientsApiGetAuthorizationDetailsType
+     */
+    readonly typeId: string
+}
+
+/**
  * Request parameters for getClient operation in AdminOAuthClientsApi.
  * @export
  * @interface AdminOAuthClientsApiGetClientRequest
@@ -1413,6 +1922,20 @@ export interface AdminOAuthClientsApiGetClientRequest {
      * @memberof AdminOAuthClientsApiGetClient
      */
     readonly clientId: string
+}
+
+/**
+ * Request parameters for listAuthorizationDetailsTypes operation in AdminOAuthClientsApi.
+ * @export
+ * @interface AdminOAuthClientsApiListAuthorizationDetailsTypesRequest
+ */
+export interface AdminOAuthClientsApiListAuthorizationDetailsTypesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminOAuthClientsApiListAuthorizationDetailsTypes
+     */
+    readonly orgId: string
 }
 
 /**
@@ -1497,6 +2020,13 @@ export interface AdminOAuthClientsApiPatchClientRequest {
      * @memberof AdminOAuthClientsApiPatchClient
      */
     readonly clientId: string
+
+    /**
+     * 
+     * @type {OAuthClientWrite}
+     * @memberof AdminOAuthClientsApiPatchClient
+     */
+    readonly oAuthClientWrite: OAuthClientWrite
 }
 
 /**
@@ -1567,6 +2097,41 @@ export interface AdminOAuthClientsApiSetClientScopesRequest {
      * @memberof AdminOAuthClientsApiSetClientScopes
      */
     readonly clientId: string
+
+    /**
+     * 
+     * @type {SetClientScopesRequest}
+     * @memberof AdminOAuthClientsApiSetClientScopes
+     */
+    readonly setClientScopesRequest: SetClientScopesRequest
+}
+
+/**
+ * Request parameters for updateAuthorizationDetailsType operation in AdminOAuthClientsApi.
+ * @export
+ * @interface AdminOAuthClientsApiUpdateAuthorizationDetailsTypeRequest
+ */
+export interface AdminOAuthClientsApiUpdateAuthorizationDetailsTypeRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminOAuthClientsApiUpdateAuthorizationDetailsType
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminOAuthClientsApiUpdateAuthorizationDetailsType
+     */
+    readonly typeId: string
+
+    /**
+     * 
+     * @type {AuthorizationDetailsTypeWrite}
+     * @memberof AdminOAuthClientsApiUpdateAuthorizationDetailsType
+     */
+    readonly authorizationDetailsTypeWrite: AuthorizationDetailsTypeWrite
 }
 
 /**
@@ -1588,6 +2153,13 @@ export interface AdminOAuthClientsApiUpdateClientRequest {
      * @memberof AdminOAuthClientsApiUpdateClient
      */
     readonly clientId: string
+
+    /**
+     * 
+     * @type {OAuthClientWrite}
+     * @memberof AdminOAuthClientsApiUpdateClient
+     */
+    readonly oAuthClientWrite: OAuthClientWrite
 }
 
 /**
@@ -1623,6 +2195,18 @@ export class AdminOAuthClientsApi extends BaseAPI implements AdminOAuthClientsAp
 
     /**
      * 
+     * @summary Create an authorization details type
+     * @param {AdminOAuthClientsApiCreateAuthorizationDetailsTypeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminOAuthClientsApi
+     */
+    public createAuthorizationDetailsType(requestParameters: AdminOAuthClientsApiCreateAuthorizationDetailsTypeRequest, options?: RawAxiosRequestConfig) {
+        return AdminOAuthClientsApiFp(this.configuration).createAuthorizationDetailsType(requestParameters.orgId, requestParameters.authorizationDetailsTypeWrite, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Create an OAuth client
      * @param {AdminOAuthClientsApiCreateClientRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1630,7 +2214,19 @@ export class AdminOAuthClientsApi extends BaseAPI implements AdminOAuthClientsAp
      * @memberof AdminOAuthClientsApi
      */
     public createClient(requestParameters: AdminOAuthClientsApiCreateClientRequest, options?: RawAxiosRequestConfig) {
-        return AdminOAuthClientsApiFp(this.configuration).createClient(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+        return AdminOAuthClientsApiFp(this.configuration).createClient(requestParameters.orgId, requestParameters.oAuthClientWrite, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Takes the type off every application of the organization. Tokens already issued keep their details until they expire; refreshed tokens no longer carry details of this type.
+     * @summary Delete an authorization details type
+     * @param {AdminOAuthClientsApiDeleteAuthorizationDetailsTypeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminOAuthClientsApi
+     */
+    public deleteAuthorizationDetailsType(requestParameters: AdminOAuthClientsApiDeleteAuthorizationDetailsTypeRequest, options?: RawAxiosRequestConfig) {
+        return AdminOAuthClientsApiFp(this.configuration).deleteAuthorizationDetailsType(requestParameters.orgId, requestParameters.typeId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1671,6 +2267,18 @@ export class AdminOAuthClientsApi extends BaseAPI implements AdminOAuthClientsAp
 
     /**
      * 
+     * @summary Get an authorization details type
+     * @param {AdminOAuthClientsApiGetAuthorizationDetailsTypeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminOAuthClientsApi
+     */
+    public getAuthorizationDetailsType(requestParameters: AdminOAuthClientsApiGetAuthorizationDetailsTypeRequest, options?: RawAxiosRequestConfig) {
+        return AdminOAuthClientsApiFp(this.configuration).getAuthorizationDetailsType(requestParameters.orgId, requestParameters.typeId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Get an OAuth client
      * @param {AdminOAuthClientsApiGetClientRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1679,6 +2287,18 @@ export class AdminOAuthClientsApi extends BaseAPI implements AdminOAuthClientsAp
      */
     public getClient(requestParameters: AdminOAuthClientsApiGetClientRequest, options?: RawAxiosRequestConfig) {
         return AdminOAuthClientsApiFp(this.configuration).getClient(requestParameters.orgId, requestParameters.clientId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * The RFC 9396 authorization details types that the organization\'s applications may request in a user sign-in (authorization_details). Discovery lists their identifiers as authorization_details_types_supported.
+     * @summary List the organization\'s authorization details types
+     * @param {AdminOAuthClientsApiListAuthorizationDetailsTypesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminOAuthClientsApi
+     */
+    public listAuthorizationDetailsTypes(requestParameters: AdminOAuthClientsApiListAuthorizationDetailsTypesRequest, options?: RawAxiosRequestConfig) {
+        return AdminOAuthClientsApiFp(this.configuration).listAuthorizationDetailsTypes(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1726,7 +2346,7 @@ export class AdminOAuthClientsApi extends BaseAPI implements AdminOAuthClientsAp
      * @memberof AdminOAuthClientsApi
      */
     public patchClient(requestParameters: AdminOAuthClientsApiPatchClientRequest, options?: RawAxiosRequestConfig) {
-        return AdminOAuthClientsApiFp(this.configuration).patchClient(requestParameters.orgId, requestParameters.clientId, options).then((request) => request(this.axios, this.basePath));
+        return AdminOAuthClientsApiFp(this.configuration).patchClient(requestParameters.orgId, requestParameters.clientId, requestParameters.oAuthClientWrite, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1762,7 +2382,19 @@ export class AdminOAuthClientsApi extends BaseAPI implements AdminOAuthClientsAp
      * @memberof AdminOAuthClientsApi
      */
     public setClientScopes(requestParameters: AdminOAuthClientsApiSetClientScopesRequest, options?: RawAxiosRequestConfig) {
-        return AdminOAuthClientsApiFp(this.configuration).setClientScopes(requestParameters.orgId, requestParameters.clientId, options).then((request) => request(this.axios, this.basePath));
+        return AdminOAuthClientsApiFp(this.configuration).setClientScopes(requestParameters.orgId, requestParameters.clientId, requestParameters.setClientScopesRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Update an authorization details type (only the fields that are sent change; type cannot change)
+     * @param {AdminOAuthClientsApiUpdateAuthorizationDetailsTypeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminOAuthClientsApi
+     */
+    public updateAuthorizationDetailsType(requestParameters: AdminOAuthClientsApiUpdateAuthorizationDetailsTypeRequest, options?: RawAxiosRequestConfig) {
+        return AdminOAuthClientsApiFp(this.configuration).updateAuthorizationDetailsType(requestParameters.orgId, requestParameters.typeId, requestParameters.authorizationDetailsTypeWrite, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1774,7 +2406,7 @@ export class AdminOAuthClientsApi extends BaseAPI implements AdminOAuthClientsAp
      * @memberof AdminOAuthClientsApi
      */
     public updateClient(requestParameters: AdminOAuthClientsApiUpdateClientRequest, options?: RawAxiosRequestConfig) {
-        return AdminOAuthClientsApiFp(this.configuration).updateClient(requestParameters.orgId, requestParameters.clientId, options).then((request) => request(this.axios, this.basePath));
+        return AdminOAuthClientsApiFp(this.configuration).updateClient(requestParameters.orgId, requestParameters.clientId, requestParameters.oAuthClientWrite, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
