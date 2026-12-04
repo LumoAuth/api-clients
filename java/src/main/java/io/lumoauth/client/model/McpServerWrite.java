@@ -56,7 +56,7 @@ import io.lumoauth.client.JSON;
 /**
  * Fields of POST /admin/mcp/servers (name and resource_uri are required there) and PATCH|PUT /admin/mcp/servers/{serverId} (only the fields that are sent change; resource_uri cannot change). The same rules as the portal.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-04T19:21:59.000352901Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class McpServerWrite {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
