@@ -53,7 +53,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminWebhooksDeliveriesListResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-05T04:55:50.870859477Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AdminWebhooksDeliveriesListResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
