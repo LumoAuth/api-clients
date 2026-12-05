@@ -56,7 +56,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminPoppyGetResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-05T04:55:50.870859477Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AdminPoppyGetResponseData {
   public static final String SERIALIZED_NAME_SETTINGS = "settings";
   @SerializedName(SERIALIZED_NAME_SETTINGS)

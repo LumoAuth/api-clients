@@ -50,7 +50,7 @@ import io.lumoauth.client.JSON;
 /**
  * Userset tree node. Leaves carry subjects; union/intersection nodes carry children of the same shape.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-05T04:55:50.870859477Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class ExpandRelationResponseTree {
   /**
    * Gets or Sets type
