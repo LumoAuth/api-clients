@@ -1469,7 +1469,7 @@ No authorization required
 
 ## Token
 
-> TokenResponse Token(ctx, orgId).GrantType(grantType).Code(code).RedirectUri(redirectUri).CodeVerifier(codeVerifier).RefreshToken(refreshToken).DeviceCode(deviceCode).AuthReqId(authReqId).Scope(scope).Resource(resource).AuthorizationDetails(authorizationDetails).SubjectToken(subjectToken).SubjectTokenType(subjectTokenType).ActorToken(actorToken).ActorTokenType(actorTokenType).RequestedTokenType(requestedTokenType).Assertion(assertion).ClientId(clientId).ClientSecret(clientSecret).ClientAssertionType(clientAssertionType).ClientAssertion(clientAssertion).Execute()
+> TokenResponse Token(ctx, orgId).GrantType(grantType).Code(code).RedirectUri(redirectUri).CodeVerifier(codeVerifier).RefreshToken(refreshToken).DeviceCode(deviceCode).AuthReqId(authReqId).Scope(scope).Resource(resource).AuthorizationDetails(authorizationDetails).SubjectToken(subjectToken).SubjectTokenType(subjectTokenType).ActorToken(actorToken).ActorTokenType(actorTokenType).RequestedTokenType(requestedTokenType).Audience(audience).Assertion(assertion).ClientId(clientId).ClientSecret(clientSecret).ClientAssertionType(clientAssertionType).ClientAssertion(clientAssertion).Execute()
 
 OAuth 2.1 token endpoint
 
@@ -1497,14 +1497,15 @@ func main() {
 	deviceCode := "deviceCode_example" // string |  (optional)
 	authReqId := "authReqId_example" // string | CIBA (optional)
 	scope := "scope_example" // string |  (optional)
-	resource := "resource_example" // string |  (optional)
+	resource := "resource_example" // string | RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
 	authorizationDetails := "authorizationDetails_example" // string | RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
 	subjectToken := "subjectToken_example" // string | Token exchange (RFC 8693) (optional)
 	subjectTokenType := "subjectTokenType_example" // string |  (optional)
 	actorToken := "actorToken_example" // string |  (optional)
 	actorTokenType := "actorTokenType_example" // string |  (optional)
-	requestedTokenType := "requestedTokenType_example" // string |  (optional)
-	assertion := "assertion_example" // string | JWT bearer / ID-JAG grant (optional)
+	requestedTokenType := "requestedTokenType_example" // string | Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+	audience := "audience_example" // string | Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+	assertion := "assertion_example" // string | JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
 	clientId := "clientId_example" // string | Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
 	clientSecret := "clientSecret_example" // string | client_secret_post (optional)
 	clientAssertionType := "clientAssertionType_example" // string |  (optional)
@@ -1512,7 +1513,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OAuthAPI.Token(context.Background(), orgId).GrantType(grantType).Code(code).RedirectUri(redirectUri).CodeVerifier(codeVerifier).RefreshToken(refreshToken).DeviceCode(deviceCode).AuthReqId(authReqId).Scope(scope).Resource(resource).AuthorizationDetails(authorizationDetails).SubjectToken(subjectToken).SubjectTokenType(subjectTokenType).ActorToken(actorToken).ActorTokenType(actorTokenType).RequestedTokenType(requestedTokenType).Assertion(assertion).ClientId(clientId).ClientSecret(clientSecret).ClientAssertionType(clientAssertionType).ClientAssertion(clientAssertion).Execute()
+	resp, r, err := apiClient.OAuthAPI.Token(context.Background(), orgId).GrantType(grantType).Code(code).RedirectUri(redirectUri).CodeVerifier(codeVerifier).RefreshToken(refreshToken).DeviceCode(deviceCode).AuthReqId(authReqId).Scope(scope).Resource(resource).AuthorizationDetails(authorizationDetails).SubjectToken(subjectToken).SubjectTokenType(subjectTokenType).ActorToken(actorToken).ActorTokenType(actorTokenType).RequestedTokenType(requestedTokenType).Audience(audience).Assertion(assertion).ClientId(clientId).ClientSecret(clientSecret).ClientAssertionType(clientAssertionType).ClientAssertion(clientAssertion).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OAuthAPI.Token``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1546,14 +1547,15 @@ Name | Type | Description  | Notes
  **deviceCode** | **string** |  | 
  **authReqId** | **string** | CIBA | 
  **scope** | **string** |  | 
- **resource** | **string** |  | 
+ **resource** | **string** | RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. | 
  **authorizationDetails** | **string** | RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. | 
  **subjectToken** | **string** | Token exchange (RFC 8693) | 
  **subjectTokenType** | **string** |  | 
  **actorToken** | **string** |  | 
  **actorTokenType** | **string** |  | 
- **requestedTokenType** | **string** |  | 
- **assertion** | **string** | JWT bearer / ID-JAG grant | 
+ **requestedTokenType** | **string** | Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. | 
+ **audience** | **string** | Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. | 
+ **assertion** | **string** | JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) | 
  **clientId** | **string** | Required for a public client; a confidential client may authenticate with HTTP Basic instead. | 
  **clientSecret** | **string** | client_secret_post | 
  **clientAssertionType** | **string** |  | 

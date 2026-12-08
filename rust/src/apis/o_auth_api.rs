@@ -1117,8 +1117,8 @@ pub async fn submit_org_selection(configuration: &configuration::Configuration, 
     }
 }
 
-/// Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
-pub async fn token(configuration: &configuration::Configuration, org_id: &str, grant_type: &str, code: Option<&str>, redirect_uri: Option<&str>, code_verifier: Option<&str>, refresh_token: Option<&str>, device_code: Option<&str>, auth_req_id: Option<&str>, scope: Option<&str>, resource: Option<&str>, authorization_details: Option<&str>, subject_token: Option<&str>, subject_token_type: Option<&str>, actor_token: Option<&str>, actor_token_type: Option<&str>, requested_token_type: Option<&str>, assertion: Option<&str>, client_id: Option<&str>, client_secret: Option<&str>, client_assertion_type: Option<&str>, client_assertion: Option<&str>) -> Result<models::TokenResponse, Error<TokenError>> {
+/// Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+pub async fn token(configuration: &configuration::Configuration, org_id: &str, grant_type: &str, code: Option<&str>, redirect_uri: Option<&str>, code_verifier: Option<&str>, refresh_token: Option<&str>, device_code: Option<&str>, auth_req_id: Option<&str>, scope: Option<&str>, resource: Option<&str>, authorization_details: Option<&str>, subject_token: Option<&str>, subject_token_type: Option<&str>, actor_token: Option<&str>, actor_token_type: Option<&str>, requested_token_type: Option<&str>, audience: Option<&str>, assertion: Option<&str>, client_id: Option<&str>, client_secret: Option<&str>, client_assertion_type: Option<&str>, client_assertion: Option<&str>) -> Result<models::TokenResponse, Error<TokenError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
     let p_grant_type = grant_type;
@@ -1136,6 +1136,7 @@ pub async fn token(configuration: &configuration::Configuration, org_id: &str, g
     let p_actor_token = actor_token;
     let p_actor_token_type = actor_token_type;
     let p_requested_token_type = requested_token_type;
+    let p_audience = audience;
     let p_assertion = assertion;
     let p_client_id = client_id;
     let p_client_secret = client_secret;
@@ -1194,6 +1195,9 @@ pub async fn token(configuration: &configuration::Configuration, org_id: &str, g
     }
     if let Some(param_value) = p_requested_token_type {
         multipart_form_params.insert("requested_token_type", param_value.to_string());
+    }
+    if let Some(param_value) = p_audience {
+        multipart_form_params.insert("audience", param_value.to_string());
     }
     if let Some(param_value) = p_assertion {
         multipart_form_params.insert("assertion", param_value.to_string());

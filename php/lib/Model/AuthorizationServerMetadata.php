@@ -1563,7 +1563,7 @@ class AuthorizationServerMetadata implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets authorizationGrantProfilesSupported
      *
-     * @param string[]|null $authorizationGrantProfilesSupported Only when the organization accepts ID-JAGs.
+     * @param string[]|null $authorizationGrantProfilesSupported Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).
      *
      * @return self
      */

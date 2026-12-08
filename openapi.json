@@ -16325,7 +16325,7 @@
                     "OAuth"
                 ],
                 "summary": "OAuth 2.1 token endpoint",
-                "description": "Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.",
+                "description": "Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.",
                 "operationId": "token",
                 "parameters": [
                     {
@@ -16627,7 +16627,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "OpenID Provider metadata. Conditional members: client_id_metadata_document_supported (CIMD on, the default), authorization_grant_profiles_supported and the jwt-bearer grant (Cross App Access resource role), op_policy_uri / op_tos_uri (the Privacy policy URL and Terms of service URL of the login page settings, when set).",
+                        "description": "OpenID Provider metadata. Conditional members: client_id_metadata_document_supported (CIMD on, the default), authorization_grant_profiles_supported and the jwt-bearer grant (Cross App Access resource role, Workload Authorization Grant), op_policy_uri / op_tos_uri (the Privacy policy URL and Terms of service URL of the login page settings, when set).",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -16663,7 +16663,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Authorization server metadata. Conditional members: client_id_metadata_document_supported (CIMD on, the default), authorization_grant_profiles_supported and the jwt-bearer grant (Cross App Access resource role), op_policy_uri / op_tos_uri (the Privacy policy URL and Terms of service URL of the login page settings, when set).",
+                        "description": "Authorization server metadata. Conditional members: client_id_metadata_document_supported (CIMD on, the default), authorization_grant_profiles_supported and the jwt-bearer grant (Cross App Access resource role, Workload Authorization Grant), op_policy_uri / op_tos_uri (the Privacy policy URL and Terms of service URL of the login page settings, when set).",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -29856,6 +29856,7 @@
                         "type": "string"
                     },
                     "resource": {
+                        "description": "RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.",
                         "type": "string",
                         "format": "uri"
                     },
@@ -29877,10 +29878,15 @@
                         "type": "string"
                     },
                     "requested_token_type": {
+                        "description": "Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.",
+                        "type": "string"
+                    },
+                    "audience": {
+                        "description": "Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.",
                         "type": "string"
                     },
                     "assertion": {
-                        "description": "JWT bearer / ID-JAG grant",
+                        "description": "JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)",
                         "type": "string"
                     },
                     "client_id": {
@@ -29913,7 +29919,7 @@
                         "type": "string"
                     },
                     "token_type": {
-                        "description": "DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).",
+                        "description": "DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).",
                         "type": "string",
                         "enum": [
                             "Bearer",
@@ -29944,7 +29950,8 @@
                         "enum": [
                             "urn:ietf:params:oauth:token-type:access_token",
                             "urn:ietf:params:oauth:token-type:id-jag",
-                            "urn:ietf:params:oauth:token-type:txn_token"
+                            "urn:ietf:params:oauth:token-type:txn_token",
+                            "urn:ietf:params:oauth:token-type:wag"
                         ]
                     },
                     "authorization_details": {
@@ -30795,7 +30802,7 @@
                         }
                     },
                     "authorization_grant_profiles_supported": {
-                        "description": "Only when the organization accepts ID-JAGs.",
+                        "description": "Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).",
                         "type": "array",
                         "items": {
                             "type": "string"
@@ -31040,7 +31047,7 @@
                         }
                     },
                     "authorization_grant_profiles_supported": {
-                        "description": "Only when the organization accepts ID-JAGs.",
+                        "description": "Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).",
                         "type": "array",
                         "items": {
                             "type": "string"

@@ -69,7 +69,7 @@ export interface TokenRequest {
      */
     'scope'?: string;
     /**
-     * 
+     * RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.
      * @type {string}
      * @memberof TokenRequest
      */
@@ -105,13 +105,19 @@ export interface TokenRequest {
      */
     'actor_token_type'?: string;
     /**
-     * 
+     * Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.
      * @type {string}
      * @memberof TokenRequest
      */
     'requested_token_type'?: string;
     /**
-     * JWT bearer / ID-JAG grant
+     * Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.
+     * @type {string}
+     * @memberof TokenRequest
+     */
+    'audience'?: string;
+    /**
+     * JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)
      * @type {string}
      * @memberof TokenRequest
      */

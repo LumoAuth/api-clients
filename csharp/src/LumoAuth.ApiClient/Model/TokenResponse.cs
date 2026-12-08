@@ -34,9 +34,9 @@ namespace LumoAuth.ApiClient.Model
     public partial class TokenResponse : IValidatableObject
     {
         /// <summary>
-        /// DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).
+        /// DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).
         /// </summary>
-        /// <value>DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).</value>
+        /// <value>DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum TokenTypeEnum
         {
@@ -61,9 +61,9 @@ namespace LumoAuth.ApiClient.Model
 
 
         /// <summary>
-        /// DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).
+        /// DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).
         /// </summary>
-        /// <value>DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).</value>
+        /// <value>DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).</value>
         [DataMember(Name = "token_type", IsRequired = true, EmitDefaultValue = true)]
         public TokenTypeEnum TokenType { get; set; }
         /// <summary>
@@ -89,7 +89,13 @@ namespace LumoAuth.ApiClient.Model
             /// Enum UrnietfparamsoauthtokenTypetxnToken for value: urn:ietf:params:oauth:token-type:txn_token
             /// </summary>
             [EnumMember(Value = "urn:ietf:params:oauth:token-type:txn_token")]
-            UrnietfparamsoauthtokenTypetxnToken = 3
+            UrnietfparamsoauthtokenTypetxnToken = 3,
+
+            /// <summary>
+            /// Enum UrnietfparamsoauthtokenTypewag for value: urn:ietf:params:oauth:token-type:wag
+            /// </summary>
+            [EnumMember(Value = "urn:ietf:params:oauth:token-type:wag")]
+            UrnietfparamsoauthtokenTypewag = 4
         }
 
 
@@ -108,7 +114,7 @@ namespace LumoAuth.ApiClient.Model
         /// Initializes a new instance of the <see cref="TokenResponse" /> class.
         /// </summary>
         /// <param name="accessToken">accessToken (required).</param>
-        /// <param name="tokenType">DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1). (required).</param>
+        /// <param name="tokenType">DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1). (required).</param>
         /// <param name="expiresIn">expiresIn (required).</param>
         /// <param name="scope">Space-separated granted scopes. Omitted for Txn-Token and for ID-JAG when no scopes were granted..</param>
         /// <param name="refreshToken">Only when the client is registered for the refresh_token grant..</param>

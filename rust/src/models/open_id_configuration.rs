@@ -118,7 +118,7 @@ pub struct OpenIdConfiguration {
     /// Personal Agent Protocol: https://{domain} for each of the organization's Company domains, then the other resources that it offers personal agents. Only while the protocol is switched on, and only in the document of the issuer that the organization chose as its Company identifier.
     #[serde(rename = "protected_resources", skip_serializing_if = "Option::is_none")]
     pub protected_resources: Option<Vec<String>>,
-    /// Only when the organization accepts ID-JAGs.
+    /// Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).
     #[serde(rename = "authorization_grant_profiles_supported", skip_serializing_if = "Option::is_none")]
     pub authorization_grant_profiles_supported: Option<Vec<String>>,
     /// RFC 9396 §10: the organization's authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one.

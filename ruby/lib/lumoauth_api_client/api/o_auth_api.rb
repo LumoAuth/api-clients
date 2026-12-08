@@ -1468,7 +1468,7 @@ module LumoAuthApiClient
     end
 
     # OAuth 2.1 token endpoint
-    # Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+    # Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
     # @param org_id [String] 
     # @param grant_type [String] 
     # @param [Hash] opts the optional parameters
@@ -1479,14 +1479,15 @@ module LumoAuthApiClient
     # @option opts [String] :device_code 
     # @option opts [String] :auth_req_id CIBA
     # @option opts [String] :scope 
-    # @option opts [String] :resource 
+    # @option opts [String] :resource RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.
     # @option opts [String] :authorization_details RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details.
     # @option opts [String] :subject_token Token exchange (RFC 8693)
     # @option opts [String] :subject_token_type 
     # @option opts [String] :actor_token 
     # @option opts [String] :actor_token_type 
-    # @option opts [String] :requested_token_type 
-    # @option opts [String] :assertion JWT bearer / ID-JAG grant
+    # @option opts [String] :requested_token_type Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.
+    # @option opts [String] :audience Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.
+    # @option opts [String] :assertion JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)
     # @option opts [String] :client_id Required for a public client; a confidential client may authenticate with HTTP Basic instead.
     # @option opts [String] :client_secret client_secret_post
     # @option opts [String] :client_assertion_type 
@@ -1498,7 +1499,7 @@ module LumoAuthApiClient
     end
 
     # OAuth 2.1 token endpoint
-    # Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+    # Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
     # @param org_id [String] 
     # @param grant_type [String] 
     # @param [Hash] opts the optional parameters
@@ -1509,14 +1510,15 @@ module LumoAuthApiClient
     # @option opts [String] :device_code 
     # @option opts [String] :auth_req_id CIBA
     # @option opts [String] :scope 
-    # @option opts [String] :resource 
+    # @option opts [String] :resource RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.
     # @option opts [String] :authorization_details RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details.
     # @option opts [String] :subject_token Token exchange (RFC 8693)
     # @option opts [String] :subject_token_type 
     # @option opts [String] :actor_token 
     # @option opts [String] :actor_token_type 
-    # @option opts [String] :requested_token_type 
-    # @option opts [String] :assertion JWT bearer / ID-JAG grant
+    # @option opts [String] :requested_token_type Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.
+    # @option opts [String] :audience Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.
+    # @option opts [String] :assertion JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)
     # @option opts [String] :client_id Required for a public client; a confidential client may authenticate with HTTP Basic instead.
     # @option opts [String] :client_secret client_secret_post
     # @option opts [String] :client_assertion_type 
@@ -1567,6 +1569,7 @@ module LumoAuthApiClient
       form_params['actor_token'] = opts[:'actor_token'] if !opts[:'actor_token'].nil?
       form_params['actor_token_type'] = opts[:'actor_token_type'] if !opts[:'actor_token_type'].nil?
       form_params['requested_token_type'] = opts[:'requested_token_type'] if !opts[:'requested_token_type'].nil?
+      form_params['audience'] = opts[:'audience'] if !opts[:'audience'].nil?
       form_params['assertion'] = opts[:'assertion'] if !opts[:'assertion'].nil?
       form_params['client_id'] = opts[:'client_id'] if !opts[:'client_id'].nil?
       form_params['client_secret'] = opts[:'client_secret'] if !opts[:'client_secret'].nil?

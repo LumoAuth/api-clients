@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 pub struct TokenResponse {
     #[serde(rename = "access_token")]
     pub access_token: String,
-    /// DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).
+    /// DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).
     #[serde(rename = "token_type")]
     pub token_type: TokenType,
     #[serde(rename = "expires_in")]
@@ -59,7 +59,7 @@ impl TokenResponse {
         }
     }
 }
-/// DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).
+/// DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum TokenType {
     #[serde(rename = "Bearer")]
@@ -84,6 +84,8 @@ pub enum IssuedTokenType {
     UrnColonIetfColonParamsColonOauthColonTokenTypeColonIdJag,
     #[serde(rename = "urn:ietf:params:oauth:token-type:txn_token")]
     UrnColonIetfColonParamsColonOauthColonTokenTypeColonTxnToken,
+    #[serde(rename = "urn:ietf:params:oauth:token-type:wag")]
+    UrnColonIetfColonParamsColonOauthColonTokenTypeColonWag,
 }
 
 impl Default for IssuedTokenType {

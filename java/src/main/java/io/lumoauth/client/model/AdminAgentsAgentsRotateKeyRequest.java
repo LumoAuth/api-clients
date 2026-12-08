@@ -50,7 +50,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminAgentsAgentsRotateKeyRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T23:45:33.322524478Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AdminAgentsAgentsRotateKeyRequest {
   public static final String SERIALIZED_NAME_API_KEY_EXPIRES_IN_DAYS = "apiKeyExpiresInDays";
   @SerializedName(SERIALIZED_NAME_API_KEY_EXPIRES_IN_DAYS)

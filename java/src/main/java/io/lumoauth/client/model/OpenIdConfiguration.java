@@ -51,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * OpenIdConfiguration
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T23:45:33.322524478Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class OpenIdConfiguration {
   public static final String SERIALIZED_NAME_ISSUER = "issuer";
   @SerializedName(SERIALIZED_NAME_ISSUER)
@@ -1466,7 +1466,7 @@ public class OpenIdConfiguration {
   }
 
   /**
-   * Only when the organization accepts ID-JAGs.
+   * Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).
    * @return authorizationGrantProfilesSupported
    */
   @javax.annotation.Nullable

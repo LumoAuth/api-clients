@@ -6100,14 +6100,15 @@ class OAuthApi:
         device_code: Optional[StrictStr] = None,
         auth_req_id: Annotated[Optional[StrictStr], Field(description="CIBA")] = None,
         scope: Optional[StrictStr] = None,
-        resource: Optional[StrictStr] = None,
+        resource: Annotated[Optional[StrictStr], Field(description="RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.")] = None,
         authorization_details: Annotated[Optional[StrictStr], Field(description="RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details.")] = None,
         subject_token: Annotated[Optional[StrictStr], Field(description="Token exchange (RFC 8693)")] = None,
         subject_token_type: Optional[StrictStr] = None,
         actor_token: Optional[StrictStr] = None,
         actor_token_type: Optional[StrictStr] = None,
-        requested_token_type: Optional[StrictStr] = None,
-        assertion: Annotated[Optional[StrictStr], Field(description="JWT bearer / ID-JAG grant")] = None,
+        requested_token_type: Annotated[Optional[StrictStr], Field(description="Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.")] = None,
+        audience: Annotated[Optional[StrictStr], Field(description="Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.")] = None,
+        assertion: Annotated[Optional[StrictStr], Field(description="JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)")] = None,
         client_id: Annotated[Optional[StrictStr], Field(description="Required for a public client; a confidential client may authenticate with HTTP Basic instead.")] = None,
         client_secret: Annotated[Optional[StrictStr], Field(description="client_secret_post")] = None,
         client_assertion_type: Optional[StrictStr] = None,
@@ -6127,7 +6128,7 @@ class OAuthApi:
     ) -> TokenResponse:
         """OAuth 2.1 token endpoint
 
-        Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+        Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
 
         :param org_id: (required)
         :type org_id: str
@@ -6147,7 +6148,7 @@ class OAuthApi:
         :type auth_req_id: str
         :param scope:
         :type scope: str
-        :param resource:
+        :param resource: RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.
         :type resource: str
         :param authorization_details: RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details.
         :type authorization_details: str
@@ -6159,9 +6160,11 @@ class OAuthApi:
         :type actor_token: str
         :param actor_token_type:
         :type actor_token_type: str
-        :param requested_token_type:
+        :param requested_token_type: Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.
         :type requested_token_type: str
-        :param assertion: JWT bearer / ID-JAG grant
+        :param audience: Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.
+        :type audience: str
+        :param assertion: JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)
         :type assertion: str
         :param client_id: Required for a public client; a confidential client may authenticate with HTTP Basic instead.
         :type client_id: str
@@ -6210,6 +6213,7 @@ class OAuthApi:
             actor_token=actor_token,
             actor_token_type=actor_token_type,
             requested_token_type=requested_token_type,
+            audience=audience,
             assertion=assertion,
             client_id=client_id,
             client_secret=client_secret,
@@ -6251,14 +6255,15 @@ class OAuthApi:
         device_code: Optional[StrictStr] = None,
         auth_req_id: Annotated[Optional[StrictStr], Field(description="CIBA")] = None,
         scope: Optional[StrictStr] = None,
-        resource: Optional[StrictStr] = None,
+        resource: Annotated[Optional[StrictStr], Field(description="RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.")] = None,
         authorization_details: Annotated[Optional[StrictStr], Field(description="RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details.")] = None,
         subject_token: Annotated[Optional[StrictStr], Field(description="Token exchange (RFC 8693)")] = None,
         subject_token_type: Optional[StrictStr] = None,
         actor_token: Optional[StrictStr] = None,
         actor_token_type: Optional[StrictStr] = None,
-        requested_token_type: Optional[StrictStr] = None,
-        assertion: Annotated[Optional[StrictStr], Field(description="JWT bearer / ID-JAG grant")] = None,
+        requested_token_type: Annotated[Optional[StrictStr], Field(description="Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.")] = None,
+        audience: Annotated[Optional[StrictStr], Field(description="Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.")] = None,
+        assertion: Annotated[Optional[StrictStr], Field(description="JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)")] = None,
         client_id: Annotated[Optional[StrictStr], Field(description="Required for a public client; a confidential client may authenticate with HTTP Basic instead.")] = None,
         client_secret: Annotated[Optional[StrictStr], Field(description="client_secret_post")] = None,
         client_assertion_type: Optional[StrictStr] = None,
@@ -6278,7 +6283,7 @@ class OAuthApi:
     ) -> ApiResponse[TokenResponse]:
         """OAuth 2.1 token endpoint
 
-        Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+        Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
 
         :param org_id: (required)
         :type org_id: str
@@ -6298,7 +6303,7 @@ class OAuthApi:
         :type auth_req_id: str
         :param scope:
         :type scope: str
-        :param resource:
+        :param resource: RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.
         :type resource: str
         :param authorization_details: RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details.
         :type authorization_details: str
@@ -6310,9 +6315,11 @@ class OAuthApi:
         :type actor_token: str
         :param actor_token_type:
         :type actor_token_type: str
-        :param requested_token_type:
+        :param requested_token_type: Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.
         :type requested_token_type: str
-        :param assertion: JWT bearer / ID-JAG grant
+        :param audience: Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.
+        :type audience: str
+        :param assertion: JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)
         :type assertion: str
         :param client_id: Required for a public client; a confidential client may authenticate with HTTP Basic instead.
         :type client_id: str
@@ -6361,6 +6368,7 @@ class OAuthApi:
             actor_token=actor_token,
             actor_token_type=actor_token_type,
             requested_token_type=requested_token_type,
+            audience=audience,
             assertion=assertion,
             client_id=client_id,
             client_secret=client_secret,
@@ -6402,14 +6410,15 @@ class OAuthApi:
         device_code: Optional[StrictStr] = None,
         auth_req_id: Annotated[Optional[StrictStr], Field(description="CIBA")] = None,
         scope: Optional[StrictStr] = None,
-        resource: Optional[StrictStr] = None,
+        resource: Annotated[Optional[StrictStr], Field(description="RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.")] = None,
         authorization_details: Annotated[Optional[StrictStr], Field(description="RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details.")] = None,
         subject_token: Annotated[Optional[StrictStr], Field(description="Token exchange (RFC 8693)")] = None,
         subject_token_type: Optional[StrictStr] = None,
         actor_token: Optional[StrictStr] = None,
         actor_token_type: Optional[StrictStr] = None,
-        requested_token_type: Optional[StrictStr] = None,
-        assertion: Annotated[Optional[StrictStr], Field(description="JWT bearer / ID-JAG grant")] = None,
+        requested_token_type: Annotated[Optional[StrictStr], Field(description="Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.")] = None,
+        audience: Annotated[Optional[StrictStr], Field(description="Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.")] = None,
+        assertion: Annotated[Optional[StrictStr], Field(description="JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)")] = None,
         client_id: Annotated[Optional[StrictStr], Field(description="Required for a public client; a confidential client may authenticate with HTTP Basic instead.")] = None,
         client_secret: Annotated[Optional[StrictStr], Field(description="client_secret_post")] = None,
         client_assertion_type: Optional[StrictStr] = None,
@@ -6429,7 +6438,7 @@ class OAuthApi:
     ) -> RESTResponseType:
         """OAuth 2.1 token endpoint
 
-        Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+        Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
 
         :param org_id: (required)
         :type org_id: str
@@ -6449,7 +6458,7 @@ class OAuthApi:
         :type auth_req_id: str
         :param scope:
         :type scope: str
-        :param resource:
+        :param resource: RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.
         :type resource: str
         :param authorization_details: RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details.
         :type authorization_details: str
@@ -6461,9 +6470,11 @@ class OAuthApi:
         :type actor_token: str
         :param actor_token_type:
         :type actor_token_type: str
-        :param requested_token_type:
+        :param requested_token_type: Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.
         :type requested_token_type: str
-        :param assertion: JWT bearer / ID-JAG grant
+        :param audience: Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.
+        :type audience: str
+        :param assertion: JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)
         :type assertion: str
         :param client_id: Required for a public client; a confidential client may authenticate with HTTP Basic instead.
         :type client_id: str
@@ -6512,6 +6523,7 @@ class OAuthApi:
             actor_token=actor_token,
             actor_token_type=actor_token_type,
             requested_token_type=requested_token_type,
+            audience=audience,
             assertion=assertion,
             client_id=client_id,
             client_secret=client_secret,
@@ -6555,6 +6567,7 @@ class OAuthApi:
         actor_token,
         actor_token_type,
         requested_token_type,
+        audience,
         assertion,
         client_id,
         client_secret,
@@ -6616,6 +6629,8 @@ class OAuthApi:
             _form_params.append(('actor_token_type', actor_token_type))
         if requested_token_type is not None:
             _form_params.append(('requested_token_type', requested_token_type))
+        if audience is not None:
+            _form_params.append(('audience', audience))
         if assertion is not None:
             _form_params.append(('assertion', assertion))
         if client_id is not None:

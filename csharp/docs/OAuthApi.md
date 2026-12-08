@@ -2016,11 +2016,11 @@ No authorization required
 
 <a id="token"></a>
 # **Token**
-> TokenResponse Token (string orgId, string grantType, string? code = null, string? redirectUri = null, string? codeVerifier = null, string? refreshToken = null, string? deviceCode = null, string? authReqId = null, string? scope = null, string? resource = null, string? authorizationDetails = null, string? subjectToken = null, string? subjectTokenType = null, string? actorToken = null, string? actorTokenType = null, string? requestedTokenType = null, string? assertion = null, string? clientId = null, string? clientSecret = null, string? clientAssertionType = null, string? clientAssertion = null)
+> TokenResponse Token (string orgId, string grantType, string? code = null, string? redirectUri = null, string? codeVerifier = null, string? refreshToken = null, string? deviceCode = null, string? authReqId = null, string? scope = null, string? resource = null, string? authorizationDetails = null, string? subjectToken = null, string? subjectTokenType = null, string? actorToken = null, string? actorTokenType = null, string? requestedTokenType = null, string? audience = null, string? assertion = null, string? clientId = null, string? clientSecret = null, string? clientAssertionType = null, string? clientAssertion = null)
 
 OAuth 2.1 token endpoint
 
-Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
 
 ### Example
 ```csharp
@@ -2056,14 +2056,15 @@ namespace Example
             var deviceCode = "deviceCode_example";  // string? |  (optional) 
             var authReqId = "authReqId_example";  // string? | CIBA (optional) 
             var scope = "scope_example";  // string? |  (optional) 
-            var resource = "resource_example";  // string? |  (optional) 
+            var resource = "resource_example";  // string? | RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional) 
             var authorizationDetails = "authorizationDetails_example";  // string? | RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional) 
             var subjectToken = "subjectToken_example";  // string? | Token exchange (RFC 8693) (optional) 
             var subjectTokenType = "subjectTokenType_example";  // string? |  (optional) 
             var actorToken = "actorToken_example";  // string? |  (optional) 
             var actorTokenType = "actorTokenType_example";  // string? |  (optional) 
-            var requestedTokenType = "requestedTokenType_example";  // string? |  (optional) 
-            var assertion = "assertion_example";  // string? | JWT bearer / ID-JAG grant (optional) 
+            var requestedTokenType = "requestedTokenType_example";  // string? | Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional) 
+            var audience = "audience_example";  // string? | Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional) 
+            var assertion = "assertion_example";  // string? | JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional) 
             var clientId = "clientId_example";  // string? | Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional) 
             var clientSecret = "clientSecret_example";  // string? | client_secret_post (optional) 
             var clientAssertionType = "clientAssertionType_example";  // string? |  (optional) 
@@ -2072,7 +2073,7 @@ namespace Example
             try
             {
                 // OAuth 2.1 token endpoint
-                TokenResponse result = apiInstance.Token(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, assertion, clientId, clientSecret, clientAssertionType, clientAssertion);
+                TokenResponse result = apiInstance.Token(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, audience, assertion, clientId, clientSecret, clientAssertionType, clientAssertion);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -2093,7 +2094,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // OAuth 2.1 token endpoint
-    ApiResponse<TokenResponse> response = apiInstance.TokenWithHttpInfo(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, assertion, clientId, clientSecret, clientAssertionType, clientAssertion);
+    ApiResponse<TokenResponse> response = apiInstance.TokenWithHttpInfo(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, audience, assertion, clientId, clientSecret, clientAssertionType, clientAssertion);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -2119,14 +2120,15 @@ catch (ApiException e)
 | **deviceCode** | **string?** |  | [optional]  |
 | **authReqId** | **string?** | CIBA | [optional]  |
 | **scope** | **string?** |  | [optional]  |
-| **resource** | **string?** |  | [optional]  |
+| **resource** | **string?** | RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. | [optional]  |
 | **authorizationDetails** | **string?** | RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. | [optional]  |
 | **subjectToken** | **string?** | Token exchange (RFC 8693) | [optional]  |
 | **subjectTokenType** | **string?** |  | [optional]  |
 | **actorToken** | **string?** |  | [optional]  |
 | **actorTokenType** | **string?** |  | [optional]  |
-| **requestedTokenType** | **string?** |  | [optional]  |
-| **assertion** | **string?** | JWT bearer / ID-JAG grant | [optional]  |
+| **requestedTokenType** | **string?** | Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. | [optional]  |
+| **audience** | **string?** | Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. | [optional]  |
+| **assertion** | **string?** | JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) | [optional]  |
 | **clientId** | **string?** | Required for a public client; a confidential client may authenticate with HTTP Basic instead. | [optional]  |
 | **clientSecret** | **string?** | client_secret_post | [optional]  |
 | **clientAssertionType** | **string?** |  | [optional]  |
