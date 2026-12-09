@@ -40,7 +40,7 @@ Name | Type | Description | Notes
 **EntityProfilesSupported** | Pointer to **[]string** |  | [optional] 
 **ClientIdMetadataDocumentSupported** | Pointer to **bool** | Present (true) unless the organization switched Client ID Metadata Documents off. | [optional] 
 **ProtectedResources** | Pointer to **[]string** | Personal Agent Protocol: https://{domain} for each of the organization&#39;s Company domains, then the other resources that it offers personal agents. Only while the protocol is switched on, and only in the document of the issuer that the organization chose as its Company identifier. | [optional] 
-**AuthorizationGrantProfilesSupported** | Pointer to **[]string** | Only when the organization accepts ID-JAGs. | [optional] 
+**AuthorizationGrantProfilesSupported** | Pointer to **[]string** | Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag). | [optional] 
 **AuthorizationDetailsTypesSupported** | Pointer to **[]string** | RFC 9396 §10: the organization&#39;s authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one. | [optional] 
 **OpPolicyUri** | Pointer to **string** | The Privacy policy URL of the organization&#39;s login page settings. Only when it is set. | [optional] 
 **OpTosUri** | Pointer to **string** | The Terms of service URL of the organization&#39;s login page settings. Only when it is set. | [optional] 

@@ -49,7 +49,7 @@ public class AdminWebhooksApiTest {
     /**
      * Create a webhook
      *
-     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
      *
      * @throws ApiException if the Api call fails
      */
@@ -193,7 +193,7 @@ public class AdminWebhooksApiTest {
     /**
      * Start a webhook tunnel
      *
-     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
      *
      * @throws ApiException if the Api call fails
      */
@@ -222,7 +222,7 @@ public class AdminWebhooksApiTest {
     /**
      * Stream tunnel deliveries (SSE)
      *
-     * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+     * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
      *
      * @throws ApiException if the Api call fails
      */

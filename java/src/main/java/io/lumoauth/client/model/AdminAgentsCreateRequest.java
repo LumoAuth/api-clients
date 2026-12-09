@@ -53,7 +53,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminAgentsCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T03:23:33.636692492Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AdminAgentsCreateRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)

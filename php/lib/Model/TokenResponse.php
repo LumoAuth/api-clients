@@ -289,6 +289,7 @@ class TokenResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     public const ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_ACCESS_TOKEN = 'urn:ietf:params:oauth:token-type:access_token';
     public const ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_ID_JAG = 'urn:ietf:params:oauth:token-type:id-jag';
     public const ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_TXN_TOKEN = 'urn:ietf:params:oauth:token-type:txn_token';
+    public const ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_WAG = 'urn:ietf:params:oauth:token-type:wag';
 
     /**
      * Gets allowable values of the enum
@@ -315,6 +316,7 @@ class TokenResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             self::ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_ACCESS_TOKEN,
             self::ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_ID_JAG,
             self::ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_TXN_TOKEN,
+            self::ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_WAG,
         ];
     }
 
@@ -454,7 +456,7 @@ class TokenResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets tokenType
      *
-     * @param string $tokenType DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).
+     * @param string $tokenType DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).
      *
      * @return self
      */

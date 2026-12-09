@@ -312,7 +312,7 @@ type OAuthAPI interface {
 	/*
 	Token OAuth 2.1 token endpoint
 
-	Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+	Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param orgId
@@ -2858,6 +2858,7 @@ type ApiTokenRequest struct {
 	actorToken *string
 	actorTokenType *string
 	requestedTokenType *string
+	audience *string
 	assertion *string
 	clientId *string
 	clientSecret *string
@@ -2906,6 +2907,7 @@ func (r ApiTokenRequest) Scope(scope string) ApiTokenRequest {
 	return r
 }
 
+// RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.
 func (r ApiTokenRequest) Resource(resource string) ApiTokenRequest {
 	r.resource = &resource
 	return r
@@ -2938,12 +2940,19 @@ func (r ApiTokenRequest) ActorTokenType(actorTokenType string) ApiTokenRequest {
 	return r
 }
 
+// Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.
 func (r ApiTokenRequest) RequestedTokenType(requestedTokenType string) ApiTokenRequest {
 	r.requestedTokenType = &requestedTokenType
 	return r
 }
 
-// JWT bearer / ID-JAG grant
+// Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.
+func (r ApiTokenRequest) Audience(audience string) ApiTokenRequest {
+	r.audience = &audience
+	return r
+}
+
+// JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)
 func (r ApiTokenRequest) Assertion(assertion string) ApiTokenRequest {
 	r.assertion = &assertion
 	return r
@@ -2979,7 +2988,7 @@ func (r ApiTokenRequest) Execute() (*TokenResponse, *http.Response, error) {
 /*
 Token OAuth 2.1 token endpoint
 
-Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId
@@ -3077,6 +3086,9 @@ func (a *OAuthAPIService) TokenExecute(r ApiTokenRequest) (*TokenResponse, *http
 	}
 	if r.requestedTokenType != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "requested_token_type", r.requestedTokenType, "", "")
+	}
+	if r.audience != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "audience", r.audience, "", "")
 	}
 	if r.assertion != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "assertion", r.assertion, "", "")

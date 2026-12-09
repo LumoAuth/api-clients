@@ -21,9 +21,10 @@ public struct TokenResponse: Codable, JSONEncodable, Hashable {
         case urnIetfParamsOauthTokenTypeAccessToken = "urn:ietf:params:oauth:token-type:access_token"
         case urnIetfParamsOauthTokenTypeIdJag = "urn:ietf:params:oauth:token-type:id-jag"
         case urnIetfParamsOauthTokenTypeTxnToken = "urn:ietf:params:oauth:token-type:txn_token"
+        case urnIetfParamsOauthTokenTypeWag = "urn:ietf:params:oauth:token-type:wag"
     }
     public var accessToken: String
-    /** DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1). */
+    /** DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1). */
     public var tokenType: TokenType
     public var expiresIn: Int
     /** Space-separated granted scopes. Omitted for Txn-Token and for ID-JAG when no scopes were granted. */

@@ -98,6 +98,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;webhook_limit_reached&#x60;: the organization already has 50 webhooks </td><td>  -  </td></tr>
         <tr><td> 201 </td><td> Webhook created; the secret is shown once </td><td>  -  </td></tr>
      </table>
      */
@@ -165,7 +166,7 @@ public class AdminWebhooksApi {
 
     /**
      * Create a webhook
-     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
      * @param orgId  (required)
      * @param adminWebhooksCreateRequest  (required)
      * @return AdminWebhooksCreateResponse
@@ -174,6 +175,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;webhook_limit_reached&#x60;: the organization already has 50 webhooks </td><td>  -  </td></tr>
         <tr><td> 201 </td><td> Webhook created; the secret is shown once </td><td>  -  </td></tr>
      </table>
      */
@@ -184,7 +186,7 @@ public class AdminWebhooksApi {
 
     /**
      * Create a webhook
-     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
      * @param orgId  (required)
      * @param adminWebhooksCreateRequest  (required)
      * @return ApiResponse&lt;AdminWebhooksCreateResponse&gt;
@@ -193,6 +195,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;webhook_limit_reached&#x60;: the organization already has 50 webhooks </td><td>  -  </td></tr>
         <tr><td> 201 </td><td> Webhook created; the secret is shown once </td><td>  -  </td></tr>
      </table>
      */
@@ -204,7 +207,7 @@ public class AdminWebhooksApi {
 
     /**
      * Create a webhook (asynchronously)
-     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
      * @param orgId  (required)
      * @param adminWebhooksCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -214,6 +217,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;webhook_limit_reached&#x60;: the organization already has 50 webhooks </td><td>  -  </td></tr>
         <tr><td> 201 </td><td> Webhook created; the secret is shown once </td><td>  -  </td></tr>
      </table>
      */
@@ -1361,6 +1365,7 @@ public class AdminWebhooksApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Test result </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> More than 6 test deliveries of the organization in a minute; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Failed to deliver test webhook </td><td>  -  </td></tr>
      </table>
      */
@@ -1439,6 +1444,7 @@ public class AdminWebhooksApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Test result </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> More than 6 test deliveries of the organization in a minute; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Failed to deliver test webhook </td><td>  -  </td></tr>
      </table>
      */
@@ -1460,6 +1466,7 @@ public class AdminWebhooksApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Test result </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> More than 6 test deliveries of the organization in a minute; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Failed to deliver test webhook </td><td>  -  </td></tr>
      </table>
      */
@@ -1483,6 +1490,7 @@ public class AdminWebhooksApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Test result </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> More than 6 test deliveries of the organization in a minute; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Failed to deliver test webhook </td><td>  -  </td></tr>
      </table>
      */
@@ -1503,6 +1511,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;tunnel_limit_reached&#x60;: the organization already has 5 open tunnels </td><td>  -  </td></tr>
         <tr><td> 200 </td><td> Tunnel started </td><td>  -  </td></tr>
      </table>
      */
@@ -1564,7 +1573,7 @@ public class AdminWebhooksApi {
 
     /**
      * Start a webhook tunnel
-     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
      * @param orgId  (required)
      * @return AdminWebhooksTunnelStartResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1572,6 +1581,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;tunnel_limit_reached&#x60;: the organization already has 5 open tunnels </td><td>  -  </td></tr>
         <tr><td> 200 </td><td> Tunnel started </td><td>  -  </td></tr>
      </table>
      */
@@ -1582,7 +1592,7 @@ public class AdminWebhooksApi {
 
     /**
      * Start a webhook tunnel
-     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
      * @param orgId  (required)
      * @return ApiResponse&lt;AdminWebhooksTunnelStartResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1590,6 +1600,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;tunnel_limit_reached&#x60;: the organization already has 5 open tunnels </td><td>  -  </td></tr>
         <tr><td> 200 </td><td> Tunnel started </td><td>  -  </td></tr>
      </table>
      */
@@ -1601,7 +1612,7 @@ public class AdminWebhooksApi {
 
     /**
      * Start a webhook tunnel (asynchronously)
-     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
      * @param orgId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1610,6 +1621,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;tunnel_limit_reached&#x60;: the organization already has 5 open tunnels </td><td>  -  </td></tr>
         <tr><td> 200 </td><td> Tunnel started </td><td>  -  </td></tr>
      </table>
      */
@@ -1776,9 +1788,10 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent roughly every 15 seconds while idle. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent every few seconds while idle. A delivery can arrive twice when a stream breaks off: compare &#x60;delivery_id&#x60;. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Not a tunnel webhook </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many open event streams for this credential, this organization or the service; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call adminWebhooksTunnelStreamCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId, final ApiCallback _callback) throws ApiException {
@@ -1845,7 +1858,7 @@ public class AdminWebhooksApi {
 
     /**
      * Stream tunnel deliveries (SSE)
-     * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+     * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
      * @param orgId  (required)
      * @param webhookId  (required)
      * @return String
@@ -1854,9 +1867,10 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent roughly every 15 seconds while idle. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent every few seconds while idle. A delivery can arrive twice when a stream breaks off: compare &#x60;delivery_id&#x60;. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Not a tunnel webhook </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many open event streams for this credential, this organization or the service; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
      </table>
      */
     public String adminWebhooksTunnelStream(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId) throws ApiException {
@@ -1866,7 +1880,7 @@ public class AdminWebhooksApi {
 
     /**
      * Stream tunnel deliveries (SSE)
-     * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+     * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
      * @param orgId  (required)
      * @param webhookId  (required)
      * @return ApiResponse&lt;String&gt;
@@ -1875,9 +1889,10 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent roughly every 15 seconds while idle. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent every few seconds while idle. A delivery can arrive twice when a stream breaks off: compare &#x60;delivery_id&#x60;. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Not a tunnel webhook </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many open event streams for this credential, this organization or the service; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<String> adminWebhooksTunnelStreamWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId) throws ApiException {
@@ -1888,7 +1903,7 @@ public class AdminWebhooksApi {
 
     /**
      * Stream tunnel deliveries (SSE) (asynchronously)
-     * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+     * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
      * @param orgId  (required)
      * @param webhookId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1898,9 +1913,10 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent roughly every 15 seconds while idle. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent every few seconds while idle. A delivery can arrive twice when a stream breaks off: compare &#x60;delivery_id&#x60;. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Not a tunnel webhook </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many open event streams for this credential, this organization or the service; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call adminWebhooksTunnelStreamAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId, final ApiCallback<String> _callback) throws ApiException {

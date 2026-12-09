@@ -5783,14 +5783,15 @@ class OAuthApi
      * @param  string|null $deviceCode deviceCode (optional)
      * @param  string|null $authReqId CIBA (optional)
      * @param  string|null $scope scope (optional)
-     * @param  string|null $resource resource (optional)
+     * @param  string|null $resource RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
      * @param  string|null $authorizationDetails RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
      * @param  string|null $subjectToken Token exchange (RFC 8693) (optional)
      * @param  string|null $subjectTokenType subjectTokenType (optional)
      * @param  string|null $actorToken actorToken (optional)
      * @param  string|null $actorTokenType actorTokenType (optional)
-     * @param  string|null $requestedTokenType requestedTokenType (optional)
-     * @param  string|null $assertion JWT bearer / ID-JAG grant (optional)
+     * @param  string|null $requestedTokenType Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+     * @param  string|null $audience Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+     * @param  string|null $assertion JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
      * @param  string|null $clientId Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
      * @param  string|null $clientSecret client_secret_post (optional)
      * @param  string|null $clientAssertionType clientAssertionType (optional)
@@ -5801,9 +5802,9 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\TokenResponse
      */
-    public function token($orgId, $grantType, $code = null, $redirectUri = null, $codeVerifier = null, $refreshToken = null, $deviceCode = null, $authReqId = null, $scope = null, $resource = null, $authorizationDetails = null, $subjectToken = null, $subjectTokenType = null, $actorToken = null, $actorTokenType = null, $requestedTokenType = null, $assertion = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['token'][0])
+    public function token($orgId, $grantType, $code = null, $redirectUri = null, $codeVerifier = null, $refreshToken = null, $deviceCode = null, $authReqId = null, $scope = null, $resource = null, $authorizationDetails = null, $subjectToken = null, $subjectTokenType = null, $actorToken = null, $actorTokenType = null, $requestedTokenType = null, $audience = null, $assertion = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['token'][0])
     {
-        list($response) = $this->tokenWithHttpInfo($orgId, $grantType, $code, $redirectUri, $codeVerifier, $refreshToken, $deviceCode, $authReqId, $scope, $resource, $authorizationDetails, $subjectToken, $subjectTokenType, $actorToken, $actorTokenType, $requestedTokenType, $assertion, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType);
+        list($response) = $this->tokenWithHttpInfo($orgId, $grantType, $code, $redirectUri, $codeVerifier, $refreshToken, $deviceCode, $authReqId, $scope, $resource, $authorizationDetails, $subjectToken, $subjectTokenType, $actorToken, $actorTokenType, $requestedTokenType, $audience, $assertion, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType);
         return $response;
     }
 
@@ -5821,14 +5822,15 @@ class OAuthApi
      * @param  string|null $deviceCode (optional)
      * @param  string|null $authReqId CIBA (optional)
      * @param  string|null $scope (optional)
-     * @param  string|null $resource (optional)
+     * @param  string|null $resource RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
      * @param  string|null $authorizationDetails RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
      * @param  string|null $subjectToken Token exchange (RFC 8693) (optional)
      * @param  string|null $subjectTokenType (optional)
      * @param  string|null $actorToken (optional)
      * @param  string|null $actorTokenType (optional)
-     * @param  string|null $requestedTokenType (optional)
-     * @param  string|null $assertion JWT bearer / ID-JAG grant (optional)
+     * @param  string|null $requestedTokenType Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+     * @param  string|null $audience Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+     * @param  string|null $assertion JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
      * @param  string|null $clientId Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
      * @param  string|null $clientSecret client_secret_post (optional)
      * @param  string|null $clientAssertionType (optional)
@@ -5839,9 +5841,9 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\TokenResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function tokenWithHttpInfo($orgId, $grantType, $code = null, $redirectUri = null, $codeVerifier = null, $refreshToken = null, $deviceCode = null, $authReqId = null, $scope = null, $resource = null, $authorizationDetails = null, $subjectToken = null, $subjectTokenType = null, $actorToken = null, $actorTokenType = null, $requestedTokenType = null, $assertion = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['token'][0])
+    public function tokenWithHttpInfo($orgId, $grantType, $code = null, $redirectUri = null, $codeVerifier = null, $refreshToken = null, $deviceCode = null, $authReqId = null, $scope = null, $resource = null, $authorizationDetails = null, $subjectToken = null, $subjectTokenType = null, $actorToken = null, $actorTokenType = null, $requestedTokenType = null, $audience = null, $assertion = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['token'][0])
     {
-        $request = $this->tokenRequest($orgId, $grantType, $code, $redirectUri, $codeVerifier, $refreshToken, $deviceCode, $authReqId, $scope, $resource, $authorizationDetails, $subjectToken, $subjectTokenType, $actorToken, $actorTokenType, $requestedTokenType, $assertion, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType);
+        $request = $this->tokenRequest($orgId, $grantType, $code, $redirectUri, $codeVerifier, $refreshToken, $deviceCode, $authReqId, $scope, $resource, $authorizationDetails, $subjectToken, $subjectTokenType, $actorToken, $actorTokenType, $requestedTokenType, $audience, $assertion, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5926,14 +5928,15 @@ class OAuthApi
      * @param  string|null $deviceCode (optional)
      * @param  string|null $authReqId CIBA (optional)
      * @param  string|null $scope (optional)
-     * @param  string|null $resource (optional)
+     * @param  string|null $resource RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
      * @param  string|null $authorizationDetails RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
      * @param  string|null $subjectToken Token exchange (RFC 8693) (optional)
      * @param  string|null $subjectTokenType (optional)
      * @param  string|null $actorToken (optional)
      * @param  string|null $actorTokenType (optional)
-     * @param  string|null $requestedTokenType (optional)
-     * @param  string|null $assertion JWT bearer / ID-JAG grant (optional)
+     * @param  string|null $requestedTokenType Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+     * @param  string|null $audience Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+     * @param  string|null $assertion JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
      * @param  string|null $clientId Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
      * @param  string|null $clientSecret client_secret_post (optional)
      * @param  string|null $clientAssertionType (optional)
@@ -5943,9 +5946,9 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function tokenAsync($orgId, $grantType, $code = null, $redirectUri = null, $codeVerifier = null, $refreshToken = null, $deviceCode = null, $authReqId = null, $scope = null, $resource = null, $authorizationDetails = null, $subjectToken = null, $subjectTokenType = null, $actorToken = null, $actorTokenType = null, $requestedTokenType = null, $assertion = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['token'][0])
+    public function tokenAsync($orgId, $grantType, $code = null, $redirectUri = null, $codeVerifier = null, $refreshToken = null, $deviceCode = null, $authReqId = null, $scope = null, $resource = null, $authorizationDetails = null, $subjectToken = null, $subjectTokenType = null, $actorToken = null, $actorTokenType = null, $requestedTokenType = null, $audience = null, $assertion = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['token'][0])
     {
-        return $this->tokenAsyncWithHttpInfo($orgId, $grantType, $code, $redirectUri, $codeVerifier, $refreshToken, $deviceCode, $authReqId, $scope, $resource, $authorizationDetails, $subjectToken, $subjectTokenType, $actorToken, $actorTokenType, $requestedTokenType, $assertion, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType)
+        return $this->tokenAsyncWithHttpInfo($orgId, $grantType, $code, $redirectUri, $codeVerifier, $refreshToken, $deviceCode, $authReqId, $scope, $resource, $authorizationDetails, $subjectToken, $subjectTokenType, $actorToken, $actorTokenType, $requestedTokenType, $audience, $assertion, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5967,14 +5970,15 @@ class OAuthApi
      * @param  string|null $deviceCode (optional)
      * @param  string|null $authReqId CIBA (optional)
      * @param  string|null $scope (optional)
-     * @param  string|null $resource (optional)
+     * @param  string|null $resource RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
      * @param  string|null $authorizationDetails RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
      * @param  string|null $subjectToken Token exchange (RFC 8693) (optional)
      * @param  string|null $subjectTokenType (optional)
      * @param  string|null $actorToken (optional)
      * @param  string|null $actorTokenType (optional)
-     * @param  string|null $requestedTokenType (optional)
-     * @param  string|null $assertion JWT bearer / ID-JAG grant (optional)
+     * @param  string|null $requestedTokenType Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+     * @param  string|null $audience Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+     * @param  string|null $assertion JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
      * @param  string|null $clientId Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
      * @param  string|null $clientSecret client_secret_post (optional)
      * @param  string|null $clientAssertionType (optional)
@@ -5984,10 +5988,10 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function tokenAsyncWithHttpInfo($orgId, $grantType, $code = null, $redirectUri = null, $codeVerifier = null, $refreshToken = null, $deviceCode = null, $authReqId = null, $scope = null, $resource = null, $authorizationDetails = null, $subjectToken = null, $subjectTokenType = null, $actorToken = null, $actorTokenType = null, $requestedTokenType = null, $assertion = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['token'][0])
+    public function tokenAsyncWithHttpInfo($orgId, $grantType, $code = null, $redirectUri = null, $codeVerifier = null, $refreshToken = null, $deviceCode = null, $authReqId = null, $scope = null, $resource = null, $authorizationDetails = null, $subjectToken = null, $subjectTokenType = null, $actorToken = null, $actorTokenType = null, $requestedTokenType = null, $audience = null, $assertion = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['token'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\TokenResponse';
-        $request = $this->tokenRequest($orgId, $grantType, $code, $redirectUri, $codeVerifier, $refreshToken, $deviceCode, $authReqId, $scope, $resource, $authorizationDetails, $subjectToken, $subjectTokenType, $actorToken, $actorTokenType, $requestedTokenType, $assertion, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType);
+        $request = $this->tokenRequest($orgId, $grantType, $code, $redirectUri, $codeVerifier, $refreshToken, $deviceCode, $authReqId, $scope, $resource, $authorizationDetails, $subjectToken, $subjectTokenType, $actorToken, $actorTokenType, $requestedTokenType, $audience, $assertion, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6037,14 +6041,15 @@ class OAuthApi
      * @param  string|null $deviceCode (optional)
      * @param  string|null $authReqId CIBA (optional)
      * @param  string|null $scope (optional)
-     * @param  string|null $resource (optional)
+     * @param  string|null $resource RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
      * @param  string|null $authorizationDetails RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
      * @param  string|null $subjectToken Token exchange (RFC 8693) (optional)
      * @param  string|null $subjectTokenType (optional)
      * @param  string|null $actorToken (optional)
      * @param  string|null $actorTokenType (optional)
-     * @param  string|null $requestedTokenType (optional)
-     * @param  string|null $assertion JWT bearer / ID-JAG grant (optional)
+     * @param  string|null $requestedTokenType Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+     * @param  string|null $audience Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+     * @param  string|null $assertion JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
      * @param  string|null $clientId Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
      * @param  string|null $clientSecret client_secret_post (optional)
      * @param  string|null $clientAssertionType (optional)
@@ -6054,7 +6059,7 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function tokenRequest($orgId, $grantType, $code = null, $redirectUri = null, $codeVerifier = null, $refreshToken = null, $deviceCode = null, $authReqId = null, $scope = null, $resource = null, $authorizationDetails = null, $subjectToken = null, $subjectTokenType = null, $actorToken = null, $actorTokenType = null, $requestedTokenType = null, $assertion = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['token'][0])
+    public function tokenRequest($orgId, $grantType, $code = null, $redirectUri = null, $codeVerifier = null, $refreshToken = null, $deviceCode = null, $authReqId = null, $scope = null, $resource = null, $authorizationDetails = null, $subjectToken = null, $subjectTokenType = null, $actorToken = null, $actorTokenType = null, $requestedTokenType = null, $audience = null, $assertion = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['token'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -6070,6 +6075,7 @@ class OAuthApi
                 'Missing the required parameter $grantType when calling token'
             );
         }
+
 
 
 
@@ -6128,6 +6134,7 @@ class OAuthApi
             'actorToken' => $actorToken,
             'actorTokenType' => $actorTokenType,
             'requestedTokenType' => $requestedTokenType,
+            'audience' => $audience,
             'assertion' => $assertion,
             'clientId' => $clientId,
             'clientSecret' => $clientSecret,

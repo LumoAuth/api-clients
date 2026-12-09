@@ -1090,12 +1090,12 @@ No authorization required
 
 # **token**
 ```swift
-    open class func token(orgId: String, grantType: String, code: String? = nil, redirectUri: String? = nil, codeVerifier: String? = nil, refreshToken: String? = nil, deviceCode: String? = nil, authReqId: String? = nil, scope: String? = nil, resource: String? = nil, authorizationDetails: String? = nil, subjectToken: String? = nil, subjectTokenType: String? = nil, actorToken: String? = nil, actorTokenType: String? = nil, requestedTokenType: String? = nil, assertion: String? = nil, clientId: String? = nil, clientSecret: String? = nil, clientAssertionType: String? = nil, clientAssertion: String? = nil, completion: @escaping (_ data: TokenResponse?, _ error: Error?) -> Void)
+    open class func token(orgId: String, grantType: String, code: String? = nil, redirectUri: String? = nil, codeVerifier: String? = nil, refreshToken: String? = nil, deviceCode: String? = nil, authReqId: String? = nil, scope: String? = nil, resource: String? = nil, authorizationDetails: String? = nil, subjectToken: String? = nil, subjectTokenType: String? = nil, actorToken: String? = nil, actorTokenType: String? = nil, requestedTokenType: String? = nil, audience: String? = nil, assertion: String? = nil, clientId: String? = nil, clientSecret: String? = nil, clientAssertionType: String? = nil, clientAssertion: String? = nil, completion: @escaping (_ data: TokenResponse?, _ error: Error?) -> Void)
 ```
 
 OAuth 2.1 token endpoint
 
-Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
 
 ### Example
 ```swift
@@ -1111,21 +1111,22 @@ let refreshToken = "refreshToken_example" // String |  (optional)
 let deviceCode = "deviceCode_example" // String |  (optional)
 let authReqId = "authReqId_example" // String | CIBA (optional)
 let scope = "scope_example" // String |  (optional)
-let resource = "resource_example" // String |  (optional)
+let resource = "resource_example" // String | RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
 let authorizationDetails = "authorizationDetails_example" // String | RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
 let subjectToken = "subjectToken_example" // String | Token exchange (RFC 8693) (optional)
 let subjectTokenType = "subjectTokenType_example" // String |  (optional)
 let actorToken = "actorToken_example" // String |  (optional)
 let actorTokenType = "actorTokenType_example" // String |  (optional)
-let requestedTokenType = "requestedTokenType_example" // String |  (optional)
-let assertion = "assertion_example" // String | JWT bearer / ID-JAG grant (optional)
+let requestedTokenType = "requestedTokenType_example" // String | Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+let audience = "audience_example" // String | Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+let assertion = "assertion_example" // String | JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
 let clientId = "clientId_example" // String | Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
 let clientSecret = "clientSecret_example" // String | client_secret_post (optional)
 let clientAssertionType = "clientAssertionType_example" // String |  (optional)
 let clientAssertion = "clientAssertion_example" // String | private_key_jwt (RFC 7523) (optional)
 
 // OAuth 2.1 token endpoint
-OAuthAPI.token(orgId: orgId, grantType: grantType, code: code, redirectUri: redirectUri, codeVerifier: codeVerifier, refreshToken: refreshToken, deviceCode: deviceCode, authReqId: authReqId, scope: scope, resource: resource, authorizationDetails: authorizationDetails, subjectToken: subjectToken, subjectTokenType: subjectTokenType, actorToken: actorToken, actorTokenType: actorTokenType, requestedTokenType: requestedTokenType, assertion: assertion, clientId: clientId, clientSecret: clientSecret, clientAssertionType: clientAssertionType, clientAssertion: clientAssertion) { (response, error) in
+OAuthAPI.token(orgId: orgId, grantType: grantType, code: code, redirectUri: redirectUri, codeVerifier: codeVerifier, refreshToken: refreshToken, deviceCode: deviceCode, authReqId: authReqId, scope: scope, resource: resource, authorizationDetails: authorizationDetails, subjectToken: subjectToken, subjectTokenType: subjectTokenType, actorToken: actorToken, actorTokenType: actorTokenType, requestedTokenType: requestedTokenType, audience: audience, assertion: assertion, clientId: clientId, clientSecret: clientSecret, clientAssertionType: clientAssertionType, clientAssertion: clientAssertion) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1150,14 +1151,15 @@ Name | Type | Description  | Notes
  **deviceCode** | **String** |  | [optional] 
  **authReqId** | **String** | CIBA | [optional] 
  **scope** | **String** |  | [optional] 
- **resource** | **String** |  | [optional] 
+ **resource** | **String** | RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. | [optional] 
  **authorizationDetails** | **String** | RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. | [optional] 
  **subjectToken** | **String** | Token exchange (RFC 8693) | [optional] 
  **subjectTokenType** | **String** |  | [optional] 
  **actorToken** | **String** |  | [optional] 
  **actorTokenType** | **String** |  | [optional] 
- **requestedTokenType** | **String** |  | [optional] 
- **assertion** | **String** | JWT bearer / ID-JAG grant | [optional] 
+ **requestedTokenType** | **String** | Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. | [optional] 
+ **audience** | **String** | Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. | [optional] 
+ **assertion** | **String** | JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) | [optional] 
  **clientId** | **String** | Required for a public client; a confidential client may authenticate with HTTP Basic instead. | [optional] 
  **clientSecret** | **String** | client_secret_post | [optional] 
  **clientAssertionType** | **String** |  | [optional] 

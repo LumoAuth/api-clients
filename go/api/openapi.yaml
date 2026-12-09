@@ -1577,6 +1577,9 @@ paths:
           description: Admin privileges required.
         "404":
           description: Organization or agent not found.
+        "409":
+          description: The agent belongs to a registered agent platform. Revoke it
+            instead; remove the agent platform to remove its agents.
       summary: Delete an agent
       tags:
       - "Admin: Agents"
@@ -5982,6 +5985,9 @@ paths:
         "422":
           description: "validation_error: the domain is not one of the organization's\
             \ Company domains."
+        "429":
+          description: "rate_limit_exceeded, with Retry-After: at most 20 checks a\
+            \ minute for one organization."
       summary: Check a Company domain
       tags:
       - "Admin: Personal Agent Protocol"
@@ -9540,7 +9546,9 @@ paths:
       description: "Accepts `url`, `events`, `isActive` (also as `active` or `enabled`),\
         \ `type` and `configuration`. The signing secret is generated server-side\
         \ and returned once in this response only: a `secret` in the request, an unknown\
-        \ field and an event name that is not in the catalogue are refused with 400."
+        \ field and an event name that is not in the catalogue are refused with 400.\
+        \ An organization can have 50 webhooks; a further one is refused with 409\
+        \ `webhook_limit_reached`."
       operationId: adminWebhooksCreate
       parameters:
       - explode: false
@@ -9557,6 +9565,8 @@ paths:
               $ref: "#/components/schemas/AdminWebhooksCreateRequest"
         required: true
       responses:
+        "409":
+          description: "`webhook_limit_reached`: the organization already has 50 webhooks"
         "201":
           content:
             application/json:
@@ -9843,6 +9853,9 @@ paths:
           description: Test result
         "404":
           description: Webhook not found
+        "429":
+          description: More than 6 test deliveries of the organization in a minute;
+            `Retry-After` says when to try again
         "502":
           description: Failed to deliver test webhook
       summary: Send a test delivery
@@ -10018,7 +10031,9 @@ paths:
       description: "Creates a transient `tunnel://` webhook subscribed to every event\
         \ (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`.\
         \ Deliveries are not sent: each one keeps the signed request that a real delivery\
-        \ sends, and the stream endpoint hands it out."
+        \ sends, and the stream endpoint hands it out. An organization can have 5\
+        \ tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed\
+        \ closed for 6 hours is removed."
       operationId: adminWebhooksTunnelStart
       parameters:
       - explode: false
@@ -10029,6 +10044,9 @@ paths:
           type: string
         style: simple
       responses:
+        "409":
+          description: "`tunnel_limit_reached`: the organization already has 5 open\
+            \ tunnels"
         "200":
           content:
             application/json:
@@ -10079,9 +10097,12 @@ paths:
       x-symfony-route: api_admin_webhooks_tunnel_stop
   /orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stream:
     get:
-      description: Long-lived Server-Sent Events stream of deliveries recorded for
-        a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes;
-        clients should reconnect.
+      description: "Server-Sent Events stream of deliveries recorded for a tunnel\
+        \ webhook. The stream polls every 2 seconds and closes after about 25 seconds:\
+        \ connect again, and the next stream continues with the first delivery that\
+        \ the last one did not send. A credential can hold 2 open streams and an organization\
+        \ 4; a connect beyond that, or beyond the limit of the whole service, answers\
+        \ 429 with `Retry-After` before any stream output."
       operationId: adminWebhooksTunnelStream
       parameters:
       - explode: false
@@ -10121,11 +10142,15 @@ paths:
             \ headers of a real delivery (`X-LumoAuth-Signature`, `X-LumoAuth-Timestamp`,\
             \ `X-LumoAuth-Delivery`, `X-LumoAuth-Event`, `Content-Type`, `User-Agent`);\
             \ both are null for a delivery without a stored request. A `: heartbeat`\
-            \ comment is sent roughly every 15 seconds while idle."
+            \ comment is sent every few seconds while idle. A delivery can arrive\
+            \ twice when a stream breaks off: compare `delivery_id`."
         "400":
           description: Not a tunnel webhook
         "404":
           description: Webhook not found
+        "429":
+          description: "Too many open event streams for this credential, this organization\
+            \ or the service; `Retry-After` says when to try again"
       summary: Stream tunnel deliveries (SSE)
       tags:
       - "Admin: Webhooks"
@@ -13031,10 +13056,12 @@ paths:
   /orgs/{orgId}/api/v1/oauth/token:
     post:
       description: "Issues tokens for authorization_code, refresh_token, client_credentials,\
-        \ urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token\
-        \ profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba\
-        \ and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded\
-        \ or JSON bodies."
+        \ urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG,\
+        \ Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer\
+        \ (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization\
+        \ Grant of a registered workload identity provider, which needs no client\
+        \ authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code.\
+        \ Accepts application/x-www-form-urlencoded or JSON bodies."
       operationId: token
       parameters:
       - explode: false
@@ -13326,9 +13353,9 @@ paths:
                 $ref: "#/components/schemas/OpenIdConfiguration"
           description: "OpenID Provider metadata. Conditional members: client_id_metadata_document_supported\
             \ (CIMD on, the default), authorization_grant_profiles_supported and the\
-            \ jwt-bearer grant (Cross App Access resource role), op_policy_uri / op_tos_uri\
-            \ (the Privacy policy URL and Terms of service URL of the login page settings,\
-            \ when set)."
+            \ jwt-bearer grant (Cross App Access resource role, Workload Authorization\
+            \ Grant), op_policy_uri / op_tos_uri (the Privacy policy URL and Terms\
+            \ of service URL of the login page settings, when set)."
         "404":
           description: invalid_tenant — unknown or inactive organization.
       security: []
@@ -13360,9 +13387,9 @@ paths:
                 $ref: "#/components/schemas/AuthorizationServerMetadata"
           description: "Authorization server metadata. Conditional members: client_id_metadata_document_supported\
             \ (CIMD on, the default), authorization_grant_profiles_supported and the\
-            \ jwt-bearer grant (Cross App Access resource role), op_policy_uri / op_tos_uri\
-            \ (the Privacy policy URL and Terms of service URL of the login page settings,\
-            \ when set)."
+            \ jwt-bearer grant (Cross App Access resource role, Workload Authorization\
+            \ Grant), op_policy_uri / op_tos_uri (the Privacy policy URL and Terms\
+            \ of service URL of the login page settings, when set)."
         "404":
           description: invalid_tenant — unknown or inactive organization.
       security: []
@@ -29317,6 +29344,8 @@ components:
         scope:
           type: string
         resource:
+          description: "RFC 8707 resource indicator. Required with a Workload Authorization\
+            \ Grant: exactly one resource that the provider registration lists."
           format: uri
           type: string
         authorization_details:
@@ -29336,9 +29365,18 @@ components:
         actor_token_type:
           type: string
         requested_token_type:
+          description: "Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag\
+            \ asks for a Workload Authorization Grant that names the requesting agent\
+            \ at the authorization server given in audience."
+          type: string
+        audience:
+          description: "Token exchange for an ID-JAG or a Workload Authorization Grant:\
+            \ the issuer identifier of the authorization server that the assertion\
+            \ is for."
           type: string
         assertion:
-          description: JWT bearer / ID-JAG grant
+          description: "JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload\
+            \ Authorization Grant (typ oauth-wag+jwt)"
           type: string
         client_id:
           description: Required for a public client; a confidential client may authenticate
@@ -29374,8 +29412,8 @@ components:
         access_token:
           type: string
         token_type:
-          description: DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token
-            exchanges (RFC 8693 §2.2.1).
+          description: "DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token\
+            \ and Workload Authorization Grant exchanges (RFC 8693 §2.2.1)."
           enum:
           - Bearer
           - DPoP
@@ -29401,6 +29439,7 @@ components:
           - urn:ietf:params:oauth:token-type:access_token
           - urn:ietf:params:oauth:token-type:id-jag
           - urn:ietf:params:oauth:token-type:txn_token
+          - urn:ietf:params:oauth:token-type:wag
           type: string
         authorization_details:
           description: "RFC 9396 §7: the authorization details of this access token.\
@@ -30311,7 +30350,8 @@ components:
             type: string
           type: array
         authorization_grant_profiles_supported:
-          description: Only when the organization accepts ID-JAGs.
+          description: Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag)
+            or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).
           example:
           - urn:ietf:params:oauth:grant-profile:id-jag
           items:
@@ -30581,7 +30621,8 @@ components:
             type: string
           type: array
         authorization_grant_profiles_supported:
-          description: Only when the organization accepts ID-JAGs.
+          description: Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag)
+            or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).
           example:
           - urn:ietf:params:oauth:grant-profile:id-jag
           items:

@@ -86,6 +86,7 @@ pub enum AdminAgentsDeleteError {
     Status401(),
     Status403(),
     Status404(),
+    Status409(),
     UnknownValue(serde_json::Value),
 }
 

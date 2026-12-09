@@ -74,7 +74,7 @@ class AdminWebhooksApi:
     ) -> AdminWebhooksCreateResponse:
         """Create a webhook
 
-        Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
 
         :param org_id: (required)
         :type org_id: str
@@ -112,6 +112,7 @@ class AdminWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '409': None,
             '201': "AdminWebhooksCreateResponse",
         }
         response_data = self.api_client.call_api(
@@ -145,7 +146,7 @@ class AdminWebhooksApi:
     ) -> ApiResponse[AdminWebhooksCreateResponse]:
         """Create a webhook
 
-        Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
 
         :param org_id: (required)
         :type org_id: str
@@ -183,6 +184,7 @@ class AdminWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '409': None,
             '201': "AdminWebhooksCreateResponse",
         }
         response_data = self.api_client.call_api(
@@ -216,7 +218,7 @@ class AdminWebhooksApi:
     ) -> RESTResponseType:
         """Create a webhook
 
-        Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
 
         :param org_id: (required)
         :type org_id: str
@@ -254,6 +256,7 @@ class AdminWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '409': None,
             '201': "AdminWebhooksCreateResponse",
         }
         response_data = self.api_client.call_api(
@@ -2632,6 +2635,7 @@ class AdminWebhooksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AdminWebhooksTestResponse",
             '404': None,
+            '429': None,
             '502': None,
         }
         response_data = self.api_client.call_api(
@@ -2705,6 +2709,7 @@ class AdminWebhooksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AdminWebhooksTestResponse",
             '404': None,
+            '429': None,
             '502': None,
         }
         response_data = self.api_client.call_api(
@@ -2778,6 +2783,7 @@ class AdminWebhooksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AdminWebhooksTestResponse",
             '404': None,
+            '429': None,
             '502': None,
         }
         response_data = self.api_client.call_api(
@@ -2874,7 +2880,7 @@ class AdminWebhooksApi:
     ) -> AdminWebhooksTunnelStartResponse:
         """Start a webhook tunnel
 
-        Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
 
         :param org_id: (required)
         :type org_id: str
@@ -2909,6 +2915,7 @@ class AdminWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '409': None,
             '200': "AdminWebhooksTunnelStartResponse",
         }
         response_data = self.api_client.call_api(
@@ -2941,7 +2948,7 @@ class AdminWebhooksApi:
     ) -> ApiResponse[AdminWebhooksTunnelStartResponse]:
         """Start a webhook tunnel
 
-        Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
 
         :param org_id: (required)
         :type org_id: str
@@ -2976,6 +2983,7 @@ class AdminWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '409': None,
             '200': "AdminWebhooksTunnelStartResponse",
         }
         response_data = self.api_client.call_api(
@@ -3008,7 +3016,7 @@ class AdminWebhooksApi:
     ) -> RESTResponseType:
         """Start a webhook tunnel
 
-        Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
 
         :param org_id: (required)
         :type org_id: str
@@ -3043,6 +3051,7 @@ class AdminWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '409': None,
             '200': "AdminWebhooksTunnelStartResponse",
         }
         response_data = self.api_client.call_api(
@@ -3420,7 +3429,7 @@ class AdminWebhooksApi:
     ) -> str:
         """Stream tunnel deliveries (SSE)
 
-        Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
 
         :param org_id: (required)
         :type org_id: str
@@ -3461,6 +3470,7 @@ class AdminWebhooksApi:
             '200': "str",
             '400': None,
             '404': None,
+            '429': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3493,7 +3503,7 @@ class AdminWebhooksApi:
     ) -> ApiResponse[str]:
         """Stream tunnel deliveries (SSE)
 
-        Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
 
         :param org_id: (required)
         :type org_id: str
@@ -3534,6 +3544,7 @@ class AdminWebhooksApi:
             '200': "str",
             '400': None,
             '404': None,
+            '429': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3566,7 +3577,7 @@ class AdminWebhooksApi:
     ) -> RESTResponseType:
         """Stream tunnel deliveries (SSE)
 
-        Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
 
         :param org_id: (required)
         :type org_id: str
@@ -3607,6 +3618,7 @@ class AdminWebhooksApi:
             '200': "str",
             '400': None,
             '404': None,
+            '429': None,
         }
         response_data = self.api_client.call_api(
             *_param,

@@ -60,7 +60,7 @@ import type { PutAdminWebhooksUpdateResponse } from '../models';
 export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+         * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
          * @summary Create a webhook
          * @param {string} orgId 
          * @param {AdminWebhooksCreateRequest} adminWebhooksCreateRequest 
@@ -512,7 +512,7 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             };
         },
         /**
-         * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+         * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
          * @summary Start a webhook tunnel
          * @param {string} orgId 
          * @param {*} [options] Override http request option.
@@ -598,7 +598,7 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             };
         },
         /**
-         * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+         * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
          * @summary Stream tunnel deliveries (SSE)
          * @param {string} orgId 
          * @param {string} webhookId 
@@ -845,7 +845,7 @@ export const AdminWebhooksApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = AdminWebhooksApiAxiosParamCreator(configuration)
     return {
         /**
-         * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+         * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
          * @summary Create a webhook
          * @param {string} orgId 
          * @param {AdminWebhooksCreateRequest} adminWebhooksCreateRequest 
@@ -985,7 +985,7 @@ export const AdminWebhooksApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+         * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
          * @summary Start a webhook tunnel
          * @param {string} orgId 
          * @param {*} [options] Override http request option.
@@ -1012,7 +1012,7 @@ export const AdminWebhooksApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+         * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
          * @summary Stream tunnel deliveries (SSE)
          * @param {string} orgId 
          * @param {string} webhookId 
@@ -1094,7 +1094,7 @@ export const AdminWebhooksApiFactory = function (configuration?: Configuration, 
     const localVarFp = AdminWebhooksApiFp(configuration)
     return {
         /**
-         * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+         * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
          * @summary Create a webhook
          * @param {AdminWebhooksApiAdminWebhooksCreateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1194,7 +1194,7 @@ export const AdminWebhooksApiFactory = function (configuration?: Configuration, 
             return localVarFp.adminWebhooksTest(requestParameters.orgId, requestParameters.webhookId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+         * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
          * @summary Start a webhook tunnel
          * @param {AdminWebhooksApiAdminWebhooksTunnelStartRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1214,7 +1214,7 @@ export const AdminWebhooksApiFactory = function (configuration?: Configuration, 
             return localVarFp.adminWebhooksTunnelStop(requestParameters.orgId, requestParameters.webhookId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+         * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
          * @summary Stream tunnel deliveries (SSE)
          * @param {AdminWebhooksApiAdminWebhooksTunnelStreamRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1273,7 +1273,7 @@ export const AdminWebhooksApiFactory = function (configuration?: Configuration, 
  */
 export interface AdminWebhooksApiInterface {
     /**
-     * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+     * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
      * @summary Create a webhook
      * @param {AdminWebhooksApiAdminWebhooksCreateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1373,7 +1373,7 @@ export interface AdminWebhooksApiInterface {
     adminWebhooksTest(requestParameters: AdminWebhooksApiAdminWebhooksTestRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminWebhooksTestResponse>;
 
     /**
-     * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+     * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
      * @summary Start a webhook tunnel
      * @param {AdminWebhooksApiAdminWebhooksTunnelStartRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1393,7 +1393,7 @@ export interface AdminWebhooksApiInterface {
     adminWebhooksTunnelStop(requestParameters: AdminWebhooksApiAdminWebhooksTunnelStopRequest, options?: RawAxiosRequestConfig): AxiosPromise<MessageResponse>;
 
     /**
-     * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+     * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
      * @summary Stream tunnel deliveries (SSE)
      * @param {AdminWebhooksApiAdminWebhooksTunnelStreamRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1816,7 +1816,7 @@ export interface AdminWebhooksApiPutAdminWebhooksUpdateRequest {
  */
 export class AdminWebhooksApi extends BaseAPI implements AdminWebhooksApiInterface {
     /**
-     * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+     * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
      * @summary Create a webhook
      * @param {AdminWebhooksApiAdminWebhooksCreateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1936,7 +1936,7 @@ export class AdminWebhooksApi extends BaseAPI implements AdminWebhooksApiInterfa
     }
 
     /**
-     * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+     * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
      * @summary Start a webhook tunnel
      * @param {AdminWebhooksApiAdminWebhooksTunnelStartRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1960,7 +1960,7 @@ export class AdminWebhooksApi extends BaseAPI implements AdminWebhooksApiInterfa
     }
 
     /**
-     * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+     * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
      * @summary Stream tunnel deliveries (SSE)
      * @param {AdminWebhooksApiAdminWebhooksTunnelStreamRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
