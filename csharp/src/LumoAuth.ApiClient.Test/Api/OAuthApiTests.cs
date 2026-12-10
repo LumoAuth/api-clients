@@ -358,12 +358,13 @@ namespace LumoAuth.ApiClient.Test.Api
             //string? actorToken = null;
             //string? actorTokenType = null;
             //string? requestedTokenType = null;
+            //string? audience = null;
             //string? assertion = null;
             //string? clientId = null;
             //string? clientSecret = null;
             //string? clientAssertionType = null;
             //string? clientAssertion = null;
-            //var response = instance.Token(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, assertion, clientId, clientSecret, clientAssertionType, clientAssertion);
+            //var response = instance.Token(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, audience, assertion, clientId, clientSecret, clientAssertionType, clientAssertion);
             //Assert.IsType<TokenResponse>(response);
         }
     }

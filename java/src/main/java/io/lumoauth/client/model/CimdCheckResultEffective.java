@@ -51,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * The client LumoAuth derives from the document after organization policy.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T03:23:33.636692492Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class CimdCheckResultEffective {
   public static final String SERIALIZED_NAME_CLIENT_NAME = "client_name";
   @SerializedName(SERIALIZED_NAME_CLIENT_NAME)

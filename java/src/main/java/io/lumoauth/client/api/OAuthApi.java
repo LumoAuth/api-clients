@@ -3179,14 +3179,15 @@ public class OAuthApi {
      * @param deviceCode  (optional)
      * @param authReqId CIBA (optional)
      * @param scope  (optional)
-     * @param resource  (optional)
+     * @param resource RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
      * @param authorizationDetails RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
      * @param subjectToken Token exchange (RFC 8693) (optional)
      * @param subjectTokenType  (optional)
      * @param actorToken  (optional)
      * @param actorTokenType  (optional)
-     * @param requestedTokenType  (optional)
-     * @param assertion JWT bearer / ID-JAG grant (optional)
+     * @param requestedTokenType Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+     * @param audience Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+     * @param assertion JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
      * @param clientId Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
      * @param clientSecret client_secret_post (optional)
      * @param clientAssertionType  (optional)
@@ -3205,7 +3206,7 @@ public class OAuthApi {
         <tr><td> 429 </td><td> too_many_requests — rate limit exceeded; Retry-After names the seconds to wait. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call tokenCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String grantType, @javax.annotation.Nullable String code, @javax.annotation.Nullable URI redirectUri, @javax.annotation.Nullable String codeVerifier, @javax.annotation.Nullable String refreshToken, @javax.annotation.Nullable String deviceCode, @javax.annotation.Nullable String authReqId, @javax.annotation.Nullable String scope, @javax.annotation.Nullable URI resource, @javax.annotation.Nullable String authorizationDetails, @javax.annotation.Nullable String subjectToken, @javax.annotation.Nullable String subjectTokenType, @javax.annotation.Nullable String actorToken, @javax.annotation.Nullable String actorTokenType, @javax.annotation.Nullable String requestedTokenType, @javax.annotation.Nullable String assertion, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String clientSecret, @javax.annotation.Nullable String clientAssertionType, @javax.annotation.Nullable String clientAssertion, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call tokenCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String grantType, @javax.annotation.Nullable String code, @javax.annotation.Nullable URI redirectUri, @javax.annotation.Nullable String codeVerifier, @javax.annotation.Nullable String refreshToken, @javax.annotation.Nullable String deviceCode, @javax.annotation.Nullable String authReqId, @javax.annotation.Nullable String scope, @javax.annotation.Nullable URI resource, @javax.annotation.Nullable String authorizationDetails, @javax.annotation.Nullable String subjectToken, @javax.annotation.Nullable String subjectTokenType, @javax.annotation.Nullable String actorToken, @javax.annotation.Nullable String actorTokenType, @javax.annotation.Nullable String requestedTokenType, @javax.annotation.Nullable String audience, @javax.annotation.Nullable String assertion, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String clientSecret, @javax.annotation.Nullable String clientAssertionType, @javax.annotation.Nullable String clientAssertion, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3291,6 +3292,10 @@ public class OAuthApi {
             localVarFormParams.put("requested_token_type", requestedTokenType);
         }
 
+        if (audience != null) {
+            localVarFormParams.put("audience", audience);
+        }
+
         if (assertion != null) {
             localVarFormParams.put("assertion", assertion);
         }
@@ -3332,7 +3337,7 @@ public class OAuthApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call tokenValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String grantType, @javax.annotation.Nullable String code, @javax.annotation.Nullable URI redirectUri, @javax.annotation.Nullable String codeVerifier, @javax.annotation.Nullable String refreshToken, @javax.annotation.Nullable String deviceCode, @javax.annotation.Nullable String authReqId, @javax.annotation.Nullable String scope, @javax.annotation.Nullable URI resource, @javax.annotation.Nullable String authorizationDetails, @javax.annotation.Nullable String subjectToken, @javax.annotation.Nullable String subjectTokenType, @javax.annotation.Nullable String actorToken, @javax.annotation.Nullable String actorTokenType, @javax.annotation.Nullable String requestedTokenType, @javax.annotation.Nullable String assertion, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String clientSecret, @javax.annotation.Nullable String clientAssertionType, @javax.annotation.Nullable String clientAssertion, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call tokenValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String grantType, @javax.annotation.Nullable String code, @javax.annotation.Nullable URI redirectUri, @javax.annotation.Nullable String codeVerifier, @javax.annotation.Nullable String refreshToken, @javax.annotation.Nullable String deviceCode, @javax.annotation.Nullable String authReqId, @javax.annotation.Nullable String scope, @javax.annotation.Nullable URI resource, @javax.annotation.Nullable String authorizationDetails, @javax.annotation.Nullable String subjectToken, @javax.annotation.Nullable String subjectTokenType, @javax.annotation.Nullable String actorToken, @javax.annotation.Nullable String actorTokenType, @javax.annotation.Nullable String requestedTokenType, @javax.annotation.Nullable String audience, @javax.annotation.Nullable String assertion, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String clientSecret, @javax.annotation.Nullable String clientAssertionType, @javax.annotation.Nullable String clientAssertion, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling token(Async)");
@@ -3343,13 +3348,13 @@ public class OAuthApi {
             throw new ApiException("Missing the required parameter 'grantType' when calling token(Async)");
         }
 
-        return tokenCall(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, assertion, clientId, clientSecret, clientAssertionType, clientAssertion, _callback);
+        return tokenCall(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, audience, assertion, clientId, clientSecret, clientAssertionType, clientAssertion, _callback);
 
     }
 
     /**
      * OAuth 2.1 token endpoint
-     * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+     * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
      * @param orgId  (required)
      * @param grantType  (required)
      * @param code  (optional)
@@ -3359,14 +3364,15 @@ public class OAuthApi {
      * @param deviceCode  (optional)
      * @param authReqId CIBA (optional)
      * @param scope  (optional)
-     * @param resource  (optional)
+     * @param resource RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
      * @param authorizationDetails RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
      * @param subjectToken Token exchange (RFC 8693) (optional)
      * @param subjectTokenType  (optional)
      * @param actorToken  (optional)
      * @param actorTokenType  (optional)
-     * @param requestedTokenType  (optional)
-     * @param assertion JWT bearer / ID-JAG grant (optional)
+     * @param requestedTokenType Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+     * @param audience Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+     * @param assertion JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
      * @param clientId Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
      * @param clientSecret client_secret_post (optional)
      * @param clientAssertionType  (optional)
@@ -3384,14 +3390,14 @@ public class OAuthApi {
         <tr><td> 429 </td><td> too_many_requests — rate limit exceeded; Retry-After names the seconds to wait. </td><td>  -  </td></tr>
      </table>
      */
-    public TokenResponse token(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String grantType, @javax.annotation.Nullable String code, @javax.annotation.Nullable URI redirectUri, @javax.annotation.Nullable String codeVerifier, @javax.annotation.Nullable String refreshToken, @javax.annotation.Nullable String deviceCode, @javax.annotation.Nullable String authReqId, @javax.annotation.Nullable String scope, @javax.annotation.Nullable URI resource, @javax.annotation.Nullable String authorizationDetails, @javax.annotation.Nullable String subjectToken, @javax.annotation.Nullable String subjectTokenType, @javax.annotation.Nullable String actorToken, @javax.annotation.Nullable String actorTokenType, @javax.annotation.Nullable String requestedTokenType, @javax.annotation.Nullable String assertion, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String clientSecret, @javax.annotation.Nullable String clientAssertionType, @javax.annotation.Nullable String clientAssertion) throws ApiException {
-        ApiResponse<TokenResponse> localVarResp = tokenWithHttpInfo(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, assertion, clientId, clientSecret, clientAssertionType, clientAssertion);
+    public TokenResponse token(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String grantType, @javax.annotation.Nullable String code, @javax.annotation.Nullable URI redirectUri, @javax.annotation.Nullable String codeVerifier, @javax.annotation.Nullable String refreshToken, @javax.annotation.Nullable String deviceCode, @javax.annotation.Nullable String authReqId, @javax.annotation.Nullable String scope, @javax.annotation.Nullable URI resource, @javax.annotation.Nullable String authorizationDetails, @javax.annotation.Nullable String subjectToken, @javax.annotation.Nullable String subjectTokenType, @javax.annotation.Nullable String actorToken, @javax.annotation.Nullable String actorTokenType, @javax.annotation.Nullable String requestedTokenType, @javax.annotation.Nullable String audience, @javax.annotation.Nullable String assertion, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String clientSecret, @javax.annotation.Nullable String clientAssertionType, @javax.annotation.Nullable String clientAssertion) throws ApiException {
+        ApiResponse<TokenResponse> localVarResp = tokenWithHttpInfo(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, audience, assertion, clientId, clientSecret, clientAssertionType, clientAssertion);
         return localVarResp.getData();
     }
 
     /**
      * OAuth 2.1 token endpoint
-     * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+     * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
      * @param orgId  (required)
      * @param grantType  (required)
      * @param code  (optional)
@@ -3401,14 +3407,15 @@ public class OAuthApi {
      * @param deviceCode  (optional)
      * @param authReqId CIBA (optional)
      * @param scope  (optional)
-     * @param resource  (optional)
+     * @param resource RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
      * @param authorizationDetails RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
      * @param subjectToken Token exchange (RFC 8693) (optional)
      * @param subjectTokenType  (optional)
      * @param actorToken  (optional)
      * @param actorTokenType  (optional)
-     * @param requestedTokenType  (optional)
-     * @param assertion JWT bearer / ID-JAG grant (optional)
+     * @param requestedTokenType Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+     * @param audience Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+     * @param assertion JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
      * @param clientId Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
      * @param clientSecret client_secret_post (optional)
      * @param clientAssertionType  (optional)
@@ -3426,15 +3433,15 @@ public class OAuthApi {
         <tr><td> 429 </td><td> too_many_requests — rate limit exceeded; Retry-After names the seconds to wait. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<TokenResponse> tokenWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String grantType, @javax.annotation.Nullable String code, @javax.annotation.Nullable URI redirectUri, @javax.annotation.Nullable String codeVerifier, @javax.annotation.Nullable String refreshToken, @javax.annotation.Nullable String deviceCode, @javax.annotation.Nullable String authReqId, @javax.annotation.Nullable String scope, @javax.annotation.Nullable URI resource, @javax.annotation.Nullable String authorizationDetails, @javax.annotation.Nullable String subjectToken, @javax.annotation.Nullable String subjectTokenType, @javax.annotation.Nullable String actorToken, @javax.annotation.Nullable String actorTokenType, @javax.annotation.Nullable String requestedTokenType, @javax.annotation.Nullable String assertion, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String clientSecret, @javax.annotation.Nullable String clientAssertionType, @javax.annotation.Nullable String clientAssertion) throws ApiException {
-        okhttp3.Call localVarCall = tokenValidateBeforeCall(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, assertion, clientId, clientSecret, clientAssertionType, clientAssertion, null);
+    public ApiResponse<TokenResponse> tokenWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String grantType, @javax.annotation.Nullable String code, @javax.annotation.Nullable URI redirectUri, @javax.annotation.Nullable String codeVerifier, @javax.annotation.Nullable String refreshToken, @javax.annotation.Nullable String deviceCode, @javax.annotation.Nullable String authReqId, @javax.annotation.Nullable String scope, @javax.annotation.Nullable URI resource, @javax.annotation.Nullable String authorizationDetails, @javax.annotation.Nullable String subjectToken, @javax.annotation.Nullable String subjectTokenType, @javax.annotation.Nullable String actorToken, @javax.annotation.Nullable String actorTokenType, @javax.annotation.Nullable String requestedTokenType, @javax.annotation.Nullable String audience, @javax.annotation.Nullable String assertion, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String clientSecret, @javax.annotation.Nullable String clientAssertionType, @javax.annotation.Nullable String clientAssertion) throws ApiException {
+        okhttp3.Call localVarCall = tokenValidateBeforeCall(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, audience, assertion, clientId, clientSecret, clientAssertionType, clientAssertion, null);
         Type localVarReturnType = new TypeToken<TokenResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * OAuth 2.1 token endpoint (asynchronously)
-     * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+     * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
      * @param orgId  (required)
      * @param grantType  (required)
      * @param code  (optional)
@@ -3444,14 +3451,15 @@ public class OAuthApi {
      * @param deviceCode  (optional)
      * @param authReqId CIBA (optional)
      * @param scope  (optional)
-     * @param resource  (optional)
+     * @param resource RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
      * @param authorizationDetails RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
      * @param subjectToken Token exchange (RFC 8693) (optional)
      * @param subjectTokenType  (optional)
      * @param actorToken  (optional)
      * @param actorTokenType  (optional)
-     * @param requestedTokenType  (optional)
-     * @param assertion JWT bearer / ID-JAG grant (optional)
+     * @param requestedTokenType Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+     * @param audience Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+     * @param assertion JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
      * @param clientId Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
      * @param clientSecret client_secret_post (optional)
      * @param clientAssertionType  (optional)
@@ -3470,9 +3478,9 @@ public class OAuthApi {
         <tr><td> 429 </td><td> too_many_requests — rate limit exceeded; Retry-After names the seconds to wait. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call tokenAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String grantType, @javax.annotation.Nullable String code, @javax.annotation.Nullable URI redirectUri, @javax.annotation.Nullable String codeVerifier, @javax.annotation.Nullable String refreshToken, @javax.annotation.Nullable String deviceCode, @javax.annotation.Nullable String authReqId, @javax.annotation.Nullable String scope, @javax.annotation.Nullable URI resource, @javax.annotation.Nullable String authorizationDetails, @javax.annotation.Nullable String subjectToken, @javax.annotation.Nullable String subjectTokenType, @javax.annotation.Nullable String actorToken, @javax.annotation.Nullable String actorTokenType, @javax.annotation.Nullable String requestedTokenType, @javax.annotation.Nullable String assertion, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String clientSecret, @javax.annotation.Nullable String clientAssertionType, @javax.annotation.Nullable String clientAssertion, final ApiCallback<TokenResponse> _callback) throws ApiException {
+    public okhttp3.Call tokenAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String grantType, @javax.annotation.Nullable String code, @javax.annotation.Nullable URI redirectUri, @javax.annotation.Nullable String codeVerifier, @javax.annotation.Nullable String refreshToken, @javax.annotation.Nullable String deviceCode, @javax.annotation.Nullable String authReqId, @javax.annotation.Nullable String scope, @javax.annotation.Nullable URI resource, @javax.annotation.Nullable String authorizationDetails, @javax.annotation.Nullable String subjectToken, @javax.annotation.Nullable String subjectTokenType, @javax.annotation.Nullable String actorToken, @javax.annotation.Nullable String actorTokenType, @javax.annotation.Nullable String requestedTokenType, @javax.annotation.Nullable String audience, @javax.annotation.Nullable String assertion, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String clientSecret, @javax.annotation.Nullable String clientAssertionType, @javax.annotation.Nullable String clientAssertion, final ApiCallback<TokenResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = tokenValidateBeforeCall(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, assertion, clientId, clientSecret, clientAssertionType, clientAssertion, _callback);
+        okhttp3.Call localVarCall = tokenValidateBeforeCall(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, audience, assertion, clientId, clientSecret, clientAssertionType, clientAssertion, _callback);
         Type localVarReturnType = new TypeToken<TokenResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

@@ -185,7 +185,7 @@ class AdminWebhooksApi
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \LumoAuth\ApiClient\Model\AdminWebhooksCreateResponse
+     * @return |\LumoAuth\ApiClient\Model\AdminWebhooksCreateResponse
      */
     public function adminWebhooksCreate($orgId, $adminWebhooksCreateRequest, string $contentType = self::contentTypes['adminWebhooksCreate'][0])
     {
@@ -204,7 +204,7 @@ class AdminWebhooksApi
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \LumoAuth\ApiClient\Model\AdminWebhooksCreateResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of |\LumoAuth\ApiClient\Model\AdminWebhooksCreateResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function adminWebhooksCreateWithHttpInfo($orgId, $adminWebhooksCreateRequest, string $contentType = self::contentTypes['adminWebhooksCreate'][0])
     {
@@ -3174,7 +3174,7 @@ class AdminWebhooksApi
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \LumoAuth\ApiClient\Model\AdminWebhooksTunnelStartResponse
+     * @return |\LumoAuth\ApiClient\Model\AdminWebhooksTunnelStartResponse
      */
     public function adminWebhooksTunnelStart($orgId, string $contentType = self::contentTypes['adminWebhooksTunnelStart'][0])
     {
@@ -3192,7 +3192,7 @@ class AdminWebhooksApi
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \LumoAuth\ApiClient\Model\AdminWebhooksTunnelStartResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of |\LumoAuth\ApiClient\Model\AdminWebhooksTunnelStartResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function adminWebhooksTunnelStartWithHttpInfo($orgId, string $contentType = self::contentTypes['adminWebhooksTunnelStart'][0])
     {

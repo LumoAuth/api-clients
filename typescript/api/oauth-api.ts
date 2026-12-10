@@ -1042,7 +1042,7 @@ export const OAuthApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+         * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
          * @summary OAuth 2.1 token endpoint
          * @param {string} orgId 
          * @param {string} grantType 
@@ -1053,14 +1053,15 @@ export const OAuthApiAxiosParamCreator = function (configuration?: Configuration
          * @param {string} [deviceCode] 
          * @param {string} [authReqId] CIBA
          * @param {string} [scope] 
-         * @param {string} [resource] 
+         * @param {string} [resource] RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.
          * @param {string} [authorizationDetails] RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details.
          * @param {string} [subjectToken] Token exchange (RFC 8693)
          * @param {string} [subjectTokenType] 
          * @param {string} [actorToken] 
          * @param {string} [actorTokenType] 
-         * @param {string} [requestedTokenType] 
-         * @param {string} [assertion] JWT bearer / ID-JAG grant
+         * @param {string} [requestedTokenType] Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.
+         * @param {string} [audience] Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.
+         * @param {string} [assertion] JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)
          * @param {string} [clientId] Required for a public client; a confidential client may authenticate with HTTP Basic instead.
          * @param {string} [clientSecret] client_secret_post
          * @param {string} [clientAssertionType] 
@@ -1068,7 +1069,7 @@ export const OAuthApiAxiosParamCreator = function (configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        token: async (orgId: string, grantType: string, code?: string, redirectUri?: string, codeVerifier?: string, refreshToken?: string, deviceCode?: string, authReqId?: string, scope?: string, resource?: string, authorizationDetails?: string, subjectToken?: string, subjectTokenType?: string, actorToken?: string, actorTokenType?: string, requestedTokenType?: string, assertion?: string, clientId?: string, clientSecret?: string, clientAssertionType?: string, clientAssertion?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        token: async (orgId: string, grantType: string, code?: string, redirectUri?: string, codeVerifier?: string, refreshToken?: string, deviceCode?: string, authReqId?: string, scope?: string, resource?: string, authorizationDetails?: string, subjectToken?: string, subjectTokenType?: string, actorToken?: string, actorTokenType?: string, requestedTokenType?: string, audience?: string, assertion?: string, clientId?: string, clientSecret?: string, clientAssertionType?: string, clientAssertion?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('token', 'orgId', orgId)
             // verify required parameter 'grantType' is not null or undefined
@@ -1150,6 +1151,10 @@ export const OAuthApiAxiosParamCreator = function (configuration?: Configuration
     
             if (requestedTokenType !== undefined) { 
                 localVarFormParams.set('requested_token_type', requestedTokenType as any);
+            }
+    
+            if (audience !== undefined) { 
+                localVarFormParams.set('audience', audience as any);
             }
     
             if (assertion !== undefined) { 
@@ -1499,7 +1504,7 @@ export const OAuthApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+         * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
          * @summary OAuth 2.1 token endpoint
          * @param {string} orgId 
          * @param {string} grantType 
@@ -1510,14 +1515,15 @@ export const OAuthApiFp = function(configuration?: Configuration) {
          * @param {string} [deviceCode] 
          * @param {string} [authReqId] CIBA
          * @param {string} [scope] 
-         * @param {string} [resource] 
+         * @param {string} [resource] RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.
          * @param {string} [authorizationDetails] RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details.
          * @param {string} [subjectToken] Token exchange (RFC 8693)
          * @param {string} [subjectTokenType] 
          * @param {string} [actorToken] 
          * @param {string} [actorTokenType] 
-         * @param {string} [requestedTokenType] 
-         * @param {string} [assertion] JWT bearer / ID-JAG grant
+         * @param {string} [requestedTokenType] Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.
+         * @param {string} [audience] Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.
+         * @param {string} [assertion] JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)
          * @param {string} [clientId] Required for a public client; a confidential client may authenticate with HTTP Basic instead.
          * @param {string} [clientSecret] client_secret_post
          * @param {string} [clientAssertionType] 
@@ -1525,8 +1531,8 @@ export const OAuthApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async token(orgId: string, grantType: string, code?: string, redirectUri?: string, codeVerifier?: string, refreshToken?: string, deviceCode?: string, authReqId?: string, scope?: string, resource?: string, authorizationDetails?: string, subjectToken?: string, subjectTokenType?: string, actorToken?: string, actorTokenType?: string, requestedTokenType?: string, assertion?: string, clientId?: string, clientSecret?: string, clientAssertionType?: string, clientAssertion?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TokenResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.token(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, assertion, clientId, clientSecret, clientAssertionType, clientAssertion, options);
+        async token(orgId: string, grantType: string, code?: string, redirectUri?: string, codeVerifier?: string, refreshToken?: string, deviceCode?: string, authReqId?: string, scope?: string, resource?: string, authorizationDetails?: string, subjectToken?: string, subjectTokenType?: string, actorToken?: string, actorTokenType?: string, requestedTokenType?: string, audience?: string, assertion?: string, clientId?: string, clientSecret?: string, clientAssertionType?: string, clientAssertion?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TokenResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.token(orgId, grantType, code, redirectUri, codeVerifier, refreshToken, deviceCode, authReqId, scope, resource, authorizationDetails, subjectToken, subjectTokenType, actorToken, actorTokenType, requestedTokenType, audience, assertion, clientId, clientSecret, clientAssertionType, clientAssertion, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['OAuthApi.token']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1732,14 +1738,14 @@ export const OAuthApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.submitOrgSelection(requestParameters.orgId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+         * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
          * @summary OAuth 2.1 token endpoint
          * @param {OAuthApiTokenRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         token(requestParameters: OAuthApiTokenRequest, options?: RawAxiosRequestConfig): AxiosPromise<TokenResponse> {
-            return localVarFp.token(requestParameters.orgId, requestParameters.grantType, requestParameters.code, requestParameters.redirectUri, requestParameters.codeVerifier, requestParameters.refreshToken, requestParameters.deviceCode, requestParameters.authReqId, requestParameters.scope, requestParameters.resource, requestParameters.authorizationDetails, requestParameters.subjectToken, requestParameters.subjectTokenType, requestParameters.actorToken, requestParameters.actorTokenType, requestParameters.requestedTokenType, requestParameters.assertion, requestParameters.clientId, requestParameters.clientSecret, requestParameters.clientAssertionType, requestParameters.clientAssertion, options).then((request) => request(axios, basePath));
+            return localVarFp.token(requestParameters.orgId, requestParameters.grantType, requestParameters.code, requestParameters.redirectUri, requestParameters.codeVerifier, requestParameters.refreshToken, requestParameters.deviceCode, requestParameters.authReqId, requestParameters.scope, requestParameters.resource, requestParameters.authorizationDetails, requestParameters.subjectToken, requestParameters.subjectTokenType, requestParameters.actorToken, requestParameters.actorTokenType, requestParameters.requestedTokenType, requestParameters.audience, requestParameters.assertion, requestParameters.clientId, requestParameters.clientSecret, requestParameters.clientAssertionType, requestParameters.clientAssertion, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -1941,7 +1947,7 @@ export interface OAuthApiInterface {
     submitOrgSelection(requestParameters: OAuthApiSubmitOrgSelectionRequest, options?: RawAxiosRequestConfig): AxiosPromise<string>;
 
     /**
-     * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+     * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
      * @summary OAuth 2.1 token endpoint
      * @param {OAuthApiTokenRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2680,7 +2686,7 @@ export interface OAuthApiTokenRequest {
     readonly scope?: string
 
     /**
-     * 
+     * RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.
      * @type {string}
      * @memberof OAuthApiToken
      */
@@ -2722,14 +2728,21 @@ export interface OAuthApiTokenRequest {
     readonly actorTokenType?: string
 
     /**
-     * 
+     * Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.
      * @type {string}
      * @memberof OAuthApiToken
      */
     readonly requestedTokenType?: string
 
     /**
-     * JWT bearer / ID-JAG grant
+     * Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.
+     * @type {string}
+     * @memberof OAuthApiToken
+     */
+    readonly audience?: string
+
+    /**
+     * JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)
      * @type {string}
      * @memberof OAuthApiToken
      */
@@ -3000,7 +3013,7 @@ export class OAuthApi extends BaseAPI implements OAuthApiInterface {
     }
 
     /**
-     * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+     * Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
      * @summary OAuth 2.1 token endpoint
      * @param {OAuthApiTokenRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -3008,7 +3021,7 @@ export class OAuthApi extends BaseAPI implements OAuthApiInterface {
      * @memberof OAuthApi
      */
     public token(requestParameters: OAuthApiTokenRequest, options?: RawAxiosRequestConfig) {
-        return OAuthApiFp(this.configuration).token(requestParameters.orgId, requestParameters.grantType, requestParameters.code, requestParameters.redirectUri, requestParameters.codeVerifier, requestParameters.refreshToken, requestParameters.deviceCode, requestParameters.authReqId, requestParameters.scope, requestParameters.resource, requestParameters.authorizationDetails, requestParameters.subjectToken, requestParameters.subjectTokenType, requestParameters.actorToken, requestParameters.actorTokenType, requestParameters.requestedTokenType, requestParameters.assertion, requestParameters.clientId, requestParameters.clientSecret, requestParameters.clientAssertionType, requestParameters.clientAssertion, options).then((request) => request(this.axios, this.basePath));
+        return OAuthApiFp(this.configuration).token(requestParameters.orgId, requestParameters.grantType, requestParameters.code, requestParameters.redirectUri, requestParameters.codeVerifier, requestParameters.refreshToken, requestParameters.deviceCode, requestParameters.authReqId, requestParameters.scope, requestParameters.resource, requestParameters.authorizationDetails, requestParameters.subjectToken, requestParameters.subjectTokenType, requestParameters.actorToken, requestParameters.actorTokenType, requestParameters.requestedTokenType, requestParameters.audience, requestParameters.assertion, requestParameters.clientId, requestParameters.clientSecret, requestParameters.clientAssertionType, requestParameters.clientAssertion, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

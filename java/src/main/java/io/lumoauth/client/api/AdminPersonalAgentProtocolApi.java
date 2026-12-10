@@ -93,6 +93,7 @@ public class AdminPersonalAgentProtocolApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The checks </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> validation_error: the domain is not one of the organization&#39;s Company domains. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> rate_limit_exceeded, with Retry-After: at most 20 checks a minute for one organization. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call adminPoppyDomainCheckCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminPoppyDomainCheckRequest adminPoppyDomainCheckRequest, final ApiCallback _callback) throws ApiException {
@@ -170,6 +171,7 @@ public class AdminPersonalAgentProtocolApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The checks </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> validation_error: the domain is not one of the organization&#39;s Company domains. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> rate_limit_exceeded, with Retry-After: at most 20 checks a minute for one organization. </td><td>  -  </td></tr>
      </table>
      */
     public AdminPoppyDomainCheckResponse adminPoppyDomainCheck(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminPoppyDomainCheckRequest adminPoppyDomainCheckRequest) throws ApiException {
@@ -190,6 +192,7 @@ public class AdminPersonalAgentProtocolApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The checks </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> validation_error: the domain is not one of the organization&#39;s Company domains. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> rate_limit_exceeded, with Retry-After: at most 20 checks a minute for one organization. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<AdminPoppyDomainCheckResponse> adminPoppyDomainCheckWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminPoppyDomainCheckRequest adminPoppyDomainCheckRequest) throws ApiException {
@@ -212,6 +215,7 @@ public class AdminPersonalAgentProtocolApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The checks </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> validation_error: the domain is not one of the organization&#39;s Company domains. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> rate_limit_exceeded, with Retry-After: at most 20 checks a minute for one organization. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call adminPoppyDomainCheckAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminPoppyDomainCheckRequest adminPoppyDomainCheckRequest, final ApiCallback<AdminPoppyDomainCheckResponse> _callback) throws ApiException {

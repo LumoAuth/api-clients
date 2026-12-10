@@ -1023,6 +1023,7 @@ public class AdminAgentsApi {
         <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Admin privileges required. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization or agent not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The agent belongs to a registered agent platform. Revoke it instead; remove the agent platform to remove its agents. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call adminAgentsDeleteCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String agentId, final ApiCallback _callback) throws ApiException {
@@ -1102,6 +1103,7 @@ public class AdminAgentsApi {
         <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Admin privileges required. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization or agent not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The agent belongs to a registered agent platform. Revoke it instead; remove the agent platform to remove its agents. </td><td>  -  </td></tr>
      </table>
      */
     public AdminAgentsDeleteResponse adminAgentsDelete(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String agentId) throws ApiException {
@@ -1124,6 +1126,7 @@ public class AdminAgentsApi {
         <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Admin privileges required. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization or agent not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The agent belongs to a registered agent platform. Revoke it instead; remove the agent platform to remove its agents. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<AdminAgentsDeleteResponse> adminAgentsDeleteWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String agentId) throws ApiException {
@@ -1148,6 +1151,7 @@ public class AdminAgentsApi {
         <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Admin privileges required. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization or agent not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The agent belongs to a registered agent platform. Revoke it instead; remove the agent platform to remove its agents. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call adminAgentsDeleteAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String agentId, final ApiCallback<AdminAgentsDeleteResponse> _callback) throws ApiException {

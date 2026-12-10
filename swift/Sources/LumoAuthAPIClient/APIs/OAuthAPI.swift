@@ -1000,14 +1000,15 @@ open class OAuthAPI {
      - parameter deviceCode: (form)  (optional)
      - parameter authReqId: (form) CIBA (optional)
      - parameter scope: (form)  (optional)
-     - parameter resource: (form)  (optional)
+     - parameter resource: (form) RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
      - parameter authorizationDetails: (form) RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
      - parameter subjectToken: (form) Token exchange (RFC 8693) (optional)
      - parameter subjectTokenType: (form)  (optional)
      - parameter actorToken: (form)  (optional)
      - parameter actorTokenType: (form)  (optional)
-     - parameter requestedTokenType: (form)  (optional)
-     - parameter assertion: (form) JWT bearer / ID-JAG grant (optional)
+     - parameter requestedTokenType: (form) Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+     - parameter audience: (form) Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+     - parameter assertion: (form) JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
      - parameter clientId: (form) Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
      - parameter clientSecret: (form) client_secret_post (optional)
      - parameter clientAssertionType: (form)  (optional)
@@ -1015,14 +1016,14 @@ open class OAuthAPI {
      - returns: TokenResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func token(orgId: String, grantType: String, code: String? = nil, redirectUri: String? = nil, codeVerifier: String? = nil, refreshToken: String? = nil, deviceCode: String? = nil, authReqId: String? = nil, scope: String? = nil, resource: String? = nil, authorizationDetails: String? = nil, subjectToken: String? = nil, subjectTokenType: String? = nil, actorToken: String? = nil, actorTokenType: String? = nil, requestedTokenType: String? = nil, assertion: String? = nil, clientId: String? = nil, clientSecret: String? = nil, clientAssertionType: String? = nil, clientAssertion: String? = nil) async throws -> TokenResponse {
-        return try await tokenWithRequestBuilder(orgId: orgId, grantType: grantType, code: code, redirectUri: redirectUri, codeVerifier: codeVerifier, refreshToken: refreshToken, deviceCode: deviceCode, authReqId: authReqId, scope: scope, resource: resource, authorizationDetails: authorizationDetails, subjectToken: subjectToken, subjectTokenType: subjectTokenType, actorToken: actorToken, actorTokenType: actorTokenType, requestedTokenType: requestedTokenType, assertion: assertion, clientId: clientId, clientSecret: clientSecret, clientAssertionType: clientAssertionType, clientAssertion: clientAssertion).execute().body
+    open class func token(orgId: String, grantType: String, code: String? = nil, redirectUri: String? = nil, codeVerifier: String? = nil, refreshToken: String? = nil, deviceCode: String? = nil, authReqId: String? = nil, scope: String? = nil, resource: String? = nil, authorizationDetails: String? = nil, subjectToken: String? = nil, subjectTokenType: String? = nil, actorToken: String? = nil, actorTokenType: String? = nil, requestedTokenType: String? = nil, audience: String? = nil, assertion: String? = nil, clientId: String? = nil, clientSecret: String? = nil, clientAssertionType: String? = nil, clientAssertion: String? = nil) async throws -> TokenResponse {
+        return try await tokenWithRequestBuilder(orgId: orgId, grantType: grantType, code: code, redirectUri: redirectUri, codeVerifier: codeVerifier, refreshToken: refreshToken, deviceCode: deviceCode, authReqId: authReqId, scope: scope, resource: resource, authorizationDetails: authorizationDetails, subjectToken: subjectToken, subjectTokenType: subjectTokenType, actorToken: actorToken, actorTokenType: actorTokenType, requestedTokenType: requestedTokenType, audience: audience, assertion: assertion, clientId: clientId, clientSecret: clientSecret, clientAssertionType: clientAssertionType, clientAssertion: clientAssertion).execute().body
     }
 
     /**
      OAuth 2.1 token endpoint
      - POST /orgs/{orgId}/api/v1/oauth/token
-     - Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+     - Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
      - BASIC:
        - type: http
        - name: ClientAuth
@@ -1036,21 +1037,22 @@ open class OAuthAPI {
      - parameter deviceCode: (form)  (optional)
      - parameter authReqId: (form) CIBA (optional)
      - parameter scope: (form)  (optional)
-     - parameter resource: (form)  (optional)
+     - parameter resource: (form) RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
      - parameter authorizationDetails: (form) RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
      - parameter subjectToken: (form) Token exchange (RFC 8693) (optional)
      - parameter subjectTokenType: (form)  (optional)
      - parameter actorToken: (form)  (optional)
      - parameter actorTokenType: (form)  (optional)
-     - parameter requestedTokenType: (form)  (optional)
-     - parameter assertion: (form) JWT bearer / ID-JAG grant (optional)
+     - parameter requestedTokenType: (form) Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+     - parameter audience: (form) Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+     - parameter assertion: (form) JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
      - parameter clientId: (form) Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
      - parameter clientSecret: (form) client_secret_post (optional)
      - parameter clientAssertionType: (form)  (optional)
      - parameter clientAssertion: (form) private_key_jwt (RFC 7523) (optional)
      - returns: RequestBuilder<TokenResponse> 
      */
-    open class func tokenWithRequestBuilder(orgId: String, grantType: String, code: String? = nil, redirectUri: String? = nil, codeVerifier: String? = nil, refreshToken: String? = nil, deviceCode: String? = nil, authReqId: String? = nil, scope: String? = nil, resource: String? = nil, authorizationDetails: String? = nil, subjectToken: String? = nil, subjectTokenType: String? = nil, actorToken: String? = nil, actorTokenType: String? = nil, requestedTokenType: String? = nil, assertion: String? = nil, clientId: String? = nil, clientSecret: String? = nil, clientAssertionType: String? = nil, clientAssertion: String? = nil) -> RequestBuilder<TokenResponse> {
+    open class func tokenWithRequestBuilder(orgId: String, grantType: String, code: String? = nil, redirectUri: String? = nil, codeVerifier: String? = nil, refreshToken: String? = nil, deviceCode: String? = nil, authReqId: String? = nil, scope: String? = nil, resource: String? = nil, authorizationDetails: String? = nil, subjectToken: String? = nil, subjectTokenType: String? = nil, actorToken: String? = nil, actorTokenType: String? = nil, requestedTokenType: String? = nil, audience: String? = nil, assertion: String? = nil, clientId: String? = nil, clientSecret: String? = nil, clientAssertionType: String? = nil, clientAssertion: String? = nil) -> RequestBuilder<TokenResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/oauth/token"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -1072,6 +1074,7 @@ open class OAuthAPI {
             "actor_token": actorToken?.encodeToJSON(),
             "actor_token_type": actorTokenType?.encodeToJSON(),
             "requested_token_type": requestedTokenType?.encodeToJSON(),
+            "audience": audience?.encodeToJSON(),
             "assertion": assertion?.encodeToJSON(),
             "client_id": clientId?.encodeToJSON(),
             "client_secret": clientSecret?.encodeToJSON(),

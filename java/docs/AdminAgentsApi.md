@@ -560,6 +560,7 @@ public class Example {
 | **401** | Authentication required. |  -  |
 | **403** | Admin privileges required. |  -  |
 | **404** | Organization or agent not found. |  -  |
+| **409** | The agent belongs to a registered agent platform. Revoke it instead; remove the agent platform to remove its agents. |  -  |
 
 <a id="adminAgentsGenerateToken"></a>
 # **adminAgentsGenerateToken**

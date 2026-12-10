@@ -1558,11 +1558,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **token**
-> TokenResponse token(org_id, grant_type, code=code, redirect_uri=redirect_uri, code_verifier=code_verifier, refresh_token=refresh_token, device_code=device_code, auth_req_id=auth_req_id, scope=scope, resource=resource, authorization_details=authorization_details, subject_token=subject_token, subject_token_type=subject_token_type, actor_token=actor_token, actor_token_type=actor_token_type, requested_token_type=requested_token_type, assertion=assertion, client_id=client_id, client_secret=client_secret, client_assertion_type=client_assertion_type, client_assertion=client_assertion)
+> TokenResponse token(org_id, grant_type, code=code, redirect_uri=redirect_uri, code_verifier=code_verifier, refresh_token=refresh_token, device_code=device_code, auth_req_id=auth_req_id, scope=scope, resource=resource, authorization_details=authorization_details, subject_token=subject_token, subject_token_type=subject_token_type, actor_token=actor_token, actor_token_type=actor_token_type, requested_token_type=requested_token_type, audience=audience, assertion=assertion, client_id=client_id, client_secret=client_secret, client_assertion_type=client_assertion_type, client_assertion=client_assertion)
 
 OAuth 2.1 token endpoint
 
-Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
 
 ### Example
 
@@ -1604,14 +1604,15 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     device_code = 'device_code_example' # str |  (optional)
     auth_req_id = 'auth_req_id_example' # str | CIBA (optional)
     scope = 'scope_example' # str |  (optional)
-    resource = 'resource_example' # str |  (optional)
+    resource = 'resource_example' # str | RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. (optional)
     authorization_details = 'authorization_details_example' # str | RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. (optional)
     subject_token = 'subject_token_example' # str | Token exchange (RFC 8693) (optional)
     subject_token_type = 'subject_token_type_example' # str |  (optional)
     actor_token = 'actor_token_example' # str |  (optional)
     actor_token_type = 'actor_token_type_example' # str |  (optional)
-    requested_token_type = 'requested_token_type_example' # str |  (optional)
-    assertion = 'assertion_example' # str | JWT bearer / ID-JAG grant (optional)
+    requested_token_type = 'requested_token_type_example' # str | Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. (optional)
+    audience = 'audience_example' # str | Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. (optional)
+    assertion = 'assertion_example' # str | JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) (optional)
     client_id = 'client_id_example' # str | Required for a public client; a confidential client may authenticate with HTTP Basic instead. (optional)
     client_secret = 'client_secret_example' # str | client_secret_post (optional)
     client_assertion_type = 'client_assertion_type_example' # str |  (optional)
@@ -1619,7 +1620,7 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
 
     try:
         # OAuth 2.1 token endpoint
-        api_response = api_instance.token(org_id, grant_type, code=code, redirect_uri=redirect_uri, code_verifier=code_verifier, refresh_token=refresh_token, device_code=device_code, auth_req_id=auth_req_id, scope=scope, resource=resource, authorization_details=authorization_details, subject_token=subject_token, subject_token_type=subject_token_type, actor_token=actor_token, actor_token_type=actor_token_type, requested_token_type=requested_token_type, assertion=assertion, client_id=client_id, client_secret=client_secret, client_assertion_type=client_assertion_type, client_assertion=client_assertion)
+        api_response = api_instance.token(org_id, grant_type, code=code, redirect_uri=redirect_uri, code_verifier=code_verifier, refresh_token=refresh_token, device_code=device_code, auth_req_id=auth_req_id, scope=scope, resource=resource, authorization_details=authorization_details, subject_token=subject_token, subject_token_type=subject_token_type, actor_token=actor_token, actor_token_type=actor_token_type, requested_token_type=requested_token_type, audience=audience, assertion=assertion, client_id=client_id, client_secret=client_secret, client_assertion_type=client_assertion_type, client_assertion=client_assertion)
         print("The response of OAuthApi->token:\n")
         pprint(api_response)
     except Exception as e:
@@ -1642,14 +1643,15 @@ Name | Type | Description  | Notes
  **device_code** | **str**|  | [optional] 
  **auth_req_id** | **str**| CIBA | [optional] 
  **scope** | **str**|  | [optional] 
- **resource** | **str**|  | [optional] 
+ **resource** | **str**| RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. | [optional] 
  **authorization_details** | **str**| RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. | [optional] 
  **subject_token** | **str**| Token exchange (RFC 8693) | [optional] 
  **subject_token_type** | **str**|  | [optional] 
  **actor_token** | **str**|  | [optional] 
  **actor_token_type** | **str**|  | [optional] 
- **requested_token_type** | **str**|  | [optional] 
- **assertion** | **str**| JWT bearer / ID-JAG grant | [optional] 
+ **requested_token_type** | **str**| Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. | [optional] 
+ **audience** | **str**| Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. | [optional] 
+ **assertion** | **str**| JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) | [optional] 
  **client_id** | **str**| Required for a public client; a confidential client may authenticate with HTTP Basic instead. | [optional] 
  **client_secret** | **str**| client_secret_post | [optional] 
  **client_assertion_type** | **str**|  | [optional] 
