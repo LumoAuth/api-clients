@@ -50,7 +50,7 @@ import io.lumoauth.client.JSON;
 /**
  * GetIssuerMetadataResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-05T02:34:27.593363599Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class GetIssuerMetadataResponse {
   public static final String SERIALIZED_NAME_AAUTH_VERSION = "aauth_version";
   @SerializedName(SERIALIZED_NAME_AAUTH_VERSION)
