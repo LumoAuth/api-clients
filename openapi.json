@@ -10804,6 +10804,1192 @@
                 }
             }
         },
+        "/orgs/{orgId}/api/v1/admin/tether/devices": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List Lumo Tether devices",
+                "description": "The computers that are enrolled in Lumo Tether, newest enrollment first.",
+                "operationId": "adminTetherDevicesList",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "default": "all",
+                            "enum": [
+                                "all",
+                                "active",
+                                "pending",
+                                "revoked"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Part of a host name, device ID, serial number, or of the name, email address or OS account of a person on the device.",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 100
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A page of devices",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherDevicesListResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "validation_error: unknown status"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Get a Lumo Tether device",
+                "description": "One computer: its state, the people on it, and the coding tools that are used there.",
+                "operationId": "adminTetherDevicesGet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "tdv_[0-9a-f]{32}"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The device",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such device"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve": {
+            "post": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Approve a Lumo Tether device",
+                "description": "Accepts a device that waits for approval. It sends its records at its next sync.",
+                "operationId": "adminTetherDevicesApprove",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "tdv_[0-9a-f]{32}"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The device",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such device"
+                    },
+                    "409": {
+                        "description": "conflict: the device does not wait for approval, or every seat is in use"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke": {
+            "post": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Revoke a Lumo Tether device",
+                "description": "Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.",
+                "operationId": "adminTetherDevicesRevoke",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "tdv_[0-9a-f]{32}"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The device",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such device"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List Lumo Tether enrollment tokens",
+                "description": "The enrollment tokens, newest first. The token itself is never returned here, only its first characters.",
+                "operationId": "adminTetherTokensList",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A page of tokens",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherDevicesListResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Create a Lumo Tether enrollment token",
+                "description": "A computer enrolls with the token without anyone signing in. The answer holds the token; it cannot be read again.",
+                "operationId": "adminTetherTokensCreate",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminTetherTokensCreateRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "The token. `token` is returned only here.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "validation_error"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke": {
+            "post": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Revoke a Lumo Tether enrollment token",
+                "description": "No more computers can enroll with the token. Computers that it enrolled stay enrolled.",
+                "operationId": "adminTetherTokensRevoke",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The token, without its value",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such token"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/policy": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Get the Lumo Tether collection policy",
+                "description": "What Lumo Tether records on developers' computers. The rules have their own endpoint; both share one version number.",
+                "operationId": "adminTetherPolicyGet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The policy",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Update the Lumo Tether collection policy",
+                "description": "Send the settings that change; a setting that is not sent keeps its value. Devices apply the new version at their next sync. Tell your developers before you record what they type: in some countries the law or a works council requires it.",
+                "operationId": "adminTetherPolicyUpdate",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminTetherPolicyUpdateRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The stored policy",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "conflict: the stored version is another one; `details.version` names it"
+                    },
+                    "422": {
+                        "description": "validation_error: the message names the setting"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/rules": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Get the Lumo Tether rules",
+                "description": "The rules that devices apply before a coding agent runs a tool, in order: the first enabled rule that matches decides.",
+                "operationId": "adminTetherRulesGet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The rules",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Replace the Lumo Tether rules",
+                "description": "Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.",
+                "operationId": "adminTetherRulesReplace",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminTetherRulesReplaceRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The stored rules",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "conflict: the stored version is another one; `details.version` names it"
+                    },
+                    "422": {
+                        "description": "validation_error: the message names the rule and the setting"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/settings": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Get the Lumo Tether settings",
+                "description": "Whether a new device waits for approval, and how long records are kept.",
+                "operationId": "adminTetherSettingsGet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The settings",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherSettingsGetResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Update the Lumo Tether settings",
+                "description": "A setting that is not sent keeps its value. A shorter retention period deletes older records the next night; they cannot be restored. Switching approval off does not approve the devices that already wait.",
+                "operationId": "adminTetherSettingsUpdate",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminTetherSettingsUpdateRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The stored settings",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "validation_error"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/sessions": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List coding agent sessions",
+                "description": "The sessions of coding agents, latest activity first. Times are UTC. Records older than the organization's retention period are never returned.",
+                "operationId": "adminTetherSessionsList",
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "query",
+                        "description": "Part of a name, an email address or an OS account.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "computer",
+                        "in": "query",
+                        "description": "Part of a host name, or a device ID.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "repo",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "example": "github.com/acme/app"
+                        }
+                    },
+                    {
+                        "name": "tool",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "claude-code",
+                                "codex",
+                                "copilot",
+                                "cursor",
+                                "windsurf",
+                                "devin",
+                                "kiro"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "description": "First day.",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "description": "Last day, included.",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A page of sessions",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherDevicesListResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "validation_error: an unknown filter value or an unreadable date"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Get a coding agent session",
+                "operationId": "adminTetherSessionsGet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,17}"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The session",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such session, or it is older than the retention period"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List the events of a session",
+                "description": "What happened in a session, oldest first, 100 events at a time, without content. `has_content` says that content was recorded.",
+                "operationId": "adminTetherSessionsEvents",
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "description": "`next_cursor` of the previous answer.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,17}"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Events",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherSessionsEventsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such session"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List the events of a session with their content",
+                "description": "Like the events of a session, with the recorded prompts, commands, inputs and outputs. Needs the permission `tether.view-content` and the scope `admin:tether-content:read`. Each request is written to the audit log.",
+                "operationId": "adminTetherSessionsEventsContent",
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "description": "`next_cursor` of the previous answer.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,17}"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Events",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherSessionsEventsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such session"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/events": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List coding agent events",
+                "description": "Prompts, commands, file changes and tool calls of every device, newest first, without content. Without `from`, the last 30 days. Times are UTC. Records older than the organization's retention period are never returned.",
+                "operationId": "adminTetherEventsList",
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "computer",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "repo",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "tool",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "claude-code",
+                                "codex",
+                                "copilot",
+                                "cursor",
+                                "windsurf",
+                                "devin",
+                                "kiro"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "session.start",
+                                "session.end",
+                                "prompt.submit",
+                                "tool.pre",
+                                "tool.post",
+                                "subagent.stop",
+                                "turn.stop",
+                                "notice",
+                                "model.usage"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "category",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "sessions",
+                                "prompts",
+                                "shell",
+                                "shell_output",
+                                "file_reads",
+                                "file_edits",
+                                "mcp",
+                                "web",
+                                "skills",
+                                "subagents",
+                                "model",
+                                "other"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "risk",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "read",
+                                "write",
+                                "execute",
+                                "external",
+                                "destructive",
+                                "admin"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "outcome",
+                        "in": "query",
+                        "description": "`blocked`: a rule stopped the action.",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "succeeded",
+                                "failed",
+                                "denied",
+                                "blocked"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "description": "`next_cursor` of the previous answer.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Events",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherSessionsEventsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "validation_error: an unknown filter value, an unreadable date or cursor"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/events-with-content": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List coding agent events with their content",
+                "description": "Like the list of events, with the recorded prompts, commands, inputs and outputs, and with the same filters. Needs the permission `tether.view-content` and the scope `admin:tether-content:read`. Each request is written to the audit log.",
+                "operationId": "adminTetherEventsListContent",
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "computer",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "repo",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "tool",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "claude-code",
+                                "codex",
+                                "copilot",
+                                "cursor",
+                                "windsurf",
+                                "devin",
+                                "kiro"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "session.start",
+                                "session.end",
+                                "prompt.submit",
+                                "tool.pre",
+                                "tool.post",
+                                "subagent.stop",
+                                "turn.stop",
+                                "notice",
+                                "model.usage"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "category",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "sessions",
+                                "prompts",
+                                "shell",
+                                "shell_output",
+                                "file_reads",
+                                "file_edits",
+                                "mcp",
+                                "web",
+                                "skills",
+                                "subagents",
+                                "model",
+                                "other"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "risk",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "read",
+                                "write",
+                                "execute",
+                                "external",
+                                "destructive",
+                                "admin"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "outcome",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "succeeded",
+                                "failed",
+                                "denied",
+                                "blocked"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Events",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherSessionsEventsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "validation_error"
+                    }
+                }
+            }
+        },
         "/orgs/{orgId}/api/v1/admin/users": {
             "get": {
                 "tags": [
@@ -25997,6 +27183,277 @@
                 },
                 "type": "object"
             },
+            "AdminTetherDevicesListResponse": {
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "pagination": {
+                        "type": "object",
+                        "additionalProperties": true
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherTokensCreateRequest": {
+                "required": [
+                    "name"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "Jamf",
+                        "maxLength": 100
+                    },
+                    "expires_in_days": {
+                        "type": "integer",
+                        "default": 30,
+                        "maximum": 365,
+                        "minimum": 1
+                    },
+                    "max_uses": {
+                        "description": "How many computers can enroll with it. null: no limit.",
+                        "type": "integer",
+                        "nullable": true,
+                        "minimum": 1
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherPolicyUpdateRequestLimits": {
+                "properties": {
+                    "field_bytes": {
+                        "type": "integer"
+                    },
+                    "prompt_bytes": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherPolicyUpdateRequestRedactionPatternsItem": {
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "regex": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherPolicyUpdateRequestRedaction": {
+                "properties": {
+                    "builtin": {
+                        "type": "boolean"
+                    },
+                    "patterns": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AdminTetherPolicyUpdateRequestRedactionPatternsItem"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherPolicyUpdateRequestPaths": {
+                "properties": {
+                    "hash": {
+                        "type": "boolean"
+                    },
+                    "exclude_content": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherPolicyUpdateRequestNotice": {
+                "properties": {
+                    "enabled": {
+                        "description": "Tell the developer that the coding tool is recorded.",
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherPolicyUpdateRequest": {
+                "properties": {
+                    "version": {
+                        "description": "The version the change was made from. When the stored version is another one, nothing is changed and the answer is 409. Without it there is no such check.",
+                        "type": "integer"
+                    },
+                    "categories": {
+                        "description": "Category => level. Categories: sessions, prompts, shell, shell_output, file_reads, file_edits, mcp, web, skills, subagents, model, other.",
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string",
+                            "enum": [
+                                "off",
+                                "metadata",
+                                "content"
+                            ]
+                        }
+                    },
+                    "limits": {
+                        "$ref": "#/components/schemas/AdminTetherPolicyUpdateRequestLimits"
+                    },
+                    "redaction": {
+                        "$ref": "#/components/schemas/AdminTetherPolicyUpdateRequestRedaction"
+                    },
+                    "paths": {
+                        "$ref": "#/components/schemas/AdminTetherPolicyUpdateRequestPaths"
+                    },
+                    "tools": {
+                        "description": "Coding tool => recorded or not.",
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "boolean"
+                        }
+                    },
+                    "notice": {
+                        "$ref": "#/components/schemas/AdminTetherPolicyUpdateRequestNotice"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherRulesReplaceRequestListItem": {
+                "required": [
+                    "name",
+                    "effect",
+                    "match"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": "tr_0123456789abcdef"
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 80
+                    },
+                    "effect": {
+                        "type": "string",
+                        "enum": [
+                            "allow",
+                            "deny"
+                        ]
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "default": true
+                    },
+                    "match": {
+                        "description": "tools, capabilities, risks, commands, paths, mcp_servers, repos: lists of text. Every list that is sent must match.",
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "message": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherRulesReplaceRequest": {
+                "required": [
+                    "list"
+                ],
+                "properties": {
+                    "version": {
+                        "description": "The version the change was made from. When the stored version is another one, nothing is changed and the answer is 409. Without it there is no such check.",
+                        "type": "integer"
+                    },
+                    "fail": {
+                        "description": "What a device does when it cannot read its rules. Not sent: no change.",
+                        "type": "string",
+                        "enum": [
+                            "open",
+                            "closed"
+                        ]
+                    },
+                    "message": {
+                        "description": "What the coding agent is told when a rule blocks it. Not sent: no change.",
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "list": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AdminTetherRulesReplaceRequestListItem"
+                        },
+                        "maxItems": 200
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherSettingsGetResponseData": {
+                "properties": {
+                    "require_device_approval": {
+                        "type": "boolean"
+                    },
+                    "retention_days": {
+                        "description": "The organization's own period. null: as long as the plan keeps records.",
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "effective_retention_days": {
+                        "description": "The period in force: the shorter of the own period and the plan's. null: no limit.",
+                        "type": "integer",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherSettingsGetResponse": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/AdminTetherSettingsGetResponseData"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherSettingsUpdateRequest": {
+                "properties": {
+                    "require_device_approval": {
+                        "type": "boolean"
+                    },
+                    "retention_days": {
+                        "type": "integer",
+                        "nullable": true,
+                        "maximum": 3650,
+                        "minimum": 1
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherSessionsEventsResponse": {
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "next_cursor": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
             "ListUsersResponse": {
                 "properties": {
                     "data": {
@@ -31485,6 +32942,10 @@
         {
             "name": "Admin: Personal Agent Protocol",
             "description": "Settings, generated documents, domain checks, Sessions and feedback reports of Personal Agent Protocol."
+        },
+        {
+            "name": "Admin: Lumo Tether",
+            "description": "Coding agents on developer computers: devices, enrollment tokens, collection policy, rules, settings, sessions and events."
         }
     ]
 }

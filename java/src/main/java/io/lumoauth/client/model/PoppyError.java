@@ -48,7 +48,7 @@ import io.lumoauth.client.JSON;
 /**
  * An error with a JSON body, as Personal Agent Protocol defines it (invalid_session, session_ended, version_unsupported, invalid_request).
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T03:23:33.636692492Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T23:20:33.041553826Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class PoppyError {
   public static final String SERIALIZED_NAME_ERROR = "error";
   @SerializedName(SERIALIZED_NAME_ERROR)

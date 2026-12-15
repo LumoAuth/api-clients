@@ -175,6 +175,25 @@ Class | Method | HTTP request | Description
 *AdminIdentityProvidersAPI* | [**AdminSocialProvidersTypes**](docs/AdminIdentityProvidersAPI.md#adminsocialproviderstypes) | **Get** /orgs/{orgId}/api/v1/admin/social-providers/types | List the available social login provider types
 *AdminIdentityProvidersAPI* | [**PatchAdminSocialProvidersUpdate**](docs/AdminIdentityProvidersAPI.md#patchadminsocialprovidersupdate) | **Patch** /orgs/{orgId}/api/v1/admin/social-providers/{providerId} | Update a social login provider
 *AdminIdentityProvidersAPI* | [**PutAdminSocialProvidersUpdate**](docs/AdminIdentityProvidersAPI.md#putadminsocialprovidersupdate) | **Put** /orgs/{orgId}/api/v1/admin/social-providers/{providerId} | Create or replace a social login provider
+*AdminLumoTetherAPI* | [**AdminTetherDevicesApprove**](docs/AdminLumoTetherAPI.md#admintetherdevicesapprove) | **Post** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve | Approve a Lumo Tether device
+*AdminLumoTetherAPI* | [**AdminTetherDevicesGet**](docs/AdminLumoTetherAPI.md#admintetherdevicesget) | **Get** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId} | Get a Lumo Tether device
+*AdminLumoTetherAPI* | [**AdminTetherDevicesList**](docs/AdminLumoTetherAPI.md#admintetherdeviceslist) | **Get** /orgs/{orgId}/api/v1/admin/tether/devices | List Lumo Tether devices
+*AdminLumoTetherAPI* | [**AdminTetherDevicesRevoke**](docs/AdminLumoTetherAPI.md#admintetherdevicesrevoke) | **Post** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke | Revoke a Lumo Tether device
+*AdminLumoTetherAPI* | [**AdminTetherEventsList**](docs/AdminLumoTetherAPI.md#admintethereventslist) | **Get** /orgs/{orgId}/api/v1/admin/tether/events | List coding agent events
+*AdminLumoTetherAPI* | [**AdminTetherEventsListContent**](docs/AdminLumoTetherAPI.md#admintethereventslistcontent) | **Get** /orgs/{orgId}/api/v1/admin/tether/events-with-content | List coding agent events with their content
+*AdminLumoTetherAPI* | [**AdminTetherPolicyGet**](docs/AdminLumoTetherAPI.md#admintetherpolicyget) | **Get** /orgs/{orgId}/api/v1/admin/tether/policy | Get the Lumo Tether collection policy
+*AdminLumoTetherAPI* | [**AdminTetherPolicyUpdate**](docs/AdminLumoTetherAPI.md#admintetherpolicyupdate) | **Put** /orgs/{orgId}/api/v1/admin/tether/policy | Update the Lumo Tether collection policy
+*AdminLumoTetherAPI* | [**AdminTetherRulesGet**](docs/AdminLumoTetherAPI.md#admintetherrulesget) | **Get** /orgs/{orgId}/api/v1/admin/tether/rules | Get the Lumo Tether rules
+*AdminLumoTetherAPI* | [**AdminTetherRulesReplace**](docs/AdminLumoTetherAPI.md#admintetherrulesreplace) | **Put** /orgs/{orgId}/api/v1/admin/tether/rules | Replace the Lumo Tether rules
+*AdminLumoTetherAPI* | [**AdminTetherSessionsEvents**](docs/AdminLumoTetherAPI.md#admintethersessionsevents) | **Get** /orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events | List the events of a session
+*AdminLumoTetherAPI* | [**AdminTetherSessionsEventsContent**](docs/AdminLumoTetherAPI.md#admintethersessionseventscontent) | **Get** /orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content | List the events of a session with their content
+*AdminLumoTetherAPI* | [**AdminTetherSessionsGet**](docs/AdminLumoTetherAPI.md#admintethersessionsget) | **Get** /orgs/{orgId}/api/v1/admin/tether/sessions/{id} | Get a coding agent session
+*AdminLumoTetherAPI* | [**AdminTetherSessionsList**](docs/AdminLumoTetherAPI.md#admintethersessionslist) | **Get** /orgs/{orgId}/api/v1/admin/tether/sessions | List coding agent sessions
+*AdminLumoTetherAPI* | [**AdminTetherSettingsGet**](docs/AdminLumoTetherAPI.md#admintethersettingsget) | **Get** /orgs/{orgId}/api/v1/admin/tether/settings | Get the Lumo Tether settings
+*AdminLumoTetherAPI* | [**AdminTetherSettingsUpdate**](docs/AdminLumoTetherAPI.md#admintethersettingsupdate) | **Patch** /orgs/{orgId}/api/v1/admin/tether/settings | Update the Lumo Tether settings
+*AdminLumoTetherAPI* | [**AdminTetherTokensCreate**](docs/AdminLumoTetherAPI.md#admintethertokenscreate) | **Post** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | Create a Lumo Tether enrollment token
+*AdminLumoTetherAPI* | [**AdminTetherTokensList**](docs/AdminLumoTetherAPI.md#admintethertokenslist) | **Get** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens
+*AdminLumoTetherAPI* | [**AdminTetherTokensRevoke**](docs/AdminLumoTetherAPI.md#admintethertokensrevoke) | **Post** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token
 *AdminMcpAPI* | [**AdminMcpServersCreate**](docs/AdminMcpAPI.md#adminmcpserverscreate) | **Post** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server
 *AdminMcpAPI* | [**AdminMcpServersDelete**](docs/AdminMcpAPI.md#adminmcpserversdelete) | **Delete** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Delete an MCP server
 *AdminMcpAPI* | [**AdminMcpServersGet**](docs/AdminMcpAPI.md#adminmcpserversget) | **Get** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Get an MCP server
@@ -663,6 +682,20 @@ Class | Method | HTTP request | Description
  - [AdminSocialProvidersGetResponse](docs/AdminSocialProvidersGetResponse.md)
  - [AdminSocialProvidersListResponse](docs/AdminSocialProvidersListResponse.md)
  - [AdminTenantGetResponse](docs/AdminTenantGetResponse.md)
+ - [AdminTetherDevicesListResponse](docs/AdminTetherDevicesListResponse.md)
+ - [AdminTetherPolicyUpdateRequest](docs/AdminTetherPolicyUpdateRequest.md)
+ - [AdminTetherPolicyUpdateRequestLimits](docs/AdminTetherPolicyUpdateRequestLimits.md)
+ - [AdminTetherPolicyUpdateRequestNotice](docs/AdminTetherPolicyUpdateRequestNotice.md)
+ - [AdminTetherPolicyUpdateRequestPaths](docs/AdminTetherPolicyUpdateRequestPaths.md)
+ - [AdminTetherPolicyUpdateRequestRedaction](docs/AdminTetherPolicyUpdateRequestRedaction.md)
+ - [AdminTetherPolicyUpdateRequestRedactionPatternsItem](docs/AdminTetherPolicyUpdateRequestRedactionPatternsItem.md)
+ - [AdminTetherRulesReplaceRequest](docs/AdminTetherRulesReplaceRequest.md)
+ - [AdminTetherRulesReplaceRequestListItem](docs/AdminTetherRulesReplaceRequestListItem.md)
+ - [AdminTetherSessionsEventsResponse](docs/AdminTetherSessionsEventsResponse.md)
+ - [AdminTetherSettingsGetResponse](docs/AdminTetherSettingsGetResponse.md)
+ - [AdminTetherSettingsGetResponseData](docs/AdminTetherSettingsGetResponseData.md)
+ - [AdminTetherSettingsUpdateRequest](docs/AdminTetherSettingsUpdateRequest.md)
+ - [AdminTetherTokensCreateRequest](docs/AdminTetherTokensCreateRequest.md)
  - [AdminTokensListResponse](docs/AdminTokensListResponse.md)
  - [AdminTokensRevokeResponse](docs/AdminTokensRevokeResponse.md)
  - [AdminUserSessionsListResponse](docs/AdminUserSessionsListResponse.md)

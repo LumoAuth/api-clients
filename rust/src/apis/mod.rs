@@ -118,6 +118,7 @@ pub mod admin_audit_logs_api;
 pub mod admin_email_api;
 pub mod admin_groups_api;
 pub mod admin_identity_providers_api;
+pub mod admin_lumo_tether_api;
 pub mod admin_mcp_api;
 pub mod admin_mfa_api;
 pub mod admin_o_auth_clients_api;

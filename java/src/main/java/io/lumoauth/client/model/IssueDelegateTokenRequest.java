@@ -49,7 +49,7 @@ import io.lumoauth.client.JSON;
 /**
  * IssueDelegateTokenRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T03:23:33.636692492Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T23:20:33.041553826Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class IssueDelegateTokenRequest {
   public static final String SERIALIZED_NAME_DELEGATE_SUB = "delegate_sub";
   @SerializedName(SERIALIZED_NAME_DELEGATE_SUB)

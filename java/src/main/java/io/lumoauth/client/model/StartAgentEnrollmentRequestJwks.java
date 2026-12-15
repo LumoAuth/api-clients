@@ -51,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * The agent&#39;s public key: exactly one (private members are refused). A key without \&quot;kid\&quot; gets its RFC 7638 thumbprint as kid.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T03:23:33.636692492Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T23:20:33.041553826Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class StartAgentEnrollmentRequestJwks {
   public static final String SERIALIZED_NAME_KEYS = "keys";
   @SerializedName(SERIALIZED_NAME_KEYS)

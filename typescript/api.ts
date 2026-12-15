@@ -21,6 +21,7 @@ export * from './api/admin-audit-logs-api';
 export * from './api/admin-email-api';
 export * from './api/admin-groups-api';
 export * from './api/admin-identity-providers-api';
+export * from './api/admin-lumo-tether-api';
 export * from './api/admin-mcp-api';
 export * from './api/admin-mfa-api';
 export * from './api/admin-oauth-clients-api';

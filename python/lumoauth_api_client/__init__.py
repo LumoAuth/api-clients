@@ -26,6 +26,7 @@ __all__ = [
     "AdminEmailApi",
     "AdminGroupsApi",
     "AdminIdentityProvidersApi",
+    "AdminLumoTetherApi",
     "AdminMcpApi",
     "AdminMfaApi",
     "AdminOAuthClientsApi",
@@ -259,6 +260,20 @@ __all__ = [
     "AdminSocialProvidersGetResponse",
     "AdminSocialProvidersListResponse",
     "AdminTenantGetResponse",
+    "AdminTetherDevicesListResponse",
+    "AdminTetherPolicyUpdateRequest",
+    "AdminTetherPolicyUpdateRequestLimits",
+    "AdminTetherPolicyUpdateRequestNotice",
+    "AdminTetherPolicyUpdateRequestPaths",
+    "AdminTetherPolicyUpdateRequestRedaction",
+    "AdminTetherPolicyUpdateRequestRedactionPatternsItem",
+    "AdminTetherRulesReplaceRequest",
+    "AdminTetherRulesReplaceRequestListItem",
+    "AdminTetherSessionsEventsResponse",
+    "AdminTetherSettingsGetResponse",
+    "AdminTetherSettingsGetResponseData",
+    "AdminTetherSettingsUpdateRequest",
+    "AdminTetherTokensCreateRequest",
     "AdminTokensListResponse",
     "AdminTokensRevokeResponse",
     "AdminUserSessionsListResponse",
@@ -621,6 +636,7 @@ from lumoauth_api_client.api.admin_audit_logs_api import AdminAuditLogsApi as Ad
 from lumoauth_api_client.api.admin_email_api import AdminEmailApi as AdminEmailApi
 from lumoauth_api_client.api.admin_groups_api import AdminGroupsApi as AdminGroupsApi
 from lumoauth_api_client.api.admin_identity_providers_api import AdminIdentityProvidersApi as AdminIdentityProvidersApi
+from lumoauth_api_client.api.admin_lumo_tether_api import AdminLumoTetherApi as AdminLumoTetherApi
 from lumoauth_api_client.api.admin_mcp_api import AdminMcpApi as AdminMcpApi
 from lumoauth_api_client.api.admin_mfa_api import AdminMfaApi as AdminMfaApi
 from lumoauth_api_client.api.admin_o_auth_clients_api import AdminOAuthClientsApi as AdminOAuthClientsApi
@@ -858,6 +874,20 @@ from lumoauth_api_client.models.admin_social_providers_create_response import Ad
 from lumoauth_api_client.models.admin_social_providers_get_response import AdminSocialProvidersGetResponse as AdminSocialProvidersGetResponse
 from lumoauth_api_client.models.admin_social_providers_list_response import AdminSocialProvidersListResponse as AdminSocialProvidersListResponse
 from lumoauth_api_client.models.admin_tenant_get_response import AdminTenantGetResponse as AdminTenantGetResponse
+from lumoauth_api_client.models.admin_tether_devices_list_response import AdminTetherDevicesListResponse as AdminTetherDevicesListResponse
+from lumoauth_api_client.models.admin_tether_policy_update_request import AdminTetherPolicyUpdateRequest as AdminTetherPolicyUpdateRequest
+from lumoauth_api_client.models.admin_tether_policy_update_request_limits import AdminTetherPolicyUpdateRequestLimits as AdminTetherPolicyUpdateRequestLimits
+from lumoauth_api_client.models.admin_tether_policy_update_request_notice import AdminTetherPolicyUpdateRequestNotice as AdminTetherPolicyUpdateRequestNotice
+from lumoauth_api_client.models.admin_tether_policy_update_request_paths import AdminTetherPolicyUpdateRequestPaths as AdminTetherPolicyUpdateRequestPaths
+from lumoauth_api_client.models.admin_tether_policy_update_request_redaction import AdminTetherPolicyUpdateRequestRedaction as AdminTetherPolicyUpdateRequestRedaction
+from lumoauth_api_client.models.admin_tether_policy_update_request_redaction_patterns_item import AdminTetherPolicyUpdateRequestRedactionPatternsItem as AdminTetherPolicyUpdateRequestRedactionPatternsItem
+from lumoauth_api_client.models.admin_tether_rules_replace_request import AdminTetherRulesReplaceRequest as AdminTetherRulesReplaceRequest
+from lumoauth_api_client.models.admin_tether_rules_replace_request_list_item import AdminTetherRulesReplaceRequestListItem as AdminTetherRulesReplaceRequestListItem
+from lumoauth_api_client.models.admin_tether_sessions_events_response import AdminTetherSessionsEventsResponse as AdminTetherSessionsEventsResponse
+from lumoauth_api_client.models.admin_tether_settings_get_response import AdminTetherSettingsGetResponse as AdminTetherSettingsGetResponse
+from lumoauth_api_client.models.admin_tether_settings_get_response_data import AdminTetherSettingsGetResponseData as AdminTetherSettingsGetResponseData
+from lumoauth_api_client.models.admin_tether_settings_update_request import AdminTetherSettingsUpdateRequest as AdminTetherSettingsUpdateRequest
+from lumoauth_api_client.models.admin_tether_tokens_create_request import AdminTetherTokensCreateRequest as AdminTetherTokensCreateRequest
 from lumoauth_api_client.models.admin_tokens_list_response import AdminTokensListResponse as AdminTokensListResponse
 from lumoauth_api_client.models.admin_tokens_revoke_response import AdminTokensRevokeResponse as AdminTokensRevokeResponse
 from lumoauth_api_client.models.admin_user_sessions_list_response import AdminUserSessionsListResponse as AdminUserSessionsListResponse
