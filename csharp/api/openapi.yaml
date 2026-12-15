@@ -98,6 +98,9 @@ tags:
 - description: "Settings, generated documents, domain checks, Sessions and feedback\
     \ reports of Personal Agent Protocol."
   name: "Admin: Personal Agent Protocol"
+- description: "Coding agents on developer computers: devices, enrollment tokens,\
+    \ collection policy, rules, settings, sessions and events."
+  name: "Admin: Lumo Tether"
 paths:
   /orgs/{orgId}/api/v1/aauth/agent/token:
     post:
@@ -8489,6 +8492,1006 @@ paths:
       tags:
       - Ssf
       x-symfony-route: ssf_stream_verify
+  /orgs/{orgId}/api/v1/admin/tether/devices:
+    get:
+      description: "The computers that are enrolled in Lumo Tether, newest enrollment\
+        \ first."
+      operationId: adminTetherDevicesList
+      parameters:
+      - explode: true
+        in: query
+        name: status
+        required: false
+        schema:
+          default: all
+          enum:
+          - all
+          - active
+          - pending
+          - revoked
+          type: string
+        style: form
+      - description: "Part of a host name, device ID, serial number, or of the name,\
+          \ email address or OS account of a person on the device."
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          maxLength: 100
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherDevicesListResponse"
+          description: A page of devices
+        "422":
+          description: "validation_error: unknown status"
+      summary: List Lumo Tether devices
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_devices_list
+  /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}:
+    get:
+      description: "One computer: its state, the people on it, and the coding tools\
+        \ that are used there."
+      operationId: adminTetherDevicesGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: deviceId
+        required: true
+        schema:
+          pattern: "tdv_[0-9a-f]{32}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The device
+        "404":
+          description: No such device
+      summary: Get a Lumo Tether device
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_devices_get
+  /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve:
+    post:
+      description: Accepts a device that waits for approval. It sends its records
+        at its next sync.
+      operationId: adminTetherDevicesApprove
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: deviceId
+        required: true
+        schema:
+          pattern: "tdv_[0-9a-f]{32}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The device
+        "404":
+          description: No such device
+        "409":
+          description: "conflict: the device does not wait for approval, or every\
+            \ seat is in use"
+      summary: Approve a Lumo Tether device
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_devices_approve
+  /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke:
+    post:
+      description: Refuses every later request of the device and frees its seat. Its
+        records stay. A device that is already revoked stays as it is.
+      operationId: adminTetherDevicesRevoke
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: deviceId
+        required: true
+        schema:
+          pattern: "tdv_[0-9a-f]{32}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The device
+        "404":
+          description: No such device
+      summary: Revoke a Lumo Tether device
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_devices_revoke
+  /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens:
+    get:
+      description: "The enrollment tokens, newest first. The token itself is never\
+        \ returned here, only its first characters."
+      operationId: adminTetherTokensList
+      parameters:
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherDevicesListResponse"
+          description: A page of tokens
+      summary: List Lumo Tether enrollment tokens
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_tokens_list
+    post:
+      description: A computer enrolls with the token without anyone signing in. The
+        answer holds the token; it cannot be read again.
+      operationId: adminTetherTokensCreate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminTetherTokensCreateRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The token. `token` is returned only here.
+        "422":
+          description: validation_error
+      summary: Create a Lumo Tether enrollment token
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_tokens_create
+  /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke:
+    post:
+      description: No more computers can enroll with the token. Computers that it
+        enrolled stay enrolled.
+      operationId: adminTetherTokensRevoke
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\\
+            d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\\
+            d|214748364[0-7]"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: "The token, without its value"
+        "404":
+          description: No such token
+      summary: Revoke a Lumo Tether enrollment token
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_tokens_revoke
+  /orgs/{orgId}/api/v1/admin/tether/policy:
+    get:
+      description: What Lumo Tether records on developers' computers. The rules have
+        their own endpoint; both share one version number.
+      operationId: adminTetherPolicyGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The policy
+      summary: Get the Lumo Tether collection policy
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_policy_get
+    put:
+      description: "Send the settings that change; a setting that is not sent keeps\
+        \ its value. Devices apply the new version at their next sync. Tell your developers\
+        \ before you record what they type: in some countries the law or a works council\
+        \ requires it."
+      operationId: adminTetherPolicyUpdate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminTetherPolicyUpdateRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The stored policy
+        "409":
+          description: "conflict: the stored version is another one; `details.version`\
+            \ names it"
+        "422":
+          description: "validation_error: the message names the setting"
+      summary: Update the Lumo Tether collection policy
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_policy_update
+  /orgs/{orgId}/api/v1/admin/tether/rules:
+    get:
+      description: "The rules that devices apply before a coding agent runs a tool,\
+        \ in order: the first enabled rule that matches decides."
+      operationId: adminTetherRulesGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The rules
+      summary: Get the Lumo Tether rules
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_rules_get
+    put:
+      description: Replaces the whole rule set. A rule that is not in `list` is deleted.
+        Keep the `id` of a rule to keep its history; a rule without one gets a new
+        ID. Devices apply the new version at their next sync.
+      operationId: adminTetherRulesReplace
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminTetherRulesReplaceRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The stored rules
+        "409":
+          description: "conflict: the stored version is another one; `details.version`\
+            \ names it"
+        "422":
+          description: "validation_error: the message names the rule and the setting"
+      summary: Replace the Lumo Tether rules
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_rules_replace
+  /orgs/{orgId}/api/v1/admin/tether/settings:
+    get:
+      description: "Whether a new device waits for approval, and how long records\
+        \ are kept."
+      operationId: adminTetherSettingsGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherSettingsGetResponse"
+          description: The settings
+      summary: Get the Lumo Tether settings
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_settings_get
+    patch:
+      description: A setting that is not sent keeps its value. A shorter retention
+        period deletes older records the next night; they cannot be restored. Switching
+        approval off does not approve the devices that already wait.
+      operationId: adminTetherSettingsUpdate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminTetherSettingsUpdateRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The stored settings
+        "422":
+          description: validation_error
+      summary: Update the Lumo Tether settings
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_settings_update
+  /orgs/{orgId}/api/v1/admin/tether/sessions:
+    get:
+      description: "The sessions of coding agents, latest activity first. Times are\
+        \ UTC. Records older than the organization's retention period are never returned."
+      operationId: adminTetherSessionsList
+      parameters:
+      - description: "Part of a name, an email address or an OS account."
+        explode: true
+        in: query
+        name: person
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Part of a host name, or a device ID."
+        explode: true
+        in: query
+        name: computer
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: repo
+        required: false
+        schema:
+          example: github.com/acme/app
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: tool
+        required: false
+        schema:
+          enum:
+          - claude-code
+          - codex
+          - copilot
+          - cursor
+          - windsurf
+          - devin
+          - kiro
+          type: string
+        style: form
+      - description: First day.
+        explode: true
+        in: query
+        name: from
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "Last day, included."
+        explode: true
+        in: query
+        name: to
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherDevicesListResponse"
+          description: A page of sessions
+        "422":
+          description: "validation_error: an unknown filter value or an unreadable\
+            \ date"
+      summary: List coding agent sessions
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_sessions_list
+  /orgs/{orgId}/api/v1/admin/tether/sessions/{id}:
+    get:
+      operationId: adminTetherSessionsGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,17}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The session
+        "404":
+          description: "No such session, or it is older than the retention period"
+      summary: Get a coding agent session
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_sessions_get
+  /orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events:
+    get:
+      description: "What happened in a session, oldest first, 100 events at a time,\
+        \ without content. `has_content` says that content was recorded."
+      operationId: adminTetherSessionsEvents
+      parameters:
+      - description: '`next_cursor` of the previous answer.'
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,17}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherSessionsEventsResponse"
+          description: Events
+        "404":
+          description: No such session
+      summary: List the events of a session
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_sessions_events
+  /orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content:
+    get:
+      description: "Like the events of a session, with the recorded prompts, commands,\
+        \ inputs and outputs. Needs the permission `tether.view-content` and the scope\
+        \ `admin:tether-content:read`. Each request is written to the audit log."
+      operationId: adminTetherSessionsEventsContent
+      parameters:
+      - description: '`next_cursor` of the previous answer.'
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,17}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherSessionsEventsResponse"
+          description: Events
+        "404":
+          description: No such session
+      summary: List the events of a session with their content
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_sessions_events_content
+  /orgs/{orgId}/api/v1/admin/tether/events:
+    get:
+      description: "Prompts, commands, file changes and tool calls of every device,\
+        \ newest first, without content. Without `from`, the last 30 days. Times are\
+        \ UTC. Records older than the organization's retention period are never returned."
+      operationId: adminTetherEventsList
+      parameters:
+      - explode: true
+        in: query
+        name: person
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: computer
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: repo
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: tool
+        required: false
+        schema:
+          enum:
+          - claude-code
+          - codex
+          - copilot
+          - cursor
+          - windsurf
+          - devin
+          - kiro
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: kind
+        required: false
+        schema:
+          enum:
+          - session.start
+          - session.end
+          - prompt.submit
+          - tool.pre
+          - tool.post
+          - subagent.stop
+          - turn.stop
+          - notice
+          - model.usage
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: category
+        required: false
+        schema:
+          enum:
+          - sessions
+          - prompts
+          - shell
+          - shell_output
+          - file_reads
+          - file_edits
+          - mcp
+          - web
+          - skills
+          - subagents
+          - model
+          - other
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: risk
+        required: false
+        schema:
+          enum:
+          - read
+          - write
+          - execute
+          - external
+          - destructive
+          - admin
+          type: string
+        style: form
+      - description: "`blocked`: a rule stopped the action."
+        explode: true
+        in: query
+        name: outcome
+        required: false
+        schema:
+          enum:
+          - succeeded
+          - failed
+          - denied
+          - blocked
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: from
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: to
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: '`next_cursor` of the previous answer.'
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherSessionsEventsResponse"
+          description: Events
+        "422":
+          description: "validation_error: an unknown filter value, an unreadable date\
+            \ or cursor"
+      summary: List coding agent events
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_events_list
+  /orgs/{orgId}/api/v1/admin/tether/events-with-content:
+    get:
+      description: "Like the list of events, with the recorded prompts, commands,\
+        \ inputs and outputs, and with the same filters. Needs the permission `tether.view-content`\
+        \ and the scope `admin:tether-content:read`. Each request is written to the\
+        \ audit log."
+      operationId: adminTetherEventsListContent
+      parameters:
+      - explode: true
+        in: query
+        name: person
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: computer
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: repo
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: tool
+        required: false
+        schema:
+          enum:
+          - claude-code
+          - codex
+          - copilot
+          - cursor
+          - windsurf
+          - devin
+          - kiro
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: kind
+        required: false
+        schema:
+          enum:
+          - session.start
+          - session.end
+          - prompt.submit
+          - tool.pre
+          - tool.post
+          - subagent.stop
+          - turn.stop
+          - notice
+          - model.usage
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: category
+        required: false
+        schema:
+          enum:
+          - sessions
+          - prompts
+          - shell
+          - shell_output
+          - file_reads
+          - file_edits
+          - mcp
+          - web
+          - skills
+          - subagents
+          - model
+          - other
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: risk
+        required: false
+        schema:
+          enum:
+          - read
+          - write
+          - execute
+          - external
+          - destructive
+          - admin
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: outcome
+        required: false
+        schema:
+          enum:
+          - succeeded
+          - failed
+          - denied
+          - blocked
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: from
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: to
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherSessionsEventsResponse"
+          description: Events
+        "422":
+          description: validation_error
+      summary: List coding agent events with their content
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_events_list_content
   /orgs/{orgId}/api/v1/admin/users:
     get:
       operationId: listUsers
@@ -24622,6 +25625,335 @@ components:
           type: string
         state:
           description: Echoed in the verification event.
+          type: string
+      type: object
+    AdminTetherDevicesListResponse:
+      example:
+        pagination:
+          key: ""
+        data:
+        - key: ""
+        - key: ""
+      properties:
+        data:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        pagination:
+          additionalProperties: true
+          type: object
+      type: object
+    AdminTetherTokensCreateRequest:
+      example:
+        expires_in_days: 30
+        max_uses: 1
+        name: Jamf
+      properties:
+        name:
+          example: Jamf
+          maxLength: 100
+          type: string
+        expires_in_days:
+          default: 30
+          maximum: 365
+          minimum: 1
+          type: integer
+        max_uses:
+          description: "How many computers can enroll with it. null: no limit."
+          minimum: 1
+          nullable: true
+          type: integer
+      required:
+      - name
+      type: object
+    AdminTetherPolicyUpdateRequestLimits:
+      example:
+        field_bytes: 6
+        prompt_bytes: 1
+      properties:
+        field_bytes:
+          type: integer
+        prompt_bytes:
+          type: integer
+      type: object
+    AdminTetherPolicyUpdateRequestRedactionPatternsItem:
+      example:
+        regex: regex
+        name: name
+      properties:
+        name:
+          type: string
+        regex:
+          type: string
+      type: object
+    AdminTetherPolicyUpdateRequestRedaction:
+      example:
+        builtin: true
+        patterns:
+        - regex: regex
+          name: name
+        - regex: regex
+          name: name
+      properties:
+        builtin:
+          type: boolean
+        patterns:
+          items:
+            $ref: "#/components/schemas/AdminTetherPolicyUpdateRequestRedactionPatternsItem"
+          type: array
+      type: object
+    AdminTetherPolicyUpdateRequestPaths:
+      example:
+        exclude_content:
+        - exclude_content
+        - exclude_content
+        hash: true
+      properties:
+        hash:
+          type: boolean
+        exclude_content:
+          items:
+            type: string
+          type: array
+      type: object
+    AdminTetherPolicyUpdateRequestNotice:
+      example:
+        enabled: true
+      properties:
+        enabled:
+          description: Tell the developer that the coding tool is recorded.
+          type: boolean
+      type: object
+    AdminTetherPolicyUpdateRequest:
+      example:
+        paths:
+          exclude_content:
+          - exclude_content
+          - exclude_content
+          hash: true
+        redaction:
+          builtin: true
+          patterns:
+          - regex: regex
+            name: name
+          - regex: regex
+            name: name
+        categories:
+          key: "off"
+        version: 0
+        tools:
+          key: true
+        limits:
+          field_bytes: 6
+          prompt_bytes: 1
+        notice:
+          enabled: true
+      properties:
+        version:
+          description: "The version the change was made from. When the stored version\
+            \ is another one, nothing is changed and the answer is 409. Without it\
+            \ there is no such check."
+          type: integer
+        categories:
+          additionalProperties:
+            enum:
+            - "off"
+            - metadata
+            - content
+            type: string
+          description: "Category => level. Categories: sessions, prompts, shell, shell_output,\
+            \ file_reads, file_edits, mcp, web, skills, subagents, model, other."
+          type: object
+        limits:
+          $ref: "#/components/schemas/AdminTetherPolicyUpdateRequestLimits"
+        redaction:
+          $ref: "#/components/schemas/AdminTetherPolicyUpdateRequestRedaction"
+        paths:
+          $ref: "#/components/schemas/AdminTetherPolicyUpdateRequestPaths"
+        tools:
+          additionalProperties:
+            type: boolean
+          description: Coding tool => recorded or not.
+          type: object
+        notice:
+          $ref: "#/components/schemas/AdminTetherPolicyUpdateRequestNotice"
+      type: object
+    AdminTetherRulesReplaceRequestListItem:
+      example:
+        effect: allow
+        name: name
+        match:
+          key:
+          - match
+          - match
+        id: tr_0123456789abcdef
+        message: message
+        enabled: true
+      properties:
+        id:
+          example: tr_0123456789abcdef
+          type: string
+        name:
+          maxLength: 80
+          type: string
+        effect:
+          enum:
+          - allow
+          - deny
+          type: string
+        enabled:
+          default: true
+          type: boolean
+        match:
+          additionalProperties:
+            items:
+              type: string
+            type: array
+          description: "tools, capabilities, risks, commands, paths, mcp_servers,\
+            \ repos: lists of text. Every list that is sent must match."
+          type: object
+        message:
+          nullable: true
+          type: string
+      required:
+      - effect
+      - match
+      - name
+      type: object
+    AdminTetherRulesReplaceRequest:
+      example:
+        fail: open
+        message: message
+        list:
+        - effect: allow
+          name: name
+          match:
+            key:
+            - match
+            - match
+          id: tr_0123456789abcdef
+          message: message
+          enabled: true
+        - effect: allow
+          name: name
+          match:
+            key:
+            - match
+            - match
+          id: tr_0123456789abcdef
+          message: message
+          enabled: true
+        - effect: allow
+          name: name
+          match:
+            key:
+            - match
+            - match
+          id: tr_0123456789abcdef
+          message: message
+          enabled: true
+        - effect: allow
+          name: name
+          match:
+            key:
+            - match
+            - match
+          id: tr_0123456789abcdef
+          message: message
+          enabled: true
+        - effect: allow
+          name: name
+          match:
+            key:
+            - match
+            - match
+          id: tr_0123456789abcdef
+          message: message
+          enabled: true
+        version: 0
+      properties:
+        version:
+          description: "The version the change was made from. When the stored version\
+            \ is another one, nothing is changed and the answer is 409. Without it\
+            \ there is no such check."
+          type: integer
+        fail:
+          description: "What a device does when it cannot read its rules. Not sent:\
+            \ no change."
+          enum:
+          - open
+          - closed
+          type: string
+        message:
+          description: "What the coding agent is told when a rule blocks it. Not sent:\
+            \ no change."
+          maxLength: 300
+          type: string
+        list:
+          items:
+            $ref: "#/components/schemas/AdminTetherRulesReplaceRequestListItem"
+          maxItems: 200
+          type: array
+      required:
+      - list
+      type: object
+    AdminTetherSettingsGetResponseData:
+      example:
+        require_device_approval: true
+        effective_retention_days: 6
+        retention_days: 0
+      properties:
+        require_device_approval:
+          type: boolean
+        retention_days:
+          description: "The organization's own period. null: as long as the plan keeps\
+            \ records."
+          nullable: true
+          type: integer
+        effective_retention_days:
+          description: "The period in force: the shorter of the own period and the\
+            \ plan's. null: no limit."
+          nullable: true
+          type: integer
+      type: object
+    AdminTetherSettingsGetResponse:
+      example:
+        data:
+          require_device_approval: true
+          effective_retention_days: 6
+          retention_days: 0
+      properties:
+        data:
+          $ref: "#/components/schemas/AdminTetherSettingsGetResponseData"
+      type: object
+    AdminTetherSettingsUpdateRequest:
+      example:
+        require_device_approval: true
+        retention_days: 293
+      properties:
+        require_device_approval:
+          type: boolean
+        retention_days:
+          maximum: 3650
+          minimum: 1
+          nullable: true
+          type: integer
+      type: object
+    AdminTetherSessionsEventsResponse:
+      example:
+        next_cursor: next_cursor
+        data:
+        - key: ""
+        - key: ""
+      properties:
+        data:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        next_cursor:
+          nullable: true
           type: string
       type: object
     ListUsersResponse:
