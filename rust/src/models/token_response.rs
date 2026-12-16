@@ -89,12 +89,9 @@ pub enum IssuedTokenType {
     UrnColonIetfColonParamsColonOauthColonTokenTypeColonTxnToken,
     #[serde(rename = "urn:ietf:params:oauth:token-type:wag")]
     UrnColonIetfColonParamsColonOauthColonTokenTypeColonWag,
-<<<<<<< HEAD
     /// A value that this version of the client does not know: a newer server sent it.
     #[serde(rename = "unknown_default_open_api", other)]
     UnknownDefaultOpenApi,
-=======
->>>>>>> 62a00dcbefb61234c41f8c1bc6bb8fdae827fdc4
 }
 
 impl Default for IssuedTokenType {

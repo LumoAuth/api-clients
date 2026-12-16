@@ -49,11 +49,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminRolesGetPermissionsResponseDataItem
  */
-<<<<<<< HEAD
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
-=======
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T03:23:33.636692492Z[Etc/UTC]", comments = "Generator version: 7.14.0")
->>>>>>> 62a00dcbefb61234c41f8c1bc6bb8fdae827fdc4
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:50:34.943226459Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AdminRolesGetPermissionsResponseDataItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)

@@ -49,7 +49,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminTetherTokensCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:50:34.943226459Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AdminTetherTokensCreateRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
