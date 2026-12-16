@@ -39,7 +39,10 @@
 | URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_ID_JAG | &quot;urn:ietf:params:oauth:token-type:id-jag&quot; |
 | URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_TXN_TOKEN | &quot;urn:ietf:params:oauth:token-type:txn_token&quot; |
 | URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_WAG | &quot;urn:ietf:params:oauth:token-type:wag&quot; |
+<<<<<<< HEAD
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
+=======
+>>>>>>> 62a00dcbefb61234c41f8c1bc6bb8fdae827fdc4
 
 
 

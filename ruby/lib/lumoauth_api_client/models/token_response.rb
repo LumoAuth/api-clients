@@ -243,6 +243,13 @@ module LumoAuthApiClient
     # a newer server can send it. `valid?` reports it.
     # @param [Object] issued_token_type Object to be assigned
     def issued_token_type=(issued_token_type)
+<<<<<<< HEAD
+=======
+      validator = EnumAttributeValidator.new('String', ["urn:ietf:params:oauth:token-type:access_token", "urn:ietf:params:oauth:token-type:id-jag", "urn:ietf:params:oauth:token-type:txn_token", "urn:ietf:params:oauth:token-type:wag"])
+      unless validator.valid?(issued_token_type)
+        fail ArgumentError, "invalid value for \"issued_token_type\", must be one of #{validator.allowable_values}."
+      end
+>>>>>>> 62a00dcbefb61234c41f8c1bc6bb8fdae827fdc4
       @issued_token_type = issued_token_type
     end
 

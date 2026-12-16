@@ -23,7 +23,10 @@ public struct TokenResponse: Codable, JSONEncodable, Hashable {
         case urnIetfParamsOauthTokenTypeIdJag = "urn:ietf:params:oauth:token-type:id-jag"
         case urnIetfParamsOauthTokenTypeTxnToken = "urn:ietf:params:oauth:token-type:txn_token"
         case urnIetfParamsOauthTokenTypeWag = "urn:ietf:params:oauth:token-type:wag"
+<<<<<<< HEAD
         case unknownDefaultOpenApi = "unknown_default_open_api"
+=======
+>>>>>>> 62a00dcbefb61234c41f8c1bc6bb8fdae827fdc4
     }
     public var accessToken: String
     /** DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1). */

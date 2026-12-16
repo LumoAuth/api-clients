@@ -41,7 +41,19 @@ class TokenResponse(BaseModel):
 
     # `token_type` is one of: 'Bearer', 'DPoP', 'N_A'. Another value is kept as it is: a newer server can send it.
 
+<<<<<<< HEAD
     # `issued_token_type` is one of: 'urn:ietf:params:oauth:token-type:access_token', 'urn:ietf:params:oauth:token-type:id-jag', 'urn:ietf:params:oauth:token-type:txn_token', 'urn:ietf:params:oauth:token-type:wag'. Another value is kept as it is: a newer server can send it.
+=======
+    @field_validator('issued_token_type')
+    def issued_token_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['urn:ietf:params:oauth:token-type:access_token', 'urn:ietf:params:oauth:token-type:id-jag', 'urn:ietf:params:oauth:token-type:txn_token', 'urn:ietf:params:oauth:token-type:wag']):
+            raise ValueError("must be one of enum values ('urn:ietf:params:oauth:token-type:access_token', 'urn:ietf:params:oauth:token-type:id-jag', 'urn:ietf:params:oauth:token-type:txn_token', 'urn:ietf:params:oauth:token-type:wag')")
+        return value
+>>>>>>> 62a00dcbefb61234c41f8c1bc6bb8fdae827fdc4
 
     model_config = ConfigDict(
         populate_by_name=True,

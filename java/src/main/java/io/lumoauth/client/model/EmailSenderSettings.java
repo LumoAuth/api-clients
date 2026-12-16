@@ -49,7 +49,11 @@ import io.lumoauth.client.JSON;
 /**
  * Who sends the organization&#39;s mail. The values are those of the organization&#39;s own mail provider (set up in the portal). Without a provider, or while it is switched off, mail is sent by LumoAuth with LumoAuth&#39;s sender.
  */
+<<<<<<< HEAD
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+=======
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T03:23:33.636692492Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+>>>>>>> 62a00dcbefb61234c41f8c1bc6bb8fdae827fdc4
 public class EmailSenderSettings {
   /**
    * Who sends the mail now: &#x60;provider&#x60; while the organization&#39;s own mail provider is switched on, else &#x60;platform&#x60;.

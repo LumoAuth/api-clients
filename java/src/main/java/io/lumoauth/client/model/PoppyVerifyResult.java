@@ -55,7 +55,11 @@ import io.lumoauth.client.JSON;
 /**
  * The verification result. &#x60;active&#x60; true — the request is verified; false — return &#x60;response&#x60; to the personal agent unchanged.
  */
+<<<<<<< HEAD
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+=======
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T03:23:33.636692492Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+>>>>>>> 62a00dcbefb61234c41f8c1bc6bb8fdae827fdc4
 public class PoppyVerifyResult {
   public static final String SERIALIZED_NAME_ACTIVE = "active";
   @SerializedName(SERIALIZED_NAME_ACTIVE)

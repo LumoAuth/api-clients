@@ -37,7 +37,11 @@ namespace LumoAuth.ApiClient.Model
         /// DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).
         /// </summary>
         /// <value>DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).</value>
+<<<<<<< HEAD
         [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
+=======
+        [JsonConverter(typeof(StringEnumConverter))]
+>>>>>>> 62a00dcbefb61234c41f8c1bc6bb8fdae827fdc4
         public enum TokenTypeEnum
         {
             /// <summary>
