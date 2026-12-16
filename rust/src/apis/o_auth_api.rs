@@ -1117,11 +1117,7 @@ pub async fn submit_org_selection(configuration: &configuration::Configuration, 
     }
 }
 
-<<<<<<< HEAD
 /// Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. An agent that started a CIBA request with its own credential sends that credential as the bearer token when it collects the answer, with no client authentication. Accepts application/x-www-form-urlencoded or JSON bodies.
-=======
-/// Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
->>>>>>> 62a00dcbefb61234c41f8c1bc6bb8fdae827fdc4
 pub async fn token(configuration: &configuration::Configuration, org_id: &str, grant_type: &str, code: Option<&str>, redirect_uri: Option<&str>, code_verifier: Option<&str>, refresh_token: Option<&str>, device_code: Option<&str>, auth_req_id: Option<&str>, scope: Option<&str>, resource: Option<&str>, authorization_details: Option<&str>, subject_token: Option<&str>, subject_token_type: Option<&str>, actor_token: Option<&str>, actor_token_type: Option<&str>, requested_token_type: Option<&str>, audience: Option<&str>, assertion: Option<&str>, client_id: Option<&str>, client_secret: Option<&str>, client_assertion_type: Option<&str>, client_assertion: Option<&str>) -> Result<models::TokenResponse, Error<TokenError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
