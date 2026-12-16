@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct McpServerToolAuthorizeRequestSubject: Codable, JSONEncodable, Hashable {
 
-    public enum ModelType: String, Codable, CaseIterable {
+    public enum ModelType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case user = "user"
         case agent = "agent"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var type: ModelType
     /** User UUID, or agent id (agt_…). For an MCP token, the user id is `sub`; for an agent token `sub` is `agent_<id>`. */

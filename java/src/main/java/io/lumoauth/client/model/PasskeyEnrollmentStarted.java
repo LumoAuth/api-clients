@@ -48,14 +48,16 @@ import io.lumoauth.client.JSON;
 /**
  * PasskeyEnrollmentStarted
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class PasskeyEnrollmentStarted {
   /**
    * Gets or Sets id
    */
   @JsonAdapter(IdEnum.Adapter.class)
   public enum IdEnum {
-    PASSKEY_PENDING("passkey:pending");
+    PASSKEY_PENDING("passkey:pending"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -78,7 +80,7 @@ public class PasskeyEnrollmentStarted {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<IdEnum> {
@@ -110,7 +112,9 @@ public class PasskeyEnrollmentStarted {
    */
   @JsonAdapter(StateEnum.Adapter.class)
   public enum StateEnum {
-    PENDING("pending");
+    PENDING("pending"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -133,7 +137,7 @@ public class PasskeyEnrollmentStarted {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<StateEnum> {
@@ -162,7 +166,7 @@ public class PasskeyEnrollmentStarted {
 
   public static final String SERIALIZED_NAME_PUBLIC_KEY = "public_key";
   @SerializedName(SERIALIZED_NAME_PUBLIC_KEY)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private Object publicKey;
 
   public PasskeyEnrollmentStarted() {
@@ -206,7 +210,7 @@ public class PasskeyEnrollmentStarted {
   }
 
 
-  public PasskeyEnrollmentStarted publicKey(@javax.annotation.Nullable Object publicKey) {
+  public PasskeyEnrollmentStarted publicKey(@javax.annotation.Nonnull Object publicKey) {
     this.publicKey = publicKey;
     return this;
   }
@@ -215,12 +219,12 @@ public class PasskeyEnrollmentStarted {
    * WebAuthn PublicKeyCredentialCreationOptions
    * @return publicKey
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public Object getPublicKey() {
     return publicKey;
   }
 
-  public void setPublicKey(@javax.annotation.Nullable Object publicKey) {
+  public void setPublicKey(@javax.annotation.Nonnull Object publicKey) {
     this.publicKey = publicKey;
   }
 
@@ -276,7 +280,7 @@ public class PasskeyEnrollmentStarted {
     openapiFields = new HashSet<String>(Arrays.asList("id", "state", "public_key"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("public_key"));
   }
 
   /**
@@ -293,10 +297,12 @@ public class PasskeyEnrollmentStarted {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!PasskeyEnrollmentStarted.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `PasskeyEnrollmentStarted` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+      // Fields that this version does not know are ignored: a newer server can send them.
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : PasskeyEnrollmentStarted.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();

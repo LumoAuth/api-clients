@@ -43,7 +43,7 @@ export interface TotpEnrollmentStarted {
      * @type {string}
      * @memberof TotpEnrollmentStarted
      */
-    'secret'?: string;
+    'secret': string;
     /**
      * 
      * @type {string}

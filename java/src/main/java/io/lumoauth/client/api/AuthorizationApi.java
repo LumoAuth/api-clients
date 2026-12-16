@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import io.lumoauth.client.model.AbacUserAttributesResponse;
 import io.lumoauth.client.model.AuthZenDecision;
 import io.lumoauth.client.model.CheckAbacBulkRequest;
 import io.lumoauth.client.model.CheckAbacBulkResponse;
@@ -97,6 +98,151 @@ public class AuthorizationApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for abacUserAttributes
+     * @param orgId  (required)
+     * @param userId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Built-in identity attributes plus trait_&lt;key&gt; entries and custom attributes that the organization defined </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The caller lacks abac.view or users.view, or the credential lacks admin:users:read. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No user of this organization has this id. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call abacUserAttributesCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/abac/users/{userId}/attributes"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "userId" + "}", localVarApiClient.escapeString(userId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call abacUserAttributesValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling abacUserAttributes(Async)");
+        }
+
+        // verify the required parameter 'userId' is set
+        if (userId == null) {
+            throw new ApiException("Missing the required parameter 'userId' when calling abacUserAttributes(Async)");
+        }
+
+        return abacUserAttributesCall(orgId, userId, _callback);
+
+    }
+
+    /**
+     * The ABAC attributes of a user
+     * The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+     * @param orgId  (required)
+     * @param userId  (required)
+     * @return AbacUserAttributesResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Built-in identity attributes plus trait_&lt;key&gt; entries and custom attributes that the organization defined </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The caller lacks abac.view or users.view, or the credential lacks admin:users:read. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No user of this organization has this id. </td><td>  -  </td></tr>
+     </table>
+     */
+    public AbacUserAttributesResponse abacUserAttributes(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId) throws ApiException {
+        ApiResponse<AbacUserAttributesResponse> localVarResp = abacUserAttributesWithHttpInfo(orgId, userId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * The ABAC attributes of a user
+     * The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+     * @param orgId  (required)
+     * @param userId  (required)
+     * @return ApiResponse&lt;AbacUserAttributesResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Built-in identity attributes plus trait_&lt;key&gt; entries and custom attributes that the organization defined </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The caller lacks abac.view or users.view, or the credential lacks admin:users:read. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No user of this organization has this id. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AbacUserAttributesResponse> abacUserAttributesWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId) throws ApiException {
+        okhttp3.Call localVarCall = abacUserAttributesValidateBeforeCall(orgId, userId, null);
+        Type localVarReturnType = new TypeToken<AbacUserAttributesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * The ABAC attributes of a user (asynchronously)
+     * The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+     * @param orgId  (required)
+     * @param userId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Built-in identity attributes plus trait_&lt;key&gt; entries and custom attributes that the organization defined </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The caller lacks abac.view or users.view, or the credential lacks admin:users:read. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No user of this organization has this id. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call abacUserAttributesAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId, final ApiCallback<AbacUserAttributesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = abacUserAttributesValidateBeforeCall(orgId, userId, _callback);
+        Type localVarReturnType = new TypeToken<AbacUserAttributesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for checkAbac
      * @param orgId  (required)

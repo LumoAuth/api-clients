@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **id** | **str** |  | [optional] 
 **state** | **str** |  | [optional] 
 **otpauth_uri** | **str** |  | [optional] 
-**secret** | **str** |  | [optional] 
+**secret** | **str** |  | 
 **secret_grouped** | **str** |  | [optional] 
 **qr_data_uri** | **str** |  | [optional] 
 **expires_at** | **datetime** |  | [optional] 

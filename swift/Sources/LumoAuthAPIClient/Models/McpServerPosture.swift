@@ -13,10 +13,11 @@ import AnyCodable
 /** Computed security posture checklist (src/Service/McpPosture). */
 public struct McpServerPosture: Codable, JSONEncodable, Hashable {
 
-    public enum Level: String, Codable, CaseIterable {
+    public enum Level: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case strong = "strong"
         case attention = "attention"
         case _weak = "weak"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var level: Level?
     public var label: String?

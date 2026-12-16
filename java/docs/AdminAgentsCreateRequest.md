@@ -15,6 +15,7 @@
 |**jwks** | **Map&lt;String, Object&gt;** | For private_key_jwt: the public keys of the agent, inline (a JWK Set). Private key members are refused. Send jwks or jwksUri, not both. |  [optional] |
 |**jwksUri** | **String** | For private_key_jwt: https URL of the public key set of the agent. |  [optional] |
 |**canActOnBehalfOfUsers** | **Boolean** | Whether the agent may act for users of the organization: approval prompts on their phones, Token Vault connections, the on-behalf-of token exchange and JIT requests for a user. Needs the delegation feature of the plan. Default false. |  [optional] |
+|**ownerId** | **String** | The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key. |  [optional] |
 
 
 
@@ -28,6 +29,7 @@
 | CLIENT_SECRET | &quot;client_secret&quot; |
 | API_KEY | &quot;api_key&quot; |
 | CUSTOM | &quot;custom&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

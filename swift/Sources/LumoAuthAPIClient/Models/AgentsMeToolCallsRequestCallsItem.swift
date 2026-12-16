@@ -12,18 +12,20 @@ import AnyCodable
 
 public struct AgentsMeToolCallsRequestCallsItem: Codable, JSONEncodable, Hashable {
 
-    public enum Decision: String, Codable, CaseIterable {
+    public enum Decision: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case allowed = "allowed"
         case approved = "approved"
         case denied = "denied"
         case refused = "refused"
         case expired = "expired"
         case blocked = "blocked"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum Outcome: String, Codable, CaseIterable {
+    public enum Outcome: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case succeeded = "succeeded"
         case failed = "failed"
         case notRun = "not_run"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let toolRule = StringRule(minLength: nil, maxLength: 200, pattern: nil)
     public static let durationMsRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 86400000, exclusiveMaximum: false, multipleOf: nil)

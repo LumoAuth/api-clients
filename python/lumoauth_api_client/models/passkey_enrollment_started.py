@@ -29,28 +29,12 @@ class PasskeyEnrollmentStarted(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = None
     state: Optional[StrictStr] = None
-    public_key: Optional[Dict[str, Any]] = Field(default=None, description="WebAuthn PublicKeyCredentialCreationOptions")
+    public_key: Dict[str, Any] = Field(description="WebAuthn PublicKeyCredentialCreationOptions")
     __properties: ClassVar[List[str]] = ["id", "state", "public_key"]
 
-    @field_validator('id')
-    def id_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `id` is one of: 'passkey:pending'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['passkey:pending']):
-            raise ValueError("must be one of enum values ('passkey:pending')")
-        return value
-
-    @field_validator('state')
-    def state_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['pending']):
-            raise ValueError("must be one of enum values ('pending')")
-        return value
+    # `state` is one of: 'pending'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

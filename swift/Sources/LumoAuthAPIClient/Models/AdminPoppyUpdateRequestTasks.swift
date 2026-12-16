@@ -12,15 +12,17 @@ import AnyCodable
 
 public struct AdminPoppyUpdateRequestTasks: Codable, JSONEncodable, Hashable {
 
-    public enum Mode: String, Codable, CaseIterable {
+    public enum Mode: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case off = "off"
         case hosted = "hosted"
         case external = "external"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum Feedback: String, Codable, CaseIterable {
+    public enum Feedback: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case off = "off"
         case hosted = "hosted"
         case external = "external"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var mode: Mode?
     public var endpoint: String?

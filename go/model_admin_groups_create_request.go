@@ -228,7 +228,6 @@ func (o *AdminGroupsCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	varAdminGroupsCreateRequest := _AdminGroupsCreateRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminGroupsCreateRequest)
 
 	if err != nil {

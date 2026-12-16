@@ -36,9 +36,15 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Defines ApplicationType
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum ApplicationTypeEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Web for value: web
             /// </summary>
@@ -61,9 +67,15 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Defines TokenEndpointAuthMethod
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum TokenEndpointAuthMethodEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum None for value: none
             /// </summary>

@@ -274,13 +274,25 @@ pub async fn admin_sessions_count(configuration: &configuration::Configuration, 
 }
 
 /// Paginated active sessions for the organization (expired and idle-timed-out sessions are invalidated first). Optional `userId` filter accepts a user UUID or email.
-pub async fn admin_sessions_list(configuration: &configuration::Configuration, org_id: &str) -> Result<models::AdminSessionsListResponse, Error<AdminSessionsListError>> {
+pub async fn admin_sessions_list(configuration: &configuration::Configuration, org_id: &str, page: Option<i32>, limit: Option<i32>, user_id: Option<&str>) -> Result<models::AdminSessionsListResponse, Error<AdminSessionsListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
+    let p_page = page;
+    let p_limit = limit;
+    let p_user_id = user_id;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sessions", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_user_id {
+        req_builder = req_builder.query(&[("userId", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -467,13 +479,33 @@ pub async fn admin_sessions_stats(configuration: &configuration::Configuration, 
 }
 
 /// Paginated OPAQUE access tokens issued by the organization's clients: the ones that LumoAuth stores. JWT access tokens (the default format of a new application) are not stored and never appear here, and neither do refresh tokens. To end a user's or a client's tokens of every kind, use POST /users/{userId}/tokens/revoke or POST /clients/{clientId}/tokens/revoke; a single token is revoked with the OAuth revocation endpoint (RFC 7009). Filters: `revoked` (bool), `clientId`, `userId`.
-pub async fn admin_tokens_list(configuration: &configuration::Configuration, org_id: &str) -> Result<models::AdminTokensListResponse, Error<AdminTokensListError>> {
+pub async fn admin_tokens_list(configuration: &configuration::Configuration, org_id: &str, page: Option<i32>, limit: Option<i32>, revoked: Option<bool>, client_id: Option<&str>, user_id: Option<&str>) -> Result<models::AdminTokensListResponse, Error<AdminTokensListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
+    let p_page = page;
+    let p_limit = limit;
+    let p_revoked = revoked;
+    let p_client_id = client_id;
+    let p_user_id = user_id;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tokens", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_revoked {
+        req_builder = req_builder.query(&[("revoked", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_client_id {
+        req_builder = req_builder.query(&[("clientId", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_user_id {
+        req_builder = req_builder.query(&[("userId", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }

@@ -1988,15 +1988,17 @@ class AdminRolesApi
      *
      * @param  string $orgId orgId (required)
      * @param  string $roleId roleId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Users per page (1 to 100). (optional, default to 25)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminRolesGetUsers'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminRolesGetUsersResponse
      */
-    public function adminRolesGetUsers($orgId, $roleId, string $contentType = self::contentTypes['adminRolesGetUsers'][0])
+    public function adminRolesGetUsers($orgId, $roleId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminRolesGetUsers'][0])
     {
-        list($response) = $this->adminRolesGetUsersWithHttpInfo($orgId, $roleId, $contentType);
+        list($response) = $this->adminRolesGetUsersWithHttpInfo($orgId, $roleId, $page, $limit, $contentType);
         return $response;
     }
 
@@ -2007,15 +2009,17 @@ class AdminRolesApi
      *
      * @param  string $orgId (required)
      * @param  string $roleId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Users per page (1 to 100). (optional, default to 25)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminRolesGetUsers'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminRolesGetUsersResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminRolesGetUsersWithHttpInfo($orgId, $roleId, string $contentType = self::contentTypes['adminRolesGetUsers'][0])
+    public function adminRolesGetUsersWithHttpInfo($orgId, $roleId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminRolesGetUsers'][0])
     {
-        $request = $this->adminRolesGetUsersRequest($orgId, $roleId, $contentType);
+        $request = $this->adminRolesGetUsersRequest($orgId, $roleId, $page, $limit, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2093,14 +2097,16 @@ class AdminRolesApi
      *
      * @param  string $orgId (required)
      * @param  string $roleId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Users per page (1 to 100). (optional, default to 25)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminRolesGetUsers'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminRolesGetUsersAsync($orgId, $roleId, string $contentType = self::contentTypes['adminRolesGetUsers'][0])
+    public function adminRolesGetUsersAsync($orgId, $roleId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminRolesGetUsers'][0])
     {
-        return $this->adminRolesGetUsersAsyncWithHttpInfo($orgId, $roleId, $contentType)
+        return $this->adminRolesGetUsersAsyncWithHttpInfo($orgId, $roleId, $page, $limit, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2115,15 +2121,17 @@ class AdminRolesApi
      *
      * @param  string $orgId (required)
      * @param  string $roleId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Users per page (1 to 100). (optional, default to 25)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminRolesGetUsers'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminRolesGetUsersAsyncWithHttpInfo($orgId, $roleId, string $contentType = self::contentTypes['adminRolesGetUsers'][0])
+    public function adminRolesGetUsersAsyncWithHttpInfo($orgId, $roleId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminRolesGetUsers'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminRolesGetUsersResponse';
-        $request = $this->adminRolesGetUsersRequest($orgId, $roleId, $contentType);
+        $request = $this->adminRolesGetUsersRequest($orgId, $roleId, $page, $limit, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2166,12 +2174,14 @@ class AdminRolesApi
      *
      * @param  string $orgId (required)
      * @param  string $roleId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Users per page (1 to 100). (optional, default to 25)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminRolesGetUsers'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminRolesGetUsersRequest($orgId, $roleId, string $contentType = self::contentTypes['adminRolesGetUsers'][0])
+    public function adminRolesGetUsersRequest($orgId, $roleId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminRolesGetUsers'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -2188,6 +2198,17 @@ class AdminRolesApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminRolesApi.adminRolesGetUsers, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminRolesApi.adminRolesGetUsers, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminRolesApi.adminRolesGetUsers, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/users';
         $formParams = [];
@@ -2196,6 +2217,24 @@ class AdminRolesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params
@@ -2284,15 +2323,21 @@ class AdminRolesApi
      * List all roles in the organization
      *
      * @param  string $orgId orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Roles per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Roles whose name or slug contains this text (case-sensitive). (optional)
+     * @param  bool|null $isSystem Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminRolesList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminRolesListResponse
      */
-    public function adminRolesList($orgId, string $contentType = self::contentTypes['adminRolesList'][0])
+    public function adminRolesList($orgId, $page = 1, $limit = 25, $search = null, $isSystem = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminRolesList'][0])
     {
-        list($response) = $this->adminRolesListWithHttpInfo($orgId, $contentType);
+        list($response) = $this->adminRolesListWithHttpInfo($orgId, $page, $limit, $search, $isSystem, $sortBy, $sortDir, $contentType);
         return $response;
     }
 
@@ -2302,15 +2347,21 @@ class AdminRolesApi
      * List all roles in the organization
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Roles per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Roles whose name or slug contains this text (case-sensitive). (optional)
+     * @param  bool|null $isSystem Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminRolesList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminRolesListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminRolesListWithHttpInfo($orgId, string $contentType = self::contentTypes['adminRolesList'][0])
+    public function adminRolesListWithHttpInfo($orgId, $page = 1, $limit = 25, $search = null, $isSystem = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminRolesList'][0])
     {
-        $request = $this->adminRolesListRequest($orgId, $contentType);
+        $request = $this->adminRolesListRequest($orgId, $page, $limit, $search, $isSystem, $sortBy, $sortDir, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2387,14 +2438,20 @@ class AdminRolesApi
      * List all roles in the organization
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Roles per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Roles whose name or slug contains this text (case-sensitive). (optional)
+     * @param  bool|null $isSystem Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminRolesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminRolesListAsync($orgId, string $contentType = self::contentTypes['adminRolesList'][0])
+    public function adminRolesListAsync($orgId, $page = 1, $limit = 25, $search = null, $isSystem = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminRolesList'][0])
     {
-        return $this->adminRolesListAsyncWithHttpInfo($orgId, $contentType)
+        return $this->adminRolesListAsyncWithHttpInfo($orgId, $page, $limit, $search, $isSystem, $sortBy, $sortDir, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2408,15 +2465,21 @@ class AdminRolesApi
      * List all roles in the organization
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Roles per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Roles whose name or slug contains this text (case-sensitive). (optional)
+     * @param  bool|null $isSystem Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminRolesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminRolesListAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['adminRolesList'][0])
+    public function adminRolesListAsyncWithHttpInfo($orgId, $page = 1, $limit = 25, $search = null, $isSystem = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminRolesList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminRolesListResponse';
-        $request = $this->adminRolesListRequest($orgId, $contentType);
+        $request = $this->adminRolesListRequest($orgId, $page, $limit, $search, $isSystem, $sortBy, $sortDir, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2458,12 +2521,18 @@ class AdminRolesApi
      * Create request for operation 'adminRolesList'
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Roles per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Roles whose name or slug contains this text (case-sensitive). (optional)
+     * @param  bool|null $isSystem Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminRolesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminRolesListRequest($orgId, string $contentType = self::contentTypes['adminRolesList'][0])
+    public function adminRolesListRequest($orgId, $page = 1, $limit = 25, $search = null, $isSystem = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminRolesList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -2473,6 +2542,21 @@ class AdminRolesApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminRolesApi.adminRolesList, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminRolesApi.adminRolesList, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminRolesApi.adminRolesList, must be bigger than or equal to 1.');
+        }
+        
+
+
+
+
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/roles';
         $formParams = [];
@@ -2481,6 +2565,60 @@ class AdminRolesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $isSystem,
+            'isSystem', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortBy,
+            'sortBy', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortDir,
+            'sortDir', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params

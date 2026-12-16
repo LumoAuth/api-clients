@@ -393,7 +393,6 @@ func (o *GetJwksResponseKeysItem) UnmarshalJSON(data []byte) (err error) {
 	varGetJwksResponseKeysItem := _GetJwksResponseKeysItem{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varGetJwksResponseKeysItem)
 
 	if err != nil {

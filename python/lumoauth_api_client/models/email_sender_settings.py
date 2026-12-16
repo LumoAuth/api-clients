@@ -36,15 +36,7 @@ class EmailSenderSettings(BaseModel):
     reply_to_email: Optional[StrictStr] = Field(default=None, description="Reply-To address of mail that the provider sends.", alias="replyToEmail")
     __properties: ClassVar[List[str]] = ["sender", "provider", "enabled", "fromEmail", "fromName", "replyToEmail"]
 
-    @field_validator('sender')
-    def sender_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['platform', 'provider']):
-            raise ValueError("must be one of enum values ('platform', 'provider')")
-        return value
+    # `sender` is one of: 'platform', 'provider'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

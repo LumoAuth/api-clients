@@ -36,9 +36,15 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Defines State
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum StateEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Pending for value: pending
             /// </summary>
@@ -55,15 +61,25 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SmsEnrollmentStarted" /> class.
         /// </summary>
+        [JsonConstructorAttribute]
+        protected SmsEnrollmentStarted() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SmsEnrollmentStarted" /> class.
+        /// </summary>
         /// <param name="id">id.</param>
         /// <param name="state">state.</param>
-        /// <param name="maskedPhone">maskedPhone.</param>
+        /// <param name="maskedPhone">maskedPhone (required).</param>
         /// <param name="resendAfter">Seconds until a new code may be requested.</param>
         public SmsEnrollmentStarted(string id = default, StateEnum? state = default, string maskedPhone = default, int resendAfter = default)
         {
+            // to ensure "maskedPhone" is required (not null)
+            if (maskedPhone == null)
+            {
+                throw new ArgumentNullException("maskedPhone is a required property for SmsEnrollmentStarted and cannot be null");
+            }
+            this.MaskedPhone = maskedPhone;
             this.Id = id;
             this.State = state;
-            this.MaskedPhone = maskedPhone;
             this.ResendAfter = resendAfter;
         }
 
@@ -79,7 +95,7 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Gets or Sets MaskedPhone
         /// </summary>
-        [DataMember(Name = "masked_phone", EmitDefaultValue = false)]
+        [DataMember(Name = "masked_phone", IsRequired = true, EmitDefaultValue = true)]
         public string MaskedPhone { get; set; }
 
         /// <summary>

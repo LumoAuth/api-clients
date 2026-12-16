@@ -17,7 +17,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictStr, field_validator
+from typing import Optional
 from typing_extensions import Annotated
 from lumoauth_api_client.models.admin_org_invitations_create_request import AdminOrgInvitationsCreateRequest
 from lumoauth_api_client.models.admin_org_invitations_create_response import AdminOrgInvitationsCreateResponse
@@ -1550,6 +1551,10 @@ class AdminOrganizationsApi:
         self,
         org_id: StrictStr,
         organization_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Members per page (1 to 100).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Members whose email address or name contains this text.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only members with this status.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1570,6 +1575,14 @@ class AdminOrganizationsApi:
         :type org_id: str
         :param organization_id: (required)
         :type organization_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Members per page (1 to 100).
+        :type limit: int
+        :param search: Members whose email address or name contains this text.
+        :type search: str
+        :param status: Only members with this status.
+        :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1595,6 +1608,10 @@ class AdminOrganizationsApi:
         _param = self._admin_org_members_list_serialize(
             org_id=org_id,
             organization_id=organization_id,
+            page=page,
+            limit=limit,
+            search=search,
+            status=status,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1621,6 +1638,10 @@ class AdminOrganizationsApi:
         self,
         org_id: StrictStr,
         organization_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Members per page (1 to 100).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Members whose email address or name contains this text.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only members with this status.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1641,6 +1662,14 @@ class AdminOrganizationsApi:
         :type org_id: str
         :param organization_id: (required)
         :type organization_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Members per page (1 to 100).
+        :type limit: int
+        :param search: Members whose email address or name contains this text.
+        :type search: str
+        :param status: Only members with this status.
+        :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1666,6 +1695,10 @@ class AdminOrganizationsApi:
         _param = self._admin_org_members_list_serialize(
             org_id=org_id,
             organization_id=organization_id,
+            page=page,
+            limit=limit,
+            search=search,
+            status=status,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1692,6 +1725,10 @@ class AdminOrganizationsApi:
         self,
         org_id: StrictStr,
         organization_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Members per page (1 to 100).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Members whose email address or name contains this text.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only members with this status.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1712,6 +1749,14 @@ class AdminOrganizationsApi:
         :type org_id: str
         :param organization_id: (required)
         :type organization_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Members per page (1 to 100).
+        :type limit: int
+        :param search: Members whose email address or name contains this text.
+        :type search: str
+        :param status: Only members with this status.
+        :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1737,6 +1782,10 @@ class AdminOrganizationsApi:
         _param = self._admin_org_members_list_serialize(
             org_id=org_id,
             organization_id=organization_id,
+            page=page,
+            limit=limit,
+            search=search,
+            status=status,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1758,6 +1807,10 @@ class AdminOrganizationsApi:
         self,
         org_id,
         organization_id,
+        page,
+        limit,
+        search,
+        status,
         _request_auth,
         _content_type,
         _headers,
@@ -1784,6 +1837,22 @@ class AdminOrganizationsApi:
         if organization_id is not None:
             _path_params['organizationId'] = organization_id
         # process the query parameters
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if status is not None:
+            
+            _query_params.append(('status', status))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -3854,6 +3923,10 @@ class AdminOrganizationsApi:
     def admin_organizations_list(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Organizations per page (1 to 100).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Organizations whose name or slug contains this text.")] = None,
+        is_active: Annotated[Optional[StrictBool], Field(description="Only active (`true`) or inactive (`false`) organizations.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3872,6 +3945,14 @@ class AdminOrganizationsApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Organizations per page (1 to 100).
+        :type limit: int
+        :param search: Organizations whose name or slug contains this text.
+        :type search: str
+        :param is_active: Only active (`true`) or inactive (`false`) organizations.
+        :type is_active: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3896,6 +3977,10 @@ class AdminOrganizationsApi:
 
         _param = self._admin_organizations_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            search=search,
+            is_active=is_active,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3920,6 +4005,10 @@ class AdminOrganizationsApi:
     def admin_organizations_list_with_http_info(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Organizations per page (1 to 100).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Organizations whose name or slug contains this text.")] = None,
+        is_active: Annotated[Optional[StrictBool], Field(description="Only active (`true`) or inactive (`false`) organizations.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3938,6 +4027,14 @@ class AdminOrganizationsApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Organizations per page (1 to 100).
+        :type limit: int
+        :param search: Organizations whose name or slug contains this text.
+        :type search: str
+        :param is_active: Only active (`true`) or inactive (`false`) organizations.
+        :type is_active: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3962,6 +4059,10 @@ class AdminOrganizationsApi:
 
         _param = self._admin_organizations_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            search=search,
+            is_active=is_active,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3986,6 +4087,10 @@ class AdminOrganizationsApi:
     def admin_organizations_list_without_preload_content(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Organizations per page (1 to 100).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Organizations whose name or slug contains this text.")] = None,
+        is_active: Annotated[Optional[StrictBool], Field(description="Only active (`true`) or inactive (`false`) organizations.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4004,6 +4109,14 @@ class AdminOrganizationsApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Organizations per page (1 to 100).
+        :type limit: int
+        :param search: Organizations whose name or slug contains this text.
+        :type search: str
+        :param is_active: Only active (`true`) or inactive (`false`) organizations.
+        :type is_active: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4028,6 +4141,10 @@ class AdminOrganizationsApi:
 
         _param = self._admin_organizations_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            search=search,
+            is_active=is_active,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4047,6 +4164,10 @@ class AdminOrganizationsApi:
     def _admin_organizations_list_serialize(
         self,
         org_id,
+        page,
+        limit,
+        search,
+        is_active,
         _request_auth,
         _content_type,
         _headers,
@@ -4071,6 +4192,22 @@ class AdminOrganizationsApi:
         if org_id is not None:
             _path_params['orgId'] = org_id
         # process the query parameters
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if is_active is not None:
+            
+            _query_params.append(('isActive', is_active))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

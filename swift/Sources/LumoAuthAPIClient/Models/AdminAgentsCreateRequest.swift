@@ -12,13 +12,14 @@ import AnyCodable
 
 public struct AdminAgentsCreateRequest: Codable, JSONEncodable, Hashable {
 
-    public enum IdentityType: String, Codable, CaseIterable {
+    public enum IdentityType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case workload = "workload"
         case aauth = "aauth"
         case privateKeyJwt = "private_key_jwt"
         case clientSecret = "client_secret"
         case apiKey = "api_key"
         case custom = "custom"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     /** Required. Human-readable agent name. */
     public var name: String?
@@ -34,8 +35,10 @@ public struct AdminAgentsCreateRequest: Codable, JSONEncodable, Hashable {
     public var jwksUri: String?
     /** Whether the agent may act for users of the organization: approval prompts on their phones, Token Vault connections, the on-behalf-of token exchange and JIT requests for a user. Needs the delegation feature of the plan. Default false. */
     public var canActOnBehalfOfUsers: Bool?
+    /** The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key. */
+    public var ownerId: String?
 
-    public init(name: String? = nil, description: String? = nil, capabilities: [String]? = nil, budgetPolicy: [String: AnyCodable]? = nil, identityType: IdentityType? = nil, jwks: [String: AnyCodable]? = nil, jwksUri: String? = nil, canActOnBehalfOfUsers: Bool? = nil) {
+    public init(name: String? = nil, description: String? = nil, capabilities: [String]? = nil, budgetPolicy: [String: AnyCodable]? = nil, identityType: IdentityType? = nil, jwks: [String: AnyCodable]? = nil, jwksUri: String? = nil, canActOnBehalfOfUsers: Bool? = nil, ownerId: String? = nil) {
         self.name = name
         self.description = description
         self.capabilities = capabilities
@@ -44,6 +47,7 @@ public struct AdminAgentsCreateRequest: Codable, JSONEncodable, Hashable {
         self.jwks = jwks
         self.jwksUri = jwksUri
         self.canActOnBehalfOfUsers = canActOnBehalfOfUsers
+        self.ownerId = ownerId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -55,6 +59,7 @@ public struct AdminAgentsCreateRequest: Codable, JSONEncodable, Hashable {
         case jwks
         case jwksUri
         case canActOnBehalfOfUsers
+        case ownerId
     }
 
     // Encodable protocol methods
@@ -69,6 +74,7 @@ public struct AdminAgentsCreateRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(jwks, forKey: .jwks)
         try container.encodeIfPresent(jwksUri, forKey: .jwksUri)
         try container.encodeIfPresent(canActOnBehalfOfUsers, forKey: .canActOnBehalfOfUsers)
+        try container.encodeIfPresent(ownerId, forKey: .ownerId)
     }
 }
 

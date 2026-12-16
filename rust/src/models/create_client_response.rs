@@ -17,6 +17,9 @@ pub struct CreateClientResponse {
     pub data: Option<Box<models::CreateClientResponseData>>,
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
+    /// Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none.
+    #[serde(rename = "ignoredFields", skip_serializing_if = "Option::is_none")]
+    pub ignored_fields: Option<Vec<String>>,
 }
 
 impl CreateClientResponse {
@@ -24,6 +27,7 @@ impl CreateClientResponse {
         CreateClientResponse {
             data: None,
             message: None,
+            ignored_fields: None,
         }
     }
 }

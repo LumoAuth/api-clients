@@ -126,7 +126,11 @@ public class AdminOrganizationsApiTest {
     public void adminOrgMembersListTest() throws ApiException {
         String orgId = null;
         String organizationId = null;
-        AdminOrgMembersListResponse response = api.adminOrgMembersList(orgId, organizationId);
+        Integer page = null;
+        Integer limit = null;
+        String search = null;
+        String status = null;
+        AdminOrgMembersListResponse response = api.adminOrgMembersList(orgId, organizationId, page, limit, search, status);
         // TODO: test validations
     }
 
@@ -232,7 +236,11 @@ public class AdminOrganizationsApiTest {
     @Test
     public void adminOrganizationsListTest() throws ApiException {
         String orgId = null;
-        AdminOrganizationsListResponse response = api.adminOrganizationsList(orgId);
+        Integer page = null;
+        Integer limit = null;
+        String search = null;
+        Boolean isActive = null;
+        AdminOrganizationsListResponse response = api.adminOrganizationsList(orgId, page, limit, search, isActive);
         // TODO: test validations
     }
 

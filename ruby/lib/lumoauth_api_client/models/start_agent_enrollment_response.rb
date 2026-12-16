@@ -27,6 +27,9 @@ module LumoAuthApiClient
     # First 16 characters of the RFC 7638 thumbprint of the key, in groups of four.
     attr_accessor :key_fingerprint
 
+    # How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read.
+    attr_accessor :pre_ticked
+
     attr_accessor :expires_in
 
     attr_accessor :interval
@@ -39,6 +42,7 @@ module LumoAuthApiClient
         :'verification_uri' => :'verification_uri',
         :'verification_uri_complete' => :'verification_uri_complete',
         :'key_fingerprint' => :'key_fingerprint',
+        :'pre_ticked' => :'pre_ticked',
         :'expires_in' => :'expires_in',
         :'interval' => :'interval'
       }
@@ -62,6 +66,7 @@ module LumoAuthApiClient
         :'verification_uri' => :'String',
         :'verification_uri_complete' => :'String',
         :'key_fingerprint' => :'String',
+        :'pre_ticked' => :'Integer',
         :'expires_in' => :'Integer',
         :'interval' => :'Integer'
       }
@@ -119,6 +124,10 @@ module LumoAuthApiClient
         self.key_fingerprint = nil
       end
 
+      if attributes.key?(:'pre_ticked')
+        self.pre_ticked = attributes[:'pre_ticked']
+      end
+
       if attributes.key?(:'expires_in')
         self.expires_in = attributes[:'expires_in']
       else
@@ -157,6 +166,10 @@ module LumoAuthApiClient
         invalid_properties.push('invalid value for "key_fingerprint", key_fingerprint cannot be nil.')
       end
 
+      if !@pre_ticked.nil? && @pre_ticked < 0
+        invalid_properties.push('invalid value for "pre_ticked", must be greater than or equal to 0.')
+      end
+
       if @expires_in.nil?
         invalid_properties.push('invalid value for "expires_in", expires_in cannot be nil.')
       end
@@ -177,6 +190,7 @@ module LumoAuthApiClient
       return false if @verification_uri.nil?
       return false if @verification_uri_complete.nil?
       return false if @key_fingerprint.nil?
+      return false if !@pre_ticked.nil? && @pre_ticked < 0
       return false if @expires_in.nil?
       return false if @interval.nil?
       true
@@ -233,6 +247,20 @@ module LumoAuthApiClient
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] pre_ticked Value to be assigned
+    def pre_ticked=(pre_ticked)
+      if pre_ticked.nil?
+        fail ArgumentError, 'pre_ticked cannot be nil'
+      end
+
+      if pre_ticked < 0
+        fail ArgumentError, 'invalid value for "pre_ticked", must be greater than or equal to 0.'
+      end
+
+      @pre_ticked = pre_ticked
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] expires_in Value to be assigned
     def expires_in=(expires_in)
       if expires_in.nil?
@@ -262,6 +290,7 @@ module LumoAuthApiClient
           verification_uri == o.verification_uri &&
           verification_uri_complete == o.verification_uri_complete &&
           key_fingerprint == o.key_fingerprint &&
+          pre_ticked == o.pre_ticked &&
           expires_in == o.expires_in &&
           interval == o.interval
     end
@@ -275,7 +304,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [enrollment_code, user_code, verification_uri, verification_uri_complete, key_fingerprint, expires_in, interval].hash
+      [enrollment_code, user_code, verification_uri, verification_uri_complete, key_fingerprint, pre_ticked, expires_in, interval].hash
     end
 
     # Builds the object from hash

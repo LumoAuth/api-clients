@@ -36,9 +36,15 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Defines Mode
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum ModeEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Off for value: off
             /// </summary>
@@ -67,9 +73,15 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Defines Feedback
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum FeedbackEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Off for value: off
             /// </summary>

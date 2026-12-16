@@ -64,6 +64,9 @@ pub enum Purpose {
     Enroll,
     #[serde(rename = "recovery")]
     Recovery,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Purpose {
@@ -84,6 +87,9 @@ pub enum Status {
     Expired,
     #[serde(rename = "failed")]
     Failed,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Status {
@@ -104,6 +110,9 @@ pub enum Delivery {
     CodeExpected,
     #[serde(rename = "webauthn")]
     Webauthn,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Delivery {

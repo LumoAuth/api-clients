@@ -313,7 +313,6 @@ func (o *AbacAttributesCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	varAbacAttributesCreateRequest := _AbacAttributesCreateRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAbacAttributesCreateRequest)
 
 	if err != nil {

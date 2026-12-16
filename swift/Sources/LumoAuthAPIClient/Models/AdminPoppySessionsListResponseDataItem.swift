@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct AdminPoppySessionsListResponseDataItem: Codable, JSONEncodable, Hashable {
 
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case active = "active"
         case ended = "ended"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var id: Int?
     public var clientId: String?

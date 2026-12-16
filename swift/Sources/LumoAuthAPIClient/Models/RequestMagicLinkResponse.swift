@@ -12,8 +12,9 @@ import AnyCodable
 
 public struct RequestMagicLinkResponse: Codable, JSONEncodable, Hashable {
 
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case sent = "sent"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var status: Status
 

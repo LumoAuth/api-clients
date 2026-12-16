@@ -23,6 +23,7 @@ Computed security posture checklist (src/Service/McpPosture).
 | STRONG | &quot;strong&quot; |
 | ATTENTION | &quot;attention&quot; |
 | WEAK | &quot;weak&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

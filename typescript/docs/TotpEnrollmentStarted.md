@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **id** | **string** |  | [optional] [default to undefined]
 **state** | **string** |  | [optional] [default to undefined]
 **otpauth_uri** | **string** |  | [optional] [default to undefined]
-**secret** | **string** |  | [optional] [default to undefined]
+**secret** | **string** |  | [default to undefined]
 **secret_grouped** | **string** |  | [optional] [default to undefined]
 **qr_data_uri** | **string** |  | [optional] [default to undefined]
 **expires_at** | **string** |  | [optional] [default to undefined]

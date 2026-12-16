@@ -55,7 +55,7 @@ import io.lumoauth.client.JSON;
 /**
  * One enrolled authenticator. &#x60;id&#x60; is a stable reference such as &#x60;totp:12&#x60; or &#x60;passkey:7&#x60;.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class MfaAuthenticator {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -79,7 +79,9 @@ public class MfaAuthenticator {
     
     EMAIL_OTP("email_otp"),
     
-    RECOVERY_CODE("recovery_code");
+    RECOVERY_CODE("recovery_code"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -102,7 +104,7 @@ public class MfaAuthenticator {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<TypeEnum> {
@@ -145,7 +147,9 @@ public class MfaAuthenticator {
     
     SUSPENDED("suspended"),
     
-    REVOKED("revoked");
+    REVOKED("revoked"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -168,7 +172,7 @@ public class MfaAuthenticator {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<StateEnum> {
@@ -218,7 +222,9 @@ public class MfaAuthenticator {
     
     BASIC("Basic"),
     
-    RECOVERY("Recovery");
+    RECOVERY("Recovery"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -241,7 +247,7 @@ public class MfaAuthenticator {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<TierLabelEnum> {
@@ -665,12 +671,7 @@ public class MfaAuthenticator {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!MfaAuthenticator.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `MfaAuthenticator` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
+      // Fields that this version does not know are ignored: a newer server can send them.
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));

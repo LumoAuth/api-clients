@@ -615,7 +615,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_social_providers_list**
-> AdminSocialProvidersListResponse admin_social_providers_list(org_id)
+> AdminSocialProvidersListResponse admin_social_providers_list(org_id, page=page, limit=limit, enabled=enabled, provider=provider, sort_by=sort_by, sort_dir=sort_dir)
 
 List social login providers
 
@@ -657,10 +657,16 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lumoauth_api_client.AdminIdentityProvidersApi(api_client)
     org_id = 'org_id_example' # str | 
+    page = 1 # int | Page number. (optional) (default to 1)
+    limit = 25 # int | Providers per page (1 to 100). (optional) (default to 25)
+    enabled = True # bool | Only enabled (`true`) or disabled (`false`) providers. (optional)
+    provider = 'provider_example' # str | Only the provider with this key, for example `google`. (optional)
+    sort_by = 'sort_by_example' # str | Sort field. (optional)
+    sort_dir = ASC # str | Sort direction. Used only together with sortBy. (optional) (default to ASC)
 
     try:
         # List social login providers
-        api_response = api_instance.admin_social_providers_list(org_id)
+        api_response = api_instance.admin_social_providers_list(org_id, page=page, limit=limit, enabled=enabled, provider=provider, sort_by=sort_by, sort_dir=sort_dir)
         print("The response of AdminIdentityProvidersApi->admin_social_providers_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -675,6 +681,12 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
+ **page** | **int**| Page number. | [optional] [default to 1]
+ **limit** | **int**| Providers per page (1 to 100). | [optional] [default to 25]
+ **enabled** | **bool**| Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. | [optional] 
+ **provider** | **str**| Only the provider with this key, for example &#x60;google&#x60;. | [optional] 
+ **sort_by** | **str**| Sort field. | [optional] 
+ **sort_dir** | **str**| Sort direction. Used only together with sortBy. | [optional] [default to ASC]
 
 ### Return type
 

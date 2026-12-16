@@ -43,15 +43,7 @@ class ScimSettingsInbound(BaseModel):
     deprovisioning_action: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["enabled", "bearer_token", "bearer_token_hash", "bearer_token_preview", "token_created_at", "allow_user_creation", "allow_user_updates", "allow_user_deletion", "allow_group_operations", "protected_attributes", "auto_activate_users", "deprovisioning_action"]
 
-    @field_validator('deprovisioning_action')
-    def deprovisioning_action_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['soft_delete', 'deactivate', 'hard_delete']):
-            raise ValueError("must be one of enum values ('soft_delete', 'deactivate', 'hard_delete')")
-        return value
+    # `deprovisioning_action` is one of: 'soft_delete', 'deactivate', 'hard_delete'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

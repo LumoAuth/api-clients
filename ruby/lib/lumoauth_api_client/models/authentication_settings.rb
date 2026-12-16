@@ -64,9 +64,14 @@ module LumoAuthApiClient
 
     attr_accessor :cimd_localhost_redirect_policy
 
+    # Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains).
     attr_accessor :xaa_idp_enabled
 
+    # Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains).
     attr_accessor :xaa_resource_enabled
+
+    # Refuse an identity assertion that has no scope claim.
+    attr_accessor :xaa_resource_require_scope
 
     attr_accessor :progressive_profiling
 
@@ -118,6 +123,7 @@ module LumoAuthApiClient
         :'cimd_localhost_redirect_policy' => :'cimd_localhost_redirect_policy',
         :'xaa_idp_enabled' => :'xaa_idp_enabled',
         :'xaa_resource_enabled' => :'xaa_resource_enabled',
+        :'xaa_resource_require_scope' => :'xaa_resource_require_scope',
         :'progressive_profiling' => :'progressive_profiling'
       }
     end
@@ -158,6 +164,7 @@ module LumoAuthApiClient
         :'cimd_localhost_redirect_policy' => :'String',
         :'xaa_idp_enabled' => :'Boolean',
         :'xaa_resource_enabled' => :'Boolean',
+        :'xaa_resource_require_scope' => :'Boolean',
         :'progressive_profiling' => :'AuthenticationSettingsProgressiveProfiling'
       }
     end
@@ -287,6 +294,10 @@ module LumoAuthApiClient
         self.xaa_resource_enabled = attributes[:'xaa_resource_enabled']
       end
 
+      if attributes.key?(:'xaa_resource_require_scope')
+        self.xaa_resource_require_scope = attributes[:'xaa_resource_require_scope']
+      end
+
       if attributes.key?(:'progressive_profiling')
         self.progressive_profiling = attributes[:'progressive_profiling']
       end
@@ -321,13 +332,10 @@ module LumoAuthApiClient
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] no_mfa_action Object to be assigned
     def no_mfa_action=(no_mfa_action)
-      validator = EnumAttributeValidator.new('String', ["allow", "prompt", "email", "block"])
-      unless validator.valid?(no_mfa_action)
-        fail ArgumentError, "invalid value for \"no_mfa_action\", must be one of #{validator.allowable_values}."
-      end
       @no_mfa_action = no_mfa_action
     end
 
@@ -349,13 +357,10 @@ module LumoAuthApiClient
       @session_timeout = session_timeout
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] cimd_localhost_redirect_policy Object to be assigned
     def cimd_localhost_redirect_policy=(cimd_localhost_redirect_policy)
-      validator = EnumAttributeValidator.new('String', ["warn", "block"])
-      unless validator.valid?(cimd_localhost_redirect_policy)
-        fail ArgumentError, "invalid value for \"cimd_localhost_redirect_policy\", must be one of #{validator.allowable_values}."
-      end
       @cimd_localhost_redirect_policy = cimd_localhost_redirect_policy
     end
 
@@ -387,6 +392,7 @@ module LumoAuthApiClient
           cimd_localhost_redirect_policy == o.cimd_localhost_redirect_policy &&
           xaa_idp_enabled == o.xaa_idp_enabled &&
           xaa_resource_enabled == o.xaa_resource_enabled &&
+          xaa_resource_require_scope == o.xaa_resource_require_scope &&
           progressive_profiling == o.progressive_profiling
     end
 
@@ -399,7 +405,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [passkey_enabled, passkeys, mfa_required, mfa_methods, mfa_sms_enabled, mfa_policy, push_auth_required, push_app_name, social_login_enabled, social_providers, social_configs, password_min_length, password_require_special, password_policy, password_rotation_policy, no_mfa_action, session_timeout, dynamic_client_registration_enabled, cimd_enabled, cimd_allowed_domains, cimd_localhost_redirect_policy, xaa_idp_enabled, xaa_resource_enabled, progressive_profiling].hash
+      [passkey_enabled, passkeys, mfa_required, mfa_methods, mfa_sms_enabled, mfa_policy, push_auth_required, push_app_name, social_login_enabled, social_providers, social_configs, password_min_length, password_require_special, password_policy, password_rotation_policy, no_mfa_action, session_timeout, dynamic_client_registration_enabled, cimd_enabled, cimd_allowed_domains, cimd_localhost_redirect_policy, xaa_idp_enabled, xaa_resource_enabled, xaa_resource_require_scope, progressive_profiling].hash
     end
 
     # Builds the object from hash

@@ -278,7 +278,6 @@ func (o *IssueResourceTokenRequest) UnmarshalJSON(data []byte) (err error) {
 	varIssueResourceTokenRequest := _IssueResourceTokenRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varIssueResourceTokenRequest)
 
 	if err != nil {

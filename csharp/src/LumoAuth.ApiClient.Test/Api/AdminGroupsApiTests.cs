@@ -130,7 +130,9 @@ namespace LumoAuth.ApiClient.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
             //string groupId = null;
-            //var response = instance.AdminGroupsGetMembers(orgId, groupId);
+            //int? page = null;
+            //int? limit = null;
+            //var response = instance.AdminGroupsGetMembers(orgId, groupId, page, limit);
             //Assert.IsType<AdminGroupsGetMembersResponse>(response);
         }
 
@@ -155,7 +157,12 @@ namespace LumoAuth.ApiClient.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
-            //var response = instance.AdminGroupsList(orgId);
+            //int? page = null;
+            //int? limit = null;
+            //string? search = null;
+            //string? sortBy = null;
+            //string? sortDir = null;
+            //var response = instance.AdminGroupsList(orgId, page, limit, search, sortBy, sortDir);
             //Assert.IsType<AdminGroupsListResponse>(response);
         }
 

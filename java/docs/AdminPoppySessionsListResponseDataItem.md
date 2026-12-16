@@ -29,6 +29,7 @@
 |---- | -----|
 | ACTIVE | &quot;active&quot; |
 | ENDED | &quot;ended&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

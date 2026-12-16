@@ -48,35 +48,11 @@ class McpServerWrite(BaseModel):
     require_dpop: Optional[StrictBool] = False
     __properties: ClassVar[List[str]] = ["name", "resource_uri", "description", "endpoint_url", "transport", "auth_mode", "status", "scopes_supported", "basic_scopes", "scope_descriptions", "allowed_client_ids", "tool_authorizer_client_ids", "token_lifetime", "require_pkce", "require_resource_param", "require_dpop"]
 
-    @field_validator('transport')
-    def transport_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `transport` is one of: 'http_streamable', 'http_sse', 'stdio'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['http_streamable', 'http_sse', 'stdio']):
-            raise ValueError("must be one of enum values ('http_streamable', 'http_sse', 'stdio')")
-        return value
+    # `auth_mode` is one of: 'oauth', 'none'. Another value is kept as it is: a newer server can send it.
 
-    @field_validator('auth_mode')
-    def auth_mode_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['oauth', 'none']):
-            raise ValueError("must be one of enum values ('oauth', 'none')")
-        return value
-
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['active', 'inactive', 'suspended']):
-            raise ValueError("must be one of enum values ('active', 'inactive', 'suspended')")
-        return value
+    # `status` is one of: 'active', 'inactive', 'suspended'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

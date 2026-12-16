@@ -35,6 +35,9 @@ pub struct AdminAgentsCreateRequest {
     /// Whether the agent may act for users of the organization: approval prompts on their phones, Token Vault connections, the on-behalf-of token exchange and JIT requests for a user. Needs the delegation feature of the plan. Default false.
     #[serde(rename = "canActOnBehalfOfUsers", skip_serializing_if = "Option::is_none")]
     pub can_act_on_behalf_of_users: Option<bool>,
+    /// The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key.
+    #[serde(rename = "ownerId", skip_serializing_if = "Option::is_none")]
+    pub owner_id: Option<String>,
 }
 
 impl AdminAgentsCreateRequest {
@@ -48,6 +51,7 @@ impl AdminAgentsCreateRequest {
             jwks: None,
             jwks_uri: None,
             can_act_on_behalf_of_users: None,
+            owner_id: None,
         }
     }
 }
@@ -66,6 +70,9 @@ pub enum IdentityType {
     ApiKey,
     #[serde(rename = "custom")]
     Custom,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for IdentityType {

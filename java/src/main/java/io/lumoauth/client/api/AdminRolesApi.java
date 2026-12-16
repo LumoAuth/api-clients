@@ -940,6 +940,8 @@ public class AdminRolesApi {
      * Build call for adminRolesGetUsers
      * @param orgId  (required)
      * @param roleId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Users per page (1 to 100). (optional, default to 25)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -950,7 +952,7 @@ public class AdminRolesApi {
         <tr><td> 200 </td><td> Role users </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminRolesGetUsersCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String roleId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminRolesGetUsersCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String roleId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -977,6 +979,14 @@ public class AdminRolesApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -997,7 +1007,7 @@ public class AdminRolesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminRolesGetUsersValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String roleId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminRolesGetUsersValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String roleId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminRolesGetUsers(Async)");
@@ -1008,7 +1018,7 @@ public class AdminRolesApi {
             throw new ApiException("Missing the required parameter 'roleId' when calling adminRolesGetUsers(Async)");
         }
 
-        return adminRolesGetUsersCall(orgId, roleId, _callback);
+        return adminRolesGetUsersCall(orgId, roleId, page, limit, _callback);
 
     }
 
@@ -1017,6 +1027,8 @@ public class AdminRolesApi {
      * 
      * @param orgId  (required)
      * @param roleId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Users per page (1 to 100). (optional, default to 25)
      * @return AdminRolesGetUsersResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1026,8 +1038,8 @@ public class AdminRolesApi {
         <tr><td> 200 </td><td> Role users </td><td>  -  </td></tr>
      </table>
      */
-    public AdminRolesGetUsersResponse adminRolesGetUsers(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String roleId) throws ApiException {
-        ApiResponse<AdminRolesGetUsersResponse> localVarResp = adminRolesGetUsersWithHttpInfo(orgId, roleId);
+    public AdminRolesGetUsersResponse adminRolesGetUsers(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String roleId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit) throws ApiException {
+        ApiResponse<AdminRolesGetUsersResponse> localVarResp = adminRolesGetUsersWithHttpInfo(orgId, roleId, page, limit);
         return localVarResp.getData();
     }
 
@@ -1036,6 +1048,8 @@ public class AdminRolesApi {
      * 
      * @param orgId  (required)
      * @param roleId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Users per page (1 to 100). (optional, default to 25)
      * @return ApiResponse&lt;AdminRolesGetUsersResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1045,8 +1059,8 @@ public class AdminRolesApi {
         <tr><td> 200 </td><td> Role users </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminRolesGetUsersResponse> adminRolesGetUsersWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String roleId) throws ApiException {
-        okhttp3.Call localVarCall = adminRolesGetUsersValidateBeforeCall(orgId, roleId, null);
+    public ApiResponse<AdminRolesGetUsersResponse> adminRolesGetUsersWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String roleId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = adminRolesGetUsersValidateBeforeCall(orgId, roleId, page, limit, null);
         Type localVarReturnType = new TypeToken<AdminRolesGetUsersResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1056,6 +1070,8 @@ public class AdminRolesApi {
      * 
      * @param orgId  (required)
      * @param roleId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Users per page (1 to 100). (optional, default to 25)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1066,9 +1082,9 @@ public class AdminRolesApi {
         <tr><td> 200 </td><td> Role users </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminRolesGetUsersAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String roleId, final ApiCallback<AdminRolesGetUsersResponse> _callback) throws ApiException {
+    public okhttp3.Call adminRolesGetUsersAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String roleId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, final ApiCallback<AdminRolesGetUsersResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminRolesGetUsersValidateBeforeCall(orgId, roleId, _callback);
+        okhttp3.Call localVarCall = adminRolesGetUsersValidateBeforeCall(orgId, roleId, page, limit, _callback);
         Type localVarReturnType = new TypeToken<AdminRolesGetUsersResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1076,6 +1092,12 @@ public class AdminRolesApi {
     /**
      * Build call for adminRolesList
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Roles per page (1 to 100). (optional, default to 25)
+     * @param search Roles whose name or slug contains this text (case-sensitive). (optional)
+     * @param isSystem Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)
+     * @param sortBy Sort field. (optional, default to name)
+     * @param sortDir Sort direction. (optional, default to ASC)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1086,7 +1108,7 @@ public class AdminRolesApi {
         <tr><td> 200 </td><td> Roles </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminRolesListCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminRolesListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isSystem, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1112,6 +1134,30 @@ public class AdminRolesApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (search != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search", search));
+        }
+
+        if (isSystem != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("isSystem", isSystem));
+        }
+
+        if (sortBy != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortBy", sortBy));
+        }
+
+        if (sortDir != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortDir", sortDir));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1132,13 +1178,13 @@ public class AdminRolesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminRolesListValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminRolesListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isSystem, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminRolesList(Async)");
         }
 
-        return adminRolesListCall(orgId, _callback);
+        return adminRolesListCall(orgId, page, limit, search, isSystem, sortBy, sortDir, _callback);
 
     }
 
@@ -1146,6 +1192,12 @@ public class AdminRolesApi {
      * List all roles in the organization
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Roles per page (1 to 100). (optional, default to 25)
+     * @param search Roles whose name or slug contains this text (case-sensitive). (optional)
+     * @param isSystem Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)
+     * @param sortBy Sort field. (optional, default to name)
+     * @param sortDir Sort direction. (optional, default to ASC)
      * @return AdminRolesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1155,8 +1207,8 @@ public class AdminRolesApi {
         <tr><td> 200 </td><td> Roles </td><td>  -  </td></tr>
      </table>
      */
-    public AdminRolesListResponse adminRolesList(@javax.annotation.Nonnull String orgId) throws ApiException {
-        ApiResponse<AdminRolesListResponse> localVarResp = adminRolesListWithHttpInfo(orgId);
+    public AdminRolesListResponse adminRolesList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isSystem, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir) throws ApiException {
+        ApiResponse<AdminRolesListResponse> localVarResp = adminRolesListWithHttpInfo(orgId, page, limit, search, isSystem, sortBy, sortDir);
         return localVarResp.getData();
     }
 
@@ -1164,6 +1216,12 @@ public class AdminRolesApi {
      * List all roles in the organization
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Roles per page (1 to 100). (optional, default to 25)
+     * @param search Roles whose name or slug contains this text (case-sensitive). (optional)
+     * @param isSystem Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)
+     * @param sortBy Sort field. (optional, default to name)
+     * @param sortDir Sort direction. (optional, default to ASC)
      * @return ApiResponse&lt;AdminRolesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1173,8 +1231,8 @@ public class AdminRolesApi {
         <tr><td> 200 </td><td> Roles </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminRolesListResponse> adminRolesListWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
-        okhttp3.Call localVarCall = adminRolesListValidateBeforeCall(orgId, null);
+    public ApiResponse<AdminRolesListResponse> adminRolesListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isSystem, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir) throws ApiException {
+        okhttp3.Call localVarCall = adminRolesListValidateBeforeCall(orgId, page, limit, search, isSystem, sortBy, sortDir, null);
         Type localVarReturnType = new TypeToken<AdminRolesListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1183,6 +1241,12 @@ public class AdminRolesApi {
      * List all roles in the organization (asynchronously)
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Roles per page (1 to 100). (optional, default to 25)
+     * @param search Roles whose name or slug contains this text (case-sensitive). (optional)
+     * @param isSystem Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)
+     * @param sortBy Sort field. (optional, default to name)
+     * @param sortDir Sort direction. (optional, default to ASC)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1193,9 +1257,9 @@ public class AdminRolesApi {
         <tr><td> 200 </td><td> Roles </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminRolesListAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<AdminRolesListResponse> _callback) throws ApiException {
+    public okhttp3.Call adminRolesListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isSystem, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback<AdminRolesListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminRolesListValidateBeforeCall(orgId, _callback);
+        okhttp3.Call localVarCall = adminRolesListValidateBeforeCall(orgId, page, limit, search, isSystem, sortBy, sortDir, _callback);
         Type localVarReturnType = new TypeToken<AdminRolesListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

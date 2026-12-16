@@ -484,6 +484,12 @@ module LumoAuthApiClient
     # List social login providers
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Providers per page (1 to 100). (default to 25)
+    # @option opts [Boolean] :enabled Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers.
+    # @option opts [String] :provider Only the provider with this key, for example &#x60;google&#x60;.
+    # @option opts [String] :sort_by Sort field.
+    # @option opts [String] :sort_dir Sort direction. Used only together with sortBy. (default to 'ASC')
     # @return [AdminSocialProvidersListResponse]
     def admin_social_providers_list(org_id, opts = {})
       data, _status_code, _headers = admin_social_providers_list_with_http_info(org_id, opts)
@@ -493,6 +499,12 @@ module LumoAuthApiClient
     # List social login providers
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Providers per page (1 to 100). (default to 25)
+    # @option opts [Boolean] :enabled Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers.
+    # @option opts [String] :provider Only the provider with this key, for example &#x60;google&#x60;.
+    # @option opts [String] :sort_by Sort field.
+    # @option opts [String] :sort_dir Sort direction. Used only together with sortBy. (default to 'ASC')
     # @return [Array<(AdminSocialProvidersListResponse, Integer, Hash)>] AdminSocialProvidersListResponse data, response status code and response headers
     def admin_social_providers_list_with_http_info(org_id, opts = {})
       if @api_client.config.debugging
@@ -502,11 +514,37 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && org_id.nil?
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminIdentityProvidersApi.admin_social_providers_list"
       end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminIdentityProvidersApi.admin_social_providers_list, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminIdentityProvidersApi.admin_social_providers_list, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminIdentityProvidersApi.admin_social_providers_list, must be greater than or equal to 1.'
+      end
+
+      allowable_values = ["provider", "createdAt"]
+      if @api_client.config.client_side_validation && opts[:'sort_by'] && !allowable_values.include?(opts[:'sort_by'])
+        fail ArgumentError, "invalid value for \"sort_by\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["ASC", "DESC"]
+      if @api_client.config.client_side_validation && opts[:'sort_dir'] && !allowable_values.include?(opts[:'sort_dir'])
+        fail ArgumentError, "invalid value for \"sort_dir\", must be one of #{allowable_values}"
+      end
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'enabled'] = opts[:'enabled'] if !opts[:'enabled'].nil?
+      query_params[:'provider'] = opts[:'provider'] if !opts[:'provider'].nil?
+      query_params[:'sortBy'] = opts[:'sort_by'] if !opts[:'sort_by'].nil?
+      query_params[:'sortDir'] = opts[:'sort_dir'] if !opts[:'sort_dir'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

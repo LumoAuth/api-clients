@@ -23,7 +23,7 @@ var _ MappedNullable = &TokenResponse{}
 // TokenResponse struct for TokenResponse
 type TokenResponse struct {
 	AccessToken string `json:"access_token"`
-	// DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).
+	// DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).
 	TokenType string `json:"token_type"`
 	ExpiresIn int32 `json:"expires_in"`
 	// Space-separated granted scopes. Omitted for Txn-Token and for ID-JAG when no scopes were granted.
@@ -424,7 +424,6 @@ func (o *TokenResponse) UnmarshalJSON(data []byte) (err error) {
 	varTokenResponse := _TokenResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varTokenResponse)
 
 	if err != nil {

@@ -17,7 +17,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictStr, field_validator
+from typing import Optional
 from typing_extensions import Annotated
 from lumoauth_api_client.models.admin_roles_add_permissions_request import AdminRolesAddPermissionsRequest
 from lumoauth_api_client.models.admin_roles_add_user_request import AdminRolesAddUserRequest
@@ -1782,6 +1783,8 @@ class AdminRolesApi:
         self,
         org_id: StrictStr,
         role_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Users per page (1 to 100).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1802,6 +1805,10 @@ class AdminRolesApi:
         :type org_id: str
         :param role_id: (required)
         :type role_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Users per page (1 to 100).
+        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1827,6 +1834,8 @@ class AdminRolesApi:
         _param = self._admin_roles_get_users_serialize(
             org_id=org_id,
             role_id=role_id,
+            page=page,
+            limit=limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1852,6 +1861,8 @@ class AdminRolesApi:
         self,
         org_id: StrictStr,
         role_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Users per page (1 to 100).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1872,6 +1883,10 @@ class AdminRolesApi:
         :type org_id: str
         :param role_id: (required)
         :type role_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Users per page (1 to 100).
+        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1897,6 +1912,8 @@ class AdminRolesApi:
         _param = self._admin_roles_get_users_serialize(
             org_id=org_id,
             role_id=role_id,
+            page=page,
+            limit=limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1922,6 +1939,8 @@ class AdminRolesApi:
         self,
         org_id: StrictStr,
         role_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Users per page (1 to 100).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1942,6 +1961,10 @@ class AdminRolesApi:
         :type org_id: str
         :param role_id: (required)
         :type role_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Users per page (1 to 100).
+        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1967,6 +1990,8 @@ class AdminRolesApi:
         _param = self._admin_roles_get_users_serialize(
             org_id=org_id,
             role_id=role_id,
+            page=page,
+            limit=limit,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1987,6 +2012,8 @@ class AdminRolesApi:
         self,
         org_id,
         role_id,
+        page,
+        limit,
         _request_auth,
         _content_type,
         _headers,
@@ -2013,6 +2040,14 @@ class AdminRolesApi:
         if role_id is not None:
             _path_params['roleId'] = role_id
         # process the query parameters
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -2055,6 +2090,12 @@ class AdminRolesApi:
     def admin_roles_list(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Roles per page (1 to 100).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Roles whose name or slug contains this text (case-sensitive).")] = None,
+        is_system: Annotated[Optional[StrictBool], Field(description="Only system roles (`true`) or only roles of the organization (`false`).")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sort field.")] = None,
+        sort_dir: Annotated[Optional[StrictStr], Field(description="Sort direction.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2073,6 +2114,18 @@ class AdminRolesApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Roles per page (1 to 100).
+        :type limit: int
+        :param search: Roles whose name or slug contains this text (case-sensitive).
+        :type search: str
+        :param is_system: Only system roles (`true`) or only roles of the organization (`false`).
+        :type is_system: bool
+        :param sort_by: Sort field.
+        :type sort_by: str
+        :param sort_dir: Sort direction.
+        :type sort_dir: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2097,6 +2150,12 @@ class AdminRolesApi:
 
         _param = self._admin_roles_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            search=search,
+            is_system=is_system,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2121,6 +2180,12 @@ class AdminRolesApi:
     def admin_roles_list_with_http_info(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Roles per page (1 to 100).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Roles whose name or slug contains this text (case-sensitive).")] = None,
+        is_system: Annotated[Optional[StrictBool], Field(description="Only system roles (`true`) or only roles of the organization (`false`).")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sort field.")] = None,
+        sort_dir: Annotated[Optional[StrictStr], Field(description="Sort direction.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2139,6 +2204,18 @@ class AdminRolesApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Roles per page (1 to 100).
+        :type limit: int
+        :param search: Roles whose name or slug contains this text (case-sensitive).
+        :type search: str
+        :param is_system: Only system roles (`true`) or only roles of the organization (`false`).
+        :type is_system: bool
+        :param sort_by: Sort field.
+        :type sort_by: str
+        :param sort_dir: Sort direction.
+        :type sort_dir: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2163,6 +2240,12 @@ class AdminRolesApi:
 
         _param = self._admin_roles_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            search=search,
+            is_system=is_system,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2187,6 +2270,12 @@ class AdminRolesApi:
     def admin_roles_list_without_preload_content(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Roles per page (1 to 100).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Roles whose name or slug contains this text (case-sensitive).")] = None,
+        is_system: Annotated[Optional[StrictBool], Field(description="Only system roles (`true`) or only roles of the organization (`false`).")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sort field.")] = None,
+        sort_dir: Annotated[Optional[StrictStr], Field(description="Sort direction.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2205,6 +2294,18 @@ class AdminRolesApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Roles per page (1 to 100).
+        :type limit: int
+        :param search: Roles whose name or slug contains this text (case-sensitive).
+        :type search: str
+        :param is_system: Only system roles (`true`) or only roles of the organization (`false`).
+        :type is_system: bool
+        :param sort_by: Sort field.
+        :type sort_by: str
+        :param sort_dir: Sort direction.
+        :type sort_dir: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2229,6 +2330,12 @@ class AdminRolesApi:
 
         _param = self._admin_roles_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            search=search,
+            is_system=is_system,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2248,6 +2355,12 @@ class AdminRolesApi:
     def _admin_roles_list_serialize(
         self,
         org_id,
+        page,
+        limit,
+        search,
+        is_system,
+        sort_by,
+        sort_dir,
         _request_auth,
         _content_type,
         _headers,
@@ -2272,6 +2385,30 @@ class AdminRolesApi:
         if org_id is not None:
             _path_params['orgId'] = org_id
         # process the query parameters
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if is_system is not None:
+            
+            _query_params.append(('isSystem', is_system))
+            
+        if sort_by is not None:
+            
+            _query_params.append(('sortBy', sort_by))
+            
+        if sort_dir is not None:
+            
+            _query_params.append(('sortDir', sort_dir))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

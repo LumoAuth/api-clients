@@ -3,7 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**streamId** | **String** |  | [optional] 
+**streamId** | **String** |  | 
 **iss** | **String** |  | [optional] 
 **aud** | **String** |  | [optional] 
 **delivery** | [**SsfStreamDelivery**](SsfStreamDelivery.md) |  | [optional] 

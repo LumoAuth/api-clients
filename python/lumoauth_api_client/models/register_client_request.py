@@ -47,15 +47,7 @@ class RegisterClientRequest(BaseModel):
     authorization_details_types: Optional[List[StrictStr]] = Field(default=None, description="RFC 9396 §10: the organization's authorization details types that the client will request. A type that the organization does not define is refused (invalid_client_metadata). Stored only for a registration made with an API key that holds admin:clients:register; any other registration gets none (an administrator adds them), and the response shows what was registered.")
     __properties: ClassVar[List[str]] = ["redirect_uris", "client_name", "grant_types", "response_types", "token_endpoint_auth_method", "scope", "jwks_uri", "jwks", "application_type", "post_logout_redirect_uris", "backchannel_logout_uri", "frontchannel_logout_uri", "client_uri", "logo_uri", "policy_uri", "tos_uri", "contacts", "authorization_details_types"]
 
-    @field_validator('application_type')
-    def application_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['web', 'native']):
-            raise ValueError("must be one of enum values ('web', 'native')")
-        return value
+    # `application_type` is one of: 'web', 'native'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

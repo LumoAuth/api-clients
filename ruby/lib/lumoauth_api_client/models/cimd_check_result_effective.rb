@@ -220,23 +220,17 @@ module LumoAuthApiClient
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] application_type Object to be assigned
     def application_type=(application_type)
-      validator = EnumAttributeValidator.new('String', ["web", "native"])
-      unless validator.valid?(application_type)
-        fail ArgumentError, "invalid value for \"application_type\", must be one of #{validator.allowable_values}."
-      end
       @application_type = application_type
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] token_endpoint_auth_method Object to be assigned
     def token_endpoint_auth_method=(token_endpoint_auth_method)
-      validator = EnumAttributeValidator.new('String', ["none", "private_key_jwt"])
-      unless validator.valid?(token_endpoint_auth_method)
-        fail ArgumentError, "invalid value for \"token_endpoint_auth_method\", must be one of #{validator.allowable_values}."
-      end
       @token_endpoint_auth_method = token_endpoint_auth_method
     end
 

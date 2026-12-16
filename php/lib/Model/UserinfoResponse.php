@@ -546,16 +546,7 @@ class UserinfoResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($identityType)) {
             throw new \InvalidArgumentException('non-nullable identityType cannot be null');
         }
-        $allowedValues = $this->getIdentityTypeAllowableValues();
-        if (!in_array($identityType, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'identityType', must be one of '%s'",
-                    $identityType,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['identityType'] = $identityType;
 
         return $this;

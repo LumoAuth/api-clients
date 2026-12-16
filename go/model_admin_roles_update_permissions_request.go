@@ -109,7 +109,6 @@ func (o *AdminRolesUpdatePermissionsRequest) UnmarshalJSON(data []byte) (err err
 	varAdminRolesUpdatePermissionsRequest := _AdminRolesUpdatePermissionsRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminRolesUpdatePermissionsRequest)
 
 	if err != nil {

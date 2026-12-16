@@ -185,7 +185,7 @@ class AdminWebhooksApi
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \LumoAuth\ApiClient\Model\AdminWebhooksCreateResponse
+     * @return |\LumoAuth\ApiClient\Model\AdminWebhooksCreateResponse
      */
     public function adminWebhooksCreate($orgId, $adminWebhooksCreateRequest, string $contentType = self::contentTypes['adminWebhooksCreate'][0])
     {
@@ -204,7 +204,7 @@ class AdminWebhooksApi
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \LumoAuth\ApiClient\Model\AdminWebhooksCreateResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of |\LumoAuth\ApiClient\Model\AdminWebhooksCreateResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function adminWebhooksCreateWithHttpInfo($orgId, $adminWebhooksCreateRequest, string $contentType = self::contentTypes['adminWebhooksCreate'][0])
     {
@@ -777,15 +777,17 @@ class AdminWebhooksApi
      *
      * @param  string $orgId orgId (required)
      * @param  string $webhookId webhookId (required)
+     * @param  int|null $limit Deliveries to return (1 to 200). (optional, default to 50)
+     * @param  string|null $status Only deliveries with this status. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminWebhooksDeliveriesList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminWebhooksDeliveriesListResponse
      */
-    public function adminWebhooksDeliveriesList($orgId, $webhookId, string $contentType = self::contentTypes['adminWebhooksDeliveriesList'][0])
+    public function adminWebhooksDeliveriesList($orgId, $webhookId, $limit = 50, $status = null, string $contentType = self::contentTypes['adminWebhooksDeliveriesList'][0])
     {
-        list($response) = $this->adminWebhooksDeliveriesListWithHttpInfo($orgId, $webhookId, $contentType);
+        list($response) = $this->adminWebhooksDeliveriesListWithHttpInfo($orgId, $webhookId, $limit, $status, $contentType);
         return $response;
     }
 
@@ -796,15 +798,17 @@ class AdminWebhooksApi
      *
      * @param  string $orgId (required)
      * @param  string $webhookId (required)
+     * @param  int|null $limit Deliveries to return (1 to 200). (optional, default to 50)
+     * @param  string|null $status Only deliveries with this status. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminWebhooksDeliveriesList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminWebhooksDeliveriesListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminWebhooksDeliveriesListWithHttpInfo($orgId, $webhookId, string $contentType = self::contentTypes['adminWebhooksDeliveriesList'][0])
+    public function adminWebhooksDeliveriesListWithHttpInfo($orgId, $webhookId, $limit = 50, $status = null, string $contentType = self::contentTypes['adminWebhooksDeliveriesList'][0])
     {
-        $request = $this->adminWebhooksDeliveriesListRequest($orgId, $webhookId, $contentType);
+        $request = $this->adminWebhooksDeliveriesListRequest($orgId, $webhookId, $limit, $status, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -882,14 +886,16 @@ class AdminWebhooksApi
      *
      * @param  string $orgId (required)
      * @param  string $webhookId (required)
+     * @param  int|null $limit Deliveries to return (1 to 200). (optional, default to 50)
+     * @param  string|null $status Only deliveries with this status. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminWebhooksDeliveriesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminWebhooksDeliveriesListAsync($orgId, $webhookId, string $contentType = self::contentTypes['adminWebhooksDeliveriesList'][0])
+    public function adminWebhooksDeliveriesListAsync($orgId, $webhookId, $limit = 50, $status = null, string $contentType = self::contentTypes['adminWebhooksDeliveriesList'][0])
     {
-        return $this->adminWebhooksDeliveriesListAsyncWithHttpInfo($orgId, $webhookId, $contentType)
+        return $this->adminWebhooksDeliveriesListAsyncWithHttpInfo($orgId, $webhookId, $limit, $status, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -904,15 +910,17 @@ class AdminWebhooksApi
      *
      * @param  string $orgId (required)
      * @param  string $webhookId (required)
+     * @param  int|null $limit Deliveries to return (1 to 200). (optional, default to 50)
+     * @param  string|null $status Only deliveries with this status. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminWebhooksDeliveriesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminWebhooksDeliveriesListAsyncWithHttpInfo($orgId, $webhookId, string $contentType = self::contentTypes['adminWebhooksDeliveriesList'][0])
+    public function adminWebhooksDeliveriesListAsyncWithHttpInfo($orgId, $webhookId, $limit = 50, $status = null, string $contentType = self::contentTypes['adminWebhooksDeliveriesList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminWebhooksDeliveriesListResponse';
-        $request = $this->adminWebhooksDeliveriesListRequest($orgId, $webhookId, $contentType);
+        $request = $this->adminWebhooksDeliveriesListRequest($orgId, $webhookId, $limit, $status, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -955,12 +963,14 @@ class AdminWebhooksApi
      *
      * @param  string $orgId (required)
      * @param  string $webhookId (required)
+     * @param  int|null $limit Deliveries to return (1 to 200). (optional, default to 50)
+     * @param  string|null $status Only deliveries with this status. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminWebhooksDeliveriesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminWebhooksDeliveriesListRequest($orgId, $webhookId, string $contentType = self::contentTypes['adminWebhooksDeliveriesList'][0])
+    public function adminWebhooksDeliveriesListRequest($orgId, $webhookId, $limit = 50, $status = null, string $contentType = self::contentTypes['adminWebhooksDeliveriesList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -980,6 +990,14 @@ class AdminWebhooksApi
             throw new \InvalidArgumentException("invalid value for \"webhookId\" when calling AdminWebhooksApi.adminWebhooksDeliveriesList, must conform to the pattern /[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]/.");
         }
         
+        if ($limit !== null && $limit > 200) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminWebhooksApi.adminWebhooksDeliveriesList, must be smaller than or equal to 200.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminWebhooksApi.adminWebhooksDeliveriesList, must be bigger than or equal to 1.');
+        }
+        
+
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries';
         $formParams = [];
@@ -988,6 +1006,24 @@ class AdminWebhooksApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $status,
+            'status', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params
@@ -2293,15 +2329,21 @@ class AdminWebhooksApi
      * List webhooks
      *
      * @param  string $orgId orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Webhooks per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)
+     * @param  string|null $event Only webhooks that receive this event type. (optional)
+     * @param  string|null $sortBy Sort field. (optional)
+     * @param  string|null $sortDir Sort direction. Used only together with sortBy. (optional, default to 'DESC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminWebhooksList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminWebhooksListResponse
      */
-    public function adminWebhooksList($orgId, string $contentType = self::contentTypes['adminWebhooksList'][0])
+    public function adminWebhooksList($orgId, $page = 1, $limit = 25, $isActive = null, $event = null, $sortBy = null, $sortDir = 'DESC', string $contentType = self::contentTypes['adminWebhooksList'][0])
     {
-        list($response) = $this->adminWebhooksListWithHttpInfo($orgId, $contentType);
+        list($response) = $this->adminWebhooksListWithHttpInfo($orgId, $page, $limit, $isActive, $event, $sortBy, $sortDir, $contentType);
         return $response;
     }
 
@@ -2311,15 +2353,21 @@ class AdminWebhooksApi
      * List webhooks
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Webhooks per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)
+     * @param  string|null $event Only webhooks that receive this event type. (optional)
+     * @param  string|null $sortBy Sort field. (optional)
+     * @param  string|null $sortDir Sort direction. Used only together with sortBy. (optional, default to 'DESC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminWebhooksList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminWebhooksListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminWebhooksListWithHttpInfo($orgId, string $contentType = self::contentTypes['adminWebhooksList'][0])
+    public function adminWebhooksListWithHttpInfo($orgId, $page = 1, $limit = 25, $isActive = null, $event = null, $sortBy = null, $sortDir = 'DESC', string $contentType = self::contentTypes['adminWebhooksList'][0])
     {
-        $request = $this->adminWebhooksListRequest($orgId, $contentType);
+        $request = $this->adminWebhooksListRequest($orgId, $page, $limit, $isActive, $event, $sortBy, $sortDir, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2396,14 +2444,20 @@ class AdminWebhooksApi
      * List webhooks
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Webhooks per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)
+     * @param  string|null $event Only webhooks that receive this event type. (optional)
+     * @param  string|null $sortBy Sort field. (optional)
+     * @param  string|null $sortDir Sort direction. Used only together with sortBy. (optional, default to 'DESC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminWebhooksList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminWebhooksListAsync($orgId, string $contentType = self::contentTypes['adminWebhooksList'][0])
+    public function adminWebhooksListAsync($orgId, $page = 1, $limit = 25, $isActive = null, $event = null, $sortBy = null, $sortDir = 'DESC', string $contentType = self::contentTypes['adminWebhooksList'][0])
     {
-        return $this->adminWebhooksListAsyncWithHttpInfo($orgId, $contentType)
+        return $this->adminWebhooksListAsyncWithHttpInfo($orgId, $page, $limit, $isActive, $event, $sortBy, $sortDir, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2417,15 +2471,21 @@ class AdminWebhooksApi
      * List webhooks
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Webhooks per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)
+     * @param  string|null $event Only webhooks that receive this event type. (optional)
+     * @param  string|null $sortBy Sort field. (optional)
+     * @param  string|null $sortDir Sort direction. Used only together with sortBy. (optional, default to 'DESC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminWebhooksList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminWebhooksListAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['adminWebhooksList'][0])
+    public function adminWebhooksListAsyncWithHttpInfo($orgId, $page = 1, $limit = 25, $isActive = null, $event = null, $sortBy = null, $sortDir = 'DESC', string $contentType = self::contentTypes['adminWebhooksList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminWebhooksListResponse';
-        $request = $this->adminWebhooksListRequest($orgId, $contentType);
+        $request = $this->adminWebhooksListRequest($orgId, $page, $limit, $isActive, $event, $sortBy, $sortDir, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2467,12 +2527,18 @@ class AdminWebhooksApi
      * Create request for operation 'adminWebhooksList'
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Webhooks per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)
+     * @param  string|null $event Only webhooks that receive this event type. (optional)
+     * @param  string|null $sortBy Sort field. (optional)
+     * @param  string|null $sortDir Sort direction. Used only together with sortBy. (optional, default to 'DESC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminWebhooksList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminWebhooksListRequest($orgId, string $contentType = self::contentTypes['adminWebhooksList'][0])
+    public function adminWebhooksListRequest($orgId, $page = 1, $limit = 25, $isActive = null, $event = null, $sortBy = null, $sortDir = 'DESC', string $contentType = self::contentTypes['adminWebhooksList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -2482,6 +2548,21 @@ class AdminWebhooksApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminWebhooksApi.adminWebhooksList, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminWebhooksApi.adminWebhooksList, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminWebhooksApi.adminWebhooksList, must be bigger than or equal to 1.');
+        }
+        
+
+
+
+
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/webhooks';
         $formParams = [];
@@ -2490,6 +2571,60 @@ class AdminWebhooksApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $isActive,
+            'isActive', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $event,
+            'event', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortBy,
+            'sortBy', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortDir,
+            'sortDir', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params
@@ -3174,7 +3309,7 @@ class AdminWebhooksApi
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \LumoAuth\ApiClient\Model\AdminWebhooksTunnelStartResponse
+     * @return |\LumoAuth\ApiClient\Model\AdminWebhooksTunnelStartResponse
      */
     public function adminWebhooksTunnelStart($orgId, string $contentType = self::contentTypes['adminWebhooksTunnelStart'][0])
     {
@@ -3192,7 +3327,7 @@ class AdminWebhooksApi
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \LumoAuth\ApiClient\Model\AdminWebhooksTunnelStartResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of |\LumoAuth\ApiClient\Model\AdminWebhooksTunnelStartResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function adminWebhooksTunnelStartWithHttpInfo($orgId, string $contentType = self::contentTypes['adminWebhooksTunnelStart'][0])
     {

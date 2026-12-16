@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | [optional] 
 **state** | **str** |  | [optional] 
-**masked_phone** | **str** |  | [optional] 
+**masked_phone** | **str** |  | 
 **resend_after** | **int** | Seconds until a new code may be requested | [optional] 
 
 ## Example

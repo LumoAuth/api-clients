@@ -36,6 +36,7 @@ The verification result. `active` true — the request is verified; false — re
 | ACCOUNT_REQUIRED | &quot;account_required&quot; |
 | INSUFFICIENT_SCOPE | &quot;insufficient_scope&quot; |
 | TOO_MANY_REQUESTS | &quot;too_many_requests&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

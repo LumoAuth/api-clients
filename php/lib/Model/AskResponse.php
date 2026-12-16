@@ -481,16 +481,7 @@ class AskResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($decidedBy)) {
             throw new \InvalidArgumentException('non-nullable decidedBy cannot be null');
         }
-        $allowedValues = $this->getDecidedByAllowableValues();
-        if (!in_array($decidedBy, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'decidedBy', must be one of '%s'",
-                    $decidedBy,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['decidedBy'] = $decidedBy;
 
         return $this;

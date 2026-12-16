@@ -119,6 +119,8 @@ module LumoAuthApiClient
 
       if attributes.key?(:'stream_id')
         self.stream_id = attributes[:'stream_id']
+      else
+        self.stream_id = nil
       end
 
       if attributes.key?(:'iss')
@@ -165,6 +167,10 @@ module LumoAuthApiClient
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if @stream_id.nil?
+        invalid_properties.push('invalid value for "stream_id", stream_id cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -172,18 +178,26 @@ module LumoAuthApiClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if @stream_id.nil?
       status_validator = EnumAttributeValidator.new('String', ["enabled", "paused", "disabled"])
       return false unless status_validator.valid?(@status)
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method with validation
+    # @param [Object] stream_id Value to be assigned
+    def stream_id=(stream_id)
+      if stream_id.nil?
+        fail ArgumentError, 'stream_id cannot be nil'
+      end
+
+      @stream_id = stream_id
+    end
+
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] status Object to be assigned
     def status=(status)
-      validator = EnumAttributeValidator.new('String', ["enabled", "paused", "disabled"])
-      unless validator.valid?(status)
-        fail ArgumentError, "invalid value for \"status\", must be one of #{validator.allowable_values}."
-      end
       @status = status
     end
 

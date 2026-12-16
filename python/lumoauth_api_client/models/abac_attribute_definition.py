@@ -43,15 +43,7 @@ class AbacAttributeDefinition(BaseModel):
     updated_at: Optional[datetime] = Field(default=None, alias="updatedAt")
     __properties: ClassVar[List[str]] = ["id", "name", "slug", "description", "attributeType", "dataType", "validationRules", "defaultValue", "isRequired", "isSystem", "builtIn", "createdAt", "updatedAt"]
 
-    @field_validator('attribute_type')
-    def attribute_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['user', 'resource', 'environment']):
-            raise ValueError("must be one of enum values ('user', 'resource', 'environment')")
-        return value
+    # `attribute_type` is one of: 'user', 'resource', 'environment'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

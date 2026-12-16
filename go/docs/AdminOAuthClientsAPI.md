@@ -460,7 +460,7 @@ Name | Type | Description  | Notes
 
 ## DisableClient
 
-> UpdateClientResponse DisableClient(ctx, orgId, clientId).Execute()
+> EnableClientResponse DisableClient(ctx, orgId, clientId).Execute()
 
 Disable an OAuth client
 
@@ -487,7 +487,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminOAuthClientsAPI.DisableClient``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DisableClient`: UpdateClientResponse
+	// response from `DisableClient`: EnableClientResponse
 	fmt.Fprintf(os.Stdout, "Response from `AdminOAuthClientsAPI.DisableClient`: %v\n", resp)
 }
 ```
@@ -513,7 +513,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**UpdateClientResponse**](UpdateClientResponse.md)
+[**EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -531,7 +531,7 @@ Name | Type | Description  | Notes
 
 ## EnableClient
 
-> UpdateClientResponse EnableClient(ctx, orgId, clientId).Execute()
+> EnableClientResponse EnableClient(ctx, orgId, clientId).Execute()
 
 Enable an OAuth client
 
@@ -560,7 +560,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminOAuthClientsAPI.EnableClient``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EnableClient`: UpdateClientResponse
+	// response from `EnableClient`: EnableClientResponse
 	fmt.Fprintf(os.Stdout, "Response from `AdminOAuthClientsAPI.EnableClient`: %v\n", resp)
 }
 ```
@@ -586,7 +586,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**UpdateClientResponse**](UpdateClientResponse.md)
+[**EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -887,7 +887,7 @@ Name | Type | Description  | Notes
 
 ## ListClients
 
-> ListClientsResponse ListClients(ctx, orgId).Execute()
+> ListClientsResponse ListClients(ctx, orgId).Page(page).Limit(limit).Search(search).IsPublic(isPublic).Execute()
 
 List OAuth clients
 
@@ -905,10 +905,14 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Clients per page (1 to 100). (optional) (default to 25)
+	search := "search_example" // string | Clients whose name or client ID contains this text (case-sensitive). (optional)
+	isPublic := true // bool | Only public (`true`) or only confidential (`false`) clients. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminOAuthClientsAPI.ListClients(context.Background(), orgId).Execute()
+	resp, r, err := apiClient.AdminOAuthClientsAPI.ListClients(context.Background(), orgId).Page(page).Limit(limit).Search(search).IsPublic(isPublic).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminOAuthClientsAPI.ListClients``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -934,6 +938,10 @@ Other parameters are passed through a pointer to a apiListClientsRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Clients per page (1 to 100). | [default to 25]
+ **search** | **string** | Clients whose name or client ID contains this text (case-sensitive). | 
+ **isPublic** | **bool** | Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. | 
 
 ### Return type
 

@@ -404,16 +404,7 @@ class AskRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($audit)) {
             throw new \InvalidArgumentException('non-nullable audit cannot be null');
         }
-        $allowedValues = $this->getAuditAllowableValues();
-        if (!in_array($audit, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'audit', must be one of '%s'",
-                    $audit,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['audit'] = $audit;
 
         return $this;

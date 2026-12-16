@@ -369,16 +369,7 @@ class CreateMfaChallengeRequest implements ModelInterface, ArrayAccess, \JsonSer
         if (is_null($purpose)) {
             throw new \InvalidArgumentException('non-nullable purpose cannot be null');
         }
-        $allowedValues = $this->getPurposeAllowableValues();
-        if (!in_array($purpose, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'purpose', must be one of '%s'",
-                    $purpose,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['purpose'] = $purpose;
 
         return $this;

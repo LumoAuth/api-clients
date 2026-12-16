@@ -22,6 +22,21 @@ func Test_lumoauthclient_AuthorizationAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test AuthorizationAPIService AbacUserAttributes", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var userId string
+
+		resp, httpRes, err := apiClient.AuthorizationAPI.AbacUserAttributes(context.Background(), orgId, userId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AuthorizationAPIService CheckAbac", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

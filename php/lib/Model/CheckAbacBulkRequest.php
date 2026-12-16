@@ -59,6 +59,7 @@ class CheckAbacBulkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
       */
     protected static $openAPITypes = [
         'checks' => 'array<string,mixed>[]',
+        'userId' => 'string',
         'environment' => 'array<string,mixed>'
     ];
 
@@ -71,6 +72,7 @@ class CheckAbacBulkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
       */
     protected static $openAPIFormats = [
         'checks' => null,
+        'userId' => 'uuid',
         'environment' => null
     ];
 
@@ -81,6 +83,7 @@ class CheckAbacBulkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
       */
     protected static array $openAPINullables = [
         'checks' => false,
+        'userId' => false,
         'environment' => false
     ];
 
@@ -171,6 +174,7 @@ class CheckAbacBulkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $attributeMap = [
         'checks' => 'checks',
+        'userId' => 'userId',
         'environment' => 'environment'
     ];
 
@@ -181,6 +185,7 @@ class CheckAbacBulkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $setters = [
         'checks' => 'setChecks',
+        'userId' => 'setUserId',
         'environment' => 'setEnvironment'
     ];
 
@@ -191,6 +196,7 @@ class CheckAbacBulkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $getters = [
         'checks' => 'getChecks',
+        'userId' => 'getUserId',
         'environment' => 'getEnvironment'
     ];
 
@@ -252,6 +258,7 @@ class CheckAbacBulkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     public function __construct(?array $data = null)
     {
         $this->setIfExists('checks', $data ?? [], null);
+        $this->setIfExists('userId', $data ?? [], null);
         $this->setIfExists('environment', $data ?? [], null);
     }
 
@@ -323,6 +330,33 @@ class CheckAbacBulkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable checks cannot be null');
         }
         $this->container['checks'] = $checks;
+
+        return $this;
+    }
+
+    /**
+     * Gets userId
+     *
+     * @return string|null
+     */
+    public function getUserId()
+    {
+        return $this->container['userId'];
+    }
+
+    /**
+     * Sets userId
+     *
+     * @param string|null $userId Ask about this user instead of the caller, for every check. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+     *
+     * @return self
+     */
+    public function setUserId($userId)
+    {
+        if (is_null($userId)) {
+            throw new \InvalidArgumentException('non-nullable userId cannot be null');
+        }
+        $this->container['userId'] = $userId;
 
         return $this;
     }

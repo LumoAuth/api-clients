@@ -20,6 +20,7 @@ use super::{Error, configuration, ContentType};
 #[serde(untagged)]
 pub enum AdminPoppyDomainCheckError {
     Status422(),
+    Status429(),
     UnknownValue(serde_json::Value),
 }
 

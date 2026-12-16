@@ -143,7 +143,9 @@ namespace LumoAuth.ApiClient.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
             //string roleId = null;
-            //var response = instance.AdminRolesGetUsers(orgId, roleId);
+            //int? page = null;
+            //int? limit = null;
+            //var response = instance.AdminRolesGetUsers(orgId, roleId, page, limit);
             //Assert.IsType<AdminRolesGetUsersResponse>(response);
         }
 
@@ -155,7 +157,13 @@ namespace LumoAuth.ApiClient.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
-            //var response = instance.AdminRolesList(orgId);
+            //int? page = null;
+            //int? limit = null;
+            //string? search = null;
+            //bool? isSystem = null;
+            //string? sortBy = null;
+            //string? sortDir = null;
+            //var response = instance.AdminRolesList(orgId, page, limit, search, isSystem, sortBy, sortDir);
             //Assert.IsType<AdminRolesListResponse>(response);
         }
 

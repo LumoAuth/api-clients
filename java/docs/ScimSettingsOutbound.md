@@ -44,6 +44,7 @@ Outbound SCIM client settings (entity defaults merged with the stored values).
 | BEARER | &quot;bearer&quot; |
 | BASIC | &quot;basic&quot; |
 | OAUTH2 | &quot;oauth2&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -54,6 +55,7 @@ Outbound SCIM client settings (entity defaults merged with the stored values).
 | HOURLY | &quot;hourly&quot; |
 | DAILY | &quot;daily&quot; |
 | WEEKLY | &quot;weekly&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

@@ -37,9 +37,15 @@ namespace LumoAuth.ApiClient.Model
         /// Also accepted as attribute_type.
         /// </summary>
         /// <value>Also accepted as attribute_type.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum AttributeTypeEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum User for value: user
             /// </summary>
@@ -70,9 +76,15 @@ namespace LumoAuth.ApiClient.Model
         /// Also accepted as data_type.
         /// </summary>
         /// <value>Also accepted as data_type.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum DataTypeEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum String for value: string
             /// </summary>

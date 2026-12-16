@@ -740,7 +740,6 @@ func (o *SocialLoginProvider) UnmarshalJSON(data []byte) (err error) {
 	varSocialLoginProvider := _SocialLoginProvider{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varSocialLoginProvider)
 
 	if err != nil {

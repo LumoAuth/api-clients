@@ -27,8 +27,9 @@ Name | Type | Description | Notes
 **cimd_enabled** | **boolean** | Accept Client ID Metadata Documents (an https URL as client_id). On by default on every plan; set false to opt the organization out. | [optional] [default to true]
 **cimd_allowed_domains** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **cimd_localhost_redirect_policy** | **string** |  | [optional] [default to undefined]
-**xaa_idp_enabled** | **boolean** |  | [optional] [default to undefined]
-**xaa_resource_enabled** | **boolean** |  | [optional] [default to undefined]
+**xaa_idp_enabled** | **boolean** | Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains). | [optional] [default to undefined]
+**xaa_resource_enabled** | **boolean** | Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains). | [optional] [default to undefined]
+**xaa_resource_require_scope** | **boolean** | Refuse an identity assertion that has no scope claim. | [optional] [default to undefined]
 **progressive_profiling** | [**AuthenticationSettingsProgressiveProfiling**](AuthenticationSettingsProgressiveProfiling.md) |  | [optional] [default to undefined]
 
 ## Example
@@ -60,6 +61,7 @@ const instance: AuthenticationSettings = {
     cimd_localhost_redirect_policy,
     xaa_idp_enabled,
     xaa_resource_enabled,
+    xaa_resource_require_scope,
     progressive_profiling,
 };
 ```

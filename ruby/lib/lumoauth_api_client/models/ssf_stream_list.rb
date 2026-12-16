@@ -67,6 +67,8 @@ module LumoAuthApiClient
         if (value = attributes[:'streams']).is_a?(Array)
           self.streams = value
         end
+      else
+        self.streams = nil
       end
     end
 
@@ -75,6 +77,10 @@ module LumoAuthApiClient
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if @streams.nil?
+        invalid_properties.push('invalid value for "streams", streams cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -82,7 +88,18 @@ module LumoAuthApiClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if @streams.nil?
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] streams Value to be assigned
+    def streams=(streams)
+      if streams.nil?
+        fail ArgumentError, 'streams cannot be nil'
+      end
+
+      @streams = streams
     end
 
     # Checks equality by comparing each attribute.

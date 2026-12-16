@@ -36,9 +36,15 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Defines Id
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum IdEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Passkeypending for value: passkey:pending
             /// </summary>
@@ -55,9 +61,15 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Defines State
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum StateEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Pending for value: pending
             /// </summary>
@@ -74,21 +86,31 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PasskeyEnrollmentStarted" /> class.
         /// </summary>
+        [JsonConstructorAttribute]
+        protected PasskeyEnrollmentStarted() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PasskeyEnrollmentStarted" /> class.
+        /// </summary>
         /// <param name="id">id.</param>
         /// <param name="state">state.</param>
-        /// <param name="publicKey">WebAuthn PublicKeyCredentialCreationOptions.</param>
+        /// <param name="publicKey">WebAuthn PublicKeyCredentialCreationOptions (required).</param>
         public PasskeyEnrollmentStarted(IdEnum? id = default, StateEnum? state = default, Object publicKey = default)
         {
+            // to ensure "publicKey" is required (not null)
+            if (publicKey == null)
+            {
+                throw new ArgumentNullException("publicKey is a required property for PasskeyEnrollmentStarted and cannot be null");
+            }
+            this.PublicKey = publicKey;
             this.Id = id;
             this.State = state;
-            this.PublicKey = publicKey;
         }
 
         /// <summary>
         /// WebAuthn PublicKeyCredentialCreationOptions
         /// </summary>
         /// <value>WebAuthn PublicKeyCredentialCreationOptions</value>
-        [DataMember(Name = "public_key", EmitDefaultValue = false)]
+        [DataMember(Name = "public_key", IsRequired = true, EmitDefaultValue = true)]
         public Object PublicKey { get; set; }
 
         /// <summary>

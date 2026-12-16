@@ -27,6 +27,7 @@
 | LDAP | &quot;ldap&quot; |
 | SOCIAL | &quot;social&quot; |
 | SOCIAL_ACCOUNT | &quot;social_account&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

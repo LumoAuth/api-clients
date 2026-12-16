@@ -108,7 +108,6 @@ func (o *JsonWebKeySet) UnmarshalJSON(data []byte) (err error) {
 	varJsonWebKeySet := _JsonWebKeySet{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varJsonWebKeySet)
 
 	if err != nil {

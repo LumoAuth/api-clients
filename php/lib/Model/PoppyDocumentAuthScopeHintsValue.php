@@ -351,16 +351,7 @@ class PoppyDocumentAuthScopeHintsValue implements ModelInterface, ArrayAccess, \
         if (is_null($changes)) {
             throw new \InvalidArgumentException('non-nullable changes cannot be null');
         }
-        $allowedValues = $this->getChangesAllowableValues();
-        if (!in_array($changes, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'changes', must be one of '%s'",
-                    $changes,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['changes'] = $changes;
 
         return $this;

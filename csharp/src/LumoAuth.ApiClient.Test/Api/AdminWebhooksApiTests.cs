@@ -89,7 +89,9 @@ namespace LumoAuth.ApiClient.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
             //string webhookId = null;
-            //var response = instance.AdminWebhooksDeliveriesList(orgId, webhookId);
+            //int? limit = null;
+            //string? status = null;
+            //var response = instance.AdminWebhooksDeliveriesList(orgId, webhookId, limit, status);
             //Assert.IsType<AdminWebhooksDeliveriesListResponse>(response);
         }
 
@@ -154,7 +156,13 @@ namespace LumoAuth.ApiClient.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
-            //var response = instance.AdminWebhooksList(orgId);
+            //int? page = null;
+            //int? limit = null;
+            //bool? isActive = null;
+            //string? varEvent = null;
+            //string? sortBy = null;
+            //string? sortDir = null;
+            //var response = instance.AdminWebhooksList(orgId, page, limit, isActive, varEvent, sortBy, sortDir);
             //Assert.IsType<AdminWebhooksListResponse>(response);
         }
 

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **string** |  | [optional] [default to undefined]
 **state** | **string** |  | [optional] [default to undefined]
-**masked_email** | **string** |  | [optional] [default to undefined]
+**masked_email** | **string** |  | [default to undefined]
 
 ## Example
 

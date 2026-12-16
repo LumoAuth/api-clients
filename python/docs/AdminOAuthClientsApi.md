@@ -556,7 +556,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **disable_client**
-> UpdateClientResponse disable_client(org_id, client_id)
+> EnableClientResponse disable_client(org_id, client_id)
 
 Disable an OAuth client
 
@@ -567,7 +567,7 @@ Disable an OAuth client
 
 ```python
 import lumoauth_api_client
-from lumoauth_api_client.models.update_client_response import UpdateClientResponse
+from lumoauth_api_client.models.enable_client_response import EnableClientResponse
 from lumoauth_api_client.rest import ApiException
 from pprint import pprint
 
@@ -621,7 +621,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**UpdateClientResponse**](UpdateClientResponse.md)
+[**EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -642,7 +642,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **enable_client**
-> UpdateClientResponse enable_client(org_id, client_id)
+> EnableClientResponse enable_client(org_id, client_id)
 
 Enable an OAuth client
 
@@ -655,7 +655,7 @@ A client that can administer the organization (it carries `admin` or an `admin:`
 
 ```python
 import lumoauth_api_client
-from lumoauth_api_client.models.update_client_response import UpdateClientResponse
+from lumoauth_api_client.models.enable_client_response import EnableClientResponse
 from lumoauth_api_client.rest import ApiException
 from pprint import pprint
 
@@ -709,7 +709,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**UpdateClientResponse**](UpdateClientResponse.md)
+[**EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -1074,7 +1074,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_clients**
-> ListClientsResponse list_clients(org_id)
+> ListClientsResponse list_clients(org_id, page=page, limit=limit, search=search, is_public=is_public)
 
 List OAuth clients
 
@@ -1116,10 +1116,14 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lumoauth_api_client.AdminOAuthClientsApi(api_client)
     org_id = 'org_id_example' # str | 
+    page = 1 # int | Page number. (optional) (default to 1)
+    limit = 25 # int | Clients per page (1 to 100). (optional) (default to 25)
+    search = 'search_example' # str | Clients whose name or client ID contains this text (case-sensitive). (optional)
+    is_public = True # bool | Only public (`true`) or only confidential (`false`) clients. (optional)
 
     try:
         # List OAuth clients
-        api_response = api_instance.list_clients(org_id)
+        api_response = api_instance.list_clients(org_id, page=page, limit=limit, search=search, is_public=is_public)
         print("The response of AdminOAuthClientsApi->list_clients:\n")
         pprint(api_response)
     except Exception as e:
@@ -1134,6 +1138,10 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
+ **page** | **int**| Page number. | [optional] [default to 1]
+ **limit** | **int**| Clients per page (1 to 100). | [optional] [default to 25]
+ **search** | **str**| Clients whose name or client ID contains this text (case-sensitive). | [optional] 
+ **is_public** | **bool**| Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. | [optional] 
 
 ### Return type
 

@@ -127,6 +127,53 @@ func Test_lumoauthclient_AdminMcpAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AdminMcpAPIService AdminMcpServersUserGrantsList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var serverId string
+
+		resp, httpRes, err := apiClient.AdminMcpAPI.AdminMcpServersUserGrantsList(context.Background(), orgId, serverId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AdminMcpAPIService AdminMcpServersUserGrantsRemove", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var serverId string
+		var userId string
+
+		resp, httpRes, err := apiClient.AdminMcpAPI.AdminMcpServersUserGrantsRemove(context.Background(), orgId, serverId, userId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AdminMcpAPIService AdminMcpServersUserGrantsSet", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var serverId string
+		var userId string
+
+		resp, httpRes, err := apiClient.AdminMcpAPI.AdminMcpServersUserGrantsSet(context.Background(), orgId, serverId, userId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AdminMcpAPIService PatchAdminMcpServersUpdate", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

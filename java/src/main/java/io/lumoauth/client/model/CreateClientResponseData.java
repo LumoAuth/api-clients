@@ -54,7 +54,7 @@ import io.lumoauth.client.JSON;
 /**
  * CreateClientResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class CreateClientResponseData {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -143,7 +143,9 @@ public class CreateClientResponseData {
   public enum AccessTokenFormatEnum {
     OPAQUE("opaque"),
     
-    JWT("jwt");
+    JWT("jwt"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -166,7 +168,7 @@ public class CreateClientResponseData {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<AccessTokenFormatEnum> {
@@ -204,7 +206,9 @@ public class CreateClientResponseData {
     
     NONE("none"),
     
-    ATTEST_JWT_CLIENT_AUTH("attest_jwt_client_auth");
+    ATTEST_JWT_CLIENT_AUTH("attest_jwt_client_auth"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -227,7 +231,7 @@ public class CreateClientResponseData {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<TokenEndpointAuthMethodEnum> {
@@ -273,7 +277,9 @@ public class CreateClientResponseData {
     
     FAPI2_BASELINE("fapi2_baseline"),
     
-    FAPI2_ADVANCED("fapi2_advanced");
+    FAPI2_ADVANCED("fapi2_advanced"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -296,7 +302,7 @@ public class CreateClientResponseData {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<FapiModeEnum> {
@@ -352,6 +358,11 @@ public class CreateClientResponseData {
   @SerializedName(SERIALIZED_NAME_TOKEN_EXCHANGE_ENABLED)
   @javax.annotation.Nullable
   private Boolean tokenExchangeEnabled;
+
+  public static final String SERIALIZED_NAME_AUDIENCE_URIS = "audienceUris";
+  @SerializedName(SERIALIZED_NAME_AUDIENCE_URIS)
+  @javax.annotation.Nullable
+  private List<String> audienceUris = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_AUTHORIZATION_DETAILS_TYPES = "authorizationDetailsTypes";
   @SerializedName(SERIALIZED_NAME_AUTHORIZATION_DETAILS_TYPES)
@@ -932,6 +943,33 @@ public class CreateClientResponseData {
   }
 
 
+  public CreateClientResponseData audienceUris(@javax.annotation.Nullable List<String> audienceUris) {
+    this.audienceUris = audienceUris;
+    return this;
+  }
+
+  public CreateClientResponseData addAudienceUrisItem(String audienceUrisItem) {
+    if (this.audienceUris == null) {
+      this.audienceUris = new ArrayList<>();
+    }
+    this.audienceUris.add(audienceUrisItem);
+    return this;
+  }
+
+  /**
+   * Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] &#x3D; any.
+   * @return audienceUris
+   */
+  @javax.annotation.Nullable
+  public List<String> getAudienceUris() {
+    return audienceUris;
+  }
+
+  public void setAudienceUris(@javax.annotation.Nullable List<String> audienceUris) {
+    this.audienceUris = audienceUris;
+  }
+
+
   public CreateClientResponseData authorizationDetailsTypes(@javax.annotation.Nullable List<String> authorizationDetailsTypes) {
     this.authorizationDetailsTypes = authorizationDetailsTypes;
     return this;
@@ -1034,6 +1072,7 @@ public class CreateClientResponseData {
         Objects.equals(this.attesterIssuer, createClientResponseData.attesterIssuer) &&
         Objects.equals(this.attesterJwksUri, createClientResponseData.attesterJwksUri) &&
         Objects.equals(this.tokenExchangeEnabled, createClientResponseData.tokenExchangeEnabled) &&
+        Objects.equals(this.audienceUris, createClientResponseData.audienceUris) &&
         Objects.equals(this.authorizationDetailsTypes, createClientResponseData.authorizationDetailsTypes) &&
         Objects.equals(this.secret, createClientResponseData.secret) &&
         Objects.equals(this.note, createClientResponseData.note);
@@ -1045,7 +1084,7 @@ public class CreateClientResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, clientId, name, isConfidential, isPublic, isActive, requiresPkce, createdAt, redirectUris, scopes, grantTypes, cibaEnabled, allowedOrigins, postLogoutRedirectUris, frontchannelLogoutUri, backchannelLogoutUri, accessTokenFormat, tokenEndpointAuthMethod, jwksUri, jwks, fapiMode, requirePar, dpopBoundAccessTokens, attestationBasedAuthEnabled, attesterIssuer, attesterJwksUri, tokenExchangeEnabled, authorizationDetailsTypes, secret, note);
+    return Objects.hash(id, clientId, name, isConfidential, isPublic, isActive, requiresPkce, createdAt, redirectUris, scopes, grantTypes, cibaEnabled, allowedOrigins, postLogoutRedirectUris, frontchannelLogoutUri, backchannelLogoutUri, accessTokenFormat, tokenEndpointAuthMethod, jwksUri, jwks, fapiMode, requirePar, dpopBoundAccessTokens, attestationBasedAuthEnabled, attesterIssuer, attesterJwksUri, tokenExchangeEnabled, audienceUris, authorizationDetailsTypes, secret, note);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1086,6 +1125,7 @@ public class CreateClientResponseData {
     sb.append("    attesterIssuer: ").append(toIndentedString(attesterIssuer)).append("\n");
     sb.append("    attesterJwksUri: ").append(toIndentedString(attesterJwksUri)).append("\n");
     sb.append("    tokenExchangeEnabled: ").append(toIndentedString(tokenExchangeEnabled)).append("\n");
+    sb.append("    audienceUris: ").append(toIndentedString(audienceUris)).append("\n");
     sb.append("    authorizationDetailsTypes: ").append(toIndentedString(authorizationDetailsTypes)).append("\n");
     sb.append("    secret: ").append(toIndentedString(secret)).append("\n");
     sb.append("    note: ").append(toIndentedString(note)).append("\n");
@@ -1110,7 +1150,7 @@ public class CreateClientResponseData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "clientId", "name", "isConfidential", "isPublic", "isActive", "requiresPkce", "createdAt", "redirectUris", "scopes", "grantTypes", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "authorizationDetailsTypes", "secret", "_note"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "clientId", "name", "isConfidential", "isPublic", "isActive", "requiresPkce", "createdAt", "redirectUris", "scopes", "grantTypes", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "audienceUris", "authorizationDetailsTypes", "secret", "_note"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "clientId", "name", "isConfidential", "isPublic", "isActive", "requiresPkce", "createdAt"));
@@ -1130,12 +1170,7 @@ public class CreateClientResponseData {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!CreateClientResponseData.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `CreateClientResponseData` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
+      // Fields that this version does not know are ignored: a newer server can send them.
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : CreateClientResponseData.openapiRequiredFields) {
@@ -1205,6 +1240,10 @@ public class CreateClientResponseData {
       }
       if ((jsonObj.get("attesterJwksUri") != null && !jsonObj.get("attesterJwksUri").isJsonNull()) && !jsonObj.get("attesterJwksUri").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `attesterJwksUri` to be a primitive type in the JSON string but got `%s`", jsonObj.get("attesterJwksUri").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("audienceUris") != null && !jsonObj.get("audienceUris").isJsonNull() && !jsonObj.get("audienceUris").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `audienceUris` to be an array in the JSON string but got `%s`", jsonObj.get("audienceUris").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("authorizationDetailsTypes") != null && !jsonObj.get("authorizationDetailsTypes").isJsonNull() && !jsonObj.get("authorizationDetailsTypes").isJsonArray()) {

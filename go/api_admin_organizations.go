@@ -943,6 +943,34 @@ type ApiAdminOrgMembersListRequest struct {
 	ApiService AdminOrganizationsAPI
 	orgId string
 	organizationId string
+	page *int32
+	limit *int32
+	search *string
+	status *string
+}
+
+// Page number.
+func (r ApiAdminOrgMembersListRequest) Page(page int32) ApiAdminOrgMembersListRequest {
+	r.page = &page
+	return r
+}
+
+// Members per page (1 to 100).
+func (r ApiAdminOrgMembersListRequest) Limit(limit int32) ApiAdminOrgMembersListRequest {
+	r.limit = &limit
+	return r
+}
+
+// Members whose email address or name contains this text.
+func (r ApiAdminOrgMembersListRequest) Search(search string) ApiAdminOrgMembersListRequest {
+	r.search = &search
+	return r
+}
+
+// Only members with this status.
+func (r ApiAdminOrgMembersListRequest) Status(status string) ApiAdminOrgMembersListRequest {
+	r.status = &status
+	return r
 }
 
 func (r ApiAdminOrgMembersListRequest) Execute() (*AdminOrgMembersListResponse, *http.Response, error) {
@@ -989,6 +1017,24 @@ func (a *AdminOrganizationsAPIService) AdminOrgMembersListExecute(r ApiAdminOrgM
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
+	}
+	if r.status != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "status", r.status, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1920,6 +1966,34 @@ type ApiAdminOrganizationsListRequest struct {
 	ctx context.Context
 	ApiService AdminOrganizationsAPI
 	orgId string
+	page *int32
+	limit *int32
+	search *string
+	isActive *bool
+}
+
+// Page number.
+func (r ApiAdminOrganizationsListRequest) Page(page int32) ApiAdminOrganizationsListRequest {
+	r.page = &page
+	return r
+}
+
+// Organizations per page (1 to 100).
+func (r ApiAdminOrganizationsListRequest) Limit(limit int32) ApiAdminOrganizationsListRequest {
+	r.limit = &limit
+	return r
+}
+
+// Organizations whose name or slug contains this text.
+func (r ApiAdminOrganizationsListRequest) Search(search string) ApiAdminOrganizationsListRequest {
+	r.search = &search
+	return r
+}
+
+// Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations.
+func (r ApiAdminOrganizationsListRequest) IsActive(isActive bool) ApiAdminOrganizationsListRequest {
+	r.isActive = &isActive
+	return r
 }
 
 func (r ApiAdminOrganizationsListRequest) Execute() (*AdminOrganizationsListResponse, *http.Response, error) {
@@ -1963,6 +2037,24 @@ func (a *AdminOrganizationsAPIService) AdminOrganizationsListExecute(r ApiAdminO
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
+	}
+	if r.isActive != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "isActive", r.isActive, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

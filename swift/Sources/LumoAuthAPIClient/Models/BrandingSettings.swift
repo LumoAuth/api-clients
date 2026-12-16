@@ -13,43 +13,50 @@ import AnyCodable
 /** Login page / branding settings (entity defaults merged with the stored values). */
 public struct BrandingSettings: Codable, JSONEncodable, Hashable {
 
-    public enum Theme: String, Codable, CaseIterable {
+    public enum Theme: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case auto = "auto"
         case light = "light"
         case dark = "dark"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum Layout: String, Codable, CaseIterable {
+    public enum Layout: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case centered = "centered"
         case splitLeft = "split-left"
         case splitRight = "split-right"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum BackgroundType: String, Codable, CaseIterable {
+    public enum BackgroundType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case solid = "solid"
         case gradient = "gradient"
         case image = "image"
         case pattern = "pattern"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum BackgroundPatternStyle: String, Codable, CaseIterable {
+    public enum BackgroundPatternStyle: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case hexagonal = "hexagonal"
         case diamond = "diamond"
         case crosshatch = "crosshatch"
         case isometric = "isometric"
         case concentric = "concentric"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum InputStyle: String, Codable, CaseIterable {
+    public enum InputStyle: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case rounded = "rounded"
         case square = "square"
         case pill = "pill"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum ButtonStyle: String, Codable, CaseIterable {
+    public enum ButtonStyle: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case filled = "filled"
         case outline = "outline"
         case pill = "pill"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum FormCardStyle: String, Codable, CaseIterable {
+    public enum FormCardStyle: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case card = "card"
         case flat = "flat"
         case glass = "glass"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var enabled: Bool?
     public var logoUrl: String?

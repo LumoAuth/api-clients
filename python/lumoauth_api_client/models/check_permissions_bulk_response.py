@@ -34,15 +34,7 @@ class CheckPermissionsBulkResponse(BaseModel):
     context: Optional[Dict[str, Any]] = Field(default=None, description="The request context echoed back")
     __properties: ClassVar[List[str]] = ["results", "subject_type", "subject_id", "user_id", "context"]
 
-    @field_validator('subject_type')
-    def subject_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['user', 'agent']):
-            raise ValueError("must be one of enum values ('user', 'agent')")
-        return value
+    # `subject_type` is one of: 'user', 'agent'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

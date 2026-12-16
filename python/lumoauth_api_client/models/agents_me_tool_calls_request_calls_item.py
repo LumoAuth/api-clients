@@ -40,22 +40,9 @@ class AgentsMeToolCallsRequestCallsItem(BaseModel):
     error_code: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="A short code for a failed call, never a message.")
     __properties: ClassVar[List[str]] = ["tool", "server_id", "decision", "outcome", "duration_ms", "arguments_sha256", "audit_id", "occurred_at", "error_code"]
 
-    @field_validator('decision')
-    def decision_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['allowed', 'approved', 'denied', 'refused', 'expired', 'blocked']):
-            raise ValueError("must be one of enum values ('allowed', 'approved', 'denied', 'refused', 'expired', 'blocked')")
-        return value
+    # `decision` is one of: 'allowed', 'approved', 'denied', 'refused', 'expired', 'blocked'. Another value is kept as it is: a newer server can send it.
 
-    @field_validator('outcome')
-    def outcome_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['succeeded', 'failed', 'not_run']):
-            raise ValueError("must be one of enum values ('succeeded', 'failed', 'not_run')")
-        return value
+    # `outcome` is one of: 'succeeded', 'failed', 'not_run'. Another value is kept as it is: a newer server can send it.
 
     @field_validator('arguments_sha256')
     def arguments_sha256_validate_regular_expression(cls, value):

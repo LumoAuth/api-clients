@@ -32,12 +32,7 @@ class GetServerChallengeResponse(BaseModel):
     server_id: StrictStr
     __properties: ClassVar[List[str]] = ["status", "server", "server_id"]
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['authenticated', 'no_authorization_required']):
-            raise ValueError("must be one of enum values ('authenticated', 'no_authorization_required')")
-        return value
+    # `status` is one of: 'authenticated', 'no_authorization_required'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

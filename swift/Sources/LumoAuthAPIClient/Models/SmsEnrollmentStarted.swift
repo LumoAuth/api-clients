@@ -12,16 +12,17 @@ import AnyCodable
 
 public struct SmsEnrollmentStarted: Codable, JSONEncodable, Hashable {
 
-    public enum State: String, Codable, CaseIterable {
+    public enum State: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case pending = "pending"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var id: String?
     public var state: State?
-    public var maskedPhone: String?
+    public var maskedPhone: String
     /** Seconds until a new code may be requested */
     public var resendAfter: Int?
 
-    public init(id: String? = nil, state: State? = nil, maskedPhone: String? = nil, resendAfter: Int? = nil) {
+    public init(id: String? = nil, state: State? = nil, maskedPhone: String, resendAfter: Int? = nil) {
         self.id = id
         self.state = state
         self.maskedPhone = maskedPhone
@@ -41,7 +42,7 @@ public struct SmsEnrollmentStarted: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
         try container.encodeIfPresent(state, forKey: .state)
-        try container.encodeIfPresent(maskedPhone, forKey: .maskedPhone)
+        try container.encode(maskedPhone, forKey: .maskedPhone)
         try container.encodeIfPresent(resendAfter, forKey: .resendAfter)
     }
 }

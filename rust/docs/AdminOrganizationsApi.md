@@ -178,7 +178,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_org_members_list
 
-> models::AdminOrgMembersListResponse admin_org_members_list(org_id, organization_id)
+> models::AdminOrgMembersListResponse admin_org_members_list(org_id, organization_id, page, limit, search, status)
 List organization members
 
 ### Parameters
@@ -188,6 +188,10 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
 **organization_id** | **String** |  | [required] |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Members per page (1 to 100). |  |[default to 25]
+**search** | Option<**String**> | Members whose email address or name contains this text. |  |
+**status** | Option<**String**> | Only members with this status. |  |
 
 ### Return type
 
@@ -413,7 +417,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_organizations_list
 
-> models::AdminOrganizationsListResponse admin_organizations_list(org_id)
+> models::AdminOrganizationsListResponse admin_organizations_list(org_id, page, limit, search, is_active)
 List organizations
 
 ### Parameters
@@ -422,6 +426,10 @@ List organizations
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Organizations per page (1 to 100). |  |[default to 25]
+**search** | Option<**String**> | Organizations whose name or slug contains this text. |  |
+**is_active** | Option<**bool**> | Only active (`true`) or inactive (`false`) organizations. |  |
 
 ### Return type
 

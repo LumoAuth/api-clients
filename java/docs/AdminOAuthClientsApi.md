@@ -482,7 +482,7 @@ public class Example {
 
 <a id="disableClient"></a>
 # **disableClient**
-> UpdateClientResponse disableClient(orgId, clientId)
+> EnableClientResponse disableClient(orgId, clientId)
 
 Disable an OAuth client
 
@@ -515,7 +515,7 @@ public class Example {
     String orgId = "orgId_example"; // String | 
     String clientId = "clientId_example"; // String | 
     try {
-      UpdateClientResponse result = apiInstance.disableClient(orgId, clientId);
+      EnableClientResponse result = apiInstance.disableClient(orgId, clientId);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminOAuthClientsApi#disableClient");
@@ -537,7 +537,7 @@ public class Example {
 
 ### Return type
 
-[**UpdateClientResponse**](UpdateClientResponse.md)
+[**EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -556,7 +556,7 @@ public class Example {
 
 <a id="enableClient"></a>
 # **enableClient**
-> UpdateClientResponse enableClient(orgId, clientId)
+> EnableClientResponse enableClient(orgId, clientId)
 
 Enable an OAuth client
 
@@ -591,7 +591,7 @@ public class Example {
     String orgId = "orgId_example"; // String | 
     String clientId = "clientId_example"; // String | 
     try {
-      UpdateClientResponse result = apiInstance.enableClient(orgId, clientId);
+      EnableClientResponse result = apiInstance.enableClient(orgId, clientId);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminOAuthClientsApi#enableClient");
@@ -613,7 +613,7 @@ public class Example {
 
 ### Return type
 
-[**UpdateClientResponse**](UpdateClientResponse.md)
+[**EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -928,7 +928,7 @@ public class Example {
 
 <a id="listClients"></a>
 # **listClients**
-> ListClientsResponse listClients(orgId)
+> ListClientsResponse listClients(orgId, page, limit, search, isPublic)
 
 List OAuth clients
 
@@ -959,8 +959,12 @@ public class Example {
 
     AdminOAuthClientsApi apiInstance = new AdminOAuthClientsApi(defaultClient);
     String orgId = "orgId_example"; // String | 
+    Integer page = 1; // Integer | Page number.
+    Integer limit = 25; // Integer | Clients per page (1 to 100).
+    String search = "search_example"; // String | Clients whose name or client ID contains this text (case-sensitive).
+    Boolean isPublic = true; // Boolean | Only public (`true`) or only confidential (`false`) clients.
     try {
-      ListClientsResponse result = apiInstance.listClients(orgId);
+      ListClientsResponse result = apiInstance.listClients(orgId, page, limit, search, isPublic);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminOAuthClientsApi#listClients");
@@ -978,6 +982,10 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
+| **page** | **Integer**| Page number. | [optional] [default to 1] |
+| **limit** | **Integer**| Clients per page (1 to 100). | [optional] [default to 25] |
+| **search** | **String**| Clients whose name or client ID contains this text (case-sensitive). | [optional] |
+| **isPublic** | **Boolean**| Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. | [optional] |
 
 ### Return type
 

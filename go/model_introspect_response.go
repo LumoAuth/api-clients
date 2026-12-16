@@ -597,7 +597,6 @@ func (o *IntrospectResponse) UnmarshalJSON(data []byte) (err error) {
 	varIntrospectResponse := _IntrospectResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varIntrospectResponse)
 
 	if err != nil {

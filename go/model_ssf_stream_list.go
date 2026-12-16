@@ -13,6 +13,8 @@ package lumoauthclient
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the SsfStreamList type satisfies the MappedNullable interface at compile time
@@ -20,15 +22,18 @@ var _ MappedNullable = &SsfStreamList{}
 
 // SsfStreamList struct for SsfStreamList
 type SsfStreamList struct {
-	Streams []SsfStream `json:"streams,omitempty"`
+	Streams []SsfStream `json:"streams"`
 }
+
+type _SsfStreamList SsfStreamList
 
 // NewSsfStreamList instantiates a new SsfStreamList object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSsfStreamList() *SsfStreamList {
+func NewSsfStreamList(streams []SsfStream) *SsfStreamList {
 	this := SsfStreamList{}
+	this.Streams = streams
 	return &this
 }
 
@@ -40,34 +45,26 @@ func NewSsfStreamListWithDefaults() *SsfStreamList {
 	return &this
 }
 
-// GetStreams returns the Streams field value if set, zero value otherwise.
+// GetStreams returns the Streams field value
 func (o *SsfStreamList) GetStreams() []SsfStream {
-	if o == nil || IsNil(o.Streams) {
+	if o == nil {
 		var ret []SsfStream
 		return ret
 	}
+
 	return o.Streams
 }
 
-// GetStreamsOk returns a tuple with the Streams field value if set, nil otherwise
+// GetStreamsOk returns a tuple with the Streams field value
 // and a boolean to check if the value has been set.
 func (o *SsfStreamList) GetStreamsOk() ([]SsfStream, bool) {
-	if o == nil || IsNil(o.Streams) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Streams, true
 }
 
-// HasStreams returns a boolean if a field has been set.
-func (o *SsfStreamList) HasStreams() bool {
-	if o != nil && !IsNil(o.Streams) {
-		return true
-	}
-
-	return false
-}
-
-// SetStreams gets a reference to the given []SsfStream and assigns it to the Streams field.
+// SetStreams sets field value
 func (o *SsfStreamList) SetStreams(v []SsfStream) {
 	o.Streams = v
 }
@@ -82,10 +79,44 @@ func (o SsfStreamList) MarshalJSON() ([]byte, error) {
 
 func (o SsfStreamList) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Streams) {
-		toSerialize["streams"] = o.Streams
-	}
+	toSerialize["streams"] = o.Streams
 	return toSerialize, nil
+}
+
+func (o *SsfStreamList) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"streams",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varSsfStreamList := _SsfStreamList{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	err = decoder.Decode(&varSsfStreamList)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SsfStreamList(varSsfStreamList)
+
+	return err
 }
 
 type NullableSsfStreamList struct {

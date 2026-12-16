@@ -188,10 +188,16 @@ export const AdminPermissionsApiAxiosParamCreator = function (configuration?: Co
          * 
          * @summary List all available permissions for the organization
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Permissions per page (1 to 100).
+         * @param {string} [search] Permissions whose name or slug contains this text (case-sensitive).
+         * @param {string} [resource] Only permissions on this resource.
+         * @param {AdminPermissionsListSortBy} [sortBy] Sort field.
+         * @param {AdminPermissionsListSortDir} [sortDir] Sort direction.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminPermissionsList: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminPermissionsList: async (orgId: string, page?: number, limit?: number, search?: string, resource?: string, sortBy?: AdminPermissionsListSortBy, sortDir?: AdminPermissionsListSortDir, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminPermissionsList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/permissions`
@@ -213,6 +219,30 @@ export const AdminPermissionsApiAxiosParamCreator = function (configuration?: Co
             // authentication BearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
+            if (resource !== undefined) {
+                localVarQueryParameter['resource'] = resource;
+            }
+
+            if (sortBy !== undefined) {
+                localVarQueryParameter['sortBy'] = sortBy;
+            }
+
+            if (sortDir !== undefined) {
+                localVarQueryParameter['sortDir'] = sortDir;
+            }
 
 
     
@@ -510,11 +540,17 @@ export const AdminPermissionsApiFp = function(configuration?: Configuration) {
          * 
          * @summary List all available permissions for the organization
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Permissions per page (1 to 100).
+         * @param {string} [search] Permissions whose name or slug contains this text (case-sensitive).
+         * @param {string} [resource] Only permissions on this resource.
+         * @param {AdminPermissionsListSortBy} [sortBy] Sort field.
+         * @param {AdminPermissionsListSortDir} [sortDir] Sort direction.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminPermissionsList(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminPermissionsListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminPermissionsList(orgId, options);
+        async adminPermissionsList(orgId: string, page?: number, limit?: number, search?: string, resource?: string, sortBy?: AdminPermissionsListSortBy, sortDir?: AdminPermissionsListSortDir, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminPermissionsListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminPermissionsList(orgId, page, limit, search, resource, sortBy, sortDir, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminPermissionsApi.adminPermissionsList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -637,7 +673,7 @@ export const AdminPermissionsApiFactory = function (configuration?: Configuratio
          * @throws {RequiredError}
          */
         adminPermissionsList(requestParameters: AdminPermissionsApiAdminPermissionsListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminPermissionsListResponse> {
-            return localVarFp.adminPermissionsList(requestParameters.orgId, options).then((request) => request(axios, basePath));
+            return localVarFp.adminPermissionsList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.search, requestParameters.resource, requestParameters.sortBy, requestParameters.sortDir, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -865,6 +901,48 @@ export interface AdminPermissionsApiAdminPermissionsListRequest {
      * @memberof AdminPermissionsApiAdminPermissionsList
      */
     readonly orgId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminPermissionsApiAdminPermissionsList
+     */
+    readonly page?: number
+
+    /**
+     * Permissions per page (1 to 100).
+     * @type {number}
+     * @memberof AdminPermissionsApiAdminPermissionsList
+     */
+    readonly limit?: number
+
+    /**
+     * Permissions whose name or slug contains this text (case-sensitive).
+     * @type {string}
+     * @memberof AdminPermissionsApiAdminPermissionsList
+     */
+    readonly search?: string
+
+    /**
+     * Only permissions on this resource.
+     * @type {string}
+     * @memberof AdminPermissionsApiAdminPermissionsList
+     */
+    readonly resource?: string
+
+    /**
+     * Sort field.
+     * @type {'name' | 'slug' | 'resource' | 'action' | 'createdAt'}
+     * @memberof AdminPermissionsApiAdminPermissionsList
+     */
+    readonly sortBy?: AdminPermissionsListSortBy
+
+    /**
+     * Sort direction.
+     * @type {'ASC' | 'DESC'}
+     * @memberof AdminPermissionsApiAdminPermissionsList
+     */
+    readonly sortDir?: AdminPermissionsListSortDir
 }
 
 /**
@@ -1024,7 +1102,7 @@ export class AdminPermissionsApi extends BaseAPI implements AdminPermissionsApiI
      * @memberof AdminPermissionsApi
      */
     public adminPermissionsList(requestParameters: AdminPermissionsApiAdminPermissionsListRequest, options?: RawAxiosRequestConfig) {
-        return AdminPermissionsApiFp(this.configuration).adminPermissionsList(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+        return AdminPermissionsApiFp(this.configuration).adminPermissionsList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.search, requestParameters.resource, requestParameters.sortBy, requestParameters.sortDir, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1088,3 +1166,22 @@ export class AdminPermissionsApi extends BaseAPI implements AdminPermissionsApiI
     }
 }
 
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminPermissionsListSortBy {
+    NAME = 'name',
+    SLUG = 'slug',
+    RESOURCE = 'resource',
+    ACTION = 'action',
+    CREATED_AT = 'createdAt'
+}
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminPermissionsListSortDir {
+    ASC = 'ASC',
+    DESC = 'DESC'
+}

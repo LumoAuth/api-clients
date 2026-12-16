@@ -90,8 +90,7 @@ module LumoAuthApiClient
               model = const.build(data)
               return model if model
             else
-              # raise if data contains keys that are not known to the model
-              raise if const.respond_to?(:acceptable_attributes) && !(data.keys - const.acceptable_attributes).empty?
+              # Keys that the model does not know are ignored; a required key that is missing raises.
               model = const.build_from_hash(data)
               return model if model
             end

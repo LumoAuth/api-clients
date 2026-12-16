@@ -453,7 +453,7 @@ module LumoAuthApiClient
     # @param org_id [String] 
     # @param client_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateClientResponse]
+    # @return [EnableClientResponse]
     def disable_client(org_id, client_id, opts = {})
       data, _status_code, _headers = disable_client_with_http_info(org_id, client_id, opts)
       data
@@ -463,7 +463,7 @@ module LumoAuthApiClient
     # @param org_id [String] 
     # @param client_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateClientResponse, Integer, Hash)>] UpdateClientResponse data, response status code and response headers
+    # @return [Array<(EnableClientResponse, Integer, Hash)>] EnableClientResponse data, response status code and response headers
     def disable_client_with_http_info(org_id, client_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdminOAuthClientsApi.disable_client ...'
@@ -494,7 +494,7 @@ module LumoAuthApiClient
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateClientResponse'
+      return_type = opts[:debug_return_type] || 'EnableClientResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
@@ -521,7 +521,7 @@ module LumoAuthApiClient
     # @param org_id [String] 
     # @param client_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [UpdateClientResponse]
+    # @return [EnableClientResponse]
     def enable_client(org_id, client_id, opts = {})
       data, _status_code, _headers = enable_client_with_http_info(org_id, client_id, opts)
       data
@@ -532,7 +532,7 @@ module LumoAuthApiClient
     # @param org_id [String] 
     # @param client_id [String] 
     # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateClientResponse, Integer, Hash)>] UpdateClientResponse data, response status code and response headers
+    # @return [Array<(EnableClientResponse, Integer, Hash)>] EnableClientResponse data, response status code and response headers
     def enable_client_with_http_info(org_id, client_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdminOAuthClientsApi.enable_client ...'
@@ -563,7 +563,7 @@ module LumoAuthApiClient
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'UpdateClientResponse'
+      return_type = opts[:debug_return_type] || 'EnableClientResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
@@ -857,6 +857,10 @@ module LumoAuthApiClient
     # List OAuth clients
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Clients per page (1 to 100). (default to 25)
+    # @option opts [String] :search Clients whose name or client ID contains this text (case-sensitive).
+    # @option opts [Boolean] :is_public Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients.
     # @return [ListClientsResponse]
     def list_clients(org_id, opts = {})
       data, _status_code, _headers = list_clients_with_http_info(org_id, opts)
@@ -866,6 +870,10 @@ module LumoAuthApiClient
     # List OAuth clients
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Clients per page (1 to 100). (default to 25)
+    # @option opts [String] :search Clients whose name or client ID contains this text (case-sensitive).
+    # @option opts [Boolean] :is_public Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients.
     # @return [Array<(ListClientsResponse, Integer, Hash)>] ListClientsResponse data, response status code and response headers
     def list_clients_with_http_info(org_id, opts = {})
       if @api_client.config.debugging
@@ -875,11 +883,27 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && org_id.nil?
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminOAuthClientsApi.list_clients"
       end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminOAuthClientsApi.list_clients, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminOAuthClientsApi.list_clients, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminOAuthClientsApi.list_clients, must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/clients'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
+      query_params[:'isPublic'] = opts[:'is_public'] if !opts[:'is_public'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

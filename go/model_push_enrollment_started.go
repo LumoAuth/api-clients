@@ -14,6 +14,8 @@ package lumoauthclient
 import (
 	"encoding/json"
 	"time"
+	"bytes"
+	"fmt"
 )
 
 // checks if the PushEnrollmentStarted type satisfies the MappedNullable interface at compile time
@@ -29,16 +31,19 @@ type PushEnrollmentStarted struct {
 	DeepLink *string `json:"deep_link,omitempty"`
 	// Same link as an intent:// URL pinned to the Android app package, for pages served from this host (Chrome keeps same-site App Links in the browser). Null when it is not available.
 	DeepLinkAndroid NullableString `json:"deep_link_android,omitempty"`
-	ActivationCode *string `json:"activation_code,omitempty"`
+	ActivationCode string `json:"activation_code"`
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 }
+
+type _PushEnrollmentStarted PushEnrollmentStarted
 
 // NewPushEnrollmentStarted instantiates a new PushEnrollmentStarted object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPushEnrollmentStarted() *PushEnrollmentStarted {
+func NewPushEnrollmentStarted(activationCode string) *PushEnrollmentStarted {
 	this := PushEnrollmentStarted{}
+	this.ActivationCode = activationCode
 	return &this
 }
 
@@ -220,36 +225,28 @@ func (o *PushEnrollmentStarted) UnsetDeepLinkAndroid() {
 	o.DeepLinkAndroid.Unset()
 }
 
-// GetActivationCode returns the ActivationCode field value if set, zero value otherwise.
+// GetActivationCode returns the ActivationCode field value
 func (o *PushEnrollmentStarted) GetActivationCode() string {
-	if o == nil || IsNil(o.ActivationCode) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ActivationCode
+
+	return o.ActivationCode
 }
 
-// GetActivationCodeOk returns a tuple with the ActivationCode field value if set, nil otherwise
+// GetActivationCodeOk returns a tuple with the ActivationCode field value
 // and a boolean to check if the value has been set.
 func (o *PushEnrollmentStarted) GetActivationCodeOk() (*string, bool) {
-	if o == nil || IsNil(o.ActivationCode) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ActivationCode, true
+	return &o.ActivationCode, true
 }
 
-// HasActivationCode returns a boolean if a field has been set.
-func (o *PushEnrollmentStarted) HasActivationCode() bool {
-	if o != nil && !IsNil(o.ActivationCode) {
-		return true
-	}
-
-	return false
-}
-
-// SetActivationCode gets a reference to the given string and assigns it to the ActivationCode field.
+// SetActivationCode sets field value
 func (o *PushEnrollmentStarted) SetActivationCode(v string) {
-	o.ActivationCode = &v
+	o.ActivationCode = v
 }
 
 // GetExpiresAt returns the ExpiresAt field value if set, zero value otherwise.
@@ -309,13 +306,47 @@ func (o PushEnrollmentStarted) ToMap() (map[string]interface{}, error) {
 	if o.DeepLinkAndroid.IsSet() {
 		toSerialize["deep_link_android"] = o.DeepLinkAndroid.Get()
 	}
-	if !IsNil(o.ActivationCode) {
-		toSerialize["activation_code"] = o.ActivationCode
-	}
+	toSerialize["activation_code"] = o.ActivationCode
 	if !IsNil(o.ExpiresAt) {
 		toSerialize["expires_at"] = o.ExpiresAt
 	}
 	return toSerialize, nil
+}
+
+func (o *PushEnrollmentStarted) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"activation_code",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPushEnrollmentStarted := _PushEnrollmentStarted{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	err = decoder.Decode(&varPushEnrollmentStarted)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PushEnrollmentStarted(varPushEnrollmentStarted)
+
+	return err
 }
 
 type NullablePushEnrollmentStarted struct {

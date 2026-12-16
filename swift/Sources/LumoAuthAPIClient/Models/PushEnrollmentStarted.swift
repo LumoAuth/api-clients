@@ -12,8 +12,9 @@ import AnyCodable
 
 public struct PushEnrollmentStarted: Codable, JSONEncodable, Hashable {
 
-    public enum State: String, Codable, CaseIterable {
+    public enum State: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case pending = "pending"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     /** Send it back as {id} of …/verify to poll the enrollment. It is not the enrollment secret. */
     public var id: String?
@@ -23,10 +24,10 @@ public struct PushEnrollmentStarted: Codable, JSONEncodable, Hashable {
     public var deepLink: String?
     /** Same link as an intent:// URL pinned to the Android app package, for pages served from this host (Chrome keeps same-site App Links in the browser). Null when it is not available. */
     public var deepLinkAndroid: String?
-    public var activationCode: String?
+    public var activationCode: String
     public var expiresAt: Date?
 
-    public init(id: String? = nil, state: State? = nil, qrDataUri: String? = nil, deepLink: String? = nil, deepLinkAndroid: String? = nil, activationCode: String? = nil, expiresAt: Date? = nil) {
+    public init(id: String? = nil, state: State? = nil, qrDataUri: String? = nil, deepLink: String? = nil, deepLinkAndroid: String? = nil, activationCode: String, expiresAt: Date? = nil) {
         self.id = id
         self.state = state
         self.qrDataUri = qrDataUri
@@ -55,7 +56,7 @@ public struct PushEnrollmentStarted: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(qrDataUri, forKey: .qrDataUri)
         try container.encodeIfPresent(deepLink, forKey: .deepLink)
         try container.encodeIfPresent(deepLinkAndroid, forKey: .deepLinkAndroid)
-        try container.encodeIfPresent(activationCode, forKey: .activationCode)
+        try container.encode(activationCode, forKey: .activationCode)
         try container.encodeIfPresent(expiresAt, forKey: .expiresAt)
     }
 }

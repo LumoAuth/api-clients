@@ -98,6 +98,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;webhook_limit_reached&#x60;: the organization already has 50 webhooks </td><td>  -  </td></tr>
         <tr><td> 201 </td><td> Webhook created; the secret is shown once </td><td>  -  </td></tr>
      </table>
      */
@@ -165,7 +166,7 @@ public class AdminWebhooksApi {
 
     /**
      * Create a webhook
-     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
      * @param orgId  (required)
      * @param adminWebhooksCreateRequest  (required)
      * @return AdminWebhooksCreateResponse
@@ -174,6 +175,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;webhook_limit_reached&#x60;: the organization already has 50 webhooks </td><td>  -  </td></tr>
         <tr><td> 201 </td><td> Webhook created; the secret is shown once </td><td>  -  </td></tr>
      </table>
      */
@@ -184,7 +186,7 @@ public class AdminWebhooksApi {
 
     /**
      * Create a webhook
-     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
      * @param orgId  (required)
      * @param adminWebhooksCreateRequest  (required)
      * @return ApiResponse&lt;AdminWebhooksCreateResponse&gt;
@@ -193,6 +195,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;webhook_limit_reached&#x60;: the organization already has 50 webhooks </td><td>  -  </td></tr>
         <tr><td> 201 </td><td> Webhook created; the secret is shown once </td><td>  -  </td></tr>
      </table>
      */
@@ -204,7 +207,7 @@ public class AdminWebhooksApi {
 
     /**
      * Create a webhook (asynchronously)
-     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+     * Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
      * @param orgId  (required)
      * @param adminWebhooksCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -214,6 +217,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;webhook_limit_reached&#x60;: the organization already has 50 webhooks </td><td>  -  </td></tr>
         <tr><td> 201 </td><td> Webhook created; the secret is shown once </td><td>  -  </td></tr>
      </table>
      */
@@ -369,6 +373,8 @@ public class AdminWebhooksApi {
      * Build call for adminWebhooksDeliveriesList
      * @param orgId  (required)
      * @param webhookId  (required)
+     * @param limit Deliveries to return (1 to 200). (optional, default to 50)
+     * @param status Only deliveries with this status. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -380,7 +386,7 @@ public class AdminWebhooksApi {
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminWebhooksDeliveriesListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminWebhooksDeliveriesListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String status, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -407,6 +413,14 @@ public class AdminWebhooksApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -427,7 +441,7 @@ public class AdminWebhooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminWebhooksDeliveriesListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminWebhooksDeliveriesListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String status, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminWebhooksDeliveriesList(Async)");
@@ -438,7 +452,7 @@ public class AdminWebhooksApi {
             throw new ApiException("Missing the required parameter 'webhookId' when calling adminWebhooksDeliveriesList(Async)");
         }
 
-        return adminWebhooksDeliveriesListCall(orgId, webhookId, _callback);
+        return adminWebhooksDeliveriesListCall(orgId, webhookId, limit, status, _callback);
 
     }
 
@@ -447,6 +461,8 @@ public class AdminWebhooksApi {
      * Most recent delivery attempts for the webhook (single page, newest first). Optional &#x60;status&#x60; filter (pending|success|failed|dead_lettered) and &#x60;limit&#x60; (1-200, default 50).
      * @param orgId  (required)
      * @param webhookId  (required)
+     * @param limit Deliveries to return (1 to 200). (optional, default to 50)
+     * @param status Only deliveries with this status. (optional)
      * @return AdminWebhooksDeliveriesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -457,8 +473,8 @@ public class AdminWebhooksApi {
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
      </table>
      */
-    public AdminWebhooksDeliveriesListResponse adminWebhooksDeliveriesList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId) throws ApiException {
-        ApiResponse<AdminWebhooksDeliveriesListResponse> localVarResp = adminWebhooksDeliveriesListWithHttpInfo(orgId, webhookId);
+    public AdminWebhooksDeliveriesListResponse adminWebhooksDeliveriesList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String status) throws ApiException {
+        ApiResponse<AdminWebhooksDeliveriesListResponse> localVarResp = adminWebhooksDeliveriesListWithHttpInfo(orgId, webhookId, limit, status);
         return localVarResp.getData();
     }
 
@@ -467,6 +483,8 @@ public class AdminWebhooksApi {
      * Most recent delivery attempts for the webhook (single page, newest first). Optional &#x60;status&#x60; filter (pending|success|failed|dead_lettered) and &#x60;limit&#x60; (1-200, default 50).
      * @param orgId  (required)
      * @param webhookId  (required)
+     * @param limit Deliveries to return (1 to 200). (optional, default to 50)
+     * @param status Only deliveries with this status. (optional)
      * @return ApiResponse&lt;AdminWebhooksDeliveriesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -477,8 +495,8 @@ public class AdminWebhooksApi {
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminWebhooksDeliveriesListResponse> adminWebhooksDeliveriesListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId) throws ApiException {
-        okhttp3.Call localVarCall = adminWebhooksDeliveriesListValidateBeforeCall(orgId, webhookId, null);
+    public ApiResponse<AdminWebhooksDeliveriesListResponse> adminWebhooksDeliveriesListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String status) throws ApiException {
+        okhttp3.Call localVarCall = adminWebhooksDeliveriesListValidateBeforeCall(orgId, webhookId, limit, status, null);
         Type localVarReturnType = new TypeToken<AdminWebhooksDeliveriesListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -488,6 +506,8 @@ public class AdminWebhooksApi {
      * Most recent delivery attempts for the webhook (single page, newest first). Optional &#x60;status&#x60; filter (pending|success|failed|dead_lettered) and &#x60;limit&#x60; (1-200, default 50).
      * @param orgId  (required)
      * @param webhookId  (required)
+     * @param limit Deliveries to return (1 to 200). (optional, default to 50)
+     * @param status Only deliveries with this status. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -499,9 +519,9 @@ public class AdminWebhooksApi {
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminWebhooksDeliveriesListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId, final ApiCallback<AdminWebhooksDeliveriesListResponse> _callback) throws ApiException {
+    public okhttp3.Call adminWebhooksDeliveriesListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String status, final ApiCallback<AdminWebhooksDeliveriesListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminWebhooksDeliveriesListValidateBeforeCall(orgId, webhookId, _callback);
+        okhttp3.Call localVarCall = adminWebhooksDeliveriesListValidateBeforeCall(orgId, webhookId, limit, status, _callback);
         Type localVarReturnType = new TypeToken<AdminWebhooksDeliveriesListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1083,6 +1103,12 @@ public class AdminWebhooksApi {
     /**
      * Build call for adminWebhooksList
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Webhooks per page (1 to 100). (optional, default to 25)
+     * @param isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)
+     * @param event Only webhooks that receive this event type. (optional)
+     * @param sortBy Sort field. (optional)
+     * @param sortDir Sort direction. Used only together with sortBy. (optional, default to DESC)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1093,7 +1119,7 @@ public class AdminWebhooksApi {
         <tr><td> 200 </td><td> Webhooks </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminWebhooksListCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminWebhooksListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean isActive, @javax.annotation.Nullable String event, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1119,6 +1145,30 @@ public class AdminWebhooksApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (isActive != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("isActive", isActive));
+        }
+
+        if (event != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("event", event));
+        }
+
+        if (sortBy != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortBy", sortBy));
+        }
+
+        if (sortDir != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortDir", sortDir));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1139,13 +1189,13 @@ public class AdminWebhooksApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminWebhooksListValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminWebhooksListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean isActive, @javax.annotation.Nullable String event, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminWebhooksList(Async)");
         }
 
-        return adminWebhooksListCall(orgId, _callback);
+        return adminWebhooksListCall(orgId, page, limit, isActive, event, sortBy, sortDir, _callback);
 
     }
 
@@ -1153,6 +1203,12 @@ public class AdminWebhooksApi {
      * List webhooks
      * Paginated list of the organization&#39;s webhooks (summary shape, without &#x60;configuration&#x60;). Filter with &#x60;isActive&#x60;, &#x60;event&#x60;; sort with &#x60;sortBy&#x60; (createdAt|isActive) and &#x60;sortDir&#x60;.
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Webhooks per page (1 to 100). (optional, default to 25)
+     * @param isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)
+     * @param event Only webhooks that receive this event type. (optional)
+     * @param sortBy Sort field. (optional)
+     * @param sortDir Sort direction. Used only together with sortBy. (optional, default to DESC)
      * @return AdminWebhooksListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1162,8 +1218,8 @@ public class AdminWebhooksApi {
         <tr><td> 200 </td><td> Webhooks </td><td>  -  </td></tr>
      </table>
      */
-    public AdminWebhooksListResponse adminWebhooksList(@javax.annotation.Nonnull String orgId) throws ApiException {
-        ApiResponse<AdminWebhooksListResponse> localVarResp = adminWebhooksListWithHttpInfo(orgId);
+    public AdminWebhooksListResponse adminWebhooksList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean isActive, @javax.annotation.Nullable String event, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir) throws ApiException {
+        ApiResponse<AdminWebhooksListResponse> localVarResp = adminWebhooksListWithHttpInfo(orgId, page, limit, isActive, event, sortBy, sortDir);
         return localVarResp.getData();
     }
 
@@ -1171,6 +1227,12 @@ public class AdminWebhooksApi {
      * List webhooks
      * Paginated list of the organization&#39;s webhooks (summary shape, without &#x60;configuration&#x60;). Filter with &#x60;isActive&#x60;, &#x60;event&#x60;; sort with &#x60;sortBy&#x60; (createdAt|isActive) and &#x60;sortDir&#x60;.
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Webhooks per page (1 to 100). (optional, default to 25)
+     * @param isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)
+     * @param event Only webhooks that receive this event type. (optional)
+     * @param sortBy Sort field. (optional)
+     * @param sortDir Sort direction. Used only together with sortBy. (optional, default to DESC)
      * @return ApiResponse&lt;AdminWebhooksListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1180,8 +1242,8 @@ public class AdminWebhooksApi {
         <tr><td> 200 </td><td> Webhooks </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminWebhooksListResponse> adminWebhooksListWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
-        okhttp3.Call localVarCall = adminWebhooksListValidateBeforeCall(orgId, null);
+    public ApiResponse<AdminWebhooksListResponse> adminWebhooksListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean isActive, @javax.annotation.Nullable String event, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir) throws ApiException {
+        okhttp3.Call localVarCall = adminWebhooksListValidateBeforeCall(orgId, page, limit, isActive, event, sortBy, sortDir, null);
         Type localVarReturnType = new TypeToken<AdminWebhooksListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1190,6 +1252,12 @@ public class AdminWebhooksApi {
      * List webhooks (asynchronously)
      * Paginated list of the organization&#39;s webhooks (summary shape, without &#x60;configuration&#x60;). Filter with &#x60;isActive&#x60;, &#x60;event&#x60;; sort with &#x60;sortBy&#x60; (createdAt|isActive) and &#x60;sortDir&#x60;.
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Webhooks per page (1 to 100). (optional, default to 25)
+     * @param isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)
+     * @param event Only webhooks that receive this event type. (optional)
+     * @param sortBy Sort field. (optional)
+     * @param sortDir Sort direction. Used only together with sortBy. (optional, default to DESC)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1200,9 +1268,9 @@ public class AdminWebhooksApi {
         <tr><td> 200 </td><td> Webhooks </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminWebhooksListAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<AdminWebhooksListResponse> _callback) throws ApiException {
+    public okhttp3.Call adminWebhooksListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean isActive, @javax.annotation.Nullable String event, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback<AdminWebhooksListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminWebhooksListValidateBeforeCall(orgId, _callback);
+        okhttp3.Call localVarCall = adminWebhooksListValidateBeforeCall(orgId, page, limit, isActive, event, sortBy, sortDir, _callback);
         Type localVarReturnType = new TypeToken<AdminWebhooksListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1361,6 +1429,7 @@ public class AdminWebhooksApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Test result </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> More than 6 test deliveries of the organization in a minute; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Failed to deliver test webhook </td><td>  -  </td></tr>
      </table>
      */
@@ -1439,6 +1508,7 @@ public class AdminWebhooksApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Test result </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> More than 6 test deliveries of the organization in a minute; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Failed to deliver test webhook </td><td>  -  </td></tr>
      </table>
      */
@@ -1460,6 +1530,7 @@ public class AdminWebhooksApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Test result </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> More than 6 test deliveries of the organization in a minute; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Failed to deliver test webhook </td><td>  -  </td></tr>
      </table>
      */
@@ -1483,6 +1554,7 @@ public class AdminWebhooksApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Test result </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> More than 6 test deliveries of the organization in a minute; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
         <tr><td> 502 </td><td> Failed to deliver test webhook </td><td>  -  </td></tr>
      </table>
      */
@@ -1503,6 +1575,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;tunnel_limit_reached&#x60;: the organization already has 5 open tunnels </td><td>  -  </td></tr>
         <tr><td> 200 </td><td> Tunnel started </td><td>  -  </td></tr>
      </table>
      */
@@ -1564,7 +1637,7 @@ public class AdminWebhooksApi {
 
     /**
      * Start a webhook tunnel
-     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
      * @param orgId  (required)
      * @return AdminWebhooksTunnelStartResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1572,6 +1645,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;tunnel_limit_reached&#x60;: the organization already has 5 open tunnels </td><td>  -  </td></tr>
         <tr><td> 200 </td><td> Tunnel started </td><td>  -  </td></tr>
      </table>
      */
@@ -1582,7 +1656,7 @@ public class AdminWebhooksApi {
 
     /**
      * Start a webhook tunnel
-     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
      * @param orgId  (required)
      * @return ApiResponse&lt;AdminWebhooksTunnelStartResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1590,6 +1664,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;tunnel_limit_reached&#x60;: the organization already has 5 open tunnels </td><td>  -  </td></tr>
         <tr><td> 200 </td><td> Tunnel started </td><td>  -  </td></tr>
      </table>
      */
@@ -1601,7 +1676,7 @@ public class AdminWebhooksApi {
 
     /**
      * Start a webhook tunnel (asynchronously)
-     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+     * Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
      * @param orgId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1610,6 +1685,7 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 409 </td><td> &#x60;tunnel_limit_reached&#x60;: the organization already has 5 open tunnels </td><td>  -  </td></tr>
         <tr><td> 200 </td><td> Tunnel started </td><td>  -  </td></tr>
      </table>
      */
@@ -1776,9 +1852,10 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent roughly every 15 seconds while idle. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent every few seconds while idle. A delivery can arrive twice when a stream breaks off: compare &#x60;delivery_id&#x60;. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Not a tunnel webhook </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many open event streams for this credential, this organization or the service; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call adminWebhooksTunnelStreamCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId, final ApiCallback _callback) throws ApiException {
@@ -1845,7 +1922,7 @@ public class AdminWebhooksApi {
 
     /**
      * Stream tunnel deliveries (SSE)
-     * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+     * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
      * @param orgId  (required)
      * @param webhookId  (required)
      * @return String
@@ -1854,9 +1931,10 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent roughly every 15 seconds while idle. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent every few seconds while idle. A delivery can arrive twice when a stream breaks off: compare &#x60;delivery_id&#x60;. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Not a tunnel webhook </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many open event streams for this credential, this organization or the service; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
      </table>
      */
     public String adminWebhooksTunnelStream(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId) throws ApiException {
@@ -1866,7 +1944,7 @@ public class AdminWebhooksApi {
 
     /**
      * Stream tunnel deliveries (SSE)
-     * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+     * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
      * @param orgId  (required)
      * @param webhookId  (required)
      * @return ApiResponse&lt;String&gt;
@@ -1875,9 +1953,10 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent roughly every 15 seconds while idle. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent every few seconds while idle. A delivery can arrive twice when a stream breaks off: compare &#x60;delivery_id&#x60;. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Not a tunnel webhook </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many open event streams for this credential, this organization or the service; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<String> adminWebhooksTunnelStreamWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId) throws ApiException {
@@ -1888,7 +1967,7 @@ public class AdminWebhooksApi {
 
     /**
      * Stream tunnel deliveries (SSE) (asynchronously)
-     * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+     * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
      * @param orgId  (required)
      * @param webhookId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1898,9 +1977,10 @@ public class AdminWebhooksApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent roughly every 15 seconds while idle. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent every few seconds while idle. A delivery can arrive twice when a stream breaks off: compare &#x60;delivery_id&#x60;. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Not a tunnel webhook </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Webhook not found </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many open event streams for this credential, this organization or the service; &#x60;Retry-After&#x60; says when to try again </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call adminWebhooksTunnelStreamAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String webhookId, final ApiCallback<String> _callback) throws ApiException {

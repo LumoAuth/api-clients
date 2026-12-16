@@ -89,7 +89,7 @@ let targetId: string; //The subject of the event, for example the user of a logi
 let severity: 'debug' | 'info' | 'notice' | 'warning' | 'error' | 'critical'; // (optional) (default to undefined)
 let status: 'success' | 'failure' | 'pending' | 'partial'; //Result of the event. (optional) (default to undefined)
 let ipAddress: string; // (optional) (default to undefined)
-let search: string; //Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional) (default to undefined)
+let search: string; //Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional) (default to undefined)
 let traceId: string; //Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional) (default to undefined)
 let from: string; //Entries at or after this time (ISO 8601). Also accepted as startDate. (optional) (default to undefined)
 let to: string; //Entries at or before this time (ISO 8601). Also accepted as endDate. (optional) (default to undefined)
@@ -126,7 +126,7 @@ const { status, data } = await apiInstance.adminAuditLogsExport(
 | **severity** | [**&#39;debug&#39; | &#39;info&#39; | &#39;notice&#39; | &#39;warning&#39; | &#39;error&#39; | &#39;critical&#39;**]**Array<&#39;debug&#39; &#124; &#39;info&#39; &#124; &#39;notice&#39; &#124; &#39;warning&#39; &#124; &#39;error&#39; &#124; &#39;critical&#39;>** |  | (optional) defaults to undefined|
 | **status** | [**&#39;success&#39; | &#39;failure&#39; | &#39;pending&#39; | &#39;partial&#39;**]**Array<&#39;success&#39; &#124; &#39;failure&#39; &#124; &#39;pending&#39; &#124; &#39;partial&#39;>** | Result of the event. | (optional) defaults to undefined|
 | **ipAddress** | [**string**] |  | (optional) defaults to undefined|
-| **search** | [**string**] | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. | (optional) defaults to undefined|
+| **search** | [**string**] | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | (optional) defaults to undefined|
 | **traceId** | [**string**] | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | (optional) defaults to undefined|
 | **from** | [**string**] | Entries at or after this time (ISO 8601). Also accepted as startDate. | (optional) defaults to undefined|
 | **to** | [**string**] | Entries at or before this time (ISO 8601). Also accepted as endDate. | (optional) defaults to undefined|
@@ -233,7 +233,7 @@ let targetId: string; //The subject of the event, for example the user of a logi
 let severity: 'debug' | 'info' | 'notice' | 'warning' | 'error' | 'critical'; // (optional) (default to undefined)
 let status: 'success' | 'failure' | 'pending' | 'partial'; //Result of the event. (optional) (default to undefined)
 let ipAddress: string; // (optional) (default to undefined)
-let search: string; //Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional) (default to undefined)
+let search: string; //Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional) (default to undefined)
 let traceId: string; //Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional) (default to undefined)
 let from: string; //Entries at or after this time (ISO 8601). Also accepted as startDate. (optional) (default to undefined)
 let to: string; //Entries at or before this time (ISO 8601). Also accepted as endDate. (optional) (default to undefined)
@@ -272,7 +272,7 @@ const { status, data } = await apiInstance.adminAuditLogsList(
 | **severity** | [**&#39;debug&#39; | &#39;info&#39; | &#39;notice&#39; | &#39;warning&#39; | &#39;error&#39; | &#39;critical&#39;**]**Array<&#39;debug&#39; &#124; &#39;info&#39; &#124; &#39;notice&#39; &#124; &#39;warning&#39; &#124; &#39;error&#39; &#124; &#39;critical&#39;>** |  | (optional) defaults to undefined|
 | **status** | [**&#39;success&#39; | &#39;failure&#39; | &#39;pending&#39; | &#39;partial&#39;**]**Array<&#39;success&#39; &#124; &#39;failure&#39; &#124; &#39;pending&#39; &#124; &#39;partial&#39;>** | Result of the event. | (optional) defaults to undefined|
 | **ipAddress** | [**string**] |  | (optional) defaults to undefined|
-| **search** | [**string**] | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. | (optional) defaults to undefined|
+| **search** | [**string**] | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | (optional) defaults to undefined|
 | **traceId** | [**string**] | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | (optional) defaults to undefined|
 | **from** | [**string**] | Entries at or after this time (ISO 8601). Also accepted as startDate. | (optional) defaults to undefined|
 | **to** | [**string**] | Entries at or before this time (ISO 8601). Also accepted as endDate. | (optional) defaults to undefined|

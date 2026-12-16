@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from lumoauth_api_client.models.o_auth_client import OAuthClient
 from typing import Optional, Set
@@ -30,7 +30,8 @@ class UpdateClientResponse(BaseModel):
     """ # noqa: E501
     data: Optional[OAuthClient] = None
     message: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["data", "message"]
+    ignored_fields: Optional[List[StrictStr]] = Field(default=None, description="Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none.", alias="ignoredFields")
+    __properties: ClassVar[List[str]] = ["data", "message", "ignoredFields"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,7 +88,8 @@ class UpdateClientResponse(BaseModel):
 
         _obj = cls.model_validate({
             "data": OAuthClient.from_dict(obj["data"]) if obj.get("data") is not None else None,
-            "message": obj.get("message")
+            "message": obj.get("message"),
+            "ignoredFields": obj.get("ignoredFields")
         })
         return _obj
 

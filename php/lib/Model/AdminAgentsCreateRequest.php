@@ -65,7 +65,8 @@ class AdminAgentsCreateRequest implements ModelInterface, ArrayAccess, \JsonSeri
         'identityType' => 'string',
         'jwks' => 'array<string,mixed>',
         'jwksUri' => 'string',
-        'canActOnBehalfOfUsers' => 'bool'
+        'canActOnBehalfOfUsers' => 'bool',
+        'ownerId' => 'string'
     ];
 
     /**
@@ -83,7 +84,8 @@ class AdminAgentsCreateRequest implements ModelInterface, ArrayAccess, \JsonSeri
         'identityType' => null,
         'jwks' => null,
         'jwksUri' => null,
-        'canActOnBehalfOfUsers' => null
+        'canActOnBehalfOfUsers' => null,
+        'ownerId' => null
     ];
 
     /**
@@ -99,7 +101,8 @@ class AdminAgentsCreateRequest implements ModelInterface, ArrayAccess, \JsonSeri
         'identityType' => false,
         'jwks' => false,
         'jwksUri' => false,
-        'canActOnBehalfOfUsers' => false
+        'canActOnBehalfOfUsers' => false,
+        'ownerId' => false
     ];
 
     /**
@@ -195,7 +198,8 @@ class AdminAgentsCreateRequest implements ModelInterface, ArrayAccess, \JsonSeri
         'identityType' => 'identityType',
         'jwks' => 'jwks',
         'jwksUri' => 'jwksUri',
-        'canActOnBehalfOfUsers' => 'canActOnBehalfOfUsers'
+        'canActOnBehalfOfUsers' => 'canActOnBehalfOfUsers',
+        'ownerId' => 'ownerId'
     ];
 
     /**
@@ -211,7 +215,8 @@ class AdminAgentsCreateRequest implements ModelInterface, ArrayAccess, \JsonSeri
         'identityType' => 'setIdentityType',
         'jwks' => 'setJwks',
         'jwksUri' => 'setJwksUri',
-        'canActOnBehalfOfUsers' => 'setCanActOnBehalfOfUsers'
+        'canActOnBehalfOfUsers' => 'setCanActOnBehalfOfUsers',
+        'ownerId' => 'setOwnerId'
     ];
 
     /**
@@ -227,7 +232,8 @@ class AdminAgentsCreateRequest implements ModelInterface, ArrayAccess, \JsonSeri
         'identityType' => 'getIdentityType',
         'jwks' => 'getJwks',
         'jwksUri' => 'getJwksUri',
-        'canActOnBehalfOfUsers' => 'getCanActOnBehalfOfUsers'
+        'canActOnBehalfOfUsers' => 'getCanActOnBehalfOfUsers',
+        'ownerId' => 'getOwnerId'
     ];
 
     /**
@@ -318,6 +324,7 @@ class AdminAgentsCreateRequest implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('jwks', $data ?? [], null);
         $this->setIfExists('jwksUri', $data ?? [], null);
         $this->setIfExists('canActOnBehalfOfUsers', $data ?? [], null);
+        $this->setIfExists('ownerId', $data ?? [], null);
     }
 
     /**
@@ -508,16 +515,7 @@ class AdminAgentsCreateRequest implements ModelInterface, ArrayAccess, \JsonSeri
         if (is_null($identityType)) {
             throw new \InvalidArgumentException('non-nullable identityType cannot be null');
         }
-        $allowedValues = $this->getIdentityTypeAllowableValues();
-        if (!in_array($identityType, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'identityType', must be one of '%s'",
-                    $identityType,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['identityType'] = $identityType;
 
         return $this;
@@ -600,6 +598,33 @@ class AdminAgentsCreateRequest implements ModelInterface, ArrayAccess, \JsonSeri
             throw new \InvalidArgumentException('non-nullable canActOnBehalfOfUsers cannot be null');
         }
         $this->container['canActOnBehalfOfUsers'] = $canActOnBehalfOfUsers;
+
+        return $this;
+    }
+
+    /**
+     * Gets ownerId
+     *
+     * @return string|null
+     */
+    public function getOwnerId()
+    {
+        return $this->container['ownerId'];
+    }
+
+    /**
+     * Sets ownerId
+     *
+     * @param string|null $ownerId The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key.
+     *
+     * @return self
+     */
+    public function setOwnerId($ownerId)
+    {
+        if (is_null($ownerId)) {
+            throw new \InvalidArgumentException('non-nullable ownerId cannot be null');
+        }
+        $this->container['ownerId'] = $ownerId;
 
         return $this;
     }

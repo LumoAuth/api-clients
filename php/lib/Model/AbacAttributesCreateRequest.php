@@ -478,16 +478,7 @@ class AbacAttributesCreateRequest implements ModelInterface, ArrayAccess, \JsonS
         if (is_null($attributeType)) {
             throw new \InvalidArgumentException('non-nullable attributeType cannot be null');
         }
-        $allowedValues = $this->getAttributeTypeAllowableValues();
-        if (!in_array($attributeType, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'attributeType', must be one of '%s'",
-                    $attributeType,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['attributeType'] = $attributeType;
 
         return $this;
@@ -515,16 +506,7 @@ class AbacAttributesCreateRequest implements ModelInterface, ArrayAccess, \JsonS
         if (is_null($dataType)) {
             throw new \InvalidArgumentException('non-nullable dataType cannot be null');
         }
-        $allowedValues = $this->getDataTypeAllowableValues();
-        if (!in_array($dataType, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'dataType', must be one of '%s'",
-                    $dataType,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['dataType'] = $dataType;
 
         return $this;

@@ -238,6 +238,10 @@ module LumoAuthApiClient
     # List attribute definitions
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Attribute definitions per page (1 to 100). (default to 25)
+    # @option opts [String] :type Only attributes of this type.
+    # @option opts [String] :search Attributes whose name, slug or description contains this text (case-sensitive).
     # @return [AbacAttributesListResponse]
     def abac_attributes_list(org_id, opts = {})
       data, _status_code, _headers = abac_attributes_list_with_http_info(org_id, opts)
@@ -247,6 +251,10 @@ module LumoAuthApiClient
     # List attribute definitions
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Attribute definitions per page (1 to 100). (default to 25)
+    # @option opts [String] :type Only attributes of this type.
+    # @option opts [String] :search Attributes whose name, slug or description contains this text (case-sensitive).
     # @return [Array<(AbacAttributesListResponse, Integer, Hash)>] AbacAttributesListResponse data, response status code and response headers
     def abac_attributes_list_with_http_info(org_id, opts = {})
       if @api_client.config.debugging
@@ -256,11 +264,31 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && org_id.nil?
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminAbacApi.abac_attributes_list"
       end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminAbacApi.abac_attributes_list, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminAbacApi.abac_attributes_list, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminAbacApi.abac_attributes_list, must be greater than or equal to 1.'
+      end
+
+      allowable_values = ["user", "resource", "environment"]
+      if @api_client.config.client_side_validation && opts[:'type'] && !allowable_values.include?(opts[:'type'])
+        fail ArgumentError, "invalid value for \"type\", must be one of #{allowable_values}"
+      end
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/abac/attributes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'type'] = opts[:'type'] if !opts[:'type'].nil?
+      query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -516,6 +544,11 @@ module LumoAuthApiClient
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :action Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;.
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Policies per page (1 to 100). (default to 25)
+    # @option opts [String] :resource_type Only policies for this resource type.
+    # @option opts [Boolean] :is_active Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies.
+    # @option opts [String] :search Policies whose name, slug or description contains this text (case-sensitive).
     # @return [AbacPoliciesListResponse]
     def abac_policies_list(org_id, opts = {})
       data, _status_code, _headers = abac_policies_list_with_http_info(org_id, opts)
@@ -526,6 +559,11 @@ module LumoAuthApiClient
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :action Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;.
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Policies per page (1 to 100). (default to 25)
+    # @option opts [String] :resource_type Only policies for this resource type.
+    # @option opts [Boolean] :is_active Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies.
+    # @option opts [String] :search Policies whose name, slug or description contains this text (case-sensitive).
     # @return [Array<(AbacPoliciesListResponse, Integer, Hash)>] AbacPoliciesListResponse data, response status code and response headers
     def abac_policies_list_with_http_info(org_id, opts = {})
       if @api_client.config.debugging
@@ -535,12 +573,29 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && org_id.nil?
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminAbacApi.abac_policies_list"
       end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminAbacApi.abac_policies_list, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminAbacApi.abac_policies_list, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminAbacApi.abac_policies_list, must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/abac/policies'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'action'] = opts[:'action'] if !opts[:'action'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'resourceType'] = opts[:'resource_type'] if !opts[:'resource_type'].nil?
+      query_params[:'isActive'] = opts[:'is_active'] if !opts[:'is_active'].nil?
+      query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

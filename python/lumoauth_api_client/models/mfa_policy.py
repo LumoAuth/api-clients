@@ -46,26 +46,9 @@ class MfaPolicy(BaseModel):
     required_since: Optional[StrictInt] = None
     __properties: ClassVar[List[str]] = ["requirement", "allowed_factors", "min_tier_login", "min_tier_step_up", "passwordless_passkey", "required_factor_count", "grace_period_days", "remind_interval_days", "trusted_device_days", "email_otp_counts_as_mfa", "sms_block_voip", "sms_country_allowlist", "sms_country_denylist", "nudge_interval_days", "step_up_max_age_seconds", "required_since"]
 
-    @field_validator('requirement')
-    def requirement_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `requirement` is one of: 'off', 'optional', 'required', 'risk_based'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['off', 'optional', 'required', 'risk_based']):
-            raise ValueError("must be one of enum values ('off', 'optional', 'required', 'risk_based')")
-        return value
-
-    @field_validator('allowed_factors')
-    def allowed_factors_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        for i in value:
-            if i not in set(['passkey', 'push', 'totp', 'sms_otp', 'email_otp']):
-                raise ValueError("each list item must be one of ('passkey', 'push', 'totp', 'sms_otp', 'email_otp')")
-        return value
+    # `allowed_factors` is one of: 'passkey', 'push', 'totp', 'sms_otp', 'email_otp'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

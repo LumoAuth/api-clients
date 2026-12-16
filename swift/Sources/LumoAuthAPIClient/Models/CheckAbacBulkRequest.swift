@@ -14,15 +14,19 @@ public struct CheckAbacBulkRequest: Codable, JSONEncodable, Hashable {
 
     /** Each {\"resourceType\", \"action\", \"resourceId\"}. */
     public var checks: [[String: AnyCodable]]
+    /** Ask about this user instead of the caller, for every check. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key. */
+    public var userId: UUID?
     public var environment: [String: AnyCodable]?
 
-    public init(checks: [[String: AnyCodable]], environment: [String: AnyCodable]? = nil) {
+    public init(checks: [[String: AnyCodable]], userId: UUID? = nil, environment: [String: AnyCodable]? = nil) {
         self.checks = checks
+        self.userId = userId
         self.environment = environment
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case checks
+        case userId
         case environment
     }
 
@@ -31,6 +35,7 @@ public struct CheckAbacBulkRequest: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(checks, forKey: .checks)
+        try container.encodeIfPresent(userId, forKey: .userId)
         try container.encodeIfPresent(environment, forKey: .environment)
     }
 }

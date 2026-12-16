@@ -19,11 +19,15 @@ module LumoAuthApiClient
 
     attr_accessor :message
 
+    # Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none.
+    attr_accessor :ignored_fields
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'data' => :'data',
-        :'message' => :'message'
+        :'message' => :'message',
+        :'ignored_fields' => :'ignoredFields'
       }
     end
 
@@ -41,7 +45,8 @@ module LumoAuthApiClient
     def self.openapi_types
       {
         :'data' => :'OAuthClient',
-        :'message' => :'String'
+        :'message' => :'String',
+        :'ignored_fields' => :'Array<String>'
       }
     end
 
@@ -74,6 +79,12 @@ module LumoAuthApiClient
       if attributes.key?(:'message')
         self.message = attributes[:'message']
       end
+
+      if attributes.key?(:'ignored_fields')
+        if (value = attributes[:'ignored_fields']).is_a?(Array)
+          self.ignored_fields = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -97,7 +108,8 @@ module LumoAuthApiClient
       return true if self.equal?(o)
       self.class == o.class &&
           data == o.data &&
-          message == o.message
+          message == o.message &&
+          ignored_fields == o.ignored_fields
     end
 
     # @see the `==` method
@@ -109,7 +121,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [data, message].hash
+      [data, message, ignored_fields].hash
     end
 
     # Builds the object from hash

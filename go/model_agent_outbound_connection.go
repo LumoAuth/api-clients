@@ -339,7 +339,6 @@ func (o *AgentOutboundConnection) UnmarshalJSON(data []byte) (err error) {
 	varAgentOutboundConnection := _AgentOutboundConnection{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAgentOutboundConnection)
 
 	if err != nil {

@@ -109,7 +109,7 @@ Name | Type | Description  | Required | Notes
 
 ## abac_attributes_list
 
-> models::AbacAttributesListResponse abac_attributes_list(org_id)
+> models::AbacAttributesListResponse abac_attributes_list(org_id, page, limit, r#type, search)
 List attribute definitions
 
 ### Parameters
@@ -118,6 +118,10 @@ List attribute definitions
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Attribute definitions per page (1 to 100). |  |[default to 25]
+**r#type** | Option<**String**> | Only attributes of this type. |  |
+**search** | Option<**String**> | Attributes whose name, slug or description contains this text (case-sensitive). |  |
 
 ### Return type
 
@@ -224,7 +228,7 @@ Name | Type | Description  | Required | Notes
 
 ## abac_policies_list
 
-> models::AbacPoliciesListResponse abac_policies_list(org_id, action)
+> models::AbacPoliciesListResponse abac_policies_list(org_id, action, page, limit, resource_type, is_active, search)
 List ABAC policies
 
 ### Parameters
@@ -234,6 +238,11 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
 **action** | Option<**String**> | Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`. |  |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Policies per page (1 to 100). |  |[default to 25]
+**resource_type** | Option<**String**> | Only policies for this resource type. |  |
+**is_active** | Option<**bool**> | Only active (`true`) or inactive (`false`) policies. |  |
+**search** | Option<**String**> | Policies whose name, slug or description contains this text (case-sensitive). |  |
 
 ### Return type
 

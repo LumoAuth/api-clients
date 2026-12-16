@@ -50,7 +50,7 @@ import io.lumoauth.client.JSON;
 /**
  * PushEnrollmentStarted
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class PushEnrollmentStarted {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -62,7 +62,9 @@ public class PushEnrollmentStarted {
    */
   @JsonAdapter(StateEnum.Adapter.class)
   public enum StateEnum {
-    PENDING("pending");
+    PENDING("pending"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -85,7 +87,7 @@ public class PushEnrollmentStarted {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<StateEnum> {
@@ -129,7 +131,7 @@ public class PushEnrollmentStarted {
 
   public static final String SERIALIZED_NAME_ACTIVATION_CODE = "activation_code";
   @SerializedName(SERIALIZED_NAME_ACTIVATION_CODE)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private String activationCode;
 
   public static final String SERIALIZED_NAME_EXPIRES_AT = "expires_at";
@@ -235,7 +237,7 @@ public class PushEnrollmentStarted {
   }
 
 
-  public PushEnrollmentStarted activationCode(@javax.annotation.Nullable String activationCode) {
+  public PushEnrollmentStarted activationCode(@javax.annotation.Nonnull String activationCode) {
     this.activationCode = activationCode;
     return this;
   }
@@ -244,12 +246,12 @@ public class PushEnrollmentStarted {
    * Get activationCode
    * @return activationCode
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public String getActivationCode() {
     return activationCode;
   }
 
-  public void setActivationCode(@javax.annotation.Nullable String activationCode) {
+  public void setActivationCode(@javax.annotation.Nonnull String activationCode) {
     this.activationCode = activationCode;
   }
 
@@ -343,7 +345,7 @@ public class PushEnrollmentStarted {
     openapiFields = new HashSet<String>(Arrays.asList("id", "state", "qr_data_uri", "deep_link", "deep_link_android", "activation_code", "expires_at"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("activation_code"));
   }
 
   /**
@@ -360,10 +362,12 @@ public class PushEnrollmentStarted {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!PushEnrollmentStarted.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `PushEnrollmentStarted` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+      // Fields that this version does not know are ignored: a newer server can send them.
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : PushEnrollmentStarted.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
@@ -386,7 +390,7 @@ public class PushEnrollmentStarted {
       if ((jsonObj.get("deep_link_android") != null && !jsonObj.get("deep_link_android").isJsonNull()) && !jsonObj.get("deep_link_android").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `deep_link_android` to be a primitive type in the JSON string but got `%s`", jsonObj.get("deep_link_android").toString()));
       }
-      if ((jsonObj.get("activation_code") != null && !jsonObj.get("activation_code").isJsonNull()) && !jsonObj.get("activation_code").isJsonPrimitive()) {
+      if (!jsonObj.get("activation_code").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `activation_code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("activation_code").toString()));
       }
   }

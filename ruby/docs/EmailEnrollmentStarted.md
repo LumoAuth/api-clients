@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  | [optional] |
 | **state** | **String** |  | [optional] |
-| **masked_email** | **String** |  | [optional] |
+| **masked_email** | **String** |  |  |
 
 ## Example
 

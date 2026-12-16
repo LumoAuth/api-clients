@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct PutAbacPoliciesUpdateRequest: Codable, JSONEncodable, Hashable {
 
-    public enum Effect: String, Codable, CaseIterable {
+    public enum Effect: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case allow = "allow"
         case deny = "deny"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var name: String?
     public var description: String?

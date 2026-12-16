@@ -109,7 +109,6 @@ func (o *UpdateUserGroupsRequest) UnmarshalJSON(data []byte) (err error) {
 	varUpdateUserGroupsRequest := _UpdateUserGroupsRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varUpdateUserGroupsRequest)
 
 	if err != nil {

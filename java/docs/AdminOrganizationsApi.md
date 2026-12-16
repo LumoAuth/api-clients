@@ -412,7 +412,7 @@ public class Example {
 
 <a id="adminOrgMembersList"></a>
 # **adminOrgMembersList**
-> AdminOrgMembersListResponse adminOrgMembersList(orgId, organizationId)
+> AdminOrgMembersListResponse adminOrgMembersList(orgId, organizationId, page, limit, search, status)
 
 List organization members
 
@@ -444,8 +444,12 @@ public class Example {
     AdminOrganizationsApi apiInstance = new AdminOrganizationsApi(defaultClient);
     String orgId = "orgId_example"; // String | 
     String organizationId = "organizationId_example"; // String | 
+    Integer page = 1; // Integer | Page number.
+    Integer limit = 25; // Integer | Members per page (1 to 100).
+    String search = "search_example"; // String | Members whose email address or name contains this text.
+    String status = "active"; // String | Only members with this status.
     try {
-      AdminOrgMembersListResponse result = apiInstance.adminOrgMembersList(orgId, organizationId);
+      AdminOrgMembersListResponse result = apiInstance.adminOrgMembersList(orgId, organizationId, page, limit, search, status);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminOrganizationsApi#adminOrgMembersList");
@@ -464,6 +468,10 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
 | **organizationId** | **String**|  | |
+| **page** | **Integer**| Page number. | [optional] [default to 1] |
+| **limit** | **Integer**| Members per page (1 to 100). | [optional] [default to 25] |
+| **search** | **String**| Members whose email address or name contains this text. | [optional] |
+| **status** | **String**| Only members with this status. | [optional] [enum: active, suspended] |
 
 ### Return type
 
@@ -1016,7 +1024,7 @@ public class Example {
 
 <a id="adminOrganizationsList"></a>
 # **adminOrganizationsList**
-> AdminOrganizationsListResponse adminOrganizationsList(orgId)
+> AdminOrganizationsListResponse adminOrganizationsList(orgId, page, limit, search, isActive)
 
 List organizations
 
@@ -1047,8 +1055,12 @@ public class Example {
 
     AdminOrganizationsApi apiInstance = new AdminOrganizationsApi(defaultClient);
     String orgId = "orgId_example"; // String | 
+    Integer page = 1; // Integer | Page number.
+    Integer limit = 25; // Integer | Organizations per page (1 to 100).
+    String search = "search_example"; // String | Organizations whose name or slug contains this text.
+    Boolean isActive = true; // Boolean | Only active (`true`) or inactive (`false`) organizations.
     try {
-      AdminOrganizationsListResponse result = apiInstance.adminOrganizationsList(orgId);
+      AdminOrganizationsListResponse result = apiInstance.adminOrganizationsList(orgId, page, limit, search, isActive);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminOrganizationsApi#adminOrganizationsList");
@@ -1066,6 +1078,10 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
+| **page** | **Integer**| Page number. | [optional] [default to 1] |
+| **limit** | **Integer**| Organizations per page (1 to 100). | [optional] [default to 25] |
+| **search** | **String**| Organizations whose name or slug contains this text. | [optional] |
+| **isActive** | **Boolean**| Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. | [optional] |
 
 ### Return type
 

@@ -61,6 +61,7 @@ class CheckAbacRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'resourceType' => 'string',
         'action' => 'string',
         'resourceId' => 'string',
+        'userId' => 'string',
         'environment' => 'array<string,mixed>'
     ];
 
@@ -75,6 +76,7 @@ class CheckAbacRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'resourceType' => null,
         'action' => null,
         'resourceId' => null,
+        'userId' => 'uuid',
         'environment' => null
     ];
 
@@ -87,6 +89,7 @@ class CheckAbacRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'resourceType' => false,
         'action' => false,
         'resourceId' => false,
+        'userId' => false,
         'environment' => false
     ];
 
@@ -179,6 +182,7 @@ class CheckAbacRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'resourceType' => 'resourceType',
         'action' => 'action',
         'resourceId' => 'resourceId',
+        'userId' => 'userId',
         'environment' => 'environment'
     ];
 
@@ -191,6 +195,7 @@ class CheckAbacRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'resourceType' => 'setResourceType',
         'action' => 'setAction',
         'resourceId' => 'setResourceId',
+        'userId' => 'setUserId',
         'environment' => 'setEnvironment'
     ];
 
@@ -203,6 +208,7 @@ class CheckAbacRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'resourceType' => 'getResourceType',
         'action' => 'getAction',
         'resourceId' => 'getResourceId',
+        'userId' => 'getUserId',
         'environment' => 'getEnvironment'
     ];
 
@@ -266,6 +272,7 @@ class CheckAbacRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('resourceType', $data ?? [], null);
         $this->setIfExists('action', $data ?? [], null);
         $this->setIfExists('resourceId', $data ?? [], null);
+        $this->setIfExists('userId', $data ?? [], null);
         $this->setIfExists('environment', $data ?? [], null);
     }
 
@@ -394,6 +401,33 @@ class CheckAbacRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable resourceId cannot be null');
         }
         $this->container['resourceId'] = $resourceId;
+
+        return $this;
+    }
+
+    /**
+     * Gets userId
+     *
+     * @return string|null
+     */
+    public function getUserId()
+    {
+        return $this->container['userId'];
+    }
+
+    /**
+     * Sets userId
+     *
+     * @param string|null $userId Ask about this user instead of the caller. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+     *
+     * @return self
+     */
+    public function setUserId($userId)
+    {
+        if (is_null($userId)) {
+            throw new \InvalidArgumentException('non-nullable userId cannot be null');
+        }
+        $this->container['userId'] = $userId;
 
         return $this;
     }

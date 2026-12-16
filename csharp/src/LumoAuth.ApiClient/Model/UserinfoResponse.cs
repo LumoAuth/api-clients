@@ -37,9 +37,15 @@ namespace LumoAuth.ApiClient.Model
         /// Only for agents.
         /// </summary>
         /// <value>Only for agents.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum IdentityTypeEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Agent for value: agent
             /// </summary>

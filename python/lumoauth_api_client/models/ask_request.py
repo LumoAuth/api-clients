@@ -32,15 +32,7 @@ class AskRequest(BaseModel):
     audit: Optional[StrictStr] = Field(default='denials', description="Which decisions go to the audit log. denials (default): refusals only. always: allowed decisions too (agent.capability_check_allowed), for a tool-call hook that wants every decision on record.")
     __properties: ClassVar[List[str]] = ["action", "context", "audit"]
 
-    @field_validator('audit')
-    def audit_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['denials', 'always']):
-            raise ValueError("must be one of enum values ('denials', 'always')")
-        return value
+    # `audit` is one of: 'denials', 'always'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

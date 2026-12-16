@@ -123,8 +123,8 @@ type AdminOAuthClientsAPI interface {
 	DisableClient(ctx context.Context, orgId string, clientId string) ApiDisableClientRequest
 
 	// DisableClientExecute executes the request
-	//  @return UpdateClientResponse
-	DisableClientExecute(r ApiDisableClientRequest) (*UpdateClientResponse, *http.Response, error)
+	//  @return EnableClientResponse
+	DisableClientExecute(r ApiDisableClientRequest) (*EnableClientResponse, *http.Response, error)
 
 	/*
 	EnableClient Enable an OAuth client
@@ -139,8 +139,8 @@ type AdminOAuthClientsAPI interface {
 	EnableClient(ctx context.Context, orgId string, clientId string) ApiEnableClientRequest
 
 	// EnableClientExecute executes the request
-	//  @return UpdateClientResponse
-	EnableClientExecute(r ApiEnableClientRequest) (*UpdateClientResponse, *http.Response, error)
+	//  @return EnableClientResponse
+	EnableClientExecute(r ApiEnableClientRequest) (*EnableClientResponse, *http.Response, error)
 
 	/*
 	GetAuthorizationDetailsType Get an authorization details type
@@ -1076,7 +1076,7 @@ type ApiDisableClientRequest struct {
 	clientId string
 }
 
-func (r ApiDisableClientRequest) Execute() (*UpdateClientResponse, *http.Response, error) {
+func (r ApiDisableClientRequest) Execute() (*EnableClientResponse, *http.Response, error) {
 	return r.ApiService.DisableClientExecute(r)
 }
 
@@ -1098,13 +1098,13 @@ func (a *AdminOAuthClientsAPIService) DisableClient(ctx context.Context, orgId s
 }
 
 // Execute executes the request
-//  @return UpdateClientResponse
-func (a *AdminOAuthClientsAPIService) DisableClientExecute(r ApiDisableClientRequest) (*UpdateClientResponse, *http.Response, error) {
+//  @return EnableClientResponse
+func (a *AdminOAuthClientsAPIService) DisableClientExecute(r ApiDisableClientRequest) (*EnableClientResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateClientResponse
+		localVarReturnValue  *EnableClientResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminOAuthClientsAPIService.DisableClient")
@@ -1195,7 +1195,7 @@ type ApiEnableClientRequest struct {
 	clientId string
 }
 
-func (r ApiEnableClientRequest) Execute() (*UpdateClientResponse, *http.Response, error) {
+func (r ApiEnableClientRequest) Execute() (*EnableClientResponse, *http.Response, error) {
 	return r.ApiService.EnableClientExecute(r)
 }
 
@@ -1219,13 +1219,13 @@ func (a *AdminOAuthClientsAPIService) EnableClient(ctx context.Context, orgId st
 }
 
 // Execute executes the request
-//  @return UpdateClientResponse
-func (a *AdminOAuthClientsAPIService) EnableClientExecute(r ApiEnableClientRequest) (*UpdateClientResponse, *http.Response, error) {
+//  @return EnableClientResponse
+func (a *AdminOAuthClientsAPIService) EnableClientExecute(r ApiEnableClientRequest) (*EnableClientResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *UpdateClientResponse
+		localVarReturnValue  *EnableClientResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminOAuthClientsAPIService.EnableClient")
@@ -1787,6 +1787,34 @@ type ApiListClientsRequest struct {
 	ctx context.Context
 	ApiService AdminOAuthClientsAPI
 	orgId string
+	page *int32
+	limit *int32
+	search *string
+	isPublic *bool
+}
+
+// Page number.
+func (r ApiListClientsRequest) Page(page int32) ApiListClientsRequest {
+	r.page = &page
+	return r
+}
+
+// Clients per page (1 to 100).
+func (r ApiListClientsRequest) Limit(limit int32) ApiListClientsRequest {
+	r.limit = &limit
+	return r
+}
+
+// Clients whose name or client ID contains this text (case-sensitive).
+func (r ApiListClientsRequest) Search(search string) ApiListClientsRequest {
+	r.search = &search
+	return r
+}
+
+// Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients.
+func (r ApiListClientsRequest) IsPublic(isPublic bool) ApiListClientsRequest {
+	r.isPublic = &isPublic
+	return r
 }
 
 func (r ApiListClientsRequest) Execute() (*ListClientsResponse, *http.Response, error) {
@@ -1830,6 +1858,24 @@ func (a *AdminOAuthClientsAPIService) ListClientsExecute(r ApiListClientsRequest
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
+	}
+	if r.isPublic != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "isPublic", r.isPublic, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

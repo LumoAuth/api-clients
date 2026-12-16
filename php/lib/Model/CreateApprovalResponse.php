@@ -499,15 +499,7 @@ class CreateApprovalResponse implements ModelInterface, ArrayAccess, \JsonSerial
         if (is_null($delivery)) {
             throw new \InvalidArgumentException('non-nullable delivery cannot be null');
         }
-        $allowedValues = $this->getDeliveryAllowableValues();
-        if (array_diff($delivery, $allowedValues)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value for 'delivery', must be one of '%s'",
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['delivery'] = $delivery;
 
         return $this;

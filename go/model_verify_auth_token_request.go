@@ -138,7 +138,6 @@ func (o *VerifyAuthTokenRequest) UnmarshalJSON(data []byte) (err error) {
 	varVerifyAuthTokenRequest := _VerifyAuthTokenRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varVerifyAuthTokenRequest)
 
 	if err != nil {

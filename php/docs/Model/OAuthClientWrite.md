@@ -7,10 +7,10 @@ Name | Type | Description | Notes
 **name** | **string** |  | [optional]
 **redirectUris** | **string[]** | https, an http loopback address, or a custom native scheme. | [optional]
 **scopes** | **string[]** |  | [optional]
-**grantTypes** | **string[]** | At least one grant type. | [optional]
+**grantTypes** | **string[]** | At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled. | [optional]
 **isConfidential** | **bool** | false makes a public client (no secret, PKCE). | [optional]
 **requiresPkce** | **bool** |  | [optional]
-**cibaEnabled** | **bool** | Needs a confidential client and the ciba plan feature. | [optional]
+**cibaEnabled** | **bool** | Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it. | [optional]
 **allowedOrigins** | **string[]** | Browser CORS origins: http or https, a host, no path, query or fragment. Stored as scheme://host[:port]. | [optional]
 **postLogoutRedirectUris** | **string[]** | Addresses that the end-session endpoint may return to (post_logout_redirect_uri). Same schemes as redirectUris. | [optional]
 **frontchannelLogoutUri** | **string** | OIDC Front-Channel Logout 1.0: scheme, host and port of a redirect URI, no fragment. | [optional]
@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **attesterIssuer** | **string** |  | [optional]
 **attesterJwksUri** | **string** | https address of the attester&#39;s public keys. | [optional]
 **tokenExchangeEnabled** | **bool** | Allow token exchange (RFC 8693) for this client. | [optional]
+**audienceUris** | **string[]** | Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] &#x3D; any. | [optional]
 **authorizationDetailsTypes** | **string[]** | The organization&#39;s authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] &#x3D; none. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

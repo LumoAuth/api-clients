@@ -35,15 +35,7 @@ class AskResponse(BaseModel):
     audit_id: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["allowed", "action", "context", "reason", "decided_by", "audit_id"]
 
-    @field_validator('decided_by')
-    def decided_by_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['capability', 'pdp', 'deny_override']):
-            raise ValueError("must be one of enum values ('capability', 'pdp', 'deny_override')")
-        return value
+    # `decided_by` is one of: 'capability', 'pdp', 'deny_override'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

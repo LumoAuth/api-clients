@@ -35,25 +35,9 @@ class AdminPoppyUpdateRequestTasks(BaseModel):
     skill_index: Optional[Dict[str, Any]] = None
     __properties: ClassVar[List[str]] = ["mode", "endpoint", "excluded_tasks", "feedback", "feedback_endpoint", "skill_index"]
 
-    @field_validator('mode')
-    def mode_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `mode` is one of: 'off', 'hosted', 'external'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['off', 'hosted', 'external']):
-            raise ValueError("must be one of enum values ('off', 'hosted', 'external')")
-        return value
-
-    @field_validator('feedback')
-    def feedback_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['off', 'hosted', 'external']):
-            raise ValueError("must be one of enum values ('off', 'hosted', 'external')")
-        return value
+    # `feedback` is one of: 'off', 'hosted', 'external'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

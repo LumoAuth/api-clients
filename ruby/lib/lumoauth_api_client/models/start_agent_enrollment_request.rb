@@ -220,13 +220,10 @@ module LumoAuthApiClient
       @name = name
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] host Object to be assigned
     def host=(host)
-      validator = EnumAttributeValidator.new('String', ["openclaw", "hermes", "other"])
-      unless validator.valid?(host)
-        fail ArgumentError, "invalid value for \"host\", must be one of #{validator.allowable_values}."
-      end
       @host = host
     end
 

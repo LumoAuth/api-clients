@@ -100,7 +100,10 @@ namespace LumoAuth.ApiClient.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
-            //var response = instance.AdminSessionsList(orgId);
+            //int? page = null;
+            //int? limit = null;
+            //string? userId = null;
+            //var response = instance.AdminSessionsList(orgId, page, limit, userId);
             //Assert.IsType<AdminSessionsListResponse>(response);
         }
 
@@ -150,7 +153,12 @@ namespace LumoAuth.ApiClient.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
-            //var response = instance.AdminTokensList(orgId);
+            //int? page = null;
+            //int? limit = null;
+            //bool? revoked = null;
+            //string? clientId = null;
+            //string? userId = null;
+            //var response = instance.AdminTokensList(orgId, page, limit, revoked, clientId, userId);
             //Assert.IsType<AdminTokensListResponse>(response);
         }
 

@@ -13,11 +13,12 @@ import AnyCodable
 /** The password rules that apply. A write is merged with the stored object. A named template sets its own rules; rules sent without a template make the policy custom. */
 public struct AuthenticationSettingsPasswordPolicy: Codable, JSONEncodable, Hashable {
 
-    public enum Template: String, Codable, CaseIterable {
+    public enum Template: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case fair = "fair"
         case moderate = "moderate"
         case strict = "strict"
         case custom = "custom"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let minLengthRule = NumericRule<Int>(minimum: 8, exclusiveMinimum: false, maximum: 128, exclusiveMaximum: false, multipleOf: nil)
     public static let breachedPasswordMinCountRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)

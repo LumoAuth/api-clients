@@ -420,7 +420,7 @@ try {
 ## `adminRolesGetUsers()`
 
 ```php
-adminRolesGetUsers($orgId, $roleId): \LumoAuth\ApiClient\Model\AdminRolesGetUsersResponse
+adminRolesGetUsers($orgId, $roleId, $page, $limit): \LumoAuth\ApiClient\Model\AdminRolesGetUsersResponse
 ```
 
 Get users assigned to a role
@@ -449,9 +449,11 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminRolesApi(
 );
 $orgId = 'orgId_example'; // string
 $roleId = 'roleId_example'; // string
+$page = 1; // int | Page number.
+$limit = 25; // int | Users per page (1 to 100).
 
 try {
-    $result = $apiInstance->adminRolesGetUsers($orgId, $roleId);
+    $result = $apiInstance->adminRolesGetUsers($orgId, $roleId, $page, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminRolesApi->adminRolesGetUsers: ', $e->getMessage(), PHP_EOL;
@@ -464,6 +466,8 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
 | **roleId** | **string**|  | |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| Users per page (1 to 100). | [optional] [default to 25] |
 
 ### Return type
 
@@ -485,7 +489,7 @@ try {
 ## `adminRolesList()`
 
 ```php
-adminRolesList($orgId): \LumoAuth\ApiClient\Model\AdminRolesListResponse
+adminRolesList($orgId, $page, $limit, $search, $isSystem, $sortBy, $sortDir): \LumoAuth\ApiClient\Model\AdminRolesListResponse
 ```
 
 List all roles in the organization
@@ -513,9 +517,15 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminRolesApi(
     $config
 );
 $orgId = 'orgId_example'; // string
+$page = 1; // int | Page number.
+$limit = 25; // int | Roles per page (1 to 100).
+$search = 'search_example'; // string | Roles whose name or slug contains this text (case-sensitive).
+$isSystem = True; // bool | Only system roles (`true`) or only roles of the organization (`false`).
+$sortBy = 'name'; // string | Sort field.
+$sortDir = 'ASC'; // string | Sort direction.
 
 try {
-    $result = $apiInstance->adminRolesList($orgId);
+    $result = $apiInstance->adminRolesList($orgId, $page, $limit, $search, $isSystem, $sortBy, $sortDir);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminRolesApi->adminRolesList: ', $e->getMessage(), PHP_EOL;
@@ -527,6 +537,12 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| Roles per page (1 to 100). | [optional] [default to 25] |
+| **search** | **string**| Roles whose name or slug contains this text (case-sensitive). | [optional] |
+| **isSystem** | **bool**| Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). | [optional] |
+| **sortBy** | **string**| Sort field. | [optional] [default to &#39;name&#39;] |
+| **sortDir** | **string**| Sort direction. | [optional] [default to &#39;ASC&#39;] |
 
 ### Return type
 

@@ -20,7 +20,7 @@ module LumoAuthApiClient
       @api_client = api_client
     end
     # Create a webhook
-    # Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+    # Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
     # @param org_id [String] 
     # @param admin_webhooks_create_request [AdminWebhooksCreateRequest] 
     # @param [Hash] opts the optional parameters
@@ -31,7 +31,7 @@ module LumoAuthApiClient
     end
 
     # Create a webhook
-    # Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+    # Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
     # @param org_id [String] 
     # @param admin_webhooks_create_request [AdminWebhooksCreateRequest] 
     # @param [Hash] opts the optional parameters
@@ -170,6 +170,8 @@ module LumoAuthApiClient
     # @param org_id [String] 
     # @param webhook_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit Deliveries to return (1 to 200). (default to 50)
+    # @option opts [String] :status Only deliveries with this status.
     # @return [AdminWebhooksDeliveriesListResponse]
     def admin_webhooks_deliveries_list(org_id, webhook_id, opts = {})
       data, _status_code, _headers = admin_webhooks_deliveries_list_with_http_info(org_id, webhook_id, opts)
@@ -181,6 +183,8 @@ module LumoAuthApiClient
     # @param org_id [String] 
     # @param webhook_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit Deliveries to return (1 to 200). (default to 50)
+    # @option opts [String] :status Only deliveries with this status.
     # @return [Array<(AdminWebhooksDeliveriesListResponse, Integer, Hash)>] AdminWebhooksDeliveriesListResponse data, response status code and response headers
     def admin_webhooks_deliveries_list_with_http_info(org_id, webhook_id, opts = {})
       if @api_client.config.debugging
@@ -199,11 +203,25 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for 'webhook_id' when calling AdminWebhooksApi.admin_webhooks_deliveries_list, must conform to the pattern #{pattern}."
       end
 
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 200
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminWebhooksApi.admin_webhooks_deliveries_list, must be smaller than or equal to 200.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminWebhooksApi.admin_webhooks_deliveries_list, must be greater than or equal to 1.'
+      end
+
+      allowable_values = ["pending", "success", "failed", "dead_lettered"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -536,6 +554,12 @@ module LumoAuthApiClient
     # Paginated list of the organization's webhooks (summary shape, without `configuration`). Filter with `isActive`, `event`; sort with `sortBy` (createdAt|isActive) and `sortDir`.
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Webhooks per page (1 to 100). (default to 25)
+    # @option opts [Boolean] :is_active Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks.
+    # @option opts [String] :event Only webhooks that receive this event type.
+    # @option opts [String] :sort_by Sort field.
+    # @option opts [String] :sort_dir Sort direction. Used only together with sortBy. (default to 'DESC')
     # @return [AdminWebhooksListResponse]
     def admin_webhooks_list(org_id, opts = {})
       data, _status_code, _headers = admin_webhooks_list_with_http_info(org_id, opts)
@@ -546,6 +570,12 @@ module LumoAuthApiClient
     # Paginated list of the organization&#39;s webhooks (summary shape, without &#x60;configuration&#x60;). Filter with &#x60;isActive&#x60;, &#x60;event&#x60;; sort with &#x60;sortBy&#x60; (createdAt|isActive) and &#x60;sortDir&#x60;.
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Webhooks per page (1 to 100). (default to 25)
+    # @option opts [Boolean] :is_active Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks.
+    # @option opts [String] :event Only webhooks that receive this event type.
+    # @option opts [String] :sort_by Sort field.
+    # @option opts [String] :sort_dir Sort direction. Used only together with sortBy. (default to 'DESC')
     # @return [Array<(AdminWebhooksListResponse, Integer, Hash)>] AdminWebhooksListResponse data, response status code and response headers
     def admin_webhooks_list_with_http_info(org_id, opts = {})
       if @api_client.config.debugging
@@ -555,11 +585,37 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && org_id.nil?
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminWebhooksApi.admin_webhooks_list"
       end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminWebhooksApi.admin_webhooks_list, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminWebhooksApi.admin_webhooks_list, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminWebhooksApi.admin_webhooks_list, must be greater than or equal to 1.'
+      end
+
+      allowable_values = ["createdAt", "isActive"]
+      if @api_client.config.client_side_validation && opts[:'sort_by'] && !allowable_values.include?(opts[:'sort_by'])
+        fail ArgumentError, "invalid value for \"sort_by\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["ASC", "DESC"]
+      if @api_client.config.client_side_validation && opts[:'sort_dir'] && !allowable_values.include?(opts[:'sort_dir'])
+        fail ArgumentError, "invalid value for \"sort_dir\", must be one of #{allowable_values}"
+      end
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'isActive'] = opts[:'is_active'] if !opts[:'is_active'].nil?
+      query_params[:'event'] = opts[:'event'] if !opts[:'event'].nil?
+      query_params[:'sortBy'] = opts[:'sort_by'] if !opts[:'sort_by'].nil?
+      query_params[:'sortDir'] = opts[:'sort_dir'] if !opts[:'sort_dir'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -744,7 +800,7 @@ module LumoAuthApiClient
     end
 
     # Start a webhook tunnel
-    # Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+    # Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
     # @return [AdminWebhooksTunnelStartResponse]
@@ -754,7 +810,7 @@ module LumoAuthApiClient
     end
 
     # Start a webhook tunnel
-    # Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+    # Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(AdminWebhooksTunnelStartResponse, Integer, Hash)>] AdminWebhooksTunnelStartResponse data, response status code and response headers
@@ -881,7 +937,7 @@ module LumoAuthApiClient
     end
 
     # Stream tunnel deliveries (SSE)
-    # Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+    # Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
     # @param org_id [String] 
     # @param webhook_id [String] 
     # @param [Hash] opts the optional parameters
@@ -892,7 +948,7 @@ module LumoAuthApiClient
     end
 
     # Stream tunnel deliveries (SSE)
-    # Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+    # Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
     # @param org_id [String] 
     # @param webhook_id [String] 
     # @param [Hash] opts the optional parameters

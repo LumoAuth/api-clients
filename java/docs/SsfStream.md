@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**streamId** | **String** |  |  [optional] |
+|**streamId** | **String** |  |  |
 |**iss** | **String** |  |  [optional] |
 |**aud** | **String** |  |  [optional] |
 |**delivery** | [**SsfStreamDelivery**](SsfStreamDelivery.md) |  |  [optional] |
@@ -26,6 +26,7 @@
 | ENABLED | &quot;enabled&quot; |
 | PAUSED | &quot;paused&quot; |
 | DISABLED | &quot;disabled&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

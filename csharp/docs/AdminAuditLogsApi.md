@@ -159,7 +159,7 @@ namespace Example
             var severity = "debug";  // string? |  (optional) 
             var status = "success";  // string? | Result of the event. (optional) 
             var ipAddress = "ipAddress_example";  // string? |  (optional) 
-            var search = "search_example";  // string? | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional) 
+            var search = "search_example";  // string? | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional) 
             var traceId = "traceId_example";  // string? | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional) 
             var from = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Entries at or after this time (ISO 8601). Also accepted as startDate. (optional) 
             var to = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Entries at or before this time (ISO 8601). Also accepted as endDate. (optional) 
@@ -215,7 +215,7 @@ catch (ApiException e)
 | **severity** | **string?** |  | [optional]  |
 | **status** | **string?** | Result of the event. | [optional]  |
 | **ipAddress** | **string?** |  | [optional]  |
-| **search** | **string?** | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. | [optional]  |
+| **search** | **string?** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional]  |
 | **traceId** | **string?** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional]  |
 | **from** | **DateTime?** | Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional]  |
 | **to** | **DateTime?** | Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional]  |
@@ -389,7 +389,7 @@ namespace Example
             var severity = "debug";  // string? |  (optional) 
             var status = "success";  // string? | Result of the event. (optional) 
             var ipAddress = "ipAddress_example";  // string? |  (optional) 
-            var search = "search_example";  // string? | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional) 
+            var search = "search_example";  // string? | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional) 
             var traceId = "traceId_example";  // string? | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional) 
             var from = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Entries at or after this time (ISO 8601). Also accepted as startDate. (optional) 
             var to = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Entries at or before this time (ISO 8601). Also accepted as endDate. (optional) 
@@ -446,7 +446,7 @@ catch (ApiException e)
 | **severity** | **string?** |  | [optional]  |
 | **status** | **string?** | Result of the event. | [optional]  |
 | **ipAddress** | **string?** |  | [optional]  |
-| **search** | **string?** | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. | [optional]  |
+| **search** | **string?** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional]  |
 | **traceId** | **string?** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional]  |
 | **from** | **DateTime?** | Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional]  |
 | **to** | **DateTime?** | Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional]  |

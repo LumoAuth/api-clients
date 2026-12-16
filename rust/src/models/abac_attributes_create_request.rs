@@ -53,6 +53,9 @@ pub enum AttributeType {
     Resource,
     #[serde(rename = "environment")]
     Environment,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for AttributeType {
@@ -75,6 +78,9 @@ pub enum DataType {
     Date,
     #[serde(rename = "datetime")]
     Datetime,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for DataType {

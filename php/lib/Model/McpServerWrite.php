@@ -624,16 +624,7 @@ class McpServerWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($transport)) {
             throw new \InvalidArgumentException('non-nullable transport cannot be null');
         }
-        $allowedValues = $this->getTransportAllowableValues();
-        if (!in_array($transport, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'transport', must be one of '%s'",
-                    $transport,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['transport'] = $transport;
 
         return $this;
@@ -661,16 +652,7 @@ class McpServerWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($authMode)) {
             throw new \InvalidArgumentException('non-nullable authMode cannot be null');
         }
-        $allowedValues = $this->getAuthModeAllowableValues();
-        if (!in_array($authMode, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'authMode', must be one of '%s'",
-                    $authMode,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['authMode'] = $authMode;
 
         return $this;
@@ -698,16 +680,7 @@ class McpServerWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($status)) {
             throw new \InvalidArgumentException('non-nullable status cannot be null');
         }
-        $allowedValues = $this->getStatusAllowableValues();
-        if (!in_array($status, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'status', must be one of '%s'",
-                    $status,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['status'] = $status;
 
         return $this;

@@ -22,6 +22,8 @@ var _ MappedNullable = &CreateClientResponse{}
 type CreateClientResponse struct {
 	Data *CreateClientResponseData `json:"data,omitempty"`
 	Message *string `json:"message,omitempty"`
+	// Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none.
+	IgnoredFields []string `json:"ignoredFields,omitempty"`
 }
 
 // NewCreateClientResponse instantiates a new CreateClientResponse object
@@ -105,6 +107,38 @@ func (o *CreateClientResponse) SetMessage(v string) {
 	o.Message = &v
 }
 
+// GetIgnoredFields returns the IgnoredFields field value if set, zero value otherwise.
+func (o *CreateClientResponse) GetIgnoredFields() []string {
+	if o == nil || IsNil(o.IgnoredFields) {
+		var ret []string
+		return ret
+	}
+	return o.IgnoredFields
+}
+
+// GetIgnoredFieldsOk returns a tuple with the IgnoredFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateClientResponse) GetIgnoredFieldsOk() ([]string, bool) {
+	if o == nil || IsNil(o.IgnoredFields) {
+		return nil, false
+	}
+	return o.IgnoredFields, true
+}
+
+// HasIgnoredFields returns a boolean if a field has been set.
+func (o *CreateClientResponse) HasIgnoredFields() bool {
+	if o != nil && !IsNil(o.IgnoredFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetIgnoredFields gets a reference to the given []string and assigns it to the IgnoredFields field.
+func (o *CreateClientResponse) SetIgnoredFields(v []string) {
+	o.IgnoredFields = v
+}
+
 func (o CreateClientResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -120,6 +154,9 @@ func (o CreateClientResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Message) {
 		toSerialize["message"] = o.Message
+	}
+	if !IsNil(o.IgnoredFields) {
+		toSerialize["ignoredFields"] = o.IgnoredFields
 	}
 	return toSerialize, nil
 }

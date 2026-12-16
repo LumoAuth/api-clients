@@ -334,7 +334,6 @@ func (o *AdminIdentitiesLinkRequest) UnmarshalJSON(data []byte) (err error) {
 	varAdminIdentitiesLinkRequest := _AdminIdentitiesLinkRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminIdentitiesLinkRequest)
 
 	if err != nil {

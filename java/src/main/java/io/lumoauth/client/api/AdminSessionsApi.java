@@ -497,6 +497,9 @@ public class AdminSessionsApi {
     /**
      * Build call for adminSessionsList
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Sessions per page (1 to 100). (optional, default to 25)
+     * @param userId Only sessions of this user (ID or email address). (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -507,7 +510,7 @@ public class AdminSessionsApi {
         <tr><td> 200 </td><td> Sessions </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminSessionsListCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminSessionsListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String userId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -533,6 +536,18 @@ public class AdminSessionsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (userId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("userId", userId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -553,13 +568,13 @@ public class AdminSessionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminSessionsListValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminSessionsListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String userId, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminSessionsList(Async)");
         }
 
-        return adminSessionsListCall(orgId, _callback);
+        return adminSessionsListCall(orgId, page, limit, userId, _callback);
 
     }
 
@@ -567,6 +582,9 @@ public class AdminSessionsApi {
      * List active sessions
      * Paginated active sessions for the organization (expired and idle-timed-out sessions are invalidated first). Optional &#x60;userId&#x60; filter accepts a user UUID or email.
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Sessions per page (1 to 100). (optional, default to 25)
+     * @param userId Only sessions of this user (ID or email address). (optional)
      * @return AdminSessionsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -576,8 +594,8 @@ public class AdminSessionsApi {
         <tr><td> 200 </td><td> Sessions </td><td>  -  </td></tr>
      </table>
      */
-    public AdminSessionsListResponse adminSessionsList(@javax.annotation.Nonnull String orgId) throws ApiException {
-        ApiResponse<AdminSessionsListResponse> localVarResp = adminSessionsListWithHttpInfo(orgId);
+    public AdminSessionsListResponse adminSessionsList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String userId) throws ApiException {
+        ApiResponse<AdminSessionsListResponse> localVarResp = adminSessionsListWithHttpInfo(orgId, page, limit, userId);
         return localVarResp.getData();
     }
 
@@ -585,6 +603,9 @@ public class AdminSessionsApi {
      * List active sessions
      * Paginated active sessions for the organization (expired and idle-timed-out sessions are invalidated first). Optional &#x60;userId&#x60; filter accepts a user UUID or email.
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Sessions per page (1 to 100). (optional, default to 25)
+     * @param userId Only sessions of this user (ID or email address). (optional)
      * @return ApiResponse&lt;AdminSessionsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -594,8 +615,8 @@ public class AdminSessionsApi {
         <tr><td> 200 </td><td> Sessions </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminSessionsListResponse> adminSessionsListWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
-        okhttp3.Call localVarCall = adminSessionsListValidateBeforeCall(orgId, null);
+    public ApiResponse<AdminSessionsListResponse> adminSessionsListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String userId) throws ApiException {
+        okhttp3.Call localVarCall = adminSessionsListValidateBeforeCall(orgId, page, limit, userId, null);
         Type localVarReturnType = new TypeToken<AdminSessionsListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -604,6 +625,9 @@ public class AdminSessionsApi {
      * List active sessions (asynchronously)
      * Paginated active sessions for the organization (expired and idle-timed-out sessions are invalidated first). Optional &#x60;userId&#x60; filter accepts a user UUID or email.
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Sessions per page (1 to 100). (optional, default to 25)
+     * @param userId Only sessions of this user (ID or email address). (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -614,9 +638,9 @@ public class AdminSessionsApi {
         <tr><td> 200 </td><td> Sessions </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminSessionsListAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<AdminSessionsListResponse> _callback) throws ApiException {
+    public okhttp3.Call adminSessionsListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String userId, final ApiCallback<AdminSessionsListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminSessionsListValidateBeforeCall(orgId, _callback);
+        okhttp3.Call localVarCall = adminSessionsListValidateBeforeCall(orgId, page, limit, userId, _callback);
         Type localVarReturnType = new TypeToken<AdminSessionsListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1037,6 +1061,11 @@ public class AdminSessionsApi {
     /**
      * Build call for adminTokensList
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Tokens per page (1 to 100). (optional, default to 25)
+     * @param revoked Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)
+     * @param clientId Only tokens issued to the client with this client ID. (optional)
+     * @param userId Only tokens of the user with this ID. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1047,7 +1076,7 @@ public class AdminSessionsApi {
         <tr><td> 200 </td><td> Tokens </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminTokensListCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminTokensListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean revoked, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String userId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1073,6 +1102,26 @@ public class AdminSessionsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (revoked != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("revoked", revoked));
+        }
+
+        if (clientId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("clientId", clientId));
+        }
+
+        if (userId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("userId", userId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1093,13 +1142,13 @@ public class AdminSessionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminTokensListValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminTokensListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean revoked, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String userId, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminTokensList(Async)");
         }
 
-        return adminTokensListCall(orgId, _callback);
+        return adminTokensListCall(orgId, page, limit, revoked, clientId, userId, _callback);
 
     }
 
@@ -1107,6 +1156,11 @@ public class AdminSessionsApi {
      * List stored (opaque) access tokens
      * Paginated OPAQUE access tokens issued by the organization&#39;s clients: the ones that LumoAuth stores. JWT access tokens (the default format of a new application) are not stored and never appear here, and neither do refresh tokens. To end a user&#39;s or a client&#39;s tokens of every kind, use POST /users/{userId}/tokens/revoke or POST /clients/{clientId}/tokens/revoke; a single token is revoked with the OAuth revocation endpoint (RFC 7009). Filters: &#x60;revoked&#x60; (bool), &#x60;clientId&#x60;, &#x60;userId&#x60;.
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Tokens per page (1 to 100). (optional, default to 25)
+     * @param revoked Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)
+     * @param clientId Only tokens issued to the client with this client ID. (optional)
+     * @param userId Only tokens of the user with this ID. (optional)
      * @return AdminTokensListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1116,8 +1170,8 @@ public class AdminSessionsApi {
         <tr><td> 200 </td><td> Tokens </td><td>  -  </td></tr>
      </table>
      */
-    public AdminTokensListResponse adminTokensList(@javax.annotation.Nonnull String orgId) throws ApiException {
-        ApiResponse<AdminTokensListResponse> localVarResp = adminTokensListWithHttpInfo(orgId);
+    public AdminTokensListResponse adminTokensList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean revoked, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String userId) throws ApiException {
+        ApiResponse<AdminTokensListResponse> localVarResp = adminTokensListWithHttpInfo(orgId, page, limit, revoked, clientId, userId);
         return localVarResp.getData();
     }
 
@@ -1125,6 +1179,11 @@ public class AdminSessionsApi {
      * List stored (opaque) access tokens
      * Paginated OPAQUE access tokens issued by the organization&#39;s clients: the ones that LumoAuth stores. JWT access tokens (the default format of a new application) are not stored and never appear here, and neither do refresh tokens. To end a user&#39;s or a client&#39;s tokens of every kind, use POST /users/{userId}/tokens/revoke or POST /clients/{clientId}/tokens/revoke; a single token is revoked with the OAuth revocation endpoint (RFC 7009). Filters: &#x60;revoked&#x60; (bool), &#x60;clientId&#x60;, &#x60;userId&#x60;.
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Tokens per page (1 to 100). (optional, default to 25)
+     * @param revoked Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)
+     * @param clientId Only tokens issued to the client with this client ID. (optional)
+     * @param userId Only tokens of the user with this ID. (optional)
      * @return ApiResponse&lt;AdminTokensListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1134,8 +1193,8 @@ public class AdminSessionsApi {
         <tr><td> 200 </td><td> Tokens </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminTokensListResponse> adminTokensListWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
-        okhttp3.Call localVarCall = adminTokensListValidateBeforeCall(orgId, null);
+    public ApiResponse<AdminTokensListResponse> adminTokensListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean revoked, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String userId) throws ApiException {
+        okhttp3.Call localVarCall = adminTokensListValidateBeforeCall(orgId, page, limit, revoked, clientId, userId, null);
         Type localVarReturnType = new TypeToken<AdminTokensListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1144,6 +1203,11 @@ public class AdminSessionsApi {
      * List stored (opaque) access tokens (asynchronously)
      * Paginated OPAQUE access tokens issued by the organization&#39;s clients: the ones that LumoAuth stores. JWT access tokens (the default format of a new application) are not stored and never appear here, and neither do refresh tokens. To end a user&#39;s or a client&#39;s tokens of every kind, use POST /users/{userId}/tokens/revoke or POST /clients/{clientId}/tokens/revoke; a single token is revoked with the OAuth revocation endpoint (RFC 7009). Filters: &#x60;revoked&#x60; (bool), &#x60;clientId&#x60;, &#x60;userId&#x60;.
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Tokens per page (1 to 100). (optional, default to 25)
+     * @param revoked Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)
+     * @param clientId Only tokens issued to the client with this client ID. (optional)
+     * @param userId Only tokens of the user with this ID. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1154,9 +1218,9 @@ public class AdminSessionsApi {
         <tr><td> 200 </td><td> Tokens </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminTokensListAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<AdminTokensListResponse> _callback) throws ApiException {
+    public okhttp3.Call adminTokensListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean revoked, @javax.annotation.Nullable String clientId, @javax.annotation.Nullable String userId, final ApiCallback<AdminTokensListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminTokensListValidateBeforeCall(orgId, _callback);
+        okhttp3.Call localVarCall = adminTokensListValidateBeforeCall(orgId, page, limit, revoked, clientId, userId, _callback);
         Type localVarReturnType = new TypeToken<AdminTokensListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

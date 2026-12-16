@@ -741,16 +741,7 @@ class ScimSettingsInbound implements ModelInterface, ArrayAccess, \JsonSerializa
         if (is_null($deprovisioningAction)) {
             throw new \InvalidArgumentException('non-nullable deprovisioningAction cannot be null');
         }
-        $allowedValues = $this->getDeprovisioningActionAllowableValues();
-        if (!in_array($deprovisioningAction, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'deprovisioningAction', must be one of '%s'",
-                    $deprovisioningAction,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['deprovisioningAction'] = $deprovisioningAction;
 
         return $this;

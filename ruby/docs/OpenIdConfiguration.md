@@ -54,7 +54,7 @@
 | **entity_profiles_supported** | **Array&lt;String&gt;** |  | [optional] |
 | **client_id_metadata_document_supported** | **Boolean** | Present (true) unless the organization switched Client ID Metadata Documents off. | [optional] |
 | **protected_resources** | **Array&lt;String&gt;** | Personal Agent Protocol: https://{domain} for each of the organization&#39;s Company domains, then the other resources that it offers personal agents. Only while the protocol is switched on, and only in the document of the issuer that the organization chose as its Company identifier. | [optional] |
-| **authorization_grant_profiles_supported** | **Array&lt;String&gt;** | Only when the organization accepts ID-JAGs. | [optional] |
+| **authorization_grant_profiles_supported** | **Array&lt;String&gt;** | Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag). | [optional] |
 | **authorization_details_types_supported** | **Array&lt;String&gt;** | RFC 9396 §10: the organization&#39;s authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one. | [optional] |
 | **op_policy_uri** | **String** | The Privacy policy URL of the organization&#39;s login page settings. Only when it is set. | [optional] |
 | **op_tos_uri** | **String** | The Terms of service URL of the organization&#39;s login page settings. Only when it is set. | [optional] |

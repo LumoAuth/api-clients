@@ -17,19 +17,19 @@ pub struct SmsEnrollmentStarted {
     pub id: Option<String>,
     #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
     pub state: Option<State>,
-    #[serde(rename = "masked_phone", skip_serializing_if = "Option::is_none")]
-    pub masked_phone: Option<String>,
+    #[serde(rename = "masked_phone")]
+    pub masked_phone: String,
     /// Seconds until a new code may be requested
     #[serde(rename = "resend_after", skip_serializing_if = "Option::is_none")]
     pub resend_after: Option<i32>,
 }
 
 impl SmsEnrollmentStarted {
-    pub fn new() -> SmsEnrollmentStarted {
+    pub fn new(masked_phone: String) -> SmsEnrollmentStarted {
         SmsEnrollmentStarted {
             id: None,
             state: None,
-            masked_phone: None,
+            masked_phone,
             resend_after: None,
         }
     }
@@ -39,6 +39,9 @@ impl SmsEnrollmentStarted {
 pub enum State {
     #[serde(rename = "pending")]
     Pending,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for State {

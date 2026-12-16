@@ -92,7 +92,10 @@ public class AdminSessionsApiTest {
     @Test
     public void adminSessionsListTest() throws ApiException {
         String orgId = null;
-        AdminSessionsListResponse response = api.adminSessionsList(orgId);
+        Integer page = null;
+        Integer limit = null;
+        String userId = null;
+        AdminSessionsListResponse response = api.adminSessionsList(orgId, page, limit, userId);
         // TODO: test validations
     }
 
@@ -146,7 +149,12 @@ public class AdminSessionsApiTest {
     @Test
     public void adminTokensListTest() throws ApiException {
         String orgId = null;
-        AdminTokensListResponse response = api.adminTokensList(orgId);
+        Integer page = null;
+        Integer limit = null;
+        Boolean revoked = null;
+        String clientId = null;
+        String userId = null;
+        AdminTokensListResponse response = api.adminTokensList(orgId, page, limit, revoked, clientId, userId);
         // TODO: test validations
     }
 

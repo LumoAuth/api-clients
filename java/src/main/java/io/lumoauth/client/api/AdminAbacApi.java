@@ -519,6 +519,10 @@ public class AdminAbacApi {
     /**
      * Build call for abacAttributesList
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Attribute definitions per page (1 to 100). (optional, default to 25)
+     * @param type Only attributes of this type. (optional)
+     * @param search Attributes whose name, slug or description contains this text (case-sensitive). (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -529,7 +533,7 @@ public class AdminAbacApi {
         <tr><td> 200 </td><td> Paginated attribute definitions </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call abacAttributesListCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call abacAttributesListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String type, @javax.annotation.Nullable String search, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -555,6 +559,22 @@ public class AdminAbacApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (type != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("type", type));
+        }
+
+        if (search != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search", search));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -575,13 +595,13 @@ public class AdminAbacApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call abacAttributesListValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call abacAttributesListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String type, @javax.annotation.Nullable String search, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling abacAttributesList(Async)");
         }
 
-        return abacAttributesListCall(orgId, _callback);
+        return abacAttributesListCall(orgId, page, limit, type, search, _callback);
 
     }
 
@@ -589,6 +609,10 @@ public class AdminAbacApi {
      * List attribute definitions
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Attribute definitions per page (1 to 100). (optional, default to 25)
+     * @param type Only attributes of this type. (optional)
+     * @param search Attributes whose name, slug or description contains this text (case-sensitive). (optional)
      * @return AbacAttributesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -598,8 +622,8 @@ public class AdminAbacApi {
         <tr><td> 200 </td><td> Paginated attribute definitions </td><td>  -  </td></tr>
      </table>
      */
-    public AbacAttributesListResponse abacAttributesList(@javax.annotation.Nonnull String orgId) throws ApiException {
-        ApiResponse<AbacAttributesListResponse> localVarResp = abacAttributesListWithHttpInfo(orgId);
+    public AbacAttributesListResponse abacAttributesList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String type, @javax.annotation.Nullable String search) throws ApiException {
+        ApiResponse<AbacAttributesListResponse> localVarResp = abacAttributesListWithHttpInfo(orgId, page, limit, type, search);
         return localVarResp.getData();
     }
 
@@ -607,6 +631,10 @@ public class AdminAbacApi {
      * List attribute definitions
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Attribute definitions per page (1 to 100). (optional, default to 25)
+     * @param type Only attributes of this type. (optional)
+     * @param search Attributes whose name, slug or description contains this text (case-sensitive). (optional)
      * @return ApiResponse&lt;AbacAttributesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -616,8 +644,8 @@ public class AdminAbacApi {
         <tr><td> 200 </td><td> Paginated attribute definitions </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AbacAttributesListResponse> abacAttributesListWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
-        okhttp3.Call localVarCall = abacAttributesListValidateBeforeCall(orgId, null);
+    public ApiResponse<AbacAttributesListResponse> abacAttributesListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String type, @javax.annotation.Nullable String search) throws ApiException {
+        okhttp3.Call localVarCall = abacAttributesListValidateBeforeCall(orgId, page, limit, type, search, null);
         Type localVarReturnType = new TypeToken<AbacAttributesListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -626,6 +654,10 @@ public class AdminAbacApi {
      * List attribute definitions (asynchronously)
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Attribute definitions per page (1 to 100). (optional, default to 25)
+     * @param type Only attributes of this type. (optional)
+     * @param search Attributes whose name, slug or description contains this text (case-sensitive). (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -636,9 +668,9 @@ public class AdminAbacApi {
         <tr><td> 200 </td><td> Paginated attribute definitions </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call abacAttributesListAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<AbacAttributesListResponse> _callback) throws ApiException {
+    public okhttp3.Call abacAttributesListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String type, @javax.annotation.Nullable String search, final ApiCallback<AbacAttributesListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = abacAttributesListValidateBeforeCall(orgId, _callback);
+        okhttp3.Call localVarCall = abacAttributesListValidateBeforeCall(orgId, page, limit, type, search, _callback);
         Type localVarReturnType = new TypeToken<AbacAttributesListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1078,6 +1110,11 @@ public class AdminAbacApi {
      * Build call for abacPoliciesList
      * @param orgId  (required)
      * @param action Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Policies per page (1 to 100). (optional, default to 25)
+     * @param resourceType Only policies for this resource type. (optional)
+     * @param isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)
+     * @param search Policies whose name, slug or description contains this text (case-sensitive). (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1088,7 +1125,7 @@ public class AdminAbacApi {
         <tr><td> 200 </td><td> Paginated policies </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call abacPoliciesListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String action, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call abacPoliciesListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String action, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String resourceType, @javax.annotation.Nullable Boolean isActive, @javax.annotation.Nullable String search, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1118,6 +1155,26 @@ public class AdminAbacApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("action", action));
         }
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (resourceType != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("resourceType", resourceType));
+        }
+
+        if (isActive != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("isActive", isActive));
+        }
+
+        if (search != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search", search));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1138,13 +1195,13 @@ public class AdminAbacApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call abacPoliciesListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String action, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call abacPoliciesListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String action, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String resourceType, @javax.annotation.Nullable Boolean isActive, @javax.annotation.Nullable String search, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling abacPoliciesList(Async)");
         }
 
-        return abacPoliciesListCall(orgId, action, _callback);
+        return abacPoliciesListCall(orgId, action, page, limit, resourceType, isActive, search, _callback);
 
     }
 
@@ -1153,6 +1210,11 @@ public class AdminAbacApi {
      * 
      * @param orgId  (required)
      * @param action Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Policies per page (1 to 100). (optional, default to 25)
+     * @param resourceType Only policies for this resource type. (optional)
+     * @param isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)
+     * @param search Policies whose name, slug or description contains this text (case-sensitive). (optional)
      * @return AbacPoliciesListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1162,8 +1224,8 @@ public class AdminAbacApi {
         <tr><td> 200 </td><td> Paginated policies </td><td>  -  </td></tr>
      </table>
      */
-    public AbacPoliciesListResponse abacPoliciesList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String action) throws ApiException {
-        ApiResponse<AbacPoliciesListResponse> localVarResp = abacPoliciesListWithHttpInfo(orgId, action);
+    public AbacPoliciesListResponse abacPoliciesList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String action, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String resourceType, @javax.annotation.Nullable Boolean isActive, @javax.annotation.Nullable String search) throws ApiException {
+        ApiResponse<AbacPoliciesListResponse> localVarResp = abacPoliciesListWithHttpInfo(orgId, action, page, limit, resourceType, isActive, search);
         return localVarResp.getData();
     }
 
@@ -1172,6 +1234,11 @@ public class AdminAbacApi {
      * 
      * @param orgId  (required)
      * @param action Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Policies per page (1 to 100). (optional, default to 25)
+     * @param resourceType Only policies for this resource type. (optional)
+     * @param isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)
+     * @param search Policies whose name, slug or description contains this text (case-sensitive). (optional)
      * @return ApiResponse&lt;AbacPoliciesListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1181,8 +1248,8 @@ public class AdminAbacApi {
         <tr><td> 200 </td><td> Paginated policies </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AbacPoliciesListResponse> abacPoliciesListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String action) throws ApiException {
-        okhttp3.Call localVarCall = abacPoliciesListValidateBeforeCall(orgId, action, null);
+    public ApiResponse<AbacPoliciesListResponse> abacPoliciesListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String action, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String resourceType, @javax.annotation.Nullable Boolean isActive, @javax.annotation.Nullable String search) throws ApiException {
+        okhttp3.Call localVarCall = abacPoliciesListValidateBeforeCall(orgId, action, page, limit, resourceType, isActive, search, null);
         Type localVarReturnType = new TypeToken<AbacPoliciesListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1192,6 +1259,11 @@ public class AdminAbacApi {
      * 
      * @param orgId  (required)
      * @param action Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Policies per page (1 to 100). (optional, default to 25)
+     * @param resourceType Only policies for this resource type. (optional)
+     * @param isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)
+     * @param search Policies whose name, slug or description contains this text (case-sensitive). (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1202,9 +1274,9 @@ public class AdminAbacApi {
         <tr><td> 200 </td><td> Paginated policies </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call abacPoliciesListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String action, final ApiCallback<AbacPoliciesListResponse> _callback) throws ApiException {
+    public okhttp3.Call abacPoliciesListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String action, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String resourceType, @javax.annotation.Nullable Boolean isActive, @javax.annotation.Nullable String search, final ApiCallback<AbacPoliciesListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = abacPoliciesListValidateBeforeCall(orgId, action, _callback);
+        okhttp3.Call localVarCall = abacPoliciesListValidateBeforeCall(orgId, action, page, limit, resourceType, isActive, search, _callback);
         Type localVarReturnType = new TypeToken<AbacPoliciesListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

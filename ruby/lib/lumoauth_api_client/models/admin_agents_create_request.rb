@@ -37,6 +37,9 @@ module LumoAuthApiClient
     # Whether the agent may act for users of the organization: approval prompts on their phones, Token Vault connections, the on-behalf-of token exchange and JIT requests for a user. Needs the delegation feature of the plan. Default false.
     attr_accessor :can_act_on_behalf_of_users
 
+    # The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key.
+    attr_accessor :owner_id
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -69,7 +72,8 @@ module LumoAuthApiClient
         :'identity_type' => :'identityType',
         :'jwks' => :'jwks',
         :'jwks_uri' => :'jwksUri',
-        :'can_act_on_behalf_of_users' => :'canActOnBehalfOfUsers'
+        :'can_act_on_behalf_of_users' => :'canActOnBehalfOfUsers',
+        :'owner_id' => :'ownerId'
       }
     end
 
@@ -93,7 +97,8 @@ module LumoAuthApiClient
         :'identity_type' => :'String',
         :'jwks' => :'Hash<String, Object>',
         :'jwks_uri' => :'String',
-        :'can_act_on_behalf_of_users' => :'Boolean'
+        :'can_act_on_behalf_of_users' => :'Boolean',
+        :'owner_id' => :'String'
       }
     end
 
@@ -157,6 +162,10 @@ module LumoAuthApiClient
       if attributes.key?(:'can_act_on_behalf_of_users')
         self.can_act_on_behalf_of_users = attributes[:'can_act_on_behalf_of_users']
       end
+
+      if attributes.key?(:'owner_id')
+        self.owner_id = attributes[:'owner_id']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -176,13 +185,10 @@ module LumoAuthApiClient
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] identity_type Object to be assigned
     def identity_type=(identity_type)
-      validator = EnumAttributeValidator.new('String', ["workload", "aauth", "private_key_jwt", "client_secret", "api_key", "custom"])
-      unless validator.valid?(identity_type)
-        fail ArgumentError, "invalid value for \"identity_type\", must be one of #{validator.allowable_values}."
-      end
       @identity_type = identity_type
     end
 
@@ -198,7 +204,8 @@ module LumoAuthApiClient
           identity_type == o.identity_type &&
           jwks == o.jwks &&
           jwks_uri == o.jwks_uri &&
-          can_act_on_behalf_of_users == o.can_act_on_behalf_of_users
+          can_act_on_behalf_of_users == o.can_act_on_behalf_of_users &&
+          owner_id == o.owner_id
     end
 
     # @see the `==` method
@@ -210,7 +217,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, description, capabilities, budget_policy, identity_type, jwks, jwks_uri, can_act_on_behalf_of_users].hash
+      [name, description, capabilities, budget_policy, identity_type, jwks, jwks_uri, can_act_on_behalf_of_users, owner_id].hash
     end
 
     # Builds the object from hash

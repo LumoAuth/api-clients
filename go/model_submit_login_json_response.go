@@ -145,7 +145,6 @@ func (o *SubmitLoginJsonResponse) UnmarshalJSON(data []byte) (err error) {
 	varSubmitLoginJsonResponse := _SubmitLoginJsonResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varSubmitLoginJsonResponse)
 
 	if err != nil {

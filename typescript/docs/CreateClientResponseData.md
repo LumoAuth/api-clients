@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **attesterIssuer** | **string** | Detailed responses only. | [optional] [default to undefined]
 **attesterJwksUri** | **string** | Detailed responses only. | [optional] [default to undefined]
 **tokenExchangeEnabled** | **boolean** | Detailed responses only. Whether the client may use token exchange (RFC 8693). | [optional] [default to undefined]
+**audienceUris** | **Array&lt;string&gt;** | Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] &#x3D; any. | [optional] [default to undefined]
 **authorizationDetailsTypes** | **Array&lt;string&gt;** | Detailed responses only. The organization\&#39;s authorization details types that the client may request (RFC 9396 authorization_details_types). | [optional] [default to undefined]
 **secret** | **string** | Plaintext client secret — returned only once, never retrievable again. Absent for a public client | [optional] [default to undefined]
 **_note** | **string** |  | [optional] [default to undefined]
@@ -69,6 +70,7 @@ const instance: CreateClientResponseData = {
     attesterIssuer,
     attesterJwksUri,
     tokenExchangeEnabled,
+    audienceUris,
     authorizationDetailsTypes,
     secret,
     _note,

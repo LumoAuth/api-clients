@@ -202,7 +202,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_roles_get_users
 
-> models::AdminRolesGetUsersResponse admin_roles_get_users(org_id, role_id)
+> models::AdminRolesGetUsersResponse admin_roles_get_users(org_id, role_id, page, limit)
 Get users assigned to a role
 
 ### Parameters
@@ -212,6 +212,8 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
 **role_id** | **String** |  | [required] |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Users per page (1 to 100). |  |[default to 25]
 
 ### Return type
 
@@ -231,7 +233,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_roles_list
 
-> models::AdminRolesListResponse admin_roles_list(org_id)
+> models::AdminRolesListResponse admin_roles_list(org_id, page, limit, search, is_system, sort_by, sort_dir)
 List all roles in the organization
 
 ### Parameters
@@ -240,6 +242,12 @@ List all roles in the organization
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Roles per page (1 to 100). |  |[default to 25]
+**search** | Option<**String**> | Roles whose name or slug contains this text (case-sensitive). |  |
+**is_system** | Option<**bool**> | Only system roles (`true`) or only roles of the organization (`false`). |  |
+**sort_by** | Option<**String**> | Sort field. |  |[default to name]
+**sort_dir** | Option<**String**> | Sort direction. |  |[default to ASC]
 
 ### Return type
 

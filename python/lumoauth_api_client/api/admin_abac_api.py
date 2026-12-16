@@ -17,7 +17,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictStr, field_validator
 from typing import Optional
 from typing_extensions import Annotated
 from lumoauth_api_client.models.abac_attributes_create_request import AbacAttributesCreateRequest
@@ -907,6 +907,10 @@ class AdminAbacApi:
     def abac_attributes_list(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Attribute definitions per page (1 to 100).")] = None,
+        type: Annotated[Optional[StrictStr], Field(description="Only attributes of this type.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Attributes whose name, slug or description contains this text (case-sensitive).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -925,6 +929,14 @@ class AdminAbacApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Attribute definitions per page (1 to 100).
+        :type limit: int
+        :param type: Only attributes of this type.
+        :type type: str
+        :param search: Attributes whose name, slug or description contains this text (case-sensitive).
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -949,6 +961,10 @@ class AdminAbacApi:
 
         _param = self._abac_attributes_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            type=type,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -973,6 +989,10 @@ class AdminAbacApi:
     def abac_attributes_list_with_http_info(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Attribute definitions per page (1 to 100).")] = None,
+        type: Annotated[Optional[StrictStr], Field(description="Only attributes of this type.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Attributes whose name, slug or description contains this text (case-sensitive).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -991,6 +1011,14 @@ class AdminAbacApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Attribute definitions per page (1 to 100).
+        :type limit: int
+        :param type: Only attributes of this type.
+        :type type: str
+        :param search: Attributes whose name, slug or description contains this text (case-sensitive).
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1015,6 +1043,10 @@ class AdminAbacApi:
 
         _param = self._abac_attributes_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            type=type,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1039,6 +1071,10 @@ class AdminAbacApi:
     def abac_attributes_list_without_preload_content(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Attribute definitions per page (1 to 100).")] = None,
+        type: Annotated[Optional[StrictStr], Field(description="Only attributes of this type.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Attributes whose name, slug or description contains this text (case-sensitive).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1057,6 +1093,14 @@ class AdminAbacApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Attribute definitions per page (1 to 100).
+        :type limit: int
+        :param type: Only attributes of this type.
+        :type type: str
+        :param search: Attributes whose name, slug or description contains this text (case-sensitive).
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1081,6 +1125,10 @@ class AdminAbacApi:
 
         _param = self._abac_attributes_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            type=type,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1100,6 +1148,10 @@ class AdminAbacApi:
     def _abac_attributes_list_serialize(
         self,
         org_id,
+        page,
+        limit,
+        type,
+        search,
         _request_auth,
         _content_type,
         _headers,
@@ -1124,6 +1176,22 @@ class AdminAbacApi:
         if org_id is not None:
             _path_params['orgId'] = org_id
         # process the query parameters
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if type is not None:
+            
+            _query_params.append(('type', type))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -2017,6 +2085,11 @@ class AdminAbacApi:
         self,
         org_id: StrictStr,
         action: Annotated[Optional[StrictStr], Field(description="Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`.")] = None,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Policies per page (1 to 100).")] = None,
+        resource_type: Annotated[Optional[StrictStr], Field(description="Only policies for this resource type.")] = None,
+        is_active: Annotated[Optional[StrictBool], Field(description="Only active (`true`) or inactive (`false`) policies.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Policies whose name, slug or description contains this text (case-sensitive).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2037,6 +2110,16 @@ class AdminAbacApi:
         :type org_id: str
         :param action: Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`.
         :type action: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Policies per page (1 to 100).
+        :type limit: int
+        :param resource_type: Only policies for this resource type.
+        :type resource_type: str
+        :param is_active: Only active (`true`) or inactive (`false`) policies.
+        :type is_active: bool
+        :param search: Policies whose name, slug or description contains this text (case-sensitive).
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2062,6 +2145,11 @@ class AdminAbacApi:
         _param = self._abac_policies_list_serialize(
             org_id=org_id,
             action=action,
+            page=page,
+            limit=limit,
+            resource_type=resource_type,
+            is_active=is_active,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2087,6 +2175,11 @@ class AdminAbacApi:
         self,
         org_id: StrictStr,
         action: Annotated[Optional[StrictStr], Field(description="Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`.")] = None,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Policies per page (1 to 100).")] = None,
+        resource_type: Annotated[Optional[StrictStr], Field(description="Only policies for this resource type.")] = None,
+        is_active: Annotated[Optional[StrictBool], Field(description="Only active (`true`) or inactive (`false`) policies.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Policies whose name, slug or description contains this text (case-sensitive).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2107,6 +2200,16 @@ class AdminAbacApi:
         :type org_id: str
         :param action: Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`.
         :type action: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Policies per page (1 to 100).
+        :type limit: int
+        :param resource_type: Only policies for this resource type.
+        :type resource_type: str
+        :param is_active: Only active (`true`) or inactive (`false`) policies.
+        :type is_active: bool
+        :param search: Policies whose name, slug or description contains this text (case-sensitive).
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2132,6 +2235,11 @@ class AdminAbacApi:
         _param = self._abac_policies_list_serialize(
             org_id=org_id,
             action=action,
+            page=page,
+            limit=limit,
+            resource_type=resource_type,
+            is_active=is_active,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2157,6 +2265,11 @@ class AdminAbacApi:
         self,
         org_id: StrictStr,
         action: Annotated[Optional[StrictStr], Field(description="Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`.")] = None,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Policies per page (1 to 100).")] = None,
+        resource_type: Annotated[Optional[StrictStr], Field(description="Only policies for this resource type.")] = None,
+        is_active: Annotated[Optional[StrictBool], Field(description="Only active (`true`) or inactive (`false`) policies.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Policies whose name, slug or description contains this text (case-sensitive).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2177,6 +2290,16 @@ class AdminAbacApi:
         :type org_id: str
         :param action: Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`.
         :type action: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Policies per page (1 to 100).
+        :type limit: int
+        :param resource_type: Only policies for this resource type.
+        :type resource_type: str
+        :param is_active: Only active (`true`) or inactive (`false`) policies.
+        :type is_active: bool
+        :param search: Policies whose name, slug or description contains this text (case-sensitive).
+        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2202,6 +2325,11 @@ class AdminAbacApi:
         _param = self._abac_policies_list_serialize(
             org_id=org_id,
             action=action,
+            page=page,
+            limit=limit,
+            resource_type=resource_type,
+            is_active=is_active,
+            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2222,6 +2350,11 @@ class AdminAbacApi:
         self,
         org_id,
         action,
+        page,
+        limit,
+        resource_type,
+        is_active,
+        search,
         _request_auth,
         _content_type,
         _headers,
@@ -2249,6 +2382,26 @@ class AdminAbacApi:
         if action is not None:
             
             _query_params.append(('action', action))
+            
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if resource_type is not None:
+            
+            _query_params.append(('resourceType', resource_type))
+            
+        if is_active is not None:
+            
+            _query_params.append(('isActive', is_active))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
             
         # process the header parameters
         # process the form parameters

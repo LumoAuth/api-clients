@@ -11,6 +11,9 @@ Method | HTTP request | Description
 [**AdminMcpServersGrantsRemove**](AdminMcpAPI.md#AdminMcpServersGrantsRemove) | **Delete** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Remove every grant of an agent on an MCP server
 [**AdminMcpServersGrantsSet**](AdminMcpAPI.md#AdminMcpServersGrantsSet) | **Put** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Set the tools of an MCP server that an agent may call
 [**AdminMcpServersList**](AdminMcpAPI.md#AdminMcpServersList) | **Get** /orgs/{orgId}/api/v1/admin/mcp/servers | List MCP servers
+[**AdminMcpServersUserGrantsList**](AdminMcpAPI.md#AdminMcpServersUserGrantsList) | **Get** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users | List the people allowed to call tools of an MCP server
+[**AdminMcpServersUserGrantsRemove**](AdminMcpAPI.md#AdminMcpServersUserGrantsRemove) | **Delete** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Remove every grant of a user on an MCP server
+[**AdminMcpServersUserGrantsSet**](AdminMcpAPI.md#AdminMcpServersUserGrantsSet) | **Put** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Set the tools of an MCP server that a user may call
 [**PatchAdminMcpServersUpdate**](AdminMcpAPI.md#PatchAdminMcpServersUpdate) | **Patch** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server
 [**PutAdminMcpServersUpdate**](AdminMcpAPI.md#PutAdminMcpServersUpdate) | **Put** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server (same as PATCH: only the fields that are sent change)
 
@@ -455,7 +458,7 @@ Name | Type | Description  | Notes
 
 ## AdminMcpServersList
 
-> AdminMcpServersListResponse AdminMcpServersList(ctx, orgId).Execute()
+> AdminMcpServersListResponse AdminMcpServersList(ctx, orgId).Page(page).Limit(limit).Search(search).Execute()
 
 List MCP servers
 
@@ -473,10 +476,13 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | MCP servers per page (1 to 100). (optional) (default to 25)
+	search := "search_example" // string | MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminMcpAPI.AdminMcpServersList(context.Background(), orgId).Execute()
+	resp, r, err := apiClient.AdminMcpAPI.AdminMcpServersList(context.Background(), orgId).Page(page).Limit(limit).Search(search).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminMcpAPI.AdminMcpServersList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -502,6 +508,9 @@ Other parameters are passed through a pointer to a apiAdminMcpServersListRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | MCP servers per page (1 to 100). | [default to 25]
+ **search** | **string** | MCP servers whose name, server ID or resource URI contains this text (case-sensitive). | 
 
 ### Return type
 
@@ -514,6 +523,231 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminMcpServersUserGrantsList
+
+> AdminMcpServersUserGrantsListResponse AdminMcpServersUserGrantsList(ctx, orgId, serverId).Execute()
+
+List the people allowed to call tools of an MCP server
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	serverId := "serverId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminMcpAPI.AdminMcpServersUserGrantsList(context.Background(), orgId, serverId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminMcpAPI.AdminMcpServersUserGrantsList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminMcpServersUserGrantsList`: AdminMcpServersUserGrantsListResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminMcpAPI.AdminMcpServersUserGrantsList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**serverId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminMcpServersUserGrantsListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**AdminMcpServersUserGrantsListResponse**](AdminMcpServersUserGrantsListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminMcpServersUserGrantsRemove
+
+> AdminMcpServersUserGrantsRemoveResponse AdminMcpServersUserGrantsRemove(ctx, orgId, serverId, userId).Execute()
+
+Remove every grant of a user on an MCP server
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	serverId := "serverId_example" // string | 
+	userId := "userId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminMcpAPI.AdminMcpServersUserGrantsRemove(context.Background(), orgId, serverId, userId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminMcpAPI.AdminMcpServersUserGrantsRemove``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminMcpServersUserGrantsRemove`: AdminMcpServersUserGrantsRemoveResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminMcpAPI.AdminMcpServersUserGrantsRemove`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**serverId** | **string** |  | 
+**userId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminMcpServersUserGrantsRemoveRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**AdminMcpServersUserGrantsRemoveResponse**](AdminMcpServersUserGrantsRemoveResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminMcpServersUserGrantsSet
+
+> AdminMcpServersUserGrantsSetResponse AdminMcpServersUserGrantsSet(ctx, orgId, serverId, userId).AdminMcpServersGrantsSetRequest(adminMcpServersGrantsSetRequest).Execute()
+
+Set the tools of an MCP server that a user may call
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	serverId := "serverId_example" // string | 
+	userId := "userId_example" // string | 
+	adminMcpServersGrantsSetRequest := *openapiclient.NewAdminMcpServersGrantsSetRequest() // AdminMcpServersGrantsSetRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminMcpAPI.AdminMcpServersUserGrantsSet(context.Background(), orgId, serverId, userId).AdminMcpServersGrantsSetRequest(adminMcpServersGrantsSetRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminMcpAPI.AdminMcpServersUserGrantsSet``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminMcpServersUserGrantsSet`: AdminMcpServersUserGrantsSetResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminMcpAPI.AdminMcpServersUserGrantsSet`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**serverId** | **string** |  | 
+**userId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminMcpServersUserGrantsSetRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **adminMcpServersGrantsSetRequest** | [**AdminMcpServersGrantsSetRequest**](AdminMcpServersGrantsSetRequest.md) |  | 
+
+### Return type
+
+[**AdminMcpServersUserGrantsSetResponse**](AdminMcpServersUserGrantsSetResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

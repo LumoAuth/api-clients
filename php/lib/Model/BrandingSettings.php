@@ -1017,16 +1017,7 @@ class BrandingSettings implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($theme)) {
             throw new \InvalidArgumentException('non-nullable theme cannot be null');
         }
-        $allowedValues = $this->getThemeAllowableValues();
-        if (!in_array($theme, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'theme', must be one of '%s'",
-                    $theme,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['theme'] = $theme;
 
         return $this;
@@ -1081,16 +1072,7 @@ class BrandingSettings implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($layout)) {
             throw new \InvalidArgumentException('non-nullable layout cannot be null');
         }
-        $allowedValues = $this->getLayoutAllowableValues();
-        if (!in_array($layout, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'layout', must be one of '%s'",
-                    $layout,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['layout'] = $layout;
 
         return $this;
@@ -1118,16 +1100,7 @@ class BrandingSettings implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($backgroundType)) {
             throw new \InvalidArgumentException('non-nullable backgroundType cannot be null');
         }
-        $allowedValues = $this->getBackgroundTypeAllowableValues();
-        if (!in_array($backgroundType, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'backgroundType', must be one of '%s'",
-                    $backgroundType,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['backgroundType'] = $backgroundType;
 
         return $this;
@@ -1270,16 +1243,7 @@ class BrandingSettings implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($backgroundPatternStyle)) {
             throw new \InvalidArgumentException('non-nullable backgroundPatternStyle cannot be null');
         }
-        $allowedValues = $this->getBackgroundPatternStyleAllowableValues();
-        if (!in_array($backgroundPatternStyle, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'backgroundPatternStyle', must be one of '%s'",
-                    $backgroundPatternStyle,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['backgroundPatternStyle'] = $backgroundPatternStyle;
 
         return $this;
@@ -1633,16 +1597,7 @@ class BrandingSettings implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($inputStyle)) {
             throw new \InvalidArgumentException('non-nullable inputStyle cannot be null');
         }
-        $allowedValues = $this->getInputStyleAllowableValues();
-        if (!in_array($inputStyle, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'inputStyle', must be one of '%s'",
-                    $inputStyle,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['inputStyle'] = $inputStyle;
 
         return $this;
@@ -1670,16 +1625,7 @@ class BrandingSettings implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($buttonStyle)) {
             throw new \InvalidArgumentException('non-nullable buttonStyle cannot be null');
         }
-        $allowedValues = $this->getButtonStyleAllowableValues();
-        if (!in_array($buttonStyle, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'buttonStyle', must be one of '%s'",
-                    $buttonStyle,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['buttonStyle'] = $buttonStyle;
 
         return $this;
@@ -1707,16 +1653,7 @@ class BrandingSettings implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($formCardStyle)) {
             throw new \InvalidArgumentException('non-nullable formCardStyle cannot be null');
         }
-        $allowedValues = $this->getFormCardStyleAllowableValues();
-        if (!in_array($formCardStyle, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'formCardStyle', must be one of '%s'",
-                    $formCardStyle,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['formCardStyle'] = $formCardStyle;
 
         return $this;

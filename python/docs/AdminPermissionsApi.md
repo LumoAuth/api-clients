@@ -272,7 +272,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_permissions_list**
-> AdminPermissionsListResponse admin_permissions_list(org_id)
+> AdminPermissionsListResponse admin_permissions_list(org_id, page=page, limit=limit, search=search, resource=resource, sort_by=sort_by, sort_dir=sort_dir)
 
 List all available permissions for the organization
 
@@ -314,10 +314,16 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lumoauth_api_client.AdminPermissionsApi(api_client)
     org_id = 'org_id_example' # str | 
+    page = 1 # int | Page number. (optional) (default to 1)
+    limit = 25 # int | Permissions per page (1 to 100). (optional) (default to 25)
+    search = 'search_example' # str | Permissions whose name or slug contains this text (case-sensitive). (optional)
+    resource = 'resource_example' # str | Only permissions on this resource. (optional)
+    sort_by = name # str | Sort field. (optional) (default to name)
+    sort_dir = ASC # str | Sort direction. (optional) (default to ASC)
 
     try:
         # List all available permissions for the organization
-        api_response = api_instance.admin_permissions_list(org_id)
+        api_response = api_instance.admin_permissions_list(org_id, page=page, limit=limit, search=search, resource=resource, sort_by=sort_by, sort_dir=sort_dir)
         print("The response of AdminPermissionsApi->admin_permissions_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -332,6 +338,12 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
+ **page** | **int**| Page number. | [optional] [default to 1]
+ **limit** | **int**| Permissions per page (1 to 100). | [optional] [default to 25]
+ **search** | **str**| Permissions whose name or slug contains this text (case-sensitive). | [optional] 
+ **resource** | **str**| Only permissions on this resource. | [optional] 
+ **sort_by** | **str**| Sort field. | [optional] [default to name]
+ **sort_dir** | **str**| Sort direction. | [optional] [default to ASC]
 
 ### Return type
 

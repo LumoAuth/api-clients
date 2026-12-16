@@ -36,9 +36,15 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Defines State
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum StateEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Pending for value: pending
             /// </summary>
@@ -55,19 +61,29 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="TotpEnrollmentStarted" /> class.
         /// </summary>
+        [JsonConstructorAttribute]
+        protected TotpEnrollmentStarted() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TotpEnrollmentStarted" /> class.
+        /// </summary>
         /// <param name="id">id.</param>
         /// <param name="state">state.</param>
         /// <param name="otpauthUri">otpauthUri.</param>
-        /// <param name="secret">secret.</param>
+        /// <param name="secret">secret (required).</param>
         /// <param name="secretGrouped">secretGrouped.</param>
         /// <param name="qrDataUri">qrDataUri.</param>
         /// <param name="expiresAt">expiresAt.</param>
         public TotpEnrollmentStarted(string id = default, StateEnum? state = default, string otpauthUri = default, string secret = default, string secretGrouped = default, string qrDataUri = default, DateTime expiresAt = default)
         {
+            // to ensure "secret" is required (not null)
+            if (secret == null)
+            {
+                throw new ArgumentNullException("secret is a required property for TotpEnrollmentStarted and cannot be null");
+            }
+            this.Secret = secret;
             this.Id = id;
             this.State = state;
             this.OtpauthUri = otpauthUri;
-            this.Secret = secret;
             this.SecretGrouped = secretGrouped;
             this.QrDataUri = qrDataUri;
             this.ExpiresAt = expiresAt;
@@ -91,7 +107,7 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Gets or Sets Secret
         /// </summary>
-        [DataMember(Name = "secret", EmitDefaultValue = false)]
+        [DataMember(Name = "secret", IsRequired = true, EmitDefaultValue = true)]
         public string Secret { get; set; }
 
         /// <summary>

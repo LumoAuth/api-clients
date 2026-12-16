@@ -145,7 +145,6 @@ func (o *PoppyError) UnmarshalJSON(data []byte) (err error) {
 	varPoppyError := _PoppyError{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPoppyError)
 
 	if err != nil {

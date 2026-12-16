@@ -399,16 +399,7 @@ class AdminPoppyUpdateRequestTasks implements ModelInterface, ArrayAccess, \Json
         if (is_null($mode)) {
             throw new \InvalidArgumentException('non-nullable mode cannot be null');
         }
-        $allowedValues = $this->getModeAllowableValues();
-        if (!in_array($mode, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'mode', must be one of '%s'",
-                    $mode,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['mode'] = $mode;
 
         return $this;
@@ -497,16 +488,7 @@ class AdminPoppyUpdateRequestTasks implements ModelInterface, ArrayAccess, \Json
         if (is_null($feedback)) {
             throw new \InvalidArgumentException('non-nullable feedback cannot be null');
         }
-        $allowedValues = $this->getFeedbackAllowableValues();
-        if (!in_array($feedback, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'feedback', must be one of '%s'",
-                    $feedback,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['feedback'] = $feedback;
 
         return $this;

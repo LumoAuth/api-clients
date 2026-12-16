@@ -146,7 +146,6 @@ func (o *AdminOrgMembersAddRequest) UnmarshalJSON(data []byte) (err error) {
 	varAdminOrgMembersAddRequest := _AdminOrgMembersAddRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminOrgMembersAddRequest)
 
 	if err != nil {

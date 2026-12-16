@@ -27,7 +27,7 @@ open class AdminWebhooksAPI {
     /**
      Create a webhook
      - POST /orgs/{orgId}/api/v1/admin/webhooks
-     - Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+     - Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth
@@ -109,15 +109,27 @@ open class AdminWebhooksAPI {
     }
 
     /**
+     * enum for parameter status
+     */
+    public enum Status_adminWebhooksDeliveriesList: String, CaseIterable {
+        case pending = "pending"
+        case success = "success"
+        case failed = "failed"
+        case deadLettered = "dead_lettered"
+    }
+
+    /**
      List recent deliveries
      
      - parameter orgId: (path)  
      - parameter webhookId: (path)  
+     - parameter limit: (query) Deliveries to return (1 to 200). (optional, default to 50)
+     - parameter status: (query) Only deliveries with this status. (optional)
      - returns: AdminWebhooksDeliveriesListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminWebhooksDeliveriesList(orgId: String, webhookId: String) async throws -> AdminWebhooksDeliveriesListResponse {
-        return try await adminWebhooksDeliveriesListWithRequestBuilder(orgId: orgId, webhookId: webhookId).execute().body
+    open class func adminWebhooksDeliveriesList(orgId: String, webhookId: String, limit: Int? = nil, status: Status_adminWebhooksDeliveriesList? = nil) async throws -> AdminWebhooksDeliveriesListResponse {
+        return try await adminWebhooksDeliveriesListWithRequestBuilder(orgId: orgId, webhookId: webhookId, limit: limit, status: status).execute().body
     }
 
     /**
@@ -132,9 +144,11 @@ open class AdminWebhooksAPI {
        - name: BearerAuth
      - parameter orgId: (path)  
      - parameter webhookId: (path)  
+     - parameter limit: (query) Deliveries to return (1 to 200). (optional, default to 50)
+     - parameter status: (query) Only deliveries with this status. (optional)
      - returns: RequestBuilder<AdminWebhooksDeliveriesListResponse> 
      */
-    open class func adminWebhooksDeliveriesListWithRequestBuilder(orgId: String, webhookId: String) -> RequestBuilder<AdminWebhooksDeliveriesListResponse> {
+    open class func adminWebhooksDeliveriesListWithRequestBuilder(orgId: String, webhookId: String, limit: Int? = nil, status: Status_adminWebhooksDeliveriesList? = nil) -> RequestBuilder<AdminWebhooksDeliveriesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -145,7 +159,11 @@ open class AdminWebhooksAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "status": (wrappedValue: status?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -362,14 +380,36 @@ open class AdminWebhooksAPI {
     }
 
     /**
+     * enum for parameter sortBy
+     */
+    public enum SortBy_adminWebhooksList: String, CaseIterable {
+        case createdat = "createdAt"
+        case isactive = "isActive"
+    }
+
+    /**
+     * enum for parameter sortDir
+     */
+    public enum SortDir_adminWebhooksList: String, CaseIterable {
+        case asc = "ASC"
+        case desc = "DESC"
+    }
+
+    /**
      List webhooks
      
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Webhooks per page (1 to 100). (optional, default to 25)
+     - parameter isActive: (query) Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)
+     - parameter event: (query) Only webhooks that receive this event type. (optional)
+     - parameter sortBy: (query) Sort field. (optional)
+     - parameter sortDir: (query) Sort direction. Used only together with sortBy. (optional, default to .desc)
      - returns: AdminWebhooksListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminWebhooksList(orgId: String) async throws -> AdminWebhooksListResponse {
-        return try await adminWebhooksListWithRequestBuilder(orgId: orgId).execute().body
+    open class func adminWebhooksList(orgId: String, page: Int? = nil, limit: Int? = nil, isActive: Bool? = nil, event: String? = nil, sortBy: SortBy_adminWebhooksList? = nil, sortDir: SortDir_adminWebhooksList? = nil) async throws -> AdminWebhooksListResponse {
+        return try await adminWebhooksListWithRequestBuilder(orgId: orgId, page: page, limit: limit, isActive: isActive, event: event, sortBy: sortBy, sortDir: sortDir).execute().body
     }
 
     /**
@@ -383,9 +423,15 @@ open class AdminWebhooksAPI {
        - type: http
        - name: BearerAuth
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Webhooks per page (1 to 100). (optional, default to 25)
+     - parameter isActive: (query) Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)
+     - parameter event: (query) Only webhooks that receive this event type. (optional)
+     - parameter sortBy: (query) Sort field. (optional)
+     - parameter sortDir: (query) Sort direction. Used only together with sortBy. (optional, default to .desc)
      - returns: RequestBuilder<AdminWebhooksListResponse> 
      */
-    open class func adminWebhooksListWithRequestBuilder(orgId: String) -> RequestBuilder<AdminWebhooksListResponse> {
+    open class func adminWebhooksListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, isActive: Bool? = nil, event: String? = nil, sortBy: SortBy_adminWebhooksList? = nil, sortDir: SortDir_adminWebhooksList? = nil) -> RequestBuilder<AdminWebhooksListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -393,7 +439,15 @@ open class AdminWebhooksAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "isActive": (wrappedValue: isActive?.encodeToJSON(), isExplode: true),
+            "event": (wrappedValue: event?.encodeToJSON(), isExplode: true),
+            "sortBy": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+            "sortDir": (wrappedValue: sortDir?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -520,7 +574,7 @@ open class AdminWebhooksAPI {
     /**
      Start a webhook tunnel
      - POST /orgs/{orgId}/api/v1/admin/webhooks/tunnel/start
-     - Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+     - Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth
@@ -616,7 +670,7 @@ open class AdminWebhooksAPI {
     /**
      Stream tunnel deliveries (SSE)
      - GET /orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stream
-     - Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+     - Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth

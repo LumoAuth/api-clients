@@ -367,16 +367,7 @@ class McpServerPosture implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($level)) {
             throw new \InvalidArgumentException('non-nullable level cannot be null');
         }
-        $allowedValues = $this->getLevelAllowableValues();
-        if (!in_array($level, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'level', must be one of '%s'",
-                    $level,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['level'] = $level;
 
         return $this;

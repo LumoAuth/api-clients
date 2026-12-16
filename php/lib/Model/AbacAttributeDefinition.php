@@ -537,16 +537,7 @@ class AbacAttributeDefinition implements ModelInterface, ArrayAccess, \JsonSeria
         if (is_null($attributeType)) {
             throw new \InvalidArgumentException('non-nullable attributeType cannot be null');
         }
-        $allowedValues = $this->getAttributeTypeAllowableValues();
-        if (!in_array($attributeType, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'attributeType', must be one of '%s'",
-                    $attributeType,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['attributeType'] = $attributeType;
 
         return $this;

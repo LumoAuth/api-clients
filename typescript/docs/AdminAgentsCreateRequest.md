@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **jwks** | **{ [key: string]: any; }** | For private_key_jwt: the public keys of the agent, inline (a JWK Set). Private key members are refused. Send jwks or jwksUri, not both. | [optional] [default to undefined]
 **jwksUri** | **string** | For private_key_jwt: https URL of the public key set of the agent. | [optional] [default to undefined]
 **canActOnBehalfOfUsers** | **boolean** | Whether the agent may act for users of the organization: approval prompts on their phones, Token Vault connections, the on-behalf-of token exchange and JIT requests for a user. Needs the delegation feature of the plan. Default false. | [optional] [default to undefined]
+**ownerId** | **string** | The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key. | [optional] [default to undefined]
 
 ## Example
 
@@ -28,6 +29,7 @@ const instance: AdminAgentsCreateRequest = {
     jwks,
     jwksUri,
     canActOnBehalfOfUsers,
+    ownerId,
 };
 ```
 

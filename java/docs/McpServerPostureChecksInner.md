@@ -22,6 +22,7 @@
 | PASS | &quot;pass&quot; |
 | WARN | &quot;warn&quot; |
 | FAIL | &quot;fail&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

@@ -17,6 +17,9 @@ pub struct UpdateClientResponse {
     pub data: Option<Box<models::OAuthClient>>,
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
+    /// Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none.
+    #[serde(rename = "ignoredFields", skip_serializing_if = "Option::is_none")]
+    pub ignored_fields: Option<Vec<String>>,
 }
 
 impl UpdateClientResponse {
@@ -24,6 +27,7 @@ impl UpdateClientResponse {
         UpdateClientResponse {
             data: None,
             message: None,
+            ignored_fields: None,
         }
     }
 }

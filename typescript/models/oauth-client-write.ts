@@ -39,7 +39,7 @@ export interface OAuthClientWrite {
      */
     'scopes'?: Array<string>;
     /**
-     * At least one grant type.
+     * At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled.
      * @type {Array<string>}
      * @memberof OAuthClientWrite
      */
@@ -57,7 +57,7 @@ export interface OAuthClientWrite {
      */
     'requiresPkce'?: boolean;
     /**
-     * Needs a confidential client and the ciba plan feature.
+     * Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it.
      * @type {boolean}
      * @memberof OAuthClientWrite
      */
@@ -152,6 +152,12 @@ export interface OAuthClientWrite {
      * @memberof OAuthClientWrite
      */
     'tokenExchangeEnabled'?: boolean;
+    /**
+     * Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] = any.
+     * @type {Array<string>}
+     * @memberof OAuthClientWrite
+     */
+    'audienceUris'?: Array<string> | null;
     /**
      * The organization\'s authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] = none.
      * @type {Array<string>}

@@ -33,15 +33,7 @@ class AdminPoppyDomainCheckResponseDataChecksItem(BaseModel):
     message: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["id", "ok", "level", "message"]
 
-    @field_validator('level')
-    def level_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['error', 'warning']):
-            raise ValueError("must be one of enum values ('error', 'warning')")
-        return value
+    # `level` is one of: 'error', 'warning'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

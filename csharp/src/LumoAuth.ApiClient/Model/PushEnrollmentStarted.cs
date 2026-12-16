@@ -36,9 +36,15 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Defines State
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum StateEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Pending for value: pending
             /// </summary>
@@ -55,21 +61,31 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PushEnrollmentStarted" /> class.
         /// </summary>
+        [JsonConstructorAttribute]
+        protected PushEnrollmentStarted() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PushEnrollmentStarted" /> class.
+        /// </summary>
         /// <param name="id">Send it back as {id} of …/verify to poll the enrollment. It is not the enrollment secret..</param>
         /// <param name="state">state.</param>
         /// <param name="qrDataUri">qrDataUri.</param>
         /// <param name="deepLink">https://&lt;server&gt;/push-auth/enroll?d&#x3D;… — an Android App Link / iOS Universal Link that opens the authenticator app on a phone (falls back to a help page without it)..</param>
         /// <param name="deepLinkAndroid">Same link as an intent:// URL pinned to the Android app package, for pages served from this host (Chrome keeps same-site App Links in the browser). Null when it is not available..</param>
-        /// <param name="activationCode">activationCode.</param>
+        /// <param name="activationCode">activationCode (required).</param>
         /// <param name="expiresAt">expiresAt.</param>
         public PushEnrollmentStarted(string id = default, StateEnum? state = default, string qrDataUri = default, string deepLink = default, string deepLinkAndroid = default, string activationCode = default, DateTime expiresAt = default)
         {
+            // to ensure "activationCode" is required (not null)
+            if (activationCode == null)
+            {
+                throw new ArgumentNullException("activationCode is a required property for PushEnrollmentStarted and cannot be null");
+            }
+            this.ActivationCode = activationCode;
             this.Id = id;
             this.State = state;
             this.QrDataUri = qrDataUri;
             this.DeepLink = deepLink;
             this.DeepLinkAndroid = deepLinkAndroid;
-            this.ActivationCode = activationCode;
             this.ExpiresAt = expiresAt;
         }
 
@@ -106,7 +122,7 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Gets or Sets ActivationCode
         /// </summary>
-        [DataMember(Name = "activation_code", EmitDefaultValue = false)]
+        [DataMember(Name = "activation_code", IsRequired = true, EmitDefaultValue = true)]
         public string ActivationCode { get; set; }
 
         /// <summary>

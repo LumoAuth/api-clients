@@ -311,6 +311,9 @@ class EmailEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSerial
             );
         }
 
+        if ($this->container['maskedEmail'] === null) {
+            $invalidProperties[] = "'maskedEmail' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -375,16 +378,7 @@ class EmailEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSerial
         if (is_null($state)) {
             throw new \InvalidArgumentException('non-nullable state cannot be null');
         }
-        $allowedValues = $this->getStateAllowableValues();
-        if (!in_array($state, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'state', must be one of '%s'",
-                    $state,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['state'] = $state;
 
         return $this;
@@ -393,7 +387,7 @@ class EmailEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets maskedEmail
      *
-     * @return string|null
+     * @return string
      */
     public function getMaskedEmail()
     {
@@ -403,7 +397,7 @@ class EmailEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets maskedEmail
      *
-     * @param string|null $maskedEmail maskedEmail
+     * @param string $maskedEmail maskedEmail
      *
      * @return self
      */

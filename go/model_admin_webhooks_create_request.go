@@ -252,7 +252,6 @@ func (o *AdminWebhooksCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	varAdminWebhooksCreateRequest := _AdminWebhooksCreateRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminWebhooksCreateRequest)
 
 	if err != nil {

@@ -86,7 +86,7 @@ let targetId = "targetId_example" // String | The subject of the event, for exam
 let severity = "severity_example" // String |  (optional)
 let status = "status_example" // String | Result of the event. (optional)
 let ipAddress = "ipAddress_example" // String |  (optional)
-let search = "search_example" // String | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)
+let search = "search_example" // String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
 let traceId = "traceId_example" // String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
 let from = Date() // Date | Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
 let to = Date() // Date | Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
@@ -118,7 +118,7 @@ Name | Type | Description  | Notes
  **severity** | **String** |  | [optional] 
  **status** | **String** | Result of the event. | [optional] 
  **ipAddress** | **String** |  | [optional] 
- **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. | [optional] 
+ **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] 
  **traceId** | **String** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] 
  **from** | **Date** | Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] 
  **to** | **Date** | Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] 
@@ -211,7 +211,7 @@ let targetId = "targetId_example" // String | The subject of the event, for exam
 let severity = "severity_example" // String |  (optional)
 let status = "status_example" // String | Result of the event. (optional)
 let ipAddress = "ipAddress_example" // String |  (optional)
-let search = "search_example" // String | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)
+let search = "search_example" // String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
 let traceId = "traceId_example" // String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
 let from = Date() // Date | Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
 let to = Date() // Date | Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
@@ -244,7 +244,7 @@ Name | Type | Description  | Notes
  **severity** | **String** |  | [optional] 
  **status** | **String** | Result of the event. | [optional] 
  **ipAddress** | **String** |  | [optional] 
- **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. | [optional] 
+ **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] 
  **traceId** | **String** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] 
  **from** | **Date** | Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] 
  **to** | **Date** | Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] 

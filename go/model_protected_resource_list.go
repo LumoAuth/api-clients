@@ -108,7 +108,6 @@ func (o *ProtectedResourceList) UnmarshalJSON(data []byte) (err error) {
 	varProtectedResourceList := _ProtectedResourceList{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varProtectedResourceList)
 
 	if err != nil {

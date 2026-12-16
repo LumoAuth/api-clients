@@ -23,6 +23,7 @@
 | PUSH | &quot;push&quot; |
 | SLACK | &quot;slack&quot; |
 | DISCORD | &quot;discord&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

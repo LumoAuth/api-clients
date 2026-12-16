@@ -34,6 +34,7 @@
 | OPTIONAL | &quot;optional&quot; |
 | REQUIRED | &quot;required&quot; |
 | RISK_BASED | &quot;risk_based&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -46,6 +47,7 @@
 | TOTP | &quot;totp&quot; |
 | SMS_OTP | &quot;sms_otp&quot; |
 | EMAIL_OTP | &quot;email_otp&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

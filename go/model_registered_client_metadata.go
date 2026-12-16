@@ -1179,7 +1179,6 @@ func (o *RegisteredClientMetadata) UnmarshalJSON(data []byte) (err error) {
 	varRegisteredClientMetadata := _RegisteredClientMetadata{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varRegisteredClientMetadata)
 
 	if err != nil {

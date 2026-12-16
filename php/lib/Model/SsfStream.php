@@ -348,6 +348,9 @@ class SsfStream implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['streamId'] === null) {
+            $invalidProperties[] = "'streamId' can't be null";
+        }
         $allowedValues = $this->getStatusAllowableValues();
         if (!is_null($this->container['status']) && !in_array($this->container['status'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -375,7 +378,7 @@ class SsfStream implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets streamId
      *
-     * @return string|null
+     * @return string
      */
     public function getStreamId()
     {
@@ -385,7 +388,7 @@ class SsfStream implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets streamId
      *
-     * @param string|null $streamId streamId
+     * @param string $streamId streamId
      *
      * @return self
      */
@@ -583,16 +586,7 @@ class SsfStream implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($status)) {
             throw new \InvalidArgumentException('non-nullable status cannot be null');
         }
-        $allowedValues = $this->getStatusAllowableValues();
-        if (!in_array($status, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'status', must be one of '%s'",
-                    $status,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['status'] = $status;
 
         return $this;

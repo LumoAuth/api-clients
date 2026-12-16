@@ -233,7 +233,7 @@ Name | Type | Description  | Notes
 
 ## AdminSessionsList
 
-> AdminSessionsListResponse AdminSessionsList(ctx, orgId).Execute()
+> AdminSessionsListResponse AdminSessionsList(ctx, orgId).Page(page).Limit(limit).UserId(userId).Execute()
 
 List active sessions
 
@@ -253,10 +253,13 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Sessions per page (1 to 100). (optional) (default to 25)
+	userId := "userId_example" // string | Only sessions of this user (ID or email address). (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminSessionsAPI.AdminSessionsList(context.Background(), orgId).Execute()
+	resp, r, err := apiClient.AdminSessionsAPI.AdminSessionsList(context.Background(), orgId).Page(page).Limit(limit).UserId(userId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminSessionsAPI.AdminSessionsList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -282,6 +285,9 @@ Other parameters are passed through a pointer to a apiAdminSessionsListRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Sessions per page (1 to 100). | [default to 25]
+ **userId** | **string** | Only sessions of this user (ID or email address). | 
 
 ### Return type
 
@@ -514,7 +520,7 @@ Name | Type | Description  | Notes
 
 ## AdminTokensList
 
-> AdminTokensListResponse AdminTokensList(ctx, orgId).Execute()
+> AdminTokensListResponse AdminTokensList(ctx, orgId).Page(page).Limit(limit).Revoked(revoked).ClientId(clientId).UserId(userId).Execute()
 
 List stored (opaque) access tokens
 
@@ -534,10 +540,15 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Tokens per page (1 to 100). (optional) (default to 25)
+	revoked := true // bool | Only revoked (`true`) or not revoked (`false`) tokens. (optional)
+	clientId := "clientId_example" // string | Only tokens issued to the client with this client ID. (optional)
+	userId := "userId_example" // string | Only tokens of the user with this ID. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminSessionsAPI.AdminTokensList(context.Background(), orgId).Execute()
+	resp, r, err := apiClient.AdminSessionsAPI.AdminTokensList(context.Background(), orgId).Page(page).Limit(limit).Revoked(revoked).ClientId(clientId).UserId(userId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminSessionsAPI.AdminTokensList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -563,6 +574,11 @@ Other parameters are passed through a pointer to a apiAdminTokensListRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Tokens per page (1 to 100). | [default to 25]
+ **revoked** | **bool** | Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. | 
+ **clientId** | **string** | Only tokens issued to the client with this client ID. | 
+ **userId** | **string** | Only tokens of the user with this ID. | 
 
 ### Return type
 

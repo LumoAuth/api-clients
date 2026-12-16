@@ -164,8 +164,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="roleId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Users per page (1 to 100). (optional, default to 25)</param>
         /// <returns>AdminRolesGetUsersResponse</returns>
-        AdminRolesGetUsersResponse AdminRolesGetUsers(string orgId, string roleId);
+        AdminRolesGetUsersResponse AdminRolesGetUsers(string orgId, string roleId, int? page = default, int? limit = default);
 
         /// <summary>
         /// Get users assigned to a role
@@ -176,15 +178,23 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="roleId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Users per page (1 to 100). (optional, default to 25)</param>
         /// <returns>ApiResponse of AdminRolesGetUsersResponse</returns>
-        ApiResponse<AdminRolesGetUsersResponse> AdminRolesGetUsersWithHttpInfo(string orgId, string roleId);
+        ApiResponse<AdminRolesGetUsersResponse> AdminRolesGetUsersWithHttpInfo(string orgId, string roleId, int? page = default, int? limit = default);
         /// <summary>
         /// List all roles in the organization
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Roles per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Roles whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="isSystem">Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <returns>AdminRolesListResponse</returns>
-        AdminRolesListResponse AdminRolesList(string orgId);
+        AdminRolesListResponse AdminRolesList(string orgId, int? page = default, int? limit = default, string? search = default, bool? isSystem = default, string? sortBy = default, string? sortDir = default);
 
         /// <summary>
         /// List all roles in the organization
@@ -194,8 +204,14 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Roles per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Roles whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="isSystem">Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <returns>ApiResponse of AdminRolesListResponse</returns>
-        ApiResponse<AdminRolesListResponse> AdminRolesListWithHttpInfo(string orgId);
+        ApiResponse<AdminRolesListResponse> AdminRolesListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? search = default, bool? isSystem = default, string? sortBy = default, string? sortDir = default);
         /// <summary>
         /// Remove a permission from a role
         /// </summary>
@@ -484,9 +500,11 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="roleId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Users per page (1 to 100). (optional, default to 25)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminRolesGetUsersResponse</returns>
-        System.Threading.Tasks.Task<AdminRolesGetUsersResponse> AdminRolesGetUsersAsync(string orgId, string roleId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AdminRolesGetUsersResponse> AdminRolesGetUsersAsync(string orgId, string roleId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get users assigned to a role
@@ -497,9 +515,11 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="roleId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Users per page (1 to 100). (optional, default to 25)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminRolesGetUsersResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AdminRolesGetUsersResponse>> AdminRolesGetUsersWithHttpInfoAsync(string orgId, string roleId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AdminRolesGetUsersResponse>> AdminRolesGetUsersWithHttpInfoAsync(string orgId, string roleId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List all roles in the organization
         /// </summary>
@@ -508,9 +528,15 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Roles per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Roles whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="isSystem">Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminRolesListResponse</returns>
-        System.Threading.Tasks.Task<AdminRolesListResponse> AdminRolesListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AdminRolesListResponse> AdminRolesListAsync(string orgId, int? page = default, int? limit = default, string? search = default, bool? isSystem = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List all roles in the organization
@@ -520,9 +546,15 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Roles per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Roles whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="isSystem">Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminRolesListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AdminRolesListResponse>> AdminRolesListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AdminRolesListResponse>> AdminRolesListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? search = default, bool? isSystem = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Remove a permission from a role
         /// </summary>
@@ -1817,10 +1849,12 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="roleId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Users per page (1 to 100). (optional, default to 25)</param>
         /// <returns>AdminRolesGetUsersResponse</returns>
-        public AdminRolesGetUsersResponse AdminRolesGetUsers(string orgId, string roleId)
+        public AdminRolesGetUsersResponse AdminRolesGetUsers(string orgId, string roleId, int? page = default, int? limit = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminRolesGetUsersResponse> localVarResponse = AdminRolesGetUsersWithHttpInfo(orgId, roleId);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminRolesGetUsersResponse> localVarResponse = AdminRolesGetUsersWithHttpInfo(orgId, roleId, page, limit);
             return localVarResponse.Data;
         }
 
@@ -1830,8 +1864,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="roleId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Users per page (1 to 100). (optional, default to 25)</param>
         /// <returns>ApiResponse of AdminRolesGetUsersResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AdminRolesGetUsersResponse> AdminRolesGetUsersWithHttpInfo(string orgId, string roleId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminRolesGetUsersResponse> AdminRolesGetUsersWithHttpInfo(string orgId, string roleId, int? page = default, int? limit = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1859,6 +1895,14 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("roleId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(roleId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1890,11 +1934,13 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="roleId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Users per page (1 to 100). (optional, default to 25)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminRolesGetUsersResponse</returns>
-        public async System.Threading.Tasks.Task<AdminRolesGetUsersResponse> AdminRolesGetUsersAsync(string orgId, string roleId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AdminRolesGetUsersResponse> AdminRolesGetUsersAsync(string orgId, string roleId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminRolesGetUsersResponse> localVarResponse = await AdminRolesGetUsersWithHttpInfoAsync(orgId, roleId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminRolesGetUsersResponse> localVarResponse = await AdminRolesGetUsersWithHttpInfoAsync(orgId, roleId, page, limit, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1904,9 +1950,11 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="roleId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Users per page (1 to 100). (optional, default to 25)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminRolesGetUsersResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminRolesGetUsersResponse>> AdminRolesGetUsersWithHttpInfoAsync(string orgId, string roleId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminRolesGetUsersResponse>> AdminRolesGetUsersWithHttpInfoAsync(string orgId, string roleId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1936,6 +1984,14 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("roleId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(roleId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1967,10 +2023,16 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Roles per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Roles whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="isSystem">Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <returns>AdminRolesListResponse</returns>
-        public AdminRolesListResponse AdminRolesList(string orgId)
+        public AdminRolesListResponse AdminRolesList(string orgId, int? page = default, int? limit = default, string? search = default, bool? isSystem = default, string? sortBy = default, string? sortDir = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminRolesListResponse> localVarResponse = AdminRolesListWithHttpInfo(orgId);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminRolesListResponse> localVarResponse = AdminRolesListWithHttpInfo(orgId, page, limit, search, isSystem, sortBy, sortDir);
             return localVarResponse.Data;
         }
 
@@ -1979,8 +2041,14 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Roles per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Roles whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="isSystem">Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <returns>ApiResponse of AdminRolesListResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AdminRolesListResponse> AdminRolesListWithHttpInfo(string orgId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminRolesListResponse> AdminRolesListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? search = default, bool? isSystem = default, string? sortBy = default, string? sortDir = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2003,6 +2071,30 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (isSystem != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "isSystem", isSystem));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (sortDir != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortDir", sortDir));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -2033,11 +2125,17 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Roles per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Roles whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="isSystem">Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminRolesListResponse</returns>
-        public async System.Threading.Tasks.Task<AdminRolesListResponse> AdminRolesListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AdminRolesListResponse> AdminRolesListAsync(string orgId, int? page = default, int? limit = default, string? search = default, bool? isSystem = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminRolesListResponse> localVarResponse = await AdminRolesListWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminRolesListResponse> localVarResponse = await AdminRolesListWithHttpInfoAsync(orgId, page, limit, search, isSystem, sortBy, sortDir, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2046,9 +2144,15 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Roles per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Roles whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="isSystem">Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminRolesListResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminRolesListResponse>> AdminRolesListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminRolesListResponse>> AdminRolesListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? search = default, bool? isSystem = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2073,6 +2177,30 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (isSystem != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "isSystem", isSystem));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (sortDir != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortDir", sortDir));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))

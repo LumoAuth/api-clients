@@ -37,15 +37,7 @@ class OrganizationMember(BaseModel):
     joined_at: Optional[datetime] = Field(default=None, alias="joinedAt")
     __properties: ClassVar[List[str]] = ["id", "user", "role", "status", "joinedAt"]
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['active', 'suspended']):
-            raise ValueError("must be one of enum values ('active', 'suspended')")
-        return value
+    # `status` is one of: 'active', 'suspended'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

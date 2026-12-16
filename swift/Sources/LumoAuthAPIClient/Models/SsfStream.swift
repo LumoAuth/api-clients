@@ -12,12 +12,13 @@ import AnyCodable
 
 public struct SsfStream: Codable, JSONEncodable, Hashable {
 
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case enabled = "enabled"
         case paused = "paused"
         case disabled = "disabled"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public var streamId: String?
+    public var streamId: String
     public var iss: String?
     public var aud: String?
     public var delivery: SsfStreamDelivery?
@@ -27,7 +28,7 @@ public struct SsfStream: Codable, JSONEncodable, Hashable {
     public var status: Status?
     public var createdAt: Date?
 
-    public init(streamId: String? = nil, iss: String? = nil, aud: String? = nil, delivery: SsfStreamDelivery? = nil, eventsSupported: [String]? = nil, eventsRequested: [String]? = nil, eventsDelivered: [String]? = nil, status: Status? = nil, createdAt: Date? = nil) {
+    public init(streamId: String, iss: String? = nil, aud: String? = nil, delivery: SsfStreamDelivery? = nil, eventsSupported: [String]? = nil, eventsRequested: [String]? = nil, eventsDelivered: [String]? = nil, status: Status? = nil, createdAt: Date? = nil) {
         self.streamId = streamId
         self.iss = iss
         self.aud = aud
@@ -55,7 +56,7 @@ public struct SsfStream: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(streamId, forKey: .streamId)
+        try container.encode(streamId, forKey: .streamId)
         try container.encodeIfPresent(iss, forKey: .iss)
         try container.encodeIfPresent(aud, forKey: .aud)
         try container.encodeIfPresent(delivery, forKey: .delivery)

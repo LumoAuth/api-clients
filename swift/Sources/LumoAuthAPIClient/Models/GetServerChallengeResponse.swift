@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct GetServerChallengeResponse: Codable, JSONEncodable, Hashable {
 
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case authenticated = "authenticated"
         case noAuthorizationRequired = "no_authorization_required"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     /** `no_authorization_required` for an MCP server that checks no token (Public or stdio): there is nothing to challenge, with or without a token. */
     public var status: Status

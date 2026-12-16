@@ -36,19 +36,9 @@ class AbacAttributesCreateRequest(BaseModel):
     validation_rules: Optional[Dict[str, Any]] = Field(default=None, alias="validationRules")
     __properties: ClassVar[List[str]] = ["name", "slug", "attributeType", "dataType", "description", "defaultValue", "validationRules"]
 
-    @field_validator('attribute_type')
-    def attribute_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['user', 'resource', 'environment']):
-            raise ValueError("must be one of enum values ('user', 'resource', 'environment')")
-        return value
+    # `attribute_type` is one of: 'user', 'resource', 'environment'. Another value is kept as it is: a newer server can send it.
 
-    @field_validator('data_type')
-    def data_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['string', 'number', 'boolean', 'array', 'date', 'datetime']):
-            raise ValueError("must be one of enum values ('string', 'number', 'boolean', 'array', 'date', 'datetime')")
-        return value
+    # `data_type` is one of: 'string', 'number', 'boolean', 'array', 'date', 'datetime'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

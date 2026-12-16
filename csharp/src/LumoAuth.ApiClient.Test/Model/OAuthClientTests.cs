@@ -299,6 +299,15 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'AudienceUris'
+        /// </summary>
+        [Fact]
+        public void AudienceUrisTest()
+        {
+            // TODO unit test for the property 'AudienceUris'
+        }
+
+        /// <summary>
         /// Test the property 'AuthorizationDetailsTypes'
         /// </summary>
         [Fact]

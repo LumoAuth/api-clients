@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **AttesterIssuer** | **string** | Detailed responses only. | [optional] 
 **AttesterJwksUri** | **string** | Detailed responses only. | [optional] 
 **TokenExchangeEnabled** | **bool** | Detailed responses only. Whether the client may use token exchange (RFC 8693). | [optional] 
+**AudienceUris** | **List&lt;string&gt;** | Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] &#x3D; any. | [optional] 
 **AuthorizationDetailsTypes** | **List&lt;string&gt;** | Detailed responses only. The organization&#39;s authorization details types that the client may request (RFC 9396 authorization_details_types). | [optional] 
 **Secret** | **string** | Plaintext client secret — returned only once, never retrievable again. Absent for a public client | [optional] 
 **Note** | **string** |  | [optional] 

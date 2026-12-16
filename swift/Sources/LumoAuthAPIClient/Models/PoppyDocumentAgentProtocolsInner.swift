@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct PoppyDocumentAgentProtocolsInner: Codable, JSONEncodable, Hashable {
 
-    public enum Access: String, Codable, CaseIterable {
+    public enum Access: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case session = "session"
         case signedIn = "signed_in"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var type: String
     public var endpoint: String

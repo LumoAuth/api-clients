@@ -281,7 +281,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **abac_attributes_list**
-> AbacAttributesListResponse abac_attributes_list(org_id)
+> AbacAttributesListResponse abac_attributes_list(org_id, page=page, limit=limit, type=type, search=search)
 
 List attribute definitions
 
@@ -323,10 +323,14 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lumoauth_api_client.AdminAbacApi(api_client)
     org_id = 'org_id_example' # str | 
+    page = 1 # int | Page number. (optional) (default to 1)
+    limit = 25 # int | Attribute definitions per page (1 to 100). (optional) (default to 25)
+    type = 'type_example' # str | Only attributes of this type. (optional)
+    search = 'search_example' # str | Attributes whose name, slug or description contains this text (case-sensitive). (optional)
 
     try:
         # List attribute definitions
-        api_response = api_instance.abac_attributes_list(org_id)
+        api_response = api_instance.abac_attributes_list(org_id, page=page, limit=limit, type=type, search=search)
         print("The response of AdminAbacApi->abac_attributes_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -341,6 +345,10 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
+ **page** | **int**| Page number. | [optional] [default to 1]
+ **limit** | **int**| Attribute definitions per page (1 to 100). | [optional] [default to 25]
+ **type** | **str**| Only attributes of this type. | [optional] 
+ **search** | **str**| Attributes whose name, slug or description contains this text (case-sensitive). | [optional] 
 
 ### Return type
 
@@ -625,7 +633,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **abac_policies_list**
-> AbacPoliciesListResponse abac_policies_list(org_id, action=action)
+> AbacPoliciesListResponse abac_policies_list(org_id, action=action, page=page, limit=limit, resource_type=resource_type, is_active=is_active, search=search)
 
 List ABAC policies
 
@@ -668,10 +676,15 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     api_instance = lumoauth_api_client.AdminAbacApi(api_client)
     org_id = 'org_id_example' # str | 
     action = 'action_example' # str | Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`. (optional)
+    page = 1 # int | Page number. (optional) (default to 1)
+    limit = 25 # int | Policies per page (1 to 100). (optional) (default to 25)
+    resource_type = 'resource_type_example' # str | Only policies for this resource type. (optional)
+    is_active = True # bool | Only active (`true`) or inactive (`false`) policies. (optional)
+    search = 'search_example' # str | Policies whose name, slug or description contains this text (case-sensitive). (optional)
 
     try:
         # List ABAC policies
-        api_response = api_instance.abac_policies_list(org_id, action=action)
+        api_response = api_instance.abac_policies_list(org_id, action=action, page=page, limit=limit, resource_type=resource_type, is_active=is_active, search=search)
         print("The response of AdminAbacApi->abac_policies_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -687,6 +700,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
  **action** | **str**| Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. | [optional] 
+ **page** | **int**| Page number. | [optional] [default to 1]
+ **limit** | **int**| Policies per page (1 to 100). | [optional] [default to 25]
+ **resource_type** | **str**| Only policies for this resource type. | [optional] 
+ **is_active** | **bool**| Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. | [optional] 
+ **search** | **str**| Policies whose name, slug or description contains this text (case-sensitive). | [optional] 
 
 ### Return type
 

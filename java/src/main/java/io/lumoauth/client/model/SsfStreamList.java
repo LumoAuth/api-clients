@@ -51,17 +51,17 @@ import io.lumoauth.client.JSON;
 /**
  * SsfStreamList
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class SsfStreamList {
   public static final String SERIALIZED_NAME_STREAMS = "streams";
   @SerializedName(SERIALIZED_NAME_STREAMS)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private List<SsfStream> streams = new ArrayList<>();
 
   public SsfStreamList() {
   }
 
-  public SsfStreamList streams(@javax.annotation.Nullable List<SsfStream> streams) {
+  public SsfStreamList streams(@javax.annotation.Nonnull List<SsfStream> streams) {
     this.streams = streams;
     return this;
   }
@@ -78,12 +78,12 @@ public class SsfStreamList {
    * Get streams
    * @return streams
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public List<SsfStream> getStreams() {
     return streams;
   }
 
-  public void setStreams(@javax.annotation.Nullable List<SsfStream> streams) {
+  public void setStreams(@javax.annotation.Nonnull List<SsfStream> streams) {
     this.streams = streams;
   }
 
@@ -135,7 +135,7 @@ public class SsfStreamList {
     openapiFields = new HashSet<String>(Arrays.asList("streams"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("streams"));
   }
 
   /**
@@ -152,27 +152,25 @@ public class SsfStreamList {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!SsfStreamList.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `SsfStreamList` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+      // Fields that this version does not know are ignored: a newer server can send them.
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : SsfStreamList.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (jsonObj.get("streams") != null && !jsonObj.get("streams").isJsonNull()) {
-        JsonArray jsonArraystreams = jsonObj.getAsJsonArray("streams");
-        if (jsonArraystreams != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("streams").isJsonArray()) {
-            throw new IllegalArgumentException(String.format("Expected the field `streams` to be an array in the JSON string but got `%s`", jsonObj.get("streams").toString()));
-          }
-
-          // validate the optional field `streams` (array)
-          for (int i = 0; i < jsonArraystreams.size(); i++) {
-            SsfStream.validateJsonElement(jsonArraystreams.get(i));
-          };
-        }
+      // ensure the json data is an array
+      if (!jsonObj.get("streams").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `streams` to be an array in the JSON string but got `%s`", jsonObj.get("streams").toString()));
       }
+
+      JsonArray jsonArraystreams = jsonObj.getAsJsonArray("streams");
+      // validate the required field `streams` (array)
+      for (int i = 0; i < jsonArraystreams.size(); i++) {
+        SsfStream.validateJsonElement(jsonArraystreams.get(i));
+      };
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

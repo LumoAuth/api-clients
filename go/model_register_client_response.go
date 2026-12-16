@@ -1253,7 +1253,6 @@ func (o *RegisterClientResponse) UnmarshalJSON(data []byte) (err error) {
 	varRegisterClientResponse := _RegisterClientResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varRegisterClientResponse)
 
 	if err != nil {

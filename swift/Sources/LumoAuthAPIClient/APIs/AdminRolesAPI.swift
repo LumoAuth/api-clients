@@ -314,11 +314,13 @@ open class AdminRolesAPI {
      
      - parameter orgId: (path)  
      - parameter roleId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Users per page (1 to 100). (optional, default to 25)
      - returns: AdminRolesGetUsersResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminRolesGetUsers(orgId: String, roleId: String) async throws -> AdminRolesGetUsersResponse {
-        return try await adminRolesGetUsersWithRequestBuilder(orgId: orgId, roleId: roleId).execute().body
+    open class func adminRolesGetUsers(orgId: String, roleId: String, page: Int? = nil, limit: Int? = nil) async throws -> AdminRolesGetUsersResponse {
+        return try await adminRolesGetUsersWithRequestBuilder(orgId: orgId, roleId: roleId, page: page, limit: limit).execute().body
     }
 
     /**
@@ -332,9 +334,11 @@ open class AdminRolesAPI {
        - name: BearerAuth
      - parameter orgId: (path)  
      - parameter roleId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Users per page (1 to 100). (optional, default to 25)
      - returns: RequestBuilder<AdminRolesGetUsersResponse> 
      */
-    open class func adminRolesGetUsersWithRequestBuilder(orgId: String, roleId: String) -> RequestBuilder<AdminRolesGetUsersResponse> {
+    open class func adminRolesGetUsersWithRequestBuilder(orgId: String, roleId: String, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<AdminRolesGetUsersResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/roles/{roleId}/users"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -345,7 +349,11 @@ open class AdminRolesAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -359,14 +367,37 @@ open class AdminRolesAPI {
     }
 
     /**
+     * enum for parameter sortBy
+     */
+    public enum SortBy_adminRolesList: String, CaseIterable {
+        case name = "name"
+        case slug = "slug"
+        case createdat = "createdAt"
+    }
+
+    /**
+     * enum for parameter sortDir
+     */
+    public enum SortDir_adminRolesList: String, CaseIterable {
+        case asc = "ASC"
+        case desc = "DESC"
+    }
+
+    /**
      List all roles in the organization
      
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Roles per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) Roles whose name or slug contains this text (case-sensitive). (optional)
+     - parameter isSystem: (query) Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)
+     - parameter sortBy: (query) Sort field. (optional, default to .name)
+     - parameter sortDir: (query) Sort direction. (optional, default to .asc)
      - returns: AdminRolesListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminRolesList(orgId: String) async throws -> AdminRolesListResponse {
-        return try await adminRolesListWithRequestBuilder(orgId: orgId).execute().body
+    open class func adminRolesList(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, isSystem: Bool? = nil, sortBy: SortBy_adminRolesList? = nil, sortDir: SortDir_adminRolesList? = nil) async throws -> AdminRolesListResponse {
+        return try await adminRolesListWithRequestBuilder(orgId: orgId, page: page, limit: limit, search: search, isSystem: isSystem, sortBy: sortBy, sortDir: sortDir).execute().body
     }
 
     /**
@@ -379,9 +410,15 @@ open class AdminRolesAPI {
        - type: http
        - name: BearerAuth
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Roles per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) Roles whose name or slug contains this text (case-sensitive). (optional)
+     - parameter isSystem: (query) Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). (optional)
+     - parameter sortBy: (query) Sort field. (optional, default to .name)
+     - parameter sortDir: (query) Sort direction. (optional, default to .asc)
      - returns: RequestBuilder<AdminRolesListResponse> 
      */
-    open class func adminRolesListWithRequestBuilder(orgId: String) -> RequestBuilder<AdminRolesListResponse> {
+    open class func adminRolesListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, isSystem: Bool? = nil, sortBy: SortBy_adminRolesList? = nil, sortDir: SortDir_adminRolesList? = nil) -> RequestBuilder<AdminRolesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/roles"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -389,7 +426,15 @@ open class AdminRolesAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "search": (wrappedValue: search?.encodeToJSON(), isExplode: true),
+            "isSystem": (wrappedValue: isSystem?.encodeToJSON(), isExplode: true),
+            "sortBy": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+            "sortDir": (wrappedValue: sortDir?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

@@ -19,6 +19,7 @@
 |---- | -----|
 | AUTHENTICATED | &quot;authenticated&quot; |
 | NO_AUTHORIZATION_REQUIRED | &quot;no_authorization_required&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

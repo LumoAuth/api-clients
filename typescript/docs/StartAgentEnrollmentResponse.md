@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **verification_uri** | **string** |  | [default to undefined]
 **verification_uri_complete** | **string** |  | [default to undefined]
 **key_fingerprint** | **string** | First 16 characters of the RFC 7638 thumbprint of the key, in groups of four. | [default to undefined]
+**pre_ticked** | **number** | How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read. | [optional] [default to undefined]
 **expires_in** | **number** |  | [default to undefined]
 **interval** | **number** |  | [default to undefined]
 
@@ -24,6 +25,7 @@ const instance: StartAgentEnrollmentResponse = {
     verification_uri,
     verification_uri_complete,
     key_fingerprint,
+    pre_ticked,
     expires_in,
     interval,
 };

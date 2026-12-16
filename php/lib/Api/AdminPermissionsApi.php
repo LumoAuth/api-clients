@@ -1046,15 +1046,21 @@ class AdminPermissionsApi
      * List all available permissions for the organization
      *
      * @param  string $orgId orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Permissions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Permissions whose name or slug contains this text (case-sensitive). (optional)
+     * @param  string|null $resource Only permissions on this resource. (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminPermissionsList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminPermissionsListResponse
      */
-    public function adminPermissionsList($orgId, string $contentType = self::contentTypes['adminPermissionsList'][0])
+    public function adminPermissionsList($orgId, $page = 1, $limit = 25, $search = null, $resource = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminPermissionsList'][0])
     {
-        list($response) = $this->adminPermissionsListWithHttpInfo($orgId, $contentType);
+        list($response) = $this->adminPermissionsListWithHttpInfo($orgId, $page, $limit, $search, $resource, $sortBy, $sortDir, $contentType);
         return $response;
     }
 
@@ -1064,15 +1070,21 @@ class AdminPermissionsApi
      * List all available permissions for the organization
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Permissions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Permissions whose name or slug contains this text (case-sensitive). (optional)
+     * @param  string|null $resource Only permissions on this resource. (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminPermissionsList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminPermissionsListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminPermissionsListWithHttpInfo($orgId, string $contentType = self::contentTypes['adminPermissionsList'][0])
+    public function adminPermissionsListWithHttpInfo($orgId, $page = 1, $limit = 25, $search = null, $resource = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminPermissionsList'][0])
     {
-        $request = $this->adminPermissionsListRequest($orgId, $contentType);
+        $request = $this->adminPermissionsListRequest($orgId, $page, $limit, $search, $resource, $sortBy, $sortDir, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1149,14 +1161,20 @@ class AdminPermissionsApi
      * List all available permissions for the organization
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Permissions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Permissions whose name or slug contains this text (case-sensitive). (optional)
+     * @param  string|null $resource Only permissions on this resource. (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminPermissionsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminPermissionsListAsync($orgId, string $contentType = self::contentTypes['adminPermissionsList'][0])
+    public function adminPermissionsListAsync($orgId, $page = 1, $limit = 25, $search = null, $resource = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminPermissionsList'][0])
     {
-        return $this->adminPermissionsListAsyncWithHttpInfo($orgId, $contentType)
+        return $this->adminPermissionsListAsyncWithHttpInfo($orgId, $page, $limit, $search, $resource, $sortBy, $sortDir, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1170,15 +1188,21 @@ class AdminPermissionsApi
      * List all available permissions for the organization
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Permissions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Permissions whose name or slug contains this text (case-sensitive). (optional)
+     * @param  string|null $resource Only permissions on this resource. (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminPermissionsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminPermissionsListAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['adminPermissionsList'][0])
+    public function adminPermissionsListAsyncWithHttpInfo($orgId, $page = 1, $limit = 25, $search = null, $resource = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminPermissionsList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminPermissionsListResponse';
-        $request = $this->adminPermissionsListRequest($orgId, $contentType);
+        $request = $this->adminPermissionsListRequest($orgId, $page, $limit, $search, $resource, $sortBy, $sortDir, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1220,12 +1244,18 @@ class AdminPermissionsApi
      * Create request for operation 'adminPermissionsList'
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Permissions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Permissions whose name or slug contains this text (case-sensitive). (optional)
+     * @param  string|null $resource Only permissions on this resource. (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminPermissionsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminPermissionsListRequest($orgId, string $contentType = self::contentTypes['adminPermissionsList'][0])
+    public function adminPermissionsListRequest($orgId, $page = 1, $limit = 25, $search = null, $resource = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminPermissionsList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -1235,6 +1265,21 @@ class AdminPermissionsApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminPermissionsApi.adminPermissionsList, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminPermissionsApi.adminPermissionsList, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminPermissionsApi.adminPermissionsList, must be bigger than or equal to 1.');
+        }
+        
+
+
+
+
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/permissions';
         $formParams = [];
@@ -1243,6 +1288,60 @@ class AdminPermissionsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $resource,
+            'resource', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortBy,
+            'sortBy', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortDir,
+            'sortDir', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params

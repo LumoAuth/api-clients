@@ -30,6 +30,7 @@ The client LumoAuth derives from the document after organization policy.
 |---- | -----|
 | WEB | &quot;web&quot; |
 | NATIVE | &quot;native&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -39,6 +40,7 @@ The client LumoAuth derives from the document after organization policy.
 |---- | -----|
 | NONE | &quot;none&quot; |
 | PRIVATE_KEY_JWT | &quot;private_key_jwt&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

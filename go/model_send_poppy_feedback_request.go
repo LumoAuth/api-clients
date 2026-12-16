@@ -137,7 +137,6 @@ func (o *SendPoppyFeedbackRequest) UnmarshalJSON(data []byte) (err error) {
 	varSendPoppyFeedbackRequest := _SendPoppyFeedbackRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varSendPoppyFeedbackRequest)
 
 	if err != nil {

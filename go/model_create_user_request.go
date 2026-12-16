@@ -515,7 +515,6 @@ func (o *CreateUserRequest) UnmarshalJSON(data []byte) (err error) {
 	varCreateUserRequest := _CreateUserRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCreateUserRequest)
 
 	if err != nil {

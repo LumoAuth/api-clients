@@ -427,7 +427,7 @@ try {
 ## `disableClient()`
 
 ```php
-disableClient($orgId, $clientId): \LumoAuth\ApiClient\Model\UpdateClientResponse
+disableClient($orgId, $clientId): \LumoAuth\ApiClient\Model\EnableClientResponse
 ```
 
 Disable an OAuth client
@@ -474,7 +474,7 @@ try {
 
 ### Return type
 
-[**\LumoAuth\ApiClient\Model\UpdateClientResponse**](../Model/UpdateClientResponse.md)
+[**\LumoAuth\ApiClient\Model\EnableClientResponse**](../Model/EnableClientResponse.md)
 
 ### Authorization
 
@@ -492,7 +492,7 @@ try {
 ## `enableClient()`
 
 ```php
-enableClient($orgId, $clientId): \LumoAuth\ApiClient\Model\UpdateClientResponse
+enableClient($orgId, $clientId): \LumoAuth\ApiClient\Model\EnableClientResponse
 ```
 
 Enable an OAuth client
@@ -541,7 +541,7 @@ try {
 
 ### Return type
 
-[**\LumoAuth\ApiClient\Model\UpdateClientResponse**](../Model/UpdateClientResponse.md)
+[**\LumoAuth\ApiClient\Model\EnableClientResponse**](../Model/EnableClientResponse.md)
 
 ### Authorization
 
@@ -819,7 +819,7 @@ try {
 ## `listClients()`
 
 ```php
-listClients($orgId): \LumoAuth\ApiClient\Model\ListClientsResponse
+listClients($orgId, $page, $limit, $search, $isPublic): \LumoAuth\ApiClient\Model\ListClientsResponse
 ```
 
 List OAuth clients
@@ -847,9 +847,13 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminOAuthClientsApi(
     $config
 );
 $orgId = 'orgId_example'; // string
+$page = 1; // int | Page number.
+$limit = 25; // int | Clients per page (1 to 100).
+$search = 'search_example'; // string | Clients whose name or client ID contains this text (case-sensitive).
+$isPublic = True; // bool | Only public (`true`) or only confidential (`false`) clients.
 
 try {
-    $result = $apiInstance->listClients($orgId);
+    $result = $apiInstance->listClients($orgId, $page, $limit, $search, $isPublic);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminOAuthClientsApi->listClients: ', $e->getMessage(), PHP_EOL;
@@ -861,6 +865,10 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| Clients per page (1 to 100). | [optional] [default to 25] |
+| **search** | **string**| Clients whose name or client ID contains this text (case-sensitive). | [optional] |
+| **isPublic** | **bool**| Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. | [optional] |
 
 ### Return type
 

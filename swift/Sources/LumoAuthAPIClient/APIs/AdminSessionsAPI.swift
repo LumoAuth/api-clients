@@ -158,11 +158,14 @@ open class AdminSessionsAPI {
      List active sessions
      
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Sessions per page (1 to 100). (optional, default to 25)
+     - parameter userId: (query) Only sessions of this user (ID or email address). (optional)
      - returns: AdminSessionsListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminSessionsList(orgId: String) async throws -> AdminSessionsListResponse {
-        return try await adminSessionsListWithRequestBuilder(orgId: orgId).execute().body
+    open class func adminSessionsList(orgId: String, page: Int? = nil, limit: Int? = nil, userId: String? = nil) async throws -> AdminSessionsListResponse {
+        return try await adminSessionsListWithRequestBuilder(orgId: orgId, page: page, limit: limit, userId: userId).execute().body
     }
 
     /**
@@ -176,9 +179,12 @@ open class AdminSessionsAPI {
        - type: http
        - name: BearerAuth
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Sessions per page (1 to 100). (optional, default to 25)
+     - parameter userId: (query) Only sessions of this user (ID or email address). (optional)
      - returns: RequestBuilder<AdminSessionsListResponse> 
      */
-    open class func adminSessionsListWithRequestBuilder(orgId: String) -> RequestBuilder<AdminSessionsListResponse> {
+    open class func adminSessionsListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, userId: String? = nil) -> RequestBuilder<AdminSessionsListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/sessions"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -186,7 +192,12 @@ open class AdminSessionsAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "userId": (wrappedValue: userId?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -343,11 +354,16 @@ open class AdminSessionsAPI {
      List stored (opaque) access tokens
      
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Tokens per page (1 to 100). (optional, default to 25)
+     - parameter revoked: (query) Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)
+     - parameter clientId: (query) Only tokens issued to the client with this client ID. (optional)
+     - parameter userId: (query) Only tokens of the user with this ID. (optional)
      - returns: AdminTokensListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminTokensList(orgId: String) async throws -> AdminTokensListResponse {
-        return try await adminTokensListWithRequestBuilder(orgId: orgId).execute().body
+    open class func adminTokensList(orgId: String, page: Int? = nil, limit: Int? = nil, revoked: Bool? = nil, clientId: String? = nil, userId: String? = nil) async throws -> AdminTokensListResponse {
+        return try await adminTokensListWithRequestBuilder(orgId: orgId, page: page, limit: limit, revoked: revoked, clientId: clientId, userId: userId).execute().body
     }
 
     /**
@@ -361,9 +377,14 @@ open class AdminSessionsAPI {
        - type: http
        - name: BearerAuth
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Tokens per page (1 to 100). (optional, default to 25)
+     - parameter revoked: (query) Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)
+     - parameter clientId: (query) Only tokens issued to the client with this client ID. (optional)
+     - parameter userId: (query) Only tokens of the user with this ID. (optional)
      - returns: RequestBuilder<AdminTokensListResponse> 
      */
-    open class func adminTokensListWithRequestBuilder(orgId: String) -> RequestBuilder<AdminTokensListResponse> {
+    open class func adminTokensListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, revoked: Bool? = nil, clientId: String? = nil, userId: String? = nil) -> RequestBuilder<AdminTokensListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tokens"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -371,7 +392,14 @@ open class AdminSessionsAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "revoked": (wrappedValue: revoked?.encodeToJSON(), isExplode: true),
+            "clientId": (wrappedValue: clientId?.encodeToJSON(), isExplode: true),
+            "userId": (wrappedValue: userId?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

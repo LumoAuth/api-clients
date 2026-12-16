@@ -150,7 +150,6 @@ func (o *AdminClientsCimdCheckRequest) UnmarshalJSON(data []byte) (err error) {
 	varAdminClientsCimdCheckRequest := _AdminClientsCimdCheckRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminClientsCimdCheckRequest)
 
 	if err != nil {

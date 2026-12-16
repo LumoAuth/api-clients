@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**streams** | [**Array&lt;SsfStream&gt;**](SsfStream.md) |  | [optional] [default to undefined]
+**streams** | [**Array&lt;SsfStream&gt;**](SsfStream.md) |  | [default to undefined]
 
 ## Example
 

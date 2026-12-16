@@ -54,31 +54,16 @@ class AuthenticationSettings(BaseModel):
     cimd_enabled: Optional[StrictBool] = Field(default=True, description="Accept Client ID Metadata Documents (an https URL as client_id). On by default on every plan; set false to opt the organization out.")
     cimd_allowed_domains: Optional[List[StrictStr]] = None
     cimd_localhost_redirect_policy: Optional[StrictStr] = None
-    xaa_idp_enabled: Optional[StrictBool] = None
-    xaa_resource_enabled: Optional[StrictBool] = None
+    xaa_idp_enabled: Optional[StrictBool] = Field(default=None, description="Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains).")
+    xaa_resource_enabled: Optional[StrictBool] = Field(default=None, description="Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains).")
+    xaa_resource_require_scope: Optional[StrictBool] = Field(default=None, description="Refuse an identity assertion that has no scope claim.")
     progressive_profiling: Optional[AuthenticationSettingsProgressiveProfiling] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["passkey_enabled", "passkeys", "mfa_required", "mfa_methods", "mfa_sms_enabled", "mfa_policy", "push_auth_required", "push_app_name", "social_login_enabled", "social_providers", "social_configs", "password_min_length", "password_require_special", "password_policy", "password_rotation_policy", "no_mfa_action", "session_timeout", "dynamic_client_registration_enabled", "cimd_enabled", "cimd_allowed_domains", "cimd_localhost_redirect_policy", "xaa_idp_enabled", "xaa_resource_enabled", "progressive_profiling"]
+    __properties: ClassVar[List[str]] = ["passkey_enabled", "passkeys", "mfa_required", "mfa_methods", "mfa_sms_enabled", "mfa_policy", "push_auth_required", "push_app_name", "social_login_enabled", "social_providers", "social_configs", "password_min_length", "password_require_special", "password_policy", "password_rotation_policy", "no_mfa_action", "session_timeout", "dynamic_client_registration_enabled", "cimd_enabled", "cimd_allowed_domains", "cimd_localhost_redirect_policy", "xaa_idp_enabled", "xaa_resource_enabled", "xaa_resource_require_scope", "progressive_profiling"]
 
-    @field_validator('no_mfa_action')
-    def no_mfa_action_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `no_mfa_action` is one of: 'allow', 'prompt', 'email', 'block'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['allow', 'prompt', 'email', 'block']):
-            raise ValueError("must be one of enum values ('allow', 'prompt', 'email', 'block')")
-        return value
-
-    @field_validator('cimd_localhost_redirect_policy')
-    def cimd_localhost_redirect_policy_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['warn', 'block']):
-            raise ValueError("must be one of enum values ('warn', 'block')")
-        return value
+    # `cimd_localhost_redirect_policy` is one of: 'warn', 'block'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -181,6 +166,7 @@ class AuthenticationSettings(BaseModel):
             "cimd_localhost_redirect_policy": obj.get("cimd_localhost_redirect_policy"),
             "xaa_idp_enabled": obj.get("xaa_idp_enabled"),
             "xaa_resource_enabled": obj.get("xaa_resource_enabled"),
+            "xaa_resource_require_scope": obj.get("xaa_resource_require_scope"),
             "progressive_profiling": AuthenticationSettingsProgressiveProfiling.from_dict(obj["progressive_profiling"]) if obj.get("progressive_profiling") is not None else None
         })
         # store additional fields in additional_properties

@@ -455,7 +455,7 @@ Name | Type | Description  | Notes
 
 ## AdminRolesGetUsers
 
-> AdminRolesGetUsersResponse AdminRolesGetUsers(ctx, orgId, roleId).Execute()
+> AdminRolesGetUsersResponse AdminRolesGetUsers(ctx, orgId, roleId).Page(page).Limit(limit).Execute()
 
 Get users assigned to a role
 
@@ -474,10 +474,12 @@ import (
 func main() {
 	orgId := "orgId_example" // string | 
 	roleId := "roleId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Users per page (1 to 100). (optional) (default to 25)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminRolesAPI.AdminRolesGetUsers(context.Background(), orgId, roleId).Execute()
+	resp, r, err := apiClient.AdminRolesAPI.AdminRolesGetUsers(context.Background(), orgId, roleId).Page(page).Limit(limit).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminRolesAPI.AdminRolesGetUsers``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -505,6 +507,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Users per page (1 to 100). | [default to 25]
 
 ### Return type
 
@@ -526,7 +530,7 @@ Name | Type | Description  | Notes
 
 ## AdminRolesList
 
-> AdminRolesListResponse AdminRolesList(ctx, orgId).Execute()
+> AdminRolesListResponse AdminRolesList(ctx, orgId).Page(page).Limit(limit).Search(search).IsSystem(isSystem).SortBy(sortBy).SortDir(sortDir).Execute()
 
 List all roles in the organization
 
@@ -544,10 +548,16 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Roles per page (1 to 100). (optional) (default to 25)
+	search := "search_example" // string | Roles whose name or slug contains this text (case-sensitive). (optional)
+	isSystem := true // bool | Only system roles (`true`) or only roles of the organization (`false`). (optional)
+	sortBy := "sortBy_example" // string | Sort field. (optional) (default to "name")
+	sortDir := "sortDir_example" // string | Sort direction. (optional) (default to "ASC")
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminRolesAPI.AdminRolesList(context.Background(), orgId).Execute()
+	resp, r, err := apiClient.AdminRolesAPI.AdminRolesList(context.Background(), orgId).Page(page).Limit(limit).Search(search).IsSystem(isSystem).SortBy(sortBy).SortDir(sortDir).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminRolesAPI.AdminRolesList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -573,6 +583,12 @@ Other parameters are passed through a pointer to a apiAdminRolesListRequest stru
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Roles per page (1 to 100). | [default to 25]
+ **search** | **string** | Roles whose name or slug contains this text (case-sensitive). | 
+ **isSystem** | **bool** | Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). | 
+ **sortBy** | **string** | Sort field. | [default to &quot;name&quot;]
+ **sortDir** | **string** | Sort direction. | [default to &quot;ASC&quot;]
 
 ### Return type
 

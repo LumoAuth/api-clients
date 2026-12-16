@@ -87,7 +87,13 @@ public class AdminPermissionsApiTest {
     @Test
     public void adminPermissionsListTest() throws ApiException {
         String orgId = null;
-        AdminPermissionsListResponse response = api.adminPermissionsList(orgId);
+        Integer page = null;
+        Integer limit = null;
+        String search = null;
+        String resource = null;
+        String sortBy = null;
+        String sortDir = null;
+        AdminPermissionsListResponse response = api.adminPermissionsList(orgId, page, limit, search, resource, sortBy, sortDir);
         // TODO: test validations
     }
 

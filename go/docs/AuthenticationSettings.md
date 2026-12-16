@@ -25,8 +25,9 @@ Name | Type | Description | Notes
 **CimdEnabled** | Pointer to **bool** | Accept Client ID Metadata Documents (an https URL as client_id). On by default on every plan; set false to opt the organization out. | [optional] [default to true]
 **CimdAllowedDomains** | Pointer to **[]string** |  | [optional] 
 **CimdLocalhostRedirectPolicy** | Pointer to **string** |  | [optional] 
-**XaaIdpEnabled** | Pointer to **bool** |  | [optional] 
-**XaaResourceEnabled** | Pointer to **bool** |  | [optional] 
+**XaaIdpEnabled** | Pointer to **bool** | Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains). | [optional] 
+**XaaResourceEnabled** | Pointer to **bool** | Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains). | [optional] 
+**XaaResourceRequireScope** | Pointer to **bool** | Refuse an identity assertion that has no scope claim. | [optional] 
 **ProgressiveProfiling** | Pointer to [**AuthenticationSettingsProgressiveProfiling**](AuthenticationSettingsProgressiveProfiling.md) |  | [optional] 
 
 ## Methods
@@ -632,6 +633,31 @@ SetXaaResourceEnabled sets XaaResourceEnabled field to given value.
 `func (o *AuthenticationSettings) HasXaaResourceEnabled() bool`
 
 HasXaaResourceEnabled returns a boolean if a field has been set.
+
+### GetXaaResourceRequireScope
+
+`func (o *AuthenticationSettings) GetXaaResourceRequireScope() bool`
+
+GetXaaResourceRequireScope returns the XaaResourceRequireScope field if non-nil, zero value otherwise.
+
+### GetXaaResourceRequireScopeOk
+
+`func (o *AuthenticationSettings) GetXaaResourceRequireScopeOk() (*bool, bool)`
+
+GetXaaResourceRequireScopeOk returns a tuple with the XaaResourceRequireScope field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetXaaResourceRequireScope
+
+`func (o *AuthenticationSettings) SetXaaResourceRequireScope(v bool)`
+
+SetXaaResourceRequireScope sets XaaResourceRequireScope field to given value.
+
+### HasXaaResourceRequireScope
+
+`func (o *AuthenticationSettings) HasXaaResourceRequireScope() bool`
+
+HasXaaResourceRequireScope returns a boolean if a field has been set.
 
 ### GetProgressiveProfiling
 

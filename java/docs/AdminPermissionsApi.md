@@ -236,7 +236,7 @@ public class Example {
 
 <a id="adminPermissionsList"></a>
 # **adminPermissionsList**
-> AdminPermissionsListResponse adminPermissionsList(orgId)
+> AdminPermissionsListResponse adminPermissionsList(orgId, page, limit, search, resource, sortBy, sortDir)
 
 List all available permissions for the organization
 
@@ -267,8 +267,14 @@ public class Example {
 
     AdminPermissionsApi apiInstance = new AdminPermissionsApi(defaultClient);
     String orgId = "orgId_example"; // String | 
+    Integer page = 1; // Integer | Page number.
+    Integer limit = 25; // Integer | Permissions per page (1 to 100).
+    String search = "search_example"; // String | Permissions whose name or slug contains this text (case-sensitive).
+    String resource = "resource_example"; // String | Only permissions on this resource.
+    String sortBy = "name"; // String | Sort field.
+    String sortDir = "ASC"; // String | Sort direction.
     try {
-      AdminPermissionsListResponse result = apiInstance.adminPermissionsList(orgId);
+      AdminPermissionsListResponse result = apiInstance.adminPermissionsList(orgId, page, limit, search, resource, sortBy, sortDir);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminPermissionsApi#adminPermissionsList");
@@ -286,6 +292,12 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
+| **page** | **Integer**| Page number. | [optional] [default to 1] |
+| **limit** | **Integer**| Permissions per page (1 to 100). | [optional] [default to 25] |
+| **search** | **String**| Permissions whose name or slug contains this text (case-sensitive). | [optional] |
+| **resource** | **String**| Only permissions on this resource. | [optional] |
+| **sortBy** | **String**| Sort field. | [optional] [default to name] [enum: name, slug, resource, action, createdAt] |
+| **sortDir** | **String**| Sort direction. | [optional] [default to ASC] [enum: ASC, DESC] |
 
 ### Return type
 

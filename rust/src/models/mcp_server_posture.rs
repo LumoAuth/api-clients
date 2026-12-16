@@ -47,6 +47,9 @@ pub enum Level {
     Attention,
     #[serde(rename = "weak")]
     Weak,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Level {

@@ -410,6 +410,21 @@ class EnrollAuthenticator201Response implements ModelInterface, ArrayAccess, \Js
             );
         }
 
+        if ($this->container['secret'] === null) {
+            $invalidProperties[] = "'secret' can't be null";
+        }
+        if ($this->container['maskedPhone'] === null) {
+            $invalidProperties[] = "'maskedPhone' can't be null";
+        }
+        if ($this->container['maskedEmail'] === null) {
+            $invalidProperties[] = "'maskedEmail' can't be null";
+        }
+        if ($this->container['activationCode'] === null) {
+            $invalidProperties[] = "'activationCode' can't be null";
+        }
+        if ($this->container['publicKey'] === null) {
+            $invalidProperties[] = "'publicKey' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -447,16 +462,7 @@ class EnrollAuthenticator201Response implements ModelInterface, ArrayAccess, \Js
         if (is_null($id)) {
             throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
-        $allowedValues = $this->getIdAllowableValues();
-        if (!in_array($id, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'id', must be one of '%s'",
-                    $id,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['id'] = $id;
 
         return $this;
@@ -484,16 +490,7 @@ class EnrollAuthenticator201Response implements ModelInterface, ArrayAccess, \Js
         if (is_null($state)) {
             throw new \InvalidArgumentException('non-nullable state cannot be null');
         }
-        $allowedValues = $this->getStateAllowableValues();
-        if (!in_array($state, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'state', must be one of '%s'",
-                    $state,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['state'] = $state;
 
         return $this;
@@ -529,7 +526,7 @@ class EnrollAuthenticator201Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets secret
      *
-     * @return string|null
+     * @return string
      */
     public function getSecret()
     {
@@ -539,7 +536,7 @@ class EnrollAuthenticator201Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets secret
      *
-     * @param string|null $secret secret
+     * @param string $secret secret
      *
      * @return self
      */
@@ -637,7 +634,7 @@ class EnrollAuthenticator201Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets maskedPhone
      *
-     * @return string|null
+     * @return string
      */
     public function getMaskedPhone()
     {
@@ -647,7 +644,7 @@ class EnrollAuthenticator201Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets maskedPhone
      *
-     * @param string|null $maskedPhone maskedPhone
+     * @param string $maskedPhone maskedPhone
      *
      * @return self
      */
@@ -691,7 +688,7 @@ class EnrollAuthenticator201Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets maskedEmail
      *
-     * @return string|null
+     * @return string
      */
     public function getMaskedEmail()
     {
@@ -701,7 +698,7 @@ class EnrollAuthenticator201Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets maskedEmail
      *
-     * @param string|null $maskedEmail maskedEmail
+     * @param string $maskedEmail maskedEmail
      *
      * @return self
      */
@@ -779,7 +776,7 @@ class EnrollAuthenticator201Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets activationCode
      *
-     * @return string|null
+     * @return string
      */
     public function getActivationCode()
     {
@@ -789,7 +786,7 @@ class EnrollAuthenticator201Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets activationCode
      *
-     * @param string|null $activationCode activationCode
+     * @param string $activationCode activationCode
      *
      * @return self
      */
@@ -806,7 +803,7 @@ class EnrollAuthenticator201Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets publicKey
      *
-     * @return object|null
+     * @return object
      */
     public function getPublicKey()
     {
@@ -816,7 +813,7 @@ class EnrollAuthenticator201Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets publicKey
      *
-     * @param object|null $publicKey WebAuthn PublicKeyCredentialCreationOptions
+     * @param object $publicKey WebAuthn PublicKeyCredentialCreationOptions
      *
      * @return self
      */

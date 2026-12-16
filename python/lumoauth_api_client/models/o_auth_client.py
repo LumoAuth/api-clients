@@ -55,38 +55,15 @@ class OAuthClient(BaseModel):
     attester_issuer: Optional[StrictStr] = Field(default=None, description="Detailed responses only.", alias="attesterIssuer")
     attester_jwks_uri: Optional[StrictStr] = Field(default=None, description="Detailed responses only.", alias="attesterJwksUri")
     token_exchange_enabled: Optional[StrictBool] = Field(default=None, description="Detailed responses only. Whether the client may use token exchange (RFC 8693).", alias="tokenExchangeEnabled")
+    audience_uris: Optional[List[StrictStr]] = Field(default=None, description="Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] = any.", alias="audienceUris")
     authorization_details_types: Optional[List[StrictStr]] = Field(default=None, description="Detailed responses only. The organization's authorization details types that the client may request (RFC 9396 authorization_details_types).", alias="authorizationDetailsTypes")
-    __properties: ClassVar[List[str]] = ["id", "clientId", "name", "isConfidential", "isPublic", "isActive", "requiresPkce", "createdAt", "redirectUris", "scopes", "grantTypes", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "authorizationDetailsTypes"]
+    __properties: ClassVar[List[str]] = ["id", "clientId", "name", "isConfidential", "isPublic", "isActive", "requiresPkce", "createdAt", "redirectUris", "scopes", "grantTypes", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "audienceUris", "authorizationDetailsTypes"]
 
-    @field_validator('access_token_format')
-    def access_token_format_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `access_token_format` is one of: 'opaque', 'jwt'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['opaque', 'jwt']):
-            raise ValueError("must be one of enum values ('opaque', 'jwt')")
-        return value
+    # `token_endpoint_auth_method` is one of: 'client_secret_basic', 'private_key_jwt', 'none', 'attest_jwt_client_auth'. Another value is kept as it is: a newer server can send it.
 
-    @field_validator('token_endpoint_auth_method')
-    def token_endpoint_auth_method_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['client_secret_basic', 'private_key_jwt', 'none', 'attest_jwt_client_auth']):
-            raise ValueError("must be one of enum values ('client_secret_basic', 'private_key_jwt', 'none', 'attest_jwt_client_auth')")
-        return value
-
-    @field_validator('fapi_mode')
-    def fapi_mode_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['disabled', 'fapi2_baseline', 'fapi2_advanced']):
-            raise ValueError("must be one of enum values ('disabled', 'fapi2_baseline', 'fapi2_advanced')")
-        return value
+    # `fapi_mode` is one of: 'disabled', 'fapi2_baseline', 'fapi2_advanced'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -196,6 +173,7 @@ class OAuthClient(BaseModel):
             "attesterIssuer": obj.get("attesterIssuer"),
             "attesterJwksUri": obj.get("attesterJwksUri"),
             "tokenExchangeEnabled": obj.get("tokenExchangeEnabled"),
+            "audienceUris": obj.get("audienceUris"),
             "authorizationDetailsTypes": obj.get("authorizationDetailsTypes")
         })
         return _obj

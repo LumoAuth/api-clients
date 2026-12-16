@@ -243,7 +243,7 @@ end
 
 ## abac_attributes_list
 
-> <AbacAttributesListResponse> abac_attributes_list(org_id)
+> <AbacAttributesListResponse> abac_attributes_list(org_id, opts)
 
 List attribute definitions
 
@@ -265,10 +265,16 @@ end
 
 api_instance = LumoAuthApiClient::AdminAbacApi.new
 org_id = 'org_id_example' # String | 
+opts = {
+  page: 56, # Integer | Page number.
+  limit: 56, # Integer | Attribute definitions per page (1 to 100).
+  type: 'user', # String | Only attributes of this type.
+  search: 'search_example' # String | Attributes whose name, slug or description contains this text (case-sensitive).
+}
 
 begin
   # List attribute definitions
-  result = api_instance.abac_attributes_list(org_id)
+  result = api_instance.abac_attributes_list(org_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminAbacApi->abac_attributes_list: #{e}"
@@ -279,12 +285,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AbacAttributesListResponse>, Integer, Hash)> abac_attributes_list_with_http_info(org_id)
+> <Array(<AbacAttributesListResponse>, Integer, Hash)> abac_attributes_list_with_http_info(org_id, opts)
 
 ```ruby
 begin
   # List attribute definitions
-  data, status_code, headers = api_instance.abac_attributes_list_with_http_info(org_id)
+  data, status_code, headers = api_instance.abac_attributes_list_with_http_info(org_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AbacAttributesListResponse>
@@ -298,6 +304,10 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Attribute definitions per page (1 to 100). | [optional][default to 25] |
+| **type** | **String** | Only attributes of this type. | [optional] |
+| **search** | **String** | Attributes whose name, slug or description contains this text (case-sensitive). | [optional] |
 
 ### Return type
 
@@ -560,7 +570,12 @@ end
 api_instance = LumoAuthApiClient::AdminAbacApi.new
 org_id = 'org_id_example' # String | 
 opts = {
-  action: 'action_example' # String | Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`.
+  action: 'action_example', # String | Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`.
+  page: 56, # Integer | Page number.
+  limit: 56, # Integer | Policies per page (1 to 100).
+  resource_type: 'resource_type_example', # String | Only policies for this resource type.
+  is_active: true, # Boolean | Only active (`true`) or inactive (`false`) policies.
+  search: 'search_example' # String | Policies whose name, slug or description contains this text (case-sensitive).
 }
 
 begin
@@ -596,6 +611,11 @@ end
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
 | **action** | **String** | Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. | [optional] |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Policies per page (1 to 100). | [optional][default to 25] |
+| **resource_type** | **String** | Only policies for this resource type. | [optional] |
+| **is_active** | **Boolean** | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. | [optional] |
+| **search** | **String** | Policies whose name, slug or description contains this text (case-sensitive). | [optional] |
 
 ### Return type
 

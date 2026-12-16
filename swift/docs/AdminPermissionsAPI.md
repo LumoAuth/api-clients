@@ -167,7 +167,7 @@ Name | Type | Description  | Notes
 
 # **adminPermissionsList**
 ```swift
-    open class func adminPermissionsList(orgId: String, completion: @escaping (_ data: AdminPermissionsListResponse?, _ error: Error?) -> Void)
+    open class func adminPermissionsList(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, resource: String? = nil, sortBy: SortBy_adminPermissionsList? = nil, sortDir: SortDir_adminPermissionsList? = nil, completion: @escaping (_ data: AdminPermissionsListResponse?, _ error: Error?) -> Void)
 ```
 
 List all available permissions for the organization
@@ -178,9 +178,15 @@ List all available permissions for the organization
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Permissions per page (1 to 100). (optional) (default to 25)
+let search = "search_example" // String | Permissions whose name or slug contains this text (case-sensitive). (optional)
+let resource = "resource_example" // String | Only permissions on this resource. (optional)
+let sortBy = "sortBy_example" // String | Sort field. (optional) (default to .name)
+let sortDir = "sortDir_example" // String | Sort direction. (optional) (default to .asc)
 
 // List all available permissions for the organization
-AdminPermissionsAPI.adminPermissionsList(orgId: orgId) { (response, error) in
+AdminPermissionsAPI.adminPermissionsList(orgId: orgId, page: page, limit: limit, search: search, resource: resource, sortBy: sortBy, sortDir: sortDir) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -197,6 +203,12 @@ AdminPermissionsAPI.adminPermissionsList(orgId: orgId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Permissions per page (1 to 100). | [optional] [default to 25]
+ **search** | **String** | Permissions whose name or slug contains this text (case-sensitive). | [optional] 
+ **resource** | **String** | Only permissions on this resource. | [optional] 
+ **sortBy** | **String** | Sort field. | [optional] [default to .name]
+ **sortDir** | **String** | Sort direction. | [optional] [default to .asc]
 
 ### Return type
 

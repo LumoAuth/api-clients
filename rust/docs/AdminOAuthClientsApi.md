@@ -211,7 +211,7 @@ Name | Type | Description  | Required | Notes
 
 ## disable_client
 
-> models::UpdateClientResponse disable_client(org_id, client_id)
+> models::EnableClientResponse disable_client(org_id, client_id)
 Disable an OAuth client
 
 ### Parameters
@@ -224,7 +224,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::UpdateClientResponse**](UpdateClientResponse.md)
+[**models::EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -240,7 +240,7 @@ Name | Type | Description  | Required | Notes
 
 ## enable_client
 
-> models::UpdateClientResponse enable_client(org_id, client_id)
+> models::EnableClientResponse enable_client(org_id, client_id)
 Enable an OAuth client
 
 A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
@@ -255,7 +255,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::UpdateClientResponse**](UpdateClientResponse.md)
+[**models::EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -388,7 +388,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_clients
 
-> models::ListClientsResponse list_clients(org_id)
+> models::ListClientsResponse list_clients(org_id, page, limit, search, is_public)
 List OAuth clients
 
 ### Parameters
@@ -397,6 +397,10 @@ List OAuth clients
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Clients per page (1 to 100). |  |[default to 25]
+**search** | Option<**String**> | Clients whose name or client ID contains this text (case-sensitive). |  |
+**is_public** | Option<**bool**> | Only public (`true`) or only confidential (`false`) clients. |  |
 
 ### Return type
 

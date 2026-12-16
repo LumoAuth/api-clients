@@ -63,7 +63,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -87,7 +87,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -128,7 +128,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -153,7 +153,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -290,7 +290,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -315,7 +315,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -365,7 +365,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -391,7 +391,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -858,7 +858,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -883,7 +883,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -1003,7 +1003,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -1029,7 +1029,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -1305,7 +1305,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -1331,7 +1331,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -1455,7 +1455,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
@@ -1482,7 +1482,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="severity"> (optional)</param>
         /// <param name="status">Result of the event. (optional)</param>
         /// <param name="ipAddress"> (optional)</param>
-        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)</param>
+        /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
         /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
         /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>

@@ -192,7 +192,6 @@ func (o *GetAgentCardResponseSkillsItem) UnmarshalJSON(data []byte) (err error) 
 	varGetAgentCardResponseSkillsItem := _GetAgentCardResponseSkillsItem{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varGetAgentCardResponseSkillsItem)
 
 	if err != nil {

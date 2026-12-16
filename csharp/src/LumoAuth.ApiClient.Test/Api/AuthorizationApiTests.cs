@@ -55,6 +55,19 @@ namespace LumoAuth.ApiClient.Test.Api
         }
 
         /// <summary>
+        /// Test AbacUserAttributes
+        /// </summary>
+        [Fact]
+        public void AbacUserAttributesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string userId = null;
+            //var response = instance.AbacUserAttributes(orgId, userId);
+            //Assert.IsType<AbacUserAttributesResponse>(response);
+        }
+
+        /// <summary>
         /// Test CheckAbac
         /// </summary>
         [Fact]

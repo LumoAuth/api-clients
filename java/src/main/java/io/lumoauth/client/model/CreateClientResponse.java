@@ -21,7 +21,9 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.lumoauth.client.model.CreateClientResponseData;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -49,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * CreateClientResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class CreateClientResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
@@ -60,6 +62,11 @@ public class CreateClientResponse {
   @SerializedName(SERIALIZED_NAME_MESSAGE)
   @javax.annotation.Nullable
   private String message;
+
+  public static final String SERIALIZED_NAME_IGNORED_FIELDS = "ignoredFields";
+  @SerializedName(SERIALIZED_NAME_IGNORED_FIELDS)
+  @javax.annotation.Nullable
+  private List<String> ignoredFields = new ArrayList<>();
 
   public CreateClientResponse() {
   }
@@ -102,6 +109,33 @@ public class CreateClientResponse {
   }
 
 
+  public CreateClientResponse ignoredFields(@javax.annotation.Nullable List<String> ignoredFields) {
+    this.ignoredFields = ignoredFields;
+    return this;
+  }
+
+  public CreateClientResponse addIgnoredFieldsItem(String ignoredFieldsItem) {
+    if (this.ignoredFields == null) {
+      this.ignoredFields = new ArrayList<>();
+    }
+    this.ignoredFields.add(ignoredFieldsItem);
+    return this;
+  }
+
+  /**
+   * Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none.
+   * @return ignoredFields
+   */
+  @javax.annotation.Nullable
+  public List<String> getIgnoredFields() {
+    return ignoredFields;
+  }
+
+  public void setIgnoredFields(@javax.annotation.Nullable List<String> ignoredFields) {
+    this.ignoredFields = ignoredFields;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -113,12 +147,13 @@ public class CreateClientResponse {
     }
     CreateClientResponse createClientResponse = (CreateClientResponse) o;
     return Objects.equals(this.data, createClientResponse.data) &&
-        Objects.equals(this.message, createClientResponse.message);
+        Objects.equals(this.message, createClientResponse.message) &&
+        Objects.equals(this.ignoredFields, createClientResponse.ignoredFields);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, message);
+    return Objects.hash(data, message, ignoredFields);
   }
 
   @Override
@@ -127,6 +162,7 @@ public class CreateClientResponse {
     sb.append("class CreateClientResponse {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append("    ignoredFields: ").append(toIndentedString(ignoredFields)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -148,7 +184,7 @@ public class CreateClientResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("data", "message"));
+    openapiFields = new HashSet<String>(Arrays.asList("data", "message", "ignoredFields"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -168,12 +204,7 @@ public class CreateClientResponse {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!CreateClientResponse.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `CreateClientResponse` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
+      // Fields that this version does not know are ignored: a newer server can send them.
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `data`
       if (jsonObj.get("data") != null && !jsonObj.get("data").isJsonNull()) {
@@ -181,6 +212,10 @@ public class CreateClientResponse {
       }
       if ((jsonObj.get("message") != null && !jsonObj.get("message").isJsonNull()) && !jsonObj.get("message").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("ignoredFields") != null && !jsonObj.get("ignoredFields").isJsonNull() && !jsonObj.get("ignoredFields").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `ignoredFields` to be an array in the JSON string but got `%s`", jsonObj.get("ignoredFields").toString()));
       }
   }
 

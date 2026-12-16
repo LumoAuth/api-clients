@@ -260,6 +260,14 @@ public class OAuthClientTest {
     }
 
     /**
+     * Test the property 'audienceUris'
+     */
+    @Test
+    public void audienceUrisTest() {
+        // TODO: test audienceUris
+    }
+
+    /**
      * Test the property 'authorizationDetailsTypes'
      */
     @Test

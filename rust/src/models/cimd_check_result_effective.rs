@@ -71,6 +71,9 @@ pub enum ApplicationType {
     Web,
     #[serde(rename = "native")]
     Native,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for ApplicationType {
@@ -85,6 +88,9 @@ pub enum TokenEndpointAuthMethod {
     None,
     #[serde(rename = "private_key_jwt")]
     PrivateKeyJwt,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for TokenEndpointAuthMethod {

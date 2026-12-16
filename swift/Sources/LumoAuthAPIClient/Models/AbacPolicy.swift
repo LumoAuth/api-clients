@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct AbacPolicy: Codable, JSONEncodable, Hashable {
 
-    public enum Effect: String, Codable, CaseIterable {
+    public enum Effect: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case allow = "allow"
         case deny = "deny"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let actionRule = StringRule(minLength: nil, maxLength: 100, pattern: nil)
     public var id: Int?

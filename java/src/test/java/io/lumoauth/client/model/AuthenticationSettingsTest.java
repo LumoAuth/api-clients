@@ -232,6 +232,14 @@ public class AuthenticationSettingsTest {
     }
 
     /**
+     * Test the property 'xaaResourceRequireScope'
+     */
+    @Test
+    public void xaaResourceRequireScopeTest() {
+        // TODO: test xaaResourceRequireScope
+    }
+
+    /**
      * Test the property 'progressiveProfiling'
      */
     @Test

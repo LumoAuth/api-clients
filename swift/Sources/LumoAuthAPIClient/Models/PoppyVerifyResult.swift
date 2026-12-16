@@ -13,7 +13,7 @@ import AnyCodable
 /** The verification result. &#x60;active&#x60; true — the request is verified; false — return &#x60;response&#x60; to the personal agent unchanged. */
 public struct PoppyVerifyResult: Codable, JSONEncodable, Hashable {
 
-    public enum ModelError: String, Codable, CaseIterable {
+    public enum ModelError: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case invalidSession = "invalid_session"
         case sessionEnded = "session_ended"
         case versionUnsupported = "version_unsupported"
@@ -21,6 +21,7 @@ public struct PoppyVerifyResult: Codable, JSONEncodable, Hashable {
         case accountRequired = "account_required"
         case insufficientScope = "insufficient_scope"
         case tooManyRequests = "too_many_requests"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var active: Bool
     /** The personal agent (the URL of its metadata document). */

@@ -1028,6 +1028,57 @@
                 ]
             }
         },
+        "/orgs/{orgId}/api/v1/abac/users/{userId}/attributes": {
+            "get": {
+                "tags": [
+                    "Authorization"
+                ],
+                "summary": "The ABAC attributes of a user",
+                "description": "The values that policies read for this user: the same shape as `my-attributes`. Needs `abac.view` (or `abac.manage`) and `users.view`. A credential needs the scope `admin:users:read` besides `abac:read`.",
+                "operationId": "abacUserAttributes",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "userId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Built-in identity attributes plus trait_<key> entries and custom attributes that the organization defined",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AbacUserAttributesResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The caller lacks abac.view or users.view, or the credential lacks admin:users:read."
+                    },
+                    "404": {
+                        "description": "No user of this organization has this id."
+                    }
+                },
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ]
+            }
+        },
         "/orgs/{orgId}/api/v1/abac/users/{userId}/attributes/{attributeSlug}": {
             "put": {
                 "tags": [
@@ -1152,6 +1203,52 @@
                 "summary": "List attribute definitions",
                 "operationId": "abacAttributesList",
                 "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Attribute definitions per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "description": "Only attributes of this type.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "user",
+                                "resource",
+                                "environment"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Attributes whose name, slug or description contains this text (case-sensitive).",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
                     {
                         "name": "orgId",
                         "in": "path",
@@ -1427,6 +1524,56 @@
                         "name": "action",
                         "in": "query",
                         "description": "Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Policies per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "resourceType",
+                        "in": "query",
+                        "description": "Only policies for this resource type.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "isActive",
+                        "in": "query",
+                        "description": "Only active (`true`) or inactive (`false`) policies.",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Policies whose name, slug or description contains this text (case-sensitive).",
                         "required": false,
                         "schema": {
                             "type": "string"
@@ -1854,7 +2001,7 @@
                         }
                     },
                     "400": {
-                        "description": "Missing required field: name, or an invalid budgetPolicy (unknown key, or a value that is not a number greater than zero)."
+                        "description": "Missing required field: name; an invalid budgetPolicy (unknown key, or a value that is not a number greater than zero); or an ownerId that is not an active account of the organization, or one that holds permissions the caller does not hold."
                     },
                     "401": {
                         "description": "Authentication required."
@@ -2017,6 +2164,9 @@
                     },
                     "404": {
                         "description": "Organization or agent not found."
+                    },
+                    "409": {
+                        "description": "The agent belongs to a registered agent platform. Revoke it instead; remove the agent platform to remove its agents."
                     }
                 }
             },
@@ -2799,7 +2949,7 @@
                     {
                         "name": "search",
                         "in": "query",
-                        "description": "Text in the message, error message, event type, actor id or name, target name, client id or trace ID.",
+                        "description": "Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.",
                         "required": false,
                         "schema": {
                             "type": "string"
@@ -3184,7 +3334,7 @@
                     {
                         "name": "search",
                         "in": "query",
-                        "description": "Text in the message, error message, event type, actor id or name, target name, client id or trace ID.",
+                        "description": "Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.",
                         "required": false,
                         "schema": {
                             "type": "string"
@@ -3661,6 +3811,47 @@
                 "operationId": "listClients",
                 "parameters": [
                     {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Clients per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Clients whose name or client ID contains this text (case-sensitive).",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "isPublic",
+                        "in": "query",
+                        "description": "Only public (`true`) or only confidential (`false`) clients.",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
                         "name": "orgId",
                         "in": "path",
                         "required": true,
@@ -3951,7 +4142,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/UpdateClientResponse"
+                                    "$ref": "#/components/schemas/EnableClientResponse"
                                 }
                             }
                         }
@@ -3996,7 +4187,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/UpdateClientResponse"
+                                    "$ref": "#/components/schemas/EnableClientResponse"
                                 }
                             }
                         }
@@ -4148,6 +4339,530 @@
                     },
                     "404": {
                         "description": "OAuth client not found"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}": {
+            "get": {
+                "tags": [
+                    "Admin: Cross App Access"
+                ],
+                "summary": "Get the Cross App Access flags of an OAuth client",
+                "operationId": "adminCrossAppAccessClientGet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "clientId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The flags",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminCrossAppAccessClientGetResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "OAuth client not found"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Admin: Cross App Access"
+                ],
+                "summary": "Set the Cross App Access flags of an OAuth client (only the fields that are sent change)",
+                "operationId": "adminCrossAppAccessClientUpdate",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "clientId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrossAppAccessClientWrite"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Updated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminCrossAppAccessClientUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A field is invalid, or a public client should redeem assertions."
+                    },
+                    "403": {
+                        "description": "The client holds a privilege that the caller may not hand out."
+                    },
+                    "404": {
+                        "description": "OAuth client not found"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/cross-app-access/policies": {
+            "get": {
+                "tags": [
+                    "Admin: Cross App Access"
+                ],
+                "summary": "List the Cross App Access grant policies",
+                "description": "Which application may obtain identity assertions for which authorization server, newest first.",
+                "operationId": "adminCrossAppAccessPoliciesList",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Grant policies",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminCrossAppAccessPoliciesListResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Admin: Cross App Access"
+                ],
+                "summary": "Create a Cross App Access grant policy",
+                "operationId": "adminCrossAppAccessPoliciesCreate",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrossAppAccessPolicyWrite"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminCrossAppAccessPoliciesCreateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A field is missing, unknown or invalid (details names each one), or the application already has a policy for this target."
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}": {
+            "get": {
+                "tags": [
+                    "Admin: Cross App Access"
+                ],
+                "summary": "Get a Cross App Access grant policy",
+                "operationId": "adminCrossAppAccessPoliciesGet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "policyId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The policy",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminCrossAppAccessPoliciesGetResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Grant policy not found"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Admin: Cross App Access"
+                ],
+                "summary": "Delete a Cross App Access grant policy",
+                "operationId": "adminCrossAppAccessPoliciesDelete",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "policyId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Deleted",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Grant policy not found"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Admin: Cross App Access"
+                ],
+                "summary": "Update a Cross App Access grant policy (only the fields that are sent change)",
+                "operationId": "adminCrossAppAccessPoliciesUpdate",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "policyId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrossAppAccessPolicyWrite"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Updated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminCrossAppAccessPoliciesCreateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A field is unknown or invalid (details names each one)."
+                    },
+                    "404": {
+                        "description": "Grant policy not found"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers": {
+            "get": {
+                "tags": [
+                    "Admin: Cross App Access"
+                ],
+                "summary": "List the trusted issuers of Cross App Access",
+                "description": "The external identity providers whose identity assertions the organization accepts, newest first.",
+                "operationId": "adminCrossAppAccessIssuersList",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Trusted issuers",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminCrossAppAccessIssuersListResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Admin: Cross App Access"
+                ],
+                "summary": "Register a trusted issuer of Cross App Access",
+                "operationId": "adminCrossAppAccessIssuersCreate",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrossAppAccessIssuerWrite"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registered",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminCrossAppAccessIssuersCreateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A field is missing, unknown or invalid (details names each one), or the issuer is already registered."
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}": {
+            "get": {
+                "tags": [
+                    "Admin: Cross App Access"
+                ],
+                "summary": "Get a trusted issuer of Cross App Access",
+                "operationId": "adminCrossAppAccessIssuersGet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "issuerId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The trusted issuer",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminCrossAppAccessIssuersGetResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Trusted issuer not found"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Admin: Cross App Access"
+                ],
+                "summary": "Remove a trusted issuer of Cross App Access",
+                "operationId": "adminCrossAppAccessIssuersDelete",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "issuerId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Removed",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Trusted issuer not found"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Admin: Cross App Access"
+                ],
+                "summary": "Update a trusted issuer of Cross App Access (only the fields that are sent change)",
+                "operationId": "adminCrossAppAccessIssuersUpdate",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "issuerId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrossAppAccessIssuerWrite"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Updated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminCrossAppAccessIssuersCreateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A field is unknown or invalid (details names each one)."
+                    },
+                    "404": {
+                        "description": "Trusted issuer not found"
                     }
                 }
             }
@@ -4458,6 +5173,67 @@
                 "operationId": "adminGroupsList",
                 "parameters": [
                     {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Groups per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Groups whose name or slug contains this text (case-sensitive).",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "Sort field.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "name",
+                            "enum": [
+                                "name",
+                                "slug",
+                                "createdAt"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "sortDir",
+                        "in": "query",
+                        "description": "Sort direction.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "ASC",
+                            "enum": [
+                                "ASC",
+                                "DESC"
+                            ]
+                        }
+                    },
+                    {
                         "name": "orgId",
                         "in": "path",
                         "required": true,
@@ -4698,6 +5474,29 @@
                 "summary": "Get group members",
                 "operationId": "adminGroupsGetMembers",
                 "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Members per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
                     {
                         "name": "orgId",
                         "in": "path",
@@ -5379,6 +6178,38 @@
                 "operationId": "adminMcpServersList",
                 "parameters": [
                     {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "MCP servers per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "MCP servers whose name, server ID or resource URI contains this text (case-sensitive).",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
                         "name": "orgId",
                         "in": "path",
                         "required": true,
@@ -5810,6 +6641,164 @@
                 }
             }
         },
+        "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users": {
+            "get": {
+                "tags": [
+                    "Admin: Mcp"
+                ],
+                "summary": "List the people allowed to call tools of an MCP server",
+                "description": "One entry per user with a grant of their own. People who are allowed through a group relation are not listed.",
+                "operationId": "adminMcpServersUserGrantsList",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "serverId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "One entry per user that holds a grant on the server.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminMcpServersUserGrantsListResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "MCP server not found"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}": {
+            "put": {
+                "tags": [
+                    "Admin: Mcp"
+                ],
+                "summary": "Set the tools of an MCP server that a user may call",
+                "description": "Needs `agents.edit` and `zanzibar.create`; taking a grant away with it also needs `zanzibar.delete`.",
+                "operationId": "adminMcpServersUserGrantsSet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "serverId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "userId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminMcpServersGrantsSetRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The user's grants on the server after the change.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminMcpServersUserGrantsSetResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names"
+                    },
+                    "403": {
+                        "description": "plan: granting needs the Fine-grained authorization feature"
+                    },
+                    "404": {
+                        "description": "MCP server or user not found"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Admin: Mcp"
+                ],
+                "summary": "Remove every grant of a user on an MCP server",
+                "operationId": "adminMcpServersUserGrantsRemove",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "serverId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "userId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The user holds no grant of their own on the server. The same shape as after PUT.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminMcpServersUserGrantsRemoveResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "MCP server or user not found"
+                    }
+                }
+            }
+        },
         "/orgs/{orgId}/api/v1/admin/users/{userId}/authenticators": {
             "get": {
                 "tags": [
@@ -6078,6 +7067,47 @@
                 "summary": "List organizations",
                 "operationId": "adminOrganizationsList",
                 "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Organizations per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Organizations whose name or slug contains this text.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "isActive",
+                        "in": "query",
+                        "description": "Only active (`true`) or inactive (`false`) organizations.",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
                     {
                         "name": "orgId",
                         "in": "path",
@@ -6351,6 +7381,51 @@
                 "summary": "List organization members",
                 "operationId": "adminOrgMembersList",
                 "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Members per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Members whose email address or name contains this text.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "Only members with this status.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "active",
+                                "suspended"
+                            ]
+                        }
+                    },
                     {
                         "name": "orgId",
                         "in": "path",
@@ -7107,6 +8182,78 @@
                 "operationId": "adminPermissionsList",
                 "parameters": [
                     {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Permissions per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Permissions whose name or slug contains this text (case-sensitive).",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "resource",
+                        "in": "query",
+                        "description": "Only permissions on this resource.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "Sort field.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "name",
+                            "enum": [
+                                "name",
+                                "slug",
+                                "resource",
+                                "action",
+                                "createdAt"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "sortDir",
+                        "in": "query",
+                        "description": "Sort direction.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "ASC",
+                            "enum": [
+                                "ASC",
+                                "DESC"
+                            ]
+                        }
+                    },
+                    {
                         "name": "orgId",
                         "in": "path",
                         "required": true,
@@ -7556,6 +8703,9 @@
                     },
                     "422": {
                         "description": "validation_error: the domain is not one of the organization's Company domains."
+                    },
+                    "429": {
+                        "description": "rate_limit_exceeded, with Retry-After: at most 20 checks a minute for one organization."
                     }
                 }
             }
@@ -7730,6 +8880,76 @@
                 "summary": "List all roles in the organization",
                 "operationId": "adminRolesList",
                 "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Roles per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Roles whose name or slug contains this text (case-sensitive).",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "isSystem",
+                        "in": "query",
+                        "description": "Only system roles (`true`) or only roles of the organization (`false`).",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "Sort field.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "name",
+                            "enum": [
+                                "name",
+                                "slug",
+                                "createdAt"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "sortDir",
+                        "in": "query",
+                        "description": "Sort direction.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "ASC",
+                            "enum": [
+                                "ASC",
+                                "DESC"
+                            ]
+                        }
+                    },
                     {
                         "name": "orgId",
                         "in": "path",
@@ -8174,6 +9394,29 @@
                 "operationId": "adminRolesGetUsers",
                 "parameters": [
                     {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Users per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
                         "name": "orgId",
                         "in": "path",
                         "required": true,
@@ -8432,6 +9675,38 @@
                 "operationId": "adminSessionsList",
                 "parameters": [
                     {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Sessions per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Only sessions of this user (ID or email address).",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
                         "name": "orgId",
                         "in": "path",
                         "required": true,
@@ -8595,6 +9870,56 @@
                 "description": "Paginated OPAQUE access tokens issued by the organization's clients: the ones that LumoAuth stores. JWT access tokens (the default format of a new application) are not stored and never appear here, and neither do refresh tokens. To end a user's or a client's tokens of every kind, use POST /users/{userId}/tokens/revoke or POST /clients/{clientId}/tokens/revoke; a single token is revoked with the OAuth revocation endpoint (RFC 7009). Filters: `revoked` (bool), `clientId`, `userId`.",
                 "operationId": "adminTokensList",
                 "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Tokens per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "revoked",
+                        "in": "query",
+                        "description": "Only revoked (`true`) or not revoked (`false`) tokens.",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "clientId",
+                        "in": "query",
+                        "description": "Only tokens issued to the client with this client ID.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "userId",
+                        "in": "query",
+                        "description": "Only tokens of the user with this ID.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
                     {
                         "name": "orgId",
                         "in": "path",
@@ -10194,6 +11519,74 @@
                 "operationId": "adminSocialProvidersList",
                 "parameters": [
                     {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Providers per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "enabled",
+                        "in": "query",
+                        "description": "Only enabled (`true`) or disabled (`false`) providers.",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "provider",
+                        "in": "query",
+                        "description": "Only the provider with this key, for example `google`.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "Sort field.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "provider",
+                                "createdAt"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "sortDir",
+                        "in": "query",
+                        "description": "Sort direction. Used only together with sortBy.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "ASC",
+                            "enum": [
+                                "ASC",
+                                "DESC"
+                            ]
+                        }
+                    },
+                    {
                         "name": "orgId",
                         "in": "path",
                         "required": true,
@@ -10794,6 +12187,1192 @@
                     },
                     "409": {
                         "description": "Stream is not enabled"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/devices": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List Lumo Tether devices",
+                "description": "The computers that are enrolled in Lumo Tether, newest enrollment first.",
+                "operationId": "adminTetherDevicesList",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "default": "all",
+                            "enum": [
+                                "all",
+                                "active",
+                                "pending",
+                                "revoked"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Part of a host name, device ID, serial number, or of the name, email address or OS account of a person on the device.",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 100
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A page of devices",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherDevicesListResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "validation_error: unknown status"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Get a Lumo Tether device",
+                "description": "One computer: its state, the people on it, and the coding tools that are used there.",
+                "operationId": "adminTetherDevicesGet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "tdv_[0-9a-f]{32}"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The device",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such device"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve": {
+            "post": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Approve a Lumo Tether device",
+                "description": "Accepts a device that waits for approval. It sends its records at its next sync.",
+                "operationId": "adminTetherDevicesApprove",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "tdv_[0-9a-f]{32}"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The device",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such device"
+                    },
+                    "409": {
+                        "description": "conflict: the device does not wait for approval, or every seat is in use"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke": {
+            "post": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Revoke a Lumo Tether device",
+                "description": "Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.",
+                "operationId": "adminTetherDevicesRevoke",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "deviceId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "tdv_[0-9a-f]{32}"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The device",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such device"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List Lumo Tether enrollment tokens",
+                "description": "The enrollment tokens, newest first. The token itself is never returned here, only its first characters.",
+                "operationId": "adminTetherTokensList",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A page of tokens",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherDevicesListResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Create a Lumo Tether enrollment token",
+                "description": "A computer enrolls with the token without anyone signing in. The answer holds the token; it cannot be read again.",
+                "operationId": "adminTetherTokensCreate",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminTetherTokensCreateRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "The token. `token` is returned only here.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "validation_error"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke": {
+            "post": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Revoke a Lumo Tether enrollment token",
+                "description": "No more computers can enroll with the token. Computers that it enrolled stay enrolled.",
+                "operationId": "adminTetherTokensRevoke",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The token, without its value",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such token"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/policy": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Get the Lumo Tether collection policy",
+                "description": "What Lumo Tether records on developers' computers. The rules have their own endpoint; both share one version number.",
+                "operationId": "adminTetherPolicyGet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The policy",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Update the Lumo Tether collection policy",
+                "description": "Send the settings that change; a setting that is not sent keeps its value. Devices apply the new version at their next sync. Tell your developers before you record what they type: in some countries the law or a works council requires it.",
+                "operationId": "adminTetherPolicyUpdate",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminTetherPolicyUpdateRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The stored policy",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "conflict: the stored version is another one; `details.version` names it"
+                    },
+                    "422": {
+                        "description": "validation_error: the message names the setting"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/rules": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Get the Lumo Tether rules",
+                "description": "The rules that devices apply before a coding agent runs a tool, in order: the first enabled rule that matches decides.",
+                "operationId": "adminTetherRulesGet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The rules",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Replace the Lumo Tether rules",
+                "description": "Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.",
+                "operationId": "adminTetherRulesReplace",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminTetherRulesReplaceRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The stored rules",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "conflict: the stored version is another one; `details.version` names it"
+                    },
+                    "422": {
+                        "description": "validation_error: the message names the rule and the setting"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/settings": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Get the Lumo Tether settings",
+                "description": "Whether a new device waits for approval, and how long records are kept.",
+                "operationId": "adminTetherSettingsGet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The settings",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherSettingsGetResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Update the Lumo Tether settings",
+                "description": "A setting that is not sent keeps its value. A shorter retention period deletes older records the next night; they cannot be restored. Switching approval off does not approve the devices that already wait.",
+                "operationId": "adminTetherSettingsUpdate",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminTetherSettingsUpdateRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The stored settings",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "validation_error"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/sessions": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List coding agent sessions",
+                "description": "The sessions of coding agents, latest activity first. Times are UTC. Records older than the organization's retention period are never returned.",
+                "operationId": "adminTetherSessionsList",
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "query",
+                        "description": "Part of a name, an email address or an OS account.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "computer",
+                        "in": "query",
+                        "description": "Part of a host name, or a device ID.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "repo",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "example": "github.com/acme/app"
+                        }
+                    },
+                    {
+                        "name": "tool",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "claude-code",
+                                "codex",
+                                "copilot",
+                                "cursor",
+                                "windsurf",
+                                "devin",
+                                "kiro"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "description": "First day.",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "description": "Last day, included.",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A page of sessions",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherDevicesListResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "validation_error: an unknown filter value or an unreadable date"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "Get a coding agent session",
+                "operationId": "adminTetherSessionsGet",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,17}"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The session",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminPoppyUpdateResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such session, or it is older than the retention period"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List the events of a session",
+                "description": "What happened in a session, oldest first, 100 events at a time, without content. `has_content` says that content was recorded.",
+                "operationId": "adminTetherSessionsEvents",
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "description": "`next_cursor` of the previous answer.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,17}"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Events",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherSessionsEventsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such session"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List the events of a session with their content",
+                "description": "Like the events of a session, with the recorded prompts, commands, inputs and outputs. Needs the permission `tether.view-content` and the scope `admin:tether-content:read`. Each request is written to the audit log.",
+                "operationId": "adminTetherSessionsEventsContent",
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "description": "`next_cursor` of the previous answer.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "[1-9]\\d{0,17}"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Events",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherSessionsEventsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No such session"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/events": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List coding agent events",
+                "description": "Prompts, commands, file changes and tool calls of every device, newest first, without content. Without `from`, the last 30 days. Times are UTC. Records older than the organization's retention period are never returned.",
+                "operationId": "adminTetherEventsList",
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "computer",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "repo",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "tool",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "claude-code",
+                                "codex",
+                                "copilot",
+                                "cursor",
+                                "windsurf",
+                                "devin",
+                                "kiro"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "session.start",
+                                "session.end",
+                                "prompt.submit",
+                                "tool.pre",
+                                "tool.post",
+                                "subagent.stop",
+                                "turn.stop",
+                                "notice",
+                                "model.usage"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "category",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "sessions",
+                                "prompts",
+                                "shell",
+                                "shell_output",
+                                "file_reads",
+                                "file_edits",
+                                "mcp",
+                                "web",
+                                "skills",
+                                "subagents",
+                                "model",
+                                "other"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "risk",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "read",
+                                "write",
+                                "execute",
+                                "external",
+                                "destructive",
+                                "admin"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "outcome",
+                        "in": "query",
+                        "description": "`blocked`: a rule stopped the action.",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "succeeded",
+                                "failed",
+                                "denied",
+                                "blocked"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "description": "`next_cursor` of the previous answer.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Events",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherSessionsEventsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "validation_error: an unknown filter value, an unreadable date or cursor"
+                    }
+                }
+            }
+        },
+        "/orgs/{orgId}/api/v1/admin/tether/events-with-content": {
+            "get": {
+                "tags": [
+                    "Admin: Lumo Tether"
+                ],
+                "summary": "List coding agent events with their content",
+                "description": "Like the list of events, with the recorded prompts, commands, inputs and outputs, and with the same filters. Needs the permission `tether.view-content` and the scope `admin:tether-content:read`. Each request is written to the audit log.",
+                "operationId": "adminTetherEventsListContent",
+                "parameters": [
+                    {
+                        "name": "person",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "computer",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "repo",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "tool",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "claude-code",
+                                "codex",
+                                "copilot",
+                                "cursor",
+                                "windsurf",
+                                "devin",
+                                "kiro"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "session.start",
+                                "session.end",
+                                "prompt.submit",
+                                "tool.pre",
+                                "tool.post",
+                                "subagent.stop",
+                                "turn.stop",
+                                "notice",
+                                "model.usage"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "category",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "sessions",
+                                "prompts",
+                                "shell",
+                                "shell_output",
+                                "file_reads",
+                                "file_edits",
+                                "mcp",
+                                "web",
+                                "skills",
+                                "subagents",
+                                "model",
+                                "other"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "risk",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "read",
+                                "write",
+                                "execute",
+                                "external",
+                                "destructive",
+                                "admin"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "outcome",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "succeeded",
+                                "failed",
+                                "denied",
+                                "blocked"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Events",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminTetherSessionsEventsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "validation_error"
                     }
                 }
             }
@@ -12084,6 +14663,74 @@
                 "operationId": "adminWebhooksList",
                 "parameters": [
                     {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number.",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Webhooks per page (1 to 100).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "isActive",
+                        "in": "query",
+                        "description": "Only active (`true`) or inactive (`false`) webhooks.",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "event",
+                        "in": "query",
+                        "description": "Only webhooks that receive this event type.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "Sort field.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "createdAt",
+                                "isActive"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "sortDir",
+                        "in": "query",
+                        "description": "Sort direction. Used only together with sortBy.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "default": "DESC",
+                            "enum": [
+                                "ASC",
+                                "DESC"
+                            ]
+                        }
+                    },
+                    {
                         "name": "orgId",
                         "in": "path",
                         "required": true,
@@ -12110,7 +14757,7 @@
                     "Admin: Webhooks"
                 ],
                 "summary": "Create a webhook",
-                "description": "Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.",
+                "description": "Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.",
                 "operationId": "adminWebhooksCreate",
                 "parameters": [
                     {
@@ -12133,6 +14780,9 @@
                     }
                 },
                 "responses": {
+                    "409": {
+                        "description": "`webhook_limit_reached`: the organization already has 50 webhooks"
+                    },
                     "201": {
                         "description": "Webhook created; the secret is shown once",
                         "content": {
@@ -12491,6 +15141,9 @@
                     "404": {
                         "description": "Webhook not found"
                     },
+                    "429": {
+                        "description": "More than 6 test deliveries of the organization in a minute; `Retry-After` says when to try again"
+                    },
                     "502": {
                         "description": "Failed to deliver test webhook"
                     }
@@ -12550,6 +15203,33 @@
                 "description": "Most recent delivery attempts for the webhook (single page, newest first). Optional `status` filter (pending|success|failed|dead_lettered) and `limit` (1-200, default 50).",
                 "operationId": "adminWebhooksDeliveriesList",
                 "parameters": [
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Deliveries to return (1 to 200).",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 50,
+                            "maximum": 200,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "Only deliveries with this status.",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "pending",
+                                "success",
+                                "failed",
+                                "dead_lettered"
+                            ]
+                        }
+                    },
                     {
                         "name": "orgId",
                         "in": "path",
@@ -12698,7 +15378,7 @@
                     "Admin: Webhooks"
                 ],
                 "summary": "Start a webhook tunnel",
-                "description": "Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.",
+                "description": "Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.",
                 "operationId": "adminWebhooksTunnelStart",
                 "parameters": [
                     {
@@ -12711,6 +15391,9 @@
                     }
                 ],
                 "responses": {
+                    "409": {
+                        "description": "`tunnel_limit_reached`: the organization already has 5 open tunnels"
+                    },
                     "200": {
                         "description": "Tunnel started",
                         "content": {
@@ -12777,7 +15460,7 @@
                     "Admin: Webhooks"
                 ],
                 "summary": "Stream tunnel deliveries (SSE)",
-                "description": "Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.",
+                "description": "Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.",
                 "operationId": "adminWebhooksTunnelStream",
                 "parameters": [
                     {
@@ -12800,7 +15483,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Server-Sent Events stream. Opens with the comment line `: connected`, then emits one `event: webhook` message per delivery, in order, whose `data:` line is a JSON object `{delivery_id, event_name, payload, received_at, body, headers}`. `payload` is the event data and `received_at` is RFC 3339. `body` is the signed request body as a string (the envelope `{event, timestamp, tenant, data}`, exactly the bytes that the signature covers: send it unchanged) and `headers` the request headers of a real delivery (`X-LumoAuth-Signature`, `X-LumoAuth-Timestamp`, `X-LumoAuth-Delivery`, `X-LumoAuth-Event`, `Content-Type`, `User-Agent`); both are null for a delivery without a stored request. A `: heartbeat` comment is sent roughly every 15 seconds while idle.",
+                        "description": "Server-Sent Events stream. Opens with the comment line `: connected`, then emits one `event: webhook` message per delivery, in order, whose `data:` line is a JSON object `{delivery_id, event_name, payload, received_at, body, headers}`. `payload` is the event data and `received_at` is RFC 3339. `body` is the signed request body as a string (the envelope `{event, timestamp, tenant, data}`, exactly the bytes that the signature covers: send it unchanged) and `headers` the request headers of a real delivery (`X-LumoAuth-Signature`, `X-LumoAuth-Timestamp`, `X-LumoAuth-Delivery`, `X-LumoAuth-Event`, `Content-Type`, `User-Agent`); both are null for a delivery without a stored request. A `: heartbeat` comment is sent every few seconds while idle. A delivery can arrive twice when a stream breaks off: compare `delivery_id`.",
                         "content": {
                             "text/event-stream": {
                                 "schema": {
@@ -12815,6 +15498,9 @@
                     },
                     "404": {
                         "description": "Webhook not found"
+                    },
+                    "429": {
+                        "description": "Too many open event streams for this credential, this organization or the service; `Retry-After` says when to try again"
                     }
                 }
             }
@@ -14061,7 +16747,7 @@
                         "description": "Invalid or missing agent token."
                     },
                     "403": {
-                        "description": "Request belongs to a different agent, is not yet approved, is no longer redeemable (expired window, ended task, inactive agent/organization), or a JIT token was used."
+                        "description": "`access_denied`: the request was denied (with `status` `denied` and the reviewer's `agent_message`), belongs to another agent, or the token acts for another user. `authorization_pending`: the request still waits; the only code to poll on. `request_not_redeemable`: final (expired, already exchanged, task ended, agent or organization inactive; see `status`). `jit_principal_not_allowed`: a JIT token was used."
                     },
                     "404": {
                         "description": "Organization or request not found."
@@ -16325,7 +19011,7 @@
                     "OAuth"
                 ],
                 "summary": "OAuth 2.1 token endpoint",
-                "description": "Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.",
+                "description": "Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. An agent that started a CIBA request with its own credential sends that credential as the bearer token when it collects the answer, with no client authentication. Accepts application/x-www-form-urlencoded or JSON bodies.",
                 "operationId": "token",
                 "parameters": [
                     {
@@ -16627,7 +19313,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "OpenID Provider metadata. Conditional members: client_id_metadata_document_supported (CIMD on, the default), authorization_grant_profiles_supported and the jwt-bearer grant (Cross App Access resource role), op_policy_uri / op_tos_uri (the Privacy policy URL and Terms of service URL of the login page settings, when set).",
+                        "description": "OpenID Provider metadata. Conditional members: client_id_metadata_document_supported (CIMD on, the default), authorization_grant_profiles_supported and the jwt-bearer grant (Cross App Access resource role, Workload Authorization Grant), op_policy_uri / op_tos_uri (the Privacy policy URL and Terms of service URL of the login page settings, when set).",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -16663,7 +19349,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Authorization server metadata. Conditional members: client_id_metadata_document_supported (CIMD on, the default), authorization_grant_profiles_supported and the jwt-bearer grant (Cross App Access resource role), op_policy_uri / op_tos_uri (the Privacy policy URL and Terms of service URL of the login page settings, when set).",
+                        "description": "Authorization server metadata. Conditional members: client_id_metadata_document_supported (CIMD on, the default), authorization_grant_profiles_supported and the jwt-bearer grant (Cross App Access resource role, Workload Authorization Grant), op_policy_uri / op_tos_uri (the Privacy policy URL and Terms of service URL of the login page settings, when set).",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -18583,9 +21269,15 @@
                         ]
                     },
                     "xaa_idp_enabled": {
+                        "description": "Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains).",
                         "type": "boolean"
                     },
                     "xaa_resource_enabled": {
+                        "description": "Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains).",
+                        "type": "boolean"
+                    },
+                    "xaa_resource_require_scope": {
+                        "description": "Refuse an identity assertion that has no scope claim.",
                         "type": "boolean"
                     },
                     "progressive_profiling": {
@@ -19695,6 +22387,13 @@
                         "description": "Detailed responses only. Whether the client may use token exchange (RFC 8693).",
                         "type": "boolean"
                     },
+                    "audienceUris": {
+                        "description": "Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] = any.",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
                     "authorizationDetailsTypes": {
                         "description": "Detailed responses only. The organization's authorization details types that the client may request (RFC 9396 authorization_details_types).",
                         "type": "array",
@@ -19851,7 +22550,7 @@
                         ]
                     },
                     "grantTypes": {
-                        "description": "At least one grant type.",
+                        "description": "At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled.",
                         "type": "array",
                         "items": {
                             "type": "string"
@@ -19869,7 +22568,7 @@
                         "type": "boolean"
                     },
                     "cibaEnabled": {
-                        "description": "Needs a confidential client and the ciba plan feature.",
+                        "description": "Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it.",
                         "type": "boolean"
                     },
                     "allowedOrigins": {
@@ -19969,6 +22668,19 @@
                         "description": "Allow token exchange (RFC 8693) for this client.",
                         "type": "boolean"
                     },
+                    "audienceUris": {
+                        "description": "Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] = any.",
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "maxLength": 2048
+                        },
+                        "example": [
+                            "https://api.example.com/"
+                        ],
+                        "nullable": true,
+                        "maxItems": 20
+                    },
                     "authorizationDetailsTypes": {
                         "description": "The organization's authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] = none.",
                         "type": "array",
@@ -19979,6 +22691,215 @@
                             "payment_initiation"
                         ],
                         "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "CrossAppAccessClient": {
+                "description": "The Cross App Access flags of an OAuth client.",
+                "required": [
+                    "id",
+                    "clientId",
+                    "name",
+                    "crossAppAccessEnabled",
+                    "idJagRedemptionEnabled"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "clientId": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "crossAppAccessEnabled": {
+                        "description": "The client may obtain identity assertions (it also needs a grant policy).",
+                        "type": "boolean"
+                    },
+                    "idJagRedemptionEnabled": {
+                        "description": "The client may redeem identity assertions of trusted issuers.",
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "CrossAppAccessClientWrite": {
+                "properties": {
+                    "crossAppAccessEnabled": {
+                        "type": "boolean"
+                    },
+                    "idJagRedemptionEnabled": {
+                        "description": "Confidential clients only.",
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "CrossAppAccessPolicy": {
+                "description": "Lets one client obtain identity assertions for one authorization server.",
+                "required": [
+                    "id",
+                    "clientId",
+                    "targetAudience",
+                    "targetClientId",
+                    "allowedScopes",
+                    "active",
+                    "createdAt"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "clientId": {
+                        "description": "client_id of the requesting client in this organization.",
+                        "type": "string"
+                    },
+                    "targetAudience": {
+                        "description": "Issuer URL of the target authorization server.",
+                        "type": "string",
+                        "example": "https://auth.partner.example"
+                    },
+                    "targetClientId": {
+                        "description": "The client ID that this client has at the target; the client_id of the assertions.",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "allowedScopes": {
+                        "description": "The most that an assertion may carry; [] = no scopes.",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "active": {
+                        "type": "boolean"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "CrossAppAccessPolicyWrite": {
+                "description": "Fields of POST /admin/cross-app-access/policies (clientId and targetAudience are required there) and PATCH /admin/cross-app-access/policies/{policyId} (only the fields that are sent change). An unknown field is refused.",
+                "properties": {
+                    "clientId": {
+                        "description": "client_id of one of the organization's clients.",
+                        "type": "string"
+                    },
+                    "targetAudience": {
+                        "description": "https issuer URL. One policy per client and target.",
+                        "type": "string",
+                        "example": "https://auth.partner.example",
+                        "maxLength": 500
+                    },
+                    "targetClientId": {
+                        "description": "Required for an active policy, except for a client that is identified by a client ID metadata document.",
+                        "type": "string",
+                        "nullable": true,
+                        "maxLength": 255
+                    },
+                    "allowedScopes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "example": [
+                            "calendar.read"
+                        ]
+                    },
+                    "active": {
+                        "type": "boolean",
+                        "default": true
+                    }
+                },
+                "type": "object"
+            },
+            "CrossAppAccessIssuer": {
+                "description": "An external identity provider whose identity assertions the organization accepts.",
+                "required": [
+                    "id",
+                    "issuer",
+                    "jwksUri",
+                    "allowedClientId",
+                    "allowedRedeemingClientIds",
+                    "subjectMappingStrategy",
+                    "enabled",
+                    "createdAt"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "issuer": {
+                        "type": "string",
+                        "example": "https://idp.partner.example"
+                    },
+                    "jwksUri": {
+                        "description": "null = found through the issuer's metadata.",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "allowedClientId": {
+                        "description": "Only assertions that name this client_id are accepted.",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "allowedRedeemingClientIds": {
+                        "description": "The clients that may redeem; [] = every client with redemption on.",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "subjectMappingStrategy": {
+                        "description": "How the person of an assertion is found: email = by verified email address.",
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "enabled": {
+                        "type": "boolean"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "CrossAppAccessIssuerWrite": {
+                "description": "Fields of POST /admin/cross-app-access/trusted-issuers (issuer is required there) and PATCH /admin/cross-app-access/trusted-issuers/{issuerId} (only the fields that are sent change). An unknown field is refused.",
+                "properties": {
+                    "issuer": {
+                        "description": "https issuer URL, as in the iss claim. Unique in the organization.",
+                        "type": "string",
+                        "example": "https://idp.partner.example",
+                        "maxLength": 500
+                    },
+                    "jwksUri": {
+                        "description": "https address of the provider's public keys, publicly reachable.",
+                        "type": "string",
+                        "nullable": true,
+                        "maxLength": 500
+                    },
+                    "allowedClientId": {
+                        "description": "client_id of a confidential client of the organization.",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "allowedRedeemingClientIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "nullable": true
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "default": true
                     }
                 },
                 "type": "object"
@@ -20757,6 +23678,9 @@
                 "type": "object"
             },
             "SsfStream": {
+                "required": [
+                    "stream_id"
+                ],
                 "properties": {
                     "stream_id": {
                         "type": "string"
@@ -21471,6 +24395,11 @@
                     "resourceId": {
                         "type": "string"
                     },
+                    "userId": {
+                        "description": "Ask about this user instead of the caller. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.",
+                        "type": "string",
+                        "format": "uuid"
+                    },
                     "environment": {
                         "description": "Values of defined environment attributes.",
                         "type": "object",
@@ -21537,6 +24466,11 @@
                             "type": "object",
                             "additionalProperties": true
                         }
+                    },
+                    "userId": {
+                        "description": "Ask about this user instead of the caller, for every check. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.",
+                        "type": "string",
+                        "format": "uuid"
                     },
                     "environment": {
                         "type": "object",
@@ -21733,6 +24667,19 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/AbacResourceAttribute"
+                    }
+                },
+                "type": "object"
+            },
+            "AbacUserAttributesResponse": {
+                "properties": {
+                    "user_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "attributes": {
+                        "type": "object",
+                        "additionalProperties": true
                     }
                 },
                 "type": "object"
@@ -22108,6 +25055,10 @@
                     "canActOnBehalfOfUsers": {
                         "description": "Whether the agent may act for users of the organization: approval prompts on their phones, Token Vault connections, the on-behalf-of token exchange and JIT requests for a user. Needs the delegation feature of the plan. Default false.",
                         "type": "boolean"
+                    },
+                    "ownerId": {
+                        "description": "The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key.",
+                        "type": "string"
                     }
                 },
                 "type": "object"
@@ -22835,6 +25786,13 @@
                     },
                     "message": {
                         "type": "string"
+                    },
+                    "ignoredFields": {
+                        "description": "Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none.",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
                     }
                 },
                 "type": "object"
@@ -22854,6 +25812,24 @@
                     },
                     "message": {
                         "type": "string"
+                    },
+                    "ignoredFields": {
+                        "description": "Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none.",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "EnableClientResponse": {
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/OAuthClient"
                     }
                 },
                 "type": "object"
@@ -22930,6 +25906,97 @@
                     },
                     "message": {
                         "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminCrossAppAccessClientGetResponse": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/CrossAppAccessClient"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminCrossAppAccessClientUpdateResponse": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/CrossAppAccessClient"
+                    },
+                    "message": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminCrossAppAccessPoliciesListResponse": {
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CrossAppAccessPolicy"
+                        }
+                    },
+                    "meta": {
+                        "$ref": "#/components/schemas/ListAuthorizationDetailsTypesResponseMeta"
+                    },
+                    "pagination": {
+                        "$ref": "#/components/schemas/PaginationMeta"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminCrossAppAccessPoliciesCreateResponse": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/CrossAppAccessPolicy"
+                    },
+                    "message": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminCrossAppAccessPoliciesGetResponse": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/CrossAppAccessPolicy"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminCrossAppAccessIssuersListResponse": {
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CrossAppAccessIssuer"
+                        }
+                    },
+                    "meta": {
+                        "$ref": "#/components/schemas/ListAuthorizationDetailsTypesResponseMeta"
+                    },
+                    "pagination": {
+                        "$ref": "#/components/schemas/PaginationMeta"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminCrossAppAccessIssuersCreateResponse": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/CrossAppAccessIssuer"
+                    },
+                    "message": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminCrossAppAccessIssuersGetResponse": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/CrossAppAccessIssuer"
                     }
                 },
                 "type": "object"
@@ -23651,6 +26718,124 @@
                 "properties": {
                     "data": {
                         "$ref": "#/components/schemas/AdminMcpServersGrantsRemoveResponseData"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminMcpServersUserGrantsListResponseDataItem": {
+                "properties": {
+                    "user_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "all_tools": {
+                        "description": "The user may call every tool of the server.",
+                        "type": "boolean"
+                    },
+                    "tools": {
+                        "description": "Tools granted one by one.",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "AdminMcpServersUserGrantsListResponse": {
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AdminMcpServersUserGrantsListResponseDataItem"
+                        }
+                    },
+                    "server_id": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminMcpServersUserGrantsSetResponseData": {
+                "properties": {
+                    "user_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "server_id": {
+                        "type": "string"
+                    },
+                    "all_tools": {
+                        "type": "boolean"
+                    },
+                    "tools": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "added": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "removed": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "AdminMcpServersUserGrantsSetResponse": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/AdminMcpServersUserGrantsSetResponseData"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminMcpServersUserGrantsRemoveResponseData": {
+                "properties": {
+                    "user_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "server_id": {
+                        "type": "string"
+                    },
+                    "all_tools": {
+                        "type": "boolean",
+                        "example": false
+                    },
+                    "tools": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "example": []
+                    },
+                    "added": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "removed": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "AdminMcpServersUserGrantsRemoveResponse": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/AdminMcpServersUserGrantsRemoveResponseData"
                     }
                 },
                 "type": "object"
@@ -25937,6 +29122,9 @@
                 "type": "object"
             },
             "SsfStreamList": {
+                "required": [
+                    "streams"
+                ],
                 "properties": {
                     "streams": {
                         "type": "array",
@@ -25975,6 +29163,277 @@
                     "state": {
                         "description": "Echoed in the verification event.",
                         "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherDevicesListResponse": {
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "pagination": {
+                        "type": "object",
+                        "additionalProperties": true
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherTokensCreateRequest": {
+                "required": [
+                    "name"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "Jamf",
+                        "maxLength": 100
+                    },
+                    "expires_in_days": {
+                        "type": "integer",
+                        "default": 30,
+                        "maximum": 365,
+                        "minimum": 1
+                    },
+                    "max_uses": {
+                        "description": "How many computers can enroll with it. null: no limit.",
+                        "type": "integer",
+                        "nullable": true,
+                        "minimum": 1
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherPolicyUpdateRequestLimits": {
+                "properties": {
+                    "field_bytes": {
+                        "type": "integer"
+                    },
+                    "prompt_bytes": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherPolicyUpdateRequestRedactionPatternsItem": {
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "regex": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherPolicyUpdateRequestRedaction": {
+                "properties": {
+                    "builtin": {
+                        "type": "boolean"
+                    },
+                    "patterns": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AdminTetherPolicyUpdateRequestRedactionPatternsItem"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherPolicyUpdateRequestPaths": {
+                "properties": {
+                    "hash": {
+                        "type": "boolean"
+                    },
+                    "exclude_content": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherPolicyUpdateRequestNotice": {
+                "properties": {
+                    "enabled": {
+                        "description": "Tell the developer that the coding tool is recorded.",
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherPolicyUpdateRequest": {
+                "properties": {
+                    "version": {
+                        "description": "The version the change was made from. When the stored version is another one, nothing is changed and the answer is 409. Without it there is no such check.",
+                        "type": "integer"
+                    },
+                    "categories": {
+                        "description": "Category => level. Categories: sessions, prompts, shell, shell_output, file_reads, file_edits, mcp, web, skills, subagents, model, other.",
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string",
+                            "enum": [
+                                "off",
+                                "metadata",
+                                "content"
+                            ]
+                        }
+                    },
+                    "limits": {
+                        "$ref": "#/components/schemas/AdminTetherPolicyUpdateRequestLimits"
+                    },
+                    "redaction": {
+                        "$ref": "#/components/schemas/AdminTetherPolicyUpdateRequestRedaction"
+                    },
+                    "paths": {
+                        "$ref": "#/components/schemas/AdminTetherPolicyUpdateRequestPaths"
+                    },
+                    "tools": {
+                        "description": "Coding tool => recorded or not.",
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "boolean"
+                        }
+                    },
+                    "notice": {
+                        "$ref": "#/components/schemas/AdminTetherPolicyUpdateRequestNotice"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherRulesReplaceRequestListItem": {
+                "required": [
+                    "name",
+                    "effect",
+                    "match"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "example": "tr_0123456789abcdef"
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 80
+                    },
+                    "effect": {
+                        "type": "string",
+                        "enum": [
+                            "allow",
+                            "deny"
+                        ]
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "default": true
+                    },
+                    "match": {
+                        "description": "tools, capabilities, risks, commands, paths, mcp_servers, repos: lists of text. Every list that is sent must match.",
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "message": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherRulesReplaceRequest": {
+                "required": [
+                    "list"
+                ],
+                "properties": {
+                    "version": {
+                        "description": "The version the change was made from. When the stored version is another one, nothing is changed and the answer is 409. Without it there is no such check.",
+                        "type": "integer"
+                    },
+                    "fail": {
+                        "description": "What a device does when it cannot read its rules. Not sent: no change.",
+                        "type": "string",
+                        "enum": [
+                            "open",
+                            "closed"
+                        ]
+                    },
+                    "message": {
+                        "description": "What the coding agent is told when a rule blocks it. Not sent: no change.",
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "list": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AdminTetherRulesReplaceRequestListItem"
+                        },
+                        "maxItems": 200
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherSettingsGetResponseData": {
+                "properties": {
+                    "require_device_approval": {
+                        "type": "boolean"
+                    },
+                    "retention_days": {
+                        "description": "The organization's own period. null: as long as the plan keeps records.",
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "effective_retention_days": {
+                        "description": "The period in force: the shorter of the own period and the plan's. null: no limit.",
+                        "type": "integer",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherSettingsGetResponse": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/AdminTetherSettingsGetResponseData"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherSettingsUpdateRequest": {
+                "properties": {
+                    "require_device_approval": {
+                        "type": "boolean"
+                    },
+                    "retention_days": {
+                        "type": "integer",
+                        "nullable": true,
+                        "maximum": 3650,
+                        "minimum": 1
+                    }
+                },
+                "type": "object"
+            },
+            "AdminTetherSessionsEventsResponse": {
+                "properties": {
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "next_cursor": {
+                        "type": "string",
+                        "nullable": true
                     }
                 },
                 "type": "object"
@@ -27762,6 +31221,12 @@
                         "type": "string",
                         "example": "Zx3a-91Kc-p0Qe-7tLm"
                     },
+                    "pre_ticked": {
+                        "description": "How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read.",
+                        "type": "integer",
+                        "example": 12,
+                        "minimum": 0
+                    },
                     "expires_in": {
                         "type": "integer",
                         "example": 900
@@ -29042,6 +32507,9 @@
             },
             "TotpEnrollmentStarted": {
                 "title": "TotpEnrollmentStarted",
+                "required": [
+                    "secret"
+                ],
                 "properties": {
                     "id": {
                         "type": "string",
@@ -29074,6 +32542,9 @@
             },
             "SmsEnrollmentStarted": {
                 "title": "SmsEnrollmentStarted",
+                "required": [
+                    "masked_phone"
+                ],
                 "properties": {
                     "id": {
                         "type": "string",
@@ -29097,6 +32568,9 @@
             },
             "EmailEnrollmentStarted": {
                 "title": "EmailEnrollmentStarted",
+                "required": [
+                    "masked_email"
+                ],
                 "properties": {
                     "id": {
                         "type": "string",
@@ -29116,6 +32590,9 @@
             },
             "PushEnrollmentStarted": {
                 "title": "PushEnrollmentStarted",
+                "required": [
+                    "activation_code"
+                ],
                 "properties": {
                     "id": {
                         "description": "Send it back as {id} of …/verify to poll the enrollment. It is not the enrollment secret.",
@@ -29152,6 +32629,9 @@
             },
             "PasskeyEnrollmentStarted": {
                 "title": "PasskeyEnrollmentStarted",
+                "required": [
+                    "public_key"
+                ],
                 "properties": {
                     "id": {
                         "type": "string",
@@ -29849,13 +33329,14 @@
                         "type": "string"
                     },
                     "auth_req_id": {
-                        "description": "CIBA",
+                        "description": "CIBA: the auth_req_id that the backchannel authentication endpoint returned.",
                         "type": "string"
                     },
                     "scope": {
                         "type": "string"
                     },
                     "resource": {
+                        "description": "RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.",
                         "type": "string",
                         "format": "uri"
                     },
@@ -29877,10 +33358,15 @@
                         "type": "string"
                     },
                     "requested_token_type": {
+                        "description": "Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.",
+                        "type": "string"
+                    },
+                    "audience": {
+                        "description": "Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.",
                         "type": "string"
                     },
                     "assertion": {
-                        "description": "JWT bearer / ID-JAG grant",
+                        "description": "JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)",
                         "type": "string"
                     },
                     "client_id": {
@@ -29913,7 +33399,7 @@
                         "type": "string"
                     },
                     "token_type": {
-                        "description": "DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).",
+                        "description": "DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).",
                         "type": "string",
                         "enum": [
                             "Bearer",
@@ -29944,7 +33430,8 @@
                         "enum": [
                             "urn:ietf:params:oauth:token-type:access_token",
                             "urn:ietf:params:oauth:token-type:id-jag",
-                            "urn:ietf:params:oauth:token-type:txn_token"
+                            "urn:ietf:params:oauth:token-type:txn_token",
+                            "urn:ietf:params:oauth:token-type:wag"
                         ]
                     },
                     "authorization_details": {
@@ -30795,7 +34282,7 @@
                         }
                     },
                     "authorization_grant_profiles_supported": {
-                        "description": "Only when the organization accepts ID-JAGs.",
+                        "description": "Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).",
                         "type": "array",
                         "items": {
                             "type": "string"
@@ -31040,7 +34527,7 @@
                         }
                     },
                     "authorization_grant_profiles_supported": {
-                        "description": "Only when the organization accepts ID-JAGs.",
+                        "description": "Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).",
                         "type": "array",
                         "items": {
                             "type": "string"
@@ -31396,6 +34883,10 @@
             "description": "OAuth client lifecycle."
         },
         {
+            "name": "Admin: Cross App Access",
+            "description": "Application flags, grant policies and trusted issuers of Cross App Access (identity assertions)."
+        },
+        {
             "name": "Admin: Agents",
             "description": "Admin-side agent registry CRUD."
         },
@@ -31460,6 +34951,10 @@
         {
             "name": "Admin: Personal Agent Protocol",
             "description": "Settings, generated documents, domain checks, Sessions and feedback reports of Personal Agent Protocol."
+        },
+        {
+            "name": "Admin: Lumo Tether",
+            "description": "Coding agents on developer computers: devices, enrollment tokens, collection policy, rules, settings, sessions and events."
         }
     ]
 }

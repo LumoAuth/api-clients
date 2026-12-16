@@ -5,9 +5,11 @@ from lumoauth_api_client.api.a_auth_api import AAuthApi
 from lumoauth_api_client.api.admin_abac_api import AdminAbacApi
 from lumoauth_api_client.api.admin_agents_api import AdminAgentsApi
 from lumoauth_api_client.api.admin_audit_logs_api import AdminAuditLogsApi
+from lumoauth_api_client.api.admin_cross_app_access_api import AdminCrossAppAccessApi
 from lumoauth_api_client.api.admin_email_api import AdminEmailApi
 from lumoauth_api_client.api.admin_groups_api import AdminGroupsApi
 from lumoauth_api_client.api.admin_identity_providers_api import AdminIdentityProvidersApi
+from lumoauth_api_client.api.admin_lumo_tether_api import AdminLumoTetherApi
 from lumoauth_api_client.api.admin_mcp_api import AdminMcpApi
 from lumoauth_api_client.api.admin_mfa_api import AdminMfaApi
 from lumoauth_api_client.api.admin_o_auth_clients_api import AdminOAuthClientsApi

@@ -414,73 +414,52 @@ module LumoAuthApiClient
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] theme Object to be assigned
     def theme=(theme)
-      validator = EnumAttributeValidator.new('String', ["auto", "light", "dark"])
-      unless validator.valid?(theme)
-        fail ArgumentError, "invalid value for \"theme\", must be one of #{validator.allowable_values}."
-      end
       @theme = theme
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] layout Object to be assigned
     def layout=(layout)
-      validator = EnumAttributeValidator.new('String', ["centered", "split-left", "split-right"])
-      unless validator.valid?(layout)
-        fail ArgumentError, "invalid value for \"layout\", must be one of #{validator.allowable_values}."
-      end
       @layout = layout
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] background_type Object to be assigned
     def background_type=(background_type)
-      validator = EnumAttributeValidator.new('String', ["solid", "gradient", "image", "pattern"])
-      unless validator.valid?(background_type)
-        fail ArgumentError, "invalid value for \"background_type\", must be one of #{validator.allowable_values}."
-      end
       @background_type = background_type
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] background_pattern_style Object to be assigned
     def background_pattern_style=(background_pattern_style)
-      validator = EnumAttributeValidator.new('String', ["hexagonal", "diamond", "crosshatch", "isometric", "concentric"])
-      unless validator.valid?(background_pattern_style)
-        fail ArgumentError, "invalid value for \"background_pattern_style\", must be one of #{validator.allowable_values}."
-      end
       @background_pattern_style = background_pattern_style
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] input_style Object to be assigned
     def input_style=(input_style)
-      validator = EnumAttributeValidator.new('String', ["rounded", "square", "pill"])
-      unless validator.valid?(input_style)
-        fail ArgumentError, "invalid value for \"input_style\", must be one of #{validator.allowable_values}."
-      end
       @input_style = input_style
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] button_style Object to be assigned
     def button_style=(button_style)
-      validator = EnumAttributeValidator.new('String', ["filled", "outline", "pill"])
-      unless validator.valid?(button_style)
-        fail ArgumentError, "invalid value for \"button_style\", must be one of #{validator.allowable_values}."
-      end
       @button_style = button_style
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] form_card_style Object to be assigned
     def form_card_style=(form_card_style)
-      validator = EnumAttributeValidator.new('String', ["card", "flat", "glass"])
-      unless validator.valid?(form_card_style)
-        fail ArgumentError, "invalid value for \"form_card_style\", must be one of #{validator.allowable_values}."
-      end
       @form_card_style = form_card_style
     end
 

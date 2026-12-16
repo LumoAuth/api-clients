@@ -129,7 +129,7 @@ public class Example {
     String severity = "debug"; // String | 
     String status = "success"; // String | Result of the event.
     String ipAddress = "ipAddress_example"; // String | 
-    String search = "search_example"; // String | Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+    String search = "search_example"; // String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     String traceId = "traceId_example"; // String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
     OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | Entries at or after this time (ISO 8601). Also accepted as startDate.
     OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | Entries at or before this time (ISO 8601). Also accepted as endDate.
@@ -161,7 +161,7 @@ public class Example {
 | **severity** | **String**|  | [optional] [enum: debug, info, notice, warning, error, critical] |
 | **status** | **String**| Result of the event. | [optional] [enum: success, failure, pending, partial] |
 | **ipAddress** | **String**|  | [optional] |
-| **search** | **String**| Text in the message, error message, event type, actor id or name, target name, client id or trace ID. | [optional] |
+| **search** | **String**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **traceId** | **String**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |
 | **from** | **OffsetDateTime**| Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] |
 | **to** | **OffsetDateTime**| Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] |
@@ -301,7 +301,7 @@ public class Example {
     String severity = "debug"; // String | 
     String status = "success"; // String | Result of the event.
     String ipAddress = "ipAddress_example"; // String | 
-    String search = "search_example"; // String | Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+    String search = "search_example"; // String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     String traceId = "traceId_example"; // String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
     OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | Entries at or after this time (ISO 8601). Also accepted as startDate.
     OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | Entries at or before this time (ISO 8601). Also accepted as endDate.
@@ -334,7 +334,7 @@ public class Example {
 | **severity** | **String**|  | [optional] [enum: debug, info, notice, warning, error, critical] |
 | **status** | **String**| Result of the event. | [optional] [enum: success, failure, pending, partial] |
 | **ipAddress** | **String**|  | [optional] |
-| **search** | **String**| Text in the message, error message, event type, actor id or name, target name, client id or trace ID. | [optional] |
+| **search** | **String**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **traceId** | **String**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |
 | **from** | **OffsetDateTime**| Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] |
 | **to** | **OffsetDateTime**| Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] |

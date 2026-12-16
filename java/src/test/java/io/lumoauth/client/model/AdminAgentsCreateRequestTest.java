@@ -106,4 +106,12 @@ public class AdminAgentsCreateRequestTest {
         // TODO: test canActOnBehalfOfUsers
     }
 
+    /**
+     * Test the property 'ownerId'
+     */
+    @Test
+    public void ownerIdTest() {
+        // TODO: test ownerId
+    }
+
 }

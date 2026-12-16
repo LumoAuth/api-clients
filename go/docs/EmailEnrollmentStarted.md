@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** |  | [optional] 
 **State** | Pointer to **string** |  | [optional] 
-**MaskedEmail** | Pointer to **string** |  | [optional] 
+**MaskedEmail** | **string** |  | 
 
 ## Methods
 
 ### NewEmailEnrollmentStarted
 
-`func NewEmailEnrollmentStarted() *EmailEnrollmentStarted`
+`func NewEmailEnrollmentStarted(maskedEmail string, ) *EmailEnrollmentStarted`
 
 NewEmailEnrollmentStarted instantiates a new EmailEnrollmentStarted object
 This constructor will assign default values to properties that have it defined,
@@ -96,11 +96,6 @@ and a boolean to check if the value has been set.
 
 SetMaskedEmail sets MaskedEmail field to given value.
 
-### HasMaskedEmail
-
-`func (o *EmailEnrollmentStarted) HasMaskedEmail() bool`
-
-HasMaskedEmail returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

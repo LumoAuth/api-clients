@@ -113,6 +113,9 @@ pub enum AuthType {
     Basic,
     #[serde(rename = "oauth2")]
     Oauth2,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for AuthType {
@@ -129,6 +132,9 @@ pub enum BatchSyncInterval {
     Daily,
     #[serde(rename = "weekly")]
     Weekly,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for BatchSyncInterval {

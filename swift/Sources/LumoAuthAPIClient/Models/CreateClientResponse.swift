@@ -14,15 +14,19 @@ public struct CreateClientResponse: Codable, JSONEncodable, Hashable {
 
     public var data: CreateClientResponseData?
     public var message: String?
+    /** Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none. */
+    public var ignoredFields: [String]?
 
-    public init(data: CreateClientResponseData? = nil, message: String? = nil) {
+    public init(data: CreateClientResponseData? = nil, message: String? = nil, ignoredFields: [String]? = nil) {
         self.data = data
         self.message = message
+        self.ignoredFields = ignoredFields
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case data
         case message
+        case ignoredFields
     }
 
     // Encodable protocol methods
@@ -31,6 +35,7 @@ public struct CreateClientResponse: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(data, forKey: .data)
         try container.encodeIfPresent(message, forKey: .message)
+        try container.encodeIfPresent(ignoredFields, forKey: .ignoredFields)
     }
 }
 

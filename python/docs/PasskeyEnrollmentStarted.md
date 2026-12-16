@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | [optional] 
 **state** | **str** |  | [optional] 
-**public_key** | **object** | WebAuthn PublicKeyCredentialCreationOptions | [optional] 
+**public_key** | **object** | WebAuthn PublicKeyCredentialCreationOptions | 
 
 ## Example
 

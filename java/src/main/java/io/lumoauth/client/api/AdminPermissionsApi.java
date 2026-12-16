@@ -495,6 +495,12 @@ public class AdminPermissionsApi {
     /**
      * Build call for adminPermissionsList
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Permissions per page (1 to 100). (optional, default to 25)
+     * @param search Permissions whose name or slug contains this text (case-sensitive). (optional)
+     * @param resource Only permissions on this resource. (optional)
+     * @param sortBy Sort field. (optional, default to name)
+     * @param sortDir Sort direction. (optional, default to ASC)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -505,7 +511,7 @@ public class AdminPermissionsApi {
         <tr><td> 200 </td><td> Permissions </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminPermissionsListCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminPermissionsListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String resource, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -531,6 +537,30 @@ public class AdminPermissionsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (search != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search", search));
+        }
+
+        if (resource != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("resource", resource));
+        }
+
+        if (sortBy != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortBy", sortBy));
+        }
+
+        if (sortDir != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortDir", sortDir));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -551,13 +581,13 @@ public class AdminPermissionsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminPermissionsListValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminPermissionsListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String resource, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminPermissionsList(Async)");
         }
 
-        return adminPermissionsListCall(orgId, _callback);
+        return adminPermissionsListCall(orgId, page, limit, search, resource, sortBy, sortDir, _callback);
 
     }
 
@@ -565,6 +595,12 @@ public class AdminPermissionsApi {
      * List all available permissions for the organization
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Permissions per page (1 to 100). (optional, default to 25)
+     * @param search Permissions whose name or slug contains this text (case-sensitive). (optional)
+     * @param resource Only permissions on this resource. (optional)
+     * @param sortBy Sort field. (optional, default to name)
+     * @param sortDir Sort direction. (optional, default to ASC)
      * @return AdminPermissionsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -574,8 +610,8 @@ public class AdminPermissionsApi {
         <tr><td> 200 </td><td> Permissions </td><td>  -  </td></tr>
      </table>
      */
-    public AdminPermissionsListResponse adminPermissionsList(@javax.annotation.Nonnull String orgId) throws ApiException {
-        ApiResponse<AdminPermissionsListResponse> localVarResp = adminPermissionsListWithHttpInfo(orgId);
+    public AdminPermissionsListResponse adminPermissionsList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String resource, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir) throws ApiException {
+        ApiResponse<AdminPermissionsListResponse> localVarResp = adminPermissionsListWithHttpInfo(orgId, page, limit, search, resource, sortBy, sortDir);
         return localVarResp.getData();
     }
 
@@ -583,6 +619,12 @@ public class AdminPermissionsApi {
      * List all available permissions for the organization
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Permissions per page (1 to 100). (optional, default to 25)
+     * @param search Permissions whose name or slug contains this text (case-sensitive). (optional)
+     * @param resource Only permissions on this resource. (optional)
+     * @param sortBy Sort field. (optional, default to name)
+     * @param sortDir Sort direction. (optional, default to ASC)
      * @return ApiResponse&lt;AdminPermissionsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -592,8 +634,8 @@ public class AdminPermissionsApi {
         <tr><td> 200 </td><td> Permissions </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminPermissionsListResponse> adminPermissionsListWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
-        okhttp3.Call localVarCall = adminPermissionsListValidateBeforeCall(orgId, null);
+    public ApiResponse<AdminPermissionsListResponse> adminPermissionsListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String resource, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir) throws ApiException {
+        okhttp3.Call localVarCall = adminPermissionsListValidateBeforeCall(orgId, page, limit, search, resource, sortBy, sortDir, null);
         Type localVarReturnType = new TypeToken<AdminPermissionsListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -602,6 +644,12 @@ public class AdminPermissionsApi {
      * List all available permissions for the organization (asynchronously)
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Permissions per page (1 to 100). (optional, default to 25)
+     * @param search Permissions whose name or slug contains this text (case-sensitive). (optional)
+     * @param resource Only permissions on this resource. (optional)
+     * @param sortBy Sort field. (optional, default to name)
+     * @param sortDir Sort direction. (optional, default to ASC)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -612,9 +660,9 @@ public class AdminPermissionsApi {
         <tr><td> 200 </td><td> Permissions </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminPermissionsListAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<AdminPermissionsListResponse> _callback) throws ApiException {
+    public okhttp3.Call adminPermissionsListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String resource, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback<AdminPermissionsListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminPermissionsListValidateBeforeCall(orgId, _callback);
+        okhttp3.Call localVarCall = adminPermissionsListValidateBeforeCall(orgId, page, limit, search, resource, sortBy, sortDir, _callback);
         Type localVarReturnType = new TypeToken<AdminPermissionsListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

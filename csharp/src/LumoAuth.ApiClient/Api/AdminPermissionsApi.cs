@@ -93,8 +93,14 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Permissions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Permissions whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="resource">Only permissions on this resource. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <returns>AdminPermissionsListResponse</returns>
-        AdminPermissionsListResponse AdminPermissionsList(string orgId);
+        AdminPermissionsListResponse AdminPermissionsList(string orgId, int? page = default, int? limit = default, string? search = default, string? resource = default, string? sortBy = default, string? sortDir = default);
 
         /// <summary>
         /// List all available permissions for the organization
@@ -104,8 +110,14 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Permissions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Permissions whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="resource">Only permissions on this resource. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <returns>ApiResponse of AdminPermissionsListResponse</returns>
-        ApiResponse<AdminPermissionsListResponse> AdminPermissionsListWithHttpInfo(string orgId);
+        ApiResponse<AdminPermissionsListResponse> AdminPermissionsListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? search = default, string? resource = default, string? sortBy = default, string? sortDir = default);
         /// <summary>
         /// Update a permission
         /// </summary>
@@ -298,9 +310,15 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Permissions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Permissions whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="resource">Only permissions on this resource. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminPermissionsListResponse</returns>
-        System.Threading.Tasks.Task<AdminPermissionsListResponse> AdminPermissionsListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AdminPermissionsListResponse> AdminPermissionsListAsync(string orgId, int? page = default, int? limit = default, string? search = default, string? resource = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List all available permissions for the organization
@@ -310,9 +328,15 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Permissions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Permissions whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="resource">Only permissions on this resource. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminPermissionsListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AdminPermissionsListResponse>> AdminPermissionsListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AdminPermissionsListResponse>> AdminPermissionsListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? search = default, string? resource = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a permission
         /// </summary>
@@ -1111,10 +1135,16 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Permissions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Permissions whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="resource">Only permissions on this resource. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <returns>AdminPermissionsListResponse</returns>
-        public AdminPermissionsListResponse AdminPermissionsList(string orgId)
+        public AdminPermissionsListResponse AdminPermissionsList(string orgId, int? page = default, int? limit = default, string? search = default, string? resource = default, string? sortBy = default, string? sortDir = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminPermissionsListResponse> localVarResponse = AdminPermissionsListWithHttpInfo(orgId);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminPermissionsListResponse> localVarResponse = AdminPermissionsListWithHttpInfo(orgId, page, limit, search, resource, sortBy, sortDir);
             return localVarResponse.Data;
         }
 
@@ -1123,8 +1153,14 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Permissions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Permissions whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="resource">Only permissions on this resource. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <returns>ApiResponse of AdminPermissionsListResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AdminPermissionsListResponse> AdminPermissionsListWithHttpInfo(string orgId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminPermissionsListResponse> AdminPermissionsListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? search = default, string? resource = default, string? sortBy = default, string? sortDir = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1147,6 +1183,30 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (resource != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "resource", resource));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (sortDir != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortDir", sortDir));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1177,11 +1237,17 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Permissions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Permissions whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="resource">Only permissions on this resource. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminPermissionsListResponse</returns>
-        public async System.Threading.Tasks.Task<AdminPermissionsListResponse> AdminPermissionsListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AdminPermissionsListResponse> AdminPermissionsListAsync(string orgId, int? page = default, int? limit = default, string? search = default, string? resource = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminPermissionsListResponse> localVarResponse = await AdminPermissionsListWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminPermissionsListResponse> localVarResponse = await AdminPermissionsListWithHttpInfoAsync(orgId, page, limit, search, resource, sortBy, sortDir, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1190,9 +1256,15 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Permissions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Permissions whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="resource">Only permissions on this resource. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminPermissionsListResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminPermissionsListResponse>> AdminPermissionsListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminPermissionsListResponse>> AdminPermissionsListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? search = default, string? resource = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1217,6 +1289,30 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (resource != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "resource", resource));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (sortDir != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortDir", sortDir));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))

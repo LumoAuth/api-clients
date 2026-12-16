@@ -343,14 +343,36 @@ open class AdminIdentityProvidersAPI {
     }
 
     /**
+     * enum for parameter sortBy
+     */
+    public enum SortBy_adminSocialProvidersList: String, CaseIterable {
+        case provider = "provider"
+        case createdat = "createdAt"
+    }
+
+    /**
+     * enum for parameter sortDir
+     */
+    public enum SortDir_adminSocialProvidersList: String, CaseIterable {
+        case asc = "ASC"
+        case desc = "DESC"
+    }
+
+    /**
      List social login providers
      
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Providers per page (1 to 100). (optional, default to 25)
+     - parameter enabled: (query) Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)
+     - parameter provider: (query) Only the provider with this key, for example &#x60;google&#x60;. (optional)
+     - parameter sortBy: (query) Sort field. (optional)
+     - parameter sortDir: (query) Sort direction. Used only together with sortBy. (optional, default to .asc)
      - returns: AdminSocialProvidersListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminSocialProvidersList(orgId: String) async throws -> AdminSocialProvidersListResponse {
-        return try await adminSocialProvidersListWithRequestBuilder(orgId: orgId).execute().body
+    open class func adminSocialProvidersList(orgId: String, page: Int? = nil, limit: Int? = nil, enabled: Bool? = nil, provider: String? = nil, sortBy: SortBy_adminSocialProvidersList? = nil, sortDir: SortDir_adminSocialProvidersList? = nil) async throws -> AdminSocialProvidersListResponse {
+        return try await adminSocialProvidersListWithRequestBuilder(orgId: orgId, page: page, limit: limit, enabled: enabled, provider: provider, sortBy: sortBy, sortDir: sortDir).execute().body
     }
 
     /**
@@ -363,9 +385,15 @@ open class AdminIdentityProvidersAPI {
        - type: http
        - name: BearerAuth
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Providers per page (1 to 100). (optional, default to 25)
+     - parameter enabled: (query) Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)
+     - parameter provider: (query) Only the provider with this key, for example &#x60;google&#x60;. (optional)
+     - parameter sortBy: (query) Sort field. (optional)
+     - parameter sortDir: (query) Sort direction. Used only together with sortBy. (optional, default to .asc)
      - returns: RequestBuilder<AdminSocialProvidersListResponse> 
      */
-    open class func adminSocialProvidersListWithRequestBuilder(orgId: String) -> RequestBuilder<AdminSocialProvidersListResponse> {
+    open class func adminSocialProvidersListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, enabled: Bool? = nil, provider: String? = nil, sortBy: SortBy_adminSocialProvidersList? = nil, sortDir: SortDir_adminSocialProvidersList? = nil) -> RequestBuilder<AdminSocialProvidersListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/social-providers"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -373,7 +401,15 @@ open class AdminIdentityProvidersAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "enabled": (wrappedValue: enabled?.encodeToJSON(), isExplode: true),
+            "provider": (wrappedValue: provider?.encodeToJSON(), isExplode: true),
+            "sortBy": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+            "sortDir": (wrappedValue: sortDir?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

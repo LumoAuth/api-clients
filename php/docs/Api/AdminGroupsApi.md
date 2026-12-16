@@ -355,7 +355,7 @@ try {
 ## `adminGroupsGetMembers()`
 
 ```php
-adminGroupsGetMembers($orgId, $groupId): \LumoAuth\ApiClient\Model\AdminGroupsGetMembersResponse
+adminGroupsGetMembers($orgId, $groupId, $page, $limit): \LumoAuth\ApiClient\Model\AdminGroupsGetMembersResponse
 ```
 
 Get group members
@@ -384,9 +384,11 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminGroupsApi(
 );
 $orgId = 'orgId_example'; // string
 $groupId = 'groupId_example'; // string
+$page = 1; // int | Page number.
+$limit = 25; // int | Members per page (1 to 100).
 
 try {
-    $result = $apiInstance->adminGroupsGetMembers($orgId, $groupId);
+    $result = $apiInstance->adminGroupsGetMembers($orgId, $groupId, $page, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminGroupsApi->adminGroupsGetMembers: ', $e->getMessage(), PHP_EOL;
@@ -399,6 +401,8 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
 | **groupId** | **string**|  | |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| Members per page (1 to 100). | [optional] [default to 25] |
 
 ### Return type
 
@@ -485,7 +489,7 @@ try {
 ## `adminGroupsList()`
 
 ```php
-adminGroupsList($orgId): \LumoAuth\ApiClient\Model\AdminGroupsListResponse
+adminGroupsList($orgId, $page, $limit, $search, $sortBy, $sortDir): \LumoAuth\ApiClient\Model\AdminGroupsListResponse
 ```
 
 List all groups in the organization
@@ -513,9 +517,14 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminGroupsApi(
     $config
 );
 $orgId = 'orgId_example'; // string
+$page = 1; // int | Page number.
+$limit = 25; // int | Groups per page (1 to 100).
+$search = 'search_example'; // string | Groups whose name or slug contains this text (case-sensitive).
+$sortBy = 'name'; // string | Sort field.
+$sortDir = 'ASC'; // string | Sort direction.
 
 try {
-    $result = $apiInstance->adminGroupsList($orgId);
+    $result = $apiInstance->adminGroupsList($orgId, $page, $limit, $search, $sortBy, $sortDir);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminGroupsApi->adminGroupsList: ', $e->getMessage(), PHP_EOL;
@@ -527,6 +536,11 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| Groups per page (1 to 100). | [optional] [default to 25] |
+| **search** | **string**| Groups whose name or slug contains this text (case-sensitive). | [optional] |
+| **sortBy** | **string**| Sort field. | [optional] [default to &#39;name&#39;] |
+| **sortDir** | **string**| Sort direction. | [optional] [default to &#39;ASC&#39;] |
 
 ### Return type
 

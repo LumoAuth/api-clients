@@ -4,6 +4,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**abac_user_attributes**](AuthorizationApi.md#abac_user_attributes) | **GET** /orgs/{orgId}/api/v1/abac/users/{userId}/attributes | The ABAC attributes of a user |
 | [**check_abac**](AuthorizationApi.md#check_abac) | **POST** /orgs/{orgId}/api/v1/abac/check | Evaluate an ABAC policy decision for the caller |
 | [**check_abac_bulk**](AuthorizationApi.md#check_abac_bulk) | **POST** /orgs/{orgId}/api/v1/abac/check-bulk | Evaluate up to 100 ABAC checks for the caller in one call |
 | [**check_all_permissions**](AuthorizationApi.md#check_all_permissions) | **POST** /api/v1/authz/check-all | Check whether the subject holds all of the permissions |
@@ -22,6 +23,77 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**list_permissions**](AuthorizationApi.md#list_permissions) | **GET** /api/v1/authz/permissions | List the caller&#39;s effective permissions |
 | [**set_resource_attribute**](AuthorizationApi.md#set_resource_attribute) | **PUT** /orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes/{attributeSlug} | Set a resource attribute |
 | [**set_user_attribute**](AuthorizationApi.md#set_user_attribute) | **PUT** /orgs/{orgId}/api/v1/abac/users/{userId}/attributes/{attributeSlug} | Set a user attribute |
+
+
+## abac_user_attributes
+
+> <AbacUserAttributesResponse> abac_user_attributes(org_id, user_id)
+
+The ABAC attributes of a user
+
+The values that policies read for this user: the same shape as `my-attributes`. Needs `abac.view` (or `abac.manage`) and `users.view`. A credential needs the scope `admin:users:read` besides `abac:read`.
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+# setup authorization
+LumoAuthApiClient.configure do |config|
+  # Configure Bearer authorization (JWT): BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LumoAuthApiClient::AuthorizationApi.new
+org_id = 'org_id_example' # String | 
+user_id = 'user_id_example' # String | 
+
+begin
+  # The ABAC attributes of a user
+  result = api_instance.abac_user_attributes(org_id, user_id)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AuthorizationApi->abac_user_attributes: #{e}"
+end
+```
+
+#### Using the abac_user_attributes_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AbacUserAttributesResponse>, Integer, Hash)> abac_user_attributes_with_http_info(org_id, user_id)
+
+```ruby
+begin
+  # The ABAC attributes of a user
+  data, status_code, headers = api_instance.abac_user_attributes_with_http_info(org_id, user_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AbacUserAttributesResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AuthorizationApi->abac_user_attributes_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+| **user_id** | **String** |  |  |
+
+### Return type
+
+[**AbacUserAttributesResponse**](AbacUserAttributesResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 
 ## check_abac

@@ -6,14 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** |  | [optional] 
 **State** | Pointer to **string** |  | [optional] 
-**MaskedPhone** | Pointer to **string** |  | [optional] 
+**MaskedPhone** | **string** |  | 
 **ResendAfter** | Pointer to **int32** | Seconds until a new code may be requested | [optional] 
 
 ## Methods
 
 ### NewSmsEnrollmentStarted
 
-`func NewSmsEnrollmentStarted() *SmsEnrollmentStarted`
+`func NewSmsEnrollmentStarted(maskedPhone string, ) *SmsEnrollmentStarted`
 
 NewSmsEnrollmentStarted instantiates a new SmsEnrollmentStarted object
 This constructor will assign default values to properties that have it defined,
@@ -97,11 +97,6 @@ and a boolean to check if the value has been set.
 
 SetMaskedPhone sets MaskedPhone field to given value.
 
-### HasMaskedPhone
-
-`func (o *SmsEnrollmentStarted) HasMaskedPhone() bool`
-
-HasMaskedPhone returns a boolean if a field has been set.
 
 ### GetResendAfter
 

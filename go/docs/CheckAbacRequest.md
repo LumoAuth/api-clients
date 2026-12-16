@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **ResourceType** | **string** |  | 
 **Action** | **string** |  | 
 **ResourceId** | Pointer to **string** |  | [optional] 
+**UserId** | Pointer to **string** | Ask about this user instead of the caller. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key. | [optional] 
 **Environment** | Pointer to **map[string]interface{}** | Values of defined environment attributes. | [optional] 
 
 ## Methods
@@ -92,6 +93,31 @@ SetResourceId sets ResourceId field to given value.
 `func (o *CheckAbacRequest) HasResourceId() bool`
 
 HasResourceId returns a boolean if a field has been set.
+
+### GetUserId
+
+`func (o *CheckAbacRequest) GetUserId() string`
+
+GetUserId returns the UserId field if non-nil, zero value otherwise.
+
+### GetUserIdOk
+
+`func (o *CheckAbacRequest) GetUserIdOk() (*string, bool)`
+
+GetUserIdOk returns a tuple with the UserId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUserId
+
+`func (o *CheckAbacRequest) SetUserId(v string)`
+
+SetUserId sets UserId field to given value.
+
+### HasUserId
+
+`func (o *CheckAbacRequest) HasUserId() bool`
+
+HasUserId returns a boolean if a field has been set.
 
 ### GetEnvironment
 

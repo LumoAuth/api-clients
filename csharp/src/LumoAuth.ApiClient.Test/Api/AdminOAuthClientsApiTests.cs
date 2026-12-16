@@ -142,7 +142,7 @@ namespace LumoAuth.ApiClient.Test.Api
             //string orgId = null;
             //string clientId = null;
             //var response = instance.DisableClient(orgId, clientId);
-            //Assert.IsType<UpdateClientResponse>(response);
+            //Assert.IsType<EnableClientResponse>(response);
         }
 
         /// <summary>
@@ -155,7 +155,7 @@ namespace LumoAuth.ApiClient.Test.Api
             //string orgId = null;
             //string clientId = null;
             //var response = instance.EnableClient(orgId, clientId);
-            //Assert.IsType<UpdateClientResponse>(response);
+            //Assert.IsType<EnableClientResponse>(response);
         }
 
         /// <summary>
@@ -217,7 +217,11 @@ namespace LumoAuth.ApiClient.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
-            //var response = instance.ListClients(orgId);
+            //int? page = null;
+            //int? limit = null;
+            //string? search = null;
+            //bool? isPublic = null;
+            //var response = instance.ListClients(orgId, page, limit, search, isPublic);
             //Assert.IsType<ListClientsResponse>(response);
         }
 

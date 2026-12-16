@@ -349,10 +349,10 @@ type MappedNullable interface {
 	ToMap() (map[string]interface{}, error)
 }
 
-// A wrapper for strict JSON decoding
+// A JSON decoder that ignores fields this version does not know: a newer
+// server can send them. (The name is the generator's.)
 func newStrictDecoder(data []byte) *json.Decoder {
 	dec := json.NewDecoder(bytes.NewBuffer(data))
-	dec.DisallowUnknownFields()
 	return dec
 }
 

@@ -80,6 +80,9 @@ pub enum Requirement {
     Required,
     #[serde(rename = "risk_based")]
     RiskBased,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Requirement {
@@ -100,6 +103,9 @@ pub enum AllowedFactors {
     SmsOtp,
     #[serde(rename = "email_otp")]
     EmailOtp,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for AllowedFactors {

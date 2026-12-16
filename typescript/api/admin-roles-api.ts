@@ -338,10 +338,12 @@ export const AdminRolesApiAxiosParamCreator = function (configuration?: Configur
          * @summary Get users assigned to a role
          * @param {string} orgId 
          * @param {string} roleId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Users per page (1 to 100).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminRolesGetUsers: async (orgId: string, roleId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminRolesGetUsers: async (orgId: string, roleId: string, page?: number, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminRolesGetUsers', 'orgId', orgId)
             // verify required parameter 'roleId' is not null or undefined
@@ -367,6 +369,14 @@ export const AdminRolesApiAxiosParamCreator = function (configuration?: Configur
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -382,10 +392,16 @@ export const AdminRolesApiAxiosParamCreator = function (configuration?: Configur
          * 
          * @summary List all roles in the organization
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Roles per page (1 to 100).
+         * @param {string} [search] Roles whose name or slug contains this text (case-sensitive).
+         * @param {boolean} [isSystem] Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;).
+         * @param {AdminRolesListSortBy} [sortBy] Sort field.
+         * @param {AdminRolesListSortDir} [sortDir] Sort direction.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminRolesList: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminRolesList: async (orgId: string, page?: number, limit?: number, search?: string, isSystem?: boolean, sortBy?: AdminRolesListSortBy, sortDir?: AdminRolesListSortDir, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminRolesList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/roles`
@@ -407,6 +423,30 @@ export const AdminRolesApiAxiosParamCreator = function (configuration?: Configur
             // authentication BearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
+            if (isSystem !== undefined) {
+                localVarQueryParameter['isSystem'] = isSystem;
+            }
+
+            if (sortBy !== undefined) {
+                localVarQueryParameter['sortBy'] = sortBy;
+            }
+
+            if (sortDir !== undefined) {
+                localVarQueryParameter['sortDir'] = sortDir;
+            }
 
 
     
@@ -771,11 +811,13 @@ export const AdminRolesApiFp = function(configuration?: Configuration) {
          * @summary Get users assigned to a role
          * @param {string} orgId 
          * @param {string} roleId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Users per page (1 to 100).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminRolesGetUsers(orgId: string, roleId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminRolesGetUsersResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminRolesGetUsers(orgId, roleId, options);
+        async adminRolesGetUsers(orgId: string, roleId: string, page?: number, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminRolesGetUsersResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminRolesGetUsers(orgId, roleId, page, limit, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminRolesApi.adminRolesGetUsers']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -784,11 +826,17 @@ export const AdminRolesApiFp = function(configuration?: Configuration) {
          * 
          * @summary List all roles in the organization
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Roles per page (1 to 100).
+         * @param {string} [search] Roles whose name or slug contains this text (case-sensitive).
+         * @param {boolean} [isSystem] Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;).
+         * @param {AdminRolesListSortBy} [sortBy] Sort field.
+         * @param {AdminRolesListSortDir} [sortDir] Sort direction.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminRolesList(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminRolesListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminRolesList(orgId, options);
+        async adminRolesList(orgId: string, page?: number, limit?: number, search?: string, isSystem?: boolean, sortBy?: AdminRolesListSortBy, sortDir?: AdminRolesListSortDir, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminRolesListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminRolesList(orgId, page, limit, search, isSystem, sortBy, sortDir, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminRolesApi.adminRolesList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -946,7 +994,7 @@ export const AdminRolesApiFactory = function (configuration?: Configuration, bas
          * @throws {RequiredError}
          */
         adminRolesGetUsers(requestParameters: AdminRolesApiAdminRolesGetUsersRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminRolesGetUsersResponse> {
-            return localVarFp.adminRolesGetUsers(requestParameters.orgId, requestParameters.roleId, options).then((request) => request(axios, basePath));
+            return localVarFp.adminRolesGetUsers(requestParameters.orgId, requestParameters.roleId, requestParameters.page, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -956,7 +1004,7 @@ export const AdminRolesApiFactory = function (configuration?: Configuration, bas
          * @throws {RequiredError}
          */
         adminRolesList(requestParameters: AdminRolesApiAdminRolesListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminRolesListResponse> {
-            return localVarFp.adminRolesList(requestParameters.orgId, options).then((request) => request(axios, basePath));
+            return localVarFp.adminRolesList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.search, requestParameters.isSystem, requestParameters.sortBy, requestParameters.sortDir, options).then((request) => request(axios, basePath));
         },
         /**
          * Needs `roles.assign-permissions` and `roles.edit`.
@@ -1308,6 +1356,20 @@ export interface AdminRolesApiAdminRolesGetUsersRequest {
      * @memberof AdminRolesApiAdminRolesGetUsers
      */
     readonly roleId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminRolesApiAdminRolesGetUsers
+     */
+    readonly page?: number
+
+    /**
+     * Users per page (1 to 100).
+     * @type {number}
+     * @memberof AdminRolesApiAdminRolesGetUsers
+     */
+    readonly limit?: number
 }
 
 /**
@@ -1322,6 +1384,48 @@ export interface AdminRolesApiAdminRolesListRequest {
      * @memberof AdminRolesApiAdminRolesList
      */
     readonly orgId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminRolesApiAdminRolesList
+     */
+    readonly page?: number
+
+    /**
+     * Roles per page (1 to 100).
+     * @type {number}
+     * @memberof AdminRolesApiAdminRolesList
+     */
+    readonly limit?: number
+
+    /**
+     * Roles whose name or slug contains this text (case-sensitive).
+     * @type {string}
+     * @memberof AdminRolesApiAdminRolesList
+     */
+    readonly search?: string
+
+    /**
+     * Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;).
+     * @type {boolean}
+     * @memberof AdminRolesApiAdminRolesList
+     */
+    readonly isSystem?: boolean
+
+    /**
+     * Sort field.
+     * @type {'name' | 'slug' | 'createdAt'}
+     * @memberof AdminRolesApiAdminRolesList
+     */
+    readonly sortBy?: AdminRolesListSortBy
+
+    /**
+     * Sort direction.
+     * @type {'ASC' | 'DESC'}
+     * @memberof AdminRolesApiAdminRolesList
+     */
+    readonly sortDir?: AdminRolesListSortDir
 }
 
 /**
@@ -1552,7 +1656,7 @@ export class AdminRolesApi extends BaseAPI implements AdminRolesApiInterface {
      * @memberof AdminRolesApi
      */
     public adminRolesGetUsers(requestParameters: AdminRolesApiAdminRolesGetUsersRequest, options?: RawAxiosRequestConfig) {
-        return AdminRolesApiFp(this.configuration).adminRolesGetUsers(requestParameters.orgId, requestParameters.roleId, options).then((request) => request(this.axios, this.basePath));
+        return AdminRolesApiFp(this.configuration).adminRolesGetUsers(requestParameters.orgId, requestParameters.roleId, requestParameters.page, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1564,7 +1668,7 @@ export class AdminRolesApi extends BaseAPI implements AdminRolesApiInterface {
      * @memberof AdminRolesApi
      */
     public adminRolesList(requestParameters: AdminRolesApiAdminRolesListRequest, options?: RawAxiosRequestConfig) {
-        return AdminRolesApiFp(this.configuration).adminRolesList(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+        return AdminRolesApiFp(this.configuration).adminRolesList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.search, requestParameters.isSystem, requestParameters.sortBy, requestParameters.sortDir, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1628,3 +1732,20 @@ export class AdminRolesApi extends BaseAPI implements AdminRolesApiInterface {
     }
 }
 
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminRolesListSortBy {
+    NAME = 'name',
+    SLUG = 'slug',
+    CREATED_AT = 'createdAt'
+}
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminRolesListSortDir {
+    ASC = 'ASC',
+    DESC = 'DESC'
+}

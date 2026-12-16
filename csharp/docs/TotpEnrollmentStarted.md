@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Id** | **string** |  | [optional] 
 **State** | **string** |  | [optional] 
 **OtpauthUri** | **string** |  | [optional] 
-**Secret** | **string** |  | [optional] 
+**Secret** | **string** |  | 
 **SecretGrouped** | **string** |  | [optional] 
 **QrDataUri** | **string** |  | [optional] 
 **ExpiresAt** | **DateTime** |  | [optional] 

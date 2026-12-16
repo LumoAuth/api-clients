@@ -29,7 +29,7 @@ Method | HTTP request | Description
 > models::AdminWebhooksCreateResponse admin_webhooks_create(org_id, admin_webhooks_create_request)
 Create a webhook
 
-Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
 
 ### Parameters
 
@@ -86,7 +86,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_webhooks_deliveries_list
 
-> models::AdminWebhooksDeliveriesListResponse admin_webhooks_deliveries_list(org_id, webhook_id)
+> models::AdminWebhooksDeliveriesListResponse admin_webhooks_deliveries_list(org_id, webhook_id, limit, status)
 List recent deliveries
 
 Most recent delivery attempts for the webhook (single page, newest first). Optional `status` filter (pending|success|failed|dead_lettered) and `limit` (1-200, default 50).
@@ -98,6 +98,8 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
 **webhook_id** | **String** |  | [required] |
+**limit** | Option<**i32**> | Deliveries to return (1 to 200). |  |[default to 50]
+**status** | Option<**String**> | Only deliveries with this status. |  |
 
 ### Return type
 
@@ -238,7 +240,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_webhooks_list
 
-> models::AdminWebhooksListResponse admin_webhooks_list(org_id)
+> models::AdminWebhooksListResponse admin_webhooks_list(org_id, page, limit, is_active, event, sort_by, sort_dir)
 List webhooks
 
 Paginated list of the organization's webhooks (summary shape, without `configuration`). Filter with `isActive`, `event`; sort with `sortBy` (createdAt|isActive) and `sortDir`.
@@ -249,6 +251,12 @@ Paginated list of the organization's webhooks (summary shape, without `configura
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Webhooks per page (1 to 100). |  |[default to 25]
+**is_active** | Option<**bool**> | Only active (`true`) or inactive (`false`) webhooks. |  |
+**event** | Option<**String**> | Only webhooks that receive this event type. |  |
+**sort_by** | Option<**String**> | Sort field. |  |
+**sort_dir** | Option<**String**> | Sort direction. Used only together with sortBy. |  |[default to DESC]
 
 ### Return type
 
@@ -333,7 +341,7 @@ Name | Type | Description  | Required | Notes
 > models::AdminWebhooksTunnelStartResponse admin_webhooks_tunnel_start(org_id)
 Start a webhook tunnel
 
-Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
 
 ### Parameters
 
@@ -394,7 +402,7 @@ Name | Type | Description  | Required | Notes
 > String admin_webhooks_tunnel_stream(org_id, webhook_id)
 Stream tunnel deliveries (SSE)
 
-Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
 
 ### Parameters
 

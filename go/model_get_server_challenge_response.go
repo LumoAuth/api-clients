@@ -166,7 +166,6 @@ func (o *GetServerChallengeResponse) UnmarshalJSON(data []byte) (err error) {
 	varGetServerChallengeResponse := _GetServerChallengeResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varGetServerChallengeResponse)
 
 	if err != nil {

@@ -108,7 +108,6 @@ func (o *AdminSessionsRevokeAllRequest) UnmarshalJSON(data []byte) (err error) {
 	varAdminSessionsRevokeAllRequest := _AdminSessionsRevokeAllRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminSessionsRevokeAllRequest)
 
 	if err != nil {

@@ -213,7 +213,7 @@ try {
 ## `adminPermissionsList()`
 
 ```php
-adminPermissionsList($orgId): \LumoAuth\ApiClient\Model\AdminPermissionsListResponse
+adminPermissionsList($orgId, $page, $limit, $search, $resource, $sortBy, $sortDir): \LumoAuth\ApiClient\Model\AdminPermissionsListResponse
 ```
 
 List all available permissions for the organization
@@ -241,9 +241,15 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminPermissionsApi(
     $config
 );
 $orgId = 'orgId_example'; // string
+$page = 1; // int | Page number.
+$limit = 25; // int | Permissions per page (1 to 100).
+$search = 'search_example'; // string | Permissions whose name or slug contains this text (case-sensitive).
+$resource = 'resource_example'; // string | Only permissions on this resource.
+$sortBy = 'name'; // string | Sort field.
+$sortDir = 'ASC'; // string | Sort direction.
 
 try {
-    $result = $apiInstance->adminPermissionsList($orgId);
+    $result = $apiInstance->adminPermissionsList($orgId, $page, $limit, $search, $resource, $sortBy, $sortDir);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminPermissionsApi->adminPermissionsList: ', $e->getMessage(), PHP_EOL;
@@ -255,6 +261,12 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| Permissions per page (1 to 100). | [optional] [default to 25] |
+| **search** | **string**| Permissions whose name or slug contains this text (case-sensitive). | [optional] |
+| **resource** | **string**| Only permissions on this resource. | [optional] |
+| **sortBy** | **string**| Sort field. | [optional] [default to &#39;name&#39;] |
+| **sortDir** | **string**| Sort direction. | [optional] [default to &#39;ASC&#39;] |
 
 ### Return type
 

@@ -69,6 +69,8 @@ type CreateClientResponseData struct {
 	AttesterJwksUri NullableString `json:"attesterJwksUri,omitempty"`
 	// Detailed responses only. Whether the client may use token exchange (RFC 8693).
 	TokenExchangeEnabled *bool `json:"tokenExchangeEnabled,omitempty"`
+	// Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] = any.
+	AudienceUris []string `json:"audienceUris,omitempty"`
 	// Detailed responses only. The organization's authorization details types that the client may request (RFC 9396 authorization_details_types).
 	AuthorizationDetailsTypes []string `json:"authorizationDetailsTypes,omitempty"`
 	// Plaintext client secret — returned only once, never retrievable again. Absent for a public client
@@ -954,6 +956,38 @@ func (o *CreateClientResponseData) SetTokenExchangeEnabled(v bool) {
 	o.TokenExchangeEnabled = &v
 }
 
+// GetAudienceUris returns the AudienceUris field value if set, zero value otherwise.
+func (o *CreateClientResponseData) GetAudienceUris() []string {
+	if o == nil || IsNil(o.AudienceUris) {
+		var ret []string
+		return ret
+	}
+	return o.AudienceUris
+}
+
+// GetAudienceUrisOk returns a tuple with the AudienceUris field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateClientResponseData) GetAudienceUrisOk() ([]string, bool) {
+	if o == nil || IsNil(o.AudienceUris) {
+		return nil, false
+	}
+	return o.AudienceUris, true
+}
+
+// HasAudienceUris returns a boolean if a field has been set.
+func (o *CreateClientResponseData) HasAudienceUris() bool {
+	if o != nil && !IsNil(o.AudienceUris) {
+		return true
+	}
+
+	return false
+}
+
+// SetAudienceUris gets a reference to the given []string and assigns it to the AudienceUris field.
+func (o *CreateClientResponseData) SetAudienceUris(v []string) {
+	o.AudienceUris = v
+}
+
 // GetAuthorizationDetailsTypes returns the AuthorizationDetailsTypes field value if set, zero value otherwise.
 func (o *CreateClientResponseData) GetAuthorizationDetailsTypes() []string {
 	if o == nil || IsNil(o.AuthorizationDetailsTypes) {
@@ -1125,6 +1159,9 @@ func (o CreateClientResponseData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TokenExchangeEnabled) {
 		toSerialize["tokenExchangeEnabled"] = o.TokenExchangeEnabled
 	}
+	if !IsNil(o.AudienceUris) {
+		toSerialize["audienceUris"] = o.AudienceUris
+	}
 	if !IsNil(o.AuthorizationDetailsTypes) {
 		toSerialize["authorizationDetailsTypes"] = o.AuthorizationDetailsTypes
 	}
@@ -1169,7 +1206,6 @@ func (o *CreateClientResponseData) UnmarshalJSON(data []byte) (err error) {
 	varCreateClientResponseData := _CreateClientResponseData{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCreateClientResponseData)
 
 	if err != nil {

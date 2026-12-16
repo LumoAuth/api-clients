@@ -46,15 +46,7 @@ class PoppyVerifyResult(BaseModel):
     response: Optional[PoppyVerifyResultResponse] = None
     __properties: ClassVar[List[str]] = ["active", "client_id", "client_name", "user_id", "agent_id", "session", "signed_in", "account", "version", "extensions", "error", "error_description", "scope", "response"]
 
-    @field_validator('error')
-    def error_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['invalid_session', 'session_ended', 'version_unsupported', 'invalid_token', 'account_required', 'insufficient_scope', 'too_many_requests']):
-            raise ValueError("must be one of enum values ('invalid_session', 'session_ended', 'version_unsupported', 'invalid_token', 'account_required', 'insufficient_scope', 'too_many_requests')")
-        return value
+    # `error` is one of: 'invalid_session', 'session_ended', 'version_unsupported', 'invalid_token', 'account_required', 'insufficient_scope', 'too_many_requests'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

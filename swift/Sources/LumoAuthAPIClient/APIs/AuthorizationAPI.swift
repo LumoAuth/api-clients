@@ -13,6 +13,53 @@ import AnyCodable
 open class AuthorizationAPI {
 
     /**
+     The ABAC attributes of a user
+     
+     - parameter orgId: (path)  
+     - parameter userId: (path)  
+     - returns: AbacUserAttributesResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func abacUserAttributes(orgId: String, userId: String) async throws -> AbacUserAttributesResponse {
+        return try await abacUserAttributesWithRequestBuilder(orgId: orgId, userId: userId).execute().body
+    }
+
+    /**
+     The ABAC attributes of a user
+     - GET /orgs/{orgId}/api/v1/abac/users/{userId}/attributes
+     - The values that policies read for this user: the same shape as `my-attributes`. Needs `abac.view` (or `abac.manage`) and `users.view`. A credential needs the scope `admin:users:read` besides `abac:read`.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter userId: (path)  
+     - returns: RequestBuilder<AbacUserAttributesResponse> 
+     */
+    open class func abacUserAttributesWithRequestBuilder(orgId: String, userId: String) -> RequestBuilder<AbacUserAttributesResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/abac/users/{userId}/attributes"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let userIdPreEscape = "\(APIHelper.mapValueToPathItem(userId))"
+        let userIdPostEscape = userIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{userId}", with: userIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AbacUserAttributesResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Evaluate an ABAC policy decision for the caller
      
      - parameter orgId: (path)  

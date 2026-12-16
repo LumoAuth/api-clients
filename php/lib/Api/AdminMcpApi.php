@@ -96,6 +96,15 @@ class AdminMcpApi
         'adminMcpServersList' => [
             'application/json',
         ],
+        'adminMcpServersUserGrantsList' => [
+            'application/json',
+        ],
+        'adminMcpServersUserGrantsRemove' => [
+            'application/json',
+        ],
+        'adminMcpServersUserGrantsSet' => [
+            'application/json',
+        ],
         'patchAdminMcpServersUpdate' => [
             'application/json',
         ],
@@ -2011,15 +2020,18 @@ class AdminMcpApi
      * List MCP servers
      *
      * @param  string $orgId orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit MCP servers per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminMcpServersListResponse
      */
-    public function adminMcpServersList($orgId, string $contentType = self::contentTypes['adminMcpServersList'][0])
+    public function adminMcpServersList($orgId, $page = 1, $limit = 25, $search = null, string $contentType = self::contentTypes['adminMcpServersList'][0])
     {
-        list($response) = $this->adminMcpServersListWithHttpInfo($orgId, $contentType);
+        list($response) = $this->adminMcpServersListWithHttpInfo($orgId, $page, $limit, $search, $contentType);
         return $response;
     }
 
@@ -2029,15 +2041,18 @@ class AdminMcpApi
      * List MCP servers
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit MCP servers per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminMcpServersListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminMcpServersListWithHttpInfo($orgId, string $contentType = self::contentTypes['adminMcpServersList'][0])
+    public function adminMcpServersListWithHttpInfo($orgId, $page = 1, $limit = 25, $search = null, string $contentType = self::contentTypes['adminMcpServersList'][0])
     {
-        $request = $this->adminMcpServersListRequest($orgId, $contentType);
+        $request = $this->adminMcpServersListRequest($orgId, $page, $limit, $search, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2114,14 +2129,17 @@ class AdminMcpApi
      * List MCP servers
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit MCP servers per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminMcpServersListAsync($orgId, string $contentType = self::contentTypes['adminMcpServersList'][0])
+    public function adminMcpServersListAsync($orgId, $page = 1, $limit = 25, $search = null, string $contentType = self::contentTypes['adminMcpServersList'][0])
     {
-        return $this->adminMcpServersListAsyncWithHttpInfo($orgId, $contentType)
+        return $this->adminMcpServersListAsyncWithHttpInfo($orgId, $page, $limit, $search, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2135,15 +2153,18 @@ class AdminMcpApi
      * List MCP servers
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit MCP servers per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminMcpServersListAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['adminMcpServersList'][0])
+    public function adminMcpServersListAsyncWithHttpInfo($orgId, $page = 1, $limit = 25, $search = null, string $contentType = self::contentTypes['adminMcpServersList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminMcpServersListResponse';
-        $request = $this->adminMcpServersListRequest($orgId, $contentType);
+        $request = $this->adminMcpServersListRequest($orgId, $page, $limit, $search, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2185,12 +2206,15 @@ class AdminMcpApi
      * Create request for operation 'adminMcpServersList'
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit MCP servers per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminMcpServersListRequest($orgId, string $contentType = self::contentTypes['adminMcpServersList'][0])
+    public function adminMcpServersListRequest($orgId, $page = 1, $limit = 25, $search = null, string $contentType = self::contentTypes['adminMcpServersList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -2200,6 +2224,18 @@ class AdminMcpApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminMcpApi.adminMcpServersList, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminMcpApi.adminMcpServersList, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminMcpApi.adminMcpServersList, must be bigger than or equal to 1.');
+        }
+        
+
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/mcp/servers';
         $formParams = [];
@@ -2208,6 +2244,33 @@ class AdminMcpApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params
@@ -2276,6 +2339,956 @@ class AdminMcpApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation adminMcpServersUserGrantsList
+     *
+     * List the people allowed to call tools of an MCP server
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $serverId serverId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsList'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsListResponse
+     */
+    public function adminMcpServersUserGrantsList($orgId, $serverId, string $contentType = self::contentTypes['adminMcpServersUserGrantsList'][0])
+    {
+        list($response) = $this->adminMcpServersUserGrantsListWithHttpInfo($orgId, $serverId, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation adminMcpServersUserGrantsListWithHttpInfo
+     *
+     * List the people allowed to call tools of an MCP server
+     *
+     * @param  string $orgId (required)
+     * @param  string $serverId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsList'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsListResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function adminMcpServersUserGrantsListWithHttpInfo($orgId, $serverId, string $contentType = self::contentTypes['adminMcpServersUserGrantsList'][0])
+    {
+        $request = $this->adminMcpServersUserGrantsListRequest($orgId, $serverId, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsListResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsListResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsListResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation adminMcpServersUserGrantsListAsync
+     *
+     * List the people allowed to call tools of an MCP server
+     *
+     * @param  string $orgId (required)
+     * @param  string $serverId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminMcpServersUserGrantsListAsync($orgId, $serverId, string $contentType = self::contentTypes['adminMcpServersUserGrantsList'][0])
+    {
+        return $this->adminMcpServersUserGrantsListAsyncWithHttpInfo($orgId, $serverId, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation adminMcpServersUserGrantsListAsyncWithHttpInfo
+     *
+     * List the people allowed to call tools of an MCP server
+     *
+     * @param  string $orgId (required)
+     * @param  string $serverId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminMcpServersUserGrantsListAsyncWithHttpInfo($orgId, $serverId, string $contentType = self::contentTypes['adminMcpServersUserGrantsList'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsListResponse';
+        $request = $this->adminMcpServersUserGrantsListRequest($orgId, $serverId, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'adminMcpServersUserGrantsList'
+     *
+     * @param  string $orgId (required)
+     * @param  string $serverId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function adminMcpServersUserGrantsListRequest($orgId, $serverId, string $contentType = self::contentTypes['adminMcpServersUserGrantsList'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling adminMcpServersUserGrantsList'
+            );
+        }
+
+        // verify the required parameter 'serverId' is set
+        if ($serverId === null || (is_array($serverId) && count($serverId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $serverId when calling adminMcpServersUserGrantsList'
+            );
+        }
+
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($serverId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'serverId' . '}',
+                ObjectSerializer::toPathValue($serverId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation adminMcpServersUserGrantsRemove
+     *
+     * Remove every grant of a user on an MCP server
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $serverId serverId (required)
+     * @param  string $userId userId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsRemove'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsRemoveResponse
+     */
+    public function adminMcpServersUserGrantsRemove($orgId, $serverId, $userId, string $contentType = self::contentTypes['adminMcpServersUserGrantsRemove'][0])
+    {
+        list($response) = $this->adminMcpServersUserGrantsRemoveWithHttpInfo($orgId, $serverId, $userId, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation adminMcpServersUserGrantsRemoveWithHttpInfo
+     *
+     * Remove every grant of a user on an MCP server
+     *
+     * @param  string $orgId (required)
+     * @param  string $serverId (required)
+     * @param  string $userId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsRemove'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsRemoveResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function adminMcpServersUserGrantsRemoveWithHttpInfo($orgId, $serverId, $userId, string $contentType = self::contentTypes['adminMcpServersUserGrantsRemove'][0])
+    {
+        $request = $this->adminMcpServersUserGrantsRemoveRequest($orgId, $serverId, $userId, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsRemoveResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsRemoveResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsRemoveResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation adminMcpServersUserGrantsRemoveAsync
+     *
+     * Remove every grant of a user on an MCP server
+     *
+     * @param  string $orgId (required)
+     * @param  string $serverId (required)
+     * @param  string $userId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsRemove'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminMcpServersUserGrantsRemoveAsync($orgId, $serverId, $userId, string $contentType = self::contentTypes['adminMcpServersUserGrantsRemove'][0])
+    {
+        return $this->adminMcpServersUserGrantsRemoveAsyncWithHttpInfo($orgId, $serverId, $userId, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation adminMcpServersUserGrantsRemoveAsyncWithHttpInfo
+     *
+     * Remove every grant of a user on an MCP server
+     *
+     * @param  string $orgId (required)
+     * @param  string $serverId (required)
+     * @param  string $userId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsRemove'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminMcpServersUserGrantsRemoveAsyncWithHttpInfo($orgId, $serverId, $userId, string $contentType = self::contentTypes['adminMcpServersUserGrantsRemove'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsRemoveResponse';
+        $request = $this->adminMcpServersUserGrantsRemoveRequest($orgId, $serverId, $userId, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'adminMcpServersUserGrantsRemove'
+     *
+     * @param  string $orgId (required)
+     * @param  string $serverId (required)
+     * @param  string $userId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsRemove'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function adminMcpServersUserGrantsRemoveRequest($orgId, $serverId, $userId, string $contentType = self::contentTypes['adminMcpServersUserGrantsRemove'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling adminMcpServersUserGrantsRemove'
+            );
+        }
+
+        // verify the required parameter 'serverId' is set
+        if ($serverId === null || (is_array($serverId) && count($serverId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $serverId when calling adminMcpServersUserGrantsRemove'
+            );
+        }
+
+        // verify the required parameter 'userId' is set
+        if ($userId === null || (is_array($userId) && count($userId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $userId when calling adminMcpServersUserGrantsRemove'
+            );
+        }
+
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($serverId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'serverId' . '}',
+                ObjectSerializer::toPathValue($serverId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($userId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'userId' . '}',
+                ObjectSerializer::toPathValue($userId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation adminMcpServersUserGrantsSet
+     *
+     * Set the tools of an MCP server that a user may call
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $serverId serverId (required)
+     * @param  string $userId userId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminMcpServersGrantsSetRequest $adminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsSet'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsSetResponse
+     */
+    public function adminMcpServersUserGrantsSet($orgId, $serverId, $userId, $adminMcpServersGrantsSetRequest, string $contentType = self::contentTypes['adminMcpServersUserGrantsSet'][0])
+    {
+        list($response) = $this->adminMcpServersUserGrantsSetWithHttpInfo($orgId, $serverId, $userId, $adminMcpServersGrantsSetRequest, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation adminMcpServersUserGrantsSetWithHttpInfo
+     *
+     * Set the tools of an MCP server that a user may call
+     *
+     * @param  string $orgId (required)
+     * @param  string $serverId (required)
+     * @param  string $userId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminMcpServersGrantsSetRequest $adminMcpServersGrantsSetRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsSet'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsSetResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function adminMcpServersUserGrantsSetWithHttpInfo($orgId, $serverId, $userId, $adminMcpServersGrantsSetRequest, string $contentType = self::contentTypes['adminMcpServersUserGrantsSet'][0])
+    {
+        $request = $this->adminMcpServersUserGrantsSetRequest($orgId, $serverId, $userId, $adminMcpServersGrantsSetRequest, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsSetResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsSetResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsSetResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation adminMcpServersUserGrantsSetAsync
+     *
+     * Set the tools of an MCP server that a user may call
+     *
+     * @param  string $orgId (required)
+     * @param  string $serverId (required)
+     * @param  string $userId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminMcpServersGrantsSetRequest $adminMcpServersGrantsSetRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsSet'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminMcpServersUserGrantsSetAsync($orgId, $serverId, $userId, $adminMcpServersGrantsSetRequest, string $contentType = self::contentTypes['adminMcpServersUserGrantsSet'][0])
+    {
+        return $this->adminMcpServersUserGrantsSetAsyncWithHttpInfo($orgId, $serverId, $userId, $adminMcpServersGrantsSetRequest, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation adminMcpServersUserGrantsSetAsyncWithHttpInfo
+     *
+     * Set the tools of an MCP server that a user may call
+     *
+     * @param  string $orgId (required)
+     * @param  string $serverId (required)
+     * @param  string $userId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminMcpServersGrantsSetRequest $adminMcpServersGrantsSetRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsSet'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminMcpServersUserGrantsSetAsyncWithHttpInfo($orgId, $serverId, $userId, $adminMcpServersGrantsSetRequest, string $contentType = self::contentTypes['adminMcpServersUserGrantsSet'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsSetResponse';
+        $request = $this->adminMcpServersUserGrantsSetRequest($orgId, $serverId, $userId, $adminMcpServersGrantsSetRequest, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'adminMcpServersUserGrantsSet'
+     *
+     * @param  string $orgId (required)
+     * @param  string $serverId (required)
+     * @param  string $userId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminMcpServersGrantsSetRequest $adminMcpServersGrantsSetRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminMcpServersUserGrantsSet'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function adminMcpServersUserGrantsSetRequest($orgId, $serverId, $userId, $adminMcpServersGrantsSetRequest, string $contentType = self::contentTypes['adminMcpServersUserGrantsSet'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling adminMcpServersUserGrantsSet'
+            );
+        }
+
+        // verify the required parameter 'serverId' is set
+        if ($serverId === null || (is_array($serverId) && count($serverId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $serverId when calling adminMcpServersUserGrantsSet'
+            );
+        }
+
+        // verify the required parameter 'userId' is set
+        if ($userId === null || (is_array($userId) && count($userId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $userId when calling adminMcpServersUserGrantsSet'
+            );
+        }
+
+        // verify the required parameter 'adminMcpServersGrantsSetRequest' is set
+        if ($adminMcpServersGrantsSetRequest === null || (is_array($adminMcpServersGrantsSetRequest) && count($adminMcpServersGrantsSetRequest) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $adminMcpServersGrantsSetRequest when calling adminMcpServersUserGrantsSet'
+            );
+        }
+
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($serverId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'serverId' . '}',
+                ObjectSerializer::toPathValue($serverId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($userId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'userId' . '}',
+                ObjectSerializer::toPathValue($userId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($adminMcpServersGrantsSetRequest)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($adminMcpServersGrantsSetRequest));
+            } else {
+                $httpBody = $adminMcpServersGrantsSetRequest;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

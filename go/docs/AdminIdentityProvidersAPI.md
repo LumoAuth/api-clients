@@ -510,7 +510,7 @@ Name | Type | Description  | Notes
 
 ## AdminSocialProvidersList
 
-> AdminSocialProvidersListResponse AdminSocialProvidersList(ctx, orgId).Execute()
+> AdminSocialProvidersListResponse AdminSocialProvidersList(ctx, orgId).Page(page).Limit(limit).Enabled(enabled).Provider(provider).SortBy(sortBy).SortDir(sortDir).Execute()
 
 List social login providers
 
@@ -528,10 +528,16 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Providers per page (1 to 100). (optional) (default to 25)
+	enabled := true // bool | Only enabled (`true`) or disabled (`false`) providers. (optional)
+	provider := "provider_example" // string | Only the provider with this key, for example `google`. (optional)
+	sortBy := "sortBy_example" // string | Sort field. (optional)
+	sortDir := "sortDir_example" // string | Sort direction. Used only together with sortBy. (optional) (default to "ASC")
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminIdentityProvidersAPI.AdminSocialProvidersList(context.Background(), orgId).Execute()
+	resp, r, err := apiClient.AdminIdentityProvidersAPI.AdminSocialProvidersList(context.Background(), orgId).Page(page).Limit(limit).Enabled(enabled).Provider(provider).SortBy(sortBy).SortDir(sortDir).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminIdentityProvidersAPI.AdminSocialProvidersList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -557,6 +563,12 @@ Other parameters are passed through a pointer to a apiAdminSocialProvidersListRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Providers per page (1 to 100). | [default to 25]
+ **enabled** | **bool** | Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. | 
+ **provider** | **string** | Only the provider with this key, for example &#x60;google&#x60;. | 
+ **sortBy** | **string** | Sort field. | 
+ **sortDir** | **string** | Sort direction. Used only together with sortBy. | [default to &quot;ASC&quot;]
 
 ### Return type
 

@@ -7,10 +7,10 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** |  | [optional] 
 **RedirectUris** | Pointer to **[]string** | https, an http loopback address, or a custom native scheme. | [optional] 
 **Scopes** | Pointer to **[]string** |  | [optional] 
-**GrantTypes** | Pointer to **[]string** | At least one grant type. | [optional] 
+**GrantTypes** | Pointer to **[]string** | At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled. | [optional] 
 **IsConfidential** | Pointer to **bool** | false makes a public client (no secret, PKCE). | [optional] 
 **RequiresPkce** | Pointer to **bool** |  | [optional] 
-**CibaEnabled** | Pointer to **bool** | Needs a confidential client and the ciba plan feature. | [optional] 
+**CibaEnabled** | Pointer to **bool** | Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it. | [optional] 
 **AllowedOrigins** | Pointer to **[]string** | Browser CORS origins: http or https, a host, no path, query or fragment. Stored as scheme://host[:port]. | [optional] 
 **PostLogoutRedirectUris** | Pointer to **[]string** | Addresses that the end-session endpoint may return to (post_logout_redirect_uri). Same schemes as redirectUris. | [optional] 
 **FrontchannelLogoutUri** | Pointer to **NullableString** | OIDC Front-Channel Logout 1.0: scheme, host and port of a redirect URI, no fragment. | [optional] 
@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **AttesterIssuer** | Pointer to **NullableString** |  | [optional] 
 **AttesterJwksUri** | Pointer to **NullableString** | https address of the attester&#39;s public keys. | [optional] 
 **TokenExchangeEnabled** | Pointer to **bool** | Allow token exchange (RFC 8693) for this client. | [optional] 
+**AudienceUris** | Pointer to **[]string** | Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] &#x3D; any. | [optional] 
 **AuthorizationDetailsTypes** | Pointer to **[]string** | The organization&#39;s authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] &#x3D; none. | [optional] 
 
 ## Methods
@@ -677,6 +678,41 @@ SetTokenExchangeEnabled sets TokenExchangeEnabled field to given value.
 
 HasTokenExchangeEnabled returns a boolean if a field has been set.
 
+### GetAudienceUris
+
+`func (o *OAuthClientWrite) GetAudienceUris() []string`
+
+GetAudienceUris returns the AudienceUris field if non-nil, zero value otherwise.
+
+### GetAudienceUrisOk
+
+`func (o *OAuthClientWrite) GetAudienceUrisOk() (*[]string, bool)`
+
+GetAudienceUrisOk returns a tuple with the AudienceUris field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAudienceUris
+
+`func (o *OAuthClientWrite) SetAudienceUris(v []string)`
+
+SetAudienceUris sets AudienceUris field to given value.
+
+### HasAudienceUris
+
+`func (o *OAuthClientWrite) HasAudienceUris() bool`
+
+HasAudienceUris returns a boolean if a field has been set.
+
+### SetAudienceUrisNil
+
+`func (o *OAuthClientWrite) SetAudienceUrisNil(b bool)`
+
+ SetAudienceUrisNil sets the value for AudienceUris to be an explicit nil
+
+### UnsetAudienceUris
+`func (o *OAuthClientWrite) UnsetAudienceUris()`
+
+UnsetAudienceUris ensures that no value is present for AudienceUris, not even an explicit nil
 ### GetAuthorizationDetailsTypes
 
 `func (o *OAuthClientWrite) GetAuthorizationDetailsTypes() []string`

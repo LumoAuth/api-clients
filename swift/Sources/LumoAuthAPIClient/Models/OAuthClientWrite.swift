@@ -13,31 +13,35 @@ import AnyCodable
 /** Fields of POST /admin/clients (name is required there) and PUT|PATCH /admin/clients/{clientId} (only the fields that are sent change). The browser and sign-out fields follow the rules of the portal forms; null clears one. */
 public struct OAuthClientWrite: Codable, JSONEncodable, Hashable {
 
-    public enum AccessTokenFormat: String, Codable, CaseIterable {
+    public enum AccessTokenFormat: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case opaque = "opaque"
         case jwt = "jwt"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum TokenEndpointAuthMethod: String, Codable, CaseIterable {
+    public enum TokenEndpointAuthMethod: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case clientSecretBasic = "client_secret_basic"
         case clientSecretPost = "client_secret_post"
         case privateKeyJwt = "private_key_jwt"
         case _none = "none"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum FapiMode: String, Codable, CaseIterable {
+    public enum FapiMode: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case disabled = "disabled"
         case fapi2Baseline = "fapi2_baseline"
         case fapi2Advanced = "fapi2_advanced"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
+    public static let audienceUrisRule = ArrayRule(minItems: nil, maxItems: 20, uniqueItems: false)
     public var name: String?
     /** https, an http loopback address, or a custom native scheme. */
     public var redirectUris: [String]?
     public var scopes: [String]?
-    /** At least one grant type. */
+    /** At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled. */
     public var grantTypes: [String]?
     /** false makes a public client (no secret, PKCE). */
     public var isConfidential: Bool?
     public var requiresPkce: Bool?
-    /** Needs a confidential client and the ciba plan feature. */
+    /** Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it. */
     public var cibaEnabled: Bool?
     /** Browser CORS origins: http or https, a host, no path, query or fragment. Stored as scheme://host[:port]. */
     public var allowedOrigins: [String]?
@@ -68,10 +72,12 @@ public struct OAuthClientWrite: Codable, JSONEncodable, Hashable {
     public var attesterJwksUri: String?
     /** Allow token exchange (RFC 8693) for this client. */
     public var tokenExchangeEnabled: Bool?
+    /** Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] = any. */
+    public var audienceUris: [String]?
     /** The organization's authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] = none. */
     public var authorizationDetailsTypes: [String]?
 
-    public init(name: String? = nil, redirectUris: [String]? = nil, scopes: [String]? = nil, grantTypes: [String]? = nil, isConfidential: Bool? = nil, requiresPkce: Bool? = nil, cibaEnabled: Bool? = nil, allowedOrigins: [String]? = nil, postLogoutRedirectUris: [String]? = nil, frontchannelLogoutUri: String? = nil, backchannelLogoutUri: String? = nil, accessTokenFormat: AccessTokenFormat? = nil, tokenEndpointAuthMethod: TokenEndpointAuthMethod? = nil, jwksUri: String? = nil, jwks: [String: AnyCodable]? = nil, fapiMode: FapiMode? = nil, requirePar: Bool? = nil, dpopBoundAccessTokens: Bool? = nil, attestationBasedAuthEnabled: Bool? = nil, attesterIssuer: String? = nil, attesterJwksUri: String? = nil, tokenExchangeEnabled: Bool? = nil, authorizationDetailsTypes: [String]? = nil) {
+    public init(name: String? = nil, redirectUris: [String]? = nil, scopes: [String]? = nil, grantTypes: [String]? = nil, isConfidential: Bool? = nil, requiresPkce: Bool? = nil, cibaEnabled: Bool? = nil, allowedOrigins: [String]? = nil, postLogoutRedirectUris: [String]? = nil, frontchannelLogoutUri: String? = nil, backchannelLogoutUri: String? = nil, accessTokenFormat: AccessTokenFormat? = nil, tokenEndpointAuthMethod: TokenEndpointAuthMethod? = nil, jwksUri: String? = nil, jwks: [String: AnyCodable]? = nil, fapiMode: FapiMode? = nil, requirePar: Bool? = nil, dpopBoundAccessTokens: Bool? = nil, attestationBasedAuthEnabled: Bool? = nil, attesterIssuer: String? = nil, attesterJwksUri: String? = nil, tokenExchangeEnabled: Bool? = nil, audienceUris: [String]? = nil, authorizationDetailsTypes: [String]? = nil) {
         self.name = name
         self.redirectUris = redirectUris
         self.scopes = scopes
@@ -94,6 +100,7 @@ public struct OAuthClientWrite: Codable, JSONEncodable, Hashable {
         self.attesterIssuer = attesterIssuer
         self.attesterJwksUri = attesterJwksUri
         self.tokenExchangeEnabled = tokenExchangeEnabled
+        self.audienceUris = audienceUris
         self.authorizationDetailsTypes = authorizationDetailsTypes
     }
 
@@ -120,6 +127,7 @@ public struct OAuthClientWrite: Codable, JSONEncodable, Hashable {
         case attesterIssuer
         case attesterJwksUri
         case tokenExchangeEnabled
+        case audienceUris
         case authorizationDetailsTypes
     }
 
@@ -149,6 +157,7 @@ public struct OAuthClientWrite: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(attesterIssuer, forKey: .attesterIssuer)
         try container.encodeIfPresent(attesterJwksUri, forKey: .attesterJwksUri)
         try container.encodeIfPresent(tokenExchangeEnabled, forKey: .tokenExchangeEnabled)
+        try container.encodeIfPresent(audienceUris, forKey: .audienceUris)
         try container.encodeIfPresent(authorizationDetailsTypes, forKey: .authorizationDetailsTypes)
     }
 }

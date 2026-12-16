@@ -725,16 +725,7 @@ class PoppyVerifyResult implements ModelInterface, ArrayAccess, \JsonSerializabl
         if (is_null($error)) {
             throw new \InvalidArgumentException('non-nullable error cannot be null');
         }
-        $allowedValues = $this->getErrorAllowableValues();
-        if (!in_array($error, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'error', must be one of '%s'",
-                    $error,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['error'] = $error;
 
         return $this;

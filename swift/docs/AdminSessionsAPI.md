@@ -170,7 +170,7 @@ Name | Type | Description  | Notes
 
 # **adminSessionsList**
 ```swift
-    open class func adminSessionsList(orgId: String, completion: @escaping (_ data: AdminSessionsListResponse?, _ error: Error?) -> Void)
+    open class func adminSessionsList(orgId: String, page: Int? = nil, limit: Int? = nil, userId: String? = nil, completion: @escaping (_ data: AdminSessionsListResponse?, _ error: Error?) -> Void)
 ```
 
 List active sessions
@@ -183,9 +183,12 @@ Paginated active sessions for the organization (expired and idle-timed-out sessi
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Sessions per page (1 to 100). (optional) (default to 25)
+let userId = "userId_example" // String | Only sessions of this user (ID or email address). (optional)
 
 // List active sessions
-AdminSessionsAPI.adminSessionsList(orgId: orgId) { (response, error) in
+AdminSessionsAPI.adminSessionsList(orgId: orgId, page: page, limit: limit, userId: userId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -202,6 +205,9 @@ AdminSessionsAPI.adminSessionsList(orgId: orgId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Sessions per page (1 to 100). | [optional] [default to 25]
+ **userId** | **String** | Only sessions of this user (ID or email address). | [optional] 
 
 ### Return type
 
@@ -370,7 +376,7 @@ Name | Type | Description  | Notes
 
 # **adminTokensList**
 ```swift
-    open class func adminTokensList(orgId: String, completion: @escaping (_ data: AdminTokensListResponse?, _ error: Error?) -> Void)
+    open class func adminTokensList(orgId: String, page: Int? = nil, limit: Int? = nil, revoked: Bool? = nil, clientId: String? = nil, userId: String? = nil, completion: @escaping (_ data: AdminTokensListResponse?, _ error: Error?) -> Void)
 ```
 
 List stored (opaque) access tokens
@@ -383,9 +389,14 @@ Paginated OPAQUE access tokens issued by the organization's clients: the ones th
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Tokens per page (1 to 100). (optional) (default to 25)
+let revoked = true // Bool | Only revoked (`true`) or not revoked (`false`) tokens. (optional)
+let clientId = "clientId_example" // String | Only tokens issued to the client with this client ID. (optional)
+let userId = "userId_example" // String | Only tokens of the user with this ID. (optional)
 
 // List stored (opaque) access tokens
-AdminSessionsAPI.adminTokensList(orgId: orgId) { (response, error) in
+AdminSessionsAPI.adminTokensList(orgId: orgId, page: page, limit: limit, revoked: revoked, clientId: clientId, userId: userId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -402,6 +413,11 @@ AdminSessionsAPI.adminTokensList(orgId: orgId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Tokens per page (1 to 100). | [optional] [default to 25]
+ **revoked** | **Bool** | Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. | [optional] 
+ **clientId** | **String** | Only tokens issued to the client with this client ID. | [optional] 
+ **userId** | **String** | Only tokens of the user with this ID. | [optional] 
 
 ### Return type
 

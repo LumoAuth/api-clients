@@ -12,13 +12,14 @@ import AnyCodable
 
 public struct StartAgentEnrollmentRequestCapabilitiesItem: Codable, JSONEncodable, Hashable {
 
-    public enum Risk: String, Codable, CaseIterable {
+    public enum Risk: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case read = "read"
         case write = "write"
         case execute = "execute"
         case external = "external"
         case destructive = "destructive"
         case admin = "admin"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let labelRule = StringRule(minLength: nil, maxLength: 120, pattern: nil)
     /** A capability in canonical <resource>:<action> form (an OAuth scope value; the dot form is refused). */

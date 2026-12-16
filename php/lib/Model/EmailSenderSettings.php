@@ -376,16 +376,7 @@ class EmailSenderSettings implements ModelInterface, ArrayAccess, \JsonSerializa
         if (is_null($sender)) {
             throw new \InvalidArgumentException('non-nullable sender cannot be null');
         }
-        $allowedValues = $this->getSenderAllowableValues();
-        if (!in_array($sender, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'sender', must be one of '%s'",
-                    $sender,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['sender'] = $sender;
 
         return $this;

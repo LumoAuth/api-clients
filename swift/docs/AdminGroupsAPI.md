@@ -279,7 +279,7 @@ Name | Type | Description  | Notes
 
 # **adminGroupsGetMembers**
 ```swift
-    open class func adminGroupsGetMembers(orgId: String, groupId: String, completion: @escaping (_ data: AdminGroupsGetMembersResponse?, _ error: Error?) -> Void)
+    open class func adminGroupsGetMembers(orgId: String, groupId: String, page: Int? = nil, limit: Int? = nil, completion: @escaping (_ data: AdminGroupsGetMembersResponse?, _ error: Error?) -> Void)
 ```
 
 Get group members
@@ -291,9 +291,11 @@ import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
 let groupId = "groupId_example" // String | 
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Members per page (1 to 100). (optional) (default to 25)
 
 // Get group members
-AdminGroupsAPI.adminGroupsGetMembers(orgId: orgId, groupId: groupId) { (response, error) in
+AdminGroupsAPI.adminGroupsGetMembers(orgId: orgId, groupId: groupId, page: page, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -311,6 +313,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
  **groupId** | **String** |  | 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Members per page (1 to 100). | [optional] [default to 25]
 
 ### Return type
 
@@ -379,7 +383,7 @@ Name | Type | Description  | Notes
 
 # **adminGroupsList**
 ```swift
-    open class func adminGroupsList(orgId: String, completion: @escaping (_ data: AdminGroupsListResponse?, _ error: Error?) -> Void)
+    open class func adminGroupsList(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, sortBy: SortBy_adminGroupsList? = nil, sortDir: SortDir_adminGroupsList? = nil, completion: @escaping (_ data: AdminGroupsListResponse?, _ error: Error?) -> Void)
 ```
 
 List all groups in the organization
@@ -390,9 +394,14 @@ List all groups in the organization
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Groups per page (1 to 100). (optional) (default to 25)
+let search = "search_example" // String | Groups whose name or slug contains this text (case-sensitive). (optional)
+let sortBy = "sortBy_example" // String | Sort field. (optional) (default to .name)
+let sortDir = "sortDir_example" // String | Sort direction. (optional) (default to .asc)
 
 // List all groups in the organization
-AdminGroupsAPI.adminGroupsList(orgId: orgId) { (response, error) in
+AdminGroupsAPI.adminGroupsList(orgId: orgId, page: page, limit: limit, search: search, sortBy: sortBy, sortDir: sortDir) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -409,6 +418,11 @@ AdminGroupsAPI.adminGroupsList(orgId: orgId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Groups per page (1 to 100). | [optional] [default to 25]
+ **search** | **String** | Groups whose name or slug contains this text (case-sensitive). | [optional] 
+ **sortBy** | **String** | Sort field. | [optional] [default to .name]
+ **sortDir** | **String** | Sort direction. | [optional] [default to .asc]
 
 ### Return type
 

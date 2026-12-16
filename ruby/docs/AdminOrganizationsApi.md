@@ -406,7 +406,7 @@ end
 
 ## admin_org_members_list
 
-> <AdminOrgMembersListResponse> admin_org_members_list(org_id, organization_id)
+> <AdminOrgMembersListResponse> admin_org_members_list(org_id, organization_id, opts)
 
 List organization members
 
@@ -429,10 +429,16 @@ end
 api_instance = LumoAuthApiClient::AdminOrganizationsApi.new
 org_id = 'org_id_example' # String | 
 organization_id = 'organization_id_example' # String | 
+opts = {
+  page: 56, # Integer | Page number.
+  limit: 56, # Integer | Members per page (1 to 100).
+  search: 'search_example', # String | Members whose email address or name contains this text.
+  status: 'active' # String | Only members with this status.
+}
 
 begin
   # List organization members
-  result = api_instance.admin_org_members_list(org_id, organization_id)
+  result = api_instance.admin_org_members_list(org_id, organization_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminOrganizationsApi->admin_org_members_list: #{e}"
@@ -443,12 +449,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AdminOrgMembersListResponse>, Integer, Hash)> admin_org_members_list_with_http_info(org_id, organization_id)
+> <Array(<AdminOrgMembersListResponse>, Integer, Hash)> admin_org_members_list_with_http_info(org_id, organization_id, opts)
 
 ```ruby
 begin
   # List organization members
-  data, status_code, headers = api_instance.admin_org_members_list_with_http_info(org_id, organization_id)
+  data, status_code, headers = api_instance.admin_org_members_list_with_http_info(org_id, organization_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AdminOrgMembersListResponse>
@@ -463,6 +469,10 @@ end
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
 | **organization_id** | **String** |  |  |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Members per page (1 to 100). | [optional][default to 25] |
+| **search** | **String** | Members whose email address or name contains this text. | [optional] |
+| **status** | **String** | Only members with this status. | [optional] |
 
 ### Return type
 
@@ -1004,7 +1014,7 @@ end
 
 ## admin_organizations_list
 
-> <AdminOrganizationsListResponse> admin_organizations_list(org_id)
+> <AdminOrganizationsListResponse> admin_organizations_list(org_id, opts)
 
 List organizations
 
@@ -1026,10 +1036,16 @@ end
 
 api_instance = LumoAuthApiClient::AdminOrganizationsApi.new
 org_id = 'org_id_example' # String | 
+opts = {
+  page: 56, # Integer | Page number.
+  limit: 56, # Integer | Organizations per page (1 to 100).
+  search: 'search_example', # String | Organizations whose name or slug contains this text.
+  is_active: true # Boolean | Only active (`true`) or inactive (`false`) organizations.
+}
 
 begin
   # List organizations
-  result = api_instance.admin_organizations_list(org_id)
+  result = api_instance.admin_organizations_list(org_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminOrganizationsApi->admin_organizations_list: #{e}"
@@ -1040,12 +1056,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AdminOrganizationsListResponse>, Integer, Hash)> admin_organizations_list_with_http_info(org_id)
+> <Array(<AdminOrganizationsListResponse>, Integer, Hash)> admin_organizations_list_with_http_info(org_id, opts)
 
 ```ruby
 begin
   # List organizations
-  data, status_code, headers = api_instance.admin_organizations_list_with_http_info(org_id)
+  data, status_code, headers = api_instance.admin_organizations_list_with_http_info(org_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AdminOrganizationsListResponse>
@@ -1059,6 +1075,10 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Organizations per page (1 to 100). | [optional][default to 25] |
+| **search** | **String** | Organizations whose name or slug contains this text. | [optional] |
+| **is_active** | **Boolean** | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. | [optional] |
 
 ### Return type
 

@@ -32,7 +32,7 @@ namespace LumoAuth.ApiClient.Api
         /// Create a webhook
         /// </summary>
         /// <remarks>
-        /// Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        /// Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -44,7 +44,7 @@ namespace LumoAuth.ApiClient.Api
         /// Create a webhook
         /// </summary>
         /// <remarks>
-        /// Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        /// Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -80,8 +80,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="webhookId"></param>
+        /// <param name="limit">Deliveries to return (1 to 200). (optional, default to 50)</param>
+        /// <param name="status">Only deliveries with this status. (optional)</param>
         /// <returns>AdminWebhooksDeliveriesListResponse</returns>
-        AdminWebhooksDeliveriesListResponse AdminWebhooksDeliveriesList(string orgId, string webhookId);
+        AdminWebhooksDeliveriesListResponse AdminWebhooksDeliveriesList(string orgId, string webhookId, int? limit = default, string? status = default);
 
         /// <summary>
         /// List recent deliveries
@@ -92,8 +94,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="webhookId"></param>
+        /// <param name="limit">Deliveries to return (1 to 200). (optional, default to 50)</param>
+        /// <param name="status">Only deliveries with this status. (optional)</param>
         /// <returns>ApiResponse of AdminWebhooksDeliveriesListResponse</returns>
-        ApiResponse<AdminWebhooksDeliveriesListResponse> AdminWebhooksDeliveriesListWithHttpInfo(string orgId, string webhookId);
+        ApiResponse<AdminWebhooksDeliveriesListResponse> AdminWebhooksDeliveriesListWithHttpInfo(string orgId, string webhookId, int? limit = default, string? status = default);
         /// <summary>
         /// Replay a delivery
         /// </summary>
@@ -190,8 +194,14 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Webhooks per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)</param>
+        /// <param name="varEvent">Only webhooks that receive this event type. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to DESC)</param>
         /// <returns>AdminWebhooksListResponse</returns>
-        AdminWebhooksListResponse AdminWebhooksList(string orgId);
+        AdminWebhooksListResponse AdminWebhooksList(string orgId, int? page = default, int? limit = default, bool? isActive = default, string? varEvent = default, string? sortBy = default, string? sortDir = default);
 
         /// <summary>
         /// List webhooks
@@ -201,8 +211,14 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Webhooks per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)</param>
+        /// <param name="varEvent">Only webhooks that receive this event type. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to DESC)</param>
         /// <returns>ApiResponse of AdminWebhooksListResponse</returns>
-        ApiResponse<AdminWebhooksListResponse> AdminWebhooksListWithHttpInfo(string orgId);
+        ApiResponse<AdminWebhooksListResponse> AdminWebhooksListWithHttpInfo(string orgId, int? page = default, int? limit = default, bool? isActive = default, string? varEvent = default, string? sortBy = default, string? sortDir = default);
         /// <summary>
         /// Rotate the signing secret
         /// </summary>
@@ -253,7 +269,7 @@ namespace LumoAuth.ApiClient.Api
         /// Start a webhook tunnel
         /// </summary>
         /// <remarks>
-        /// Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        /// Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -264,7 +280,7 @@ namespace LumoAuth.ApiClient.Api
         /// Start a webhook tunnel
         /// </summary>
         /// <remarks>
-        /// Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        /// Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -297,7 +313,7 @@ namespace LumoAuth.ApiClient.Api
         /// Stream tunnel deliveries (SSE)
         /// </summary>
         /// <remarks>
-        /// Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        /// Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -309,7 +325,7 @@ namespace LumoAuth.ApiClient.Api
         /// Stream tunnel deliveries (SSE)
         /// </summary>
         /// <remarks>
-        /// Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        /// Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -416,7 +432,7 @@ namespace LumoAuth.ApiClient.Api
         /// Create a webhook
         /// </summary>
         /// <remarks>
-        /// Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        /// Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -429,7 +445,7 @@ namespace LumoAuth.ApiClient.Api
         /// Create a webhook
         /// </summary>
         /// <remarks>
-        /// Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        /// Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -471,9 +487,11 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="webhookId"></param>
+        /// <param name="limit">Deliveries to return (1 to 200). (optional, default to 50)</param>
+        /// <param name="status">Only deliveries with this status. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminWebhooksDeliveriesListResponse</returns>
-        System.Threading.Tasks.Task<AdminWebhooksDeliveriesListResponse> AdminWebhooksDeliveriesListAsync(string orgId, string webhookId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AdminWebhooksDeliveriesListResponse> AdminWebhooksDeliveriesListAsync(string orgId, string webhookId, int? limit = default, string? status = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List recent deliveries
@@ -484,9 +502,11 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="webhookId"></param>
+        /// <param name="limit">Deliveries to return (1 to 200). (optional, default to 50)</param>
+        /// <param name="status">Only deliveries with this status. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminWebhooksDeliveriesListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AdminWebhooksDeliveriesListResponse>> AdminWebhooksDeliveriesListWithHttpInfoAsync(string orgId, string webhookId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AdminWebhooksDeliveriesListResponse>> AdminWebhooksDeliveriesListWithHttpInfoAsync(string orgId, string webhookId, int? limit = default, string? status = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Replay a delivery
         /// </summary>
@@ -597,9 +617,15 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Webhooks per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)</param>
+        /// <param name="varEvent">Only webhooks that receive this event type. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to DESC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminWebhooksListResponse</returns>
-        System.Threading.Tasks.Task<AdminWebhooksListResponse> AdminWebhooksListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AdminWebhooksListResponse> AdminWebhooksListAsync(string orgId, int? page = default, int? limit = default, bool? isActive = default, string? varEvent = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List webhooks
@@ -609,9 +635,15 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Webhooks per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)</param>
+        /// <param name="varEvent">Only webhooks that receive this event type. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to DESC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminWebhooksListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AdminWebhooksListResponse>> AdminWebhooksListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AdminWebhooksListResponse>> AdminWebhooksListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, bool? isActive = default, string? varEvent = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Rotate the signing secret
         /// </summary>
@@ -666,7 +698,7 @@ namespace LumoAuth.ApiClient.Api
         /// Start a webhook tunnel
         /// </summary>
         /// <remarks>
-        /// Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        /// Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -678,7 +710,7 @@ namespace LumoAuth.ApiClient.Api
         /// Start a webhook tunnel
         /// </summary>
         /// <remarks>
-        /// Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        /// Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -714,7 +746,7 @@ namespace LumoAuth.ApiClient.Api
         /// Stream tunnel deliveries (SSE)
         /// </summary>
         /// <remarks>
-        /// Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        /// Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -727,7 +759,7 @@ namespace LumoAuth.ApiClient.Api
         /// Stream tunnel deliveries (SSE)
         /// </summary>
         /// <remarks>
-        /// Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        /// Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1053,7 +1085,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Create a webhook Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        /// Create a webhook Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1066,7 +1098,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Create a webhook Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        /// Create a webhook Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1127,7 +1159,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Create a webhook Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        /// Create a webhook Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1141,7 +1173,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Create a webhook Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        /// Create a webhook Accepts &#x60;url&#x60;, &#x60;events&#x60;, &#x60;isActive&#x60; (also as &#x60;active&#x60; or &#x60;enabled&#x60;), &#x60;type&#x60; and &#x60;configuration&#x60;. The signing secret is generated server-side and returned once in this response only: a &#x60;secret&#x60; in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 &#x60;webhook_limit_reached&#x60;.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1362,10 +1394,12 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="webhookId"></param>
+        /// <param name="limit">Deliveries to return (1 to 200). (optional, default to 50)</param>
+        /// <param name="status">Only deliveries with this status. (optional)</param>
         /// <returns>AdminWebhooksDeliveriesListResponse</returns>
-        public AdminWebhooksDeliveriesListResponse AdminWebhooksDeliveriesList(string orgId, string webhookId)
+        public AdminWebhooksDeliveriesListResponse AdminWebhooksDeliveriesList(string orgId, string webhookId, int? limit = default, string? status = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksDeliveriesListResponse> localVarResponse = AdminWebhooksDeliveriesListWithHttpInfo(orgId, webhookId);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksDeliveriesListResponse> localVarResponse = AdminWebhooksDeliveriesListWithHttpInfo(orgId, webhookId, limit, status);
             return localVarResponse.Data;
         }
 
@@ -1375,8 +1409,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="webhookId"></param>
+        /// <param name="limit">Deliveries to return (1 to 200). (optional, default to 50)</param>
+        /// <param name="status">Only deliveries with this status. (optional)</param>
         /// <returns>ApiResponse of AdminWebhooksDeliveriesListResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksDeliveriesListResponse> AdminWebhooksDeliveriesListWithHttpInfo(string orgId, string webhookId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksDeliveriesListResponse> AdminWebhooksDeliveriesListWithHttpInfo(string orgId, string webhookId, int? limit = default, string? status = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1404,6 +1440,14 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("webhookId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(webhookId)); // path parameter
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (status != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "status", status));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1435,11 +1479,13 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="webhookId"></param>
+        /// <param name="limit">Deliveries to return (1 to 200). (optional, default to 50)</param>
+        /// <param name="status">Only deliveries with this status. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminWebhooksDeliveriesListResponse</returns>
-        public async System.Threading.Tasks.Task<AdminWebhooksDeliveriesListResponse> AdminWebhooksDeliveriesListAsync(string orgId, string webhookId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AdminWebhooksDeliveriesListResponse> AdminWebhooksDeliveriesListAsync(string orgId, string webhookId, int? limit = default, string? status = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksDeliveriesListResponse> localVarResponse = await AdminWebhooksDeliveriesListWithHttpInfoAsync(orgId, webhookId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksDeliveriesListResponse> localVarResponse = await AdminWebhooksDeliveriesListWithHttpInfoAsync(orgId, webhookId, limit, status, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1449,9 +1495,11 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="webhookId"></param>
+        /// <param name="limit">Deliveries to return (1 to 200). (optional, default to 50)</param>
+        /// <param name="status">Only deliveries with this status. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminWebhooksDeliveriesListResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksDeliveriesListResponse>> AdminWebhooksDeliveriesListWithHttpInfoAsync(string orgId, string webhookId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksDeliveriesListResponse>> AdminWebhooksDeliveriesListWithHttpInfoAsync(string orgId, string webhookId, int? limit = default, string? status = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1481,6 +1529,14 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("webhookId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(webhookId)); // path parameter
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (status != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "status", status));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -2130,10 +2186,16 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Webhooks per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)</param>
+        /// <param name="varEvent">Only webhooks that receive this event type. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to DESC)</param>
         /// <returns>AdminWebhooksListResponse</returns>
-        public AdminWebhooksListResponse AdminWebhooksList(string orgId)
+        public AdminWebhooksListResponse AdminWebhooksList(string orgId, int? page = default, int? limit = default, bool? isActive = default, string? varEvent = default, string? sortBy = default, string? sortDir = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksListResponse> localVarResponse = AdminWebhooksListWithHttpInfo(orgId);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksListResponse> localVarResponse = AdminWebhooksListWithHttpInfo(orgId, page, limit, isActive, varEvent, sortBy, sortDir);
             return localVarResponse.Data;
         }
 
@@ -2142,8 +2204,14 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Webhooks per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)</param>
+        /// <param name="varEvent">Only webhooks that receive this event type. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to DESC)</param>
         /// <returns>ApiResponse of AdminWebhooksListResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksListResponse> AdminWebhooksListWithHttpInfo(string orgId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksListResponse> AdminWebhooksListWithHttpInfo(string orgId, int? page = default, int? limit = default, bool? isActive = default, string? varEvent = default, string? sortBy = default, string? sortDir = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2166,6 +2234,30 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (isActive != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "isActive", isActive));
+            }
+            if (varEvent != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "event", varEvent));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (sortDir != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortDir", sortDir));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -2196,11 +2288,17 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Webhooks per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)</param>
+        /// <param name="varEvent">Only webhooks that receive this event type. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to DESC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminWebhooksListResponse</returns>
-        public async System.Threading.Tasks.Task<AdminWebhooksListResponse> AdminWebhooksListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AdminWebhooksListResponse> AdminWebhooksListAsync(string orgId, int? page = default, int? limit = default, bool? isActive = default, string? varEvent = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksListResponse> localVarResponse = await AdminWebhooksListWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksListResponse> localVarResponse = await AdminWebhooksListWithHttpInfoAsync(orgId, page, limit, isActive, varEvent, sortBy, sortDir, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2209,9 +2307,15 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Webhooks per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. (optional)</param>
+        /// <param name="varEvent">Only webhooks that receive this event type. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to DESC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminWebhooksListResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksListResponse>> AdminWebhooksListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminWebhooksListResponse>> AdminWebhooksListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, bool? isActive = default, string? varEvent = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2236,6 +2340,30 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (isActive != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "isActive", isActive));
+            }
+            if (varEvent != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "event", varEvent));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (sortDir != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortDir", sortDir));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -2565,7 +2693,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Start a webhook tunnel Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        /// Start a webhook tunnel Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -2577,7 +2705,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Start a webhook tunnel Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        /// Start a webhook tunnel Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -2631,7 +2759,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Start a webhook tunnel Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        /// Start a webhook tunnel Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -2644,7 +2772,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Start a webhook tunnel Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        /// Start a webhook tunnel Creates a transient &#x60;tunnel://&#x60; webhook subscribed to every event (&#x60;*&#x60;) for &#x60;lumo tunnel&#x60;, with its own signing secret, returned once as &#x60;signing_secret&#x60;. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 &#x60;tunnel_limit_reached&#x60;); a tunnel whose stream stayed closed for 6 hours is removed.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -2853,7 +2981,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Stream tunnel deliveries (SSE) Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        /// Stream tunnel deliveries (SSE) Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -2866,7 +2994,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Stream tunnel deliveries (SSE) Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        /// Stream tunnel deliveries (SSE) Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -2926,7 +3054,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Stream tunnel deliveries (SSE) Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        /// Stream tunnel deliveries (SSE) Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -2940,7 +3068,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Stream tunnel deliveries (SSE) Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        /// Stream tunnel deliveries (SSE) Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with &#x60;Retry-After&#x60; before any stream output.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>

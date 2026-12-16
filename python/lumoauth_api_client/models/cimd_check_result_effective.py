@@ -42,25 +42,9 @@ class CimdCheckResultEffective(BaseModel):
     has_loopback_redirect: Optional[StrictBool] = None
     __properties: ClassVar[List[str]] = ["client_name", "application_type", "token_endpoint_auth_method", "public_client", "pkce_required", "redirect_uris", "dropped_redirect_uris", "grant_types", "scopes", "dropped_scopes", "logo_uri", "client_uri", "has_loopback_redirect"]
 
-    @field_validator('application_type')
-    def application_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `application_type` is one of: 'web', 'native'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['web', 'native']):
-            raise ValueError("must be one of enum values ('web', 'native')")
-        return value
-
-    @field_validator('token_endpoint_auth_method')
-    def token_endpoint_auth_method_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['none', 'private_key_jwt']):
-            raise ValueError("must be one of enum values ('none', 'private_key_jwt')")
-        return value
+    # `token_endpoint_auth_method` is one of: 'none', 'private_key_jwt'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -600,7 +600,6 @@ func (o *PoppyVerifyResult) UnmarshalJSON(data []byte) (err error) {
 	varPoppyVerifyResult := _PoppyVerifyResult{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPoppyVerifyResult)
 
 	if err != nil {

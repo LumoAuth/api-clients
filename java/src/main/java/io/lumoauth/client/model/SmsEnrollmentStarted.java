@@ -48,7 +48,7 @@ import io.lumoauth.client.JSON;
 /**
  * SmsEnrollmentStarted
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class SmsEnrollmentStarted {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -60,7 +60,9 @@ public class SmsEnrollmentStarted {
    */
   @JsonAdapter(StateEnum.Adapter.class)
   public enum StateEnum {
-    PENDING("pending");
+    PENDING("pending"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -83,7 +85,7 @@ public class SmsEnrollmentStarted {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<StateEnum> {
@@ -112,7 +114,7 @@ public class SmsEnrollmentStarted {
 
   public static final String SERIALIZED_NAME_MASKED_PHONE = "masked_phone";
   @SerializedName(SERIALIZED_NAME_MASKED_PHONE)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private String maskedPhone;
 
   public static final String SERIALIZED_NAME_RESEND_AFTER = "resend_after";
@@ -161,7 +163,7 @@ public class SmsEnrollmentStarted {
   }
 
 
-  public SmsEnrollmentStarted maskedPhone(@javax.annotation.Nullable String maskedPhone) {
+  public SmsEnrollmentStarted maskedPhone(@javax.annotation.Nonnull String maskedPhone) {
     this.maskedPhone = maskedPhone;
     return this;
   }
@@ -170,12 +172,12 @@ public class SmsEnrollmentStarted {
    * Get maskedPhone
    * @return maskedPhone
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public String getMaskedPhone() {
     return maskedPhone;
   }
 
-  public void setMaskedPhone(@javax.annotation.Nullable String maskedPhone) {
+  public void setMaskedPhone(@javax.annotation.Nonnull String maskedPhone) {
     this.maskedPhone = maskedPhone;
   }
 
@@ -252,7 +254,7 @@ public class SmsEnrollmentStarted {
     openapiFields = new HashSet<String>(Arrays.asList("id", "state", "masked_phone", "resend_after"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("masked_phone"));
   }
 
   /**
@@ -269,10 +271,12 @@ public class SmsEnrollmentStarted {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!SmsEnrollmentStarted.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `SmsEnrollmentStarted` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+      // Fields that this version does not know are ignored: a newer server can send them.
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : SmsEnrollmentStarted.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
@@ -286,7 +290,7 @@ public class SmsEnrollmentStarted {
       if (jsonObj.get("state") != null && !jsonObj.get("state").isJsonNull()) {
         StateEnum.validateJsonElement(jsonObj.get("state"));
       }
-      if ((jsonObj.get("masked_phone") != null && !jsonObj.get("masked_phone").isJsonNull()) && !jsonObj.get("masked_phone").isJsonPrimitive()) {
+      if (!jsonObj.get("masked_phone").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `masked_phone` to be a primitive type in the JSON string but got `%s`", jsonObj.get("masked_phone").toString()));
       }
   }

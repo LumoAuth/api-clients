@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Streams** | Pointer to [**[]SsfStream**](SsfStream.md) |  | [optional] 
+**Streams** | [**[]SsfStream**](SsfStream.md) |  | 
 
 ## Methods
 
 ### NewSsfStreamList
 
-`func NewSsfStreamList() *SsfStreamList`
+`func NewSsfStreamList(streams []SsfStream, ) *SsfStreamList`
 
 NewSsfStreamList instantiates a new SsfStreamList object
 This constructor will assign default values to properties that have it defined,
@@ -44,11 +44,6 @@ and a boolean to check if the value has been set.
 
 SetStreams sets Streams field to given value.
 
-### HasStreams
-
-`func (o *SsfStreamList) HasStreams() bool`
-
-HasStreams returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

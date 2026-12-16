@@ -1759,15 +1759,19 @@ class AdminOrganizationsApi
      *
      * @param  string $orgId orgId (required)
      * @param  string $organizationId organizationId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Members per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Members whose email address or name contains this text. (optional)
+     * @param  string|null $status Only members with this status. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminOrgMembersList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminOrgMembersListResponse
      */
-    public function adminOrgMembersList($orgId, $organizationId, string $contentType = self::contentTypes['adminOrgMembersList'][0])
+    public function adminOrgMembersList($orgId, $organizationId, $page = 1, $limit = 25, $search = null, $status = null, string $contentType = self::contentTypes['adminOrgMembersList'][0])
     {
-        list($response) = $this->adminOrgMembersListWithHttpInfo($orgId, $organizationId, $contentType);
+        list($response) = $this->adminOrgMembersListWithHttpInfo($orgId, $organizationId, $page, $limit, $search, $status, $contentType);
         return $response;
     }
 
@@ -1778,15 +1782,19 @@ class AdminOrganizationsApi
      *
      * @param  string $orgId (required)
      * @param  string $organizationId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Members per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Members whose email address or name contains this text. (optional)
+     * @param  string|null $status Only members with this status. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminOrgMembersList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminOrgMembersListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminOrgMembersListWithHttpInfo($orgId, $organizationId, string $contentType = self::contentTypes['adminOrgMembersList'][0])
+    public function adminOrgMembersListWithHttpInfo($orgId, $organizationId, $page = 1, $limit = 25, $search = null, $status = null, string $contentType = self::contentTypes['adminOrgMembersList'][0])
     {
-        $request = $this->adminOrgMembersListRequest($orgId, $organizationId, $contentType);
+        $request = $this->adminOrgMembersListRequest($orgId, $organizationId, $page, $limit, $search, $status, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1864,14 +1872,18 @@ class AdminOrganizationsApi
      *
      * @param  string $orgId (required)
      * @param  string $organizationId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Members per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Members whose email address or name contains this text. (optional)
+     * @param  string|null $status Only members with this status. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminOrgMembersList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminOrgMembersListAsync($orgId, $organizationId, string $contentType = self::contentTypes['adminOrgMembersList'][0])
+    public function adminOrgMembersListAsync($orgId, $organizationId, $page = 1, $limit = 25, $search = null, $status = null, string $contentType = self::contentTypes['adminOrgMembersList'][0])
     {
-        return $this->adminOrgMembersListAsyncWithHttpInfo($orgId, $organizationId, $contentType)
+        return $this->adminOrgMembersListAsyncWithHttpInfo($orgId, $organizationId, $page, $limit, $search, $status, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1886,15 +1898,19 @@ class AdminOrganizationsApi
      *
      * @param  string $orgId (required)
      * @param  string $organizationId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Members per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Members whose email address or name contains this text. (optional)
+     * @param  string|null $status Only members with this status. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminOrgMembersList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminOrgMembersListAsyncWithHttpInfo($orgId, $organizationId, string $contentType = self::contentTypes['adminOrgMembersList'][0])
+    public function adminOrgMembersListAsyncWithHttpInfo($orgId, $organizationId, $page = 1, $limit = 25, $search = null, $status = null, string $contentType = self::contentTypes['adminOrgMembersList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminOrgMembersListResponse';
-        $request = $this->adminOrgMembersListRequest($orgId, $organizationId, $contentType);
+        $request = $this->adminOrgMembersListRequest($orgId, $organizationId, $page, $limit, $search, $status, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1937,12 +1953,16 @@ class AdminOrganizationsApi
      *
      * @param  string $orgId (required)
      * @param  string $organizationId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Members per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Members whose email address or name contains this text. (optional)
+     * @param  string|null $status Only members with this status. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminOrgMembersList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminOrgMembersListRequest($orgId, $organizationId, string $contentType = self::contentTypes['adminOrgMembersList'][0])
+    public function adminOrgMembersListRequest($orgId, $organizationId, $page = 1, $limit = 25, $search = null, $status = null, string $contentType = self::contentTypes['adminOrgMembersList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -1959,6 +1979,19 @@ class AdminOrganizationsApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminOrganizationsApi.adminOrgMembersList, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminOrganizationsApi.adminOrgMembersList, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminOrganizationsApi.adminOrgMembersList, must be bigger than or equal to 1.');
+        }
+        
+
+
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members';
         $formParams = [];
@@ -1967,6 +2000,42 @@ class AdminOrganizationsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $status,
+            'status', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params
@@ -4195,15 +4264,19 @@ class AdminOrganizationsApi
      * List organizations
      *
      * @param  string $orgId orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Organizations per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Organizations whose name or slug contains this text. (optional)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminOrganizationsList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminOrganizationsListResponse
      */
-    public function adminOrganizationsList($orgId, string $contentType = self::contentTypes['adminOrganizationsList'][0])
+    public function adminOrganizationsList($orgId, $page = 1, $limit = 25, $search = null, $isActive = null, string $contentType = self::contentTypes['adminOrganizationsList'][0])
     {
-        list($response) = $this->adminOrganizationsListWithHttpInfo($orgId, $contentType);
+        list($response) = $this->adminOrganizationsListWithHttpInfo($orgId, $page, $limit, $search, $isActive, $contentType);
         return $response;
     }
 
@@ -4213,15 +4286,19 @@ class AdminOrganizationsApi
      * List organizations
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Organizations per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Organizations whose name or slug contains this text. (optional)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminOrganizationsList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminOrganizationsListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminOrganizationsListWithHttpInfo($orgId, string $contentType = self::contentTypes['adminOrganizationsList'][0])
+    public function adminOrganizationsListWithHttpInfo($orgId, $page = 1, $limit = 25, $search = null, $isActive = null, string $contentType = self::contentTypes['adminOrganizationsList'][0])
     {
-        $request = $this->adminOrganizationsListRequest($orgId, $contentType);
+        $request = $this->adminOrganizationsListRequest($orgId, $page, $limit, $search, $isActive, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4298,14 +4375,18 @@ class AdminOrganizationsApi
      * List organizations
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Organizations per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Organizations whose name or slug contains this text. (optional)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminOrganizationsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminOrganizationsListAsync($orgId, string $contentType = self::contentTypes['adminOrganizationsList'][0])
+    public function adminOrganizationsListAsync($orgId, $page = 1, $limit = 25, $search = null, $isActive = null, string $contentType = self::contentTypes['adminOrganizationsList'][0])
     {
-        return $this->adminOrganizationsListAsyncWithHttpInfo($orgId, $contentType)
+        return $this->adminOrganizationsListAsyncWithHttpInfo($orgId, $page, $limit, $search, $isActive, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4319,15 +4400,19 @@ class AdminOrganizationsApi
      * List organizations
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Organizations per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Organizations whose name or slug contains this text. (optional)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminOrganizationsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminOrganizationsListAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['adminOrganizationsList'][0])
+    public function adminOrganizationsListAsyncWithHttpInfo($orgId, $page = 1, $limit = 25, $search = null, $isActive = null, string $contentType = self::contentTypes['adminOrganizationsList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminOrganizationsListResponse';
-        $request = $this->adminOrganizationsListRequest($orgId, $contentType);
+        $request = $this->adminOrganizationsListRequest($orgId, $page, $limit, $search, $isActive, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4369,12 +4454,16 @@ class AdminOrganizationsApi
      * Create request for operation 'adminOrganizationsList'
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Organizations per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Organizations whose name or slug contains this text. (optional)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminOrganizationsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminOrganizationsListRequest($orgId, string $contentType = self::contentTypes['adminOrganizationsList'][0])
+    public function adminOrganizationsListRequest($orgId, $page = 1, $limit = 25, $search = null, $isActive = null, string $contentType = self::contentTypes['adminOrganizationsList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -4384,6 +4473,19 @@ class AdminOrganizationsApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminOrganizationsApi.adminOrganizationsList, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminOrganizationsApi.adminOrganizationsList, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminOrganizationsApi.adminOrganizationsList, must be bigger than or equal to 1.');
+        }
+        
+
+
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/organizations';
         $formParams = [];
@@ -4392,6 +4494,42 @@ class AdminOrganizationsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $isActive,
+            'isActive', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params

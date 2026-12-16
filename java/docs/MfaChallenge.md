@@ -28,6 +28,7 @@
 | STEP_UP | &quot;step_up&quot; |
 | ENROLL | &quot;enroll&quot; |
 | RECOVERY | &quot;recovery&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -40,6 +41,7 @@
 | DENIED | &quot;denied&quot; |
 | EXPIRED | &quot;expired&quot; |
 | FAILED | &quot;failed&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -52,6 +54,7 @@
 | EMAIL_SENT | &quot;email_sent&quot; |
 | CODE_EXPECTED | &quot;code_expected&quot; |
 | WEBAUTHN | &quot;webauthn&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

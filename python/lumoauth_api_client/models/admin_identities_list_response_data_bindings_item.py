@@ -37,15 +37,7 @@ class AdminIdentitiesListResponseDataBindingsItem(BaseModel):
     provider: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["type", "idp_id", "name_id", "subject", "legacy", "ldap_config_id", "dn", "provider"]
 
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['saml', 'oidc', 'ldap', 'social', 'social_account']):
-            raise ValueError("must be one of enum values ('saml', 'oidc', 'ldap', 'social', 'social_account')")
-        return value
+    # `type` is one of: 'saml', 'oidc', 'ldap', 'social', 'social_account'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

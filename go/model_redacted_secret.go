@@ -136,7 +136,6 @@ func (o *RedactedSecret) UnmarshalJSON(data []byte) (err error) {
 	varRedactedSecret := _RedactedSecret{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varRedactedSecret)
 
 	if err != nil {

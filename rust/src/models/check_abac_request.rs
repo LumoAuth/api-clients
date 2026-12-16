@@ -19,6 +19,9 @@ pub struct CheckAbacRequest {
     pub action: String,
     #[serde(rename = "resourceId", skip_serializing_if = "Option::is_none")]
     pub resource_id: Option<String>,
+    /// Ask about this user instead of the caller. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+    #[serde(rename = "userId", skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<uuid::Uuid>,
     /// Values of defined environment attributes.
     #[serde(rename = "environment", skip_serializing_if = "Option::is_none")]
     pub environment: Option<std::collections::HashMap<String, serde_json::Value>>,
@@ -30,6 +33,7 @@ impl CheckAbacRequest {
             resource_type,
             action,
             resource_id: None,
+            user_id: None,
             environment: None,
         }
     }

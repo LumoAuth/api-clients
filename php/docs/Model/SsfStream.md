@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**streamId** | **string** |  | [optional]
+**streamId** | **string** |  |
 **iss** | **string** |  | [optional]
 **aud** | **string** |  | [optional]
 **delivery** | [**\LumoAuth\ApiClient\Model\SsfStreamDelivery**](SsfStreamDelivery.md) |  | [optional]

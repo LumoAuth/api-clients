@@ -36,12 +36,7 @@ class AdminIdentitiesLinkRequest(BaseModel):
     ldap_only: Optional[StrictBool] = Field(default=False, description="Also disable the local password (type=ldap)")
     __properties: ClassVar[List[str]] = ["type", "idp_id", "subject", "name_id", "ldap_config_id", "dn", "ldap_only"]
 
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['saml', 'oidc', 'ldap']):
-            raise ValueError("must be one of enum values ('saml', 'oidc', 'ldap')")
-        return value
+    # `type` is one of: 'saml', 'oidc', 'ldap'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

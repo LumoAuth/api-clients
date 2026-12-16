@@ -394,16 +394,7 @@ class GetConnectionTokenResponse implements ModelInterface, ArrayAccess, \JsonSe
         if (is_null($tokenType)) {
             throw new \InvalidArgumentException('non-nullable tokenType cannot be null');
         }
-        $allowedValues = $this->getTokenTypeAllowableValues();
-        if (!in_array($tokenType, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'tokenType', must be one of '%s'",
-                    $tokenType,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['tokenType'] = $tokenType;
 
         return $this;

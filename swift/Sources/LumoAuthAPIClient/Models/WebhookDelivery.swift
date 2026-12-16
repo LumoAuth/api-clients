@@ -12,11 +12,12 @@ import AnyCodable
 
 public struct WebhookDelivery: Codable, JSONEncodable, Hashable {
 
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case pending = "pending"
         case success = "success"
         case failed = "failed"
         case deadLettered = "dead_lettered"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var id: String?
     public var webhookId: Int?

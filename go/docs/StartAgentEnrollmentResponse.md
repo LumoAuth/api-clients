@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **VerificationUri** | **string** |  | 
 **VerificationUriComplete** | **string** |  | 
 **KeyFingerprint** | **string** | First 16 characters of the RFC 7638 thumbprint of the key, in groups of four. | 
+**PreTicked** | Pointer to **int32** | How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read. | [optional] 
 **ExpiresIn** | **int32** |  | 
 **Interval** | **int32** |  | 
 
@@ -130,6 +131,31 @@ and a boolean to check if the value has been set.
 
 SetKeyFingerprint sets KeyFingerprint field to given value.
 
+
+### GetPreTicked
+
+`func (o *StartAgentEnrollmentResponse) GetPreTicked() int32`
+
+GetPreTicked returns the PreTicked field if non-nil, zero value otherwise.
+
+### GetPreTickedOk
+
+`func (o *StartAgentEnrollmentResponse) GetPreTickedOk() (*int32, bool)`
+
+GetPreTickedOk returns a tuple with the PreTicked field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPreTicked
+
+`func (o *StartAgentEnrollmentResponse) SetPreTicked(v int32)`
+
+SetPreTicked sets PreTicked field to given value.
+
+### HasPreTicked
+
+`func (o *StartAgentEnrollmentResponse) HasPreTicked() bool`
+
+HasPreTicked returns a boolean if a field has been set.
 
 ### GetExpiresIn
 

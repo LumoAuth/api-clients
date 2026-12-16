@@ -108,7 +108,6 @@ func (o *PollAgentEnrollmentRequest) UnmarshalJSON(data []byte) (err error) {
 	varPollAgentEnrollmentRequest := _PollAgentEnrollmentRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPollAgentEnrollmentRequest)
 
 	if err != nil {

@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -52,12 +53,17 @@ import io.lumoauth.client.JSON;
 /**
  * CheckAbacBulkRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class CheckAbacBulkRequest {
   public static final String SERIALIZED_NAME_CHECKS = "checks";
   @SerializedName(SERIALIZED_NAME_CHECKS)
   @javax.annotation.Nonnull
   private List<Map<String, Object>> checks = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_USER_ID = "userId";
+  @SerializedName(SERIALIZED_NAME_USER_ID)
+  @javax.annotation.Nullable
+  private UUID userId;
 
   public static final String SERIALIZED_NAME_ENVIRONMENT = "environment";
   @SerializedName(SERIALIZED_NAME_ENVIRONMENT)
@@ -91,6 +97,25 @@ public class CheckAbacBulkRequest {
 
   public void setChecks(@javax.annotation.Nonnull List<Map<String, Object>> checks) {
     this.checks = checks;
+  }
+
+
+  public CheckAbacBulkRequest userId(@javax.annotation.Nullable UUID userId) {
+    this.userId = userId;
+    return this;
+  }
+
+  /**
+   * Ask about this user instead of the caller, for every check. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key.
+   * @return userId
+   */
+  @javax.annotation.Nullable
+  public UUID getUserId() {
+    return userId;
+  }
+
+  public void setUserId(@javax.annotation.Nullable UUID userId) {
+    this.userId = userId;
   }
 
 
@@ -132,12 +157,13 @@ public class CheckAbacBulkRequest {
     }
     CheckAbacBulkRequest checkAbacBulkRequest = (CheckAbacBulkRequest) o;
     return Objects.equals(this.checks, checkAbacBulkRequest.checks) &&
+        Objects.equals(this.userId, checkAbacBulkRequest.userId) &&
         Objects.equals(this.environment, checkAbacBulkRequest.environment);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(checks, environment);
+    return Objects.hash(checks, userId, environment);
   }
 
   @Override
@@ -145,6 +171,7 @@ public class CheckAbacBulkRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class CheckAbacBulkRequest {\n");
     sb.append("    checks: ").append(toIndentedString(checks)).append("\n");
+    sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    environment: ").append(toIndentedString(environment)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -167,7 +194,7 @@ public class CheckAbacBulkRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("checks", "environment"));
+    openapiFields = new HashSet<String>(Arrays.asList("checks", "userId", "environment"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("checks"));
@@ -187,12 +214,7 @@ public class CheckAbacBulkRequest {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!CheckAbacBulkRequest.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `CheckAbacBulkRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
+      // Fields that this version does not know are ignored: a newer server can send them.
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : CheckAbacBulkRequest.openapiRequiredFields) {
@@ -206,6 +228,9 @@ public class CheckAbacBulkRequest {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
       } else if (!jsonObj.get("checks").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `checks` to be an array in the JSON string but got `%s`", jsonObj.get("checks").toString()));
+      }
+      if ((jsonObj.get("userId") != null && !jsonObj.get("userId").isJsonNull()) && !jsonObj.get("userId").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `userId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("userId").toString()));
       }
   }
 

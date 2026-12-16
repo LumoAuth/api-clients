@@ -13,14 +13,14 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SsfStreamList {
-    #[serde(rename = "streams", skip_serializing_if = "Option::is_none")]
-    pub streams: Option<Vec<models::SsfStream>>,
+    #[serde(rename = "streams")]
+    pub streams: Vec<models::SsfStream>,
 }
 
 impl SsfStreamList {
-    pub fn new() -> SsfStreamList {
+    pub fn new(streams: Vec<models::SsfStream>) -> SsfStreamList {
         SsfStreamList {
-            streams: None,
+            streams,
         }
     }
 }

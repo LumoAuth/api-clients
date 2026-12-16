@@ -19,7 +19,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -32,9 +33,10 @@ class StartAgentEnrollmentResponse(BaseModel):
     verification_uri: StrictStr
     verification_uri_complete: StrictStr
     key_fingerprint: StrictStr = Field(description="First 16 characters of the RFC 7638 thumbprint of the key, in groups of four.")
+    pre_ticked: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read.")
     expires_in: StrictInt
     interval: StrictInt
-    __properties: ClassVar[List[str]] = ["enrollment_code", "user_code", "verification_uri", "verification_uri_complete", "key_fingerprint", "expires_in", "interval"]
+    __properties: ClassVar[List[str]] = ["enrollment_code", "user_code", "verification_uri", "verification_uri_complete", "key_fingerprint", "pre_ticked", "expires_in", "interval"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,6 +94,7 @@ class StartAgentEnrollmentResponse(BaseModel):
             "verification_uri": obj.get("verification_uri"),
             "verification_uri_complete": obj.get("verification_uri_complete"),
             "key_fingerprint": obj.get("key_fingerprint"),
+            "pre_ticked": obj.get("pre_ticked"),
             "expires_in": obj.get("expires_in"),
             "interval": obj.get("interval")
         })

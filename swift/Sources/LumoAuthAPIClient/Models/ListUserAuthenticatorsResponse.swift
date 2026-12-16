@@ -12,10 +12,11 @@ import AnyCodable
 
 public struct ListUserAuthenticatorsResponse: Codable, JSONEncodable, Hashable {
 
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case protected = "protected"
         case addBackup = "add_backup"
         case atRisk = "at_risk"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var data: [MfaAuthenticator]?
     public var status: Status?

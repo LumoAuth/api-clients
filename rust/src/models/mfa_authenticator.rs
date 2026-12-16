@@ -80,6 +80,9 @@ pub enum Type {
     EmailOtp,
     #[serde(rename = "recovery_code")]
     RecoveryCode,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Type {
@@ -98,6 +101,9 @@ pub enum State {
     Suspended,
     #[serde(rename = "revoked")]
     Revoked,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for State {
@@ -118,6 +124,9 @@ pub enum TierLabel {
     Basic,
     #[serde(rename = "Recovery")]
     Recovery,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for TierLabel {

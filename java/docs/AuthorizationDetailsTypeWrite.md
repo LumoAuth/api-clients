@@ -25,6 +25,7 @@ Fields of POST /admin/authorization-details-types (type and name are required th
 | DATATYPES | &quot;datatypes&quot; |
 | IDENTIFIER | &quot;identifier&quot; |
 | PRIVILEGES | &quot;privileges&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

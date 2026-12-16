@@ -325,11 +325,14 @@ open class AdminMcpAPI {
      List MCP servers
      
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) MCP servers per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)
      - returns: AdminMcpServersListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminMcpServersList(orgId: String) async throws -> AdminMcpServersListResponse {
-        return try await adminMcpServersListWithRequestBuilder(orgId: orgId).execute().body
+    open class func adminMcpServersList(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil) async throws -> AdminMcpServersListResponse {
+        return try await adminMcpServersListWithRequestBuilder(orgId: orgId, page: page, limit: limit, search: search).execute().body
     }
 
     /**
@@ -342,13 +345,71 @@ open class AdminMcpAPI {
        - type: http
        - name: BearerAuth
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) MCP servers per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)
      - returns: RequestBuilder<AdminMcpServersListResponse> 
      */
-    open class func adminMcpServersListWithRequestBuilder(orgId: String) -> RequestBuilder<AdminMcpServersListResponse> {
+    open class func adminMcpServersListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil) -> RequestBuilder<AdminMcpServersListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "search": (wrappedValue: search?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AdminMcpServersListResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     List the people allowed to call tools of an MCP server
+     
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - returns: AdminMcpServersUserGrantsListResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminMcpServersUserGrantsList(orgId: String, serverId: String) async throws -> AdminMcpServersUserGrantsListResponse {
+        return try await adminMcpServersUserGrantsListWithRequestBuilder(orgId: orgId, serverId: serverId).execute().body
+    }
+
+    /**
+     List the people allowed to call tools of an MCP server
+     - GET /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users
+     - One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - returns: RequestBuilder<AdminMcpServersUserGrantsListResponse> 
+     */
+    open class func adminMcpServersUserGrantsListWithRequestBuilder(orgId: String, serverId: String) -> RequestBuilder<AdminMcpServersUserGrantsListResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
+        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
@@ -360,9 +421,120 @@ open class AdminMcpAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<AdminMcpServersListResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<AdminMcpServersUserGrantsListResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Remove every grant of a user on an MCP server
+     
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter userId: (path)  
+     - returns: AdminMcpServersUserGrantsRemoveResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminMcpServersUserGrantsRemove(orgId: String, serverId: String, userId: String) async throws -> AdminMcpServersUserGrantsRemoveResponse {
+        return try await adminMcpServersUserGrantsRemoveWithRequestBuilder(orgId: orgId, serverId: serverId, userId: userId).execute().body
+    }
+
+    /**
+     Remove every grant of a user on an MCP server
+     - DELETE /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter userId: (path)  
+     - returns: RequestBuilder<AdminMcpServersUserGrantsRemoveResponse> 
+     */
+    open class func adminMcpServersUserGrantsRemoveWithRequestBuilder(orgId: String, serverId: String, userId: String) -> RequestBuilder<AdminMcpServersUserGrantsRemoveResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
+        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
+        let userIdPreEscape = "\(APIHelper.mapValueToPathItem(userId))"
+        let userIdPostEscape = userIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{userId}", with: userIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AdminMcpServersUserGrantsRemoveResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Set the tools of an MCP server that a user may call
+     
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter userId: (path)  
+     - parameter adminMcpServersGrantsSetRequest: (body)  
+     - returns: AdminMcpServersUserGrantsSetResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminMcpServersUserGrantsSet(orgId: String, serverId: String, userId: String, adminMcpServersGrantsSetRequest: AdminMcpServersGrantsSetRequest) async throws -> AdminMcpServersUserGrantsSetResponse {
+        return try await adminMcpServersUserGrantsSetWithRequestBuilder(orgId: orgId, serverId: serverId, userId: userId, adminMcpServersGrantsSetRequest: adminMcpServersGrantsSetRequest).execute().body
+    }
+
+    /**
+     Set the tools of an MCP server that a user may call
+     - PUT /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}
+     - Needs `agents.edit` and `zanzibar.create`; taking a grant away with it also needs `zanzibar.delete`.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter userId: (path)  
+     - parameter adminMcpServersGrantsSetRequest: (body)  
+     - returns: RequestBuilder<AdminMcpServersUserGrantsSetResponse> 
+     */
+    open class func adminMcpServersUserGrantsSetWithRequestBuilder(orgId: String, serverId: String, userId: String, adminMcpServersGrantsSetRequest: AdminMcpServersGrantsSetRequest) -> RequestBuilder<AdminMcpServersUserGrantsSetResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
+        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
+        let userIdPreEscape = "\(APIHelper.mapValueToPathItem(userId))"
+        let userIdPostEscape = userIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{userId}", with: userIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminMcpServersGrantsSetRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AdminMcpServersUserGrantsSetResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
 
     /**

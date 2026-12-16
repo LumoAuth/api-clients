@@ -196,7 +196,6 @@ func (o *GetConnectionTokenResponse) UnmarshalJSON(data []byte) (err error) {
 	varGetConnectionTokenResponse := _GetConnectionTokenResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varGetConnectionTokenResponse)
 
 	if err != nil {

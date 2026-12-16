@@ -17,7 +17,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictStr, field_validator
+from typing import Optional
 from typing_extensions import Annotated
 from lumoauth_api_client.models.admin_webhooks_create_request import AdminWebhooksCreateRequest
 from lumoauth_api_client.models.admin_webhooks_create_response import AdminWebhooksCreateResponse
@@ -74,7 +75,7 @@ class AdminWebhooksApi:
     ) -> AdminWebhooksCreateResponse:
         """Create a webhook
 
-        Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
 
         :param org_id: (required)
         :type org_id: str
@@ -112,6 +113,7 @@ class AdminWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '409': None,
             '201': "AdminWebhooksCreateResponse",
         }
         response_data = self.api_client.call_api(
@@ -145,7 +147,7 @@ class AdminWebhooksApi:
     ) -> ApiResponse[AdminWebhooksCreateResponse]:
         """Create a webhook
 
-        Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
 
         :param org_id: (required)
         :type org_id: str
@@ -183,6 +185,7 @@ class AdminWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '409': None,
             '201': "AdminWebhooksCreateResponse",
         }
         response_data = self.api_client.call_api(
@@ -216,7 +219,7 @@ class AdminWebhooksApi:
     ) -> RESTResponseType:
         """Create a webhook
 
-        Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+        Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
 
         :param org_id: (required)
         :type org_id: str
@@ -254,6 +257,7 @@ class AdminWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '409': None,
             '201': "AdminWebhooksCreateResponse",
         }
         response_data = self.api_client.call_api(
@@ -626,6 +630,8 @@ class AdminWebhooksApi:
         self,
         org_id: StrictStr,
         webhook_id: Annotated[str, Field(strict=True)],
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="Deliveries to return (1 to 200).")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only deliveries with this status.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -647,6 +653,10 @@ class AdminWebhooksApi:
         :type org_id: str
         :param webhook_id: (required)
         :type webhook_id: str
+        :param limit: Deliveries to return (1 to 200).
+        :type limit: int
+        :param status: Only deliveries with this status.
+        :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -672,6 +682,8 @@ class AdminWebhooksApi:
         _param = self._admin_webhooks_deliveries_list_serialize(
             org_id=org_id,
             webhook_id=webhook_id,
+            limit=limit,
+            status=status,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -698,6 +710,8 @@ class AdminWebhooksApi:
         self,
         org_id: StrictStr,
         webhook_id: Annotated[str, Field(strict=True)],
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="Deliveries to return (1 to 200).")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only deliveries with this status.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -719,6 +733,10 @@ class AdminWebhooksApi:
         :type org_id: str
         :param webhook_id: (required)
         :type webhook_id: str
+        :param limit: Deliveries to return (1 to 200).
+        :type limit: int
+        :param status: Only deliveries with this status.
+        :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -744,6 +762,8 @@ class AdminWebhooksApi:
         _param = self._admin_webhooks_deliveries_list_serialize(
             org_id=org_id,
             webhook_id=webhook_id,
+            limit=limit,
+            status=status,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -770,6 +790,8 @@ class AdminWebhooksApi:
         self,
         org_id: StrictStr,
         webhook_id: Annotated[str, Field(strict=True)],
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="Deliveries to return (1 to 200).")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only deliveries with this status.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -791,6 +813,10 @@ class AdminWebhooksApi:
         :type org_id: str
         :param webhook_id: (required)
         :type webhook_id: str
+        :param limit: Deliveries to return (1 to 200).
+        :type limit: int
+        :param status: Only deliveries with this status.
+        :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -816,6 +842,8 @@ class AdminWebhooksApi:
         _param = self._admin_webhooks_deliveries_list_serialize(
             org_id=org_id,
             webhook_id=webhook_id,
+            limit=limit,
+            status=status,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -837,6 +865,8 @@ class AdminWebhooksApi:
         self,
         org_id,
         webhook_id,
+        limit,
+        status,
         _request_auth,
         _content_type,
         _headers,
@@ -863,6 +893,14 @@ class AdminWebhooksApi:
         if webhook_id is not None:
             _path_params['webhookId'] = webhook_id
         # process the query parameters
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if status is not None:
+            
+            _query_params.append(('status', status))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -2034,6 +2072,12 @@ class AdminWebhooksApi:
     def admin_webhooks_list(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Webhooks per page (1 to 100).")] = None,
+        is_active: Annotated[Optional[StrictBool], Field(description="Only active (`true`) or inactive (`false`) webhooks.")] = None,
+        event: Annotated[Optional[StrictStr], Field(description="Only webhooks that receive this event type.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sort field.")] = None,
+        sort_dir: Annotated[Optional[StrictStr], Field(description="Sort direction. Used only together with sortBy.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2053,6 +2097,18 @@ class AdminWebhooksApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Webhooks per page (1 to 100).
+        :type limit: int
+        :param is_active: Only active (`true`) or inactive (`false`) webhooks.
+        :type is_active: bool
+        :param event: Only webhooks that receive this event type.
+        :type event: str
+        :param sort_by: Sort field.
+        :type sort_by: str
+        :param sort_dir: Sort direction. Used only together with sortBy.
+        :type sort_dir: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2077,6 +2133,12 @@ class AdminWebhooksApi:
 
         _param = self._admin_webhooks_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            is_active=is_active,
+            event=event,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2101,6 +2163,12 @@ class AdminWebhooksApi:
     def admin_webhooks_list_with_http_info(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Webhooks per page (1 to 100).")] = None,
+        is_active: Annotated[Optional[StrictBool], Field(description="Only active (`true`) or inactive (`false`) webhooks.")] = None,
+        event: Annotated[Optional[StrictStr], Field(description="Only webhooks that receive this event type.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sort field.")] = None,
+        sort_dir: Annotated[Optional[StrictStr], Field(description="Sort direction. Used only together with sortBy.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2120,6 +2188,18 @@ class AdminWebhooksApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Webhooks per page (1 to 100).
+        :type limit: int
+        :param is_active: Only active (`true`) or inactive (`false`) webhooks.
+        :type is_active: bool
+        :param event: Only webhooks that receive this event type.
+        :type event: str
+        :param sort_by: Sort field.
+        :type sort_by: str
+        :param sort_dir: Sort direction. Used only together with sortBy.
+        :type sort_dir: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2144,6 +2224,12 @@ class AdminWebhooksApi:
 
         _param = self._admin_webhooks_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            is_active=is_active,
+            event=event,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2168,6 +2254,12 @@ class AdminWebhooksApi:
     def admin_webhooks_list_without_preload_content(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Webhooks per page (1 to 100).")] = None,
+        is_active: Annotated[Optional[StrictBool], Field(description="Only active (`true`) or inactive (`false`) webhooks.")] = None,
+        event: Annotated[Optional[StrictStr], Field(description="Only webhooks that receive this event type.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sort field.")] = None,
+        sort_dir: Annotated[Optional[StrictStr], Field(description="Sort direction. Used only together with sortBy.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2187,6 +2279,18 @@ class AdminWebhooksApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Webhooks per page (1 to 100).
+        :type limit: int
+        :param is_active: Only active (`true`) or inactive (`false`) webhooks.
+        :type is_active: bool
+        :param event: Only webhooks that receive this event type.
+        :type event: str
+        :param sort_by: Sort field.
+        :type sort_by: str
+        :param sort_dir: Sort direction. Used only together with sortBy.
+        :type sort_dir: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2211,6 +2315,12 @@ class AdminWebhooksApi:
 
         _param = self._admin_webhooks_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            is_active=is_active,
+            event=event,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2230,6 +2340,12 @@ class AdminWebhooksApi:
     def _admin_webhooks_list_serialize(
         self,
         org_id,
+        page,
+        limit,
+        is_active,
+        event,
+        sort_by,
+        sort_dir,
         _request_auth,
         _content_type,
         _headers,
@@ -2254,6 +2370,30 @@ class AdminWebhooksApi:
         if org_id is not None:
             _path_params['orgId'] = org_id
         # process the query parameters
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if is_active is not None:
+            
+            _query_params.append(('isActive', is_active))
+            
+        if event is not None:
+            
+            _query_params.append(('event', event))
+            
+        if sort_by is not None:
+            
+            _query_params.append(('sortBy', sort_by))
+            
+        if sort_dir is not None:
+            
+            _query_params.append(('sortDir', sort_dir))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -2632,6 +2772,7 @@ class AdminWebhooksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AdminWebhooksTestResponse",
             '404': None,
+            '429': None,
             '502': None,
         }
         response_data = self.api_client.call_api(
@@ -2705,6 +2846,7 @@ class AdminWebhooksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AdminWebhooksTestResponse",
             '404': None,
+            '429': None,
             '502': None,
         }
         response_data = self.api_client.call_api(
@@ -2778,6 +2920,7 @@ class AdminWebhooksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AdminWebhooksTestResponse",
             '404': None,
+            '429': None,
             '502': None,
         }
         response_data = self.api_client.call_api(
@@ -2874,7 +3017,7 @@ class AdminWebhooksApi:
     ) -> AdminWebhooksTunnelStartResponse:
         """Start a webhook tunnel
 
-        Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
 
         :param org_id: (required)
         :type org_id: str
@@ -2909,6 +3052,7 @@ class AdminWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '409': None,
             '200': "AdminWebhooksTunnelStartResponse",
         }
         response_data = self.api_client.call_api(
@@ -2941,7 +3085,7 @@ class AdminWebhooksApi:
     ) -> ApiResponse[AdminWebhooksTunnelStartResponse]:
         """Start a webhook tunnel
 
-        Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
 
         :param org_id: (required)
         :type org_id: str
@@ -2976,6 +3120,7 @@ class AdminWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '409': None,
             '200': "AdminWebhooksTunnelStartResponse",
         }
         response_data = self.api_client.call_api(
@@ -3008,7 +3153,7 @@ class AdminWebhooksApi:
     ) -> RESTResponseType:
         """Start a webhook tunnel
 
-        Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+        Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
 
         :param org_id: (required)
         :type org_id: str
@@ -3043,6 +3188,7 @@ class AdminWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            '409': None,
             '200': "AdminWebhooksTunnelStartResponse",
         }
         response_data = self.api_client.call_api(
@@ -3420,7 +3566,7 @@ class AdminWebhooksApi:
     ) -> str:
         """Stream tunnel deliveries (SSE)
 
-        Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
 
         :param org_id: (required)
         :type org_id: str
@@ -3461,6 +3607,7 @@ class AdminWebhooksApi:
             '200': "str",
             '400': None,
             '404': None,
+            '429': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3493,7 +3640,7 @@ class AdminWebhooksApi:
     ) -> ApiResponse[str]:
         """Stream tunnel deliveries (SSE)
 
-        Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
 
         :param org_id: (required)
         :type org_id: str
@@ -3534,6 +3681,7 @@ class AdminWebhooksApi:
             '200': "str",
             '400': None,
             '404': None,
+            '429': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3566,7 +3714,7 @@ class AdminWebhooksApi:
     ) -> RESTResponseType:
         """Stream tunnel deliveries (SSE)
 
-        Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+        Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
 
         :param org_id: (required)
         :type org_id: str
@@ -3607,6 +3755,7 @@ class AdminWebhooksApi:
             '200': "str",
             '400': None,
             '404': None,
+            '429': None,
         }
         response_data = self.api_client.call_api(
             *_param,

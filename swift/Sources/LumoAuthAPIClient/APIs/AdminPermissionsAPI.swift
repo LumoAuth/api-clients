@@ -157,14 +157,39 @@ open class AdminPermissionsAPI {
     }
 
     /**
+     * enum for parameter sortBy
+     */
+    public enum SortBy_adminPermissionsList: String, CaseIterable {
+        case name = "name"
+        case slug = "slug"
+        case resource = "resource"
+        case action = "action"
+        case createdat = "createdAt"
+    }
+
+    /**
+     * enum for parameter sortDir
+     */
+    public enum SortDir_adminPermissionsList: String, CaseIterable {
+        case asc = "ASC"
+        case desc = "DESC"
+    }
+
+    /**
      List all available permissions for the organization
      
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Permissions per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) Permissions whose name or slug contains this text (case-sensitive). (optional)
+     - parameter resource: (query) Only permissions on this resource. (optional)
+     - parameter sortBy: (query) Sort field. (optional, default to .name)
+     - parameter sortDir: (query) Sort direction. (optional, default to .asc)
      - returns: AdminPermissionsListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminPermissionsList(orgId: String) async throws -> AdminPermissionsListResponse {
-        return try await adminPermissionsListWithRequestBuilder(orgId: orgId).execute().body
+    open class func adminPermissionsList(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, resource: String? = nil, sortBy: SortBy_adminPermissionsList? = nil, sortDir: SortDir_adminPermissionsList? = nil) async throws -> AdminPermissionsListResponse {
+        return try await adminPermissionsListWithRequestBuilder(orgId: orgId, page: page, limit: limit, search: search, resource: resource, sortBy: sortBy, sortDir: sortDir).execute().body
     }
 
     /**
@@ -177,9 +202,15 @@ open class AdminPermissionsAPI {
        - type: http
        - name: BearerAuth
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Permissions per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) Permissions whose name or slug contains this text (case-sensitive). (optional)
+     - parameter resource: (query) Only permissions on this resource. (optional)
+     - parameter sortBy: (query) Sort field. (optional, default to .name)
+     - parameter sortDir: (query) Sort direction. (optional, default to .asc)
      - returns: RequestBuilder<AdminPermissionsListResponse> 
      */
-    open class func adminPermissionsListWithRequestBuilder(orgId: String) -> RequestBuilder<AdminPermissionsListResponse> {
+    open class func adminPermissionsListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, resource: String? = nil, sortBy: SortBy_adminPermissionsList? = nil, sortDir: SortDir_adminPermissionsList? = nil) -> RequestBuilder<AdminPermissionsListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/permissions"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -187,7 +218,15 @@ open class AdminPermissionsAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "search": (wrappedValue: search?.encodeToJSON(), isExplode: true),
+            "resource": (wrappedValue: resource?.encodeToJSON(), isExplode: true),
+            "sortBy": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+            "sortDir": (wrappedValue: sortDir?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

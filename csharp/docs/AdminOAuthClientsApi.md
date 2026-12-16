@@ -655,7 +655,7 @@ catch (ApiException e)
 
 <a id="disableclient"></a>
 # **DisableClient**
-> UpdateClientResponse DisableClient (string orgId, string clientId)
+> EnableClientResponse DisableClient (string orgId, string clientId)
 
 Disable an OAuth client
 
@@ -693,7 +693,7 @@ namespace Example
             try
             {
                 // Disable an OAuth client
-                UpdateClientResponse result = apiInstance.DisableClient(orgId, clientId);
+                EnableClientResponse result = apiInstance.DisableClient(orgId, clientId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -714,7 +714,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Disable an OAuth client
-    ApiResponse<UpdateClientResponse> response = apiInstance.DisableClientWithHttpInfo(orgId, clientId);
+    ApiResponse<EnableClientResponse> response = apiInstance.DisableClientWithHttpInfo(orgId, clientId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -736,7 +736,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**UpdateClientResponse**](UpdateClientResponse.md)
+[**EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -758,7 +758,7 @@ catch (ApiException e)
 
 <a id="enableclient"></a>
 # **EnableClient**
-> UpdateClientResponse EnableClient (string orgId, string clientId)
+> EnableClientResponse EnableClient (string orgId, string clientId)
 
 Enable an OAuth client
 
@@ -798,7 +798,7 @@ namespace Example
             try
             {
                 // Enable an OAuth client
-                UpdateClientResponse result = apiInstance.EnableClient(orgId, clientId);
+                EnableClientResponse result = apiInstance.EnableClient(orgId, clientId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -819,7 +819,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Enable an OAuth client
-    ApiResponse<UpdateClientResponse> response = apiInstance.EnableClientWithHttpInfo(orgId, clientId);
+    ApiResponse<EnableClientResponse> response = apiInstance.EnableClientWithHttpInfo(orgId, clientId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -841,7 +841,7 @@ catch (ApiException e)
 
 ### Return type
 
-[**UpdateClientResponse**](UpdateClientResponse.md)
+[**EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -1275,7 +1275,7 @@ catch (ApiException e)
 
 <a id="listclients"></a>
 # **ListClients**
-> ListClientsResponse ListClients (string orgId)
+> ListClientsResponse ListClients (string orgId, int? page = null, int? limit = null, string? search = null, bool? isPublic = null)
 
 List OAuth clients
 
@@ -1308,11 +1308,15 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdminOAuthClientsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
+            var page = 1;  // int? | Page number. (optional)  (default to 1)
+            var limit = 25;  // int? | Clients per page (1 to 100). (optional)  (default to 25)
+            var search = "search_example";  // string? | Clients whose name or client ID contains this text (case-sensitive). (optional) 
+            var isPublic = true;  // bool? | Only public (`true`) or only confidential (`false`) clients. (optional) 
 
             try
             {
                 // List OAuth clients
-                ListClientsResponse result = apiInstance.ListClients(orgId);
+                ListClientsResponse result = apiInstance.ListClients(orgId, page, limit, search, isPublic);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1333,7 +1337,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List OAuth clients
-    ApiResponse<ListClientsResponse> response = apiInstance.ListClientsWithHttpInfo(orgId);
+    ApiResponse<ListClientsResponse> response = apiInstance.ListClientsWithHttpInfo(orgId, page, limit, search, isPublic);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1351,6 +1355,10 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
+| **page** | **int?** | Page number. | [optional] [default to 1] |
+| **limit** | **int?** | Clients per page (1 to 100). | [optional] [default to 25] |
+| **search** | **string?** | Clients whose name or client ID contains this text (case-sensitive). | [optional]  |
+| **isPublic** | **bool?** | Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. | [optional]  |
 
 ### Return type
 

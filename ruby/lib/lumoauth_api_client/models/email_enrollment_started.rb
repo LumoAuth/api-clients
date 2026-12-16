@@ -103,6 +103,8 @@ module LumoAuthApiClient
 
       if attributes.key?(:'masked_email')
         self.masked_email = attributes[:'masked_email']
+      else
+        self.masked_email = nil
       end
     end
 
@@ -111,6 +113,10 @@ module LumoAuthApiClient
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if @masked_email.nil?
+        invalid_properties.push('invalid value for "masked_email", masked_email cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -120,17 +126,25 @@ module LumoAuthApiClient
       warn '[DEPRECATED] the `valid?` method is obsolete'
       state_validator = EnumAttributeValidator.new('String', ["pending"])
       return false unless state_validator.valid?(@state)
+      return false if @masked_email.nil?
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] state Object to be assigned
     def state=(state)
-      validator = EnumAttributeValidator.new('String', ["pending"])
-      unless validator.valid?(state)
-        fail ArgumentError, "invalid value for \"state\", must be one of #{validator.allowable_values}."
-      end
       @state = state
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] masked_email Value to be assigned
+    def masked_email=(masked_email)
+      if masked_email.nil?
+        fail ArgumentError, 'masked_email cannot be nil'
+      end
+
+      @masked_email = masked_email
     end
 
     # Checks equality by comparing each attribute.

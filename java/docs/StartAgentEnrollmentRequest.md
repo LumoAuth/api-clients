@@ -24,6 +24,7 @@
 | OPENCLAW | &quot;openclaw&quot; |
 | HERMES | &quot;hermes&quot; |
 | OTHER | &quot;other&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

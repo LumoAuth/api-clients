@@ -91,7 +91,11 @@ public class AdminAbacApiTest {
     @Test
     public void abacAttributesListTest() throws ApiException {
         String orgId = null;
-        AbacAttributesListResponse response = api.abacAttributesList(orgId);
+        Integer page = null;
+        Integer limit = null;
+        String type = null;
+        String search = null;
+        AbacAttributesListResponse response = api.abacAttributesList(orgId, page, limit, type, search);
         // TODO: test validations
     }
 
@@ -143,7 +147,12 @@ public class AdminAbacApiTest {
     public void abacPoliciesListTest() throws ApiException {
         String orgId = null;
         String action = null;
-        AbacPoliciesListResponse response = api.abacPoliciesList(orgId, action);
+        Integer page = null;
+        Integer limit = null;
+        String resourceType = null;
+        Boolean isActive = null;
+        String search = null;
+        AbacPoliciesListResponse response = api.abacPoliciesList(orgId, action, page, limit, resourceType, isActive, search);
         // TODO: test validations
     }
 

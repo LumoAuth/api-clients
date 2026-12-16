@@ -473,7 +473,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_org_members_list**
-> AdminOrgMembersListResponse admin_org_members_list(org_id, organization_id)
+> AdminOrgMembersListResponse admin_org_members_list(org_id, organization_id, page=page, limit=limit, search=search, status=status)
 
 List organization members
 
@@ -516,10 +516,14 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     api_instance = lumoauth_api_client.AdminOrganizationsApi(api_client)
     org_id = 'org_id_example' # str | 
     organization_id = 'organization_id_example' # str | 
+    page = 1 # int | Page number. (optional) (default to 1)
+    limit = 25 # int | Members per page (1 to 100). (optional) (default to 25)
+    search = 'search_example' # str | Members whose email address or name contains this text. (optional)
+    status = 'status_example' # str | Only members with this status. (optional)
 
     try:
         # List organization members
-        api_response = api_instance.admin_org_members_list(org_id, organization_id)
+        api_response = api_instance.admin_org_members_list(org_id, organization_id, page=page, limit=limit, search=search, status=status)
         print("The response of AdminOrganizationsApi->admin_org_members_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -535,6 +539,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
  **organization_id** | **str**|  | 
+ **page** | **int**| Page number. | [optional] [default to 1]
+ **limit** | **int**| Members per page (1 to 100). | [optional] [default to 25]
+ **search** | **str**| Members whose email address or name contains this text. | [optional] 
+ **status** | **str**| Only members with this status. | [optional] 
 
 ### Return type
 
@@ -1175,7 +1183,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_organizations_list**
-> AdminOrganizationsListResponse admin_organizations_list(org_id)
+> AdminOrganizationsListResponse admin_organizations_list(org_id, page=page, limit=limit, search=search, is_active=is_active)
 
 List organizations
 
@@ -1217,10 +1225,14 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lumoauth_api_client.AdminOrganizationsApi(api_client)
     org_id = 'org_id_example' # str | 
+    page = 1 # int | Page number. (optional) (default to 1)
+    limit = 25 # int | Organizations per page (1 to 100). (optional) (default to 25)
+    search = 'search_example' # str | Organizations whose name or slug contains this text. (optional)
+    is_active = True # bool | Only active (`true`) or inactive (`false`) organizations. (optional)
 
     try:
         # List organizations
-        api_response = api_instance.admin_organizations_list(org_id)
+        api_response = api_instance.admin_organizations_list(org_id, page=page, limit=limit, search=search, is_active=is_active)
         print("The response of AdminOrganizationsApi->admin_organizations_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -1235,6 +1247,10 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
+ **page** | **int**| Page number. | [optional] [default to 1]
+ **limit** | **int**| Organizations per page (1 to 100). | [optional] [default to 25]
+ **search** | **str**| Organizations whose name or slug contains this text. | [optional] 
+ **is_active** | **bool**| Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. | [optional] 
 
 ### Return type
 

@@ -94,8 +94,11 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Sessions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="userId">Only sessions of this user (ID or email address). (optional)</param>
         /// <returns>AdminSessionsListResponse</returns>
-        AdminSessionsListResponse AdminSessionsList(string orgId);
+        AdminSessionsListResponse AdminSessionsList(string orgId, int? page = default, int? limit = default, string? userId = default);
 
         /// <summary>
         /// List active sessions
@@ -105,8 +108,11 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Sessions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="userId">Only sessions of this user (ID or email address). (optional)</param>
         /// <returns>ApiResponse of AdminSessionsListResponse</returns>
-        ApiResponse<AdminSessionsListResponse> AdminSessionsListWithHttpInfo(string orgId);
+        ApiResponse<AdminSessionsListResponse> AdminSessionsListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? userId = default);
         /// <summary>
         /// Revoke a session
         /// </summary>
@@ -176,8 +182,13 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Tokens per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="revoked">Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)</param>
+        /// <param name="clientId">Only tokens issued to the client with this client ID. (optional)</param>
+        /// <param name="userId">Only tokens of the user with this ID. (optional)</param>
         /// <returns>AdminTokensListResponse</returns>
-        AdminTokensListResponse AdminTokensList(string orgId);
+        AdminTokensListResponse AdminTokensList(string orgId, int? page = default, int? limit = default, bool? revoked = default, string? clientId = default, string? userId = default);
 
         /// <summary>
         /// List stored (opaque) access tokens
@@ -187,8 +198,13 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Tokens per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="revoked">Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)</param>
+        /// <param name="clientId">Only tokens issued to the client with this client ID. (optional)</param>
+        /// <param name="userId">Only tokens of the user with this ID. (optional)</param>
         /// <returns>ApiResponse of AdminTokensListResponse</returns>
-        ApiResponse<AdminTokensListResponse> AdminTokensListWithHttpInfo(string orgId);
+        ApiResponse<AdminTokensListResponse> AdminTokensListWithHttpInfo(string orgId, int? page = default, int? limit = default, bool? revoked = default, string? clientId = default, string? userId = default);
         /// <summary>
         /// Revoke a token
         /// </summary>
@@ -408,9 +424,12 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Sessions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="userId">Only sessions of this user (ID or email address). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminSessionsListResponse</returns>
-        System.Threading.Tasks.Task<AdminSessionsListResponse> AdminSessionsListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AdminSessionsListResponse> AdminSessionsListAsync(string orgId, int? page = default, int? limit = default, string? userId = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List active sessions
@@ -420,9 +439,12 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Sessions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="userId">Only sessions of this user (ID or email address). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminSessionsListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AdminSessionsListResponse>> AdminSessionsListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AdminSessionsListResponse>> AdminSessionsListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? userId = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Revoke a session
         /// </summary>
@@ -504,9 +526,14 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Tokens per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="revoked">Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)</param>
+        /// <param name="clientId">Only tokens issued to the client with this client ID. (optional)</param>
+        /// <param name="userId">Only tokens of the user with this ID. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminTokensListResponse</returns>
-        System.Threading.Tasks.Task<AdminTokensListResponse> AdminTokensListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AdminTokensListResponse> AdminTokensListAsync(string orgId, int? page = default, int? limit = default, bool? revoked = default, string? clientId = default, string? userId = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List stored (opaque) access tokens
@@ -516,9 +543,14 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Tokens per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="revoked">Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)</param>
+        /// <param name="clientId">Only tokens issued to the client with this client ID. (optional)</param>
+        /// <param name="userId">Only tokens of the user with this ID. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminTokensListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AdminTokensListResponse>> AdminTokensListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AdminTokensListResponse>> AdminTokensListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, bool? revoked = default, string? clientId = default, string? userId = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Revoke a token
         /// </summary>
@@ -1326,10 +1358,13 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Sessions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="userId">Only sessions of this user (ID or email address). (optional)</param>
         /// <returns>AdminSessionsListResponse</returns>
-        public AdminSessionsListResponse AdminSessionsList(string orgId)
+        public AdminSessionsListResponse AdminSessionsList(string orgId, int? page = default, int? limit = default, string? userId = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminSessionsListResponse> localVarResponse = AdminSessionsListWithHttpInfo(orgId);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminSessionsListResponse> localVarResponse = AdminSessionsListWithHttpInfo(orgId, page, limit, userId);
             return localVarResponse.Data;
         }
 
@@ -1338,8 +1373,11 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Sessions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="userId">Only sessions of this user (ID or email address). (optional)</param>
         /// <returns>ApiResponse of AdminSessionsListResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AdminSessionsListResponse> AdminSessionsListWithHttpInfo(string orgId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminSessionsListResponse> AdminSessionsListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? userId = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1362,6 +1400,18 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (userId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "userId", userId));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1392,11 +1442,14 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Sessions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="userId">Only sessions of this user (ID or email address). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminSessionsListResponse</returns>
-        public async System.Threading.Tasks.Task<AdminSessionsListResponse> AdminSessionsListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AdminSessionsListResponse> AdminSessionsListAsync(string orgId, int? page = default, int? limit = default, string? userId = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminSessionsListResponse> localVarResponse = await AdminSessionsListWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminSessionsListResponse> localVarResponse = await AdminSessionsListWithHttpInfoAsync(orgId, page, limit, userId, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1405,9 +1458,12 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Sessions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="userId">Only sessions of this user (ID or email address). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminSessionsListResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminSessionsListResponse>> AdminSessionsListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminSessionsListResponse>> AdminSessionsListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? userId = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1432,6 +1488,18 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (userId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "userId", userId));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1904,10 +1972,15 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Tokens per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="revoked">Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)</param>
+        /// <param name="clientId">Only tokens issued to the client with this client ID. (optional)</param>
+        /// <param name="userId">Only tokens of the user with this ID. (optional)</param>
         /// <returns>AdminTokensListResponse</returns>
-        public AdminTokensListResponse AdminTokensList(string orgId)
+        public AdminTokensListResponse AdminTokensList(string orgId, int? page = default, int? limit = default, bool? revoked = default, string? clientId = default, string? userId = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminTokensListResponse> localVarResponse = AdminTokensListWithHttpInfo(orgId);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminTokensListResponse> localVarResponse = AdminTokensListWithHttpInfo(orgId, page, limit, revoked, clientId, userId);
             return localVarResponse.Data;
         }
 
@@ -1916,8 +1989,13 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Tokens per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="revoked">Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)</param>
+        /// <param name="clientId">Only tokens issued to the client with this client ID. (optional)</param>
+        /// <param name="userId">Only tokens of the user with this ID. (optional)</param>
         /// <returns>ApiResponse of AdminTokensListResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AdminTokensListResponse> AdminTokensListWithHttpInfo(string orgId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminTokensListResponse> AdminTokensListWithHttpInfo(string orgId, int? page = default, int? limit = default, bool? revoked = default, string? clientId = default, string? userId = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1940,6 +2018,26 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (revoked != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "revoked", revoked));
+            }
+            if (clientId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "clientId", clientId));
+            }
+            if (userId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "userId", userId));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1970,11 +2068,16 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Tokens per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="revoked">Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)</param>
+        /// <param name="clientId">Only tokens issued to the client with this client ID. (optional)</param>
+        /// <param name="userId">Only tokens of the user with this ID. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminTokensListResponse</returns>
-        public async System.Threading.Tasks.Task<AdminTokensListResponse> AdminTokensListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AdminTokensListResponse> AdminTokensListAsync(string orgId, int? page = default, int? limit = default, bool? revoked = default, string? clientId = default, string? userId = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminTokensListResponse> localVarResponse = await AdminTokensListWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminTokensListResponse> localVarResponse = await AdminTokensListWithHttpInfoAsync(orgId, page, limit, revoked, clientId, userId, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1983,9 +2086,14 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Tokens per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="revoked">Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)</param>
+        /// <param name="clientId">Only tokens issued to the client with this client ID. (optional)</param>
+        /// <param name="userId">Only tokens of the user with this ID. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminTokensListResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminTokensListResponse>> AdminTokensListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminTokensListResponse>> AdminTokensListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, bool? revoked = default, string? clientId = default, string? userId = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2010,6 +2118,26 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (revoked != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "revoked", revoked));
+            }
+            if (clientId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "clientId", clientId));
+            }
+            if (userId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "userId", userId));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))

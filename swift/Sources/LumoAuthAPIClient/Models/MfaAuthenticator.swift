@@ -13,7 +13,7 @@ import AnyCodable
 /** One enrolled authenticator. &#x60;id&#x60; is a stable reference such as &#x60;totp:12&#x60; or &#x60;passkey:7&#x60;. */
 public struct MfaAuthenticator: Codable, JSONEncodable, Hashable {
 
-    public enum ModelType: String, Codable, CaseIterable {
+    public enum ModelType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case passkey = "passkey"
         case push = "push"
         case totp = "totp"
@@ -21,19 +21,22 @@ public struct MfaAuthenticator: Codable, JSONEncodable, Hashable {
         case voiceOtp = "voice_otp"
         case emailOtp = "email_otp"
         case recoveryCode = "recovery_code"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum State: String, Codable, CaseIterable {
+    public enum State: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case pending = "pending"
         case active = "active"
         case suspended = "suspended"
         case revoked = "revoked"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum TierLabel: String, Codable, CaseIterable {
+    public enum TierLabel: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case strongest = "Strongest"
         case strong = "Strong"
         case standard = "Standard"
         case basic = "Basic"
         case recovery = "Recovery"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let displayNameRule = StringRule(minLength: nil, maxLength: 64, pattern: nil)
     public static let tierRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 5, exclusiveMaximum: false, multipleOf: nil)

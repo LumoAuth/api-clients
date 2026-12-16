@@ -36,16 +36,26 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SsfStreamList" /> class.
         /// </summary>
-        /// <param name="streams">streams.</param>
+        [JsonConstructorAttribute]
+        protected SsfStreamList() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SsfStreamList" /> class.
+        /// </summary>
+        /// <param name="streams">streams (required).</param>
         public SsfStreamList(List<SsfStream> streams = default)
         {
+            // to ensure "streams" is required (not null)
+            if (streams == null)
+            {
+                throw new ArgumentNullException("streams is a required property for SsfStreamList and cannot be null");
+            }
             this.Streams = streams;
         }
 
         /// <summary>
         /// Gets or Sets Streams
         /// </summary>
-        [DataMember(Name = "streams", EmitDefaultValue = false)]
+        [DataMember(Name = "streams", IsRequired = true, EmitDefaultValue = true)]
         public List<SsfStream> Streams { get; set; }
 
         /// <summary>

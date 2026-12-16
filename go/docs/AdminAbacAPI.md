@@ -234,7 +234,7 @@ Name | Type | Description  | Notes
 
 ## AbacAttributesList
 
-> AbacAttributesListResponse AbacAttributesList(ctx, orgId).Execute()
+> AbacAttributesListResponse AbacAttributesList(ctx, orgId).Page(page).Limit(limit).Type_(type_).Search(search).Execute()
 
 List attribute definitions
 
@@ -252,10 +252,14 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Attribute definitions per page (1 to 100). (optional) (default to 25)
+	type_ := "type__example" // string | Only attributes of this type. (optional)
+	search := "search_example" // string | Attributes whose name, slug or description contains this text (case-sensitive). (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminAbacAPI.AbacAttributesList(context.Background(), orgId).Execute()
+	resp, r, err := apiClient.AdminAbacAPI.AbacAttributesList(context.Background(), orgId).Page(page).Limit(limit).Type_(type_).Search(search).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminAbacAPI.AbacAttributesList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -281,6 +285,10 @@ Other parameters are passed through a pointer to a apiAbacAttributesListRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Attribute definitions per page (1 to 100). | [default to 25]
+ **type_** | **string** | Only attributes of this type. | 
+ **search** | **string** | Attributes whose name, slug or description contains this text (case-sensitive). | 
 
 ### Return type
 
@@ -514,7 +522,7 @@ Name | Type | Description  | Notes
 
 ## AbacPoliciesList
 
-> AbacPoliciesListResponse AbacPoliciesList(ctx, orgId).Action(action).Execute()
+> AbacPoliciesListResponse AbacPoliciesList(ctx, orgId).Action(action).Page(page).Limit(limit).ResourceType(resourceType).IsActive(isActive).Search(search).Execute()
 
 List ABAC policies
 
@@ -533,10 +541,15 @@ import (
 func main() {
 	orgId := "orgId_example" // string | 
 	action := "action_example" // string | Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`. (optional)
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Policies per page (1 to 100). (optional) (default to 25)
+	resourceType := "resourceType_example" // string | Only policies for this resource type. (optional)
+	isActive := true // bool | Only active (`true`) or inactive (`false`) policies. (optional)
+	search := "search_example" // string | Policies whose name, slug or description contains this text (case-sensitive). (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminAbacAPI.AbacPoliciesList(context.Background(), orgId).Action(action).Execute()
+	resp, r, err := apiClient.AdminAbacAPI.AbacPoliciesList(context.Background(), orgId).Action(action).Page(page).Limit(limit).ResourceType(resourceType).IsActive(isActive).Search(search).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminAbacAPI.AbacPoliciesList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -563,6 +576,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **action** | **string** | Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. | 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Policies per page (1 to 100). | [default to 25]
+ **resourceType** | **string** | Only policies for this resource type. | 
+ **isActive** | **bool** | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. | 
+ **search** | **string** | Policies whose name, slug or description contains this text (case-sensitive). | 
 
 ### Return type
 

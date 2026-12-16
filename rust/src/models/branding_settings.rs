@@ -141,6 +141,9 @@ pub enum Theme {
     Light,
     #[serde(rename = "dark")]
     Dark,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Theme {
@@ -157,6 +160,9 @@ pub enum Layout {
     SplitLeft,
     #[serde(rename = "split-right")]
     SplitRight,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Layout {
@@ -175,6 +181,9 @@ pub enum BackgroundType {
     Image,
     #[serde(rename = "pattern")]
     Pattern,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for BackgroundType {
@@ -195,6 +204,9 @@ pub enum BackgroundPatternStyle {
     Isometric,
     #[serde(rename = "concentric")]
     Concentric,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for BackgroundPatternStyle {
@@ -211,6 +223,9 @@ pub enum InputStyle {
     Square,
     #[serde(rename = "pill")]
     Pill,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for InputStyle {
@@ -227,6 +242,9 @@ pub enum ButtonStyle {
     Outline,
     #[serde(rename = "pill")]
     Pill,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for ButtonStyle {
@@ -243,6 +261,9 @@ pub enum FormCardStyle {
     Flat,
     #[serde(rename = "glass")]
     Glass,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for FormCardStyle {

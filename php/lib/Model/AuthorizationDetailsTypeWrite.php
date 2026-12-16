@@ -477,15 +477,7 @@ class AuthorizationDetailsTypeWrite implements ModelInterface, ArrayAccess, \Jso
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $allowedValues = $this->getAllowedFieldsAllowableValues();
-        if (!is_null($allowedFields) && array_diff($allowedFields, $allowedValues)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value for 'allowedFields', must be one of '%s'",
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['allowedFields'] = $allowedFields;
 
         return $this;

@@ -56,25 +56,9 @@ class ScimSettingsOutbound(BaseModel):
     last_batch_sync_counts: Optional[Dict[str, Any]] = Field(default=None, description="Free-form counters of the last batch reconcile.")
     __properties: ClassVar[List[str]] = ["enabled", "endpoint_url", "bearer_token", "auth_type", "basic_username", "basic_password", "oauth2_client_id", "oauth2_client_secret", "oauth2_token_url", "oauth2_scope", "tls_certificate", "verify_tls", "push_user_creates", "push_user_updates", "push_user_deletes", "push_group_changes", "sync_on_login", "batch_sync_enabled", "batch_sync_interval", "last_sync_at", "last_sync_status", "last_sync_error", "last_batch_sync_at", "last_batch_sync_status", "last_batch_sync_error", "last_batch_sync_counts"]
 
-    @field_validator('auth_type')
-    def auth_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `auth_type` is one of: 'bearer', 'basic', 'oauth2'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['bearer', 'basic', 'oauth2']):
-            raise ValueError("must be one of enum values ('bearer', 'basic', 'oauth2')")
-        return value
-
-    @field_validator('batch_sync_interval')
-    def batch_sync_interval_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['hourly', 'daily', 'weekly']):
-            raise ValueError("must be one of enum values ('hourly', 'daily', 'weekly')")
-        return value
+    # `batch_sync_interval` is one of: 'hourly', 'daily', 'weekly'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

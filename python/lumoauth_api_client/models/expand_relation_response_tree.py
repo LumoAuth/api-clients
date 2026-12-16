@@ -34,15 +34,7 @@ class ExpandRelationResponseTree(BaseModel):
     subjects: Optional[List[StrictStr]] = Field(default=None, description="Direct subjects; usersets are listed as-is.")
     __properties: ClassVar[List[str]] = ["type", "object", "relation", "children", "subjects"]
 
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['union', 'intersection', 'leaf']):
-            raise ValueError("must be one of enum values ('union', 'intersection', 'leaf')")
-        return value
+    # `type` is one of: 'union', 'intersection', 'leaf'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

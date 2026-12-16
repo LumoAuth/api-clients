@@ -51,6 +51,12 @@ export interface StartAgentEnrollmentResponse {
      */
     'key_fingerprint': string;
     /**
+     * How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read.
+     * @type {number}
+     * @memberof StartAgentEnrollmentResponse
+     */
+    'pre_ticked'?: number;
+    /**
      * 
      * @type {number}
      * @memberof StartAgentEnrollmentResponse

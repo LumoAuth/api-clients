@@ -31,12 +31,7 @@ class PoppyDocumentAuthScopeHintsValue(BaseModel):
     personal_data: StrictBool
     __properties: ClassVar[List[str]] = ["changes", "personal_data"]
 
-    @field_validator('changes')
-    def changes_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['none', 'reversible', 'irreversible']):
-            raise ValueError("must be one of enum values ('none', 'reversible', 'irreversible')")
-        return value
+    # `changes` is one of: 'none', 'reversible', 'irreversible'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

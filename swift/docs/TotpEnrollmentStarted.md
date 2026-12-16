@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 **id** | **String** |  | [optional] 
 **state** | **String** |  | [optional] 
 **otpauthUri** | **String** |  | [optional] 
-**secret** | **String** |  | [optional] 
+**secret** | **String** |  | 
 **secretGrouped** | **String** |  | [optional] 
 **qrDataUri** | **String** |  | [optional] 
 **expiresAt** | **Date** |  | [optional] 

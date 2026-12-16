@@ -9,10 +9,10 @@ Name | Type | Description | Notes
 **name** | **string** |  | [optional] [default to undefined]
 **redirectUris** | **Array&lt;string&gt;** | https, an http loopback address, or a custom native scheme. | [optional] [default to undefined]
 **scopes** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
-**grantTypes** | **Array&lt;string&gt;** | At least one grant type. | [optional] [default to undefined]
+**grantTypes** | **Array&lt;string&gt;** | At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled. | [optional] [default to undefined]
 **isConfidential** | **boolean** | false makes a public client (no secret, PKCE). | [optional] [default to undefined]
 **requiresPkce** | **boolean** |  | [optional] [default to undefined]
-**cibaEnabled** | **boolean** | Needs a confidential client and the ciba plan feature. | [optional] [default to undefined]
+**cibaEnabled** | **boolean** | Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it. | [optional] [default to undefined]
 **allowedOrigins** | **Array&lt;string&gt;** | Browser CORS origins: http or https, a host, no path, query or fragment. Stored as scheme://host[:port]. | [optional] [default to undefined]
 **postLogoutRedirectUris** | **Array&lt;string&gt;** | Addresses that the end-session endpoint may return to (post_logout_redirect_uri). Same schemes as redirectUris. | [optional] [default to undefined]
 **frontchannelLogoutUri** | **string** | OIDC Front-Channel Logout 1.0: scheme, host and port of a redirect URI, no fragment. | [optional] [default to undefined]
@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **attesterIssuer** | **string** |  | [optional] [default to undefined]
 **attesterJwksUri** | **string** | https address of the attester\&#39;s public keys. | [optional] [default to undefined]
 **tokenExchangeEnabled** | **boolean** | Allow token exchange (RFC 8693) for this client. | [optional] [default to undefined]
+**audienceUris** | **Array&lt;string&gt;** | Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] &#x3D; any. | [optional] [default to undefined]
 **authorizationDetailsTypes** | **Array&lt;string&gt;** | The organization\&#39;s authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] &#x3D; none. | [optional] [default to undefined]
 
 ## Example
@@ -58,6 +59,7 @@ const instance: OAuthClientWrite = {
     attesterIssuer,
     attesterJwksUri,
     tokenExchangeEnabled,
+    audienceUris,
     authorizationDetailsTypes,
 };
 ```

@@ -320,7 +320,6 @@ func (o *AuthorizationDetailsType) UnmarshalJSON(data []byte) (err error) {
 	varAuthorizationDetailsType := _AuthorizationDetailsType{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAuthorizationDetailsType)
 
 	if err != nil {

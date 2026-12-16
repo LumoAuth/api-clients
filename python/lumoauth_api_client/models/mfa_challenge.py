@@ -42,35 +42,11 @@ class MfaChallenge(BaseModel):
     public_key: Optional[Dict[str, Any]] = Field(default=None, description="WebAuthn PublicKeyCredentialRequestOptions when delivery is webauthn")
     __properties: ClassVar[List[str]] = ["id", "purpose", "status", "authenticator", "alternatives", "expires_at", "attempts_remaining", "delivery", "number_match", "public_key"]
 
-    @field_validator('purpose')
-    def purpose_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `purpose` is one of: 'login', 'step_up', 'enroll', 'recovery'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['login', 'step_up', 'enroll', 'recovery']):
-            raise ValueError("must be one of enum values ('login', 'step_up', 'enroll', 'recovery')")
-        return value
+    # `status` is one of: 'issued', 'approved', 'denied', 'expired', 'failed'. Another value is kept as it is: a newer server can send it.
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['issued', 'approved', 'denied', 'expired', 'failed']):
-            raise ValueError("must be one of enum values ('issued', 'approved', 'denied', 'expired', 'failed')")
-        return value
-
-    @field_validator('delivery')
-    def delivery_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['push_sent', 'sms_sent', 'email_sent', 'code_expected', 'webauthn']):
-            raise ValueError("must be one of enum values ('push_sent', 'sms_sent', 'email_sent', 'code_expected', 'webauthn')")
-        return value
+    # `delivery` is one of: 'push_sent', 'sms_sent', 'email_sent', 'code_expected', 'webauthn'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -171,7 +171,7 @@ Name | Type | Description  | Notes
 
 # **abacAttributesList**
 ```swift
-    open class func abacAttributesList(orgId: String, completion: @escaping (_ data: AbacAttributesListResponse?, _ error: Error?) -> Void)
+    open class func abacAttributesList(orgId: String, page: Int? = nil, limit: Int? = nil, type: ModelType_abacAttributesList? = nil, search: String? = nil, completion: @escaping (_ data: AbacAttributesListResponse?, _ error: Error?) -> Void)
 ```
 
 List attribute definitions
@@ -182,9 +182,13 @@ List attribute definitions
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Attribute definitions per page (1 to 100). (optional) (default to 25)
+let type = "type_example" // String | Only attributes of this type. (optional)
+let search = "search_example" // String | Attributes whose name, slug or description contains this text (case-sensitive). (optional)
 
 // List attribute definitions
-AdminAbacAPI.abacAttributesList(orgId: orgId) { (response, error) in
+AdminAbacAPI.abacAttributesList(orgId: orgId, page: page, limit: limit, type: type, search: search) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -201,6 +205,10 @@ AdminAbacAPI.abacAttributesList(orgId: orgId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Attribute definitions per page (1 to 100). | [optional] [default to 25]
+ **type** | **String** | Only attributes of this type. | [optional] 
+ **search** | **String** | Attributes whose name, slug or description contains this text (case-sensitive). | [optional] 
 
 ### Return type
 
@@ -369,7 +377,7 @@ Name | Type | Description  | Notes
 
 # **abacPoliciesList**
 ```swift
-    open class func abacPoliciesList(orgId: String, action: String? = nil, completion: @escaping (_ data: AbacPoliciesListResponse?, _ error: Error?) -> Void)
+    open class func abacPoliciesList(orgId: String, action: String? = nil, page: Int? = nil, limit: Int? = nil, resourceType: String? = nil, isActive: Bool? = nil, search: String? = nil, completion: @escaping (_ data: AbacPoliciesListResponse?, _ error: Error?) -> Void)
 ```
 
 List ABAC policies
@@ -381,9 +389,14 @@ import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
 let action = "action_example" // String | Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`. (optional)
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Policies per page (1 to 100). (optional) (default to 25)
+let resourceType = "resourceType_example" // String | Only policies for this resource type. (optional)
+let isActive = true // Bool | Only active (`true`) or inactive (`false`) policies. (optional)
+let search = "search_example" // String | Policies whose name, slug or description contains this text (case-sensitive). (optional)
 
 // List ABAC policies
-AdminAbacAPI.abacPoliciesList(orgId: orgId, action: action) { (response, error) in
+AdminAbacAPI.abacPoliciesList(orgId: orgId, action: action, page: page, limit: limit, resourceType: resourceType, isActive: isActive, search: search) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -401,6 +414,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
  **action** | **String** | Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. | [optional] 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Policies per page (1 to 100). | [optional] [default to 25]
+ **resourceType** | **String** | Only policies for this resource type. | [optional] 
+ **isActive** | **Bool** | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. | [optional] 
+ **search** | **String** | Policies whose name, slug or description contains this text (case-sensitive). | [optional] 
 
 ### Return type
 

@@ -53,7 +53,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminAgentsCreateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class AdminAgentsCreateRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -90,7 +90,9 @@ public class AdminAgentsCreateRequest {
     
     API_KEY("api_key"),
     
-    CUSTOM("custom");
+    CUSTOM("custom"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -113,7 +115,7 @@ public class AdminAgentsCreateRequest {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<IdentityTypeEnum> {
@@ -154,6 +156,11 @@ public class AdminAgentsCreateRequest {
   @SerializedName(SERIALIZED_NAME_CAN_ACT_ON_BEHALF_OF_USERS)
   @javax.annotation.Nullable
   private Boolean canActOnBehalfOfUsers;
+
+  public static final String SERIALIZED_NAME_OWNER_ID = "ownerId";
+  @SerializedName(SERIALIZED_NAME_OWNER_ID)
+  @javax.annotation.Nullable
+  private String ownerId;
 
   public AdminAgentsCreateRequest() {
   }
@@ -334,6 +341,25 @@ public class AdminAgentsCreateRequest {
   }
 
 
+  public AdminAgentsCreateRequest ownerId(@javax.annotation.Nullable String ownerId) {
+    this.ownerId = ownerId;
+    return this;
+  }
+
+  /**
+   * The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key.
+   * @return ownerId
+   */
+  @javax.annotation.Nullable
+  public String getOwnerId() {
+    return ownerId;
+  }
+
+  public void setOwnerId(@javax.annotation.Nullable String ownerId) {
+    this.ownerId = ownerId;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -351,7 +377,8 @@ public class AdminAgentsCreateRequest {
         Objects.equals(this.identityType, adminAgentsCreateRequest.identityType) &&
         Objects.equals(this.jwks, adminAgentsCreateRequest.jwks) &&
         Objects.equals(this.jwksUri, adminAgentsCreateRequest.jwksUri) &&
-        Objects.equals(this.canActOnBehalfOfUsers, adminAgentsCreateRequest.canActOnBehalfOfUsers);
+        Objects.equals(this.canActOnBehalfOfUsers, adminAgentsCreateRequest.canActOnBehalfOfUsers) &&
+        Objects.equals(this.ownerId, adminAgentsCreateRequest.ownerId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -360,7 +387,7 @@ public class AdminAgentsCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, description, capabilities, budgetPolicy, identityType, jwks, jwksUri, canActOnBehalfOfUsers);
+    return Objects.hash(name, description, capabilities, budgetPolicy, identityType, jwks, jwksUri, canActOnBehalfOfUsers, ownerId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -382,6 +409,7 @@ public class AdminAgentsCreateRequest {
     sb.append("    jwks: ").append(toIndentedString(jwks)).append("\n");
     sb.append("    jwksUri: ").append(toIndentedString(jwksUri)).append("\n");
     sb.append("    canActOnBehalfOfUsers: ").append(toIndentedString(canActOnBehalfOfUsers)).append("\n");
+    sb.append("    ownerId: ").append(toIndentedString(ownerId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -403,7 +431,7 @@ public class AdminAgentsCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("name", "description", "capabilities", "budgetPolicy", "identityType", "jwks", "jwksUri", "canActOnBehalfOfUsers"));
+    openapiFields = new HashSet<String>(Arrays.asList("name", "description", "capabilities", "budgetPolicy", "identityType", "jwks", "jwksUri", "canActOnBehalfOfUsers", "ownerId"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -423,12 +451,7 @@ public class AdminAgentsCreateRequest {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!AdminAgentsCreateRequest.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `AdminAgentsCreateRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
+      // Fields that this version does not know are ignored: a newer server can send them.
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
@@ -449,6 +472,9 @@ public class AdminAgentsCreateRequest {
       }
       if ((jsonObj.get("jwksUri") != null && !jsonObj.get("jwksUri").isJsonNull()) && !jsonObj.get("jwksUri").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `jwksUri` to be a primitive type in the JSON string but got `%s`", jsonObj.get("jwksUri").toString()));
+      }
+      if ((jsonObj.get("ownerId") != null && !jsonObj.get("ownerId").isJsonNull()) && !jsonObj.get("ownerId").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `ownerId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ownerId").toString()));
       }
   }
 

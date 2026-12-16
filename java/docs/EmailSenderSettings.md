@@ -23,6 +23,7 @@ Who sends the organization's mail. The values are those of the organization's ow
 |---- | -----|
 | PLATFORM | &quot;platform&quot; |
 | PROVIDER | &quot;provider&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

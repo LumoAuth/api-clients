@@ -1013,6 +1013,48 @@ type ApiAdminSocialProvidersListRequest struct {
 	ctx context.Context
 	ApiService AdminIdentityProvidersAPI
 	orgId string
+	page *int32
+	limit *int32
+	enabled *bool
+	provider *string
+	sortBy *string
+	sortDir *string
+}
+
+// Page number.
+func (r ApiAdminSocialProvidersListRequest) Page(page int32) ApiAdminSocialProvidersListRequest {
+	r.page = &page
+	return r
+}
+
+// Providers per page (1 to 100).
+func (r ApiAdminSocialProvidersListRequest) Limit(limit int32) ApiAdminSocialProvidersListRequest {
+	r.limit = &limit
+	return r
+}
+
+// Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers.
+func (r ApiAdminSocialProvidersListRequest) Enabled(enabled bool) ApiAdminSocialProvidersListRequest {
+	r.enabled = &enabled
+	return r
+}
+
+// Only the provider with this key, for example &#x60;google&#x60;.
+func (r ApiAdminSocialProvidersListRequest) Provider(provider string) ApiAdminSocialProvidersListRequest {
+	r.provider = &provider
+	return r
+}
+
+// Sort field.
+func (r ApiAdminSocialProvidersListRequest) SortBy(sortBy string) ApiAdminSocialProvidersListRequest {
+	r.sortBy = &sortBy
+	return r
+}
+
+// Sort direction. Used only together with sortBy.
+func (r ApiAdminSocialProvidersListRequest) SortDir(sortDir string) ApiAdminSocialProvidersListRequest {
+	r.sortDir = &sortDir
+	return r
 }
 
 func (r ApiAdminSocialProvidersListRequest) Execute() (*AdminSocialProvidersListResponse, *http.Response, error) {
@@ -1056,6 +1098,33 @@ func (a *AdminIdentityProvidersAPIService) AdminSocialProvidersListExecute(r Api
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.enabled != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "enabled", r.enabled, "form", "")
+	}
+	if r.provider != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "provider", r.provider, "form", "")
+	}
+	if r.sortBy != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sortBy", r.sortBy, "form", "")
+	}
+	if r.sortDir != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDir", r.sortDir, "form", "")
+	} else {
+		var defaultValue string = "ASC"
+		r.sortDir = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

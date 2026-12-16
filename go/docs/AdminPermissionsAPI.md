@@ -230,7 +230,7 @@ Name | Type | Description  | Notes
 
 ## AdminPermissionsList
 
-> AdminPermissionsListResponse AdminPermissionsList(ctx, orgId).Execute()
+> AdminPermissionsListResponse AdminPermissionsList(ctx, orgId).Page(page).Limit(limit).Search(search).Resource(resource).SortBy(sortBy).SortDir(sortDir).Execute()
 
 List all available permissions for the organization
 
@@ -248,10 +248,16 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Permissions per page (1 to 100). (optional) (default to 25)
+	search := "search_example" // string | Permissions whose name or slug contains this text (case-sensitive). (optional)
+	resource := "resource_example" // string | Only permissions on this resource. (optional)
+	sortBy := "sortBy_example" // string | Sort field. (optional) (default to "name")
+	sortDir := "sortDir_example" // string | Sort direction. (optional) (default to "ASC")
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminPermissionsAPI.AdminPermissionsList(context.Background(), orgId).Execute()
+	resp, r, err := apiClient.AdminPermissionsAPI.AdminPermissionsList(context.Background(), orgId).Page(page).Limit(limit).Search(search).Resource(resource).SortBy(sortBy).SortDir(sortDir).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminPermissionsAPI.AdminPermissionsList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -277,6 +283,12 @@ Other parameters are passed through a pointer to a apiAdminPermissionsListReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Permissions per page (1 to 100). | [default to 25]
+ **search** | **string** | Permissions whose name or slug contains this text (case-sensitive). | 
+ **resource** | **string** | Only permissions on this resource. | 
+ **sortBy** | **string** | Sort field. | [default to &quot;name&quot;]
+ **sortDir** | **string** | Sort direction. | [default to &quot;ASC&quot;]
 
 ### Return type
 

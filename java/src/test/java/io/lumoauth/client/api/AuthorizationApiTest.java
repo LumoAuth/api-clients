@@ -14,6 +14,7 @@
 package io.lumoauth.client.api;
 
 import io.lumoauth.client.ApiException;
+import io.lumoauth.client.model.AbacUserAttributesResponse;
 import io.lumoauth.client.model.AuthZenDecision;
 import io.lumoauth.client.model.CheckAbacBulkRequest;
 import io.lumoauth.client.model.CheckAbacBulkResponse;
@@ -55,6 +56,21 @@ import java.util.Map;
 public class AuthorizationApiTest {
 
     private final AuthorizationApi api = new AuthorizationApi();
+
+    /**
+     * The ABAC attributes of a user
+     *
+     * The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void abacUserAttributesTest() throws ApiException {
+        String orgId = null;
+        String userId = null;
+        AbacUserAttributesResponse response = api.abacUserAttributes(orgId, userId);
+        // TODO: test validations
+    }
 
     /**
      * Evaluate an ABAC policy decision for the caller

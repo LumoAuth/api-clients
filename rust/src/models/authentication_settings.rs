@@ -62,10 +62,15 @@ pub struct AuthenticationSettings {
     pub cimd_allowed_domains: Option<Vec<String>>,
     #[serde(rename = "cimd_localhost_redirect_policy", skip_serializing_if = "Option::is_none")]
     pub cimd_localhost_redirect_policy: Option<CimdLocalhostRedirectPolicy>,
+    /// Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains).
     #[serde(rename = "xaa_idp_enabled", skip_serializing_if = "Option::is_none")]
     pub xaa_idp_enabled: Option<bool>,
+    /// Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains).
     #[serde(rename = "xaa_resource_enabled", skip_serializing_if = "Option::is_none")]
     pub xaa_resource_enabled: Option<bool>,
+    /// Refuse an identity assertion that has no scope claim.
+    #[serde(rename = "xaa_resource_require_scope", skip_serializing_if = "Option::is_none")]
+    pub xaa_resource_require_scope: Option<bool>,
     #[serde(rename = "progressive_profiling", skip_serializing_if = "Option::is_none")]
     pub progressive_profiling: Option<Box<models::AuthenticationSettingsProgressiveProfiling>>,
 }
@@ -97,6 +102,7 @@ impl AuthenticationSettings {
             cimd_localhost_redirect_policy: None,
             xaa_idp_enabled: None,
             xaa_resource_enabled: None,
+            xaa_resource_require_scope: None,
             progressive_profiling: None,
         }
     }
@@ -112,6 +118,9 @@ pub enum NoMfaAction {
     Email,
     #[serde(rename = "block")]
     Block,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for NoMfaAction {
@@ -126,6 +135,9 @@ pub enum CimdLocalhostRedirectPolicy {
     Warn,
     #[serde(rename = "block")]
     Block,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for CimdLocalhostRedirectPolicy {

@@ -229,7 +229,6 @@ func (o *AttestResponse) UnmarshalJSON(data []byte) (err error) {
 	varAttestResponse := _AttestResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAttestResponse)
 
 	if err != nil {

@@ -34,12 +34,7 @@ class StartAgentEnrollmentRequestCapabilitiesItem(BaseModel):
     checked: Optional[StrictBool] = Field(default=None, description="Asks for the capability to be pre-ticked. Honoured only for a capability that the page reads as a plain read (no wildcard); every other one starts unticked.")
     __properties: ClassVar[List[str]] = ["scope", "risk", "label", "checked"]
 
-    @field_validator('risk')
-    def risk_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['read', 'write', 'execute', 'external', 'destructive', 'admin']):
-            raise ValueError("must be one of enum values ('read', 'write', 'execute', 'external', 'destructive', 'admin')")
-        return value
+    # `risk` is one of: 'read', 'write', 'execute', 'external', 'destructive', 'admin'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

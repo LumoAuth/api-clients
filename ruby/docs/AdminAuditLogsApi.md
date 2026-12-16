@@ -122,7 +122,7 @@ opts = {
   severity: 'debug', # String | 
   status: 'success', # String | Result of the event.
   ip_address: 'ip_address_example', # String | 
-  search: 'search_example', # String | Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+  search: 'search_example', # String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
   trace_id: 'trace_id_example', # String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
   from: Time.parse('2013-10-20T19:20:30+01:00'), # Time | Entries at or after this time (ISO 8601). Also accepted as startDate.
   to: Time.parse('2013-10-20T19:20:30+01:00') # Time | Entries at or before this time (ISO 8601). Also accepted as endDate.
@@ -169,7 +169,7 @@ end
 | **severity** | **String** |  | [optional] |
 | **status** | **String** | Result of the event. | [optional] |
 | **ip_address** | **String** |  | [optional] |
-| **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. | [optional] |
+| **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **trace_id** | **String** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |
 | **from** | **Time** | Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] |
 | **to** | **Time** | Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] |
@@ -297,7 +297,7 @@ opts = {
   severity: 'debug', # String | 
   status: 'success', # String | Result of the event.
   ip_address: 'ip_address_example', # String | 
-  search: 'search_example', # String | Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+  search: 'search_example', # String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
   trace_id: 'trace_id_example', # String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
   from: Time.parse('2013-10-20T19:20:30+01:00'), # Time | Entries at or after this time (ISO 8601). Also accepted as startDate.
   to: Time.parse('2013-10-20T19:20:30+01:00') # Time | Entries at or before this time (ISO 8601). Also accepted as endDate.
@@ -345,7 +345,7 @@ end
 | **severity** | **String** |  | [optional] |
 | **status** | **String** | Result of the event. | [optional] |
 | **ip_address** | **String** |  | [optional] |
-| **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. | [optional] |
+| **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **trace_id** | **String** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |
 | **from** | **Time** | Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] |
 | **to** | **Time** | Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] |

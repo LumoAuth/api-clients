@@ -136,7 +136,6 @@ func (o *McpServerToolAuthorizeRequest) UnmarshalJSON(data []byte) (err error) {
 	varMcpServerToolAuthorizeRequest := _McpServerToolAuthorizeRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varMcpServerToolAuthorizeRequest)
 
 	if err != nil {

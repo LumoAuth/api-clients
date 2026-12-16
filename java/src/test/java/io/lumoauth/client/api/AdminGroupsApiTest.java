@@ -121,7 +121,9 @@ public class AdminGroupsApiTest {
     public void adminGroupsGetMembersTest() throws ApiException {
         String orgId = null;
         String groupId = null;
-        AdminGroupsGetMembersResponse response = api.adminGroupsGetMembers(orgId, groupId);
+        Integer page = null;
+        Integer limit = null;
+        AdminGroupsGetMembersResponse response = api.adminGroupsGetMembers(orgId, groupId, page, limit);
         // TODO: test validations
     }
 
@@ -146,7 +148,12 @@ public class AdminGroupsApiTest {
     @Test
     public void adminGroupsListTest() throws ApiException {
         String orgId = null;
-        AdminGroupsListResponse response = api.adminGroupsList(orgId);
+        Integer page = null;
+        Integer limit = null;
+        String search = null;
+        String sortBy = null;
+        String sortDir = null;
+        AdminGroupsListResponse response = api.adminGroupsList(orgId, page, limit, search, sortBy, sortDir);
         // TODO: test validations
     }
 

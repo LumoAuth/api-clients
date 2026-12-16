@@ -441,14 +441,30 @@ pub async fn admin_org_members_add(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn admin_org_members_list(configuration: &configuration::Configuration, org_id: &str, organization_id: &str) -> Result<models::AdminOrgMembersListResponse, Error<AdminOrgMembersListError>> {
+pub async fn admin_org_members_list(configuration: &configuration::Configuration, org_id: &str, organization_id: &str, page: Option<i32>, limit: Option<i32>, search: Option<&str>, status: Option<&str>) -> Result<models::AdminOrgMembersListResponse, Error<AdminOrgMembersListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
     let p_organization_id = organization_id;
+    let p_page = page;
+    let p_limit = limit;
+    let p_search = search;
+    let p_status = status;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), organizationId=crate::apis::urlencode(p_organization_id));
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_search {
+        req_builder = req_builder.query(&[("search", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_status {
+        req_builder = req_builder.query(&[("status", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -830,13 +846,29 @@ pub async fn admin_organizations_get(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn admin_organizations_list(configuration: &configuration::Configuration, org_id: &str) -> Result<models::AdminOrganizationsListResponse, Error<AdminOrganizationsListError>> {
+pub async fn admin_organizations_list(configuration: &configuration::Configuration, org_id: &str, page: Option<i32>, limit: Option<i32>, search: Option<&str>, is_active: Option<bool>) -> Result<models::AdminOrganizationsListResponse, Error<AdminOrganizationsListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
+    let p_page = page;
+    let p_limit = limit;
+    let p_search = search;
+    let p_is_active = is_active;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/organizations", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_search {
+        req_builder = req_builder.query(&[("search", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_is_active {
+        req_builder = req_builder.query(&[("isActive", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }

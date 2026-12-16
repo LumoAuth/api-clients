@@ -218,6 +218,9 @@ module LumoAuthApiClient
     # Paginated active sessions for the organization (expired and idle-timed-out sessions are invalidated first). Optional `userId` filter accepts a user UUID or email.
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Sessions per page (1 to 100). (default to 25)
+    # @option opts [String] :user_id Only sessions of this user (ID or email address).
     # @return [AdminSessionsListResponse]
     def admin_sessions_list(org_id, opts = {})
       data, _status_code, _headers = admin_sessions_list_with_http_info(org_id, opts)
@@ -228,6 +231,9 @@ module LumoAuthApiClient
     # Paginated active sessions for the organization (expired and idle-timed-out sessions are invalidated first). Optional &#x60;userId&#x60; filter accepts a user UUID or email.
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Sessions per page (1 to 100). (default to 25)
+    # @option opts [String] :user_id Only sessions of this user (ID or email address).
     # @return [Array<(AdminSessionsListResponse, Integer, Hash)>] AdminSessionsListResponse data, response status code and response headers
     def admin_sessions_list_with_http_info(org_id, opts = {})
       if @api_client.config.debugging
@@ -237,11 +243,26 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && org_id.nil?
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSessionsApi.admin_sessions_list"
       end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminSessionsApi.admin_sessions_list, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminSessionsApi.admin_sessions_list, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminSessionsApi.admin_sessions_list, must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/sessions'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'userId'] = opts[:'user_id'] if !opts[:'user_id'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -488,6 +509,11 @@ module LumoAuthApiClient
     # Paginated OPAQUE access tokens issued by the organization's clients: the ones that LumoAuth stores. JWT access tokens (the default format of a new application) are not stored and never appear here, and neither do refresh tokens. To end a user's or a client's tokens of every kind, use POST /users/{userId}/tokens/revoke or POST /clients/{clientId}/tokens/revoke; a single token is revoked with the OAuth revocation endpoint (RFC 7009). Filters: `revoked` (bool), `clientId`, `userId`.
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Tokens per page (1 to 100). (default to 25)
+    # @option opts [Boolean] :revoked Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens.
+    # @option opts [String] :client_id Only tokens issued to the client with this client ID.
+    # @option opts [String] :user_id Only tokens of the user with this ID.
     # @return [AdminTokensListResponse]
     def admin_tokens_list(org_id, opts = {})
       data, _status_code, _headers = admin_tokens_list_with_http_info(org_id, opts)
@@ -498,6 +524,11 @@ module LumoAuthApiClient
     # Paginated OPAQUE access tokens issued by the organization&#39;s clients: the ones that LumoAuth stores. JWT access tokens (the default format of a new application) are not stored and never appear here, and neither do refresh tokens. To end a user&#39;s or a client&#39;s tokens of every kind, use POST /users/{userId}/tokens/revoke or POST /clients/{clientId}/tokens/revoke; a single token is revoked with the OAuth revocation endpoint (RFC 7009). Filters: &#x60;revoked&#x60; (bool), &#x60;clientId&#x60;, &#x60;userId&#x60;.
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Tokens per page (1 to 100). (default to 25)
+    # @option opts [Boolean] :revoked Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens.
+    # @option opts [String] :client_id Only tokens issued to the client with this client ID.
+    # @option opts [String] :user_id Only tokens of the user with this ID.
     # @return [Array<(AdminTokensListResponse, Integer, Hash)>] AdminTokensListResponse data, response status code and response headers
     def admin_tokens_list_with_http_info(org_id, opts = {})
       if @api_client.config.debugging
@@ -507,11 +538,28 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && org_id.nil?
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSessionsApi.admin_tokens_list"
       end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminSessionsApi.admin_tokens_list, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminSessionsApi.admin_tokens_list, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminSessionsApi.admin_tokens_list, must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/tokens'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'revoked'] = opts[:'revoked'] if !opts[:'revoked'].nil?
+      query_params[:'clientId'] = opts[:'client_id'] if !opts[:'client_id'].nil?
+      query_params[:'userId'] = opts[:'user_id'] if !opts[:'user_id'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

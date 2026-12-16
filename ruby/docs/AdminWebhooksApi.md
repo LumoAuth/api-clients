@@ -29,7 +29,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 Create a webhook
 
-Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
 
 ### Examples
 
@@ -175,7 +175,7 @@ end
 
 ## admin_webhooks_deliveries_list
 
-> <AdminWebhooksDeliveriesListResponse> admin_webhooks_deliveries_list(org_id, webhook_id)
+> <AdminWebhooksDeliveriesListResponse> admin_webhooks_deliveries_list(org_id, webhook_id, opts)
 
 List recent deliveries
 
@@ -200,10 +200,14 @@ end
 api_instance = LumoAuthApiClient::AdminWebhooksApi.new
 org_id = 'org_id_example' # String | 
 webhook_id = 'webhook_id_example' # String | 
+opts = {
+  limit: 56, # Integer | Deliveries to return (1 to 200).
+  status: 'pending' # String | Only deliveries with this status.
+}
 
 begin
   # List recent deliveries
-  result = api_instance.admin_webhooks_deliveries_list(org_id, webhook_id)
+  result = api_instance.admin_webhooks_deliveries_list(org_id, webhook_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminWebhooksApi->admin_webhooks_deliveries_list: #{e}"
@@ -214,12 +218,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AdminWebhooksDeliveriesListResponse>, Integer, Hash)> admin_webhooks_deliveries_list_with_http_info(org_id, webhook_id)
+> <Array(<AdminWebhooksDeliveriesListResponse>, Integer, Hash)> admin_webhooks_deliveries_list_with_http_info(org_id, webhook_id, opts)
 
 ```ruby
 begin
   # List recent deliveries
-  data, status_code, headers = api_instance.admin_webhooks_deliveries_list_with_http_info(org_id, webhook_id)
+  data, status_code, headers = api_instance.admin_webhooks_deliveries_list_with_http_info(org_id, webhook_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AdminWebhooksDeliveriesListResponse>
@@ -234,6 +238,8 @@ end
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
 | **webhook_id** | **String** |  |  |
+| **limit** | **Integer** | Deliveries to return (1 to 200). | [optional][default to 50] |
+| **status** | **String** | Only deliveries with this status. | [optional] |
 
 ### Return type
 
@@ -553,7 +559,7 @@ end
 
 ## admin_webhooks_list
 
-> <AdminWebhooksListResponse> admin_webhooks_list(org_id)
+> <AdminWebhooksListResponse> admin_webhooks_list(org_id, opts)
 
 List webhooks
 
@@ -577,10 +583,18 @@ end
 
 api_instance = LumoAuthApiClient::AdminWebhooksApi.new
 org_id = 'org_id_example' # String | 
+opts = {
+  page: 56, # Integer | Page number.
+  limit: 56, # Integer | Webhooks per page (1 to 100).
+  is_active: true, # Boolean | Only active (`true`) or inactive (`false`) webhooks.
+  event: 'event_example', # String | Only webhooks that receive this event type.
+  sort_by: 'createdAt', # String | Sort field.
+  sort_dir: 'ASC' # String | Sort direction. Used only together with sortBy.
+}
 
 begin
   # List webhooks
-  result = api_instance.admin_webhooks_list(org_id)
+  result = api_instance.admin_webhooks_list(org_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminWebhooksApi->admin_webhooks_list: #{e}"
@@ -591,12 +605,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AdminWebhooksListResponse>, Integer, Hash)> admin_webhooks_list_with_http_info(org_id)
+> <Array(<AdminWebhooksListResponse>, Integer, Hash)> admin_webhooks_list_with_http_info(org_id, opts)
 
 ```ruby
 begin
   # List webhooks
-  data, status_code, headers = api_instance.admin_webhooks_list_with_http_info(org_id)
+  data, status_code, headers = api_instance.admin_webhooks_list_with_http_info(org_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AdminWebhooksListResponse>
@@ -610,6 +624,12 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Webhooks per page (1 to 100). | [optional][default to 25] |
+| **is_active** | **Boolean** | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. | [optional] |
+| **event** | **String** | Only webhooks that receive this event type. | [optional] |
+| **sort_by** | **String** | Sort field. | [optional] |
+| **sort_dir** | **String** | Sort direction. Used only together with sortBy. | [optional][default to &#39;DESC&#39;] |
 
 ### Return type
 
@@ -783,7 +803,7 @@ end
 
 Start a webhook tunnel
 
-Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
 
 ### Examples
 
@@ -933,7 +953,7 @@ end
 
 Stream tunnel deliveries (SSE)
 
-Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
 
 ### Examples
 

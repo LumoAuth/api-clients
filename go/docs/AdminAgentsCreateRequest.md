@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **Jwks** | Pointer to **map[string]interface{}** | For private_key_jwt: the public keys of the agent, inline (a JWK Set). Private key members are refused. Send jwks or jwksUri, not both. | [optional] 
 **JwksUri** | Pointer to **string** | For private_key_jwt: https URL of the public key set of the agent. | [optional] 
 **CanActOnBehalfOfUsers** | Pointer to **bool** | Whether the agent may act for users of the organization: approval prompts on their phones, Token Vault connections, the on-behalf-of token exchange and JIT requests for a user. Needs the delegation feature of the plan. Default false. | [optional] 
+**OwnerId** | Pointer to **string** | The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key. | [optional] 
 
 ## Methods
 
@@ -241,6 +242,31 @@ SetCanActOnBehalfOfUsers sets CanActOnBehalfOfUsers field to given value.
 `func (o *AdminAgentsCreateRequest) HasCanActOnBehalfOfUsers() bool`
 
 HasCanActOnBehalfOfUsers returns a boolean if a field has been set.
+
+### GetOwnerId
+
+`func (o *AdminAgentsCreateRequest) GetOwnerId() string`
+
+GetOwnerId returns the OwnerId field if non-nil, zero value otherwise.
+
+### GetOwnerIdOk
+
+`func (o *AdminAgentsCreateRequest) GetOwnerIdOk() (*string, bool)`
+
+GetOwnerIdOk returns a tuple with the OwnerId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwnerId
+
+`func (o *AdminAgentsCreateRequest) SetOwnerId(v string)`
+
+SetOwnerId sets OwnerId field to given value.
+
+### HasOwnerId
+
+`func (o *AdminAgentsCreateRequest) HasOwnerId() bool`
+
+HasOwnerId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

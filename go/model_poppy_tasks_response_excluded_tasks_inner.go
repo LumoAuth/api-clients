@@ -144,7 +144,6 @@ func (o *PoppyTasksResponseExcludedTasksInner) UnmarshalJSON(data []byte) (err e
 	varPoppyTasksResponseExcludedTasksInner := _PoppyTasksResponseExcludedTasksInner{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPoppyTasksResponseExcludedTasksInner)
 
 	if err != nil {

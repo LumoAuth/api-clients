@@ -217,7 +217,6 @@ func (o *VerifyAgentCardResponse) UnmarshalJSON(data []byte) (err error) {
 	varVerifyAgentCardResponse := _VerifyAgentCardResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varVerifyAgentCardResponse)
 
 	if err != nil {

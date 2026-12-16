@@ -24,6 +24,7 @@
 | USER | &quot;user&quot; |
 | RESOURCE | &quot;resource&quot; |
 | ENVIRONMENT | &quot;environment&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -37,6 +38,7 @@
 | ARRAY | &quot;array&quot; |
 | DATE | &quot;date&quot; |
 | DATETIME | &quot;datetime&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

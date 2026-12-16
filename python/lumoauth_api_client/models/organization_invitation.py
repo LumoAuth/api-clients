@@ -38,15 +38,7 @@ class OrganizationInvitation(BaseModel):
     expires_at: Optional[datetime] = Field(default=None, alias="expiresAt")
     __properties: ClassVar[List[str]] = ["id", "email", "role", "status", "invitedBy", "createdAt", "expiresAt"]
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['pending', 'accepted', 'revoked', 'expired']):
-            raise ValueError("must be one of enum values ('pending', 'accepted', 'revoked', 'expired')")
-        return value
+    # `status` is one of: 'pending', 'accepted', 'revoked', 'expired'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

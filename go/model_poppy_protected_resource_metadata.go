@@ -208,7 +208,6 @@ func (o *PoppyProtectedResourceMetadata) UnmarshalJSON(data []byte) (err error) 
 	varPoppyProtectedResourceMetadata := _PoppyProtectedResourceMetadata{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPoppyProtectedResourceMetadata)
 
 	if err != nil {

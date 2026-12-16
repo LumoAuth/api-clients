@@ -318,7 +318,7 @@ class AdminAuditLogsApi:
         severity: Optional[StrictStr] = None,
         status: Annotated[Optional[StrictStr], Field(description="Result of the event.")] = None,
         ip_address: Optional[StrictStr] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id or trace ID.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
         var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). Also accepted as startDate.")] = None,
         to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). Also accepted as endDate.")] = None,
@@ -359,7 +359,7 @@ class AdminAuditLogsApi:
         :type status: str
         :param ip_address:
         :type ip_address: str
-        :param search: Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+        :param search: Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
         :type search: str
         :param trace_id: Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
         :type trace_id: str
@@ -437,7 +437,7 @@ class AdminAuditLogsApi:
         severity: Optional[StrictStr] = None,
         status: Annotated[Optional[StrictStr], Field(description="Result of the event.")] = None,
         ip_address: Optional[StrictStr] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id or trace ID.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
         var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). Also accepted as startDate.")] = None,
         to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). Also accepted as endDate.")] = None,
@@ -478,7 +478,7 @@ class AdminAuditLogsApi:
         :type status: str
         :param ip_address:
         :type ip_address: str
-        :param search: Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+        :param search: Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
         :type search: str
         :param trace_id: Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
         :type trace_id: str
@@ -556,7 +556,7 @@ class AdminAuditLogsApi:
         severity: Optional[StrictStr] = None,
         status: Annotated[Optional[StrictStr], Field(description="Result of the event.")] = None,
         ip_address: Optional[StrictStr] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id or trace ID.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
         var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). Also accepted as startDate.")] = None,
         to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). Also accepted as endDate.")] = None,
@@ -597,7 +597,7 @@ class AdminAuditLogsApi:
         :type status: str
         :param ip_address:
         :type ip_address: str
-        :param search: Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+        :param search: Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
         :type search: str
         :param trace_id: Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
         :type trace_id: str
@@ -1098,7 +1098,7 @@ class AdminAuditLogsApi:
         severity: Optional[StrictStr] = None,
         status: Annotated[Optional[StrictStr], Field(description="Result of the event.")] = None,
         ip_address: Optional[StrictStr] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id or trace ID.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
         var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). Also accepted as startDate.")] = None,
         to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). Also accepted as endDate.")] = None,
@@ -1140,7 +1140,7 @@ class AdminAuditLogsApi:
         :type status: str
         :param ip_address:
         :type ip_address: str
-        :param search: Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+        :param search: Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
         :type search: str
         :param trace_id: Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
         :type trace_id: str
@@ -1220,7 +1220,7 @@ class AdminAuditLogsApi:
         severity: Optional[StrictStr] = None,
         status: Annotated[Optional[StrictStr], Field(description="Result of the event.")] = None,
         ip_address: Optional[StrictStr] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id or trace ID.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
         var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). Also accepted as startDate.")] = None,
         to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). Also accepted as endDate.")] = None,
@@ -1262,7 +1262,7 @@ class AdminAuditLogsApi:
         :type status: str
         :param ip_address:
         :type ip_address: str
-        :param search: Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+        :param search: Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
         :type search: str
         :param trace_id: Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
         :type trace_id: str
@@ -1342,7 +1342,7 @@ class AdminAuditLogsApi:
         severity: Optional[StrictStr] = None,
         status: Annotated[Optional[StrictStr], Field(description="Result of the event.")] = None,
         ip_address: Optional[StrictStr] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id or trace ID.")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
         var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). Also accepted as startDate.")] = None,
         to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). Also accepted as endDate.")] = None,
@@ -1384,7 +1384,7 @@ class AdminAuditLogsApi:
         :type status: str
         :param ip_address:
         :type ip_address: str
-        :param search: Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+        :param search: Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
         :type search: str
         :param trace_id: Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
         :type trace_id: str

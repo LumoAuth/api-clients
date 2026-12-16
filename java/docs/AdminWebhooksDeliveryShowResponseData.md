@@ -34,6 +34,7 @@
 | SUCCESS | &quot;success&quot; |
 | FAILED | &quot;failed&quot; |
 | DEAD_LETTERED | &quot;dead_lettered&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

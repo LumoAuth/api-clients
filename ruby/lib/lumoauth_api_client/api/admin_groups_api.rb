@@ -389,6 +389,8 @@ module LumoAuthApiClient
     # @param org_id [String] 
     # @param group_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Members per page (1 to 100). (default to 25)
     # @return [AdminGroupsGetMembersResponse]
     def admin_groups_get_members(org_id, group_id, opts = {})
       data, _status_code, _headers = admin_groups_get_members_with_http_info(org_id, group_id, opts)
@@ -399,6 +401,8 @@ module LumoAuthApiClient
     # @param org_id [String] 
     # @param group_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Members per page (1 to 100). (default to 25)
     # @return [Array<(AdminGroupsGetMembersResponse, Integer, Hash)>] AdminGroupsGetMembersResponse data, response status code and response headers
     def admin_groups_get_members_with_http_info(org_id, group_id, opts = {})
       if @api_client.config.debugging
@@ -412,11 +416,25 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && group_id.nil?
         fail ArgumentError, "Missing the required parameter 'group_id' when calling AdminGroupsApi.admin_groups_get_members"
       end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminGroupsApi.admin_groups_get_members, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminGroupsApi.admin_groups_get_members, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminGroupsApi.admin_groups_get_members, must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/members'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'groupId' + '}', CGI.escape(group_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -522,6 +540,11 @@ module LumoAuthApiClient
     # List all groups in the organization
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Groups per page (1 to 100). (default to 25)
+    # @option opts [String] :search Groups whose name or slug contains this text (case-sensitive).
+    # @option opts [String] :sort_by Sort field. (default to 'name')
+    # @option opts [String] :sort_dir Sort direction. (default to 'ASC')
     # @return [AdminGroupsListResponse]
     def admin_groups_list(org_id, opts = {})
       data, _status_code, _headers = admin_groups_list_with_http_info(org_id, opts)
@@ -531,6 +554,11 @@ module LumoAuthApiClient
     # List all groups in the organization
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Groups per page (1 to 100). (default to 25)
+    # @option opts [String] :search Groups whose name or slug contains this text (case-sensitive).
+    # @option opts [String] :sort_by Sort field. (default to 'name')
+    # @option opts [String] :sort_dir Sort direction. (default to 'ASC')
     # @return [Array<(AdminGroupsListResponse, Integer, Hash)>] AdminGroupsListResponse data, response status code and response headers
     def admin_groups_list_with_http_info(org_id, opts = {})
       if @api_client.config.debugging
@@ -540,11 +568,36 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && org_id.nil?
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminGroupsApi.admin_groups_list"
       end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminGroupsApi.admin_groups_list, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminGroupsApi.admin_groups_list, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminGroupsApi.admin_groups_list, must be greater than or equal to 1.'
+      end
+
+      allowable_values = ["name", "slug", "createdAt"]
+      if @api_client.config.client_side_validation && opts[:'sort_by'] && !allowable_values.include?(opts[:'sort_by'])
+        fail ArgumentError, "invalid value for \"sort_by\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["ASC", "DESC"]
+      if @api_client.config.client_side_validation && opts[:'sort_dir'] && !allowable_values.include?(opts[:'sort_dir'])
+        fail ArgumentError, "invalid value for \"sort_dir\", must be one of #{allowable_values}"
+      end
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/groups'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
+      query_params[:'sortBy'] = opts[:'sort_by'] if !opts[:'sort_by'].nil?
+      query_params[:'sortDir'] = opts[:'sort_dir'] if !opts[:'sort_dir'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

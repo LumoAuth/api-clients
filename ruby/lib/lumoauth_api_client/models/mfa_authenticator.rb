@@ -231,13 +231,10 @@ module LumoAuthApiClient
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] type Object to be assigned
     def type=(type)
-      validator = EnumAttributeValidator.new('String', ["passkey", "push", "totp", "sms_otp", "voice_otp", "email_otp", "recovery_code"])
-      unless validator.valid?(type)
-        fail ArgumentError, "invalid value for \"type\", must be one of #{validator.allowable_values}."
-      end
       @type = type
     end
 
@@ -255,13 +252,10 @@ module LumoAuthApiClient
       @display_name = display_name
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] state Object to be assigned
     def state=(state)
-      validator = EnumAttributeValidator.new('String', ["pending", "active", "suspended", "revoked"])
-      unless validator.valid?(state)
-        fail ArgumentError, "invalid value for \"state\", must be one of #{validator.allowable_values}."
-      end
       @state = state
     end
 
@@ -283,13 +277,10 @@ module LumoAuthApiClient
       @tier = tier
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] tier_label Object to be assigned
     def tier_label=(tier_label)
-      validator = EnumAttributeValidator.new('String', ["Strongest", "Strong", "Standard", "Basic", "Recovery"])
-      unless validator.valid?(tier_label)
-        fail ArgumentError, "invalid value for \"tier_label\", must be one of #{validator.allowable_values}."
-      end
       @tier_label = tier_label
     end
 

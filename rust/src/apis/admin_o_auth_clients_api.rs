@@ -478,7 +478,7 @@ pub async fn delete_client(configuration: &configuration::Configuration, org_id:
     }
 }
 
-pub async fn disable_client(configuration: &configuration::Configuration, org_id: &str, client_id: &str) -> Result<models::UpdateClientResponse, Error<DisableClientError>> {
+pub async fn disable_client(configuration: &configuration::Configuration, org_id: &str, client_id: &str) -> Result<models::EnableClientResponse, Error<DisableClientError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
     let p_client_id = client_id;
@@ -516,8 +516,8 @@ pub async fn disable_client(configuration: &configuration::Configuration, org_id
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UpdateClientResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UpdateClientResponse`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::EnableClientResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::EnableClientResponse`")))),
         }
     } else {
         let content = resp.text().await?;
@@ -527,7 +527,7 @@ pub async fn disable_client(configuration: &configuration::Configuration, org_id
 }
 
 /// A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
-pub async fn enable_client(configuration: &configuration::Configuration, org_id: &str, client_id: &str) -> Result<models::UpdateClientResponse, Error<EnableClientError>> {
+pub async fn enable_client(configuration: &configuration::Configuration, org_id: &str, client_id: &str) -> Result<models::EnableClientResponse, Error<EnableClientError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
     let p_client_id = client_id;
@@ -565,8 +565,8 @@ pub async fn enable_client(configuration: &configuration::Configuration, org_id:
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UpdateClientResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UpdateClientResponse`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::EnableClientResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::EnableClientResponse`")))),
         }
     } else {
         let content = resp.text().await?;
@@ -767,13 +767,29 @@ pub async fn list_client_scopes(configuration: &configuration::Configuration, or
     }
 }
 
-pub async fn list_clients(configuration: &configuration::Configuration, org_id: &str) -> Result<models::ListClientsResponse, Error<ListClientsError>> {
+pub async fn list_clients(configuration: &configuration::Configuration, org_id: &str, page: Option<i32>, limit: Option<i32>, search: Option<&str>, is_public: Option<bool>) -> Result<models::ListClientsResponse, Error<ListClientsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
+    let p_page = page;
+    let p_limit = limit;
+    let p_search = search;
+    let p_is_public = is_public;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/clients", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_search {
+        req_builder = req_builder.query(&[("search", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_is_public {
+        req_builder = req_builder.query(&[("isPublic", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }

@@ -1691,15 +1691,17 @@ class AdminGroupsApi
      *
      * @param  string $orgId orgId (required)
      * @param  string $groupId groupId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Members per page (1 to 100). (optional, default to 25)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminGroupsGetMembers'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminGroupsGetMembersResponse
      */
-    public function adminGroupsGetMembers($orgId, $groupId, string $contentType = self::contentTypes['adminGroupsGetMembers'][0])
+    public function adminGroupsGetMembers($orgId, $groupId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminGroupsGetMembers'][0])
     {
-        list($response) = $this->adminGroupsGetMembersWithHttpInfo($orgId, $groupId, $contentType);
+        list($response) = $this->adminGroupsGetMembersWithHttpInfo($orgId, $groupId, $page, $limit, $contentType);
         return $response;
     }
 
@@ -1710,15 +1712,17 @@ class AdminGroupsApi
      *
      * @param  string $orgId (required)
      * @param  string $groupId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Members per page (1 to 100). (optional, default to 25)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminGroupsGetMembers'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminGroupsGetMembersResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminGroupsGetMembersWithHttpInfo($orgId, $groupId, string $contentType = self::contentTypes['adminGroupsGetMembers'][0])
+    public function adminGroupsGetMembersWithHttpInfo($orgId, $groupId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminGroupsGetMembers'][0])
     {
-        $request = $this->adminGroupsGetMembersRequest($orgId, $groupId, $contentType);
+        $request = $this->adminGroupsGetMembersRequest($orgId, $groupId, $page, $limit, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1796,14 +1800,16 @@ class AdminGroupsApi
      *
      * @param  string $orgId (required)
      * @param  string $groupId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Members per page (1 to 100). (optional, default to 25)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminGroupsGetMembers'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminGroupsGetMembersAsync($orgId, $groupId, string $contentType = self::contentTypes['adminGroupsGetMembers'][0])
+    public function adminGroupsGetMembersAsync($orgId, $groupId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminGroupsGetMembers'][0])
     {
-        return $this->adminGroupsGetMembersAsyncWithHttpInfo($orgId, $groupId, $contentType)
+        return $this->adminGroupsGetMembersAsyncWithHttpInfo($orgId, $groupId, $page, $limit, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1818,15 +1824,17 @@ class AdminGroupsApi
      *
      * @param  string $orgId (required)
      * @param  string $groupId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Members per page (1 to 100). (optional, default to 25)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminGroupsGetMembers'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminGroupsGetMembersAsyncWithHttpInfo($orgId, $groupId, string $contentType = self::contentTypes['adminGroupsGetMembers'][0])
+    public function adminGroupsGetMembersAsyncWithHttpInfo($orgId, $groupId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminGroupsGetMembers'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminGroupsGetMembersResponse';
-        $request = $this->adminGroupsGetMembersRequest($orgId, $groupId, $contentType);
+        $request = $this->adminGroupsGetMembersRequest($orgId, $groupId, $page, $limit, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1869,12 +1877,14 @@ class AdminGroupsApi
      *
      * @param  string $orgId (required)
      * @param  string $groupId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Members per page (1 to 100). (optional, default to 25)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminGroupsGetMembers'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminGroupsGetMembersRequest($orgId, $groupId, string $contentType = self::contentTypes['adminGroupsGetMembers'][0])
+    public function adminGroupsGetMembersRequest($orgId, $groupId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminGroupsGetMembers'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -1891,6 +1901,17 @@ class AdminGroupsApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminGroupsApi.adminGroupsGetMembers, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminGroupsApi.adminGroupsGetMembers, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminGroupsApi.adminGroupsGetMembers, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/members';
         $formParams = [];
@@ -1899,6 +1920,24 @@ class AdminGroupsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params
@@ -2284,15 +2323,20 @@ class AdminGroupsApi
      * List all groups in the organization
      *
      * @param  string $orgId orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Groups per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Groups whose name or slug contains this text (case-sensitive). (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminGroupsList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminGroupsListResponse
      */
-    public function adminGroupsList($orgId, string $contentType = self::contentTypes['adminGroupsList'][0])
+    public function adminGroupsList($orgId, $page = 1, $limit = 25, $search = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminGroupsList'][0])
     {
-        list($response) = $this->adminGroupsListWithHttpInfo($orgId, $contentType);
+        list($response) = $this->adminGroupsListWithHttpInfo($orgId, $page, $limit, $search, $sortBy, $sortDir, $contentType);
         return $response;
     }
 
@@ -2302,15 +2346,20 @@ class AdminGroupsApi
      * List all groups in the organization
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Groups per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Groups whose name or slug contains this text (case-sensitive). (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminGroupsList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminGroupsListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminGroupsListWithHttpInfo($orgId, string $contentType = self::contentTypes['adminGroupsList'][0])
+    public function adminGroupsListWithHttpInfo($orgId, $page = 1, $limit = 25, $search = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminGroupsList'][0])
     {
-        $request = $this->adminGroupsListRequest($orgId, $contentType);
+        $request = $this->adminGroupsListRequest($orgId, $page, $limit, $search, $sortBy, $sortDir, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2387,14 +2436,19 @@ class AdminGroupsApi
      * List all groups in the organization
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Groups per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Groups whose name or slug contains this text (case-sensitive). (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminGroupsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminGroupsListAsync($orgId, string $contentType = self::contentTypes['adminGroupsList'][0])
+    public function adminGroupsListAsync($orgId, $page = 1, $limit = 25, $search = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminGroupsList'][0])
     {
-        return $this->adminGroupsListAsyncWithHttpInfo($orgId, $contentType)
+        return $this->adminGroupsListAsyncWithHttpInfo($orgId, $page, $limit, $search, $sortBy, $sortDir, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2408,15 +2462,20 @@ class AdminGroupsApi
      * List all groups in the organization
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Groups per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Groups whose name or slug contains this text (case-sensitive). (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminGroupsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminGroupsListAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['adminGroupsList'][0])
+    public function adminGroupsListAsyncWithHttpInfo($orgId, $page = 1, $limit = 25, $search = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminGroupsList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminGroupsListResponse';
-        $request = $this->adminGroupsListRequest($orgId, $contentType);
+        $request = $this->adminGroupsListRequest($orgId, $page, $limit, $search, $sortBy, $sortDir, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2458,12 +2517,17 @@ class AdminGroupsApi
      * Create request for operation 'adminGroupsList'
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Groups per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Groups whose name or slug contains this text (case-sensitive). (optional)
+     * @param  string|null $sortBy Sort field. (optional, default to 'name')
+     * @param  string|null $sortDir Sort direction. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminGroupsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminGroupsListRequest($orgId, string $contentType = self::contentTypes['adminGroupsList'][0])
+    public function adminGroupsListRequest($orgId, $page = 1, $limit = 25, $search = null, $sortBy = 'name', $sortDir = 'ASC', string $contentType = self::contentTypes['adminGroupsList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -2473,6 +2537,20 @@ class AdminGroupsApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminGroupsApi.adminGroupsList, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminGroupsApi.adminGroupsList, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminGroupsApi.adminGroupsList, must be bigger than or equal to 1.');
+        }
+        
+
+
+
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/groups';
         $formParams = [];
@@ -2481,6 +2559,51 @@ class AdminGroupsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortBy,
+            'sortBy', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortDir,
+            'sortDir', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params

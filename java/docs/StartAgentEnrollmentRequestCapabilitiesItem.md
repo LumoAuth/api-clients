@@ -24,6 +24,7 @@
 | EXTERNAL | &quot;external&quot; |
 | DESTRUCTIVE | &quot;destructive&quot; |
 | ADMIN | &quot;admin&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

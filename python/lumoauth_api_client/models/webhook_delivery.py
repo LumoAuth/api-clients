@@ -44,15 +44,7 @@ class WebhookDelivery(BaseModel):
     updated_at: Optional[datetime] = None
     __properties: ClassVar[List[str]] = ["id", "webhook_id", "delivery_id", "event_name", "status", "attempt_count", "last_status_code", "last_response_body", "last_error", "next_attempt_at", "succeeded_at", "dead_lettered_at", "created_at", "updated_at"]
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['pending', 'success', 'failed', 'dead_lettered']):
-            raise ValueError("must be one of enum values ('pending', 'success', 'failed', 'dead_lettered')")
-        return value
+    # `status` is one of: 'pending', 'success', 'failed', 'dead_lettered'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -398,16 +398,7 @@ class GetJwksResponseKeysItem implements ModelInterface, ArrayAccess, \JsonSeria
         if (is_null($kty)) {
             throw new \InvalidArgumentException('non-nullable kty cannot be null');
         }
-        $allowedValues = $this->getKtyAllowableValues();
-        if (!in_array($kty, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'kty', must be one of '%s'",
-                    $kty,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['kty'] = $kty;
 
         return $this;

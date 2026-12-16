@@ -194,9 +194,15 @@ const configuration = new Configuration();
 const apiInstance = new AdminSessionsApi(configuration);
 
 let orgId: string; // (default to undefined)
+let page: number; //Page number. (optional) (default to 1)
+let limit: number; //Sessions per page (1 to 100). (optional) (default to 25)
+let userId: string; //Only sessions of this user (ID or email address). (optional) (default to undefined)
 
 const { status, data } = await apiInstance.adminSessionsList(
-    orgId
+    orgId,
+    page,
+    limit,
+    userId
 );
 ```
 
@@ -205,6 +211,9 @@ const { status, data } = await apiInstance.adminSessionsList(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | [**string**] |  | defaults to undefined|
+| **page** | [**number**] | Page number. | (optional) defaults to 1|
+| **limit** | [**number**] | Sessions per page (1 to 100). | (optional) defaults to 25|
+| **userId** | [**string**] | Only sessions of this user (ID or email address). | (optional) defaults to undefined|
 
 
 ### Return type
@@ -406,9 +415,19 @@ const configuration = new Configuration();
 const apiInstance = new AdminSessionsApi(configuration);
 
 let orgId: string; // (default to undefined)
+let page: number; //Page number. (optional) (default to 1)
+let limit: number; //Tokens per page (1 to 100). (optional) (default to 25)
+let revoked: boolean; //Only revoked (`true`) or not revoked (`false`) tokens. (optional) (default to undefined)
+let clientId: string; //Only tokens issued to the client with this client ID. (optional) (default to undefined)
+let userId: string; //Only tokens of the user with this ID. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.adminTokensList(
-    orgId
+    orgId,
+    page,
+    limit,
+    revoked,
+    clientId,
+    userId
 );
 ```
 
@@ -417,6 +436,11 @@ const { status, data } = await apiInstance.adminTokensList(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | [**string**] |  | defaults to undefined|
+| **page** | [**number**] | Page number. | (optional) defaults to 1|
+| **limit** | [**number**] | Tokens per page (1 to 100). | (optional) defaults to 25|
+| **revoked** | [**boolean**] | Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. | (optional) defaults to undefined|
+| **clientId** | [**string**] | Only tokens issued to the client with this client ID. | (optional) defaults to undefined|
+| **userId** | [**string**] | Only tokens of the user with this ID. | (optional) defaults to undefined|
 
 
 ### Return type

@@ -58,7 +58,7 @@ import io.lumoauth.client.JSON;
 /**
  * Authentication settings (entity defaults merged with the stored values). Any other stored key is returned as-is; secret-looking keys (e.g. initial_access_tokens) are redacted.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class AuthenticationSettings {
   public static final String SERIALIZED_NAME_PASSKEY_ENABLED = "passkey_enabled";
   @SerializedName(SERIALIZED_NAME_PASSKEY_ENABLED)
@@ -146,7 +146,9 @@ public class AuthenticationSettings {
     
     EMAIL("email"),
     
-    BLOCK("block");
+    BLOCK("block"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -169,7 +171,7 @@ public class AuthenticationSettings {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<NoMfaActionEnum> {
@@ -223,7 +225,9 @@ public class AuthenticationSettings {
   public enum CimdLocalhostRedirectPolicyEnum {
     WARN("warn"),
     
-    BLOCK("block");
+    BLOCK("block"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -246,7 +250,7 @@ public class AuthenticationSettings {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<CimdLocalhostRedirectPolicyEnum> {
@@ -282,6 +286,11 @@ public class AuthenticationSettings {
   @SerializedName(SERIALIZED_NAME_XAA_RESOURCE_ENABLED)
   @javax.annotation.Nullable
   private Boolean xaaResourceEnabled;
+
+  public static final String SERIALIZED_NAME_XAA_RESOURCE_REQUIRE_SCOPE = "xaa_resource_require_scope";
+  @SerializedName(SERIALIZED_NAME_XAA_RESOURCE_REQUIRE_SCOPE)
+  @javax.annotation.Nullable
+  private Boolean xaaResourceRequireScope;
 
   public static final String SERIALIZED_NAME_PROGRESSIVE_PROFILING = "progressive_profiling";
   @SerializedName(SERIALIZED_NAME_PROGRESSIVE_PROFILING)
@@ -730,7 +739,7 @@ public class AuthenticationSettings {
   }
 
   /**
-   * Get xaaIdpEnabled
+   * Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains).
    * @return xaaIdpEnabled
    */
   @javax.annotation.Nullable
@@ -749,7 +758,7 @@ public class AuthenticationSettings {
   }
 
   /**
-   * Get xaaResourceEnabled
+   * Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains).
    * @return xaaResourceEnabled
    */
   @javax.annotation.Nullable
@@ -759,6 +768,25 @@ public class AuthenticationSettings {
 
   public void setXaaResourceEnabled(@javax.annotation.Nullable Boolean xaaResourceEnabled) {
     this.xaaResourceEnabled = xaaResourceEnabled;
+  }
+
+
+  public AuthenticationSettings xaaResourceRequireScope(@javax.annotation.Nullable Boolean xaaResourceRequireScope) {
+    this.xaaResourceRequireScope = xaaResourceRequireScope;
+    return this;
+  }
+
+  /**
+   * Refuse an identity assertion that has no scope claim.
+   * @return xaaResourceRequireScope
+   */
+  @javax.annotation.Nullable
+  public Boolean getXaaResourceRequireScope() {
+    return xaaResourceRequireScope;
+  }
+
+  public void setXaaResourceRequireScope(@javax.annotation.Nullable Boolean xaaResourceRequireScope) {
+    this.xaaResourceRequireScope = xaaResourceRequireScope;
   }
 
 
@@ -858,6 +886,7 @@ public class AuthenticationSettings {
         Objects.equals(this.cimdLocalhostRedirectPolicy, authenticationSettings.cimdLocalhostRedirectPolicy) &&
         Objects.equals(this.xaaIdpEnabled, authenticationSettings.xaaIdpEnabled) &&
         Objects.equals(this.xaaResourceEnabled, authenticationSettings.xaaResourceEnabled) &&
+        Objects.equals(this.xaaResourceRequireScope, authenticationSettings.xaaResourceRequireScope) &&
         Objects.equals(this.progressiveProfiling, authenticationSettings.progressiveProfiling)&&
         Objects.equals(this.additionalProperties, authenticationSettings.additionalProperties);
   }
@@ -868,7 +897,7 @@ public class AuthenticationSettings {
 
   @Override
   public int hashCode() {
-    return Objects.hash(passkeyEnabled, passkeys, mfaRequired, mfaMethods, mfaSmsEnabled, mfaPolicy, pushAuthRequired, pushAppName, socialLoginEnabled, socialProviders, socialConfigs, passwordMinLength, passwordRequireSpecial, passwordPolicy, passwordRotationPolicy, noMfaAction, sessionTimeout, dynamicClientRegistrationEnabled, cimdEnabled, cimdAllowedDomains, cimdLocalhostRedirectPolicy, xaaIdpEnabled, xaaResourceEnabled, progressiveProfiling, additionalProperties);
+    return Objects.hash(passkeyEnabled, passkeys, mfaRequired, mfaMethods, mfaSmsEnabled, mfaPolicy, pushAuthRequired, pushAppName, socialLoginEnabled, socialProviders, socialConfigs, passwordMinLength, passwordRequireSpecial, passwordPolicy, passwordRotationPolicy, noMfaAction, sessionTimeout, dynamicClientRegistrationEnabled, cimdEnabled, cimdAllowedDomains, cimdLocalhostRedirectPolicy, xaaIdpEnabled, xaaResourceEnabled, xaaResourceRequireScope, progressiveProfiling, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -905,6 +934,7 @@ public class AuthenticationSettings {
     sb.append("    cimdLocalhostRedirectPolicy: ").append(toIndentedString(cimdLocalhostRedirectPolicy)).append("\n");
     sb.append("    xaaIdpEnabled: ").append(toIndentedString(xaaIdpEnabled)).append("\n");
     sb.append("    xaaResourceEnabled: ").append(toIndentedString(xaaResourceEnabled)).append("\n");
+    sb.append("    xaaResourceRequireScope: ").append(toIndentedString(xaaResourceRequireScope)).append("\n");
     sb.append("    progressiveProfiling: ").append(toIndentedString(progressiveProfiling)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -928,7 +958,7 @@ public class AuthenticationSettings {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("passkey_enabled", "passkeys", "mfa_required", "mfa_methods", "mfa_sms_enabled", "mfa_policy", "push_auth_required", "push_app_name", "social_login_enabled", "social_providers", "social_configs", "password_min_length", "password_require_special", "password_policy", "password_rotation_policy", "no_mfa_action", "session_timeout", "dynamic_client_registration_enabled", "cimd_enabled", "cimd_allowed_domains", "cimd_localhost_redirect_policy", "xaa_idp_enabled", "xaa_resource_enabled", "progressive_profiling"));
+    openapiFields = new HashSet<String>(Arrays.asList("passkey_enabled", "passkeys", "mfa_required", "mfa_methods", "mfa_sms_enabled", "mfa_policy", "push_auth_required", "push_app_name", "social_login_enabled", "social_providers", "social_configs", "password_min_length", "password_require_special", "password_policy", "password_rotation_policy", "no_mfa_action", "session_timeout", "dynamic_client_registration_enabled", "cimd_enabled", "cimd_allowed_domains", "cimd_localhost_redirect_policy", "xaa_idp_enabled", "xaa_resource_enabled", "xaa_resource_require_scope", "progressive_profiling"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

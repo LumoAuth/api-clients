@@ -23,9 +23,11 @@ __all__ = [
     "AdminAbacApi",
     "AdminAgentsApi",
     "AdminAuditLogsApi",
+    "AdminCrossAppAccessApi",
     "AdminEmailApi",
     "AdminGroupsApi",
     "AdminIdentityProvidersApi",
+    "AdminLumoTetherApi",
     "AdminMcpApi",
     "AdminMfaApi",
     "AdminOAuthClientsApi",
@@ -71,6 +73,7 @@ __all__ = [
     "AbacPoliciesToggleResponse",
     "AbacPolicy",
     "AbacResourceAttribute",
+    "AbacUserAttributesResponse",
     "AddUserGroupRequest",
     "AddUserGroupResponse",
     "AddUserPermissionRequest",
@@ -129,6 +132,14 @@ __all__ = [
     "AdminClientsCimdCheckResponse",
     "AdminClientsGetBrandingResponse",
     "AdminClientsGetBrandingResponseData",
+    "AdminCrossAppAccessClientGetResponse",
+    "AdminCrossAppAccessClientUpdateResponse",
+    "AdminCrossAppAccessIssuersCreateResponse",
+    "AdminCrossAppAccessIssuersGetResponse",
+    "AdminCrossAppAccessIssuersListResponse",
+    "AdminCrossAppAccessPoliciesCreateResponse",
+    "AdminCrossAppAccessPoliciesGetResponse",
+    "AdminCrossAppAccessPoliciesListResponse",
     "AdminEmailTemplatesListResponse",
     "AdminEmailTemplatesPreviewRequest",
     "AdminEmailTemplatesPreviewResponse",
@@ -169,6 +180,12 @@ __all__ = [
     "AdminMcpServersGrantsSetResponse",
     "AdminMcpServersGrantsSetResponseData",
     "AdminMcpServersListResponse",
+    "AdminMcpServersUserGrantsListResponse",
+    "AdminMcpServersUserGrantsListResponseDataItem",
+    "AdminMcpServersUserGrantsRemoveResponse",
+    "AdminMcpServersUserGrantsRemoveResponseData",
+    "AdminMcpServersUserGrantsSetResponse",
+    "AdminMcpServersUserGrantsSetResponseData",
     "AdminOrgInvitationsCreateRequest",
     "AdminOrgInvitationsCreateResponse",
     "AdminOrgInvitationsListResponse",
@@ -259,6 +276,20 @@ __all__ = [
     "AdminSocialProvidersGetResponse",
     "AdminSocialProvidersListResponse",
     "AdminTenantGetResponse",
+    "AdminTetherDevicesListResponse",
+    "AdminTetherPolicyUpdateRequest",
+    "AdminTetherPolicyUpdateRequestLimits",
+    "AdminTetherPolicyUpdateRequestNotice",
+    "AdminTetherPolicyUpdateRequestPaths",
+    "AdminTetherPolicyUpdateRequestRedaction",
+    "AdminTetherPolicyUpdateRequestRedactionPatternsItem",
+    "AdminTetherRulesReplaceRequest",
+    "AdminTetherRulesReplaceRequestListItem",
+    "AdminTetherSessionsEventsResponse",
+    "AdminTetherSettingsGetResponse",
+    "AdminTetherSettingsGetResponseData",
+    "AdminTetherSettingsUpdateRequest",
+    "AdminTetherTokensCreateRequest",
     "AdminTokensListResponse",
     "AdminTokensRevokeResponse",
     "AdminUserSessionsListResponse",
@@ -349,6 +380,12 @@ __all__ = [
     "CreateTaskResponse",
     "CreateUserRequest",
     "CreateUserResponse",
+    "CrossAppAccessClient",
+    "CrossAppAccessClientWrite",
+    "CrossAppAccessIssuer",
+    "CrossAppAccessIssuerWrite",
+    "CrossAppAccessPolicy",
+    "CrossAppAccessPolicyWrite",
     "DeleteUserAuthenticatorResponse",
     "DeleteUserResponse",
     "DenyRequestRequest",
@@ -357,6 +394,7 @@ __all__ = [
     "EmailEnrollmentStarted",
     "EmailSenderSettings",
     "EmailTemplate",
+    "EnableClientResponse",
     "EndPoppySessionRequest",
     "EndPoppySessionResponse",
     "EnrollAuthenticator201Response",
@@ -618,9 +656,11 @@ from lumoauth_api_client.api.a_auth_api import AAuthApi as AAuthApi
 from lumoauth_api_client.api.admin_abac_api import AdminAbacApi as AdminAbacApi
 from lumoauth_api_client.api.admin_agents_api import AdminAgentsApi as AdminAgentsApi
 from lumoauth_api_client.api.admin_audit_logs_api import AdminAuditLogsApi as AdminAuditLogsApi
+from lumoauth_api_client.api.admin_cross_app_access_api import AdminCrossAppAccessApi as AdminCrossAppAccessApi
 from lumoauth_api_client.api.admin_email_api import AdminEmailApi as AdminEmailApi
 from lumoauth_api_client.api.admin_groups_api import AdminGroupsApi as AdminGroupsApi
 from lumoauth_api_client.api.admin_identity_providers_api import AdminIdentityProvidersApi as AdminIdentityProvidersApi
+from lumoauth_api_client.api.admin_lumo_tether_api import AdminLumoTetherApi as AdminLumoTetherApi
 from lumoauth_api_client.api.admin_mcp_api import AdminMcpApi as AdminMcpApi
 from lumoauth_api_client.api.admin_mfa_api import AdminMfaApi as AdminMfaApi
 from lumoauth_api_client.api.admin_o_auth_clients_api import AdminOAuthClientsApi as AdminOAuthClientsApi
@@ -670,6 +710,7 @@ from lumoauth_api_client.models.abac_policies_list_response import AbacPoliciesL
 from lumoauth_api_client.models.abac_policies_toggle_response import AbacPoliciesToggleResponse as AbacPoliciesToggleResponse
 from lumoauth_api_client.models.abac_policy import AbacPolicy as AbacPolicy
 from lumoauth_api_client.models.abac_resource_attribute import AbacResourceAttribute as AbacResourceAttribute
+from lumoauth_api_client.models.abac_user_attributes_response import AbacUserAttributesResponse as AbacUserAttributesResponse
 from lumoauth_api_client.models.add_user_group_request import AddUserGroupRequest as AddUserGroupRequest
 from lumoauth_api_client.models.add_user_group_response import AddUserGroupResponse as AddUserGroupResponse
 from lumoauth_api_client.models.add_user_permission_request import AddUserPermissionRequest as AddUserPermissionRequest
@@ -728,6 +769,14 @@ from lumoauth_api_client.models.admin_clients_cimd_check_request import AdminCli
 from lumoauth_api_client.models.admin_clients_cimd_check_response import AdminClientsCimdCheckResponse as AdminClientsCimdCheckResponse
 from lumoauth_api_client.models.admin_clients_get_branding_response import AdminClientsGetBrandingResponse as AdminClientsGetBrandingResponse
 from lumoauth_api_client.models.admin_clients_get_branding_response_data import AdminClientsGetBrandingResponseData as AdminClientsGetBrandingResponseData
+from lumoauth_api_client.models.admin_cross_app_access_client_get_response import AdminCrossAppAccessClientGetResponse as AdminCrossAppAccessClientGetResponse
+from lumoauth_api_client.models.admin_cross_app_access_client_update_response import AdminCrossAppAccessClientUpdateResponse as AdminCrossAppAccessClientUpdateResponse
+from lumoauth_api_client.models.admin_cross_app_access_issuers_create_response import AdminCrossAppAccessIssuersCreateResponse as AdminCrossAppAccessIssuersCreateResponse
+from lumoauth_api_client.models.admin_cross_app_access_issuers_get_response import AdminCrossAppAccessIssuersGetResponse as AdminCrossAppAccessIssuersGetResponse
+from lumoauth_api_client.models.admin_cross_app_access_issuers_list_response import AdminCrossAppAccessIssuersListResponse as AdminCrossAppAccessIssuersListResponse
+from lumoauth_api_client.models.admin_cross_app_access_policies_create_response import AdminCrossAppAccessPoliciesCreateResponse as AdminCrossAppAccessPoliciesCreateResponse
+from lumoauth_api_client.models.admin_cross_app_access_policies_get_response import AdminCrossAppAccessPoliciesGetResponse as AdminCrossAppAccessPoliciesGetResponse
+from lumoauth_api_client.models.admin_cross_app_access_policies_list_response import AdminCrossAppAccessPoliciesListResponse as AdminCrossAppAccessPoliciesListResponse
 from lumoauth_api_client.models.admin_email_templates_list_response import AdminEmailTemplatesListResponse as AdminEmailTemplatesListResponse
 from lumoauth_api_client.models.admin_email_templates_preview_request import AdminEmailTemplatesPreviewRequest as AdminEmailTemplatesPreviewRequest
 from lumoauth_api_client.models.admin_email_templates_preview_response import AdminEmailTemplatesPreviewResponse as AdminEmailTemplatesPreviewResponse
@@ -768,6 +817,12 @@ from lumoauth_api_client.models.admin_mcp_servers_grants_set_request import Admi
 from lumoauth_api_client.models.admin_mcp_servers_grants_set_response import AdminMcpServersGrantsSetResponse as AdminMcpServersGrantsSetResponse
 from lumoauth_api_client.models.admin_mcp_servers_grants_set_response_data import AdminMcpServersGrantsSetResponseData as AdminMcpServersGrantsSetResponseData
 from lumoauth_api_client.models.admin_mcp_servers_list_response import AdminMcpServersListResponse as AdminMcpServersListResponse
+from lumoauth_api_client.models.admin_mcp_servers_user_grants_list_response import AdminMcpServersUserGrantsListResponse as AdminMcpServersUserGrantsListResponse
+from lumoauth_api_client.models.admin_mcp_servers_user_grants_list_response_data_item import AdminMcpServersUserGrantsListResponseDataItem as AdminMcpServersUserGrantsListResponseDataItem
+from lumoauth_api_client.models.admin_mcp_servers_user_grants_remove_response import AdminMcpServersUserGrantsRemoveResponse as AdminMcpServersUserGrantsRemoveResponse
+from lumoauth_api_client.models.admin_mcp_servers_user_grants_remove_response_data import AdminMcpServersUserGrantsRemoveResponseData as AdminMcpServersUserGrantsRemoveResponseData
+from lumoauth_api_client.models.admin_mcp_servers_user_grants_set_response import AdminMcpServersUserGrantsSetResponse as AdminMcpServersUserGrantsSetResponse
+from lumoauth_api_client.models.admin_mcp_servers_user_grants_set_response_data import AdminMcpServersUserGrantsSetResponseData as AdminMcpServersUserGrantsSetResponseData
 from lumoauth_api_client.models.admin_org_invitations_create_request import AdminOrgInvitationsCreateRequest as AdminOrgInvitationsCreateRequest
 from lumoauth_api_client.models.admin_org_invitations_create_response import AdminOrgInvitationsCreateResponse as AdminOrgInvitationsCreateResponse
 from lumoauth_api_client.models.admin_org_invitations_list_response import AdminOrgInvitationsListResponse as AdminOrgInvitationsListResponse
@@ -858,6 +913,20 @@ from lumoauth_api_client.models.admin_social_providers_create_response import Ad
 from lumoauth_api_client.models.admin_social_providers_get_response import AdminSocialProvidersGetResponse as AdminSocialProvidersGetResponse
 from lumoauth_api_client.models.admin_social_providers_list_response import AdminSocialProvidersListResponse as AdminSocialProvidersListResponse
 from lumoauth_api_client.models.admin_tenant_get_response import AdminTenantGetResponse as AdminTenantGetResponse
+from lumoauth_api_client.models.admin_tether_devices_list_response import AdminTetherDevicesListResponse as AdminTetherDevicesListResponse
+from lumoauth_api_client.models.admin_tether_policy_update_request import AdminTetherPolicyUpdateRequest as AdminTetherPolicyUpdateRequest
+from lumoauth_api_client.models.admin_tether_policy_update_request_limits import AdminTetherPolicyUpdateRequestLimits as AdminTetherPolicyUpdateRequestLimits
+from lumoauth_api_client.models.admin_tether_policy_update_request_notice import AdminTetherPolicyUpdateRequestNotice as AdminTetherPolicyUpdateRequestNotice
+from lumoauth_api_client.models.admin_tether_policy_update_request_paths import AdminTetherPolicyUpdateRequestPaths as AdminTetherPolicyUpdateRequestPaths
+from lumoauth_api_client.models.admin_tether_policy_update_request_redaction import AdminTetherPolicyUpdateRequestRedaction as AdminTetherPolicyUpdateRequestRedaction
+from lumoauth_api_client.models.admin_tether_policy_update_request_redaction_patterns_item import AdminTetherPolicyUpdateRequestRedactionPatternsItem as AdminTetherPolicyUpdateRequestRedactionPatternsItem
+from lumoauth_api_client.models.admin_tether_rules_replace_request import AdminTetherRulesReplaceRequest as AdminTetherRulesReplaceRequest
+from lumoauth_api_client.models.admin_tether_rules_replace_request_list_item import AdminTetherRulesReplaceRequestListItem as AdminTetherRulesReplaceRequestListItem
+from lumoauth_api_client.models.admin_tether_sessions_events_response import AdminTetherSessionsEventsResponse as AdminTetherSessionsEventsResponse
+from lumoauth_api_client.models.admin_tether_settings_get_response import AdminTetherSettingsGetResponse as AdminTetherSettingsGetResponse
+from lumoauth_api_client.models.admin_tether_settings_get_response_data import AdminTetherSettingsGetResponseData as AdminTetherSettingsGetResponseData
+from lumoauth_api_client.models.admin_tether_settings_update_request import AdminTetherSettingsUpdateRequest as AdminTetherSettingsUpdateRequest
+from lumoauth_api_client.models.admin_tether_tokens_create_request import AdminTetherTokensCreateRequest as AdminTetherTokensCreateRequest
 from lumoauth_api_client.models.admin_tokens_list_response import AdminTokensListResponse as AdminTokensListResponse
 from lumoauth_api_client.models.admin_tokens_revoke_response import AdminTokensRevokeResponse as AdminTokensRevokeResponse
 from lumoauth_api_client.models.admin_user_sessions_list_response import AdminUserSessionsListResponse as AdminUserSessionsListResponse
@@ -948,6 +1017,12 @@ from lumoauth_api_client.models.create_task_request import CreateTaskRequest as 
 from lumoauth_api_client.models.create_task_response import CreateTaskResponse as CreateTaskResponse
 from lumoauth_api_client.models.create_user_request import CreateUserRequest as CreateUserRequest
 from lumoauth_api_client.models.create_user_response import CreateUserResponse as CreateUserResponse
+from lumoauth_api_client.models.cross_app_access_client import CrossAppAccessClient as CrossAppAccessClient
+from lumoauth_api_client.models.cross_app_access_client_write import CrossAppAccessClientWrite as CrossAppAccessClientWrite
+from lumoauth_api_client.models.cross_app_access_issuer import CrossAppAccessIssuer as CrossAppAccessIssuer
+from lumoauth_api_client.models.cross_app_access_issuer_write import CrossAppAccessIssuerWrite as CrossAppAccessIssuerWrite
+from lumoauth_api_client.models.cross_app_access_policy import CrossAppAccessPolicy as CrossAppAccessPolicy
+from lumoauth_api_client.models.cross_app_access_policy_write import CrossAppAccessPolicyWrite as CrossAppAccessPolicyWrite
 from lumoauth_api_client.models.delete_user_authenticator_response import DeleteUserAuthenticatorResponse as DeleteUserAuthenticatorResponse
 from lumoauth_api_client.models.delete_user_response import DeleteUserResponse as DeleteUserResponse
 from lumoauth_api_client.models.deny_request_request import DenyRequestRequest as DenyRequestRequest
@@ -956,6 +1031,7 @@ from lumoauth_api_client.models.device_authorization_response import DeviceAutho
 from lumoauth_api_client.models.email_enrollment_started import EmailEnrollmentStarted as EmailEnrollmentStarted
 from lumoauth_api_client.models.email_sender_settings import EmailSenderSettings as EmailSenderSettings
 from lumoauth_api_client.models.email_template import EmailTemplate as EmailTemplate
+from lumoauth_api_client.models.enable_client_response import EnableClientResponse as EnableClientResponse
 from lumoauth_api_client.models.end_poppy_session_request import EndPoppySessionRequest as EndPoppySessionRequest
 from lumoauth_api_client.models.end_poppy_session_response import EndPoppySessionResponse as EndPoppySessionResponse
 from lumoauth_api_client.models.enroll_authenticator201_response import EnrollAuthenticator201Response as EnrollAuthenticator201Response

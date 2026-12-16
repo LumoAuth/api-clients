@@ -33,15 +33,7 @@ class PoppyDocumentAgentProtocolsInner(BaseModel):
     access: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["type", "endpoint", "description", "access"]
 
-    @field_validator('access')
-    def access_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['session', 'signed_in']):
-            raise ValueError("must be one of enum values ('session', 'signed_in')")
-        return value
+    # `access` is one of: 'session', 'signed_in'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

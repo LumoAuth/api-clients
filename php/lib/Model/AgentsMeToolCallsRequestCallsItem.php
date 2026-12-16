@@ -514,16 +514,7 @@ class AgentsMeToolCallsRequestCallsItem implements ModelInterface, ArrayAccess, 
         if (is_null($decision)) {
             throw new \InvalidArgumentException('non-nullable decision cannot be null');
         }
-        $allowedValues = $this->getDecisionAllowableValues();
-        if (!in_array($decision, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'decision', must be one of '%s'",
-                    $decision,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['decision'] = $decision;
 
         return $this;
@@ -551,16 +542,7 @@ class AgentsMeToolCallsRequestCallsItem implements ModelInterface, ArrayAccess, 
         if (is_null($outcome)) {
             throw new \InvalidArgumentException('non-nullable outcome cannot be null');
         }
-        $allowedValues = $this->getOutcomeAllowableValues();
-        if (!in_array($outcome, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'outcome', must be one of '%s'",
-                    $outcome,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['outcome'] = $outcome;
 
         return $this;

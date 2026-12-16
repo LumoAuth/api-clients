@@ -43,15 +43,7 @@ class AdminPoppySessionsListResponseDataItem(BaseModel):
     ended_at: Optional[datetime] = None
     __properties: ClassVar[List[str]] = ["id", "client_id", "client_name", "user_id", "agent_id", "signed_in", "account_id", "status", "ended_reason", "protocol_version", "created_at", "last_seen_at", "ended_at"]
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['active', 'ended']):
-            raise ValueError("must be one of enum values ('active', 'ended')")
-        return value
+    # `status` is one of: 'active', 'ended'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

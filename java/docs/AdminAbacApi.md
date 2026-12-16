@@ -245,7 +245,7 @@ public class Example {
 
 <a id="abacAttributesList"></a>
 # **abacAttributesList**
-> AbacAttributesListResponse abacAttributesList(orgId)
+> AbacAttributesListResponse abacAttributesList(orgId, page, limit, type, search)
 
 List attribute definitions
 
@@ -276,8 +276,12 @@ public class Example {
 
     AdminAbacApi apiInstance = new AdminAbacApi(defaultClient);
     String orgId = "orgId_example"; // String | 
+    Integer page = 1; // Integer | Page number.
+    Integer limit = 25; // Integer | Attribute definitions per page (1 to 100).
+    String type = "user"; // String | Only attributes of this type.
+    String search = "search_example"; // String | Attributes whose name, slug or description contains this text (case-sensitive).
     try {
-      AbacAttributesListResponse result = apiInstance.abacAttributesList(orgId);
+      AbacAttributesListResponse result = apiInstance.abacAttributesList(orgId, page, limit, type, search);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminAbacApi#abacAttributesList");
@@ -295,6 +299,10 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
+| **page** | **Integer**| Page number. | [optional] [default to 1] |
+| **limit** | **Integer**| Attribute definitions per page (1 to 100). | [optional] [default to 25] |
+| **type** | **String**| Only attributes of this type. | [optional] [enum: user, resource, environment] |
+| **search** | **String**| Attributes whose name, slug or description contains this text (case-sensitive). | [optional] |
 
 ### Return type
 
@@ -540,7 +548,7 @@ public class Example {
 
 <a id="abacPoliciesList"></a>
 # **abacPoliciesList**
-> AbacPoliciesListResponse abacPoliciesList(orgId, action)
+> AbacPoliciesListResponse abacPoliciesList(orgId, action, page, limit, resourceType, isActive, search)
 
 List ABAC policies
 
@@ -572,8 +580,13 @@ public class Example {
     AdminAbacApi apiInstance = new AdminAbacApi(defaultClient);
     String orgId = "orgId_example"; // String | 
     String action = "action_example"; // String | Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`.
+    Integer page = 1; // Integer | Page number.
+    Integer limit = 25; // Integer | Policies per page (1 to 100).
+    String resourceType = "resourceType_example"; // String | Only policies for this resource type.
+    Boolean isActive = true; // Boolean | Only active (`true`) or inactive (`false`) policies.
+    String search = "search_example"; // String | Policies whose name, slug or description contains this text (case-sensitive).
     try {
-      AbacPoliciesListResponse result = apiInstance.abacPoliciesList(orgId, action);
+      AbacPoliciesListResponse result = apiInstance.abacPoliciesList(orgId, action, page, limit, resourceType, isActive, search);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminAbacApi#abacPoliciesList");
@@ -592,6 +605,11 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
 | **action** | **String**| Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. | [optional] |
+| **page** | **Integer**| Page number. | [optional] [default to 1] |
+| **limit** | **Integer**| Policies per page (1 to 100). | [optional] [default to 25] |
+| **resourceType** | **String**| Only policies for this resource type. | [optional] |
+| **isActive** | **Boolean**| Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. | [optional] |
+| **search** | **String**| Policies whose name, slug or description contains this text (case-sensitive). | [optional] |
 
 ### Return type
 

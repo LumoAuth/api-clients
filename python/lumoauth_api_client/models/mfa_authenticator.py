@@ -45,35 +45,11 @@ class MfaAuthenticator(BaseModel):
     metadata: Optional[Dict[str, Any]] = None
     __properties: ClassVar[List[str]] = ["id", "type", "display_name", "state", "is_default", "tier", "tier_label", "amr", "created_at", "activated_at", "last_used_at", "last_used_context", "metadata"]
 
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `type` is one of: 'passkey', 'push', 'totp', 'sms_otp', 'voice_otp', 'email_otp', 'recovery_code'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['passkey', 'push', 'totp', 'sms_otp', 'voice_otp', 'email_otp', 'recovery_code']):
-            raise ValueError("must be one of enum values ('passkey', 'push', 'totp', 'sms_otp', 'voice_otp', 'email_otp', 'recovery_code')")
-        return value
+    # `state` is one of: 'pending', 'active', 'suspended', 'revoked'. Another value is kept as it is: a newer server can send it.
 
-    @field_validator('state')
-    def state_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['pending', 'active', 'suspended', 'revoked']):
-            raise ValueError("must be one of enum values ('pending', 'active', 'suspended', 'revoked')")
-        return value
-
-    @field_validator('tier_label')
-    def tier_label_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['Strongest', 'Strong', 'Standard', 'Basic', 'Recovery']):
-            raise ValueError("must be one of enum values ('Strongest', 'Strong', 'Standard', 'Basic', 'Recovery')")
-        return value
+    # `tier_label` is one of: 'Strongest', 'Strong', 'Standard', 'Basic', 'Recovery'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

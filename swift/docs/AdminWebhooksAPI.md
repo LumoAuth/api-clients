@@ -30,7 +30,7 @@ Method | HTTP request | Description
 
 Create a webhook
 
-Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
 
 ### Example
 ```swift
@@ -127,7 +127,7 @@ Name | Type | Description  | Notes
 
 # **adminWebhooksDeliveriesList**
 ```swift
-    open class func adminWebhooksDeliveriesList(orgId: String, webhookId: String, completion: @escaping (_ data: AdminWebhooksDeliveriesListResponse?, _ error: Error?) -> Void)
+    open class func adminWebhooksDeliveriesList(orgId: String, webhookId: String, limit: Int? = nil, status: Status_adminWebhooksDeliveriesList? = nil, completion: @escaping (_ data: AdminWebhooksDeliveriesListResponse?, _ error: Error?) -> Void)
 ```
 
 List recent deliveries
@@ -141,9 +141,11 @@ import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
 let webhookId = "webhookId_example" // String | 
+let limit = 987 // Int | Deliveries to return (1 to 200). (optional) (default to 50)
+let status = "status_example" // String | Only deliveries with this status. (optional)
 
 // List recent deliveries
-AdminWebhooksAPI.adminWebhooksDeliveriesList(orgId: orgId, webhookId: webhookId) { (response, error) in
+AdminWebhooksAPI.adminWebhooksDeliveriesList(orgId: orgId, webhookId: webhookId, limit: limit, status: status) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -161,6 +163,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
  **webhookId** | **String** |  | 
+ **limit** | **Int** | Deliveries to return (1 to 200). | [optional] [default to 50]
+ **status** | **String** | Only deliveries with this status. | [optional] 
 
 ### Return type
 
@@ -385,7 +389,7 @@ Name | Type | Description  | Notes
 
 # **adminWebhooksList**
 ```swift
-    open class func adminWebhooksList(orgId: String, completion: @escaping (_ data: AdminWebhooksListResponse?, _ error: Error?) -> Void)
+    open class func adminWebhooksList(orgId: String, page: Int? = nil, limit: Int? = nil, isActive: Bool? = nil, event: String? = nil, sortBy: SortBy_adminWebhooksList? = nil, sortDir: SortDir_adminWebhooksList? = nil, completion: @escaping (_ data: AdminWebhooksListResponse?, _ error: Error?) -> Void)
 ```
 
 List webhooks
@@ -398,9 +402,15 @@ Paginated list of the organization's webhooks (summary shape, without `configura
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Webhooks per page (1 to 100). (optional) (default to 25)
+let isActive = true // Bool | Only active (`true`) or inactive (`false`) webhooks. (optional)
+let event = "event_example" // String | Only webhooks that receive this event type. (optional)
+let sortBy = "sortBy_example" // String | Sort field. (optional)
+let sortDir = "sortDir_example" // String | Sort direction. Used only together with sortBy. (optional) (default to .desc)
 
 // List webhooks
-AdminWebhooksAPI.adminWebhooksList(orgId: orgId) { (response, error) in
+AdminWebhooksAPI.adminWebhooksList(orgId: orgId, page: page, limit: limit, isActive: isActive, event: event, sortBy: sortBy, sortDir: sortDir) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -417,6 +427,12 @@ AdminWebhooksAPI.adminWebhooksList(orgId: orgId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Webhooks per page (1 to 100). | [optional] [default to 25]
+ **isActive** | **Bool** | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. | [optional] 
+ **event** | **String** | Only webhooks that receive this event type. | [optional] 
+ **sortBy** | **String** | Sort field. | [optional] 
+ **sortDir** | **String** | Sort direction. Used only together with sortBy. | [optional] [default to .desc]
 
 ### Return type
 
@@ -544,7 +560,7 @@ Name | Type | Description  | Notes
 
 Start a webhook tunnel
 
-Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
 
 ### Example
 ```swift
@@ -646,7 +662,7 @@ Name | Type | Description  | Notes
 
 Stream tunnel deliveries (SSE)
 
-Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
 
 ### Example
 ```swift

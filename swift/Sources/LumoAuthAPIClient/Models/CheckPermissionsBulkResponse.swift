@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct CheckPermissionsBulkResponse: Codable, JSONEncodable, Hashable {
 
-    public enum SubjectType: String, Codable, CaseIterable {
+    public enum SubjectType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case user = "user"
         case agent = "agent"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     /** Map of permission slug to decision */
     public var results: [String: Bool]?

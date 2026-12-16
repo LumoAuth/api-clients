@@ -65,7 +65,7 @@ Name | Type | Description  | Required | Notes
 **severity** | Option<**String**> |  |  |
 **status** | Option<**String**> | Result of the event. |  |
 **ip_address** | Option<**String**> |  |  |
-**search** | Option<**String**> | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. |  |
+**search** | Option<**String**> | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. |  |
 **trace_id** | Option<**String**> | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). |  |
 **from** | Option<**String**> | Entries at or after this time (ISO 8601). Also accepted as startDate. |  |
 **to** | Option<**String**> | Entries at or before this time (ISO 8601). Also accepted as endDate. |  |
@@ -136,7 +136,7 @@ Name | Type | Description  | Required | Notes
 **severity** | Option<**String**> |  |  |
 **status** | Option<**String**> | Result of the event. |  |
 **ip_address** | Option<**String**> |  |  |
-**search** | Option<**String**> | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. |  |
+**search** | Option<**String**> | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. |  |
 **trace_id** | Option<**String**> | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). |  |
 **from** | Option<**String**> | Entries at or after this time (ISO 8601). Also accepted as startDate. |  |
 **to** | Option<**String**> | Entries at or before this time (ISO 8601). Also accepted as endDate. |  |

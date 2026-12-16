@@ -138,7 +138,6 @@ func (o *EndPoppySessionRequest) UnmarshalJSON(data []byte) (err error) {
 	varEndPoppySessionRequest := _EndPoppySessionRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varEndPoppySessionRequest)
 
 	if err != nil {

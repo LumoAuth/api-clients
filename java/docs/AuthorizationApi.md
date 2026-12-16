@@ -4,6 +4,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**abacUserAttributes**](AuthorizationApi.md#abacUserAttributes) | **GET** /orgs/{orgId}/api/v1/abac/users/{userId}/attributes | The ABAC attributes of a user |
 | [**checkAbac**](AuthorizationApi.md#checkAbac) | **POST** /orgs/{orgId}/api/v1/abac/check | Evaluate an ABAC policy decision for the caller |
 | [**checkAbacBulk**](AuthorizationApi.md#checkAbacBulk) | **POST** /orgs/{orgId}/api/v1/abac/check-bulk | Evaluate up to 100 ABAC checks for the caller in one call |
 | [**checkAllPermissions**](AuthorizationApi.md#checkAllPermissions) | **POST** /api/v1/authz/check-all | Check whether the subject holds all of the permissions |
@@ -23,6 +24,77 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**setResourceAttribute**](AuthorizationApi.md#setResourceAttribute) | **PUT** /orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes/{attributeSlug} | Set a resource attribute |
 | [**setUserAttribute**](AuthorizationApi.md#setUserAttribute) | **PUT** /orgs/{orgId}/api/v1/abac/users/{userId}/attributes/{attributeSlug} | Set a user attribute |
 
+
+<a id="abacUserAttributes"></a>
+# **abacUserAttributes**
+> AbacUserAttributesResponse abacUserAttributes(orgId, userId)
+
+The ABAC attributes of a user
+
+The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.AuthorizationApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    AuthorizationApi apiInstance = new AuthorizationApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    String userId = "userId_example"; // String | 
+    try {
+      AbacUserAttributesResponse result = apiInstance.abacUserAttributes(orgId, userId);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AuthorizationApi#abacUserAttributes");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+| **userId** | **String**|  | |
+
+### Return type
+
+[**AbacUserAttributesResponse**](AbacUserAttributesResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Built-in identity attributes plus trait_&lt;key&gt; entries and custom attributes that the organization defined |  -  |
+| **403** | The caller lacks abac.view or users.view, or the credential lacks admin:users:read. |  -  |
+| **404** | No user of this organization has this id. |  -  |
 
 <a id="checkAbac"></a>
 # **checkAbac**

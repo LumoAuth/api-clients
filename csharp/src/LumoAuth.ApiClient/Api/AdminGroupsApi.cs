@@ -144,8 +144,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="groupId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
         /// <returns>AdminGroupsGetMembersResponse</returns>
-        AdminGroupsGetMembersResponse AdminGroupsGetMembers(string orgId, string groupId);
+        AdminGroupsGetMembersResponse AdminGroupsGetMembers(string orgId, string groupId, int? page = default, int? limit = default);
 
         /// <summary>
         /// Get group members
@@ -156,8 +158,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="groupId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
         /// <returns>ApiResponse of AdminGroupsGetMembersResponse</returns>
-        ApiResponse<AdminGroupsGetMembersResponse> AdminGroupsGetMembersWithHttpInfo(string orgId, string groupId);
+        ApiResponse<AdminGroupsGetMembersResponse> AdminGroupsGetMembersWithHttpInfo(string orgId, string groupId, int? page = default, int? limit = default);
         /// <summary>
         /// Get group roles
         /// </summary>
@@ -183,8 +187,13 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Groups per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Groups whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <returns>AdminGroupsListResponse</returns>
-        AdminGroupsListResponse AdminGroupsList(string orgId);
+        AdminGroupsListResponse AdminGroupsList(string orgId, int? page = default, int? limit = default, string? search = default, string? sortBy = default, string? sortDir = default);
 
         /// <summary>
         /// List all groups in the organization
@@ -194,8 +203,13 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Groups per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Groups whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <returns>ApiResponse of AdminGroupsListResponse</returns>
-        ApiResponse<AdminGroupsListResponse> AdminGroupsListWithHttpInfo(string orgId);
+        ApiResponse<AdminGroupsListResponse> AdminGroupsListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? search = default, string? sortBy = default, string? sortDir = default);
         /// <summary>
         /// Remove member from group
         /// </summary>
@@ -456,9 +470,11 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="groupId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminGroupsGetMembersResponse</returns>
-        System.Threading.Tasks.Task<AdminGroupsGetMembersResponse> AdminGroupsGetMembersAsync(string orgId, string groupId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AdminGroupsGetMembersResponse> AdminGroupsGetMembersAsync(string orgId, string groupId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get group members
@@ -469,9 +485,11 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="groupId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminGroupsGetMembersResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AdminGroupsGetMembersResponse>> AdminGroupsGetMembersWithHttpInfoAsync(string orgId, string groupId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AdminGroupsGetMembersResponse>> AdminGroupsGetMembersWithHttpInfoAsync(string orgId, string groupId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get group roles
         /// </summary>
@@ -505,9 +523,14 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Groups per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Groups whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminGroupsListResponse</returns>
-        System.Threading.Tasks.Task<AdminGroupsListResponse> AdminGroupsListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AdminGroupsListResponse> AdminGroupsListAsync(string orgId, int? page = default, int? limit = default, string? search = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List all groups in the organization
@@ -517,9 +540,14 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Groups per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Groups whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminGroupsListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AdminGroupsListResponse>> AdminGroupsListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AdminGroupsListResponse>> AdminGroupsListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? search = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Remove member from group
         /// </summary>
@@ -1663,10 +1691,12 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="groupId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
         /// <returns>AdminGroupsGetMembersResponse</returns>
-        public AdminGroupsGetMembersResponse AdminGroupsGetMembers(string orgId, string groupId)
+        public AdminGroupsGetMembersResponse AdminGroupsGetMembers(string orgId, string groupId, int? page = default, int? limit = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsGetMembersResponse> localVarResponse = AdminGroupsGetMembersWithHttpInfo(orgId, groupId);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsGetMembersResponse> localVarResponse = AdminGroupsGetMembersWithHttpInfo(orgId, groupId, page, limit);
             return localVarResponse.Data;
         }
 
@@ -1676,8 +1706,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="groupId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
         /// <returns>ApiResponse of AdminGroupsGetMembersResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsGetMembersResponse> AdminGroupsGetMembersWithHttpInfo(string orgId, string groupId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsGetMembersResponse> AdminGroupsGetMembersWithHttpInfo(string orgId, string groupId, int? page = default, int? limit = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1705,6 +1737,14 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("groupId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(groupId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1736,11 +1776,13 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="groupId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminGroupsGetMembersResponse</returns>
-        public async System.Threading.Tasks.Task<AdminGroupsGetMembersResponse> AdminGroupsGetMembersAsync(string orgId, string groupId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AdminGroupsGetMembersResponse> AdminGroupsGetMembersAsync(string orgId, string groupId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsGetMembersResponse> localVarResponse = await AdminGroupsGetMembersWithHttpInfoAsync(orgId, groupId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsGetMembersResponse> localVarResponse = await AdminGroupsGetMembersWithHttpInfoAsync(orgId, groupId, page, limit, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1750,9 +1792,11 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="groupId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminGroupsGetMembersResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsGetMembersResponse>> AdminGroupsGetMembersWithHttpInfoAsync(string orgId, string groupId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsGetMembersResponse>> AdminGroupsGetMembersWithHttpInfoAsync(string orgId, string groupId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1782,6 +1826,14 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("groupId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(groupId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1964,10 +2016,15 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Groups per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Groups whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <returns>AdminGroupsListResponse</returns>
-        public AdminGroupsListResponse AdminGroupsList(string orgId)
+        public AdminGroupsListResponse AdminGroupsList(string orgId, int? page = default, int? limit = default, string? search = default, string? sortBy = default, string? sortDir = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsListResponse> localVarResponse = AdminGroupsListWithHttpInfo(orgId);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsListResponse> localVarResponse = AdminGroupsListWithHttpInfo(orgId, page, limit, search, sortBy, sortDir);
             return localVarResponse.Data;
         }
 
@@ -1976,8 +2033,13 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Groups per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Groups whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <returns>ApiResponse of AdminGroupsListResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsListResponse> AdminGroupsListWithHttpInfo(string orgId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsListResponse> AdminGroupsListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? search = default, string? sortBy = default, string? sortDir = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2000,6 +2062,26 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (sortDir != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortDir", sortDir));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -2030,11 +2112,16 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Groups per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Groups whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminGroupsListResponse</returns>
-        public async System.Threading.Tasks.Task<AdminGroupsListResponse> AdminGroupsListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AdminGroupsListResponse> AdminGroupsListAsync(string orgId, int? page = default, int? limit = default, string? search = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsListResponse> localVarResponse = await AdminGroupsListWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsListResponse> localVarResponse = await AdminGroupsListWithHttpInfoAsync(orgId, page, limit, search, sortBy, sortDir, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2043,9 +2130,14 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Groups per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Groups whose name or slug contains this text (case-sensitive). (optional)</param>
+        /// <param name="sortBy">Sort field. (optional, default to name)</param>
+        /// <param name="sortDir">Sort direction. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminGroupsListResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsListResponse>> AdminGroupsListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminGroupsListResponse>> AdminGroupsListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? search = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2070,6 +2162,26 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (sortDir != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortDir", sortDir));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))

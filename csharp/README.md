@@ -1,10 +1,11 @@
 > **GENERATED CLIENT — raw API coverage.** This package is generated from
 > the LumoAuth OpenAPI spec (`api-clients/openapi.json`) by the
 > `sdk-codegen` pipeline. It covers the full REST surface with typed
-> models but no framework sugar. An ergonomic, hand-maintained wrapper is
-> the next step — where one already exists (`@lumoauth/client` /
-> `@lumoauth/backend` and friends on npm, `lumoauth` on PyPI,
-> `github.com/lumoauth/lumo-auth-go`), prefer it.
+> models but no framework sugar. Where a hand-maintained SDK exists, prefer
+> it: JavaScript (`@lumoauth/client`, `@lumoauth/backend` and friends on
+> npm), Python (`lumoauth`), Go (`github.com/lumoauth/lumo-auth-go`), Java
+> (`io.lumoauth:lumo-auth-java`), C# (`LumoAuth`) and PHP
+> (`lumoauth/lumoauth`).
 > Do not edit by hand: changes are overwritten on the next regeneration.
 
 # LumoAuth.ApiClient - the C# library for the LumoAuth API
@@ -208,6 +209,18 @@ Class | Method | HTTP request | Description
 *AdminAuditLogsApi* | [**AdminAuditLogsStats**](docs/AdminAuditLogsApi.md#adminauditlogsstats) | **GET** /orgs/{orgId}/api/v1/admin/audit-logs/stats | Audit log statistics for a period (default: last 30 days)
 *AdminAuditLogsApi* | [**PatchAdminAuditLogsRetentionUpdate**](docs/AdminAuditLogsApi.md#patchadminauditlogsretentionupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/audit-logs/retention | Update audit log retention settings
 *AdminAuditLogsApi* | [**PutAdminAuditLogsRetentionUpdate**](docs/AdminAuditLogsApi.md#putadminauditlogsretentionupdate) | **PUT** /orgs/{orgId}/api/v1/admin/audit-logs/retention | Update audit log retention settings
+*AdminCrossAppAccessApi* | [**AdminCrossAppAccessClientGet**](docs/AdminCrossAppAccessApi.md#admincrossappaccessclientget) | **GET** /orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId} | Get the Cross App Access flags of an OAuth client
+*AdminCrossAppAccessApi* | [**AdminCrossAppAccessClientUpdate**](docs/AdminCrossAppAccessApi.md#admincrossappaccessclientupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId} | Set the Cross App Access flags of an OAuth client (only the fields that are sent change)
+*AdminCrossAppAccessApi* | [**AdminCrossAppAccessIssuersCreate**](docs/AdminCrossAppAccessApi.md#admincrossappaccessissuerscreate) | **POST** /orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers | Register a trusted issuer of Cross App Access
+*AdminCrossAppAccessApi* | [**AdminCrossAppAccessIssuersDelete**](docs/AdminCrossAppAccessApi.md#admincrossappaccessissuersdelete) | **DELETE** /orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId} | Remove a trusted issuer of Cross App Access
+*AdminCrossAppAccessApi* | [**AdminCrossAppAccessIssuersGet**](docs/AdminCrossAppAccessApi.md#admincrossappaccessissuersget) | **GET** /orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId} | Get a trusted issuer of Cross App Access
+*AdminCrossAppAccessApi* | [**AdminCrossAppAccessIssuersList**](docs/AdminCrossAppAccessApi.md#admincrossappaccessissuerslist) | **GET** /orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers | List the trusted issuers of Cross App Access
+*AdminCrossAppAccessApi* | [**AdminCrossAppAccessIssuersUpdate**](docs/AdminCrossAppAccessApi.md#admincrossappaccessissuersupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId} | Update a trusted issuer of Cross App Access (only the fields that are sent change)
+*AdminCrossAppAccessApi* | [**AdminCrossAppAccessPoliciesCreate**](docs/AdminCrossAppAccessApi.md#admincrossappaccesspoliciescreate) | **POST** /orgs/{orgId}/api/v1/admin/cross-app-access/policies | Create a Cross App Access grant policy
+*AdminCrossAppAccessApi* | [**AdminCrossAppAccessPoliciesDelete**](docs/AdminCrossAppAccessApi.md#admincrossappaccesspoliciesdelete) | **DELETE** /orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId} | Delete a Cross App Access grant policy
+*AdminCrossAppAccessApi* | [**AdminCrossAppAccessPoliciesGet**](docs/AdminCrossAppAccessApi.md#admincrossappaccesspoliciesget) | **GET** /orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId} | Get a Cross App Access grant policy
+*AdminCrossAppAccessApi* | [**AdminCrossAppAccessPoliciesList**](docs/AdminCrossAppAccessApi.md#admincrossappaccesspolicieslist) | **GET** /orgs/{orgId}/api/v1/admin/cross-app-access/policies | List the Cross App Access grant policies
+*AdminCrossAppAccessApi* | [**AdminCrossAppAccessPoliciesUpdate**](docs/AdminCrossAppAccessApi.md#admincrossappaccesspoliciesupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId} | Update a Cross App Access grant policy (only the fields that are sent change)
 *AdminEmailApi* | [**AdminEmailTemplatesDelete**](docs/AdminEmailApi.md#adminemailtemplatesdelete) | **DELETE** /orgs/{orgId}/api/v1/admin/email-templates/{type} | Remove the custom email template so the built-in default is used
 *AdminEmailApi* | [**AdminEmailTemplatesGet**](docs/AdminEmailApi.md#adminemailtemplatesget) | **GET** /orgs/{orgId}/api/v1/admin/email-templates/{type} | Get an email template (custom or built-in default)
 *AdminEmailApi* | [**AdminEmailTemplatesList**](docs/AdminEmailApi.md#adminemailtemplateslist) | **GET** /orgs/{orgId}/api/v1/admin/email-templates | List every email template type with its current (custom or built-in) template
@@ -238,6 +251,25 @@ Class | Method | HTTP request | Description
 *AdminIdentityProvidersApi* | [**AdminSocialProvidersTypes**](docs/AdminIdentityProvidersApi.md#adminsocialproviderstypes) | **GET** /orgs/{orgId}/api/v1/admin/social-providers/types | List the available social login provider types
 *AdminIdentityProvidersApi* | [**PatchAdminSocialProvidersUpdate**](docs/AdminIdentityProvidersApi.md#patchadminsocialprovidersupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/social-providers/{providerId} | Update a social login provider
 *AdminIdentityProvidersApi* | [**PutAdminSocialProvidersUpdate**](docs/AdminIdentityProvidersApi.md#putadminsocialprovidersupdate) | **PUT** /orgs/{orgId}/api/v1/admin/social-providers/{providerId} | Create or replace a social login provider
+*AdminLumoTetherApi* | [**AdminTetherDevicesApprove**](docs/AdminLumoTetherApi.md#admintetherdevicesapprove) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve | Approve a Lumo Tether device
+*AdminLumoTetherApi* | [**AdminTetherDevicesGet**](docs/AdminLumoTetherApi.md#admintetherdevicesget) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId} | Get a Lumo Tether device
+*AdminLumoTetherApi* | [**AdminTetherDevicesList**](docs/AdminLumoTetherApi.md#admintetherdeviceslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices | List Lumo Tether devices
+*AdminLumoTetherApi* | [**AdminTetherDevicesRevoke**](docs/AdminLumoTetherApi.md#admintetherdevicesrevoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke | Revoke a Lumo Tether device
+*AdminLumoTetherApi* | [**AdminTetherEventsList**](docs/AdminLumoTetherApi.md#admintethereventslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/events | List coding agent events
+*AdminLumoTetherApi* | [**AdminTetherEventsListContent**](docs/AdminLumoTetherApi.md#admintethereventslistcontent) | **GET** /orgs/{orgId}/api/v1/admin/tether/events-with-content | List coding agent events with their content
+*AdminLumoTetherApi* | [**AdminTetherPolicyGet**](docs/AdminLumoTetherApi.md#admintetherpolicyget) | **GET** /orgs/{orgId}/api/v1/admin/tether/policy | Get the Lumo Tether collection policy
+*AdminLumoTetherApi* | [**AdminTetherPolicyUpdate**](docs/AdminLumoTetherApi.md#admintetherpolicyupdate) | **PUT** /orgs/{orgId}/api/v1/admin/tether/policy | Update the Lumo Tether collection policy
+*AdminLumoTetherApi* | [**AdminTetherRulesGet**](docs/AdminLumoTetherApi.md#admintetherrulesget) | **GET** /orgs/{orgId}/api/v1/admin/tether/rules | Get the Lumo Tether rules
+*AdminLumoTetherApi* | [**AdminTetherRulesReplace**](docs/AdminLumoTetherApi.md#admintetherrulesreplace) | **PUT** /orgs/{orgId}/api/v1/admin/tether/rules | Replace the Lumo Tether rules
+*AdminLumoTetherApi* | [**AdminTetherSessionsEvents**](docs/AdminLumoTetherApi.md#admintethersessionsevents) | **GET** /orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events | List the events of a session
+*AdminLumoTetherApi* | [**AdminTetherSessionsEventsContent**](docs/AdminLumoTetherApi.md#admintethersessionseventscontent) | **GET** /orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content | List the events of a session with their content
+*AdminLumoTetherApi* | [**AdminTetherSessionsGet**](docs/AdminLumoTetherApi.md#admintethersessionsget) | **GET** /orgs/{orgId}/api/v1/admin/tether/sessions/{id} | Get a coding agent session
+*AdminLumoTetherApi* | [**AdminTetherSessionsList**](docs/AdminLumoTetherApi.md#admintethersessionslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/sessions | List coding agent sessions
+*AdminLumoTetherApi* | [**AdminTetherSettingsGet**](docs/AdminLumoTetherApi.md#admintethersettingsget) | **GET** /orgs/{orgId}/api/v1/admin/tether/settings | Get the Lumo Tether settings
+*AdminLumoTetherApi* | [**AdminTetherSettingsUpdate**](docs/AdminLumoTetherApi.md#admintethersettingsupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/tether/settings | Update the Lumo Tether settings
+*AdminLumoTetherApi* | [**AdminTetherTokensCreate**](docs/AdminLumoTetherApi.md#admintethertokenscreate) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | Create a Lumo Tether enrollment token
+*AdminLumoTetherApi* | [**AdminTetherTokensList**](docs/AdminLumoTetherApi.md#admintethertokenslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens
+*AdminLumoTetherApi* | [**AdminTetherTokensRevoke**](docs/AdminLumoTetherApi.md#admintethertokensrevoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token
 *AdminMcpApi* | [**AdminMcpServersCreate**](docs/AdminMcpApi.md#adminmcpserverscreate) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server
 *AdminMcpApi* | [**AdminMcpServersDelete**](docs/AdminMcpApi.md#adminmcpserversdelete) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Delete an MCP server
 *AdminMcpApi* | [**AdminMcpServersGet**](docs/AdminMcpApi.md#adminmcpserversget) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Get an MCP server
@@ -245,6 +277,9 @@ Class | Method | HTTP request | Description
 *AdminMcpApi* | [**AdminMcpServersGrantsRemove**](docs/AdminMcpApi.md#adminmcpserversgrantsremove) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Remove every grant of an agent on an MCP server
 *AdminMcpApi* | [**AdminMcpServersGrantsSet**](docs/AdminMcpApi.md#adminmcpserversgrantsset) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Set the tools of an MCP server that an agent may call
 *AdminMcpApi* | [**AdminMcpServersList**](docs/AdminMcpApi.md#adminmcpserverslist) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers | List MCP servers
+*AdminMcpApi* | [**AdminMcpServersUserGrantsList**](docs/AdminMcpApi.md#adminmcpserversusergrantslist) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users | List the people allowed to call tools of an MCP server
+*AdminMcpApi* | [**AdminMcpServersUserGrantsRemove**](docs/AdminMcpApi.md#adminmcpserversusergrantsremove) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Remove every grant of a user on an MCP server
+*AdminMcpApi* | [**AdminMcpServersUserGrantsSet**](docs/AdminMcpApi.md#adminmcpserversusergrantsset) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Set the tools of an MCP server that a user may call
 *AdminMcpApi* | [**PatchAdminMcpServersUpdate**](docs/AdminMcpApi.md#patchadminmcpserversupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server
 *AdminMcpApi* | [**PutAdminMcpServersUpdate**](docs/AdminMcpApi.md#putadminmcpserversupdate) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server (same as PATCH: only the fields that are sent change)
 *AdminMfaApi* | [**DeleteUserAuthenticator**](docs/AdminMfaApi.md#deleteuserauthenticator) | **DELETE** /orgs/{orgId}/api/v1/admin/users/{userId}/authenticators/{authenticatorId} | Remove one of a user's authenticators
@@ -433,6 +468,7 @@ Class | Method | HTTP request | Description
 *AgentsApi* | [**ReportAgentUsage**](docs/AgentsApi.md#reportagentusage) | **POST** /orgs/{orgId}/api/v1/agents/me/usage | Report the model tokens and cost that the agent used
 *AgentsApi* | [**StartAgentEnrollment**](docs/AgentsApi.md#startagentenrollment) | **POST** /orgs/{orgId}/api/v1/agents/enrollments | Start an agent enrollment (no credential)
 *AgentsApi* | [**VerifyAgentCard**](docs/AgentsApi.md#verifyagentcard) | **POST** /orgs/{orgId}/api/v1/agents/agent-card/verify | Verify a signed A2A agent card
+*AuthorizationApi* | [**AbacUserAttributes**](docs/AuthorizationApi.md#abacuserattributes) | **GET** /orgs/{orgId}/api/v1/abac/users/{userId}/attributes | The ABAC attributes of a user
 *AuthorizationApi* | [**CheckAbac**](docs/AuthorizationApi.md#checkabac) | **POST** /orgs/{orgId}/api/v1/abac/check | Evaluate an ABAC policy decision for the caller
 *AuthorizationApi* | [**CheckAbacBulk**](docs/AuthorizationApi.md#checkabacbulk) | **POST** /orgs/{orgId}/api/v1/abac/check-bulk | Evaluate up to 100 ABAC checks for the caller in one call
 *AuthorizationApi* | [**CheckAllPermissions**](docs/AuthorizationApi.md#checkallpermissions) | **POST** /api/v1/authz/check-all | Check whether the subject holds all of the permissions
@@ -539,6 +575,7 @@ Class | Method | HTTP request | Description
  - [Model.AbacPoliciesToggleResponse](docs/AbacPoliciesToggleResponse.md)
  - [Model.AbacPolicy](docs/AbacPolicy.md)
  - [Model.AbacResourceAttribute](docs/AbacResourceAttribute.md)
+ - [Model.AbacUserAttributesResponse](docs/AbacUserAttributesResponse.md)
  - [Model.AddUserGroupRequest](docs/AddUserGroupRequest.md)
  - [Model.AddUserGroupResponse](docs/AddUserGroupResponse.md)
  - [Model.AddUserPermissionRequest](docs/AddUserPermissionRequest.md)
@@ -597,6 +634,14 @@ Class | Method | HTTP request | Description
  - [Model.AdminClientsCimdCheckResponse](docs/AdminClientsCimdCheckResponse.md)
  - [Model.AdminClientsGetBrandingResponse](docs/AdminClientsGetBrandingResponse.md)
  - [Model.AdminClientsGetBrandingResponseData](docs/AdminClientsGetBrandingResponseData.md)
+ - [Model.AdminCrossAppAccessClientGetResponse](docs/AdminCrossAppAccessClientGetResponse.md)
+ - [Model.AdminCrossAppAccessClientUpdateResponse](docs/AdminCrossAppAccessClientUpdateResponse.md)
+ - [Model.AdminCrossAppAccessIssuersCreateResponse](docs/AdminCrossAppAccessIssuersCreateResponse.md)
+ - [Model.AdminCrossAppAccessIssuersGetResponse](docs/AdminCrossAppAccessIssuersGetResponse.md)
+ - [Model.AdminCrossAppAccessIssuersListResponse](docs/AdminCrossAppAccessIssuersListResponse.md)
+ - [Model.AdminCrossAppAccessPoliciesCreateResponse](docs/AdminCrossAppAccessPoliciesCreateResponse.md)
+ - [Model.AdminCrossAppAccessPoliciesGetResponse](docs/AdminCrossAppAccessPoliciesGetResponse.md)
+ - [Model.AdminCrossAppAccessPoliciesListResponse](docs/AdminCrossAppAccessPoliciesListResponse.md)
  - [Model.AdminEmailTemplatesListResponse](docs/AdminEmailTemplatesListResponse.md)
  - [Model.AdminEmailTemplatesPreviewRequest](docs/AdminEmailTemplatesPreviewRequest.md)
  - [Model.AdminEmailTemplatesPreviewResponse](docs/AdminEmailTemplatesPreviewResponse.md)
@@ -637,6 +682,12 @@ Class | Method | HTTP request | Description
  - [Model.AdminMcpServersGrantsSetResponse](docs/AdminMcpServersGrantsSetResponse.md)
  - [Model.AdminMcpServersGrantsSetResponseData](docs/AdminMcpServersGrantsSetResponseData.md)
  - [Model.AdminMcpServersListResponse](docs/AdminMcpServersListResponse.md)
+ - [Model.AdminMcpServersUserGrantsListResponse](docs/AdminMcpServersUserGrantsListResponse.md)
+ - [Model.AdminMcpServersUserGrantsListResponseDataItem](docs/AdminMcpServersUserGrantsListResponseDataItem.md)
+ - [Model.AdminMcpServersUserGrantsRemoveResponse](docs/AdminMcpServersUserGrantsRemoveResponse.md)
+ - [Model.AdminMcpServersUserGrantsRemoveResponseData](docs/AdminMcpServersUserGrantsRemoveResponseData.md)
+ - [Model.AdminMcpServersUserGrantsSetResponse](docs/AdminMcpServersUserGrantsSetResponse.md)
+ - [Model.AdminMcpServersUserGrantsSetResponseData](docs/AdminMcpServersUserGrantsSetResponseData.md)
  - [Model.AdminOrgInvitationsCreateRequest](docs/AdminOrgInvitationsCreateRequest.md)
  - [Model.AdminOrgInvitationsCreateResponse](docs/AdminOrgInvitationsCreateResponse.md)
  - [Model.AdminOrgInvitationsListResponse](docs/AdminOrgInvitationsListResponse.md)
@@ -727,6 +778,20 @@ Class | Method | HTTP request | Description
  - [Model.AdminSocialProvidersGetResponse](docs/AdminSocialProvidersGetResponse.md)
  - [Model.AdminSocialProvidersListResponse](docs/AdminSocialProvidersListResponse.md)
  - [Model.AdminTenantGetResponse](docs/AdminTenantGetResponse.md)
+ - [Model.AdminTetherDevicesListResponse](docs/AdminTetherDevicesListResponse.md)
+ - [Model.AdminTetherPolicyUpdateRequest](docs/AdminTetherPolicyUpdateRequest.md)
+ - [Model.AdminTetherPolicyUpdateRequestLimits](docs/AdminTetherPolicyUpdateRequestLimits.md)
+ - [Model.AdminTetherPolicyUpdateRequestNotice](docs/AdminTetherPolicyUpdateRequestNotice.md)
+ - [Model.AdminTetherPolicyUpdateRequestPaths](docs/AdminTetherPolicyUpdateRequestPaths.md)
+ - [Model.AdminTetherPolicyUpdateRequestRedaction](docs/AdminTetherPolicyUpdateRequestRedaction.md)
+ - [Model.AdminTetherPolicyUpdateRequestRedactionPatternsItem](docs/AdminTetherPolicyUpdateRequestRedactionPatternsItem.md)
+ - [Model.AdminTetherRulesReplaceRequest](docs/AdminTetherRulesReplaceRequest.md)
+ - [Model.AdminTetherRulesReplaceRequestListItem](docs/AdminTetherRulesReplaceRequestListItem.md)
+ - [Model.AdminTetherSessionsEventsResponse](docs/AdminTetherSessionsEventsResponse.md)
+ - [Model.AdminTetherSettingsGetResponse](docs/AdminTetherSettingsGetResponse.md)
+ - [Model.AdminTetherSettingsGetResponseData](docs/AdminTetherSettingsGetResponseData.md)
+ - [Model.AdminTetherSettingsUpdateRequest](docs/AdminTetherSettingsUpdateRequest.md)
+ - [Model.AdminTetherTokensCreateRequest](docs/AdminTetherTokensCreateRequest.md)
  - [Model.AdminTokensListResponse](docs/AdminTokensListResponse.md)
  - [Model.AdminTokensRevokeResponse](docs/AdminTokensRevokeResponse.md)
  - [Model.AdminUserSessionsListResponse](docs/AdminUserSessionsListResponse.md)
@@ -817,6 +882,12 @@ Class | Method | HTTP request | Description
  - [Model.CreateTaskResponse](docs/CreateTaskResponse.md)
  - [Model.CreateUserRequest](docs/CreateUserRequest.md)
  - [Model.CreateUserResponse](docs/CreateUserResponse.md)
+ - [Model.CrossAppAccessClient](docs/CrossAppAccessClient.md)
+ - [Model.CrossAppAccessClientWrite](docs/CrossAppAccessClientWrite.md)
+ - [Model.CrossAppAccessIssuer](docs/CrossAppAccessIssuer.md)
+ - [Model.CrossAppAccessIssuerWrite](docs/CrossAppAccessIssuerWrite.md)
+ - [Model.CrossAppAccessPolicy](docs/CrossAppAccessPolicy.md)
+ - [Model.CrossAppAccessPolicyWrite](docs/CrossAppAccessPolicyWrite.md)
  - [Model.DeleteUserAuthenticatorResponse](docs/DeleteUserAuthenticatorResponse.md)
  - [Model.DeleteUserResponse](docs/DeleteUserResponse.md)
  - [Model.DenyRequestRequest](docs/DenyRequestRequest.md)
@@ -825,6 +896,7 @@ Class | Method | HTTP request | Description
  - [Model.EmailEnrollmentStarted](docs/EmailEnrollmentStarted.md)
  - [Model.EmailSenderSettings](docs/EmailSenderSettings.md)
  - [Model.EmailTemplate](docs/EmailTemplate.md)
+ - [Model.EnableClientResponse](docs/EnableClientResponse.md)
  - [Model.EndPoppySessionRequest](docs/EndPoppySessionRequest.md)
  - [Model.EndPoppySessionResponse](docs/EndPoppySessionResponse.md)
  - [Model.EnrollAuthenticator201Response](docs/EnrollAuthenticator201Response.md)

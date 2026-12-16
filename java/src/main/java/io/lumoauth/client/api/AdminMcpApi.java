@@ -34,6 +34,9 @@ import io.lumoauth.client.model.AdminMcpServersGrantsRemoveResponse;
 import io.lumoauth.client.model.AdminMcpServersGrantsSetRequest;
 import io.lumoauth.client.model.AdminMcpServersGrantsSetResponse;
 import io.lumoauth.client.model.AdminMcpServersListResponse;
+import io.lumoauth.client.model.AdminMcpServersUserGrantsListResponse;
+import io.lumoauth.client.model.AdminMcpServersUserGrantsRemoveResponse;
+import io.lumoauth.client.model.AdminMcpServersUserGrantsSetResponse;
 import io.lumoauth.client.model.McpServerWrite;
 import io.lumoauth.client.model.MessageResponse;
 
@@ -983,6 +986,9 @@ public class AdminMcpApi {
     /**
      * Build call for adminMcpServersList
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit MCP servers per page (1 to 100). (optional, default to 25)
+     * @param search MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -993,7 +999,7 @@ public class AdminMcpApi {
         <tr><td> 200 </td><td> MCP servers </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminMcpServersListCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminMcpServersListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1012,6 +1018,157 @@ public class AdminMcpApi {
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/mcp/servers"
             .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (search != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search", search));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminMcpServersListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminMcpServersList(Async)");
+        }
+
+        return adminMcpServersListCall(orgId, page, limit, search, _callback);
+
+    }
+
+    /**
+     * List MCP servers
+     * 
+     * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit MCP servers per page (1 to 100). (optional, default to 25)
+     * @param search MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)
+     * @return AdminMcpServersListResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> MCP servers </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdminMcpServersListResponse adminMcpServersList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search) throws ApiException {
+        ApiResponse<AdminMcpServersListResponse> localVarResp = adminMcpServersListWithHttpInfo(orgId, page, limit, search);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List MCP servers
+     * 
+     * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit MCP servers per page (1 to 100). (optional, default to 25)
+     * @param search MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)
+     * @return ApiResponse&lt;AdminMcpServersListResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> MCP servers </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdminMcpServersListResponse> adminMcpServersListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search) throws ApiException {
+        okhttp3.Call localVarCall = adminMcpServersListValidateBeforeCall(orgId, page, limit, search, null);
+        Type localVarReturnType = new TypeToken<AdminMcpServersListResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List MCP servers (asynchronously)
+     * 
+     * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit MCP servers per page (1 to 100). (optional, default to 25)
+     * @param search MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> MCP servers </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, final ApiCallback<AdminMcpServersListResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminMcpServersListValidateBeforeCall(orgId, page, limit, search, _callback);
+        Type localVarReturnType = new TypeToken<AdminMcpServersListResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminMcpServersUserGrantsList
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> One entry per user that holds a grant on the server. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersUserGrantsListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "serverId" + "}", localVarApiClient.escapeString(serverId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1039,57 +1196,67 @@ public class AdminMcpApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminMcpServersListValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminMcpServersUserGrantsListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
-            throw new ApiException("Missing the required parameter 'orgId' when calling adminMcpServersList(Async)");
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminMcpServersUserGrantsList(Async)");
         }
 
-        return adminMcpServersListCall(orgId, _callback);
+        // verify the required parameter 'serverId' is set
+        if (serverId == null) {
+            throw new ApiException("Missing the required parameter 'serverId' when calling adminMcpServersUserGrantsList(Async)");
+        }
+
+        return adminMcpServersUserGrantsListCall(orgId, serverId, _callback);
 
     }
 
     /**
-     * List MCP servers
-     * 
+     * List the people allowed to call tools of an MCP server
+     * One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
      * @param orgId  (required)
-     * @return AdminMcpServersListResponse
+     * @param serverId  (required)
+     * @return AdminMcpServersUserGrantsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> MCP servers </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> One entry per user that holds a grant on the server. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
      </table>
      */
-    public AdminMcpServersListResponse adminMcpServersList(@javax.annotation.Nonnull String orgId) throws ApiException {
-        ApiResponse<AdminMcpServersListResponse> localVarResp = adminMcpServersListWithHttpInfo(orgId);
+    public AdminMcpServersUserGrantsListResponse adminMcpServersUserGrantsList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId) throws ApiException {
+        ApiResponse<AdminMcpServersUserGrantsListResponse> localVarResp = adminMcpServersUserGrantsListWithHttpInfo(orgId, serverId);
         return localVarResp.getData();
     }
 
     /**
-     * List MCP servers
-     * 
+     * List the people allowed to call tools of an MCP server
+     * One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
      * @param orgId  (required)
-     * @return ApiResponse&lt;AdminMcpServersListResponse&gt;
+     * @param serverId  (required)
+     * @return ApiResponse&lt;AdminMcpServersUserGrantsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> MCP servers </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> One entry per user that holds a grant on the server. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminMcpServersListResponse> adminMcpServersListWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
-        okhttp3.Call localVarCall = adminMcpServersListValidateBeforeCall(orgId, null);
-        Type localVarReturnType = new TypeToken<AdminMcpServersListResponse>(){}.getType();
+    public ApiResponse<AdminMcpServersUserGrantsListResponse> adminMcpServersUserGrantsListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId) throws ApiException {
+        okhttp3.Call localVarCall = adminMcpServersUserGrantsListValidateBeforeCall(orgId, serverId, null);
+        Type localVarReturnType = new TypeToken<AdminMcpServersUserGrantsListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * List MCP servers (asynchronously)
-     * 
+     * List the people allowed to call tools of an MCP server (asynchronously)
+     * One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
      * @param orgId  (required)
+     * @param serverId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1097,13 +1264,334 @@ public class AdminMcpApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> MCP servers </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> One entry per user that holds a grant on the server. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminMcpServersListAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<AdminMcpServersListResponse> _callback) throws ApiException {
+    public okhttp3.Call adminMcpServersUserGrantsListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, final ApiCallback<AdminMcpServersUserGrantsListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminMcpServersListValidateBeforeCall(orgId, _callback);
-        Type localVarReturnType = new TypeToken<AdminMcpServersListResponse>(){}.getType();
+        okhttp3.Call localVarCall = adminMcpServersUserGrantsListValidateBeforeCall(orgId, serverId, _callback);
+        Type localVarReturnType = new TypeToken<AdminMcpServersUserGrantsListResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminMcpServersUserGrantsRemove
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param userId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The user holds no grant of their own on the server. The same shape as after PUT. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server or user not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersUserGrantsRemoveCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull String userId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "serverId" + "}", localVarApiClient.escapeString(serverId.toString()))
+            .replace("{" + "userId" + "}", localVarApiClient.escapeString(userId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminMcpServersUserGrantsRemoveValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull String userId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminMcpServersUserGrantsRemove(Async)");
+        }
+
+        // verify the required parameter 'serverId' is set
+        if (serverId == null) {
+            throw new ApiException("Missing the required parameter 'serverId' when calling adminMcpServersUserGrantsRemove(Async)");
+        }
+
+        // verify the required parameter 'userId' is set
+        if (userId == null) {
+            throw new ApiException("Missing the required parameter 'userId' when calling adminMcpServersUserGrantsRemove(Async)");
+        }
+
+        return adminMcpServersUserGrantsRemoveCall(orgId, serverId, userId, _callback);
+
+    }
+
+    /**
+     * Remove every grant of a user on an MCP server
+     * 
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param userId  (required)
+     * @return AdminMcpServersUserGrantsRemoveResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The user holds no grant of their own on the server. The same shape as after PUT. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server or user not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdminMcpServersUserGrantsRemoveResponse adminMcpServersUserGrantsRemove(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull String userId) throws ApiException {
+        ApiResponse<AdminMcpServersUserGrantsRemoveResponse> localVarResp = adminMcpServersUserGrantsRemoveWithHttpInfo(orgId, serverId, userId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Remove every grant of a user on an MCP server
+     * 
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param userId  (required)
+     * @return ApiResponse&lt;AdminMcpServersUserGrantsRemoveResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The user holds no grant of their own on the server. The same shape as after PUT. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server or user not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdminMcpServersUserGrantsRemoveResponse> adminMcpServersUserGrantsRemoveWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull String userId) throws ApiException {
+        okhttp3.Call localVarCall = adminMcpServersUserGrantsRemoveValidateBeforeCall(orgId, serverId, userId, null);
+        Type localVarReturnType = new TypeToken<AdminMcpServersUserGrantsRemoveResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Remove every grant of a user on an MCP server (asynchronously)
+     * 
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param userId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The user holds no grant of their own on the server. The same shape as after PUT. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server or user not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersUserGrantsRemoveAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull String userId, final ApiCallback<AdminMcpServersUserGrantsRemoveResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminMcpServersUserGrantsRemoveValidateBeforeCall(orgId, serverId, userId, _callback);
+        Type localVarReturnType = new TypeToken<AdminMcpServersUserGrantsRemoveResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminMcpServersUserGrantsSet
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param userId  (required)
+     * @param adminMcpServersGrantsSetRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The user&#39;s grants on the server after the change. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> plan: granting needs the Fine-grained authorization feature </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server or user not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersUserGrantsSetCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = adminMcpServersGrantsSetRequest;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "serverId" + "}", localVarApiClient.escapeString(serverId.toString()))
+            .replace("{" + "userId" + "}", localVarApiClient.escapeString(userId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminMcpServersUserGrantsSetValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminMcpServersUserGrantsSet(Async)");
+        }
+
+        // verify the required parameter 'serverId' is set
+        if (serverId == null) {
+            throw new ApiException("Missing the required parameter 'serverId' when calling adminMcpServersUserGrantsSet(Async)");
+        }
+
+        // verify the required parameter 'userId' is set
+        if (userId == null) {
+            throw new ApiException("Missing the required parameter 'userId' when calling adminMcpServersUserGrantsSet(Async)");
+        }
+
+        // verify the required parameter 'adminMcpServersGrantsSetRequest' is set
+        if (adminMcpServersGrantsSetRequest == null) {
+            throw new ApiException("Missing the required parameter 'adminMcpServersGrantsSetRequest' when calling adminMcpServersUserGrantsSet(Async)");
+        }
+
+        return adminMcpServersUserGrantsSetCall(orgId, serverId, userId, adminMcpServersGrantsSetRequest, _callback);
+
+    }
+
+    /**
+     * Set the tools of an MCP server that a user may call
+     * Needs &#x60;agents.edit&#x60; and &#x60;zanzibar.create&#x60;; taking a grant away with it also needs &#x60;zanzibar.delete&#x60;.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param userId  (required)
+     * @param adminMcpServersGrantsSetRequest  (required)
+     * @return AdminMcpServersUserGrantsSetResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The user&#39;s grants on the server after the change. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> plan: granting needs the Fine-grained authorization feature </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server or user not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdminMcpServersUserGrantsSetResponse adminMcpServersUserGrantsSet(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest) throws ApiException {
+        ApiResponse<AdminMcpServersUserGrantsSetResponse> localVarResp = adminMcpServersUserGrantsSetWithHttpInfo(orgId, serverId, userId, adminMcpServersGrantsSetRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Set the tools of an MCP server that a user may call
+     * Needs &#x60;agents.edit&#x60; and &#x60;zanzibar.create&#x60;; taking a grant away with it also needs &#x60;zanzibar.delete&#x60;.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param userId  (required)
+     * @param adminMcpServersGrantsSetRequest  (required)
+     * @return ApiResponse&lt;AdminMcpServersUserGrantsSetResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The user&#39;s grants on the server after the change. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> plan: granting needs the Fine-grained authorization feature </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server or user not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdminMcpServersUserGrantsSetResponse> adminMcpServersUserGrantsSetWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest) throws ApiException {
+        okhttp3.Call localVarCall = adminMcpServersUserGrantsSetValidateBeforeCall(orgId, serverId, userId, adminMcpServersGrantsSetRequest, null);
+        Type localVarReturnType = new TypeToken<AdminMcpServersUserGrantsSetResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Set the tools of an MCP server that a user may call (asynchronously)
+     * Needs &#x60;agents.edit&#x60; and &#x60;zanzibar.create&#x60;; taking a grant away with it also needs &#x60;zanzibar.delete&#x60;.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param userId  (required)
+     * @param adminMcpServersGrantsSetRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The user&#39;s grants on the server after the change. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> plan: granting needs the Fine-grained authorization feature </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server or user not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersUserGrantsSetAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest, final ApiCallback<AdminMcpServersUserGrantsSetResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminMcpServersUserGrantsSetValidateBeforeCall(orgId, serverId, userId, adminMcpServersGrantsSetRequest, _callback);
+        Type localVarReturnType = new TypeToken<AdminMcpServersUserGrantsSetResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

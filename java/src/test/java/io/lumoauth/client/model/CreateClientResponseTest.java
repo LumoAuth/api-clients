@@ -20,7 +20,9 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.lumoauth.client.model.CreateClientResponseData;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -52,6 +54,14 @@ public class CreateClientResponseTest {
     @Test
     public void messageTest() {
         // TODO: test message
+    }
+
+    /**
+     * Test the property 'ignoredFields'
+     */
+    @Test
+    public void ignoredFieldsTest() {
+        // TODO: test ignoredFields
     }
 
 }

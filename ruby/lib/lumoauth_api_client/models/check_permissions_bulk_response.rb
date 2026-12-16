@@ -146,13 +146,10 @@ module LumoAuthApiClient
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] subject_type Object to be assigned
     def subject_type=(subject_type)
-      validator = EnumAttributeValidator.new('String', ["user", "agent"])
-      unless validator.valid?(subject_type)
-        fail ArgumentError, "invalid value for \"subject_type\", must be one of #{validator.allowable_values}."
-      end
       @subject_type = subject_type
     end
 

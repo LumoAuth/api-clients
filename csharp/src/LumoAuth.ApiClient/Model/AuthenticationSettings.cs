@@ -36,9 +36,15 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Defines NoMfaAction
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum NoMfaActionEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Allow for value: allow
             /// </summary>
@@ -73,9 +79,15 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Defines CimdLocalhostRedirectPolicy
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum CimdLocalhostRedirectPolicyEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Warn for value: warn
             /// </summary>
@@ -119,10 +131,11 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="cimdEnabled">Accept Client ID Metadata Documents (an https URL as client_id). On by default on every plan; set false to opt the organization out. (default to true).</param>
         /// <param name="cimdAllowedDomains">cimdAllowedDomains.</param>
         /// <param name="cimdLocalhostRedirectPolicy">cimdLocalhostRedirectPolicy.</param>
-        /// <param name="xaaIdpEnabled">xaaIdpEnabled.</param>
-        /// <param name="xaaResourceEnabled">xaaResourceEnabled.</param>
+        /// <param name="xaaIdpEnabled">Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains)..</param>
+        /// <param name="xaaResourceEnabled">Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains)..</param>
+        /// <param name="xaaResourceRequireScope">Refuse an identity assertion that has no scope claim..</param>
         /// <param name="progressiveProfiling">progressiveProfiling.</param>
-        public AuthenticationSettings(bool passkeyEnabled = default, AuthenticationSettingsPasskeys passkeys = default, bool mfaRequired = default, List<string> mfaMethods = default, bool mfaSmsEnabled = default, AuthenticationSettingsMfaPolicy mfaPolicy = default, bool pushAuthRequired = default, string pushAppName = default, bool socialLoginEnabled = default, List<string> socialProviders = default, Dictionary<string, Dictionary<string, Object>> socialConfigs = default, int passwordMinLength = default, bool passwordRequireSpecial = default, AuthenticationSettingsPasswordPolicy passwordPolicy = default, AuthenticationSettingsPasswordRotationPolicy passwordRotationPolicy = default, NoMfaActionEnum? noMfaAction = default, int sessionTimeout = default, bool dynamicClientRegistrationEnabled = default, bool cimdEnabled = true, List<string> cimdAllowedDomains = default, CimdLocalhostRedirectPolicyEnum? cimdLocalhostRedirectPolicy = default, bool xaaIdpEnabled = default, bool xaaResourceEnabled = default, AuthenticationSettingsProgressiveProfiling progressiveProfiling = default)
+        public AuthenticationSettings(bool passkeyEnabled = default, AuthenticationSettingsPasskeys passkeys = default, bool mfaRequired = default, List<string> mfaMethods = default, bool mfaSmsEnabled = default, AuthenticationSettingsMfaPolicy mfaPolicy = default, bool pushAuthRequired = default, string pushAppName = default, bool socialLoginEnabled = default, List<string> socialProviders = default, Dictionary<string, Dictionary<string, Object>> socialConfigs = default, int passwordMinLength = default, bool passwordRequireSpecial = default, AuthenticationSettingsPasswordPolicy passwordPolicy = default, AuthenticationSettingsPasswordRotationPolicy passwordRotationPolicy = default, NoMfaActionEnum? noMfaAction = default, int sessionTimeout = default, bool dynamicClientRegistrationEnabled = default, bool cimdEnabled = true, List<string> cimdAllowedDomains = default, CimdLocalhostRedirectPolicyEnum? cimdLocalhostRedirectPolicy = default, bool xaaIdpEnabled = default, bool xaaResourceEnabled = default, bool xaaResourceRequireScope = default, AuthenticationSettingsProgressiveProfiling progressiveProfiling = default)
         {
             this.PasskeyEnabled = passkeyEnabled;
             this.Passkeys = passkeys;
@@ -147,6 +160,7 @@ namespace LumoAuth.ApiClient.Model
             this.CimdLocalhostRedirectPolicy = cimdLocalhostRedirectPolicy;
             this.XaaIdpEnabled = xaaIdpEnabled;
             this.XaaResourceEnabled = xaaResourceEnabled;
+            this.XaaResourceRequireScope = xaaResourceRequireScope;
             this.ProgressiveProfiling = progressiveProfiling;
             this.AdditionalProperties = new Dictionary<string, object>();
         }
@@ -272,16 +286,25 @@ namespace LumoAuth.ApiClient.Model
         public List<string> CimdAllowedDomains { get; set; }
 
         /// <summary>
-        /// Gets or Sets XaaIdpEnabled
+        /// Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains).
         /// </summary>
+        /// <value>Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains).</value>
         [DataMember(Name = "xaa_idp_enabled", EmitDefaultValue = true)]
         public bool XaaIdpEnabled { get; set; }
 
         /// <summary>
-        /// Gets or Sets XaaResourceEnabled
+        /// Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains).
         /// </summary>
+        /// <value>Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains).</value>
         [DataMember(Name = "xaa_resource_enabled", EmitDefaultValue = true)]
         public bool XaaResourceEnabled { get; set; }
+
+        /// <summary>
+        /// Refuse an identity assertion that has no scope claim.
+        /// </summary>
+        /// <value>Refuse an identity assertion that has no scope claim.</value>
+        [DataMember(Name = "xaa_resource_require_scope", EmitDefaultValue = true)]
+        public bool XaaResourceRequireScope { get; set; }
 
         /// <summary>
         /// Gets or Sets ProgressiveProfiling
@@ -326,6 +349,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  CimdLocalhostRedirectPolicy: ").Append(CimdLocalhostRedirectPolicy).Append("\n");
             sb.Append("  XaaIdpEnabled: ").Append(XaaIdpEnabled).Append("\n");
             sb.Append("  XaaResourceEnabled: ").Append(XaaResourceEnabled).Append("\n");
+            sb.Append("  XaaResourceRequireScope: ").Append(XaaResourceRequireScope).Append("\n");
             sb.Append("  ProgressiveProfiling: ").Append(ProgressiveProfiling).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");

@@ -21,6 +21,9 @@ import io.lumoauth.client.model.AdminMcpServersGrantsRemoveResponse;
 import io.lumoauth.client.model.AdminMcpServersGrantsSetRequest;
 import io.lumoauth.client.model.AdminMcpServersGrantsSetResponse;
 import io.lumoauth.client.model.AdminMcpServersListResponse;
+import io.lumoauth.client.model.AdminMcpServersUserGrantsListResponse;
+import io.lumoauth.client.model.AdminMcpServersUserGrantsRemoveResponse;
+import io.lumoauth.client.model.AdminMcpServersUserGrantsSetResponse;
 import io.lumoauth.client.model.McpServerWrite;
 import io.lumoauth.client.model.MessageResponse;
 import org.junit.jupiter.api.Disabled;
@@ -131,7 +134,56 @@ public class AdminMcpApiTest {
     @Test
     public void adminMcpServersListTest() throws ApiException {
         String orgId = null;
-        AdminMcpServersListResponse response = api.adminMcpServersList(orgId);
+        Integer page = null;
+        Integer limit = null;
+        String search = null;
+        AdminMcpServersListResponse response = api.adminMcpServersList(orgId, page, limit, search);
+        // TODO: test validations
+    }
+
+    /**
+     * List the people allowed to call tools of an MCP server
+     *
+     * One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminMcpServersUserGrantsListTest() throws ApiException {
+        String orgId = null;
+        String serverId = null;
+        AdminMcpServersUserGrantsListResponse response = api.adminMcpServersUserGrantsList(orgId, serverId);
+        // TODO: test validations
+    }
+
+    /**
+     * Remove every grant of a user on an MCP server
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminMcpServersUserGrantsRemoveTest() throws ApiException {
+        String orgId = null;
+        String serverId = null;
+        String userId = null;
+        AdminMcpServersUserGrantsRemoveResponse response = api.adminMcpServersUserGrantsRemove(orgId, serverId, userId);
+        // TODO: test validations
+    }
+
+    /**
+     * Set the tools of an MCP server that a user may call
+     *
+     * Needs &#x60;agents.edit&#x60; and &#x60;zanzibar.create&#x60;; taking a grant away with it also needs &#x60;zanzibar.delete&#x60;.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminMcpServersUserGrantsSetTest() throws ApiException {
+        String orgId = null;
+        String serverId = null;
+        String userId = null;
+        AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest = null;
+        AdminMcpServersUserGrantsSetResponse response = api.adminMcpServersUserGrantsSet(orgId, serverId, userId, adminMcpServersGrantsSetRequest);
         // TODO: test validations
     }
 

@@ -30,6 +30,7 @@
 | USER | &quot;user&quot; |
 | RESOURCE | &quot;resource&quot; |
 | ENVIRONMENT | &quot;environment&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

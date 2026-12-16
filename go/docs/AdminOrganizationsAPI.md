@@ -394,7 +394,7 @@ Name | Type | Description  | Notes
 
 ## AdminOrgMembersList
 
-> AdminOrgMembersListResponse AdminOrgMembersList(ctx, orgId, organizationId).Execute()
+> AdminOrgMembersListResponse AdminOrgMembersList(ctx, orgId, organizationId).Page(page).Limit(limit).Search(search).Status(status).Execute()
 
 List organization members
 
@@ -413,10 +413,14 @@ import (
 func main() {
 	orgId := "orgId_example" // string | 
 	organizationId := "organizationId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Members per page (1 to 100). (optional) (default to 25)
+	search := "search_example" // string | Members whose email address or name contains this text. (optional)
+	status := "status_example" // string | Only members with this status. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminOrganizationsAPI.AdminOrgMembersList(context.Background(), orgId, organizationId).Execute()
+	resp, r, err := apiClient.AdminOrganizationsAPI.AdminOrgMembersList(context.Background(), orgId, organizationId).Page(page).Limit(limit).Search(search).Status(status).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminOrganizationsAPI.AdminOrgMembersList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -444,6 +448,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Members per page (1 to 100). | [default to 25]
+ **search** | **string** | Members whose email address or name contains this text. | 
+ **status** | **string** | Only members with this status. | 
 
 ### Return type
 
@@ -969,7 +977,7 @@ Name | Type | Description  | Notes
 
 ## AdminOrganizationsList
 
-> AdminOrganizationsListResponse AdminOrganizationsList(ctx, orgId).Execute()
+> AdminOrganizationsListResponse AdminOrganizationsList(ctx, orgId).Page(page).Limit(limit).Search(search).IsActive(isActive).Execute()
 
 List organizations
 
@@ -987,10 +995,14 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Organizations per page (1 to 100). (optional) (default to 25)
+	search := "search_example" // string | Organizations whose name or slug contains this text. (optional)
+	isActive := true // bool | Only active (`true`) or inactive (`false`) organizations. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminOrganizationsAPI.AdminOrganizationsList(context.Background(), orgId).Execute()
+	resp, r, err := apiClient.AdminOrganizationsAPI.AdminOrganizationsList(context.Background(), orgId).Page(page).Limit(limit).Search(search).IsActive(isActive).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminOrganizationsAPI.AdminOrganizationsList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1016,6 +1028,10 @@ Other parameters are passed through a pointer to a apiAdminOrganizationsListRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Organizations per page (1 to 100). | [default to 25]
+ **search** | **string** | Organizations whose name or slug contains this text. | 
+ **isActive** | **bool** | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. | 
 
 ### Return type
 

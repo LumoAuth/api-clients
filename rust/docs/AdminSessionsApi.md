@@ -109,7 +109,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_sessions_list
 
-> models::AdminSessionsListResponse admin_sessions_list(org_id)
+> models::AdminSessionsListResponse admin_sessions_list(org_id, page, limit, user_id)
 List active sessions
 
 Paginated active sessions for the organization (expired and idle-timed-out sessions are invalidated first). Optional `userId` filter accepts a user UUID or email.
@@ -120,6 +120,9 @@ Paginated active sessions for the organization (expired and idle-timed-out sessi
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Sessions per page (1 to 100). |  |[default to 25]
+**user_id** | Option<**String**> | Only sessions of this user (ID or email address). |  |
 
 ### Return type
 
@@ -227,7 +230,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_tokens_list
 
-> models::AdminTokensListResponse admin_tokens_list(org_id)
+> models::AdminTokensListResponse admin_tokens_list(org_id, page, limit, revoked, client_id, user_id)
 List stored (opaque) access tokens
 
 Paginated OPAQUE access tokens issued by the organization's clients: the ones that LumoAuth stores. JWT access tokens (the default format of a new application) are not stored and never appear here, and neither do refresh tokens. To end a user's or a client's tokens of every kind, use POST /users/{userId}/tokens/revoke or POST /clients/{clientId}/tokens/revoke; a single token is revoked with the OAuth revocation endpoint (RFC 7009). Filters: `revoked` (bool), `clientId`, `userId`.
@@ -238,6 +241,11 @@ Paginated OPAQUE access tokens issued by the organization's clients: the ones th
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Tokens per page (1 to 100). |  |[default to 25]
+**revoked** | Option<**bool**> | Only revoked (`true`) or not revoked (`false`) tokens. |  |
+**client_id** | Option<**String**> | Only tokens issued to the client with this client ID. |  |
+**user_id** | Option<**String**> | Only tokens of the user with this ID. |  |
 
 ### Return type
 

@@ -1041,6 +1041,12 @@ public class AdminIdentityProvidersApi {
     /**
      * Build call for adminSocialProvidersList
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Providers per page (1 to 100). (optional, default to 25)
+     * @param enabled Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)
+     * @param provider Only the provider with this key, for example &#x60;google&#x60;. (optional)
+     * @param sortBy Sort field. (optional)
+     * @param sortDir Sort direction. Used only together with sortBy. (optional, default to ASC)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1051,7 +1057,7 @@ public class AdminIdentityProvidersApi {
         <tr><td> 200 </td><td> Providers (summary fields only) </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminSocialProvidersListCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminSocialProvidersListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean enabled, @javax.annotation.Nullable String provider, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1077,6 +1083,30 @@ public class AdminIdentityProvidersApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (enabled != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("enabled", enabled));
+        }
+
+        if (provider != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("provider", provider));
+        }
+
+        if (sortBy != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortBy", sortBy));
+        }
+
+        if (sortDir != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortDir", sortDir));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1097,13 +1127,13 @@ public class AdminIdentityProvidersApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminSocialProvidersListValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminSocialProvidersListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean enabled, @javax.annotation.Nullable String provider, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminSocialProvidersList(Async)");
         }
 
-        return adminSocialProvidersListCall(orgId, _callback);
+        return adminSocialProvidersListCall(orgId, page, limit, enabled, provider, sortBy, sortDir, _callback);
 
     }
 
@@ -1111,6 +1141,12 @@ public class AdminIdentityProvidersApi {
      * List social login providers
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Providers per page (1 to 100). (optional, default to 25)
+     * @param enabled Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)
+     * @param provider Only the provider with this key, for example &#x60;google&#x60;. (optional)
+     * @param sortBy Sort field. (optional)
+     * @param sortDir Sort direction. Used only together with sortBy. (optional, default to ASC)
      * @return AdminSocialProvidersListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1120,8 +1156,8 @@ public class AdminIdentityProvidersApi {
         <tr><td> 200 </td><td> Providers (summary fields only) </td><td>  -  </td></tr>
      </table>
      */
-    public AdminSocialProvidersListResponse adminSocialProvidersList(@javax.annotation.Nonnull String orgId) throws ApiException {
-        ApiResponse<AdminSocialProvidersListResponse> localVarResp = adminSocialProvidersListWithHttpInfo(orgId);
+    public AdminSocialProvidersListResponse adminSocialProvidersList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean enabled, @javax.annotation.Nullable String provider, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir) throws ApiException {
+        ApiResponse<AdminSocialProvidersListResponse> localVarResp = adminSocialProvidersListWithHttpInfo(orgId, page, limit, enabled, provider, sortBy, sortDir);
         return localVarResp.getData();
     }
 
@@ -1129,6 +1165,12 @@ public class AdminIdentityProvidersApi {
      * List social login providers
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Providers per page (1 to 100). (optional, default to 25)
+     * @param enabled Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)
+     * @param provider Only the provider with this key, for example &#x60;google&#x60;. (optional)
+     * @param sortBy Sort field. (optional)
+     * @param sortDir Sort direction. Used only together with sortBy. (optional, default to ASC)
      * @return ApiResponse&lt;AdminSocialProvidersListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1138,8 +1180,8 @@ public class AdminIdentityProvidersApi {
         <tr><td> 200 </td><td> Providers (summary fields only) </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminSocialProvidersListResponse> adminSocialProvidersListWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
-        okhttp3.Call localVarCall = adminSocialProvidersListValidateBeforeCall(orgId, null);
+    public ApiResponse<AdminSocialProvidersListResponse> adminSocialProvidersListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean enabled, @javax.annotation.Nullable String provider, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir) throws ApiException {
+        okhttp3.Call localVarCall = adminSocialProvidersListValidateBeforeCall(orgId, page, limit, enabled, provider, sortBy, sortDir, null);
         Type localVarReturnType = new TypeToken<AdminSocialProvidersListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1148,6 +1190,12 @@ public class AdminIdentityProvidersApi {
      * List social login providers (asynchronously)
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Providers per page (1 to 100). (optional, default to 25)
+     * @param enabled Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)
+     * @param provider Only the provider with this key, for example &#x60;google&#x60;. (optional)
+     * @param sortBy Sort field. (optional)
+     * @param sortDir Sort direction. Used only together with sortBy. (optional, default to ASC)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1158,9 +1206,9 @@ public class AdminIdentityProvidersApi {
         <tr><td> 200 </td><td> Providers (summary fields only) </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminSocialProvidersListAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<AdminSocialProvidersListResponse> _callback) throws ApiException {
+    public okhttp3.Call adminSocialProvidersListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable Boolean enabled, @javax.annotation.Nullable String provider, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback<AdminSocialProvidersListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminSocialProvidersListValidateBeforeCall(orgId, _callback);
+        okhttp3.Call localVarCall = adminSocialProvidersListValidateBeforeCall(orgId, page, limit, enabled, provider, sortBy, sortDir, _callback);
         Type localVarReturnType = new TypeToken<AdminSocialProvidersListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

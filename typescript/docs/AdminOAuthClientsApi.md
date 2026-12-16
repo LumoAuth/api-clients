@@ -359,7 +359,7 @@ const { status, data } = await apiInstance.deleteClient(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **disableClient**
-> UpdateClientResponse disableClient()
+> EnableClientResponse disableClient()
 
 
 ### Example
@@ -392,7 +392,7 @@ const { status, data } = await apiInstance.disableClient(
 
 ### Return type
 
-**UpdateClientResponse**
+**EnableClientResponse**
 
 ### Authorization
 
@@ -413,7 +413,7 @@ const { status, data } = await apiInstance.disableClient(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **enableClient**
-> UpdateClientResponse enableClient()
+> EnableClientResponse enableClient()
 
 A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
 
@@ -447,7 +447,7 @@ const { status, data } = await apiInstance.enableClient(
 
 ### Return type
 
-**UpdateClientResponse**
+**EnableClientResponse**
 
 ### Authorization
 
@@ -697,9 +697,17 @@ const configuration = new Configuration();
 const apiInstance = new AdminOAuthClientsApi(configuration);
 
 let orgId: string; // (default to undefined)
+let page: number; //Page number. (optional) (default to 1)
+let limit: number; //Clients per page (1 to 100). (optional) (default to 25)
+let search: string; //Clients whose name or client ID contains this text (case-sensitive). (optional) (default to undefined)
+let isPublic: boolean; //Only public (`true`) or only confidential (`false`) clients. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listClients(
-    orgId
+    orgId,
+    page,
+    limit,
+    search,
+    isPublic
 );
 ```
 
@@ -708,6 +716,10 @@ const { status, data } = await apiInstance.listClients(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | [**string**] |  | defaults to undefined|
+| **page** | [**number**] | Page number. | (optional) defaults to 1|
+| **limit** | [**number**] | Clients per page (1 to 100). | (optional) defaults to 25|
+| **search** | [**string**] | Clients whose name or client ID contains this text (case-sensitive). | (optional) defaults to undefined|
+| **isPublic** | [**boolean**] | Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. | (optional) defaults to undefined|
 
 
 ### Return type

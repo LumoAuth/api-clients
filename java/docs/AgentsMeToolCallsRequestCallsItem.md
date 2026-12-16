@@ -29,6 +29,7 @@
 | REFUSED | &quot;refused&quot; |
 | EXPIRED | &quot;expired&quot; |
 | BLOCKED | &quot;blocked&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -39,6 +40,7 @@
 | SUCCEEDED | &quot;succeeded&quot; |
 | FAILED | &quot;failed&quot; |
 | NOT_RUN | &quot;not_run&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

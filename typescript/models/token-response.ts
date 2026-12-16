@@ -27,7 +27,7 @@ export interface TokenResponse {
      */
     'access_token': string;
     /**
-     * DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).
+     * DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).
      * @type {string}
      * @memberof TokenResponse
      */
@@ -98,7 +98,8 @@ export enum TokenResponseTokenType {
 export enum TokenResponseIssuedTokenType {
     URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_ACCESS_TOKEN = 'urn:ietf:params:oauth:token-type:access_token',
     URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_ID_JAG = 'urn:ietf:params:oauth:token-type:id-jag',
-    URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_TXN_TOKEN = 'urn:ietf:params:oauth:token-type:txn_token'
+    URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_TXN_TOKEN = 'urn:ietf:params:oauth:token-type:txn_token',
+    URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_WAG = 'urn:ietf:params:oauth:token-type:wag'
 }
 
 

@@ -391,16 +391,7 @@ class CheckPermissionsBulkResponse implements ModelInterface, ArrayAccess, \Json
         if (is_null($subjectType)) {
             throw new \InvalidArgumentException('non-nullable subjectType cannot be null');
         }
-        $allowedValues = $this->getSubjectTypeAllowableValues();
-        if (!in_array($subjectType, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'subjectType', must be one of '%s'",
-                    $subjectType,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['subjectType'] = $subjectType;
 
         return $this;

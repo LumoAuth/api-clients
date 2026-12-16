@@ -224,7 +224,6 @@ func (o *AdminIdentitiesLegacySamlRelinkRequest) UnmarshalJSON(data []byte) (err
 	varAdminIdentitiesLegacySamlRelinkRequest := _AdminIdentitiesLegacySamlRelinkRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminIdentitiesLegacySamlRelinkRequest)
 
 	if err != nil {

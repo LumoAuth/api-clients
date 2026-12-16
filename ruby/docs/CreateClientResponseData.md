@@ -31,6 +31,7 @@
 | **attester_issuer** | **String** | Detailed responses only. | [optional] |
 | **attester_jwks_uri** | **String** | Detailed responses only. | [optional] |
 | **token_exchange_enabled** | **Boolean** | Detailed responses only. Whether the client may use token exchange (RFC 8693). | [optional] |
+| **audience_uris** | **Array&lt;String&gt;** | Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] &#x3D; any. | [optional] |
 | **authorization_details_types** | **Array&lt;String&gt;** | Detailed responses only. The organization&#39;s authorization details types that the client may request (RFC 9396 authorization_details_types). | [optional] |
 | **secret** | **String** | Plaintext client secret — returned only once, never retrievable again. Absent for a public client | [optional] |
 | **_note** | **String** |  | [optional] |
@@ -68,6 +69,7 @@ instance = LumoAuthApiClient::CreateClientResponseData.new(
   attester_issuer: null,
   attester_jwks_uri: null,
   token_exchange_enabled: null,
+  audience_uris: null,
   authorization_details_types: null,
   secret: null,
   _note: Store the secret securely. It will not be shown again.

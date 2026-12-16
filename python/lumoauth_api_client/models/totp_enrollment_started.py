@@ -31,21 +31,13 @@ class TotpEnrollmentStarted(BaseModel):
     id: Optional[StrictStr] = None
     state: Optional[StrictStr] = None
     otpauth_uri: Optional[StrictStr] = None
-    secret: Optional[StrictStr] = None
+    secret: StrictStr
     secret_grouped: Optional[StrictStr] = None
     qr_data_uri: Optional[StrictStr] = None
     expires_at: Optional[datetime] = None
     __properties: ClassVar[List[str]] = ["id", "state", "otpauth_uri", "secret", "secret_grouped", "qr_data_uri", "expires_at"]
 
-    @field_validator('state')
-    def state_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['pending']):
-            raise ValueError("must be one of enum values ('pending')")
-        return value
+    # `state` is one of: 'pending'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

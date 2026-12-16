@@ -12,18 +12,20 @@ import AnyCodable
 
 public struct AuthenticationSettingsMfaPolicy: Codable, JSONEncodable, Hashable {
 
-    public enum Requirement: String, Codable, CaseIterable {
+    public enum Requirement: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case off = "off"
         case _optional = "optional"
         case _required = "required"
         case riskBased = "risk_based"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum AllowedFactors: String, Codable, CaseIterable {
+    public enum AllowedFactors: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case passkey = "passkey"
         case push = "push"
         case totp = "totp"
         case smsOtp = "sms_otp"
         case emailOtp = "email_otp"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let minTierLoginRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 4, exclusiveMaximum: false, multipleOf: nil)
     public static let minTierStepUpRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 4, exclusiveMaximum: false, multipleOf: nil)

@@ -476,7 +476,6 @@ func (o *SignedAgentCard) UnmarshalJSON(data []byte) (err error) {
 	varSignedAgentCard := _SignedAgentCard{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varSignedAgentCard)
 
 	if err != nil {

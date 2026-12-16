@@ -13,9 +13,10 @@ import AnyCodable
 /** The account of the access token; null for a signed-out request. */
 public struct PoppyVerifyResultAccount: Codable, JSONEncodable, Hashable {
 
-    public enum TokenType: String, Codable, CaseIterable {
+    public enum TokenType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case bearer = "Bearer"
         case dpop = "DPoP"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     /** The user's id in your organization. */
     public var sub: String?

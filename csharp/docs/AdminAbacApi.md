@@ -331,7 +331,7 @@ catch (ApiException e)
 
 <a id="abacattributeslist"></a>
 # **AbacAttributesList**
-> AbacAttributesListResponse AbacAttributesList (string orgId)
+> AbacAttributesListResponse AbacAttributesList (string orgId, int? page = null, int? limit = null, string? type = null, string? search = null)
 
 List attribute definitions
 
@@ -364,11 +364,15 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdminAbacApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
+            var page = 1;  // int? | Page number. (optional)  (default to 1)
+            var limit = 25;  // int? | Attribute definitions per page (1 to 100). (optional)  (default to 25)
+            var type = "user";  // string? | Only attributes of this type. (optional) 
+            var search = "search_example";  // string? | Attributes whose name, slug or description contains this text (case-sensitive). (optional) 
 
             try
             {
                 // List attribute definitions
-                AbacAttributesListResponse result = apiInstance.AbacAttributesList(orgId);
+                AbacAttributesListResponse result = apiInstance.AbacAttributesList(orgId, page, limit, type, search);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -389,7 +393,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List attribute definitions
-    ApiResponse<AbacAttributesListResponse> response = apiInstance.AbacAttributesListWithHttpInfo(orgId);
+    ApiResponse<AbacAttributesListResponse> response = apiInstance.AbacAttributesListWithHttpInfo(orgId, page, limit, type, search);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -407,6 +411,10 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
+| **page** | **int?** | Page number. | [optional] [default to 1] |
+| **limit** | **int?** | Attribute definitions per page (1 to 100). | [optional] [default to 25] |
+| **type** | **string?** | Only attributes of this type. | [optional]  |
+| **search** | **string?** | Attributes whose name, slug or description contains this text (case-sensitive). | [optional]  |
 
 ### Return type
 
@@ -742,7 +750,7 @@ catch (ApiException e)
 
 <a id="abacpolicieslist"></a>
 # **AbacPoliciesList**
-> AbacPoliciesListResponse AbacPoliciesList (string orgId, string? action = null)
+> AbacPoliciesListResponse AbacPoliciesList (string orgId, string? action = null, int? page = null, int? limit = null, string? resourceType = null, bool? isActive = null, string? search = null)
 
 List ABAC policies
 
@@ -776,11 +784,16 @@ namespace Example
             var apiInstance = new AdminAbacApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var action = "action_example";  // string? | Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`. (optional) 
+            var page = 1;  // int? | Page number. (optional)  (default to 1)
+            var limit = 25;  // int? | Policies per page (1 to 100). (optional)  (default to 25)
+            var resourceType = "resourceType_example";  // string? | Only policies for this resource type. (optional) 
+            var isActive = true;  // bool? | Only active (`true`) or inactive (`false`) policies. (optional) 
+            var search = "search_example";  // string? | Policies whose name, slug or description contains this text (case-sensitive). (optional) 
 
             try
             {
                 // List ABAC policies
-                AbacPoliciesListResponse result = apiInstance.AbacPoliciesList(orgId, action);
+                AbacPoliciesListResponse result = apiInstance.AbacPoliciesList(orgId, action, page, limit, resourceType, isActive, search);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -801,7 +814,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List ABAC policies
-    ApiResponse<AbacPoliciesListResponse> response = apiInstance.AbacPoliciesListWithHttpInfo(orgId, action);
+    ApiResponse<AbacPoliciesListResponse> response = apiInstance.AbacPoliciesListWithHttpInfo(orgId, action, page, limit, resourceType, isActive, search);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -820,6 +833,11 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
 | **action** | **string?** | Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. | [optional]  |
+| **page** | **int?** | Page number. | [optional] [default to 1] |
+| **limit** | **int?** | Policies per page (1 to 100). | [optional] [default to 25] |
+| **resourceType** | **string?** | Only policies for this resource type. | [optional]  |
+| **isActive** | **bool?** | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. | [optional]  |
+| **search** | **string?** | Policies whose name, slug or description contains this text (case-sensitive). | [optional]  |
 
 ### Return type
 

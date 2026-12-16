@@ -301,7 +301,6 @@ func (o *StartAgentEnrollmentRequest) UnmarshalJSON(data []byte) (err error) {
 	varStartAgentEnrollmentRequest := _StartAgentEnrollmentRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varStartAgentEnrollmentRequest)
 
 	if err != nil {

@@ -37,9 +37,15 @@ namespace LumoAuth.ApiClient.Model
         /// unknown: no Session with this sid (never started, or forgotten after the idle period).
         /// </summary>
         /// <value>unknown: no Session with this sid (never started, or forgotten after the idle period).</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum StatusEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Active for value: active
             /// </summary>

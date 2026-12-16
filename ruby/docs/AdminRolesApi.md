@@ -473,7 +473,7 @@ end
 
 ## admin_roles_get_users
 
-> <AdminRolesGetUsersResponse> admin_roles_get_users(org_id, role_id)
+> <AdminRolesGetUsersResponse> admin_roles_get_users(org_id, role_id, opts)
 
 Get users assigned to a role
 
@@ -496,10 +496,14 @@ end
 api_instance = LumoAuthApiClient::AdminRolesApi.new
 org_id = 'org_id_example' # String | 
 role_id = 'role_id_example' # String | 
+opts = {
+  page: 56, # Integer | Page number.
+  limit: 56 # Integer | Users per page (1 to 100).
+}
 
 begin
   # Get users assigned to a role
-  result = api_instance.admin_roles_get_users(org_id, role_id)
+  result = api_instance.admin_roles_get_users(org_id, role_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminRolesApi->admin_roles_get_users: #{e}"
@@ -510,12 +514,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AdminRolesGetUsersResponse>, Integer, Hash)> admin_roles_get_users_with_http_info(org_id, role_id)
+> <Array(<AdminRolesGetUsersResponse>, Integer, Hash)> admin_roles_get_users_with_http_info(org_id, role_id, opts)
 
 ```ruby
 begin
   # Get users assigned to a role
-  data, status_code, headers = api_instance.admin_roles_get_users_with_http_info(org_id, role_id)
+  data, status_code, headers = api_instance.admin_roles_get_users_with_http_info(org_id, role_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AdminRolesGetUsersResponse>
@@ -530,6 +534,8 @@ end
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
 | **role_id** | **String** |  |  |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Users per page (1 to 100). | [optional][default to 25] |
 
 ### Return type
 
@@ -547,7 +553,7 @@ end
 
 ## admin_roles_list
 
-> <AdminRolesListResponse> admin_roles_list(org_id)
+> <AdminRolesListResponse> admin_roles_list(org_id, opts)
 
 List all roles in the organization
 
@@ -569,10 +575,18 @@ end
 
 api_instance = LumoAuthApiClient::AdminRolesApi.new
 org_id = 'org_id_example' # String | 
+opts = {
+  page: 56, # Integer | Page number.
+  limit: 56, # Integer | Roles per page (1 to 100).
+  search: 'search_example', # String | Roles whose name or slug contains this text (case-sensitive).
+  is_system: true, # Boolean | Only system roles (`true`) or only roles of the organization (`false`).
+  sort_by: 'name', # String | Sort field.
+  sort_dir: 'ASC' # String | Sort direction.
+}
 
 begin
   # List all roles in the organization
-  result = api_instance.admin_roles_list(org_id)
+  result = api_instance.admin_roles_list(org_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminRolesApi->admin_roles_list: #{e}"
@@ -583,12 +597,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AdminRolesListResponse>, Integer, Hash)> admin_roles_list_with_http_info(org_id)
+> <Array(<AdminRolesListResponse>, Integer, Hash)> admin_roles_list_with_http_info(org_id, opts)
 
 ```ruby
 begin
   # List all roles in the organization
-  data, status_code, headers = api_instance.admin_roles_list_with_http_info(org_id)
+  data, status_code, headers = api_instance.admin_roles_list_with_http_info(org_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AdminRolesListResponse>
@@ -602,6 +616,12 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Roles per page (1 to 100). | [optional][default to 25] |
+| **search** | **String** | Roles whose name or slug contains this text (case-sensitive). | [optional] |
+| **is_system** | **Boolean** | Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). | [optional] |
+| **sort_by** | **String** | Sort field. | [optional][default to &#39;name&#39;] |
+| **sort_dir** | **String** | Sort direction. | [optional][default to &#39;ASC&#39;] |
 
 ### Return type
 

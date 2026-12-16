@@ -60,7 +60,7 @@ import type { PutAdminWebhooksUpdateResponse } from '../models';
 export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+         * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
          * @summary Create a webhook
          * @param {string} orgId 
          * @param {AdminWebhooksCreateRequest} adminWebhooksCreateRequest 
@@ -156,10 +156,12 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
          * @summary List recent deliveries
          * @param {string} orgId 
          * @param {string} webhookId 
+         * @param {number} [limit] Deliveries to return (1 to 200).
+         * @param {AdminWebhooksDeliveriesListStatus} [status] Only deliveries with this status.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminWebhooksDeliveriesList: async (orgId: string, webhookId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminWebhooksDeliveriesList: async (orgId: string, webhookId: string, limit?: number, status?: AdminWebhooksDeliveriesListStatus, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminWebhooksDeliveriesList', 'orgId', orgId)
             // verify required parameter 'webhookId' is not null or undefined
@@ -184,6 +186,14 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // authentication BearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
 
 
     
@@ -384,10 +394,16 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
          * Paginated list of the organization\'s webhooks (summary shape, without `configuration`). Filter with `isActive`, `event`; sort with `sortBy` (createdAt|isActive) and `sortDir`.
          * @summary List webhooks
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Webhooks per page (1 to 100).
+         * @param {boolean} [isActive] Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks.
+         * @param {string} [event] Only webhooks that receive this event type.
+         * @param {AdminWebhooksListSortBy} [sortBy] Sort field.
+         * @param {AdminWebhooksListSortDir} [sortDir] Sort direction. Used only together with sortBy.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminWebhooksList: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminWebhooksList: async (orgId: string, page?: number, limit?: number, isActive?: boolean, event?: string, sortBy?: AdminWebhooksListSortBy, sortDir?: AdminWebhooksListSortDir, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminWebhooksList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks`
@@ -409,6 +425,30 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // authentication BearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (isActive !== undefined) {
+                localVarQueryParameter['isActive'] = isActive;
+            }
+
+            if (event !== undefined) {
+                localVarQueryParameter['event'] = event;
+            }
+
+            if (sortBy !== undefined) {
+                localVarQueryParameter['sortBy'] = sortBy;
+            }
+
+            if (sortDir !== undefined) {
+                localVarQueryParameter['sortDir'] = sortDir;
+            }
 
 
     
@@ -512,7 +552,7 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             };
         },
         /**
-         * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+         * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
          * @summary Start a webhook tunnel
          * @param {string} orgId 
          * @param {*} [options] Override http request option.
@@ -598,7 +638,7 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             };
         },
         /**
-         * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+         * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
          * @summary Stream tunnel deliveries (SSE)
          * @param {string} orgId 
          * @param {string} webhookId 
@@ -845,7 +885,7 @@ export const AdminWebhooksApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = AdminWebhooksApiAxiosParamCreator(configuration)
     return {
         /**
-         * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+         * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
          * @summary Create a webhook
          * @param {string} orgId 
          * @param {AdminWebhooksCreateRequest} adminWebhooksCreateRequest 
@@ -877,11 +917,13 @@ export const AdminWebhooksApiFp = function(configuration?: Configuration) {
          * @summary List recent deliveries
          * @param {string} orgId 
          * @param {string} webhookId 
+         * @param {number} [limit] Deliveries to return (1 to 200).
+         * @param {AdminWebhooksDeliveriesListStatus} [status] Only deliveries with this status.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminWebhooksDeliveriesList(orgId: string, webhookId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminWebhooksDeliveriesListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminWebhooksDeliveriesList(orgId, webhookId, options);
+        async adminWebhooksDeliveriesList(orgId: string, webhookId: string, limit?: number, status?: AdminWebhooksDeliveriesListStatus, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminWebhooksDeliveriesListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminWebhooksDeliveriesList(orgId, webhookId, limit, status, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminWebhooksApi.adminWebhooksDeliveriesList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -947,11 +989,17 @@ export const AdminWebhooksApiFp = function(configuration?: Configuration) {
          * Paginated list of the organization\'s webhooks (summary shape, without `configuration`). Filter with `isActive`, `event`; sort with `sortBy` (createdAt|isActive) and `sortDir`.
          * @summary List webhooks
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Webhooks per page (1 to 100).
+         * @param {boolean} [isActive] Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks.
+         * @param {string} [event] Only webhooks that receive this event type.
+         * @param {AdminWebhooksListSortBy} [sortBy] Sort field.
+         * @param {AdminWebhooksListSortDir} [sortDir] Sort direction. Used only together with sortBy.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminWebhooksList(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminWebhooksListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminWebhooksList(orgId, options);
+        async adminWebhooksList(orgId: string, page?: number, limit?: number, isActive?: boolean, event?: string, sortBy?: AdminWebhooksListSortBy, sortDir?: AdminWebhooksListSortDir, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminWebhooksListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminWebhooksList(orgId, page, limit, isActive, event, sortBy, sortDir, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminWebhooksApi.adminWebhooksList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -985,7 +1033,7 @@ export const AdminWebhooksApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+         * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
          * @summary Start a webhook tunnel
          * @param {string} orgId 
          * @param {*} [options] Override http request option.
@@ -1012,7 +1060,7 @@ export const AdminWebhooksApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+         * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
          * @summary Stream tunnel deliveries (SSE)
          * @param {string} orgId 
          * @param {string} webhookId 
@@ -1094,7 +1142,7 @@ export const AdminWebhooksApiFactory = function (configuration?: Configuration, 
     const localVarFp = AdminWebhooksApiFp(configuration)
     return {
         /**
-         * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+         * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
          * @summary Create a webhook
          * @param {AdminWebhooksApiAdminWebhooksCreateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1121,7 +1169,7 @@ export const AdminWebhooksApiFactory = function (configuration?: Configuration, 
          * @throws {RequiredError}
          */
         adminWebhooksDeliveriesList(requestParameters: AdminWebhooksApiAdminWebhooksDeliveriesListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminWebhooksDeliveriesListResponse> {
-            return localVarFp.adminWebhooksDeliveriesList(requestParameters.orgId, requestParameters.webhookId, options).then((request) => request(axios, basePath));
+            return localVarFp.adminWebhooksDeliveriesList(requestParameters.orgId, requestParameters.webhookId, requestParameters.limit, requestParameters.status, options).then((request) => request(axios, basePath));
         },
         /**
          * Queues a new delivery with the same event and payload and returns its id. The original delivery is not changed. A disabled webhook sends nothing, so the call answers 409 until the webhook is enabled.
@@ -1171,7 +1219,7 @@ export const AdminWebhooksApiFactory = function (configuration?: Configuration, 
          * @throws {RequiredError}
          */
         adminWebhooksList(requestParameters: AdminWebhooksApiAdminWebhooksListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminWebhooksListResponse> {
-            return localVarFp.adminWebhooksList(requestParameters.orgId, options).then((request) => request(axios, basePath));
+            return localVarFp.adminWebhooksList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.isActive, requestParameters.event, requestParameters.sortBy, requestParameters.sortDir, options).then((request) => request(axios, basePath));
         },
         /**
          * Generates a new HMAC secret and returns it once. For 24 hours every delivery also carries `X-LumoAuth-Signature-Previous`, signed with the secret that was replaced, so the receiver can be updated without losing events. The `kid` of `X-LumoAuth-Signature` changes with every rotation.
@@ -1194,7 +1242,7 @@ export const AdminWebhooksApiFactory = function (configuration?: Configuration, 
             return localVarFp.adminWebhooksTest(requestParameters.orgId, requestParameters.webhookId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+         * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
          * @summary Start a webhook tunnel
          * @param {AdminWebhooksApiAdminWebhooksTunnelStartRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1214,7 +1262,7 @@ export const AdminWebhooksApiFactory = function (configuration?: Configuration, 
             return localVarFp.adminWebhooksTunnelStop(requestParameters.orgId, requestParameters.webhookId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+         * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
          * @summary Stream tunnel deliveries (SSE)
          * @param {AdminWebhooksApiAdminWebhooksTunnelStreamRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1273,7 +1321,7 @@ export const AdminWebhooksApiFactory = function (configuration?: Configuration, 
  */
 export interface AdminWebhooksApiInterface {
     /**
-     * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+     * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
      * @summary Create a webhook
      * @param {AdminWebhooksApiAdminWebhooksCreateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1373,7 +1421,7 @@ export interface AdminWebhooksApiInterface {
     adminWebhooksTest(requestParameters: AdminWebhooksApiAdminWebhooksTestRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminWebhooksTestResponse>;
 
     /**
-     * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+     * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
      * @summary Start a webhook tunnel
      * @param {AdminWebhooksApiAdminWebhooksTunnelStartRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1393,7 +1441,7 @@ export interface AdminWebhooksApiInterface {
     adminWebhooksTunnelStop(requestParameters: AdminWebhooksApiAdminWebhooksTunnelStopRequest, options?: RawAxiosRequestConfig): AxiosPromise<MessageResponse>;
 
     /**
-     * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+     * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
      * @summary Stream tunnel deliveries (SSE)
      * @param {AdminWebhooksApiAdminWebhooksTunnelStreamRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1505,6 +1553,20 @@ export interface AdminWebhooksApiAdminWebhooksDeliveriesListRequest {
      * @memberof AdminWebhooksApiAdminWebhooksDeliveriesList
      */
     readonly webhookId: string
+
+    /**
+     * Deliveries to return (1 to 200).
+     * @type {number}
+     * @memberof AdminWebhooksApiAdminWebhooksDeliveriesList
+     */
+    readonly limit?: number
+
+    /**
+     * Only deliveries with this status.
+     * @type {'pending' | 'success' | 'failed' | 'dead_lettered'}
+     * @memberof AdminWebhooksApiAdminWebhooksDeliveriesList
+     */
+    readonly status?: AdminWebhooksDeliveriesListStatus
 }
 
 /**
@@ -1610,6 +1672,48 @@ export interface AdminWebhooksApiAdminWebhooksListRequest {
      * @memberof AdminWebhooksApiAdminWebhooksList
      */
     readonly orgId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminWebhooksApiAdminWebhooksList
+     */
+    readonly page?: number
+
+    /**
+     * Webhooks per page (1 to 100).
+     * @type {number}
+     * @memberof AdminWebhooksApiAdminWebhooksList
+     */
+    readonly limit?: number
+
+    /**
+     * Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks.
+     * @type {boolean}
+     * @memberof AdminWebhooksApiAdminWebhooksList
+     */
+    readonly isActive?: boolean
+
+    /**
+     * Only webhooks that receive this event type.
+     * @type {string}
+     * @memberof AdminWebhooksApiAdminWebhooksList
+     */
+    readonly event?: string
+
+    /**
+     * Sort field.
+     * @type {'createdAt' | 'isActive'}
+     * @memberof AdminWebhooksApiAdminWebhooksList
+     */
+    readonly sortBy?: AdminWebhooksListSortBy
+
+    /**
+     * Sort direction. Used only together with sortBy.
+     * @type {'ASC' | 'DESC'}
+     * @memberof AdminWebhooksApiAdminWebhooksList
+     */
+    readonly sortDir?: AdminWebhooksListSortDir
 }
 
 /**
@@ -1816,7 +1920,7 @@ export interface AdminWebhooksApiPutAdminWebhooksUpdateRequest {
  */
 export class AdminWebhooksApi extends BaseAPI implements AdminWebhooksApiInterface {
     /**
-     * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+     * Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
      * @summary Create a webhook
      * @param {AdminWebhooksApiAdminWebhooksCreateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1848,7 +1952,7 @@ export class AdminWebhooksApi extends BaseAPI implements AdminWebhooksApiInterfa
      * @memberof AdminWebhooksApi
      */
     public adminWebhooksDeliveriesList(requestParameters: AdminWebhooksApiAdminWebhooksDeliveriesListRequest, options?: RawAxiosRequestConfig) {
-        return AdminWebhooksApiFp(this.configuration).adminWebhooksDeliveriesList(requestParameters.orgId, requestParameters.webhookId, options).then((request) => request(this.axios, this.basePath));
+        return AdminWebhooksApiFp(this.configuration).adminWebhooksDeliveriesList(requestParameters.orgId, requestParameters.webhookId, requestParameters.limit, requestParameters.status, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1908,7 +2012,7 @@ export class AdminWebhooksApi extends BaseAPI implements AdminWebhooksApiInterfa
      * @memberof AdminWebhooksApi
      */
     public adminWebhooksList(requestParameters: AdminWebhooksApiAdminWebhooksListRequest, options?: RawAxiosRequestConfig) {
-        return AdminWebhooksApiFp(this.configuration).adminWebhooksList(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+        return AdminWebhooksApiFp(this.configuration).adminWebhooksList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.isActive, requestParameters.event, requestParameters.sortBy, requestParameters.sortDir, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1936,7 +2040,7 @@ export class AdminWebhooksApi extends BaseAPI implements AdminWebhooksApiInterfa
     }
 
     /**
-     * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+     * Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
      * @summary Start a webhook tunnel
      * @param {AdminWebhooksApiAdminWebhooksTunnelStartRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1960,7 +2064,7 @@ export class AdminWebhooksApi extends BaseAPI implements AdminWebhooksApiInterfa
     }
 
     /**
-     * Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+     * Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
      * @summary Stream tunnel deliveries (SSE)
      * @param {AdminWebhooksApiAdminWebhooksTunnelStreamRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2020,3 +2124,29 @@ export class AdminWebhooksApi extends BaseAPI implements AdminWebhooksApiInterfa
     }
 }
 
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminWebhooksDeliveriesListStatus {
+    PENDING = 'pending',
+    SUCCESS = 'success',
+    FAILED = 'failed',
+    DEAD_LETTERED = 'dead_lettered'
+}
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminWebhooksListSortBy {
+    CREATED_AT = 'createdAt',
+    IS_ACTIVE = 'isActive'
+}
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminWebhooksListSortDir {
+    ASC = 'ASC',
+    DESC = 'DESC'
+}

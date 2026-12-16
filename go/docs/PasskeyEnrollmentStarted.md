@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** |  | [optional] 
 **State** | Pointer to **string** |  | [optional] 
-**PublicKey** | Pointer to **map[string]interface{}** | WebAuthn PublicKeyCredentialCreationOptions | [optional] 
+**PublicKey** | **map[string]interface{}** | WebAuthn PublicKeyCredentialCreationOptions | 
 
 ## Methods
 
 ### NewPasskeyEnrollmentStarted
 
-`func NewPasskeyEnrollmentStarted() *PasskeyEnrollmentStarted`
+`func NewPasskeyEnrollmentStarted(publicKey map[string]interface{}, ) *PasskeyEnrollmentStarted`
 
 NewPasskeyEnrollmentStarted instantiates a new PasskeyEnrollmentStarted object
 This constructor will assign default values to properties that have it defined,
@@ -96,11 +96,6 @@ and a boolean to check if the value has been set.
 
 SetPublicKey sets PublicKey field to given value.
 
-### HasPublicKey
-
-`func (o *PasskeyEnrollmentStarted) HasPublicKey() bool`
-
-HasPublicKey returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

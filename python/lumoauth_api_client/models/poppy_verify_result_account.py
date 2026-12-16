@@ -34,15 +34,7 @@ class PoppyVerifyResultAccount(BaseModel):
     token_type: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["sub", "scope", "aud", "exp", "token_type"]
 
-    @field_validator('token_type')
-    def token_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['Bearer', 'DPoP']):
-            raise ValueError("must be one of enum values ('Bearer', 'DPoP')")
-        return value
+    # `token_type` is one of: 'Bearer', 'DPoP'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -4,6 +4,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**abacUserAttributes**](AuthorizationAPI.md#abacuserattributes) | **GET** /orgs/{orgId}/api/v1/abac/users/{userId}/attributes | The ABAC attributes of a user
 [**checkAbac**](AuthorizationAPI.md#checkabac) | **POST** /orgs/{orgId}/api/v1/abac/check | Evaluate an ABAC policy decision for the caller
 [**checkAbacBulk**](AuthorizationAPI.md#checkabacbulk) | **POST** /orgs/{orgId}/api/v1/abac/check-bulk | Evaluate up to 100 ABAC checks for the caller in one call
 [**checkAllPermissions**](AuthorizationAPI.md#checkallpermissions) | **POST** /api/v1/authz/check-all | Check whether the subject holds all of the permissions
@@ -24,6 +25,58 @@ Method | HTTP request | Description
 [**setUserAttribute**](AuthorizationAPI.md#setuserattribute) | **PUT** /orgs/{orgId}/api/v1/abac/users/{userId}/attributes/{attributeSlug} | Set a user attribute
 
 
+# **abacUserAttributes**
+```swift
+    open class func abacUserAttributes(orgId: String, userId: String, completion: @escaping (_ data: AbacUserAttributesResponse?, _ error: Error?) -> Void)
+```
+
+The ABAC attributes of a user
+
+The values that policies read for this user: the same shape as `my-attributes`. Needs `abac.view` (or `abac.manage`) and `users.view`. A credential needs the scope `admin:users:read` besides `abac:read`.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let userId = "userId_example" // String | 
+
+// The ABAC attributes of a user
+AuthorizationAPI.abacUserAttributes(orgId: orgId, userId: userId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **userId** | **String** |  | 
+
+### Return type
+
+[**AbacUserAttributesResponse**](AbacUserAttributesResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **checkAbac**
 ```swift
     open class func checkAbac(orgId: String, checkAbacRequest: CheckAbacRequest, completion: @escaping (_ data: CheckAbacResponse?, _ error: Error?) -> Void)
@@ -39,7 +92,7 @@ POST /api/v1/abac/check Body: {   resourceType: string,   action: string,   reso
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
-let checkAbacRequest = CheckAbacRequest(resourceType: "resourceType_example", action: "action_example", resourceId: "resourceId_example", environment: "TODO") // CheckAbacRequest | 
+let checkAbacRequest = CheckAbacRequest(resourceType: "resourceType_example", action: "action_example", resourceId: "resourceId_example", userId: 123, environment: "TODO") // CheckAbacRequest | 
 
 // Evaluate an ABAC policy decision for the caller
 AuthorizationAPI.checkAbac(orgId: orgId, checkAbacRequest: checkAbacRequest) { (response, error) in
@@ -91,7 +144,7 @@ POST /api/v1/abac/check-bulk Body: {   checks: [     { resourceType: string, act
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
-let checkAbacBulkRequest = CheckAbacBulkRequest(checks: ["TODO"], environment: "TODO") // CheckAbacBulkRequest | 
+let checkAbacBulkRequest = CheckAbacBulkRequest(checks: ["TODO"], userId: 123, environment: "TODO") // CheckAbacBulkRequest | 
 
 // Evaluate up to 100 ABAC checks for the caller in one call
 AuthorizationAPI.checkAbacBulk(orgId: orgId, checkAbacBulkRequest: checkAbacBulkRequest) { (response, error) in

@@ -331,23 +331,17 @@ module LumoAuthApiClient
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] auth_type Object to be assigned
     def auth_type=(auth_type)
-      validator = EnumAttributeValidator.new('String', ["bearer", "basic", "oauth2"])
-      unless validator.valid?(auth_type)
-        fail ArgumentError, "invalid value for \"auth_type\", must be one of #{validator.allowable_values}."
-      end
       @auth_type = auth_type
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] batch_sync_interval Object to be assigned
     def batch_sync_interval=(batch_sync_interval)
-      validator = EnumAttributeValidator.new('String', ["hourly", "daily", "weekly"])
-      unless validator.valid?(batch_sync_interval)
-        fail ArgumentError, "invalid value for \"batch_sync_interval\", must be one of #{validator.allowable_values}."
-      end
       @batch_sync_interval = batch_sync_interval
     end
 

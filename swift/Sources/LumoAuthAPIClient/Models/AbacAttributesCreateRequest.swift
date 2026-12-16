@@ -12,18 +12,20 @@ import AnyCodable
 
 public struct AbacAttributesCreateRequest: Codable, JSONEncodable, Hashable {
 
-    public enum AttributeType: String, Codable, CaseIterable {
+    public enum AttributeType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case user = "user"
         case resource = "resource"
         case environment = "environment"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum DataType: String, Codable, CaseIterable {
+    public enum DataType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case string = "string"
         case number = "number"
         case boolean = "boolean"
         case array = "array"
         case date = "date"
         case datetime = "datetime"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var name: String
     public var slug: String

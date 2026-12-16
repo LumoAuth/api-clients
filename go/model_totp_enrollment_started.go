@@ -14,6 +14,8 @@ package lumoauthclient
 import (
 	"encoding/json"
 	"time"
+	"bytes"
+	"fmt"
 )
 
 // checks if the TotpEnrollmentStarted type satisfies the MappedNullable interface at compile time
@@ -24,18 +26,21 @@ type TotpEnrollmentStarted struct {
 	Id *string `json:"id,omitempty"`
 	State *string `json:"state,omitempty"`
 	OtpauthUri *string `json:"otpauth_uri,omitempty"`
-	Secret *string `json:"secret,omitempty"`
+	Secret string `json:"secret"`
 	SecretGrouped *string `json:"secret_grouped,omitempty"`
 	QrDataUri *string `json:"qr_data_uri,omitempty"`
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 }
 
+type _TotpEnrollmentStarted TotpEnrollmentStarted
+
 // NewTotpEnrollmentStarted instantiates a new TotpEnrollmentStarted object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTotpEnrollmentStarted() *TotpEnrollmentStarted {
+func NewTotpEnrollmentStarted(secret string) *TotpEnrollmentStarted {
 	this := TotpEnrollmentStarted{}
+	this.Secret = secret
 	return &this
 }
 
@@ -143,36 +148,28 @@ func (o *TotpEnrollmentStarted) SetOtpauthUri(v string) {
 	o.OtpauthUri = &v
 }
 
-// GetSecret returns the Secret field value if set, zero value otherwise.
+// GetSecret returns the Secret field value
 func (o *TotpEnrollmentStarted) GetSecret() string {
-	if o == nil || IsNil(o.Secret) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Secret
+
+	return o.Secret
 }
 
-// GetSecretOk returns a tuple with the Secret field value if set, nil otherwise
+// GetSecretOk returns a tuple with the Secret field value
 // and a boolean to check if the value has been set.
 func (o *TotpEnrollmentStarted) GetSecretOk() (*string, bool) {
-	if o == nil || IsNil(o.Secret) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Secret, true
+	return &o.Secret, true
 }
 
-// HasSecret returns a boolean if a field has been set.
-func (o *TotpEnrollmentStarted) HasSecret() bool {
-	if o != nil && !IsNil(o.Secret) {
-		return true
-	}
-
-	return false
-}
-
-// SetSecret gets a reference to the given string and assigns it to the Secret field.
+// SetSecret sets field value
 func (o *TotpEnrollmentStarted) SetSecret(v string) {
-	o.Secret = &v
+	o.Secret = v
 }
 
 // GetSecretGrouped returns the SecretGrouped field value if set, zero value otherwise.
@@ -290,9 +287,7 @@ func (o TotpEnrollmentStarted) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.OtpauthUri) {
 		toSerialize["otpauth_uri"] = o.OtpauthUri
 	}
-	if !IsNil(o.Secret) {
-		toSerialize["secret"] = o.Secret
-	}
+	toSerialize["secret"] = o.Secret
 	if !IsNil(o.SecretGrouped) {
 		toSerialize["secret_grouped"] = o.SecretGrouped
 	}
@@ -303,6 +298,42 @@ func (o TotpEnrollmentStarted) ToMap() (map[string]interface{}, error) {
 		toSerialize["expires_at"] = o.ExpiresAt
 	}
 	return toSerialize, nil
+}
+
+func (o *TotpEnrollmentStarted) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"secret",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varTotpEnrollmentStarted := _TotpEnrollmentStarted{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	err = decoder.Decode(&varTotpEnrollmentStarted)
+
+	if err != nil {
+		return err
+	}
+
+	*o = TotpEnrollmentStarted(varTotpEnrollmentStarted)
+
+	return err
 }
 
 type NullableTotpEnrollmentStarted struct {

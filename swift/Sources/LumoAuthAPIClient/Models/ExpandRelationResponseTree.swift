@@ -13,10 +13,11 @@ import AnyCodable
 /** Userset tree node. Leaves carry subjects; union/intersection nodes carry children of the same shape. */
 public struct ExpandRelationResponseTree: Codable, JSONEncodable, Hashable {
 
-    public enum ModelType: String, Codable, CaseIterable {
+    public enum ModelType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case union = "union"
         case intersection = "intersection"
         case leaf = "leaf"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var type: ModelType?
     public var object: String?

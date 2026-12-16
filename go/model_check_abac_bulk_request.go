@@ -24,6 +24,8 @@ var _ MappedNullable = &CheckAbacBulkRequest{}
 type CheckAbacBulkRequest struct {
 	// Each {\"resourceType\", \"action\", \"resourceId\"}.
 	Checks []map[string]interface{} `json:"checks"`
+	// Ask about this user instead of the caller, for every check. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+	UserId *string `json:"userId,omitempty"`
 	Environment map[string]interface{} `json:"environment,omitempty"`
 }
 
@@ -71,6 +73,38 @@ func (o *CheckAbacBulkRequest) SetChecks(v []map[string]interface{}) {
 	o.Checks = v
 }
 
+// GetUserId returns the UserId field value if set, zero value otherwise.
+func (o *CheckAbacBulkRequest) GetUserId() string {
+	if o == nil || IsNil(o.UserId) {
+		var ret string
+		return ret
+	}
+	return *o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CheckAbacBulkRequest) GetUserIdOk() (*string, bool) {
+	if o == nil || IsNil(o.UserId) {
+		return nil, false
+	}
+	return o.UserId, true
+}
+
+// HasUserId returns a boolean if a field has been set.
+func (o *CheckAbacBulkRequest) HasUserId() bool {
+	if o != nil && !IsNil(o.UserId) {
+		return true
+	}
+
+	return false
+}
+
+// SetUserId gets a reference to the given string and assigns it to the UserId field.
+func (o *CheckAbacBulkRequest) SetUserId(v string) {
+	o.UserId = &v
+}
+
 // GetEnvironment returns the Environment field value if set, zero value otherwise.
 func (o *CheckAbacBulkRequest) GetEnvironment() map[string]interface{} {
 	if o == nil || IsNil(o.Environment) {
@@ -114,6 +148,9 @@ func (o CheckAbacBulkRequest) MarshalJSON() ([]byte, error) {
 func (o CheckAbacBulkRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["checks"] = o.Checks
+	if !IsNil(o.UserId) {
+		toSerialize["userId"] = o.UserId
+	}
 	if !IsNil(o.Environment) {
 		toSerialize["environment"] = o.Environment
 	}
@@ -145,7 +182,6 @@ func (o *CheckAbacBulkRequest) UnmarshalJSON(data []byte) (err error) {
 	varCheckAbacBulkRequest := _CheckAbacBulkRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCheckAbacBulkRequest)
 
 	if err != nil {

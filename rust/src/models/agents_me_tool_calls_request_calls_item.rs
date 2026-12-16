@@ -69,6 +69,9 @@ pub enum Decision {
     Expired,
     #[serde(rename = "blocked")]
     Blocked,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Decision {
@@ -85,6 +88,9 @@ pub enum Outcome {
     Failed,
     #[serde(rename = "not_run")]
     NotRun,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Outcome {

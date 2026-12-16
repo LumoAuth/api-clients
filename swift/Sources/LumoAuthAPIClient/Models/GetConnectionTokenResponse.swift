@@ -12,8 +12,9 @@ import AnyCodable
 
 public struct GetConnectionTokenResponse: Codable, JSONEncodable, Hashable {
 
-    public enum TokenType: String, Codable, CaseIterable {
+    public enum TokenType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case bearer = "Bearer"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var accessToken: String
     public var tokenType: TokenType

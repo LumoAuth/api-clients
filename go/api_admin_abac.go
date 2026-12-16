@@ -573,6 +573,34 @@ type ApiAbacAttributesListRequest struct {
 	ctx context.Context
 	ApiService AdminAbacAPI
 	orgId string
+	page *int32
+	limit *int32
+	type_ *string
+	search *string
+}
+
+// Page number.
+func (r ApiAbacAttributesListRequest) Page(page int32) ApiAbacAttributesListRequest {
+	r.page = &page
+	return r
+}
+
+// Attribute definitions per page (1 to 100).
+func (r ApiAbacAttributesListRequest) Limit(limit int32) ApiAbacAttributesListRequest {
+	r.limit = &limit
+	return r
+}
+
+// Only attributes of this type.
+func (r ApiAbacAttributesListRequest) Type_(type_ string) ApiAbacAttributesListRequest {
+	r.type_ = &type_
+	return r
+}
+
+// Attributes whose name, slug or description contains this text (case-sensitive).
+func (r ApiAbacAttributesListRequest) Search(search string) ApiAbacAttributesListRequest {
+	r.search = &search
+	return r
 }
 
 func (r ApiAbacAttributesListRequest) Execute() (*AbacAttributesListResponse, *http.Response, error) {
@@ -616,6 +644,24 @@ func (a *AdminAbacAPIService) AbacAttributesListExecute(r ApiAbacAttributesListR
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.type_ != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1053,11 +1099,46 @@ type ApiAbacPoliciesListRequest struct {
 	ApiService AdminAbacAPI
 	orgId string
 	action *string
+	page *int32
+	limit *int32
+	resourceType *string
+	isActive *bool
+	search *string
 }
 
 // Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;.
 func (r ApiAbacPoliciesListRequest) Action(action string) ApiAbacPoliciesListRequest {
 	r.action = &action
+	return r
+}
+
+// Page number.
+func (r ApiAbacPoliciesListRequest) Page(page int32) ApiAbacPoliciesListRequest {
+	r.page = &page
+	return r
+}
+
+// Policies per page (1 to 100).
+func (r ApiAbacPoliciesListRequest) Limit(limit int32) ApiAbacPoliciesListRequest {
+	r.limit = &limit
+	return r
+}
+
+// Only policies for this resource type.
+func (r ApiAbacPoliciesListRequest) ResourceType(resourceType string) ApiAbacPoliciesListRequest {
+	r.resourceType = &resourceType
+	return r
+}
+
+// Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies.
+func (r ApiAbacPoliciesListRequest) IsActive(isActive bool) ApiAbacPoliciesListRequest {
+	r.isActive = &isActive
+	return r
+}
+
+// Policies whose name, slug or description contains this text (case-sensitive).
+func (r ApiAbacPoliciesListRequest) Search(search string) ApiAbacPoliciesListRequest {
+	r.search = &search
 	return r
 }
 
@@ -1104,6 +1185,27 @@ func (a *AdminAbacAPIService) AbacPoliciesListExecute(r ApiAbacPoliciesListReque
 
 	if r.action != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "action", r.action, "form", "")
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.resourceType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "resourceType", r.resourceType, "form", "")
+	}
+	if r.isActive != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "isActive", r.isActive, "form", "")
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

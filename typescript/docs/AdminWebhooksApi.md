@@ -25,7 +25,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 # **adminWebhooksCreate**
 > AdminWebhooksCreateResponse adminWebhooksCreate(adminWebhooksCreateRequest)
 
-Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
 
 ### Example
 
@@ -73,6 +73,7 @@ const { status, data } = await apiInstance.adminWebhooksCreate(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+|**409** | &#x60;webhook_limit_reached&#x60;: the organization already has 50 webhooks |  -  |
 |**201** | Webhook created; the secret is shown once |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -149,10 +150,14 @@ const apiInstance = new AdminWebhooksApi(configuration);
 
 let orgId: string; // (default to undefined)
 let webhookId: string; // (default to undefined)
+let limit: number; //Deliveries to return (1 to 200). (optional) (default to 50)
+let status: 'pending' | 'success' | 'failed' | 'dead_lettered'; //Only deliveries with this status. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.adminWebhooksDeliveriesList(
     orgId,
-    webhookId
+    webhookId,
+    limit,
+    status
 );
 ```
 
@@ -162,6 +167,8 @@ const { status, data } = await apiInstance.adminWebhooksDeliveriesList(
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | [**string**] |  | defaults to undefined|
 | **webhookId** | [**string**] |  | defaults to undefined|
+| **limit** | [**number**] | Deliveries to return (1 to 200). | (optional) defaults to 50|
+| **status** | [**&#39;pending&#39; | &#39;success&#39; | &#39;failed&#39; | &#39;dead_lettered&#39;**]**Array<&#39;pending&#39; &#124; &#39;success&#39; &#124; &#39;failed&#39; &#124; &#39;dead_lettered&#39;>** | Only deliveries with this status. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -424,9 +431,21 @@ const configuration = new Configuration();
 const apiInstance = new AdminWebhooksApi(configuration);
 
 let orgId: string; // (default to undefined)
+let page: number; //Page number. (optional) (default to 1)
+let limit: number; //Webhooks per page (1 to 100). (optional) (default to 25)
+let isActive: boolean; //Only active (`true`) or inactive (`false`) webhooks. (optional) (default to undefined)
+let event: string; //Only webhooks that receive this event type. (optional) (default to undefined)
+let sortBy: 'createdAt' | 'isActive'; //Sort field. (optional) (default to undefined)
+let sortDir: 'ASC' | 'DESC'; //Sort direction. Used only together with sortBy. (optional) (default to 'DESC')
 
 const { status, data } = await apiInstance.adminWebhooksList(
-    orgId
+    orgId,
+    page,
+    limit,
+    isActive,
+    event,
+    sortBy,
+    sortDir
 );
 ```
 
@@ -435,6 +454,12 @@ const { status, data } = await apiInstance.adminWebhooksList(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | [**string**] |  | defaults to undefined|
+| **page** | [**number**] | Page number. | (optional) defaults to 1|
+| **limit** | [**number**] | Webhooks per page (1 to 100). | (optional) defaults to 25|
+| **isActive** | [**boolean**] | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. | (optional) defaults to undefined|
+| **event** | [**string**] | Only webhooks that receive this event type. | (optional) defaults to undefined|
+| **sortBy** | [**&#39;createdAt&#39; | &#39;isActive&#39;**]**Array<&#39;createdAt&#39; &#124; &#39;isActive&#39;>** | Sort field. | (optional) defaults to undefined|
+| **sortDir** | [**&#39;ASC&#39; | &#39;DESC&#39;**]**Array<&#39;ASC&#39; &#124; &#39;DESC&#39;>** | Sort direction. Used only together with sortBy. | (optional) defaults to 'DESC'|
 
 
 ### Return type
@@ -565,6 +590,7 @@ const { status, data } = await apiInstance.adminWebhooksTest(
 |-------------|-------------|------------------|
 |**200** | Test result |  -  |
 |**404** | Webhook not found |  -  |
+|**429** | More than 6 test deliveries of the organization in a minute; &#x60;Retry-After&#x60; says when to try again |  -  |
 |**502** | Failed to deliver test webhook |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -572,7 +598,7 @@ const { status, data } = await apiInstance.adminWebhooksTest(
 # **adminWebhooksTunnelStart**
 > AdminWebhooksTunnelStartResponse adminWebhooksTunnelStart()
 
-Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
 
 ### Example
 
@@ -616,6 +642,7 @@ const { status, data } = await apiInstance.adminWebhooksTunnelStart(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+|**409** | &#x60;tunnel_limit_reached&#x60;: the organization already has 5 open tunnels |  -  |
 |**200** | Tunnel started |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -679,7 +706,7 @@ const { status, data } = await apiInstance.adminWebhooksTunnelStop(
 # **adminWebhooksTunnelStream**
 > string adminWebhooksTunnelStream()
 
-Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
 
 ### Example
 
@@ -726,9 +753,10 @@ const { status, data } = await apiInstance.adminWebhooksTunnelStream(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent roughly every 15 seconds while idle. |  -  |
+|**200** | Server-Sent Events stream. Opens with the comment line &#x60;: connected&#x60;, then emits one &#x60;event: webhook&#x60; message per delivery, in order, whose &#x60;data:&#x60; line is a JSON object &#x60;{delivery_id, event_name, payload, received_at, body, headers}&#x60;. &#x60;payload&#x60; is the event data and &#x60;received_at&#x60; is RFC 3339. &#x60;body&#x60; is the signed request body as a string (the envelope &#x60;{event, timestamp, tenant, data}&#x60;, exactly the bytes that the signature covers: send it unchanged) and &#x60;headers&#x60; the request headers of a real delivery (&#x60;X-LumoAuth-Signature&#x60;, &#x60;X-LumoAuth-Timestamp&#x60;, &#x60;X-LumoAuth-Delivery&#x60;, &#x60;X-LumoAuth-Event&#x60;, &#x60;Content-Type&#x60;, &#x60;User-Agent&#x60;); both are null for a delivery without a stored request. A &#x60;: heartbeat&#x60; comment is sent every few seconds while idle. A delivery can arrive twice when a stream breaks off: compare &#x60;delivery_id&#x60;. |  -  |
 |**400** | Not a tunnel webhook |  -  |
 |**404** | Webhook not found |  -  |
+|**429** | Too many open event streams for this credential, this organization or the service; &#x60;Retry-After&#x60; says when to try again |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

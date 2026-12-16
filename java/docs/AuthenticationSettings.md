@@ -29,8 +29,9 @@ Authentication settings (entity defaults merged with the stored values). Any oth
 |**cimdEnabled** | **Boolean** | Accept Client ID Metadata Documents (an https URL as client_id). On by default on every plan; set false to opt the organization out. |  [optional] |
 |**cimdAllowedDomains** | **List&lt;String&gt;** |  |  [optional] |
 |**cimdLocalhostRedirectPolicy** | [**CimdLocalhostRedirectPolicyEnum**](#CimdLocalhostRedirectPolicyEnum) |  |  [optional] |
-|**xaaIdpEnabled** | **Boolean** |  |  [optional] |
-|**xaaResourceEnabled** | **Boolean** |  |  [optional] |
+|**xaaIdpEnabled** | **Boolean** | Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains). |  [optional] |
+|**xaaResourceEnabled** | **Boolean** | Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains). |  [optional] |
+|**xaaResourceRequireScope** | **Boolean** | Refuse an identity assertion that has no scope claim. |  [optional] |
 |**progressiveProfiling** | [**AuthenticationSettingsProgressiveProfiling**](AuthenticationSettingsProgressiveProfiling.md) |  |  [optional] |
 
 
@@ -43,6 +44,7 @@ Authentication settings (entity defaults merged with the stored values). Any oth
 | PROMPT | &quot;prompt&quot; |
 | EMAIL | &quot;email&quot; |
 | BLOCK | &quot;block&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -52,6 +54,7 @@ Authentication settings (entity defaults merged with the stored values). Any oth
 |---- | -----|
 | WARN | &quot;warn&quot; |
 | BLOCK | &quot;block&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

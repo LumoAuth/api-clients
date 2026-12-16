@@ -242,7 +242,7 @@ end
 
 ## admin_sessions_list
 
-> <AdminSessionsListResponse> admin_sessions_list(org_id)
+> <AdminSessionsListResponse> admin_sessions_list(org_id, opts)
 
 List active sessions
 
@@ -266,10 +266,15 @@ end
 
 api_instance = LumoAuthApiClient::AdminSessionsApi.new
 org_id = 'org_id_example' # String | 
+opts = {
+  page: 56, # Integer | Page number.
+  limit: 56, # Integer | Sessions per page (1 to 100).
+  user_id: 'user_id_example' # String | Only sessions of this user (ID or email address).
+}
 
 begin
   # List active sessions
-  result = api_instance.admin_sessions_list(org_id)
+  result = api_instance.admin_sessions_list(org_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminSessionsApi->admin_sessions_list: #{e}"
@@ -280,12 +285,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AdminSessionsListResponse>, Integer, Hash)> admin_sessions_list_with_http_info(org_id)
+> <Array(<AdminSessionsListResponse>, Integer, Hash)> admin_sessions_list_with_http_info(org_id, opts)
 
 ```ruby
 begin
   # List active sessions
-  data, status_code, headers = api_instance.admin_sessions_list_with_http_info(org_id)
+  data, status_code, headers = api_instance.admin_sessions_list_with_http_info(org_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AdminSessionsListResponse>
@@ -299,6 +304,9 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Sessions per page (1 to 100). | [optional][default to 25] |
+| **user_id** | **String** | Only sessions of this user (ID or email address). | [optional] |
 
 ### Return type
 
@@ -538,7 +546,7 @@ end
 
 ## admin_tokens_list
 
-> <AdminTokensListResponse> admin_tokens_list(org_id)
+> <AdminTokensListResponse> admin_tokens_list(org_id, opts)
 
 List stored (opaque) access tokens
 
@@ -562,10 +570,17 @@ end
 
 api_instance = LumoAuthApiClient::AdminSessionsApi.new
 org_id = 'org_id_example' # String | 
+opts = {
+  page: 56, # Integer | Page number.
+  limit: 56, # Integer | Tokens per page (1 to 100).
+  revoked: true, # Boolean | Only revoked (`true`) or not revoked (`false`) tokens.
+  client_id: 'client_id_example', # String | Only tokens issued to the client with this client ID.
+  user_id: 'user_id_example' # String | Only tokens of the user with this ID.
+}
 
 begin
   # List stored (opaque) access tokens
-  result = api_instance.admin_tokens_list(org_id)
+  result = api_instance.admin_tokens_list(org_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminSessionsApi->admin_tokens_list: #{e}"
@@ -576,12 +591,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AdminTokensListResponse>, Integer, Hash)> admin_tokens_list_with_http_info(org_id)
+> <Array(<AdminTokensListResponse>, Integer, Hash)> admin_tokens_list_with_http_info(org_id, opts)
 
 ```ruby
 begin
   # List stored (opaque) access tokens
-  data, status_code, headers = api_instance.admin_tokens_list_with_http_info(org_id)
+  data, status_code, headers = api_instance.admin_tokens_list_with_http_info(org_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AdminTokensListResponse>
@@ -595,6 +610,11 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Tokens per page (1 to 100). | [optional][default to 25] |
+| **revoked** | **Boolean** | Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. | [optional] |
+| **client_id** | **String** | Only tokens issued to the client with this client ID. | [optional] |
+| **user_id** | **String** | Only tokens of the user with this ID. | [optional] |
 
 ### Return type
 

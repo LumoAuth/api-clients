@@ -4,6 +4,7 @@ All URIs are relative to https://app.lumoauth.dev, except if the operation defin
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**abacUserAttributes()**](AuthorizationApi.md#abacUserAttributes) | **GET** /orgs/{orgId}/api/v1/abac/users/{userId}/attributes | The ABAC attributes of a user |
 | [**checkAbac()**](AuthorizationApi.md#checkAbac) | **POST** /orgs/{orgId}/api/v1/abac/check | Evaluate an ABAC policy decision for the caller |
 | [**checkAbacBulk()**](AuthorizationApi.md#checkAbacBulk) | **POST** /orgs/{orgId}/api/v1/abac/check-bulk | Evaluate up to 100 ABAC checks for the caller in one call |
 | [**checkAllPermissions()**](AuthorizationApi.md#checkAllPermissions) | **POST** /api/v1/authz/check-all | Check whether the subject holds all of the permissions |
@@ -23,6 +24,68 @@ All URIs are relative to https://app.lumoauth.dev, except if the operation defin
 | [**setResourceAttribute()**](AuthorizationApi.md#setResourceAttribute) | **PUT** /orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes/{attributeSlug} | Set a resource attribute |
 | [**setUserAttribute()**](AuthorizationApi.md#setUserAttribute) | **PUT** /orgs/{orgId}/api/v1/abac/users/{userId}/attributes/{attributeSlug} | Set a user attribute |
 
+
+## `abacUserAttributes()`
+
+```php
+abacUserAttributes($orgId, $userId): \LumoAuth\ApiClient\Model\AbacUserAttributesResponse
+```
+
+The ABAC attributes of a user
+
+The values that policies read for this user: the same shape as `my-attributes`. Needs `abac.view` (or `abac.manage`) and `users.view`. A credential needs the scope `admin:users:read` besides `abac:read`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AuthorizationApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$userId = 'userId_example'; // string
+
+try {
+    $result = $apiInstance->abacUserAttributes($orgId, $userId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AuthorizationApi->abacUserAttributes: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **userId** | **string**|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\AbacUserAttributesResponse**](../Model/AbacUserAttributesResponse.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `checkAbac()`
 

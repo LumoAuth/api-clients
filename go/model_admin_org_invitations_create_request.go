@@ -223,7 +223,6 @@ func (o *AdminOrgInvitationsCreateRequest) UnmarshalJSON(data []byte) (err error
 	varAdminOrgInvitationsCreateRequest := _AdminOrgInvitationsCreateRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminOrgInvitationsCreateRequest)
 
 	if err != nil {

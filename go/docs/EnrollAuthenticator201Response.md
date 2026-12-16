@@ -7,23 +7,23 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** |  | [optional] 
 **State** | Pointer to **string** |  | [optional] 
 **OtpauthUri** | Pointer to **string** |  | [optional] 
-**Secret** | Pointer to **string** |  | [optional] 
+**Secret** | **string** |  | 
 **SecretGrouped** | Pointer to **string** |  | [optional] 
 **QrDataUri** | Pointer to **string** |  | [optional] 
 **ExpiresAt** | Pointer to **time.Time** |  | [optional] 
-**MaskedPhone** | Pointer to **string** |  | [optional] 
+**MaskedPhone** | **string** |  | 
 **ResendAfter** | Pointer to **int32** | Seconds until a new code may be requested | [optional] 
-**MaskedEmail** | Pointer to **string** |  | [optional] 
+**MaskedEmail** | **string** |  | 
 **DeepLink** | Pointer to **string** | https://&lt;server&gt;/push-auth/enroll?d&#x3D;… — an Android App Link / iOS Universal Link that opens the authenticator app on a phone (falls back to a help page without it). | [optional] 
 **DeepLinkAndroid** | Pointer to **NullableString** | Same link as an intent:// URL pinned to the Android app package, for pages served from this host (Chrome keeps same-site App Links in the browser). Null when it is not available. | [optional] 
-**ActivationCode** | Pointer to **string** |  | [optional] 
-**PublicKey** | Pointer to **map[string]interface{}** | WebAuthn PublicKeyCredentialCreationOptions | [optional] 
+**ActivationCode** | **string** |  | 
+**PublicKey** | **map[string]interface{}** | WebAuthn PublicKeyCredentialCreationOptions | 
 
 ## Methods
 
 ### NewEnrollAuthenticator201Response
 
-`func NewEnrollAuthenticator201Response() *EnrollAuthenticator201Response`
+`func NewEnrollAuthenticator201Response(secret string, maskedPhone string, maskedEmail string, activationCode string, publicKey map[string]interface{}, ) *EnrollAuthenticator201Response`
 
 NewEnrollAuthenticator201Response instantiates a new EnrollAuthenticator201Response object
 This constructor will assign default values to properties that have it defined,
@@ -132,11 +132,6 @@ and a boolean to check if the value has been set.
 
 SetSecret sets Secret field to given value.
 
-### HasSecret
-
-`func (o *EnrollAuthenticator201Response) HasSecret() bool`
-
-HasSecret returns a boolean if a field has been set.
 
 ### GetSecretGrouped
 
@@ -232,11 +227,6 @@ and a boolean to check if the value has been set.
 
 SetMaskedPhone sets MaskedPhone field to given value.
 
-### HasMaskedPhone
-
-`func (o *EnrollAuthenticator201Response) HasMaskedPhone() bool`
-
-HasMaskedPhone returns a boolean if a field has been set.
 
 ### GetResendAfter
 
@@ -282,11 +272,6 @@ and a boolean to check if the value has been set.
 
 SetMaskedEmail sets MaskedEmail field to given value.
 
-### HasMaskedEmail
-
-`func (o *EnrollAuthenticator201Response) HasMaskedEmail() bool`
-
-HasMaskedEmail returns a boolean if a field has been set.
 
 ### GetDeepLink
 
@@ -367,11 +352,6 @@ and a boolean to check if the value has been set.
 
 SetActivationCode sets ActivationCode field to given value.
 
-### HasActivationCode
-
-`func (o *EnrollAuthenticator201Response) HasActivationCode() bool`
-
-HasActivationCode returns a boolean if a field has been set.
 
 ### GetPublicKey
 
@@ -392,11 +372,6 @@ and a boolean to check if the value has been set.
 
 SetPublicKey sets PublicKey field to given value.
 
-### HasPublicKey
-
-`func (o *EnrollAuthenticator201Response) HasPublicKey() bool`
-
-HasPublicKey returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

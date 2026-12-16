@@ -13,12 +13,13 @@ import AnyCodable
 /** An RFC 9396 authorization details type that the organization&#39;s applications may request in a user sign-in. */
 public struct AuthorizationDetailsType: Codable, JSONEncodable, Hashable {
 
-    public enum AllowedFields: String, Codable, CaseIterable {
+    public enum AllowedFields: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case actions = "actions"
         case locations = "locations"
         case datatypes = "datatypes"
         case identifier = "identifier"
         case privileges = "privileges"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var id: Int
     /** The identifier that a request names in authorization_details[].type. Cannot change. */

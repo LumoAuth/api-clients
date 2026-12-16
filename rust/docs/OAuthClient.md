@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **attester_issuer** | Option<**String**> | Detailed responses only. | [optional]
 **attester_jwks_uri** | Option<**String**> | Detailed responses only. | [optional]
 **token_exchange_enabled** | Option<**bool**> | Detailed responses only. Whether the client may use token exchange (RFC 8693). | [optional]
+**audience_uris** | Option<**Vec<String>**> | Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] = any. | [optional]
 **authorization_details_types** | Option<**Vec<String>**> | Detailed responses only. The organization's authorization details types that the client may request (RFC 9396 authorization_details_types). | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

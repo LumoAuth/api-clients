@@ -11,10 +11,10 @@ Fields of POST /admin/clients (name is required there) and PUT|PATCH /admin/clie
 |**name** | **String** |  |  [optional] |
 |**redirectUris** | **List&lt;String&gt;** | https, an http loopback address, or a custom native scheme. |  [optional] |
 |**scopes** | **List&lt;String&gt;** |  |  [optional] |
-|**grantTypes** | **List&lt;String&gt;** | At least one grant type. |  [optional] |
+|**grantTypes** | **List&lt;String&gt;** | At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled. |  [optional] |
 |**isConfidential** | **Boolean** | false makes a public client (no secret, PKCE). |  [optional] |
 |**requiresPkce** | **Boolean** |  |  [optional] |
-|**cibaEnabled** | **Boolean** | Needs a confidential client and the ciba plan feature. |  [optional] |
+|**cibaEnabled** | **Boolean** | Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it. |  [optional] |
 |**allowedOrigins** | **List&lt;String&gt;** | Browser CORS origins: http or https, a host, no path, query or fragment. Stored as scheme://host[:port]. |  [optional] |
 |**postLogoutRedirectUris** | **List&lt;String&gt;** | Addresses that the end-session endpoint may return to (post_logout_redirect_uri). Same schemes as redirectUris. |  [optional] |
 |**frontchannelLogoutUri** | **String** | OIDC Front-Channel Logout 1.0: scheme, host and port of a redirect URI, no fragment. |  [optional] |
@@ -30,6 +30,7 @@ Fields of POST /admin/clients (name is required there) and PUT|PATCH /admin/clie
 |**attesterIssuer** | **String** |  |  [optional] |
 |**attesterJwksUri** | **String** | https address of the attester&#39;s public keys. |  [optional] |
 |**tokenExchangeEnabled** | **Boolean** | Allow token exchange (RFC 8693) for this client. |  [optional] |
+|**audienceUris** | **List&lt;String&gt;** | Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] &#x3D; any. |  [optional] |
 |**authorizationDetailsTypes** | **List&lt;String&gt;** | The organization&#39;s authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] &#x3D; none. |  [optional] |
 
 
@@ -40,6 +41,7 @@ Fields of POST /admin/clients (name is required there) and PUT|PATCH /admin/clie
 |---- | -----|
 | OPAQUE | &quot;opaque&quot; |
 | JWT | &quot;jwt&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -51,6 +53,7 @@ Fields of POST /admin/clients (name is required there) and PUT|PATCH /admin/clie
 | CLIENT_SECRET_POST | &quot;client_secret_post&quot; |
 | PRIVATE_KEY_JWT | &quot;private_key_jwt&quot; |
 | NONE | &quot;none&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -61,6 +64,7 @@ Fields of POST /admin/clients (name is required there) and PUT|PATCH /admin/clie
 | DISABLED | &quot;disabled&quot; |
 | FAPI2_BASELINE | &quot;fapi2_baseline&quot; |
 | FAPI2_ADVANCED | &quot;fapi2_advanced&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

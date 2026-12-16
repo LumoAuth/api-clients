@@ -12,9 +12,9 @@ import AnyCodable
 
 public struct SsfStreamList: Codable, JSONEncodable, Hashable {
 
-    public var streams: [SsfStream]?
+    public var streams: [SsfStream]
 
-    public init(streams: [SsfStream]? = nil) {
+    public init(streams: [SsfStream]) {
         self.streams = streams
     }
 
@@ -26,7 +26,7 @@ public struct SsfStreamList: Codable, JSONEncodable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(streams, forKey: .streams)
+        try container.encode(streams, forKey: .streams)
     }
 }
 

@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictStr, field_validator
+from typing import Optional
 from typing_extensions import Annotated
 from lumoauth_api_client.models.admin_permissions_create_request import AdminPermissionsCreateRequest
 from lumoauth_api_client.models.admin_permissions_create_response import AdminPermissionsCreateResponse
@@ -887,6 +888,12 @@ class AdminPermissionsApi:
     def admin_permissions_list(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Permissions per page (1 to 100).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Permissions whose name or slug contains this text (case-sensitive).")] = None,
+        resource: Annotated[Optional[StrictStr], Field(description="Only permissions on this resource.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sort field.")] = None,
+        sort_dir: Annotated[Optional[StrictStr], Field(description="Sort direction.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -905,6 +912,18 @@ class AdminPermissionsApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Permissions per page (1 to 100).
+        :type limit: int
+        :param search: Permissions whose name or slug contains this text (case-sensitive).
+        :type search: str
+        :param resource: Only permissions on this resource.
+        :type resource: str
+        :param sort_by: Sort field.
+        :type sort_by: str
+        :param sort_dir: Sort direction.
+        :type sort_dir: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -929,6 +948,12 @@ class AdminPermissionsApi:
 
         _param = self._admin_permissions_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            search=search,
+            resource=resource,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -953,6 +978,12 @@ class AdminPermissionsApi:
     def admin_permissions_list_with_http_info(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Permissions per page (1 to 100).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Permissions whose name or slug contains this text (case-sensitive).")] = None,
+        resource: Annotated[Optional[StrictStr], Field(description="Only permissions on this resource.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sort field.")] = None,
+        sort_dir: Annotated[Optional[StrictStr], Field(description="Sort direction.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -971,6 +1002,18 @@ class AdminPermissionsApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Permissions per page (1 to 100).
+        :type limit: int
+        :param search: Permissions whose name or slug contains this text (case-sensitive).
+        :type search: str
+        :param resource: Only permissions on this resource.
+        :type resource: str
+        :param sort_by: Sort field.
+        :type sort_by: str
+        :param sort_dir: Sort direction.
+        :type sort_dir: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -995,6 +1038,12 @@ class AdminPermissionsApi:
 
         _param = self._admin_permissions_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            search=search,
+            resource=resource,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1019,6 +1068,12 @@ class AdminPermissionsApi:
     def admin_permissions_list_without_preload_content(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Permissions per page (1 to 100).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Permissions whose name or slug contains this text (case-sensitive).")] = None,
+        resource: Annotated[Optional[StrictStr], Field(description="Only permissions on this resource.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sort field.")] = None,
+        sort_dir: Annotated[Optional[StrictStr], Field(description="Sort direction.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1037,6 +1092,18 @@ class AdminPermissionsApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Permissions per page (1 to 100).
+        :type limit: int
+        :param search: Permissions whose name or slug contains this text (case-sensitive).
+        :type search: str
+        :param resource: Only permissions on this resource.
+        :type resource: str
+        :param sort_by: Sort field.
+        :type sort_by: str
+        :param sort_dir: Sort direction.
+        :type sort_dir: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1061,6 +1128,12 @@ class AdminPermissionsApi:
 
         _param = self._admin_permissions_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            search=search,
+            resource=resource,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1080,6 +1153,12 @@ class AdminPermissionsApi:
     def _admin_permissions_list_serialize(
         self,
         org_id,
+        page,
+        limit,
+        search,
+        resource,
+        sort_by,
+        sort_dir,
         _request_auth,
         _content_type,
         _headers,
@@ -1104,6 +1183,30 @@ class AdminPermissionsApi:
         if org_id is not None:
             _path_params['orgId'] = org_id
         # process the query parameters
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if search is not None:
+            
+            _query_params.append(('search', search))
+            
+        if resource is not None:
+            
+            _query_params.append(('resource', resource))
+            
+        if sort_by is not None:
+            
+            _query_params.append(('sortBy', sort_by))
+            
+        if sort_dir is not None:
+            
+            _query_params.append(('sortDir', sort_dir))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

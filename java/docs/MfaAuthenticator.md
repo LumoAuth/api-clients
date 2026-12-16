@@ -35,6 +35,7 @@ One enrolled authenticator. `id` is a stable reference such as `totp:12` or `pas
 | VOICE_OTP | &quot;voice_otp&quot; |
 | EMAIL_OTP | &quot;email_otp&quot; |
 | RECOVERY_CODE | &quot;recovery_code&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -46,6 +47,7 @@ One enrolled authenticator. `id` is a stable reference such as `totp:12` or `pas
 | ACTIVE | &quot;active&quot; |
 | SUSPENDED | &quot;suspended&quot; |
 | REVOKED | &quot;revoked&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -58,6 +60,7 @@ One enrolled authenticator. `id` is a stable reference such as `totp:12` or `pas
 | STANDARD | &quot;Standard&quot; |
 | BASIC | &quot;Basic&quot; |
 | RECOVERY | &quot;Recovery&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

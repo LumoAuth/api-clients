@@ -402,6 +402,10 @@ module LumoAuthApiClient
     # @param org_id [String] 
     # @param organization_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Members per page (1 to 100). (default to 25)
+    # @option opts [String] :search Members whose email address or name contains this text.
+    # @option opts [String] :status Only members with this status.
     # @return [AdminOrgMembersListResponse]
     def admin_org_members_list(org_id, organization_id, opts = {})
       data, _status_code, _headers = admin_org_members_list_with_http_info(org_id, organization_id, opts)
@@ -412,6 +416,10 @@ module LumoAuthApiClient
     # @param org_id [String] 
     # @param organization_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Members per page (1 to 100). (default to 25)
+    # @option opts [String] :search Members whose email address or name contains this text.
+    # @option opts [String] :status Only members with this status.
     # @return [Array<(AdminOrgMembersListResponse, Integer, Hash)>] AdminOrgMembersListResponse data, response status code and response headers
     def admin_org_members_list_with_http_info(org_id, organization_id, opts = {})
       if @api_client.config.debugging
@@ -425,11 +433,31 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && organization_id.nil?
         fail ArgumentError, "Missing the required parameter 'organization_id' when calling AdminOrganizationsApi.admin_org_members_list"
       end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminOrganizationsApi.admin_org_members_list, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminOrganizationsApi.admin_org_members_list, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminOrganizationsApi.admin_org_members_list, must be greater than or equal to 1.'
+      end
+
+      allowable_values = ["active", "suspended"]
+      if @api_client.config.client_side_validation && opts[:'status'] && !allowable_values.include?(opts[:'status'])
+        fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
+      end
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
+      query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -970,6 +998,10 @@ module LumoAuthApiClient
     # List organizations
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Organizations per page (1 to 100). (default to 25)
+    # @option opts [String] :search Organizations whose name or slug contains this text.
+    # @option opts [Boolean] :is_active Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations.
     # @return [AdminOrganizationsListResponse]
     def admin_organizations_list(org_id, opts = {})
       data, _status_code, _headers = admin_organizations_list_with_http_info(org_id, opts)
@@ -979,6 +1011,10 @@ module LumoAuthApiClient
     # List organizations
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit Organizations per page (1 to 100). (default to 25)
+    # @option opts [String] :search Organizations whose name or slug contains this text.
+    # @option opts [Boolean] :is_active Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations.
     # @return [Array<(AdminOrganizationsListResponse, Integer, Hash)>] AdminOrganizationsListResponse data, response status code and response headers
     def admin_organizations_list_with_http_info(org_id, opts = {})
       if @api_client.config.debugging
@@ -988,11 +1024,27 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && org_id.nil?
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminOrganizationsApi.admin_organizations_list"
       end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminOrganizationsApi.admin_organizations_list, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminOrganizationsApi.admin_organizations_list, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminOrganizationsApi.admin_organizations_list, must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/organizations'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
+      query_params[:'isActive'] = opts[:'is_active'] if !opts[:'is_active'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

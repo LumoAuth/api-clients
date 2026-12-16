@@ -36,6 +36,8 @@ import type { CreateAuthorizationDetailsTypeResponse } from '../models';
 // @ts-ignore
 import type { CreateClientResponse } from '../models';
 // @ts-ignore
+import type { EnableClientResponse } from '../models';
+// @ts-ignore
 import type { GetAuthorizationDetailsTypeResponse } from '../models';
 // @ts-ignore
 import type { GetClientResponse } from '../models';
@@ -615,10 +617,14 @@ export const AdminOAuthClientsApiAxiosParamCreator = function (configuration?: C
          * 
          * @summary List OAuth clients
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Clients per page (1 to 100).
+         * @param {string} [search] Clients whose name or client ID contains this text (case-sensitive).
+         * @param {boolean} [isPublic] Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        listClients: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        listClients: async (orgId: string, page?: number, limit?: number, search?: string, isPublic?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('listClients', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/clients`
@@ -640,6 +646,22 @@ export const AdminOAuthClientsApiAxiosParamCreator = function (configuration?: C
             // authentication BearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
+            if (isPublic !== undefined) {
+                localVarQueryParameter['isPublic'] = isPublic;
+            }
 
 
     
@@ -1101,7 +1123,7 @@ export const AdminOAuthClientsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async disableClient(orgId: string, clientId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateClientResponse>> {
+        async disableClient(orgId: string, clientId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EnableClientResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.disableClient(orgId, clientId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminOAuthClientsApi.disableClient']?.[localVarOperationServerIndex]?.url;
@@ -1115,7 +1137,7 @@ export const AdminOAuthClientsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async enableClient(orgId: string, clientId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateClientResponse>> {
+        async enableClient(orgId: string, clientId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EnableClientResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.enableClient(orgId, clientId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminOAuthClientsApi.enableClient']?.[localVarOperationServerIndex]?.url;
@@ -1180,11 +1202,15 @@ export const AdminOAuthClientsApiFp = function(configuration?: Configuration) {
          * 
          * @summary List OAuth clients
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Clients per page (1 to 100).
+         * @param {string} [search] Clients whose name or client ID contains this text (case-sensitive).
+         * @param {boolean} [isPublic] Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async listClients(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListClientsResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.listClients(orgId, options);
+        async listClients(orgId: string, page?: number, limit?: number, search?: string, isPublic?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ListClientsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listClients(orgId, page, limit, search, isPublic, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminOAuthClientsApi.listClients']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1370,7 +1396,7 @@ export const AdminOAuthClientsApiFactory = function (configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        disableClient(requestParameters: AdminOAuthClientsApiDisableClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<UpdateClientResponse> {
+        disableClient(requestParameters: AdminOAuthClientsApiDisableClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<EnableClientResponse> {
             return localVarFp.disableClient(requestParameters.orgId, requestParameters.clientId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1380,7 +1406,7 @@ export const AdminOAuthClientsApiFactory = function (configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        enableClient(requestParameters: AdminOAuthClientsApiEnableClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<UpdateClientResponse> {
+        enableClient(requestParameters: AdminOAuthClientsApiEnableClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<EnableClientResponse> {
             return localVarFp.enableClient(requestParameters.orgId, requestParameters.clientId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1431,7 +1457,7 @@ export const AdminOAuthClientsApiFactory = function (configuration?: Configurati
          * @throws {RequiredError}
          */
         listClients(requestParameters: AdminOAuthClientsApiListClientsRequest, options?: RawAxiosRequestConfig): AxiosPromise<ListClientsResponse> {
-            return localVarFp.listClients(requestParameters.orgId, options).then((request) => request(axios, basePath));
+            return localVarFp.listClients(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.search, requestParameters.isPublic, options).then((request) => request(axios, basePath));
         },
         /**
          * Needs `branding.edit` and `clients.edit`, as the Branding tab of the application in the portal does.
@@ -1580,7 +1606,7 @@ export interface AdminOAuthClientsApiInterface {
      * @throws {RequiredError}
      * @memberof AdminOAuthClientsApiInterface
      */
-    disableClient(requestParameters: AdminOAuthClientsApiDisableClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<UpdateClientResponse>;
+    disableClient(requestParameters: AdminOAuthClientsApiDisableClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<EnableClientResponse>;
 
     /**
      * A client that can administer the organization (it carries `admin` or an `admin:` scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (`settings.manage` and `users.delete`); a client with `authz:check` only by a caller with `policies.view`. Otherwise 403.
@@ -1590,7 +1616,7 @@ export interface AdminOAuthClientsApiInterface {
      * @throws {RequiredError}
      * @memberof AdminOAuthClientsApiInterface
      */
-    enableClient(requestParameters: AdminOAuthClientsApiEnableClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<UpdateClientResponse>;
+    enableClient(requestParameters: AdminOAuthClientsApiEnableClientRequest, options?: RawAxiosRequestConfig): AxiosPromise<EnableClientResponse>;
 
     /**
      * 
@@ -1971,6 +1997,34 @@ export interface AdminOAuthClientsApiListClientsRequest {
      * @memberof AdminOAuthClientsApiListClients
      */
     readonly orgId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminOAuthClientsApiListClients
+     */
+    readonly page?: number
+
+    /**
+     * Clients per page (1 to 100).
+     * @type {number}
+     * @memberof AdminOAuthClientsApiListClients
+     */
+    readonly limit?: number
+
+    /**
+     * Clients whose name or client ID contains this text (case-sensitive).
+     * @type {string}
+     * @memberof AdminOAuthClientsApiListClients
+     */
+    readonly search?: string
+
+    /**
+     * Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients.
+     * @type {boolean}
+     * @memberof AdminOAuthClientsApiListClients
+     */
+    readonly isPublic?: boolean
 }
 
 /**
@@ -2322,7 +2376,7 @@ export class AdminOAuthClientsApi extends BaseAPI implements AdminOAuthClientsAp
      * @memberof AdminOAuthClientsApi
      */
     public listClients(requestParameters: AdminOAuthClientsApiListClientsRequest, options?: RawAxiosRequestConfig) {
-        return AdminOAuthClientsApiFp(this.configuration).listClients(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+        return AdminOAuthClientsApiFp(this.configuration).listClients(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.search, requestParameters.isPublic, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

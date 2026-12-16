@@ -95,7 +95,7 @@ export const AdminAuditLogsApiAxiosParamCreator = function (configuration?: Conf
          * @param {AdminAuditLogsExportSeverity} [severity] 
          * @param {AdminAuditLogsExportStatus} [status] Result of the event.
          * @param {string} [ipAddress] 
-         * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+         * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
          * @param {string} [traceId] Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
          * @param {string} [from] Entries at or after this time (ISO 8601). Also accepted as startDate.
          * @param {string} [to] Entries at or before this time (ISO 8601). Also accepted as endDate.
@@ -251,7 +251,7 @@ export const AdminAuditLogsApiAxiosParamCreator = function (configuration?: Conf
          * @param {AdminAuditLogsListSeverity} [severity] 
          * @param {AdminAuditLogsListStatus} [status] Result of the event.
          * @param {string} [ipAddress] 
-         * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+         * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
          * @param {string} [traceId] Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
          * @param {string} [from] Entries at or after this time (ISO 8601). Also accepted as startDate.
          * @param {string} [to] Entries at or before this time (ISO 8601). Also accepted as endDate.
@@ -564,7 +564,7 @@ export const AdminAuditLogsApiFp = function(configuration?: Configuration) {
          * @param {AdminAuditLogsExportSeverity} [severity] 
          * @param {AdminAuditLogsExportStatus} [status] Result of the event.
          * @param {string} [ipAddress] 
-         * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+         * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
          * @param {string} [traceId] Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
          * @param {string} [from] Entries at or after this time (ISO 8601). Also accepted as startDate.
          * @param {string} [to] Entries at or before this time (ISO 8601). Also accepted as endDate.
@@ -605,7 +605,7 @@ export const AdminAuditLogsApiFp = function(configuration?: Configuration) {
          * @param {AdminAuditLogsListSeverity} [severity] 
          * @param {AdminAuditLogsListStatus} [status] Result of the event.
          * @param {string} [ipAddress] 
-         * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+         * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
          * @param {string} [traceId] Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
          * @param {string} [from] Entries at or after this time (ISO 8601). Also accepted as startDate.
          * @param {string} [to] Entries at or before this time (ISO 8601). Also accepted as endDate.
@@ -944,7 +944,7 @@ export interface AdminAuditLogsApiAdminAuditLogsExportRequest {
     readonly ipAddress?: string
 
     /**
-     * Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+     * Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
      * @type {string}
      * @memberof AdminAuditLogsApiAdminAuditLogsExport
      */
@@ -1077,7 +1077,7 @@ export interface AdminAuditLogsApiAdminAuditLogsListRequest {
     readonly ipAddress?: string
 
     /**
-     * Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+     * Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
      * @type {string}
      * @memberof AdminAuditLogsApiAdminAuditLogsList
      */

@@ -51,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * The client LumoAuth derives from the document after organization policy.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class CimdCheckResultEffective {
   public static final String SERIALIZED_NAME_CLIENT_NAME = "client_name";
   @SerializedName(SERIALIZED_NAME_CLIENT_NAME)
@@ -65,7 +65,9 @@ public class CimdCheckResultEffective {
   public enum ApplicationTypeEnum {
     WEB("web"),
     
-    NATIVE("native");
+    NATIVE("native"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -88,7 +90,7 @@ public class CimdCheckResultEffective {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<ApplicationTypeEnum> {
@@ -122,7 +124,9 @@ public class CimdCheckResultEffective {
   public enum TokenEndpointAuthMethodEnum {
     NONE("none"),
     
-    PRIVATE_KEY_JWT("private_key_jwt");
+    PRIVATE_KEY_JWT("private_key_jwt"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -145,7 +149,7 @@ public class CimdCheckResultEffective {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<TokenEndpointAuthMethodEnum> {
@@ -611,12 +615,7 @@ public class CimdCheckResultEffective {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!CimdCheckResultEffective.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `CimdCheckResultEffective` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
+      // Fields that this version does not know are ignored: a newer server can send them.
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("client_name") != null && !jsonObj.get("client_name").isJsonNull()) && !jsonObj.get("client_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `client_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("client_name").toString()));

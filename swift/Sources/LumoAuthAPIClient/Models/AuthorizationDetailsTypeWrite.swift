@@ -13,12 +13,13 @@ import AnyCodable
 /** Fields of POST /admin/authorization-details-types (type and name are required there) and PATCH /admin/authorization-details-types/{typeId} (only the fields that are sent change; type cannot change). */
 public struct AuthorizationDetailsTypeWrite: Codable, JSONEncodable, Hashable {
 
-    public enum AllowedFields: String, Codable, CaseIterable {
+    public enum AllowedFields: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case actions = "actions"
         case locations = "locations"
         case datatypes = "datatypes"
         case identifier = "identifier"
         case privileges = "privileges"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let nameRule = StringRule(minLength: nil, maxLength: 100, pattern: nil)
     public static let descriptionRule = StringRule(minLength: nil, maxLength: 500, pattern: nil)

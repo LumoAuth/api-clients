@@ -3,7 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**streamId** | **String** |  | [optional] 
+**streamId** | **String** |  | 
 **iss** | **String** |  | [optional] 
 **aud** | **String** |  | [optional] 
 **delivery** | [**SsfStreamDelivery**](SsfStreamDelivery.md) |  | [optional] 
@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **eventsDelivered** | **[String]** |  | [optional] 
 **status** | **String** |  | [optional] 
 **createdAt** | **Date** |  | [optional] 
-**streams** | [SsfStream] |  | [optional] 
+**streams** | [SsfStream] |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

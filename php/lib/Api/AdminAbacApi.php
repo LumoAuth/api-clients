@@ -1064,15 +1064,19 @@ class AdminAbacApi
      * List attribute definitions
      *
      * @param  string $orgId orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Attribute definitions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $type Only attributes of this type. (optional)
+     * @param  string|null $search Attributes whose name, slug or description contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abacAttributesList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AbacAttributesListResponse
      */
-    public function abacAttributesList($orgId, string $contentType = self::contentTypes['abacAttributesList'][0])
+    public function abacAttributesList($orgId, $page = 1, $limit = 25, $type = null, $search = null, string $contentType = self::contentTypes['abacAttributesList'][0])
     {
-        list($response) = $this->abacAttributesListWithHttpInfo($orgId, $contentType);
+        list($response) = $this->abacAttributesListWithHttpInfo($orgId, $page, $limit, $type, $search, $contentType);
         return $response;
     }
 
@@ -1082,15 +1086,19 @@ class AdminAbacApi
      * List attribute definitions
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Attribute definitions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $type Only attributes of this type. (optional)
+     * @param  string|null $search Attributes whose name, slug or description contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abacAttributesList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AbacAttributesListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function abacAttributesListWithHttpInfo($orgId, string $contentType = self::contentTypes['abacAttributesList'][0])
+    public function abacAttributesListWithHttpInfo($orgId, $page = 1, $limit = 25, $type = null, $search = null, string $contentType = self::contentTypes['abacAttributesList'][0])
     {
-        $request = $this->abacAttributesListRequest($orgId, $contentType);
+        $request = $this->abacAttributesListRequest($orgId, $page, $limit, $type, $search, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1167,14 +1175,18 @@ class AdminAbacApi
      * List attribute definitions
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Attribute definitions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $type Only attributes of this type. (optional)
+     * @param  string|null $search Attributes whose name, slug or description contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abacAttributesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function abacAttributesListAsync($orgId, string $contentType = self::contentTypes['abacAttributesList'][0])
+    public function abacAttributesListAsync($orgId, $page = 1, $limit = 25, $type = null, $search = null, string $contentType = self::contentTypes['abacAttributesList'][0])
     {
-        return $this->abacAttributesListAsyncWithHttpInfo($orgId, $contentType)
+        return $this->abacAttributesListAsyncWithHttpInfo($orgId, $page, $limit, $type, $search, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1188,15 +1200,19 @@ class AdminAbacApi
      * List attribute definitions
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Attribute definitions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $type Only attributes of this type. (optional)
+     * @param  string|null $search Attributes whose name, slug or description contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abacAttributesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function abacAttributesListAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['abacAttributesList'][0])
+    public function abacAttributesListAsyncWithHttpInfo($orgId, $page = 1, $limit = 25, $type = null, $search = null, string $contentType = self::contentTypes['abacAttributesList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AbacAttributesListResponse';
-        $request = $this->abacAttributesListRequest($orgId, $contentType);
+        $request = $this->abacAttributesListRequest($orgId, $page, $limit, $type, $search, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1238,12 +1254,16 @@ class AdminAbacApi
      * Create request for operation 'abacAttributesList'
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Attribute definitions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $type Only attributes of this type. (optional)
+     * @param  string|null $search Attributes whose name, slug or description contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abacAttributesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function abacAttributesListRequest($orgId, string $contentType = self::contentTypes['abacAttributesList'][0])
+    public function abacAttributesListRequest($orgId, $page = 1, $limit = 25, $type = null, $search = null, string $contentType = self::contentTypes['abacAttributesList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -1253,6 +1273,19 @@ class AdminAbacApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminAbacApi.abacAttributesList, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminAbacApi.abacAttributesList, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminAbacApi.abacAttributesList, must be bigger than or equal to 1.');
+        }
+        
+
+
 
         $resourcePath = '/orgs/{orgId}/api/v1/abac/attributes';
         $formParams = [];
@@ -1261,6 +1294,42 @@ class AdminAbacApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $type,
+            'type', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params
@@ -2238,15 +2307,20 @@ class AdminAbacApi
      *
      * @param  string $orgId orgId (required)
      * @param  string|null $action Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Policies per page (1 to 100). (optional, default to 25)
+     * @param  string|null $resourceType Only policies for this resource type. (optional)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)
+     * @param  string|null $search Policies whose name, slug or description contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abacPoliciesList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AbacPoliciesListResponse
      */
-    public function abacPoliciesList($orgId, $action = null, string $contentType = self::contentTypes['abacPoliciesList'][0])
+    public function abacPoliciesList($orgId, $action = null, $page = 1, $limit = 25, $resourceType = null, $isActive = null, $search = null, string $contentType = self::contentTypes['abacPoliciesList'][0])
     {
-        list($response) = $this->abacPoliciesListWithHttpInfo($orgId, $action, $contentType);
+        list($response) = $this->abacPoliciesListWithHttpInfo($orgId, $action, $page, $limit, $resourceType, $isActive, $search, $contentType);
         return $response;
     }
 
@@ -2257,15 +2331,20 @@ class AdminAbacApi
      *
      * @param  string $orgId (required)
      * @param  string|null $action Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Policies per page (1 to 100). (optional, default to 25)
+     * @param  string|null $resourceType Only policies for this resource type. (optional)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)
+     * @param  string|null $search Policies whose name, slug or description contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abacPoliciesList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AbacPoliciesListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function abacPoliciesListWithHttpInfo($orgId, $action = null, string $contentType = self::contentTypes['abacPoliciesList'][0])
+    public function abacPoliciesListWithHttpInfo($orgId, $action = null, $page = 1, $limit = 25, $resourceType = null, $isActive = null, $search = null, string $contentType = self::contentTypes['abacPoliciesList'][0])
     {
-        $request = $this->abacPoliciesListRequest($orgId, $action, $contentType);
+        $request = $this->abacPoliciesListRequest($orgId, $action, $page, $limit, $resourceType, $isActive, $search, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2343,14 +2422,19 @@ class AdminAbacApi
      *
      * @param  string $orgId (required)
      * @param  string|null $action Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Policies per page (1 to 100). (optional, default to 25)
+     * @param  string|null $resourceType Only policies for this resource type. (optional)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)
+     * @param  string|null $search Policies whose name, slug or description contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abacPoliciesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function abacPoliciesListAsync($orgId, $action = null, string $contentType = self::contentTypes['abacPoliciesList'][0])
+    public function abacPoliciesListAsync($orgId, $action = null, $page = 1, $limit = 25, $resourceType = null, $isActive = null, $search = null, string $contentType = self::contentTypes['abacPoliciesList'][0])
     {
-        return $this->abacPoliciesListAsyncWithHttpInfo($orgId, $action, $contentType)
+        return $this->abacPoliciesListAsyncWithHttpInfo($orgId, $action, $page, $limit, $resourceType, $isActive, $search, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2365,15 +2449,20 @@ class AdminAbacApi
      *
      * @param  string $orgId (required)
      * @param  string|null $action Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Policies per page (1 to 100). (optional, default to 25)
+     * @param  string|null $resourceType Only policies for this resource type. (optional)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)
+     * @param  string|null $search Policies whose name, slug or description contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abacPoliciesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function abacPoliciesListAsyncWithHttpInfo($orgId, $action = null, string $contentType = self::contentTypes['abacPoliciesList'][0])
+    public function abacPoliciesListAsyncWithHttpInfo($orgId, $action = null, $page = 1, $limit = 25, $resourceType = null, $isActive = null, $search = null, string $contentType = self::contentTypes['abacPoliciesList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AbacPoliciesListResponse';
-        $request = $this->abacPoliciesListRequest($orgId, $action, $contentType);
+        $request = $this->abacPoliciesListRequest($orgId, $action, $page, $limit, $resourceType, $isActive, $search, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2416,12 +2505,17 @@ class AdminAbacApi
      *
      * @param  string $orgId (required)
      * @param  string|null $action Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Policies per page (1 to 100). (optional, default to 25)
+     * @param  string|null $resourceType Only policies for this resource type. (optional)
+     * @param  bool|null $isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)
+     * @param  string|null $search Policies whose name, slug or description contains this text (case-sensitive). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['abacPoliciesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function abacPoliciesListRequest($orgId, $action = null, string $contentType = self::contentTypes['abacPoliciesList'][0])
+    public function abacPoliciesListRequest($orgId, $action = null, $page = 1, $limit = 25, $resourceType = null, $isActive = null, $search = null, string $contentType = self::contentTypes['abacPoliciesList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -2430,6 +2524,20 @@ class AdminAbacApi
                 'Missing the required parameter $orgId when calling abacPoliciesList'
             );
         }
+
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminAbacApi.abacPoliciesList, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminAbacApi.abacPoliciesList, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminAbacApi.abacPoliciesList, must be bigger than or equal to 1.');
+        }
+        
+
 
 
 
@@ -2444,6 +2552,51 @@ class AdminAbacApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $action,
             'action', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $resourceType,
+            'resourceType', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $isActive,
+            'isActive', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
             'string', // openApiType
             'form', // style
             true, // explode

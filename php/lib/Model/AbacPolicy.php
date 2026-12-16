@@ -604,16 +604,7 @@ class AbacPolicy implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($effect)) {
             throw new \InvalidArgumentException('non-nullable effect cannot be null');
         }
-        $allowedValues = $this->getEffectAllowableValues();
-        if (!in_array($effect, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'effect', must be one of '%s'",
-                    $effect,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['effect'] = $effect;
 
         return $this;

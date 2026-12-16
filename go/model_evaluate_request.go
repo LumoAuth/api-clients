@@ -203,7 +203,6 @@ func (o *EvaluateRequest) UnmarshalJSON(data []byte) (err error) {
 	varEvaluateRequest := _EvaluateRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varEvaluateRequest)
 
 	if err != nil {

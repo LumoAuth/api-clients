@@ -14,6 +14,8 @@ package lumoauthclient
 import (
 	"encoding/json"
 	"time"
+	"bytes"
+	"fmt"
 )
 
 // checks if the SsfStream type satisfies the MappedNullable interface at compile time
@@ -21,7 +23,7 @@ var _ MappedNullable = &SsfStream{}
 
 // SsfStream struct for SsfStream
 type SsfStream struct {
-	StreamId *string `json:"stream_id,omitempty"`
+	StreamId string `json:"stream_id"`
 	Iss *string `json:"iss,omitempty"`
 	Aud *string `json:"aud,omitempty"`
 	Delivery *SsfStreamDelivery `json:"delivery,omitempty"`
@@ -32,12 +34,15 @@ type SsfStream struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 }
 
+type _SsfStream SsfStream
+
 // NewSsfStream instantiates a new SsfStream object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSsfStream() *SsfStream {
+func NewSsfStream(streamId string) *SsfStream {
 	this := SsfStream{}
+	this.StreamId = streamId
 	return &this
 }
 
@@ -49,36 +54,28 @@ func NewSsfStreamWithDefaults() *SsfStream {
 	return &this
 }
 
-// GetStreamId returns the StreamId field value if set, zero value otherwise.
+// GetStreamId returns the StreamId field value
 func (o *SsfStream) GetStreamId() string {
-	if o == nil || IsNil(o.StreamId) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.StreamId
+
+	return o.StreamId
 }
 
-// GetStreamIdOk returns a tuple with the StreamId field value if set, nil otherwise
+// GetStreamIdOk returns a tuple with the StreamId field value
 // and a boolean to check if the value has been set.
 func (o *SsfStream) GetStreamIdOk() (*string, bool) {
-	if o == nil || IsNil(o.StreamId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.StreamId, true
+	return &o.StreamId, true
 }
 
-// HasStreamId returns a boolean if a field has been set.
-func (o *SsfStream) HasStreamId() bool {
-	if o != nil && !IsNil(o.StreamId) {
-		return true
-	}
-
-	return false
-}
-
-// SetStreamId gets a reference to the given string and assigns it to the StreamId field.
+// SetStreamId sets field value
 func (o *SsfStream) SetStreamId(v string) {
-	o.StreamId = &v
+	o.StreamId = v
 }
 
 // GetIss returns the Iss field value if set, zero value otherwise.
@@ -347,9 +344,7 @@ func (o SsfStream) MarshalJSON() ([]byte, error) {
 
 func (o SsfStream) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.StreamId) {
-		toSerialize["stream_id"] = o.StreamId
-	}
+	toSerialize["stream_id"] = o.StreamId
 	if !IsNil(o.Iss) {
 		toSerialize["iss"] = o.Iss
 	}
@@ -375,6 +370,42 @@ func (o SsfStream) ToMap() (map[string]interface{}, error) {
 		toSerialize["created_at"] = o.CreatedAt
 	}
 	return toSerialize, nil
+}
+
+func (o *SsfStream) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"stream_id",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varSsfStream := _SsfStream{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	err = decoder.Decode(&varSsfStream)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SsfStream(varSsfStream)
+
+	return err
 }
 
 type NullableSsfStream struct {

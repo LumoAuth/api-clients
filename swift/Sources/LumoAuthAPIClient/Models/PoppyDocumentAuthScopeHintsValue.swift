@@ -12,10 +12,11 @@ import AnyCodable
 
 public struct PoppyDocumentAuthScopeHintsValue: Codable, JSONEncodable, Hashable {
 
-    public enum Changes: String, Codable, CaseIterable {
+    public enum Changes: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case _none = "none"
         case reversible = "reversible"
         case irreversible = "irreversible"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var changes: Changes
     public var personalData: Bool

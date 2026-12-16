@@ -31,6 +31,9 @@ impl Default for EnrollAuthenticator201Response {
 pub enum Id {
     #[serde(rename = "passkey:pending")]
     PasskeyColonPending,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Id {
@@ -43,6 +46,9 @@ impl Default for Id {
 pub enum State {
     #[serde(rename = "pending")]
     Pending,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for State {

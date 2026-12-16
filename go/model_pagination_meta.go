@@ -248,7 +248,6 @@ func (o *PaginationMeta) UnmarshalJSON(data []byte) (err error) {
 	varPaginationMeta := _PaginationMeta{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPaginationMeta)
 
 	if err != nil {

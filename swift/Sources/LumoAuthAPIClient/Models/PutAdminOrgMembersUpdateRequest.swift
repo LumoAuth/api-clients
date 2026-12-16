@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct PutAdminOrgMembersUpdateRequest: Codable, JSONEncodable, Hashable {
 
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case active = "active"
         case suspended = "suspended"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     /** A role of the customer organization. */
     public var roleId: Int?

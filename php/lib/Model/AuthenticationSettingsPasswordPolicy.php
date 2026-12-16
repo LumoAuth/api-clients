@@ -409,16 +409,7 @@ class AuthenticationSettingsPasswordPolicy implements ModelInterface, ArrayAcces
         if (is_null($template)) {
             throw new \InvalidArgumentException('non-nullable template cannot be null');
         }
-        $allowedValues = $this->getTemplateAllowableValues();
-        if (!in_array($template, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'template', must be one of '%s'",
-                    $template,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['template'] = $template;
 
         return $this;

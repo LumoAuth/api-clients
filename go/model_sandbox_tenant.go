@@ -303,7 +303,6 @@ func (o *SandboxTenant) UnmarshalJSON(data []byte) (err error) {
 	varSandboxTenant := _SandboxTenant{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varSandboxTenant)
 
 	if err != nil {

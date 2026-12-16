@@ -164,17 +164,23 @@ export interface AuthenticationSettings {
      */
     'cimd_localhost_redirect_policy'?: AuthenticationSettingsCimdLocalhostRedirectPolicy;
     /**
-     * 
+     * Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains).
      * @type {boolean}
      * @memberof AuthenticationSettings
      */
     'xaa_idp_enabled'?: boolean;
     /**
-     * 
+     * Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains).
      * @type {boolean}
      * @memberof AuthenticationSettings
      */
     'xaa_resource_enabled'?: boolean;
+    /**
+     * Refuse an identity assertion that has no scope claim.
+     * @type {boolean}
+     * @memberof AuthenticationSettings
+     */
+    'xaa_resource_require_scope'?: boolean;
     /**
      * 
      * @type {AuthenticationSettingsProgressiveProfiling}

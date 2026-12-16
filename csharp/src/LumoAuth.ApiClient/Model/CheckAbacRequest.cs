@@ -44,8 +44,9 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="resourceType">resourceType (required).</param>
         /// <param name="action">action (required).</param>
         /// <param name="resourceId">resourceId.</param>
+        /// <param name="userId">Ask about this user instead of the caller. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key..</param>
         /// <param name="varEnvironment">Values of defined environment attributes..</param>
-        public CheckAbacRequest(string resourceType = default, string action = default, string resourceId = default, Dictionary<string, Object> varEnvironment = default)
+        public CheckAbacRequest(string resourceType = default, string action = default, string resourceId = default, Guid userId = default, Dictionary<string, Object> varEnvironment = default)
         {
             // to ensure "resourceType" is required (not null)
             if (resourceType == null)
@@ -60,6 +61,7 @@ namespace LumoAuth.ApiClient.Model
             }
             this.Action = action;
             this.ResourceId = resourceId;
+            this.UserId = userId;
             this.VarEnvironment = varEnvironment;
         }
 
@@ -82,6 +84,13 @@ namespace LumoAuth.ApiClient.Model
         public string ResourceId { get; set; }
 
         /// <summary>
+        /// Ask about this user instead of the caller. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key.
+        /// </summary>
+        /// <value>Ask about this user instead of the caller. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key.</value>
+        [DataMember(Name = "userId", EmitDefaultValue = false)]
+        public Guid UserId { get; set; }
+
+        /// <summary>
         /// Values of defined environment attributes.
         /// </summary>
         /// <value>Values of defined environment attributes.</value>
@@ -99,6 +108,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  ResourceType: ").Append(ResourceType).Append("\n");
             sb.Append("  Action: ").Append(Action).Append("\n");
             sb.Append("  ResourceId: ").Append(ResourceId).Append("\n");
+            sb.Append("  UserId: ").Append(UserId).Append("\n");
             sb.Append("  VarEnvironment: ").Append(VarEnvironment).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

@@ -109,7 +109,6 @@ func (o *PutAdminAuditLogsRetentionUpdateRequest) UnmarshalJSON(data []byte) (er
 	varPutAdminAuditLogsRetentionUpdateRequest := _PutAdminAuditLogsRetentionUpdateRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPutAdminAuditLogsRetentionUpdateRequest)
 
 	if err != nil {

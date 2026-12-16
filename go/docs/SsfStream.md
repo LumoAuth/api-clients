@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**StreamId** | Pointer to **string** |  | [optional] 
+**StreamId** | **string** |  | 
 **Iss** | Pointer to **string** |  | [optional] 
 **Aud** | Pointer to **string** |  | [optional] 
 **Delivery** | Pointer to [**SsfStreamDelivery**](SsfStreamDelivery.md) |  | [optional] 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewSsfStream
 
-`func NewSsfStream() *SsfStream`
+`func NewSsfStream(streamId string, ) *SsfStream`
 
 NewSsfStream instantiates a new SsfStream object
 This constructor will assign default values to properties that have it defined,
@@ -52,11 +52,6 @@ and a boolean to check if the value has been set.
 
 SetStreamId sets StreamId field to given value.
 
-### HasStreamId
-
-`func (o *SsfStream) HasStreamId() bool`
-
-HasStreamId returns a boolean if a field has been set.
 
 ### GetIss
 

@@ -289,6 +289,7 @@ class TokenResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     public const ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_ACCESS_TOKEN = 'urn:ietf:params:oauth:token-type:access_token';
     public const ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_ID_JAG = 'urn:ietf:params:oauth:token-type:id-jag';
     public const ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_TXN_TOKEN = 'urn:ietf:params:oauth:token-type:txn_token';
+    public const ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_WAG = 'urn:ietf:params:oauth:token-type:wag';
 
     /**
      * Gets allowable values of the enum
@@ -315,6 +316,7 @@ class TokenResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             self::ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_ACCESS_TOKEN,
             self::ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_ID_JAG,
             self::ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_TXN_TOKEN,
+            self::ISSUED_TOKEN_TYPE_URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_WAG,
         ];
     }
 
@@ -454,7 +456,7 @@ class TokenResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets tokenType
      *
-     * @param string $tokenType DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).
+     * @param string $tokenType DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).
      *
      * @return self
      */
@@ -463,16 +465,7 @@ class TokenResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($tokenType)) {
             throw new \InvalidArgumentException('non-nullable tokenType cannot be null');
         }
-        $allowedValues = $this->getTokenTypeAllowableValues();
-        if (!in_array($tokenType, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'tokenType', must be one of '%s'",
-                    $tokenType,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['tokenType'] = $tokenType;
 
         return $this;
@@ -608,16 +601,7 @@ class TokenResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($issuedTokenType)) {
             throw new \InvalidArgumentException('non-nullable issuedTokenType cannot be null');
         }
-        $allowedValues = $this->getIssuedTokenTypeAllowableValues();
-        if (!in_array($issuedTokenType, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'issuedTokenType', must be one of '%s'",
-                    $issuedTokenType,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['issuedTokenType'] = $issuedTokenType;
 
         return $this;

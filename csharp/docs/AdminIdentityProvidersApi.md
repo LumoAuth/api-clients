@@ -733,7 +733,7 @@ catch (ApiException e)
 
 <a id="adminsocialproviderslist"></a>
 # **AdminSocialProvidersList**
-> AdminSocialProvidersListResponse AdminSocialProvidersList (string orgId)
+> AdminSocialProvidersListResponse AdminSocialProvidersList (string orgId, int? page = null, int? limit = null, bool? enabled = null, string? provider = null, string? sortBy = null, string? sortDir = null)
 
 List social login providers
 
@@ -766,11 +766,17 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdminIdentityProvidersApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
+            var page = 1;  // int? | Page number. (optional)  (default to 1)
+            var limit = 25;  // int? | Providers per page (1 to 100). (optional)  (default to 25)
+            var enabled = true;  // bool? | Only enabled (`true`) or disabled (`false`) providers. (optional) 
+            var provider = "provider_example";  // string? | Only the provider with this key, for example `google`. (optional) 
+            var sortBy = "provider";  // string? | Sort field. (optional) 
+            var sortDir = "ASC";  // string? | Sort direction. Used only together with sortBy. (optional)  (default to ASC)
 
             try
             {
                 // List social login providers
-                AdminSocialProvidersListResponse result = apiInstance.AdminSocialProvidersList(orgId);
+                AdminSocialProvidersListResponse result = apiInstance.AdminSocialProvidersList(orgId, page, limit, enabled, provider, sortBy, sortDir);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -791,7 +797,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List social login providers
-    ApiResponse<AdminSocialProvidersListResponse> response = apiInstance.AdminSocialProvidersListWithHttpInfo(orgId);
+    ApiResponse<AdminSocialProvidersListResponse> response = apiInstance.AdminSocialProvidersListWithHttpInfo(orgId, page, limit, enabled, provider, sortBy, sortDir);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -809,6 +815,12 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
+| **page** | **int?** | Page number. | [optional] [default to 1] |
+| **limit** | **int?** | Providers per page (1 to 100). | [optional] [default to 25] |
+| **enabled** | **bool?** | Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. | [optional]  |
+| **provider** | **string?** | Only the provider with this key, for example &#x60;google&#x60;. | [optional]  |
+| **sortBy** | **string?** | Sort field. | [optional]  |
+| **sortDir** | **string?** | Sort direction. Used only together with sortBy. | [optional] [default to ASC] |
 
 ### Return type
 

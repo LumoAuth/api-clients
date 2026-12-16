@@ -471,7 +471,7 @@ try {
 ## `adminSocialProvidersList()`
 
 ```php
-adminSocialProvidersList($orgId): \LumoAuth\ApiClient\Model\AdminSocialProvidersListResponse
+adminSocialProvidersList($orgId, $page, $limit, $enabled, $provider, $sortBy, $sortDir): \LumoAuth\ApiClient\Model\AdminSocialProvidersListResponse
 ```
 
 List social login providers
@@ -499,9 +499,15 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminIdentityProvidersApi(
     $config
 );
 $orgId = 'orgId_example'; // string
+$page = 1; // int | Page number.
+$limit = 25; // int | Providers per page (1 to 100).
+$enabled = True; // bool | Only enabled (`true`) or disabled (`false`) providers.
+$provider = 'provider_example'; // string | Only the provider with this key, for example `google`.
+$sortBy = 'sortBy_example'; // string | Sort field.
+$sortDir = 'ASC'; // string | Sort direction. Used only together with sortBy.
 
 try {
-    $result = $apiInstance->adminSocialProvidersList($orgId);
+    $result = $apiInstance->adminSocialProvidersList($orgId, $page, $limit, $enabled, $provider, $sortBy, $sortDir);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminIdentityProvidersApi->adminSocialProvidersList: ', $e->getMessage(), PHP_EOL;
@@ -513,6 +519,12 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| Providers per page (1 to 100). | [optional] [default to 25] |
+| **enabled** | **bool**| Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. | [optional] |
+| **provider** | **string**| Only the provider with this key, for example &#x60;google&#x60;. | [optional] |
+| **sortBy** | **string**| Sort field. | [optional] |
+| **sortDir** | **string**| Sort direction. Used only together with sortBy. | [optional] [default to &#39;ASC&#39;] |
 
 ### Return type
 

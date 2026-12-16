@@ -196,7 +196,6 @@ func (o *CheckEmailFirstResponse) UnmarshalJSON(data []byte) (err error) {
 	varCheckEmailFirstResponse := _CheckEmailFirstResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCheckEmailFirstResponse)
 
 	if err != nil {

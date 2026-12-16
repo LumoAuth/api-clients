@@ -12,12 +12,13 @@ import AnyCodable
 
 public struct AdminIdentitiesListResponseDataBindingsItem: Codable, JSONEncodable, Hashable {
 
-    public enum ModelType: String, Codable, CaseIterable {
+    public enum ModelType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case saml = "saml"
         case oidc = "oidc"
         case ldap = "ldap"
         case social = "social"
         case socialAccount = "social_account"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var type: ModelType?
     public var idpId: Int?

@@ -25,8 +25,9 @@
 | **cimd_enabled** | **Boolean** | Accept Client ID Metadata Documents (an https URL as client_id). On by default on every plan; set false to opt the organization out. | [optional][default to true] |
 | **cimd_allowed_domains** | **Array&lt;String&gt;** |  | [optional] |
 | **cimd_localhost_redirect_policy** | **String** |  | [optional] |
-| **xaa_idp_enabled** | **Boolean** |  | [optional] |
-| **xaa_resource_enabled** | **Boolean** |  | [optional] |
+| **xaa_idp_enabled** | **Boolean** | Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains). | [optional] |
+| **xaa_resource_enabled** | **Boolean** | Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains). | [optional] |
+| **xaa_resource_require_scope** | **Boolean** | Refuse an identity assertion that has no scope claim. | [optional] |
 | **progressive_profiling** | [**AuthenticationSettingsProgressiveProfiling**](AuthenticationSettingsProgressiveProfiling.md) |  | [optional] |
 
 ## Example
@@ -58,6 +59,7 @@ instance = LumoAuthApiClient::AuthenticationSettings.new(
   cimd_localhost_redirect_policy: null,
   xaa_idp_enabled: null,
   xaa_resource_enabled: null,
+  xaa_resource_require_scope: null,
   progressive_profiling: null
 )
 ```

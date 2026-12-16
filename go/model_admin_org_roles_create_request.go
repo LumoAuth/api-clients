@@ -232,7 +232,6 @@ func (o *AdminOrgRolesCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	varAdminOrgRolesCreateRequest := _AdminOrgRolesCreateRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminOrgRolesCreateRequest)
 
 	if err != nil {

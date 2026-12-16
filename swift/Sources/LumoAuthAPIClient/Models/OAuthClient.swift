@@ -12,20 +12,23 @@ import AnyCodable
 
 public struct OAuthClient: Codable, JSONEncodable, Hashable {
 
-    public enum AccessTokenFormat: String, Codable, CaseIterable {
+    public enum AccessTokenFormat: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case opaque = "opaque"
         case jwt = "jwt"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum TokenEndpointAuthMethod: String, Codable, CaseIterable {
+    public enum TokenEndpointAuthMethod: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case clientSecretBasic = "client_secret_basic"
         case privateKeyJwt = "private_key_jwt"
         case _none = "none"
         case attestJwtClientAuth = "attest_jwt_client_auth"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum FapiMode: String, Codable, CaseIterable {
+    public enum FapiMode: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case disabled = "disabled"
         case fapi2Baseline = "fapi2_baseline"
         case fapi2Advanced = "fapi2_advanced"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var id: Int
     public var clientId: String
@@ -73,10 +76,12 @@ public struct OAuthClient: Codable, JSONEncodable, Hashable {
     public var attesterJwksUri: String?
     /** Detailed responses only. Whether the client may use token exchange (RFC 8693). */
     public var tokenExchangeEnabled: Bool?
+    /** Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] = any. */
+    public var audienceUris: [String]?
     /** Detailed responses only. The organization's authorization details types that the client may request (RFC 9396 authorization_details_types). */
     public var authorizationDetailsTypes: [String]?
 
-    public init(id: Int, clientId: String, name: String, isConfidential: Bool, isPublic: Bool, isActive: Bool, requiresPkce: Bool, createdAt: Date, redirectUris: [String]? = nil, scopes: [String]? = nil, grantTypes: [String]? = nil, cibaEnabled: Bool? = nil, allowedOrigins: [String]? = nil, postLogoutRedirectUris: [String]? = nil, frontchannelLogoutUri: String? = nil, backchannelLogoutUri: String? = nil, accessTokenFormat: AccessTokenFormat? = nil, tokenEndpointAuthMethod: TokenEndpointAuthMethod? = nil, jwksUri: String? = nil, jwks: [String: AnyCodable]? = nil, fapiMode: FapiMode? = nil, requirePar: Bool? = nil, dpopBoundAccessTokens: Bool? = nil, attestationBasedAuthEnabled: Bool? = nil, attesterIssuer: String? = nil, attesterJwksUri: String? = nil, tokenExchangeEnabled: Bool? = nil, authorizationDetailsTypes: [String]? = nil) {
+    public init(id: Int, clientId: String, name: String, isConfidential: Bool, isPublic: Bool, isActive: Bool, requiresPkce: Bool, createdAt: Date, redirectUris: [String]? = nil, scopes: [String]? = nil, grantTypes: [String]? = nil, cibaEnabled: Bool? = nil, allowedOrigins: [String]? = nil, postLogoutRedirectUris: [String]? = nil, frontchannelLogoutUri: String? = nil, backchannelLogoutUri: String? = nil, accessTokenFormat: AccessTokenFormat? = nil, tokenEndpointAuthMethod: TokenEndpointAuthMethod? = nil, jwksUri: String? = nil, jwks: [String: AnyCodable]? = nil, fapiMode: FapiMode? = nil, requirePar: Bool? = nil, dpopBoundAccessTokens: Bool? = nil, attestationBasedAuthEnabled: Bool? = nil, attesterIssuer: String? = nil, attesterJwksUri: String? = nil, tokenExchangeEnabled: Bool? = nil, audienceUris: [String]? = nil, authorizationDetailsTypes: [String]? = nil) {
         self.id = id
         self.clientId = clientId
         self.name = name
@@ -104,6 +109,7 @@ public struct OAuthClient: Codable, JSONEncodable, Hashable {
         self.attesterIssuer = attesterIssuer
         self.attesterJwksUri = attesterJwksUri
         self.tokenExchangeEnabled = tokenExchangeEnabled
+        self.audienceUris = audienceUris
         self.authorizationDetailsTypes = authorizationDetailsTypes
     }
 
@@ -135,6 +141,7 @@ public struct OAuthClient: Codable, JSONEncodable, Hashable {
         case attesterIssuer
         case attesterJwksUri
         case tokenExchangeEnabled
+        case audienceUris
         case authorizationDetailsTypes
     }
 
@@ -169,6 +176,7 @@ public struct OAuthClient: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(attesterIssuer, forKey: .attesterIssuer)
         try container.encodeIfPresent(attesterJwksUri, forKey: .attesterJwksUri)
         try container.encodeIfPresent(tokenExchangeEnabled, forKey: .tokenExchangeEnabled)
+        try container.encodeIfPresent(audienceUris, forKey: .audienceUris)
         try container.encodeIfPresent(authorizationDetailsTypes, forKey: .authorizationDetailsTypes)
     }
 }

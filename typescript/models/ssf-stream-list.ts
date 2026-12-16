@@ -28,6 +28,6 @@ export interface SsfStreamList {
      * @type {Array<SsfStream>}
      * @memberof SsfStreamList
      */
-    'streams'?: Array<SsfStream>;
+    'streams': Array<SsfStream>;
 }
 

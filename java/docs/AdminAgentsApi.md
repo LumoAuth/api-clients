@@ -404,7 +404,7 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **201** | Agent created. The generated credential/secret is returned ONCE and cannot be retrieved again. |  -  |
-| **400** | Missing required field: name, or an invalid budgetPolicy (unknown key, or a value that is not a number greater than zero). |  -  |
+| **400** | Missing required field: name; an invalid budgetPolicy (unknown key, or a value that is not a number greater than zero); or an ownerId that is not an active account of the organization, or one that holds permissions the caller does not hold. |  -  |
 | **401** | Authentication required. |  -  |
 | **403** | Admin privileges required. |  -  |
 | **404** | Organization not found. |  -  |
@@ -560,6 +560,7 @@ public class Example {
 | **401** | Authentication required. |  -  |
 | **403** | Admin privileges required. |  -  |
 | **404** | Organization or agent not found. |  -  |
+| **409** | The agent belongs to a registered agent platform. Revoke it instead; remove the agent platform to remove its agents. |  -  |
 
 <a id="adminAgentsGenerateToken"></a>
 # **adminAgentsGenerateToken**

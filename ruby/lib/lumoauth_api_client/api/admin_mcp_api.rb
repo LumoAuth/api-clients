@@ -457,6 +457,9 @@ module LumoAuthApiClient
     # List MCP servers
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit MCP servers per page (1 to 100). (default to 25)
+    # @option opts [String] :search MCP servers whose name, server ID or resource URI contains this text (case-sensitive).
     # @return [AdminMcpServersListResponse]
     def admin_mcp_servers_list(org_id, opts = {})
       data, _status_code, _headers = admin_mcp_servers_list_with_http_info(org_id, opts)
@@ -466,6 +469,9 @@ module LumoAuthApiClient
     # List MCP servers
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page number. (default to 1)
+    # @option opts [Integer] :limit MCP servers per page (1 to 100). (default to 25)
+    # @option opts [String] :search MCP servers whose name, server ID or resource URI contains this text (case-sensitive).
     # @return [Array<(AdminMcpServersListResponse, Integer, Hash)>] AdminMcpServersListResponse data, response status code and response headers
     def admin_mcp_servers_list_with_http_info(org_id, opts = {})
       if @api_client.config.debugging
@@ -475,11 +481,26 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && org_id.nil?
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminMcpApi.admin_mcp_servers_list"
       end
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminMcpApi.admin_mcp_servers_list, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminMcpApi.admin_mcp_servers_list, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminMcpApi.admin_mcp_servers_list, must be greater than or equal to 1.'
+      end
+
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -511,6 +532,234 @@ module LumoAuthApiClient
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AdminMcpApi#admin_mcp_servers_list\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List the people allowed to call tools of an MCP server
+    # One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [AdminMcpServersUserGrantsListResponse]
+    def admin_mcp_servers_user_grants_list(org_id, server_id, opts = {})
+      data, _status_code, _headers = admin_mcp_servers_user_grants_list_with_http_info(org_id, server_id, opts)
+      data
+    end
+
+    # List the people allowed to call tools of an MCP server
+    # One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(AdminMcpServersUserGrantsListResponse, Integer, Hash)>] AdminMcpServersUserGrantsListResponse data, response status code and response headers
+    def admin_mcp_servers_user_grants_list_with_http_info(org_id, server_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminMcpApi.admin_mcp_servers_user_grants_list ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminMcpApi.admin_mcp_servers_user_grants_list"
+      end
+      # verify the required parameter 'server_id' is set
+      if @api_client.config.client_side_validation && server_id.nil?
+        fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_user_grants_list"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AdminMcpServersUserGrantsListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminMcpApi.admin_mcp_servers_user_grants_list",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminMcpApi#admin_mcp_servers_user_grants_list\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Remove every grant of a user on an MCP server
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param user_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [AdminMcpServersUserGrantsRemoveResponse]
+    def admin_mcp_servers_user_grants_remove(org_id, server_id, user_id, opts = {})
+      data, _status_code, _headers = admin_mcp_servers_user_grants_remove_with_http_info(org_id, server_id, user_id, opts)
+      data
+    end
+
+    # Remove every grant of a user on an MCP server
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param user_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(AdminMcpServersUserGrantsRemoveResponse, Integer, Hash)>] AdminMcpServersUserGrantsRemoveResponse data, response status code and response headers
+    def admin_mcp_servers_user_grants_remove_with_http_info(org_id, server_id, user_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminMcpApi.admin_mcp_servers_user_grants_remove ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminMcpApi.admin_mcp_servers_user_grants_remove"
+      end
+      # verify the required parameter 'server_id' is set
+      if @api_client.config.client_side_validation && server_id.nil?
+        fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_user_grants_remove"
+      end
+      # verify the required parameter 'user_id' is set
+      if @api_client.config.client_side_validation && user_id.nil?
+        fail ArgumentError, "Missing the required parameter 'user_id' when calling AdminMcpApi.admin_mcp_servers_user_grants_remove"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AdminMcpServersUserGrantsRemoveResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminMcpApi.admin_mcp_servers_user_grants_remove",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminMcpApi#admin_mcp_servers_user_grants_remove\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set the tools of an MCP server that a user may call
+    # Needs `agents.edit` and `zanzibar.create`; taking a grant away with it also needs `zanzibar.delete`.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param user_id [String] 
+    # @param admin_mcp_servers_grants_set_request [AdminMcpServersGrantsSetRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [AdminMcpServersUserGrantsSetResponse]
+    def admin_mcp_servers_user_grants_set(org_id, server_id, user_id, admin_mcp_servers_grants_set_request, opts = {})
+      data, _status_code, _headers = admin_mcp_servers_user_grants_set_with_http_info(org_id, server_id, user_id, admin_mcp_servers_grants_set_request, opts)
+      data
+    end
+
+    # Set the tools of an MCP server that a user may call
+    # Needs &#x60;agents.edit&#x60; and &#x60;zanzibar.create&#x60;; taking a grant away with it also needs &#x60;zanzibar.delete&#x60;.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param user_id [String] 
+    # @param admin_mcp_servers_grants_set_request [AdminMcpServersGrantsSetRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(AdminMcpServersUserGrantsSetResponse, Integer, Hash)>] AdminMcpServersUserGrantsSetResponse data, response status code and response headers
+    def admin_mcp_servers_user_grants_set_with_http_info(org_id, server_id, user_id, admin_mcp_servers_grants_set_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminMcpApi.admin_mcp_servers_user_grants_set ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminMcpApi.admin_mcp_servers_user_grants_set"
+      end
+      # verify the required parameter 'server_id' is set
+      if @api_client.config.client_side_validation && server_id.nil?
+        fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_user_grants_set"
+      end
+      # verify the required parameter 'user_id' is set
+      if @api_client.config.client_side_validation && user_id.nil?
+        fail ArgumentError, "Missing the required parameter 'user_id' when calling AdminMcpApi.admin_mcp_servers_user_grants_set"
+      end
+      # verify the required parameter 'admin_mcp_servers_grants_set_request' is set
+      if @api_client.config.client_side_validation && admin_mcp_servers_grants_set_request.nil?
+        fail ArgumentError, "Missing the required parameter 'admin_mcp_servers_grants_set_request' when calling AdminMcpApi.admin_mcp_servers_user_grants_set"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(admin_mcp_servers_grants_set_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AdminMcpServersUserGrantsSetResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminMcpApi.admin_mcp_servers_user_grants_set",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminMcpApi#admin_mcp_servers_user_grants_set\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

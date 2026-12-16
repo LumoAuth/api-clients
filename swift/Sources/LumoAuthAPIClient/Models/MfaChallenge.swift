@@ -12,25 +12,28 @@ import AnyCodable
 
 public struct MfaChallenge: Codable, JSONEncodable, Hashable {
 
-    public enum Purpose: String, Codable, CaseIterable {
+    public enum Purpose: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case login = "login"
         case stepUp = "step_up"
         case enroll = "enroll"
         case recovery = "recovery"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case issued = "issued"
         case approved = "approved"
         case denied = "denied"
         case expired = "expired"
         case failed = "failed"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum Delivery: String, Codable, CaseIterable {
+    public enum Delivery: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case pushSent = "push_sent"
         case smsSent = "sms_sent"
         case emailSent = "email_sent"
         case codeExpected = "code_expected"
         case webauthn = "webauthn"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var id: UUID?
     public var purpose: Purpose?

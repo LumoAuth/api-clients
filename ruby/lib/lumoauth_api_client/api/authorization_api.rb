@@ -19,6 +19,75 @@ module LumoAuthApiClient
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
+    # The ABAC attributes of a user
+    # The values that policies read for this user: the same shape as `my-attributes`. Needs `abac.view` (or `abac.manage`) and `users.view`. A credential needs the scope `admin:users:read` besides `abac:read`.
+    # @param org_id [String] 
+    # @param user_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [AbacUserAttributesResponse]
+    def abac_user_attributes(org_id, user_id, opts = {})
+      data, _status_code, _headers = abac_user_attributes_with_http_info(org_id, user_id, opts)
+      data
+    end
+
+    # The ABAC attributes of a user
+    # The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+    # @param org_id [String] 
+    # @param user_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(AbacUserAttributesResponse, Integer, Hash)>] AbacUserAttributesResponse data, response status code and response headers
+    def abac_user_attributes_with_http_info(org_id, user_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AuthorizationApi.abac_user_attributes ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AuthorizationApi.abac_user_attributes"
+      end
+      # verify the required parameter 'user_id' is set
+      if @api_client.config.client_side_validation && user_id.nil?
+        fail ArgumentError, "Missing the required parameter 'user_id' when calling AuthorizationApi.abac_user_attributes"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/abac/users/{userId}/attributes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AbacUserAttributesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AuthorizationApi.abac_user_attributes",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AuthorizationApi#abac_user_attributes\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Evaluate an ABAC policy decision for the caller
     # POST /api/v1/abac/check Body: {   resourceType: string,   action: string,   resourceId?: string,   environment?: { ip?: string, userAgent?: string, ... } }  Returns: { allowed: boolean, reason: string, matchedPolicies: [...] }
     # @param org_id [String] 

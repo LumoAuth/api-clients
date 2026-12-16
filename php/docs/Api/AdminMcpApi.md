@@ -11,6 +11,9 @@ All URIs are relative to https://app.lumoauth.dev, except if the operation defin
 | [**adminMcpServersGrantsRemove()**](AdminMcpApi.md#adminMcpServersGrantsRemove) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Remove every grant of an agent on an MCP server |
 | [**adminMcpServersGrantsSet()**](AdminMcpApi.md#adminMcpServersGrantsSet) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Set the tools of an MCP server that an agent may call |
 | [**adminMcpServersList()**](AdminMcpApi.md#adminMcpServersList) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers | List MCP servers |
+| [**adminMcpServersUserGrantsList()**](AdminMcpApi.md#adminMcpServersUserGrantsList) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users | List the people allowed to call tools of an MCP server |
+| [**adminMcpServersUserGrantsRemove()**](AdminMcpApi.md#adminMcpServersUserGrantsRemove) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Remove every grant of a user on an MCP server |
+| [**adminMcpServersUserGrantsSet()**](AdminMcpApi.md#adminMcpServersUserGrantsSet) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Set the tools of an MCP server that a user may call |
 | [**patchAdminMcpServersUpdate()**](AdminMcpApi.md#patchAdminMcpServersUpdate) | **PATCH** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server |
 | [**putAdminMcpServersUpdate()**](AdminMcpApi.md#putAdminMcpServersUpdate) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server (same as PATCH: only the fields that are sent change) |
 
@@ -418,7 +421,7 @@ try {
 ## `adminMcpServersList()`
 
 ```php
-adminMcpServersList($orgId): \LumoAuth\ApiClient\Model\AdminMcpServersListResponse
+adminMcpServersList($orgId, $page, $limit, $search): \LumoAuth\ApiClient\Model\AdminMcpServersListResponse
 ```
 
 List MCP servers
@@ -446,9 +449,12 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminMcpApi(
     $config
 );
 $orgId = 'orgId_example'; // string
+$page = 1; // int | Page number.
+$limit = 25; // int | MCP servers per page (1 to 100).
+$search = 'search_example'; // string | MCP servers whose name, server ID or resource URI contains this text (case-sensitive).
 
 try {
-    $result = $apiInstance->adminMcpServersList($orgId);
+    $result = $apiInstance->adminMcpServersList($orgId, $page, $limit, $search);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminMcpApi->adminMcpServersList: ', $e->getMessage(), PHP_EOL;
@@ -460,6 +466,9 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| MCP servers per page (1 to 100). | [optional] [default to 25] |
+| **search** | **string**| MCP servers whose name, server ID or resource URI contains this text (case-sensitive). | [optional] |
 
 ### Return type
 
@@ -472,6 +481,211 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `adminMcpServersUserGrantsList()`
+
+```php
+adminMcpServersUserGrantsList($orgId, $serverId): \LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsListResponse
+```
+
+List the people allowed to call tools of an MCP server
+
+One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminMcpApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$serverId = 'serverId_example'; // string
+
+try {
+    $result = $apiInstance->adminMcpServersUserGrantsList($orgId, $serverId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminMcpApi->adminMcpServersUserGrantsList: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **serverId** | **string**|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsListResponse**](../Model/AdminMcpServersUserGrantsListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `adminMcpServersUserGrantsRemove()`
+
+```php
+adminMcpServersUserGrantsRemove($orgId, $serverId, $userId): \LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsRemoveResponse
+```
+
+Remove every grant of a user on an MCP server
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminMcpApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$serverId = 'serverId_example'; // string
+$userId = 'userId_example'; // string
+
+try {
+    $result = $apiInstance->adminMcpServersUserGrantsRemove($orgId, $serverId, $userId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminMcpApi->adminMcpServersUserGrantsRemove: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **serverId** | **string**|  | |
+| **userId** | **string**|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsRemoveResponse**](../Model/AdminMcpServersUserGrantsRemoveResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `adminMcpServersUserGrantsSet()`
+
+```php
+adminMcpServersUserGrantsSet($orgId, $serverId, $userId, $adminMcpServersGrantsSetRequest): \LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsSetResponse
+```
+
+Set the tools of an MCP server that a user may call
+
+Needs `agents.edit` and `zanzibar.create`; taking a grant away with it also needs `zanzibar.delete`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminMcpApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$serverId = 'serverId_example'; // string
+$userId = 'userId_example'; // string
+$adminMcpServersGrantsSetRequest = new \LumoAuth\ApiClient\Model\AdminMcpServersGrantsSetRequest(); // \LumoAuth\ApiClient\Model\AdminMcpServersGrantsSetRequest
+
+try {
+    $result = $apiInstance->adminMcpServersUserGrantsSet($orgId, $serverId, $userId, $adminMcpServersGrantsSetRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminMcpApi->adminMcpServersUserGrantsSet: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **serverId** | **string**|  | |
+| **userId** | **string**|  | |
+| **adminMcpServersGrantsSetRequest** | [**\LumoAuth\ApiClient\Model\AdminMcpServersGrantsSetRequest**](../Model/AdminMcpServersGrantsSetRequest.md)|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\AdminMcpServersUserGrantsSetResponse**](../Model/AdminMcpServersUserGrantsSetResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

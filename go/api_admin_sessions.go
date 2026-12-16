@@ -587,6 +587,27 @@ type ApiAdminSessionsListRequest struct {
 	ctx context.Context
 	ApiService AdminSessionsAPI
 	orgId string
+	page *int32
+	limit *int32
+	userId *string
+}
+
+// Page number.
+func (r ApiAdminSessionsListRequest) Page(page int32) ApiAdminSessionsListRequest {
+	r.page = &page
+	return r
+}
+
+// Sessions per page (1 to 100).
+func (r ApiAdminSessionsListRequest) Limit(limit int32) ApiAdminSessionsListRequest {
+	r.limit = &limit
+	return r
+}
+
+// Only sessions of this user (ID or email address).
+func (r ApiAdminSessionsListRequest) UserId(userId string) ApiAdminSessionsListRequest {
+	r.userId = &userId
+	return r
 }
 
 func (r ApiAdminSessionsListRequest) Execute() (*AdminSessionsListResponse, *http.Response, error) {
@@ -632,6 +653,21 @@ func (a *AdminSessionsAPIService) AdminSessionsListExecute(r ApiAdminSessionsLis
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.userId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "userId", r.userId, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1066,6 +1102,41 @@ type ApiAdminTokensListRequest struct {
 	ctx context.Context
 	ApiService AdminSessionsAPI
 	orgId string
+	page *int32
+	limit *int32
+	revoked *bool
+	clientId *string
+	userId *string
+}
+
+// Page number.
+func (r ApiAdminTokensListRequest) Page(page int32) ApiAdminTokensListRequest {
+	r.page = &page
+	return r
+}
+
+// Tokens per page (1 to 100).
+func (r ApiAdminTokensListRequest) Limit(limit int32) ApiAdminTokensListRequest {
+	r.limit = &limit
+	return r
+}
+
+// Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens.
+func (r ApiAdminTokensListRequest) Revoked(revoked bool) ApiAdminTokensListRequest {
+	r.revoked = &revoked
+	return r
+}
+
+// Only tokens issued to the client with this client ID.
+func (r ApiAdminTokensListRequest) ClientId(clientId string) ApiAdminTokensListRequest {
+	r.clientId = &clientId
+	return r
+}
+
+// Only tokens of the user with this ID.
+func (r ApiAdminTokensListRequest) UserId(userId string) ApiAdminTokensListRequest {
+	r.userId = &userId
+	return r
 }
 
 func (r ApiAdminTokensListRequest) Execute() (*AdminTokensListResponse, *http.Response, error) {
@@ -1111,6 +1182,27 @@ func (a *AdminSessionsAPIService) AdminTokensListExecute(r ApiAdminTokensListReq
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.revoked != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "revoked", r.revoked, "form", "")
+	}
+	if r.clientId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "clientId", r.clientId, "form", "")
+	}
+	if r.userId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "userId", r.userId, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

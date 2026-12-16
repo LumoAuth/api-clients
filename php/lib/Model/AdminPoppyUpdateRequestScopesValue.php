@@ -386,16 +386,7 @@ class AdminPoppyUpdateRequestScopesValue implements ModelInterface, ArrayAccess,
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $allowedValues = $this->getChangesAllowableValues();
-        if (!is_null($changes) && !in_array($changes, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'changes', must be one of '%s'",
-                    $changes,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['changes'] = $changes;
 
         return $this;

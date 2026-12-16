@@ -53,7 +53,7 @@ import io.lumoauth.client.JSON;
 /**
  * Fields of POST /admin/clients (name is required there) and PUT|PATCH /admin/clients/{clientId} (only the fields that are sent change). The browser and sign-out fields follow the rules of the portal forms; null clears one.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class OAuthClientWrite {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -117,7 +117,9 @@ public class OAuthClientWrite {
   public enum AccessTokenFormatEnum {
     OPAQUE("opaque"),
     
-    JWT("jwt");
+    JWT("jwt"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -140,7 +142,7 @@ public class OAuthClientWrite {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<AccessTokenFormatEnum> {
@@ -178,7 +180,9 @@ public class OAuthClientWrite {
     
     PRIVATE_KEY_JWT("private_key_jwt"),
     
-    NONE("none");
+    NONE("none"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -201,7 +205,7 @@ public class OAuthClientWrite {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<TokenEndpointAuthMethodEnum> {
@@ -247,7 +251,9 @@ public class OAuthClientWrite {
     
     FAPI2_BASELINE("fapi2_baseline"),
     
-    FAPI2_ADVANCED("fapi2_advanced");
+    FAPI2_ADVANCED("fapi2_advanced"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -270,7 +276,7 @@ public class OAuthClientWrite {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<FapiModeEnum> {
@@ -326,6 +332,11 @@ public class OAuthClientWrite {
   @SerializedName(SERIALIZED_NAME_TOKEN_EXCHANGE_ENABLED)
   @javax.annotation.Nullable
   private Boolean tokenExchangeEnabled;
+
+  public static final String SERIALIZED_NAME_AUDIENCE_URIS = "audienceUris";
+  @SerializedName(SERIALIZED_NAME_AUDIENCE_URIS)
+  @javax.annotation.Nullable
+  private List<String> audienceUris;
 
   public static final String SERIALIZED_NAME_AUTHORIZATION_DETAILS_TYPES = "authorizationDetailsTypes";
   @SerializedName(SERIALIZED_NAME_AUTHORIZATION_DETAILS_TYPES)
@@ -422,7 +433,7 @@ public class OAuthClientWrite {
   }
 
   /**
-   * At least one grant type.
+   * At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled.
    * @return grantTypes
    */
   @javax.annotation.Nullable
@@ -479,7 +490,7 @@ public class OAuthClientWrite {
   }
 
   /**
-   * Needs a confidential client and the ciba plan feature.
+   * Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it.
    * @return cibaEnabled
    */
   @javax.annotation.Nullable
@@ -801,6 +812,33 @@ public class OAuthClientWrite {
   }
 
 
+  public OAuthClientWrite audienceUris(@javax.annotation.Nullable List<String> audienceUris) {
+    this.audienceUris = audienceUris;
+    return this;
+  }
+
+  public OAuthClientWrite addAudienceUrisItem(String audienceUrisItem) {
+    if (this.audienceUris == null) {
+      this.audienceUris = new ArrayList<>();
+    }
+    this.audienceUris.add(audienceUrisItem);
+    return this;
+  }
+
+  /**
+   * Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] &#x3D; any.
+   * @return audienceUris
+   */
+  @javax.annotation.Nullable
+  public List<String> getAudienceUris() {
+    return audienceUris;
+  }
+
+  public void setAudienceUris(@javax.annotation.Nullable List<String> audienceUris) {
+    this.audienceUris = audienceUris;
+  }
+
+
   public OAuthClientWrite authorizationDetailsTypes(@javax.annotation.Nullable List<String> authorizationDetailsTypes) {
     this.authorizationDetailsTypes = authorizationDetailsTypes;
     return this;
@@ -860,6 +898,7 @@ public class OAuthClientWrite {
         Objects.equals(this.attesterIssuer, oauthClientWrite.attesterIssuer) &&
         Objects.equals(this.attesterJwksUri, oauthClientWrite.attesterJwksUri) &&
         Objects.equals(this.tokenExchangeEnabled, oauthClientWrite.tokenExchangeEnabled) &&
+        Objects.equals(this.audienceUris, oauthClientWrite.audienceUris) &&
         Objects.equals(this.authorizationDetailsTypes, oauthClientWrite.authorizationDetailsTypes);
   }
 
@@ -869,7 +908,7 @@ public class OAuthClientWrite {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, redirectUris, scopes, grantTypes, isConfidential, requiresPkce, cibaEnabled, allowedOrigins, postLogoutRedirectUris, frontchannelLogoutUri, backchannelLogoutUri, accessTokenFormat, tokenEndpointAuthMethod, jwksUri, jwks, fapiMode, requirePar, dpopBoundAccessTokens, attestationBasedAuthEnabled, attesterIssuer, attesterJwksUri, tokenExchangeEnabled, authorizationDetailsTypes);
+    return Objects.hash(name, redirectUris, scopes, grantTypes, isConfidential, requiresPkce, cibaEnabled, allowedOrigins, postLogoutRedirectUris, frontchannelLogoutUri, backchannelLogoutUri, accessTokenFormat, tokenEndpointAuthMethod, jwksUri, jwks, fapiMode, requirePar, dpopBoundAccessTokens, attestationBasedAuthEnabled, attesterIssuer, attesterJwksUri, tokenExchangeEnabled, audienceUris, authorizationDetailsTypes);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -905,6 +944,7 @@ public class OAuthClientWrite {
     sb.append("    attesterIssuer: ").append(toIndentedString(attesterIssuer)).append("\n");
     sb.append("    attesterJwksUri: ").append(toIndentedString(attesterJwksUri)).append("\n");
     sb.append("    tokenExchangeEnabled: ").append(toIndentedString(tokenExchangeEnabled)).append("\n");
+    sb.append("    audienceUris: ").append(toIndentedString(audienceUris)).append("\n");
     sb.append("    authorizationDetailsTypes: ").append(toIndentedString(authorizationDetailsTypes)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -927,7 +967,7 @@ public class OAuthClientWrite {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("name", "redirectUris", "scopes", "grantTypes", "isConfidential", "requiresPkce", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "authorizationDetailsTypes"));
+    openapiFields = new HashSet<String>(Arrays.asList("name", "redirectUris", "scopes", "grantTypes", "isConfidential", "requiresPkce", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "audienceUris", "authorizationDetailsTypes"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -947,12 +987,7 @@ public class OAuthClientWrite {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!OAuthClientWrite.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `OAuthClientWrite` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
+      // Fields that this version does not know are ignored: a newer server can send them.
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
@@ -1012,6 +1047,10 @@ public class OAuthClientWrite {
       }
       if ((jsonObj.get("attesterJwksUri") != null && !jsonObj.get("attesterJwksUri").isJsonNull()) && !jsonObj.get("attesterJwksUri").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `attesterJwksUri` to be a primitive type in the JSON string but got `%s`", jsonObj.get("attesterJwksUri").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("audienceUris") != null && !jsonObj.get("audienceUris").isJsonNull() && !jsonObj.get("audienceUris").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `audienceUris` to be an array in the JSON string but got `%s`", jsonObj.get("audienceUris").toString()));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("authorizationDetailsTypes") != null && !jsonObj.get("authorizationDetailsTypes").isJsonNull() && !jsonObj.get("authorizationDetailsTypes").isJsonArray()) {

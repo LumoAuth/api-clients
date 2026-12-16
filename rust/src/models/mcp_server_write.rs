@@ -86,6 +86,9 @@ pub enum Transport {
     HttpSse,
     #[serde(rename = "stdio")]
     Stdio,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Transport {
@@ -100,6 +103,9 @@ pub enum AuthMode {
     Oauth,
     #[serde(rename = "none")]
     None,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for AuthMode {
@@ -116,6 +122,9 @@ pub enum Status {
     Inactive,
     #[serde(rename = "suspended")]
     Suspended,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Status {

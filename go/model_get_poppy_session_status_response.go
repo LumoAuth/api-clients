@@ -324,7 +324,6 @@ func (o *GetPoppySessionStatusResponse) UnmarshalJSON(data []byte) (err error) {
 	varGetPoppySessionStatusResponse := _GetPoppySessionStatusResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varGetPoppySessionStatusResponse)
 
 	if err != nil {

@@ -2200,15 +2200,21 @@ class AdminIdentityProvidersApi
      * List social login providers
      *
      * @param  string $orgId orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Providers per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $enabled Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)
+     * @param  string|null $provider Only the provider with this key, for example &#x60;google&#x60;. (optional)
+     * @param  string|null $sortBy Sort field. (optional)
+     * @param  string|null $sortDir Sort direction. Used only together with sortBy. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminSocialProvidersList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminSocialProvidersListResponse
      */
-    public function adminSocialProvidersList($orgId, string $contentType = self::contentTypes['adminSocialProvidersList'][0])
+    public function adminSocialProvidersList($orgId, $page = 1, $limit = 25, $enabled = null, $provider = null, $sortBy = null, $sortDir = 'ASC', string $contentType = self::contentTypes['adminSocialProvidersList'][0])
     {
-        list($response) = $this->adminSocialProvidersListWithHttpInfo($orgId, $contentType);
+        list($response) = $this->adminSocialProvidersListWithHttpInfo($orgId, $page, $limit, $enabled, $provider, $sortBy, $sortDir, $contentType);
         return $response;
     }
 
@@ -2218,15 +2224,21 @@ class AdminIdentityProvidersApi
      * List social login providers
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Providers per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $enabled Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)
+     * @param  string|null $provider Only the provider with this key, for example &#x60;google&#x60;. (optional)
+     * @param  string|null $sortBy Sort field. (optional)
+     * @param  string|null $sortDir Sort direction. Used only together with sortBy. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminSocialProvidersList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminSocialProvidersListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminSocialProvidersListWithHttpInfo($orgId, string $contentType = self::contentTypes['adminSocialProvidersList'][0])
+    public function adminSocialProvidersListWithHttpInfo($orgId, $page = 1, $limit = 25, $enabled = null, $provider = null, $sortBy = null, $sortDir = 'ASC', string $contentType = self::contentTypes['adminSocialProvidersList'][0])
     {
-        $request = $this->adminSocialProvidersListRequest($orgId, $contentType);
+        $request = $this->adminSocialProvidersListRequest($orgId, $page, $limit, $enabled, $provider, $sortBy, $sortDir, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2303,14 +2315,20 @@ class AdminIdentityProvidersApi
      * List social login providers
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Providers per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $enabled Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)
+     * @param  string|null $provider Only the provider with this key, for example &#x60;google&#x60;. (optional)
+     * @param  string|null $sortBy Sort field. (optional)
+     * @param  string|null $sortDir Sort direction. Used only together with sortBy. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminSocialProvidersList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminSocialProvidersListAsync($orgId, string $contentType = self::contentTypes['adminSocialProvidersList'][0])
+    public function adminSocialProvidersListAsync($orgId, $page = 1, $limit = 25, $enabled = null, $provider = null, $sortBy = null, $sortDir = 'ASC', string $contentType = self::contentTypes['adminSocialProvidersList'][0])
     {
-        return $this->adminSocialProvidersListAsyncWithHttpInfo($orgId, $contentType)
+        return $this->adminSocialProvidersListAsyncWithHttpInfo($orgId, $page, $limit, $enabled, $provider, $sortBy, $sortDir, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2324,15 +2342,21 @@ class AdminIdentityProvidersApi
      * List social login providers
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Providers per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $enabled Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)
+     * @param  string|null $provider Only the provider with this key, for example &#x60;google&#x60;. (optional)
+     * @param  string|null $sortBy Sort field. (optional)
+     * @param  string|null $sortDir Sort direction. Used only together with sortBy. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminSocialProvidersList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminSocialProvidersListAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['adminSocialProvidersList'][0])
+    public function adminSocialProvidersListAsyncWithHttpInfo($orgId, $page = 1, $limit = 25, $enabled = null, $provider = null, $sortBy = null, $sortDir = 'ASC', string $contentType = self::contentTypes['adminSocialProvidersList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminSocialProvidersListResponse';
-        $request = $this->adminSocialProvidersListRequest($orgId, $contentType);
+        $request = $this->adminSocialProvidersListRequest($orgId, $page, $limit, $enabled, $provider, $sortBy, $sortDir, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2374,12 +2398,18 @@ class AdminIdentityProvidersApi
      * Create request for operation 'adminSocialProvidersList'
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Providers per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $enabled Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)
+     * @param  string|null $provider Only the provider with this key, for example &#x60;google&#x60;. (optional)
+     * @param  string|null $sortBy Sort field. (optional)
+     * @param  string|null $sortDir Sort direction. Used only together with sortBy. (optional, default to 'ASC')
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminSocialProvidersList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminSocialProvidersListRequest($orgId, string $contentType = self::contentTypes['adminSocialProvidersList'][0])
+    public function adminSocialProvidersListRequest($orgId, $page = 1, $limit = 25, $enabled = null, $provider = null, $sortBy = null, $sortDir = 'ASC', string $contentType = self::contentTypes['adminSocialProvidersList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -2389,6 +2419,21 @@ class AdminIdentityProvidersApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminIdentityProvidersApi.adminSocialProvidersList, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminIdentityProvidersApi.adminSocialProvidersList, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminIdentityProvidersApi.adminSocialProvidersList, must be bigger than or equal to 1.');
+        }
+        
+
+
+
+
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/social-providers';
         $formParams = [];
@@ -2397,6 +2442,60 @@ class AdminIdentityProvidersApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $enabled,
+            'enabled', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $provider,
+            'provider', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortBy,
+            'sortBy', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sortDir,
+            'sortDir', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params

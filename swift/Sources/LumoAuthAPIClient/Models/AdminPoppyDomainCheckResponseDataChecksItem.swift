@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct AdminPoppyDomainCheckResponseDataChecksItem: Codable, JSONEncodable, Hashable {
 
-    public enum Level: String, Codable, CaseIterable {
+    public enum Level: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case error = "error"
         case warning = "warning"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var id: String?
     public var ok: Bool?

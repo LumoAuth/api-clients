@@ -356,10 +356,16 @@ export const AdminIdentityProvidersApiAxiosParamCreator = function (configuratio
          * 
          * @summary List social login providers
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Providers per page (1 to 100).
+         * @param {boolean} [enabled] Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers.
+         * @param {string} [provider] Only the provider with this key, for example &#x60;google&#x60;.
+         * @param {AdminSocialProvidersListSortBy} [sortBy] Sort field.
+         * @param {AdminSocialProvidersListSortDir} [sortDir] Sort direction. Used only together with sortBy.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminSocialProvidersList: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminSocialProvidersList: async (orgId: string, page?: number, limit?: number, enabled?: boolean, provider?: string, sortBy?: AdminSocialProvidersListSortBy, sortDir?: AdminSocialProvidersListSortDir, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminSocialProvidersList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/social-providers`
@@ -381,6 +387,30 @@ export const AdminIdentityProvidersApiAxiosParamCreator = function (configuratio
             // authentication BearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (enabled !== undefined) {
+                localVarQueryParameter['enabled'] = enabled;
+            }
+
+            if (provider !== undefined) {
+                localVarQueryParameter['provider'] = provider;
+            }
+
+            if (sortBy !== undefined) {
+                localVarQueryParameter['sortBy'] = sortBy;
+            }
+
+            if (sortDir !== undefined) {
+                localVarQueryParameter['sortDir'] = sortDir;
+            }
 
 
     
@@ -646,11 +676,17 @@ export const AdminIdentityProvidersApiFp = function(configuration?: Configuratio
          * 
          * @summary List social login providers
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Providers per page (1 to 100).
+         * @param {boolean} [enabled] Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers.
+         * @param {string} [provider] Only the provider with this key, for example &#x60;google&#x60;.
+         * @param {AdminSocialProvidersListSortBy} [sortBy] Sort field.
+         * @param {AdminSocialProvidersListSortDir} [sortDir] Sort direction. Used only together with sortBy.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminSocialProvidersList(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminSocialProvidersListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminSocialProvidersList(orgId, options);
+        async adminSocialProvidersList(orgId: string, page?: number, limit?: number, enabled?: boolean, provider?: string, sortBy?: AdminSocialProvidersListSortBy, sortDir?: AdminSocialProvidersListSortDir, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminSocialProvidersListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminSocialProvidersList(orgId, page, limit, enabled, provider, sortBy, sortDir, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminIdentityProvidersApi.adminSocialProvidersList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -786,7 +822,7 @@ export const AdminIdentityProvidersApiFactory = function (configuration?: Config
          * @throws {RequiredError}
          */
         adminSocialProvidersList(requestParameters: AdminIdentityProvidersApiAdminSocialProvidersListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminSocialProvidersListResponse> {
-            return localVarFp.adminSocialProvidersList(requestParameters.orgId, options).then((request) => request(axios, basePath));
+            return localVarFp.adminSocialProvidersList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.enabled, requestParameters.provider, requestParameters.sortBy, requestParameters.sortDir, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1084,6 +1120,48 @@ export interface AdminIdentityProvidersApiAdminSocialProvidersListRequest {
      * @memberof AdminIdentityProvidersApiAdminSocialProvidersList
      */
     readonly orgId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminIdentityProvidersApiAdminSocialProvidersList
+     */
+    readonly page?: number
+
+    /**
+     * Providers per page (1 to 100).
+     * @type {number}
+     * @memberof AdminIdentityProvidersApiAdminSocialProvidersList
+     */
+    readonly limit?: number
+
+    /**
+     * Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers.
+     * @type {boolean}
+     * @memberof AdminIdentityProvidersApiAdminSocialProvidersList
+     */
+    readonly enabled?: boolean
+
+    /**
+     * Only the provider with this key, for example &#x60;google&#x60;.
+     * @type {string}
+     * @memberof AdminIdentityProvidersApiAdminSocialProvidersList
+     */
+    readonly provider?: string
+
+    /**
+     * Sort field.
+     * @type {'provider' | 'createdAt'}
+     * @memberof AdminIdentityProvidersApiAdminSocialProvidersList
+     */
+    readonly sortBy?: AdminSocialProvidersListSortBy
+
+    /**
+     * Sort direction. Used only together with sortBy.
+     * @type {'ASC' | 'DESC'}
+     * @memberof AdminIdentityProvidersApiAdminSocialProvidersList
+     */
+    readonly sortDir?: AdminSocialProvidersListSortDir
 }
 
 /**
@@ -1256,7 +1334,7 @@ export class AdminIdentityProvidersApi extends BaseAPI implements AdminIdentityP
      * @memberof AdminIdentityProvidersApi
      */
     public adminSocialProvidersList(requestParameters: AdminIdentityProvidersApiAdminSocialProvidersListRequest, options?: RawAxiosRequestConfig) {
-        return AdminIdentityProvidersApiFp(this.configuration).adminSocialProvidersList(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+        return AdminIdentityProvidersApiFp(this.configuration).adminSocialProvidersList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.enabled, requestParameters.provider, requestParameters.sortBy, requestParameters.sortDir, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1296,3 +1374,19 @@ export class AdminIdentityProvidersApi extends BaseAPI implements AdminIdentityP
     }
 }
 
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminSocialProvidersListSortBy {
+    PROVIDER = 'provider',
+    CREATED_AT = 'createdAt'
+}
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminSocialProvidersListSortDir {
+    ASC = 'ASC',
+    DESC = 'DESC'
+}

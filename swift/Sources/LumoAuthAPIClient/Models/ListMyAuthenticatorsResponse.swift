@@ -12,10 +12,11 @@ import AnyCodable
 
 public struct ListMyAuthenticatorsResponse: Codable, JSONEncodable, Hashable {
 
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case protected = "protected"
         case addBackup = "add_backup"
         case atRisk = "at_risk"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var status: Status?
     public var _default: String?

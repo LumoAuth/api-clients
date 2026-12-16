@@ -848,6 +848,20 @@ type ApiAdminGroupsGetMembersRequest struct {
 	ApiService AdminGroupsAPI
 	orgId string
 	groupId string
+	page *int32
+	limit *int32
+}
+
+// Page number.
+func (r ApiAdminGroupsGetMembersRequest) Page(page int32) ApiAdminGroupsGetMembersRequest {
+	r.page = &page
+	return r
+}
+
+// Members per page (1 to 100).
+func (r ApiAdminGroupsGetMembersRequest) Limit(limit int32) ApiAdminGroupsGetMembersRequest {
+	r.limit = &limit
+	return r
 }
 
 func (r ApiAdminGroupsGetMembersRequest) Execute() (*AdminGroupsGetMembersResponse, *http.Response, error) {
@@ -894,6 +908,18 @@ func (a *AdminGroupsAPIService) AdminGroupsGetMembersExecute(r ApiAdminGroupsGet
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1085,6 +1111,41 @@ type ApiAdminGroupsListRequest struct {
 	ctx context.Context
 	ApiService AdminGroupsAPI
 	orgId string
+	page *int32
+	limit *int32
+	search *string
+	sortBy *string
+	sortDir *string
+}
+
+// Page number.
+func (r ApiAdminGroupsListRequest) Page(page int32) ApiAdminGroupsListRequest {
+	r.page = &page
+	return r
+}
+
+// Groups per page (1 to 100).
+func (r ApiAdminGroupsListRequest) Limit(limit int32) ApiAdminGroupsListRequest {
+	r.limit = &limit
+	return r
+}
+
+// Groups whose name or slug contains this text (case-sensitive).
+func (r ApiAdminGroupsListRequest) Search(search string) ApiAdminGroupsListRequest {
+	r.search = &search
+	return r
+}
+
+// Sort field.
+func (r ApiAdminGroupsListRequest) SortBy(sortBy string) ApiAdminGroupsListRequest {
+	r.sortBy = &sortBy
+	return r
+}
+
+// Sort direction.
+func (r ApiAdminGroupsListRequest) SortDir(sortDir string) ApiAdminGroupsListRequest {
+	r.sortDir = &sortDir
+	return r
 }
 
 func (r ApiAdminGroupsListRequest) Execute() (*AdminGroupsListResponse, *http.Response, error) {
@@ -1128,6 +1189,33 @@ func (a *AdminGroupsAPIService) AdminGroupsListExecute(r ApiAdminGroupsListReque
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
+	}
+	if r.sortBy != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sortBy", r.sortBy, "form", "")
+	} else {
+		var defaultValue string = "name"
+		r.sortBy = &defaultValue
+	}
+	if r.sortDir != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDir", r.sortDir, "form", "")
+	} else {
+		var defaultValue string = "ASC"
+		r.sortDir = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

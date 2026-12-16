@@ -26,7 +26,7 @@ type AdminWebhooksAPI interface {
 	/*
 	AdminWebhooksCreate Create a webhook
 
-	Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+	Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param orgId
@@ -179,7 +179,7 @@ type AdminWebhooksAPI interface {
 	/*
 	AdminWebhooksTunnelStart Start a webhook tunnel
 
-	Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+	Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param orgId
@@ -210,7 +210,7 @@ type AdminWebhooksAPI interface {
 	/*
 	AdminWebhooksTunnelStream Stream tunnel deliveries (SSE)
 
-	Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+	Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param orgId
@@ -304,7 +304,7 @@ func (r ApiAdminWebhooksCreateRequest) Execute() (*AdminWebhooksCreateResponse, 
 /*
 AdminWebhooksCreate Create a webhook
 
-Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId
@@ -537,6 +537,20 @@ type ApiAdminWebhooksDeliveriesListRequest struct {
 	ApiService AdminWebhooksAPI
 	orgId string
 	webhookId string
+	limit *int32
+	status *string
+}
+
+// Deliveries to return (1 to 200).
+func (r ApiAdminWebhooksDeliveriesListRequest) Limit(limit int32) ApiAdminWebhooksDeliveriesListRequest {
+	r.limit = &limit
+	return r
+}
+
+// Only deliveries with this status.
+func (r ApiAdminWebhooksDeliveriesListRequest) Status(status string) ApiAdminWebhooksDeliveriesListRequest {
+	r.status = &status
+	return r
 }
 
 func (r ApiAdminWebhooksDeliveriesListRequest) Execute() (*AdminWebhooksDeliveriesListResponse, *http.Response, error) {
@@ -585,6 +599,15 @@ func (a *AdminWebhooksAPIService) AdminWebhooksDeliveriesListExecute(r ApiAdminW
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 50
+		r.limit = &defaultValue
+	}
+	if r.status != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "status", r.status, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1141,6 +1164,48 @@ type ApiAdminWebhooksListRequest struct {
 	ctx context.Context
 	ApiService AdminWebhooksAPI
 	orgId string
+	page *int32
+	limit *int32
+	isActive *bool
+	event *string
+	sortBy *string
+	sortDir *string
+}
+
+// Page number.
+func (r ApiAdminWebhooksListRequest) Page(page int32) ApiAdminWebhooksListRequest {
+	r.page = &page
+	return r
+}
+
+// Webhooks per page (1 to 100).
+func (r ApiAdminWebhooksListRequest) Limit(limit int32) ApiAdminWebhooksListRequest {
+	r.limit = &limit
+	return r
+}
+
+// Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks.
+func (r ApiAdminWebhooksListRequest) IsActive(isActive bool) ApiAdminWebhooksListRequest {
+	r.isActive = &isActive
+	return r
+}
+
+// Only webhooks that receive this event type.
+func (r ApiAdminWebhooksListRequest) Event(event string) ApiAdminWebhooksListRequest {
+	r.event = &event
+	return r
+}
+
+// Sort field.
+func (r ApiAdminWebhooksListRequest) SortBy(sortBy string) ApiAdminWebhooksListRequest {
+	r.sortBy = &sortBy
+	return r
+}
+
+// Sort direction. Used only together with sortBy.
+func (r ApiAdminWebhooksListRequest) SortDir(sortDir string) ApiAdminWebhooksListRequest {
+	r.sortDir = &sortDir
+	return r
 }
 
 func (r ApiAdminWebhooksListRequest) Execute() (*AdminWebhooksListResponse, *http.Response, error) {
@@ -1186,6 +1251,33 @@ func (a *AdminWebhooksAPIService) AdminWebhooksListExecute(r ApiAdminWebhooksLis
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.isActive != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "isActive", r.isActive, "form", "")
+	}
+	if r.event != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "event", r.event, "form", "")
+	}
+	if r.sortBy != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sortBy", r.sortBy, "form", "")
+	}
+	if r.sortDir != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDir", r.sortDir, "form", "")
+	} else {
+		var defaultValue string = "DESC"
+		r.sortDir = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1509,7 +1601,7 @@ func (r ApiAdminWebhooksTunnelStartRequest) Execute() (*AdminWebhooksTunnelStart
 /*
 AdminWebhooksTunnelStart Start a webhook tunnel
 
-Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId
@@ -1748,7 +1840,7 @@ func (r ApiAdminWebhooksTunnelStreamRequest) Execute() (string, *http.Response, 
 /*
 AdminWebhooksTunnelStream Stream tunnel deliveries (SSE)
 
-Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId

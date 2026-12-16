@@ -24,6 +24,7 @@
 | SAML | &quot;saml&quot; |
 | OIDC | &quot;oidc&quot; |
 | LDAP | &quot;ldap&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

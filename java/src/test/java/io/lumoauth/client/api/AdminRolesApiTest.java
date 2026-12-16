@@ -134,7 +134,9 @@ public class AdminRolesApiTest {
     public void adminRolesGetUsersTest() throws ApiException {
         String orgId = null;
         String roleId = null;
-        AdminRolesGetUsersResponse response = api.adminRolesGetUsers(orgId, roleId);
+        Integer page = null;
+        Integer limit = null;
+        AdminRolesGetUsersResponse response = api.adminRolesGetUsers(orgId, roleId, page, limit);
         // TODO: test validations
     }
 
@@ -146,7 +148,13 @@ public class AdminRolesApiTest {
     @Test
     public void adminRolesListTest() throws ApiException {
         String orgId = null;
-        AdminRolesListResponse response = api.adminRolesList(orgId);
+        Integer page = null;
+        Integer limit = null;
+        String search = null;
+        Boolean isSystem = null;
+        String sortBy = null;
+        String sortDir = null;
+        AdminRolesListResponse response = api.adminRolesList(orgId, page, limit, search, isSystem, sortBy, sortDir);
         // TODO: test validations
     }
 

@@ -22,6 +22,7 @@ The account of the access token; null for a signed-out request.
 |---- | -----|
 | BEARER | &quot;Bearer&quot; |
 | DPO_P | &quot;DPoP&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

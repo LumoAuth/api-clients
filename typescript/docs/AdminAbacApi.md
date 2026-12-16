@@ -199,9 +199,17 @@ const configuration = new Configuration();
 const apiInstance = new AdminAbacApi(configuration);
 
 let orgId: string; // (default to undefined)
+let page: number; //Page number. (optional) (default to 1)
+let limit: number; //Attribute definitions per page (1 to 100). (optional) (default to 25)
+let type: 'user' | 'resource' | 'environment'; //Only attributes of this type. (optional) (default to undefined)
+let search: string; //Attributes whose name, slug or description contains this text (case-sensitive). (optional) (default to undefined)
 
 const { status, data } = await apiInstance.abacAttributesList(
-    orgId
+    orgId,
+    page,
+    limit,
+    type,
+    search
 );
 ```
 
@@ -210,6 +218,10 @@ const { status, data } = await apiInstance.abacAttributesList(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | [**string**] |  | defaults to undefined|
+| **page** | [**number**] | Page number. | (optional) defaults to 1|
+| **limit** | [**number**] | Attribute definitions per page (1 to 100). | (optional) defaults to 25|
+| **type** | [**&#39;user&#39; | &#39;resource&#39; | &#39;environment&#39;**]**Array<&#39;user&#39; &#124; &#39;resource&#39; &#124; &#39;environment&#39;>** | Only attributes of this type. | (optional) defaults to undefined|
+| **search** | [**string**] | Attributes whose name, slug or description contains this text (case-sensitive). | (optional) defaults to undefined|
 
 
 ### Return type
@@ -415,10 +427,20 @@ const apiInstance = new AdminAbacApi(configuration);
 
 let orgId: string; // (default to undefined)
 let action: string; //Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`. (optional) (default to undefined)
+let page: number; //Page number. (optional) (default to 1)
+let limit: number; //Policies per page (1 to 100). (optional) (default to 25)
+let resourceType: string; //Only policies for this resource type. (optional) (default to undefined)
+let isActive: boolean; //Only active (`true`) or inactive (`false`) policies. (optional) (default to undefined)
+let search: string; //Policies whose name, slug or description contains this text (case-sensitive). (optional) (default to undefined)
 
 const { status, data } = await apiInstance.abacPoliciesList(
     orgId,
-    action
+    action,
+    page,
+    limit,
+    resourceType,
+    isActive,
+    search
 );
 ```
 
@@ -428,6 +450,11 @@ const { status, data } = await apiInstance.abacPoliciesList(
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | [**string**] |  | defaults to undefined|
 | **action** | [**string**] | Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. | (optional) defaults to undefined|
+| **page** | [**number**] | Page number. | (optional) defaults to 1|
+| **limit** | [**number**] | Policies per page (1 to 100). | (optional) defaults to 25|
+| **resourceType** | [**string**] | Only policies for this resource type. | (optional) defaults to undefined|
+| **isActive** | [**boolean**] | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. | (optional) defaults to undefined|
+| **search** | [**string**] | Policies whose name, slug or description contains this text (case-sensitive). | (optional) defaults to undefined|
 
 
 ### Return type

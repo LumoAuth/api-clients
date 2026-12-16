@@ -37,7 +37,7 @@ export interface EmailEnrollmentStarted {
      * @type {string}
      * @memberof EmailEnrollmentStarted
      */
-    'masked_email'?: string;
+    'masked_email': string;
 }
 
 /**

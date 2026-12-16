@@ -149,13 +149,10 @@ module LumoAuthApiClient
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] purpose Object to be assigned
     def purpose=(purpose)
-      validator = EnumAttributeValidator.new('String', ["step_up", "login"])
-      unless validator.valid?(purpose)
-        fail ArgumentError, "invalid value for \"purpose\", must be one of #{validator.allowable_values}."
-      end
       @purpose = purpose
     end
 

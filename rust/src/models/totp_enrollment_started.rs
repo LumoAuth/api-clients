@@ -19,8 +19,8 @@ pub struct TotpEnrollmentStarted {
     pub state: Option<State>,
     #[serde(rename = "otpauth_uri", skip_serializing_if = "Option::is_none")]
     pub otpauth_uri: Option<String>,
-    #[serde(rename = "secret", skip_serializing_if = "Option::is_none")]
-    pub secret: Option<String>,
+    #[serde(rename = "secret")]
+    pub secret: String,
     #[serde(rename = "secret_grouped", skip_serializing_if = "Option::is_none")]
     pub secret_grouped: Option<String>,
     #[serde(rename = "qr_data_uri", skip_serializing_if = "Option::is_none")]
@@ -30,12 +30,12 @@ pub struct TotpEnrollmentStarted {
 }
 
 impl TotpEnrollmentStarted {
-    pub fn new() -> TotpEnrollmentStarted {
+    pub fn new(secret: String) -> TotpEnrollmentStarted {
         TotpEnrollmentStarted {
             id: None,
             state: None,
             otpauth_uri: None,
-            secret: None,
+            secret,
             secret_grouped: None,
             qr_data_uri: None,
             expires_at: None,
@@ -47,6 +47,9 @@ impl TotpEnrollmentStarted {
 pub enum State {
     #[serde(rename = "pending")]
     Pending,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for State {

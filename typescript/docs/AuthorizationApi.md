@@ -4,6 +4,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**abacUserAttributes**](#abacuserattributes) | **GET** /orgs/{orgId}/api/v1/abac/users/{userId}/attributes | The ABAC attributes of a user|
 |[**checkAbac**](#checkabac) | **POST** /orgs/{orgId}/api/v1/abac/check | Evaluate an ABAC policy decision for the caller|
 |[**checkAbacBulk**](#checkabacbulk) | **POST** /orgs/{orgId}/api/v1/abac/check-bulk | Evaluate up to 100 ABAC checks for the caller in one call|
 |[**checkAllPermissions**](#checkallpermissions) | **POST** /api/v1/authz/check-all | Check whether the subject holds all of the permissions|
@@ -22,6 +23,62 @@ All URIs are relative to *https://app.lumoauth.dev*
 |[**listPermissions**](#listpermissions) | **GET** /api/v1/authz/permissions | List the caller\&#39;s effective permissions|
 |[**setResourceAttribute**](#setresourceattribute) | **PUT** /orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes/{attributeSlug} | Set a resource attribute|
 |[**setUserAttribute**](#setuserattribute) | **PUT** /orgs/{orgId}/api/v1/abac/users/{userId}/attributes/{attributeSlug} | Set a user attribute|
+
+# **abacUserAttributes**
+> AbacUserAttributesResponse abacUserAttributes()
+
+The values that policies read for this user: the same shape as `my-attributes`. Needs `abac.view` (or `abac.manage`) and `users.view`. A credential needs the scope `admin:users:read` besides `abac:read`.
+
+### Example
+
+```typescript
+import {
+    AuthorizationApi,
+    Configuration
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AuthorizationApi(configuration);
+
+let orgId: string; // (default to undefined)
+let userId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.abacUserAttributes(
+    orgId,
+    userId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | [**string**] |  | defaults to undefined|
+| **userId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**AbacUserAttributesResponse**
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Built-in identity attributes plus trait_&lt;key&gt; entries and custom attributes that the organization defined |  -  |
+|**403** | The caller lacks abac.view or users.view, or the credential lacks admin:users:read. |  -  |
+|**404** | No user of this organization has this id. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **checkAbac**
 > CheckAbacResponse checkAbac(checkAbacRequest)

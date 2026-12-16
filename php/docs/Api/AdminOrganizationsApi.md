@@ -362,7 +362,7 @@ try {
 ## `adminOrgMembersList()`
 
 ```php
-adminOrgMembersList($orgId, $organizationId): \LumoAuth\ApiClient\Model\AdminOrgMembersListResponse
+adminOrgMembersList($orgId, $organizationId, $page, $limit, $search, $status): \LumoAuth\ApiClient\Model\AdminOrgMembersListResponse
 ```
 
 List organization members
@@ -391,9 +391,13 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminOrganizationsApi(
 );
 $orgId = 'orgId_example'; // string
 $organizationId = 'organizationId_example'; // string
+$page = 1; // int | Page number.
+$limit = 25; // int | Members per page (1 to 100).
+$search = 'search_example'; // string | Members whose email address or name contains this text.
+$status = 'status_example'; // string | Only members with this status.
 
 try {
-    $result = $apiInstance->adminOrgMembersList($orgId, $organizationId);
+    $result = $apiInstance->adminOrgMembersList($orgId, $organizationId, $page, $limit, $search, $status);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminOrganizationsApi->adminOrgMembersList: ', $e->getMessage(), PHP_EOL;
@@ -406,6 +410,10 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
 | **organizationId** | **string**|  | |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| Members per page (1 to 100). | [optional] [default to 25] |
+| **search** | **string**| Members whose email address or name contains this text. | [optional] |
+| **status** | **string**| Only members with this status. | [optional] |
 
 ### Return type
 
@@ -888,7 +896,7 @@ try {
 ## `adminOrganizationsList()`
 
 ```php
-adminOrganizationsList($orgId): \LumoAuth\ApiClient\Model\AdminOrganizationsListResponse
+adminOrganizationsList($orgId, $page, $limit, $search, $isActive): \LumoAuth\ApiClient\Model\AdminOrganizationsListResponse
 ```
 
 List organizations
@@ -916,9 +924,13 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminOrganizationsApi(
     $config
 );
 $orgId = 'orgId_example'; // string
+$page = 1; // int | Page number.
+$limit = 25; // int | Organizations per page (1 to 100).
+$search = 'search_example'; // string | Organizations whose name or slug contains this text.
+$isActive = True; // bool | Only active (`true`) or inactive (`false`) organizations.
 
 try {
-    $result = $apiInstance->adminOrganizationsList($orgId);
+    $result = $apiInstance->adminOrganizationsList($orgId, $page, $limit, $search, $isActive);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminOrganizationsApi->adminOrganizationsList: ', $e->getMessage(), PHP_EOL;
@@ -930,6 +942,10 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| Organizations per page (1 to 100). | [optional] [default to 25] |
+| **search** | **string**| Organizations whose name or slug contains this text. | [optional] |
+| **isActive** | **bool**| Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. | [optional] |
 
 ### Return type
 

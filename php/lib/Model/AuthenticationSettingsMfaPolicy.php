@@ -522,16 +522,7 @@ class AuthenticationSettingsMfaPolicy implements ModelInterface, ArrayAccess, \J
         if (is_null($requirement)) {
             throw new \InvalidArgumentException('non-nullable requirement cannot be null');
         }
-        $allowedValues = $this->getRequirementAllowableValues();
-        if (!in_array($requirement, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'requirement', must be one of '%s'",
-                    $requirement,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['requirement'] = $requirement;
 
         return $this;
@@ -559,15 +550,7 @@ class AuthenticationSettingsMfaPolicy implements ModelInterface, ArrayAccess, \J
         if (is_null($allowedFactors)) {
             throw new \InvalidArgumentException('non-nullable allowedFactors cannot be null');
         }
-        $allowedValues = $this->getAllowedFactorsAllowableValues();
-        if (array_diff($allowedFactors, $allowedValues)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value for 'allowedFactors', must be one of '%s'",
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['allowedFactors'] = $allowedFactors;
 
         return $this;

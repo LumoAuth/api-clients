@@ -33,15 +33,7 @@ class ListUserAuthenticatorsResponse(BaseModel):
     default: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["data", "status", "default"]
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['protected', 'add_backup', 'at_risk']):
-            raise ValueError("must be one of enum values ('protected', 'add_backup', 'at_risk')")
-        return value
+    # `status` is one of: 'protected', 'add_backup', 'at_risk'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -272,15 +272,27 @@ open class AdminOrganizationsAPI {
     }
 
     /**
+     * enum for parameter status
+     */
+    public enum Status_adminOrgMembersList: String, CaseIterable {
+        case active = "active"
+        case suspended = "suspended"
+    }
+
+    /**
      List organization members
      
      - parameter orgId: (path)  
      - parameter organizationId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Members per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) Members whose email address or name contains this text. (optional)
+     - parameter status: (query) Only members with this status. (optional)
      - returns: AdminOrgMembersListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminOrgMembersList(orgId: String, organizationId: String) async throws -> AdminOrgMembersListResponse {
-        return try await adminOrgMembersListWithRequestBuilder(orgId: orgId, organizationId: organizationId).execute().body
+    open class func adminOrgMembersList(orgId: String, organizationId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, status: Status_adminOrgMembersList? = nil) async throws -> AdminOrgMembersListResponse {
+        return try await adminOrgMembersListWithRequestBuilder(orgId: orgId, organizationId: organizationId, page: page, limit: limit, search: search, status: status).execute().body
     }
 
     /**
@@ -294,9 +306,13 @@ open class AdminOrganizationsAPI {
        - name: BearerAuth
      - parameter orgId: (path)  
      - parameter organizationId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Members per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) Members whose email address or name contains this text. (optional)
+     - parameter status: (query) Only members with this status. (optional)
      - returns: RequestBuilder<AdminOrgMembersListResponse> 
      */
-    open class func adminOrgMembersListWithRequestBuilder(orgId: String, organizationId: String) -> RequestBuilder<AdminOrgMembersListResponse> {
+    open class func adminOrgMembersListWithRequestBuilder(orgId: String, organizationId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, status: Status_adminOrgMembersList? = nil) -> RequestBuilder<AdminOrgMembersListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -307,7 +323,13 @@ open class AdminOrganizationsAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "search": (wrappedValue: search?.encodeToJSON(), isExplode: true),
+            "status": (wrappedValue: status?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -676,11 +698,15 @@ open class AdminOrganizationsAPI {
      List organizations
      
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Organizations per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) Organizations whose name or slug contains this text. (optional)
+     - parameter isActive: (query) Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)
      - returns: AdminOrganizationsListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminOrganizationsList(orgId: String) async throws -> AdminOrganizationsListResponse {
-        return try await adminOrganizationsListWithRequestBuilder(orgId: orgId).execute().body
+    open class func adminOrganizationsList(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, isActive: Bool? = nil) async throws -> AdminOrganizationsListResponse {
+        return try await adminOrganizationsListWithRequestBuilder(orgId: orgId, page: page, limit: limit, search: search, isActive: isActive).execute().body
     }
 
     /**
@@ -693,9 +719,13 @@ open class AdminOrganizationsAPI {
        - type: http
        - name: BearerAuth
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Organizations per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) Organizations whose name or slug contains this text. (optional)
+     - parameter isActive: (query) Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)
      - returns: RequestBuilder<AdminOrganizationsListResponse> 
      */
-    open class func adminOrganizationsListWithRequestBuilder(orgId: String) -> RequestBuilder<AdminOrganizationsListResponse> {
+    open class func adminOrganizationsListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, isActive: Bool? = nil) -> RequestBuilder<AdminOrganizationsListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/organizations"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -703,7 +733,13 @@ open class AdminOrganizationsAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "search": (wrappedValue: search?.encodeToJSON(), isExplode: true),
+            "isActive": (wrappedValue: isActive?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

@@ -26,21 +26,21 @@ pub struct PushEnrollmentStarted {
     /// Same link as an intent:// URL pinned to the Android app package, for pages served from this host (Chrome keeps same-site App Links in the browser). Null when it is not available.
     #[serde(rename = "deep_link_android", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub deep_link_android: Option<Option<String>>,
-    #[serde(rename = "activation_code", skip_serializing_if = "Option::is_none")]
-    pub activation_code: Option<String>,
+    #[serde(rename = "activation_code")]
+    pub activation_code: String,
     #[serde(rename = "expires_at", skip_serializing_if = "Option::is_none")]
     pub expires_at: Option<String>,
 }
 
 impl PushEnrollmentStarted {
-    pub fn new() -> PushEnrollmentStarted {
+    pub fn new(activation_code: String) -> PushEnrollmentStarted {
         PushEnrollmentStarted {
             id: None,
             state: None,
             qr_data_uri: None,
             deep_link: None,
             deep_link_android: None,
-            activation_code: None,
+            activation_code,
             expires_at: None,
         }
     }
@@ -50,6 +50,9 @@ impl PushEnrollmentStarted {
 pub enum State {
     #[serde(rename = "pending")]
     Pending,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for State {

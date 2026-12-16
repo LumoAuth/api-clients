@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct AdminPoppyUpdateRequestApisItem: Codable, JSONEncodable, Hashable {
 
-    public enum ModelType: String, Codable, CaseIterable {
+    public enum ModelType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case openapi = "openapi"
         case mcp = "mcp"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var type: ModelType?
     public var url: String?

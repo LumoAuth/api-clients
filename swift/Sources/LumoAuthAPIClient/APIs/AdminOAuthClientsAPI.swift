@@ -306,10 +306,10 @@ open class AdminOAuthClientsAPI {
      
      - parameter orgId: (path)  
      - parameter clientId: (path)  
-     - returns: UpdateClientResponse
+     - returns: EnableClientResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func disableClient(orgId: String, clientId: String) async throws -> UpdateClientResponse {
+    open class func disableClient(orgId: String, clientId: String) async throws -> EnableClientResponse {
         return try await disableClientWithRequestBuilder(orgId: orgId, clientId: clientId).execute().body
     }
 
@@ -324,9 +324,9 @@ open class AdminOAuthClientsAPI {
        - name: BearerAuth
      - parameter orgId: (path)  
      - parameter clientId: (path)  
-     - returns: RequestBuilder<UpdateClientResponse> 
+     - returns: RequestBuilder<EnableClientResponse> 
      */
-    open class func disableClientWithRequestBuilder(orgId: String, clientId: String) -> RequestBuilder<UpdateClientResponse> {
+    open class func disableClientWithRequestBuilder(orgId: String, clientId: String) -> RequestBuilder<EnableClientResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/clients/{clientId}/disable"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -345,7 +345,7 @@ open class AdminOAuthClientsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateClientResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<EnableClientResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
@@ -355,10 +355,10 @@ open class AdminOAuthClientsAPI {
      
      - parameter orgId: (path)  
      - parameter clientId: (path)  
-     - returns: UpdateClientResponse
+     - returns: EnableClientResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func enableClient(orgId: String, clientId: String) async throws -> UpdateClientResponse {
+    open class func enableClient(orgId: String, clientId: String) async throws -> EnableClientResponse {
         return try await enableClientWithRequestBuilder(orgId: orgId, clientId: clientId).execute().body
     }
 
@@ -374,9 +374,9 @@ open class AdminOAuthClientsAPI {
        - name: BearerAuth
      - parameter orgId: (path)  
      - parameter clientId: (path)  
-     - returns: RequestBuilder<UpdateClientResponse> 
+     - returns: RequestBuilder<EnableClientResponse> 
      */
-    open class func enableClientWithRequestBuilder(orgId: String, clientId: String) -> RequestBuilder<UpdateClientResponse> {
+    open class func enableClientWithRequestBuilder(orgId: String, clientId: String) -> RequestBuilder<EnableClientResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/clients/{clientId}/enable"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -395,7 +395,7 @@ open class AdminOAuthClientsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<UpdateClientResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<EnableClientResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
@@ -596,11 +596,15 @@ open class AdminOAuthClientsAPI {
      List OAuth clients
      
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Clients per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) Clients whose name or client ID contains this text (case-sensitive). (optional)
+     - parameter isPublic: (query) Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)
      - returns: ListClientsResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func listClients(orgId: String) async throws -> ListClientsResponse {
-        return try await listClientsWithRequestBuilder(orgId: orgId).execute().body
+    open class func listClients(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, isPublic: Bool? = nil) async throws -> ListClientsResponse {
+        return try await listClientsWithRequestBuilder(orgId: orgId, page: page, limit: limit, search: search, isPublic: isPublic).execute().body
     }
 
     /**
@@ -613,9 +617,13 @@ open class AdminOAuthClientsAPI {
        - type: http
        - name: BearerAuth
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Clients per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) Clients whose name or client ID contains this text (case-sensitive). (optional)
+     - parameter isPublic: (query) Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)
      - returns: RequestBuilder<ListClientsResponse> 
      */
-    open class func listClientsWithRequestBuilder(orgId: String) -> RequestBuilder<ListClientsResponse> {
+    open class func listClientsWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, isPublic: Bool? = nil) -> RequestBuilder<ListClientsResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/clients"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -623,7 +631,13 @@ open class AdminOAuthClientsAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "search": (wrappedValue: search?.encodeToJSON(), isExplode: true),
+            "isPublic": (wrappedValue: isPublic?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

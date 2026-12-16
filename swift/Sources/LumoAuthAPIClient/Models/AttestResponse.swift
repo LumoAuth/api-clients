@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct AttestResponse: Codable, JSONEncodable, Hashable {
 
-    public enum TokenType: String, Codable, CaseIterable {
+    public enum TokenType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case bearer = "Bearer"
         case dpop = "DPoP"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var accessToken: String
     public var tokenType: TokenType

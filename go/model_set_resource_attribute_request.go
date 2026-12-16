@@ -113,7 +113,6 @@ func (o *SetResourceAttributeRequest) UnmarshalJSON(data []byte) (err error) {
 	varSetResourceAttributeRequest := _SetResourceAttributeRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varSetResourceAttributeRequest)
 
 	if err != nil {

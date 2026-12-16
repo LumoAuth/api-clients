@@ -42,8 +42,9 @@ namespace LumoAuth.ApiClient.Model
         /// Initializes a new instance of the <see cref="CheckAbacBulkRequest" /> class.
         /// </summary>
         /// <param name="checks">Each {\&quot;resourceType\&quot;, \&quot;action\&quot;, \&quot;resourceId\&quot;}. (required).</param>
+        /// <param name="userId">Ask about this user instead of the caller, for every check. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key..</param>
         /// <param name="varEnvironment">varEnvironment.</param>
-        public CheckAbacBulkRequest(List<Dictionary<string, Object>> checks = default, Dictionary<string, Object> varEnvironment = default)
+        public CheckAbacBulkRequest(List<Dictionary<string, Object>> checks = default, Guid userId = default, Dictionary<string, Object> varEnvironment = default)
         {
             // to ensure "checks" is required (not null)
             if (checks == null)
@@ -51,6 +52,7 @@ namespace LumoAuth.ApiClient.Model
                 throw new ArgumentNullException("checks is a required property for CheckAbacBulkRequest and cannot be null");
             }
             this.Checks = checks;
+            this.UserId = userId;
             this.VarEnvironment = varEnvironment;
         }
 
@@ -60,6 +62,13 @@ namespace LumoAuth.ApiClient.Model
         /// <value>Each {\&quot;resourceType\&quot;, \&quot;action\&quot;, \&quot;resourceId\&quot;}.</value>
         [DataMember(Name = "checks", IsRequired = true, EmitDefaultValue = true)]
         public List<Dictionary<string, Object>> Checks { get; set; }
+
+        /// <summary>
+        /// Ask about this user instead of the caller, for every check. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key.
+        /// </summary>
+        /// <value>Ask about this user instead of the caller, for every check. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key.</value>
+        [DataMember(Name = "userId", EmitDefaultValue = false)]
+        public Guid UserId { get; set; }
 
         /// <summary>
         /// Gets or Sets VarEnvironment
@@ -76,6 +85,7 @@ namespace LumoAuth.ApiClient.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class CheckAbacBulkRequest {\n");
             sb.Append("  Checks: ").Append(Checks).Append("\n");
+            sb.Append("  UserId: ").Append(UserId).Append("\n");
             sb.Append("  VarEnvironment: ").Append(VarEnvironment).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

@@ -164,7 +164,6 @@ func (o *CheckRelationScopedRequest) UnmarshalJSON(data []byte) (err error) {
 	varCheckRelationScopedRequest := _CheckRelationScopedRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCheckRelationScopedRequest)
 
 	if err != nil {

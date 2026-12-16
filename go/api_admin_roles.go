@@ -969,6 +969,20 @@ type ApiAdminRolesGetUsersRequest struct {
 	ApiService AdminRolesAPI
 	orgId string
 	roleId string
+	page *int32
+	limit *int32
+}
+
+// Page number.
+func (r ApiAdminRolesGetUsersRequest) Page(page int32) ApiAdminRolesGetUsersRequest {
+	r.page = &page
+	return r
+}
+
+// Users per page (1 to 100).
+func (r ApiAdminRolesGetUsersRequest) Limit(limit int32) ApiAdminRolesGetUsersRequest {
+	r.limit = &limit
+	return r
 }
 
 func (r ApiAdminRolesGetUsersRequest) Execute() (*AdminRolesGetUsersResponse, *http.Response, error) {
@@ -1015,6 +1029,18 @@ func (a *AdminRolesAPIService) AdminRolesGetUsersExecute(r ApiAdminRolesGetUsers
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1087,6 +1113,48 @@ type ApiAdminRolesListRequest struct {
 	ctx context.Context
 	ApiService AdminRolesAPI
 	orgId string
+	page *int32
+	limit *int32
+	search *string
+	isSystem *bool
+	sortBy *string
+	sortDir *string
+}
+
+// Page number.
+func (r ApiAdminRolesListRequest) Page(page int32) ApiAdminRolesListRequest {
+	r.page = &page
+	return r
+}
+
+// Roles per page (1 to 100).
+func (r ApiAdminRolesListRequest) Limit(limit int32) ApiAdminRolesListRequest {
+	r.limit = &limit
+	return r
+}
+
+// Roles whose name or slug contains this text (case-sensitive).
+func (r ApiAdminRolesListRequest) Search(search string) ApiAdminRolesListRequest {
+	r.search = &search
+	return r
+}
+
+// Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;).
+func (r ApiAdminRolesListRequest) IsSystem(isSystem bool) ApiAdminRolesListRequest {
+	r.isSystem = &isSystem
+	return r
+}
+
+// Sort field.
+func (r ApiAdminRolesListRequest) SortBy(sortBy string) ApiAdminRolesListRequest {
+	r.sortBy = &sortBy
+	return r
+}
+
+// Sort direction.
+func (r ApiAdminRolesListRequest) SortDir(sortDir string) ApiAdminRolesListRequest {
+	r.sortDir = &sortDir
+	return r
 }
 
 func (r ApiAdminRolesListRequest) Execute() (*AdminRolesListResponse, *http.Response, error) {
@@ -1130,6 +1198,36 @@ func (a *AdminRolesAPIService) AdminRolesListExecute(r ApiAdminRolesListRequest)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
+	}
+	if r.isSystem != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "isSystem", r.isSystem, "form", "")
+	}
+	if r.sortBy != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sortBy", r.sortBy, "form", "")
+	} else {
+		var defaultValue string = "name"
+		r.sortBy = &defaultValue
+	}
+	if r.sortDir != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDir", r.sortDir, "form", "")
+	} else {
+		var defaultValue string = "ASC"
+		r.sortDir = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

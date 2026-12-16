@@ -156,23 +156,17 @@ module LumoAuthApiClient
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] mode Object to be assigned
     def mode=(mode)
-      validator = EnumAttributeValidator.new('String', ["off", "hosted", "external"])
-      unless validator.valid?(mode)
-        fail ArgumentError, "invalid value for \"mode\", must be one of #{validator.allowable_values}."
-      end
       @mode = mode
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] feedback Object to be assigned
     def feedback=(feedback)
-      validator = EnumAttributeValidator.new('String', ["off", "hosted", "external"])
-      unless validator.valid?(feedback)
-        fail ArgumentError, "invalid value for \"feedback\", must be one of #{validator.allowable_values}."
-      end
       @feedback = feedback
     end
 

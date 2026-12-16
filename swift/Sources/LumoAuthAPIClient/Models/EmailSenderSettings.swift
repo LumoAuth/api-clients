@@ -13,9 +13,10 @@ import AnyCodable
 /** Who sends the organization&#39;s mail. The values are those of the organization&#39;s own mail provider (set up in the portal). Without a provider, or while it is switched off, mail is sent by LumoAuth with LumoAuth&#39;s sender. */
 public struct EmailSenderSettings: Codable, JSONEncodable, Hashable {
 
-    public enum Sender: String, Codable, CaseIterable {
+    public enum Sender: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case platform = "platform"
         case provider = "provider"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let fromNameRule = StringRule(minLength: nil, maxLength: 255, pattern: nil)
     /** Who sends the mail now: `provider` while the organization's own mail provider is switched on, else `platform`. */

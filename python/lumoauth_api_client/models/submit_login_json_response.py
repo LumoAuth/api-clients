@@ -31,12 +31,7 @@ class SubmitLoginJsonResponse(BaseModel):
     challenge_url: Optional[StrictStr] = Field(default=None, description="Path of the MFA challenge page; only when status=mfa_required.")
     __properties: ClassVar[List[str]] = ["status", "challenge_url"]
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['complete', 'mfa_required']):
-            raise ValueError("must be one of enum values ('complete', 'mfa_required')")
-        return value
+    # `status` is one of: 'complete', 'mfa_required'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -21,7 +21,7 @@ pub struct OAuthClientWrite {
     pub redirect_uris: Option<Vec<String>>,
     #[serde(rename = "scopes", skip_serializing_if = "Option::is_none")]
     pub scopes: Option<Vec<String>>,
-    /// At least one grant type.
+    /// At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled.
     #[serde(rename = "grantTypes", skip_serializing_if = "Option::is_none")]
     pub grant_types: Option<Vec<String>>,
     /// false makes a public client (no secret, PKCE).
@@ -29,7 +29,7 @@ pub struct OAuthClientWrite {
     pub is_confidential: Option<bool>,
     #[serde(rename = "requiresPkce", skip_serializing_if = "Option::is_none")]
     pub requires_pkce: Option<bool>,
-    /// Needs a confidential client and the ciba plan feature.
+    /// Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it.
     #[serde(rename = "cibaEnabled", skip_serializing_if = "Option::is_none")]
     pub ciba_enabled: Option<bool>,
     /// Browser CORS origins: http or https, a host, no path, query or fragment. Stored as scheme://host[:port].
@@ -76,6 +76,9 @@ pub struct OAuthClientWrite {
     /// Allow token exchange (RFC 8693) for this client.
     #[serde(rename = "tokenExchangeEnabled", skip_serializing_if = "Option::is_none")]
     pub token_exchange_enabled: Option<bool>,
+    /// Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] = any.
+    #[serde(rename = "audienceUris", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub audience_uris: Option<Option<Vec<String>>>,
     /// The organization's authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] = none.
     #[serde(rename = "authorizationDetailsTypes", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub authorization_details_types: Option<Option<Vec<String>>>,
@@ -107,6 +110,7 @@ impl OAuthClientWrite {
             attester_issuer: None,
             attester_jwks_uri: None,
             token_exchange_enabled: None,
+            audience_uris: None,
             authorization_details_types: None,
         }
     }
@@ -118,6 +122,9 @@ pub enum AccessTokenFormat {
     Opaque,
     #[serde(rename = "jwt")]
     Jwt,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for AccessTokenFormat {
@@ -136,6 +143,9 @@ pub enum TokenEndpointAuthMethod {
     PrivateKeyJwt,
     #[serde(rename = "none")]
     None,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for TokenEndpointAuthMethod {
@@ -152,6 +162,9 @@ pub enum FapiMode {
     Fapi2Baseline,
     #[serde(rename = "fapi2_advanced")]
     Fapi2Advanced,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for FapiMode {

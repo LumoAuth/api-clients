@@ -30,6 +30,7 @@ Inbound SCIM server settings (entity defaults merged with the stored values).
 | SOFT_DELETE | &quot;soft_delete&quot; |
 | DEACTIVATE | &quot;deactivate&quot; |
 | HARD_DELETE | &quot;hard_delete&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

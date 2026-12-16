@@ -36,6 +36,12 @@ import type { AdminMcpServersGrantsSetResponse } from '../models';
 // @ts-ignore
 import type { AdminMcpServersListResponse } from '../models';
 // @ts-ignore
+import type { AdminMcpServersUserGrantsListResponse } from '../models';
+// @ts-ignore
+import type { AdminMcpServersUserGrantsRemoveResponse } from '../models';
+// @ts-ignore
+import type { AdminMcpServersUserGrantsSetResponse } from '../models';
+// @ts-ignore
 import type { McpServerWrite } from '../models';
 // @ts-ignore
 import type { MessageResponse } from '../models';
@@ -340,14 +346,74 @@ export const AdminMcpApiAxiosParamCreator = function (configuration?: Configurat
          * 
          * @summary List MCP servers
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] MCP servers per page (1 to 100).
+         * @param {string} [search] MCP servers whose name, server ID or resource URI contains this text (case-sensitive).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminMcpServersList: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminMcpServersList: async (orgId: string, page?: number, limit?: number, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminMcpServersList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/mcp/servers`
                 .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+         * @summary List the people allowed to call tools of an MCP server
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersUserGrantsList: async (orgId: string, serverId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminMcpServersUserGrantsList', 'orgId', orgId)
+            // verify required parameter 'serverId' is not null or undefined
+            assertParamExists('adminMcpServersUserGrantsList', 'serverId', serverId)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -371,6 +437,110 @@ export const AdminMcpApiAxiosParamCreator = function (configuration?: Configurat
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Remove every grant of a user on an MCP server
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {string} userId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersUserGrantsRemove: async (orgId: string, serverId: string, userId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminMcpServersUserGrantsRemove', 'orgId', orgId)
+            // verify required parameter 'serverId' is not null or undefined
+            assertParamExists('adminMcpServersUserGrantsRemove', 'serverId', serverId)
+            // verify required parameter 'userId' is not null or undefined
+            assertParamExists('adminMcpServersUserGrantsRemove', 'userId', userId)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)))
+                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Needs `agents.edit` and `zanzibar.create`; taking a grant away with it also needs `zanzibar.delete`.
+         * @summary Set the tools of an MCP server that a user may call
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {string} userId 
+         * @param {AdminMcpServersGrantsSetRequest} adminMcpServersGrantsSetRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersUserGrantsSet: async (orgId: string, serverId: string, userId: string, adminMcpServersGrantsSetRequest: AdminMcpServersGrantsSetRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminMcpServersUserGrantsSet', 'orgId', orgId)
+            // verify required parameter 'serverId' is not null or undefined
+            assertParamExists('adminMcpServersUserGrantsSet', 'serverId', serverId)
+            // verify required parameter 'userId' is not null or undefined
+            assertParamExists('adminMcpServersUserGrantsSet', 'userId', userId)
+            // verify required parameter 'adminMcpServersGrantsSetRequest' is not null or undefined
+            assertParamExists('adminMcpServersUserGrantsSet', 'adminMcpServersGrantsSetRequest', adminMcpServersGrantsSetRequest)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)))
+                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(adminMcpServersGrantsSetRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -581,13 +751,61 @@ export const AdminMcpApiFp = function(configuration?: Configuration) {
          * 
          * @summary List MCP servers
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] MCP servers per page (1 to 100).
+         * @param {string} [search] MCP servers whose name, server ID or resource URI contains this text (case-sensitive).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminMcpServersList(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminMcpServersListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminMcpServersList(orgId, options);
+        async adminMcpServersList(orgId: string, page?: number, limit?: number, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminMcpServersListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminMcpServersList(orgId, page, limit, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminMcpApi.adminMcpServersList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+         * @summary List the people allowed to call tools of an MCP server
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminMcpServersUserGrantsList(orgId: string, serverId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminMcpServersUserGrantsListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminMcpServersUserGrantsList(orgId, serverId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminMcpApi.adminMcpServersUserGrantsList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @summary Remove every grant of a user on an MCP server
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {string} userId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminMcpServersUserGrantsRemove(orgId: string, serverId: string, userId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminMcpServersUserGrantsRemoveResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminMcpServersUserGrantsRemove(orgId, serverId, userId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminMcpApi.adminMcpServersUserGrantsRemove']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Needs `agents.edit` and `zanzibar.create`; taking a grant away with it also needs `zanzibar.delete`.
+         * @summary Set the tools of an MCP server that a user may call
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {string} userId 
+         * @param {AdminMcpServersGrantsSetRequest} adminMcpServersGrantsSetRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminMcpServersUserGrantsSet(orgId: string, serverId: string, userId: string, adminMcpServersGrantsSetRequest: AdminMcpServersGrantsSetRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminMcpServersUserGrantsSetResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminMcpServersUserGrantsSet(orgId, serverId, userId, adminMcpServersGrantsSetRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminMcpApi.adminMcpServersUserGrantsSet']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -698,7 +916,37 @@ export const AdminMcpApiFactory = function (configuration?: Configuration, baseP
          * @throws {RequiredError}
          */
         adminMcpServersList(requestParameters: AdminMcpApiAdminMcpServersListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersListResponse> {
-            return localVarFp.adminMcpServersList(requestParameters.orgId, options).then((request) => request(axios, basePath));
+            return localVarFp.adminMcpServersList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.search, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+         * @summary List the people allowed to call tools of an MCP server
+         * @param {AdminMcpApiAdminMcpServersUserGrantsListRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersUserGrantsList(requestParameters: AdminMcpApiAdminMcpServersUserGrantsListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersUserGrantsListResponse> {
+            return localVarFp.adminMcpServersUserGrantsList(requestParameters.orgId, requestParameters.serverId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Remove every grant of a user on an MCP server
+         * @param {AdminMcpApiAdminMcpServersUserGrantsRemoveRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersUserGrantsRemove(requestParameters: AdminMcpApiAdminMcpServersUserGrantsRemoveRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersUserGrantsRemoveResponse> {
+            return localVarFp.adminMcpServersUserGrantsRemove(requestParameters.orgId, requestParameters.serverId, requestParameters.userId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Needs `agents.edit` and `zanzibar.create`; taking a grant away with it also needs `zanzibar.delete`.
+         * @summary Set the tools of an MCP server that a user may call
+         * @param {AdminMcpApiAdminMcpServersUserGrantsSetRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersUserGrantsSet(requestParameters: AdminMcpApiAdminMcpServersUserGrantsSetRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersUserGrantsSetResponse> {
+            return localVarFp.adminMcpServersUserGrantsSet(requestParameters.orgId, requestParameters.serverId, requestParameters.userId, requestParameters.adminMcpServersGrantsSetRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * Only the fields that are sent change; each is judged as on create. `resource_uri` cannot be changed (400): register a new server for another address. Changes apply to the next token request.
@@ -798,6 +1046,36 @@ export interface AdminMcpApiInterface {
      * @memberof AdminMcpApiInterface
      */
     adminMcpServersList(requestParameters: AdminMcpApiAdminMcpServersListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersListResponse>;
+
+    /**
+     * One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+     * @summary List the people allowed to call tools of an MCP server
+     * @param {AdminMcpApiAdminMcpServersUserGrantsListRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApiInterface
+     */
+    adminMcpServersUserGrantsList(requestParameters: AdminMcpApiAdminMcpServersUserGrantsListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersUserGrantsListResponse>;
+
+    /**
+     * 
+     * @summary Remove every grant of a user on an MCP server
+     * @param {AdminMcpApiAdminMcpServersUserGrantsRemoveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApiInterface
+     */
+    adminMcpServersUserGrantsRemove(requestParameters: AdminMcpApiAdminMcpServersUserGrantsRemoveRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersUserGrantsRemoveResponse>;
+
+    /**
+     * Needs `agents.edit` and `zanzibar.create`; taking a grant away with it also needs `zanzibar.delete`.
+     * @summary Set the tools of an MCP server that a user may call
+     * @param {AdminMcpApiAdminMcpServersUserGrantsSetRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApiInterface
+     */
+    adminMcpServersUserGrantsSet(requestParameters: AdminMcpApiAdminMcpServersUserGrantsSetRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersUserGrantsSetResponse>;
 
     /**
      * Only the fields that are sent change; each is judged as on create. `resource_uri` cannot be changed (400): register a new server for another address. Changes apply to the next token request.
@@ -987,6 +1265,111 @@ export interface AdminMcpApiAdminMcpServersListRequest {
      * @memberof AdminMcpApiAdminMcpServersList
      */
     readonly orgId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminMcpApiAdminMcpServersList
+     */
+    readonly page?: number
+
+    /**
+     * MCP servers per page (1 to 100).
+     * @type {number}
+     * @memberof AdminMcpApiAdminMcpServersList
+     */
+    readonly limit?: number
+
+    /**
+     * MCP servers whose name, server ID or resource URI contains this text (case-sensitive).
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersList
+     */
+    readonly search?: string
+}
+
+/**
+ * Request parameters for adminMcpServersUserGrantsList operation in AdminMcpApi.
+ * @export
+ * @interface AdminMcpApiAdminMcpServersUserGrantsListRequest
+ */
+export interface AdminMcpApiAdminMcpServersUserGrantsListRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersUserGrantsList
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersUserGrantsList
+     */
+    readonly serverId: string
+}
+
+/**
+ * Request parameters for adminMcpServersUserGrantsRemove operation in AdminMcpApi.
+ * @export
+ * @interface AdminMcpApiAdminMcpServersUserGrantsRemoveRequest
+ */
+export interface AdminMcpApiAdminMcpServersUserGrantsRemoveRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersUserGrantsRemove
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersUserGrantsRemove
+     */
+    readonly serverId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersUserGrantsRemove
+     */
+    readonly userId: string
+}
+
+/**
+ * Request parameters for adminMcpServersUserGrantsSet operation in AdminMcpApi.
+ * @export
+ * @interface AdminMcpApiAdminMcpServersUserGrantsSetRequest
+ */
+export interface AdminMcpApiAdminMcpServersUserGrantsSetRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersUserGrantsSet
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersUserGrantsSet
+     */
+    readonly serverId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersUserGrantsSet
+     */
+    readonly userId: string
+
+    /**
+     * 
+     * @type {AdminMcpServersGrantsSetRequest}
+     * @memberof AdminMcpApiAdminMcpServersUserGrantsSet
+     */
+    readonly adminMcpServersGrantsSetRequest: AdminMcpServersGrantsSetRequest
 }
 
 /**
@@ -1133,7 +1516,43 @@ export class AdminMcpApi extends BaseAPI implements AdminMcpApiInterface {
      * @memberof AdminMcpApi
      */
     public adminMcpServersList(requestParameters: AdminMcpApiAdminMcpServersListRequest, options?: RawAxiosRequestConfig) {
-        return AdminMcpApiFp(this.configuration).adminMcpServersList(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+        return AdminMcpApiFp(this.configuration).adminMcpServersList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+     * @summary List the people allowed to call tools of an MCP server
+     * @param {AdminMcpApiAdminMcpServersUserGrantsListRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApi
+     */
+    public adminMcpServersUserGrantsList(requestParameters: AdminMcpApiAdminMcpServersUserGrantsListRequest, options?: RawAxiosRequestConfig) {
+        return AdminMcpApiFp(this.configuration).adminMcpServersUserGrantsList(requestParameters.orgId, requestParameters.serverId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Remove every grant of a user on an MCP server
+     * @param {AdminMcpApiAdminMcpServersUserGrantsRemoveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApi
+     */
+    public adminMcpServersUserGrantsRemove(requestParameters: AdminMcpApiAdminMcpServersUserGrantsRemoveRequest, options?: RawAxiosRequestConfig) {
+        return AdminMcpApiFp(this.configuration).adminMcpServersUserGrantsRemove(requestParameters.orgId, requestParameters.serverId, requestParameters.userId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Needs `agents.edit` and `zanzibar.create`; taking a grant away with it also needs `zanzibar.delete`.
+     * @summary Set the tools of an MCP server that a user may call
+     * @param {AdminMcpApiAdminMcpServersUserGrantsSetRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApi
+     */
+    public adminMcpServersUserGrantsSet(requestParameters: AdminMcpApiAdminMcpServersUserGrantsSetRequest, options?: RawAxiosRequestConfig) {
+        return AdminMcpApiFp(this.configuration).adminMcpServersUserGrantsSet(requestParameters.orgId, requestParameters.serverId, requestParameters.userId, requestParameters.adminMcpServersGrantsSetRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

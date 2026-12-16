@@ -29,7 +29,7 @@ class SsfStream(BaseModel):
     """
     SsfStream
     """ # noqa: E501
-    stream_id: Optional[StrictStr] = None
+    stream_id: StrictStr
     iss: Optional[StrictStr] = None
     aud: Optional[StrictStr] = None
     delivery: Optional[SsfStreamDelivery] = None
@@ -40,15 +40,7 @@ class SsfStream(BaseModel):
     created_at: Optional[datetime] = None
     __properties: ClassVar[List[str]] = ["stream_id", "iss", "aud", "delivery", "events_supported", "events_requested", "events_delivered", "status", "created_at"]
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['enabled', 'paused', 'disabled']):
-            raise ValueError("must be one of enum values ('enabled', 'paused', 'disabled')")
-        return value
+    # `status` is one of: 'enabled', 'paused', 'disabled'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

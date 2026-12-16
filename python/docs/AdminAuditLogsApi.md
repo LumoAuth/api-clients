@@ -150,7 +150,7 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     severity = 'severity_example' # str |  (optional)
     status = 'status_example' # str | Result of the event. (optional)
     ip_address = 'ip_address_example' # str |  (optional)
-    search = 'search_example' # str | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)
+    search = 'search_example' # str | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
     trace_id = 'trace_id_example' # str | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
     var_from = '2013-10-20T19:20:30+01:00' # datetime | Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
     to = '2013-10-20T19:20:30+01:00' # datetime | Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
@@ -181,7 +181,7 @@ Name | Type | Description  | Notes
  **severity** | **str**|  | [optional] 
  **status** | **str**| Result of the event. | [optional] 
  **ip_address** | **str**|  | [optional] 
- **search** | **str**| Text in the message, error message, event type, actor id or name, target name, client id or trace ID. | [optional] 
+ **search** | **str**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] 
  **trace_id** | **str**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] 
  **var_from** | **datetime**| Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] 
  **to** | **datetime**| Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] 
@@ -346,7 +346,7 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     severity = 'severity_example' # str |  (optional)
     status = 'status_example' # str | Result of the event. (optional)
     ip_address = 'ip_address_example' # str |  (optional)
-    search = 'search_example' # str | Text in the message, error message, event type, actor id or name, target name, client id or trace ID. (optional)
+    search = 'search_example' # str | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
     trace_id = 'trace_id_example' # str | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
     var_from = '2013-10-20T19:20:30+01:00' # datetime | Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
     to = '2013-10-20T19:20:30+01:00' # datetime | Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
@@ -378,7 +378,7 @@ Name | Type | Description  | Notes
  **severity** | **str**|  | [optional] 
  **status** | **str**| Result of the event. | [optional] 
  **ip_address** | **str**|  | [optional] 
- **search** | **str**| Text in the message, error message, event type, actor id or name, target name, client id or trace ID. | [optional] 
+ **search** | **str**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] 
  **trace_id** | **str**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] 
  **var_from** | **datetime**| Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] 
  **to** | **datetime**| Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] 

@@ -12,18 +12,19 @@ import AnyCodable
 
 public struct TotpEnrollmentStarted: Codable, JSONEncodable, Hashable {
 
-    public enum State: String, Codable, CaseIterable {
+    public enum State: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case pending = "pending"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var id: String?
     public var state: State?
     public var otpauthUri: String?
-    public var secret: String?
+    public var secret: String
     public var secretGrouped: String?
     public var qrDataUri: String?
     public var expiresAt: Date?
 
-    public init(id: String? = nil, state: State? = nil, otpauthUri: String? = nil, secret: String? = nil, secretGrouped: String? = nil, qrDataUri: String? = nil, expiresAt: Date? = nil) {
+    public init(id: String? = nil, state: State? = nil, otpauthUri: String? = nil, secret: String, secretGrouped: String? = nil, qrDataUri: String? = nil, expiresAt: Date? = nil) {
         self.id = id
         self.state = state
         self.otpauthUri = otpauthUri
@@ -50,7 +51,7 @@ public struct TotpEnrollmentStarted: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(id, forKey: .id)
         try container.encodeIfPresent(state, forKey: .state)
         try container.encodeIfPresent(otpauthUri, forKey: .otpauthUri)
-        try container.encodeIfPresent(secret, forKey: .secret)
+        try container.encode(secret, forKey: .secret)
         try container.encodeIfPresent(secretGrouped, forKey: .secretGrouped)
         try container.encodeIfPresent(qrDataUri, forKey: .qrDataUri)
         try container.encodeIfPresent(expiresAt, forKey: .expiresAt)

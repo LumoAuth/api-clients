@@ -265,11 +265,13 @@ open class AdminGroupsAPI {
      
      - parameter orgId: (path)  
      - parameter groupId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Members per page (1 to 100). (optional, default to 25)
      - returns: AdminGroupsGetMembersResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminGroupsGetMembers(orgId: String, groupId: String) async throws -> AdminGroupsGetMembersResponse {
-        return try await adminGroupsGetMembersWithRequestBuilder(orgId: orgId, groupId: groupId).execute().body
+    open class func adminGroupsGetMembers(orgId: String, groupId: String, page: Int? = nil, limit: Int? = nil) async throws -> AdminGroupsGetMembersResponse {
+        return try await adminGroupsGetMembersWithRequestBuilder(orgId: orgId, groupId: groupId, page: page, limit: limit).execute().body
     }
 
     /**
@@ -283,9 +285,11 @@ open class AdminGroupsAPI {
        - name: BearerAuth
      - parameter orgId: (path)  
      - parameter groupId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Members per page (1 to 100). (optional, default to 25)
      - returns: RequestBuilder<AdminGroupsGetMembersResponse> 
      */
-    open class func adminGroupsGetMembersWithRequestBuilder(orgId: String, groupId: String) -> RequestBuilder<AdminGroupsGetMembersResponse> {
+    open class func adminGroupsGetMembersWithRequestBuilder(orgId: String, groupId: String, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<AdminGroupsGetMembersResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/groups/{groupId}/members"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -296,7 +300,11 @@ open class AdminGroupsAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -359,14 +367,36 @@ open class AdminGroupsAPI {
     }
 
     /**
+     * enum for parameter sortBy
+     */
+    public enum SortBy_adminGroupsList: String, CaseIterable {
+        case name = "name"
+        case slug = "slug"
+        case createdat = "createdAt"
+    }
+
+    /**
+     * enum for parameter sortDir
+     */
+    public enum SortDir_adminGroupsList: String, CaseIterable {
+        case asc = "ASC"
+        case desc = "DESC"
+    }
+
+    /**
      List all groups in the organization
      
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Groups per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) Groups whose name or slug contains this text (case-sensitive). (optional)
+     - parameter sortBy: (query) Sort field. (optional, default to .name)
+     - parameter sortDir: (query) Sort direction. (optional, default to .asc)
      - returns: AdminGroupsListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminGroupsList(orgId: String) async throws -> AdminGroupsListResponse {
-        return try await adminGroupsListWithRequestBuilder(orgId: orgId).execute().body
+    open class func adminGroupsList(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, sortBy: SortBy_adminGroupsList? = nil, sortDir: SortDir_adminGroupsList? = nil) async throws -> AdminGroupsListResponse {
+        return try await adminGroupsListWithRequestBuilder(orgId: orgId, page: page, limit: limit, search: search, sortBy: sortBy, sortDir: sortDir).execute().body
     }
 
     /**
@@ -379,9 +409,14 @@ open class AdminGroupsAPI {
        - type: http
        - name: BearerAuth
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Groups per page (1 to 100). (optional, default to 25)
+     - parameter search: (query) Groups whose name or slug contains this text (case-sensitive). (optional)
+     - parameter sortBy: (query) Sort field. (optional, default to .name)
+     - parameter sortDir: (query) Sort direction. (optional, default to .asc)
      - returns: RequestBuilder<AdminGroupsListResponse> 
      */
-    open class func adminGroupsListWithRequestBuilder(orgId: String) -> RequestBuilder<AdminGroupsListResponse> {
+    open class func adminGroupsListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, sortBy: SortBy_adminGroupsList? = nil, sortDir: SortDir_adminGroupsList? = nil) -> RequestBuilder<AdminGroupsListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/groups"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -389,7 +424,14 @@ open class AdminGroupsAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "search": (wrappedValue: search?.encodeToJSON(), isExplode: true),
+            "sortBy": (wrappedValue: sortBy?.encodeToJSON(), isExplode: true),
+            "sortDir": (wrappedValue: sortDir?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :

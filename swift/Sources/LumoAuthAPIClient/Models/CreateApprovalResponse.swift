@@ -12,10 +12,11 @@ import AnyCodable
 
 public struct CreateApprovalResponse: Codable, JSONEncodable, Hashable {
 
-    public enum Delivery: String, Codable, CaseIterable {
+    public enum Delivery: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case push = "push"
         case slack = "slack"
         case discord = "discord"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var approvalToken: String?
     public var status: String?

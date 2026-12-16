@@ -293,10 +293,12 @@ export const AdminGroupsApiAxiosParamCreator = function (configuration?: Configu
          * @summary Get group members
          * @param {string} orgId 
          * @param {string} groupId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Members per page (1 to 100).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminGroupsGetMembers: async (orgId: string, groupId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminGroupsGetMembers: async (orgId: string, groupId: string, page?: number, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminGroupsGetMembers', 'orgId', orgId)
             // verify required parameter 'groupId' is not null or undefined
@@ -321,6 +323,14 @@ export const AdminGroupsApiAxiosParamCreator = function (configuration?: Configu
             // authentication BearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
 
 
     
@@ -382,10 +392,15 @@ export const AdminGroupsApiAxiosParamCreator = function (configuration?: Configu
          * 
          * @summary List all groups in the organization
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Groups per page (1 to 100).
+         * @param {string} [search] Groups whose name or slug contains this text (case-sensitive).
+         * @param {AdminGroupsListSortBy} [sortBy] Sort field.
+         * @param {AdminGroupsListSortDir} [sortDir] Sort direction.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminGroupsList: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminGroupsList: async (orgId: string, page?: number, limit?: number, search?: string, sortBy?: AdminGroupsListSortBy, sortDir?: AdminGroupsListSortDir, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminGroupsList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/groups`
@@ -407,6 +422,26 @@ export const AdminGroupsApiAxiosParamCreator = function (configuration?: Configu
             // authentication BearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
+            if (sortBy !== undefined) {
+                localVarQueryParameter['sortBy'] = sortBy;
+            }
+
+            if (sortDir !== undefined) {
+                localVarQueryParameter['sortDir'] = sortDir;
+            }
 
 
     
@@ -757,11 +792,13 @@ export const AdminGroupsApiFp = function(configuration?: Configuration) {
          * @summary Get group members
          * @param {string} orgId 
          * @param {string} groupId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Members per page (1 to 100).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminGroupsGetMembers(orgId: string, groupId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminGroupsGetMembersResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminGroupsGetMembers(orgId, groupId, options);
+        async adminGroupsGetMembers(orgId: string, groupId: string, page?: number, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminGroupsGetMembersResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminGroupsGetMembers(orgId, groupId, page, limit, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminGroupsApi.adminGroupsGetMembers']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -784,11 +821,16 @@ export const AdminGroupsApiFp = function(configuration?: Configuration) {
          * 
          * @summary List all groups in the organization
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Groups per page (1 to 100).
+         * @param {string} [search] Groups whose name or slug contains this text (case-sensitive).
+         * @param {AdminGroupsListSortBy} [sortBy] Sort field.
+         * @param {AdminGroupsListSortDir} [sortDir] Sort direction.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminGroupsList(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminGroupsListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminGroupsList(orgId, options);
+        async adminGroupsList(orgId: string, page?: number, limit?: number, search?: string, sortBy?: AdminGroupsListSortBy, sortDir?: AdminGroupsListSortDir, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminGroupsListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminGroupsList(orgId, page, limit, search, sortBy, sortDir, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminGroupsApi.adminGroupsList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -936,7 +978,7 @@ export const AdminGroupsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         adminGroupsGetMembers(requestParameters: AdminGroupsApiAdminGroupsGetMembersRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminGroupsGetMembersResponse> {
-            return localVarFp.adminGroupsGetMembers(requestParameters.orgId, requestParameters.groupId, options).then((request) => request(axios, basePath));
+            return localVarFp.adminGroupsGetMembers(requestParameters.orgId, requestParameters.groupId, requestParameters.page, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -956,7 +998,7 @@ export const AdminGroupsApiFactory = function (configuration?: Configuration, ba
          * @throws {RequiredError}
          */
         adminGroupsList(requestParameters: AdminGroupsApiAdminGroupsListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminGroupsListResponse> {
-            return localVarFp.adminGroupsList(requestParameters.orgId, options).then((request) => request(axios, basePath));
+            return localVarFp.adminGroupsList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.search, requestParameters.sortBy, requestParameters.sortDir, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1287,6 +1329,20 @@ export interface AdminGroupsApiAdminGroupsGetMembersRequest {
      * @memberof AdminGroupsApiAdminGroupsGetMembers
      */
     readonly groupId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminGroupsApiAdminGroupsGetMembers
+     */
+    readonly page?: number
+
+    /**
+     * Members per page (1 to 100).
+     * @type {number}
+     * @memberof AdminGroupsApiAdminGroupsGetMembers
+     */
+    readonly limit?: number
 }
 
 /**
@@ -1322,6 +1378,41 @@ export interface AdminGroupsApiAdminGroupsListRequest {
      * @memberof AdminGroupsApiAdminGroupsList
      */
     readonly orgId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminGroupsApiAdminGroupsList
+     */
+    readonly page?: number
+
+    /**
+     * Groups per page (1 to 100).
+     * @type {number}
+     * @memberof AdminGroupsApiAdminGroupsList
+     */
+    readonly limit?: number
+
+    /**
+     * Groups whose name or slug contains this text (case-sensitive).
+     * @type {string}
+     * @memberof AdminGroupsApiAdminGroupsList
+     */
+    readonly search?: string
+
+    /**
+     * Sort field.
+     * @type {'name' | 'slug' | 'createdAt'}
+     * @memberof AdminGroupsApiAdminGroupsList
+     */
+    readonly sortBy?: AdminGroupsListSortBy
+
+    /**
+     * Sort direction.
+     * @type {'ASC' | 'DESC'}
+     * @memberof AdminGroupsApiAdminGroupsList
+     */
+    readonly sortDir?: AdminGroupsListSortDir
 }
 
 /**
@@ -1540,7 +1631,7 @@ export class AdminGroupsApi extends BaseAPI implements AdminGroupsApiInterface {
      * @memberof AdminGroupsApi
      */
     public adminGroupsGetMembers(requestParameters: AdminGroupsApiAdminGroupsGetMembersRequest, options?: RawAxiosRequestConfig) {
-        return AdminGroupsApiFp(this.configuration).adminGroupsGetMembers(requestParameters.orgId, requestParameters.groupId, options).then((request) => request(this.axios, this.basePath));
+        return AdminGroupsApiFp(this.configuration).adminGroupsGetMembers(requestParameters.orgId, requestParameters.groupId, requestParameters.page, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1564,7 +1655,7 @@ export class AdminGroupsApi extends BaseAPI implements AdminGroupsApiInterface {
      * @memberof AdminGroupsApi
      */
     public adminGroupsList(requestParameters: AdminGroupsApiAdminGroupsListRequest, options?: RawAxiosRequestConfig) {
-        return AdminGroupsApiFp(this.configuration).adminGroupsList(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+        return AdminGroupsApiFp(this.configuration).adminGroupsList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.search, requestParameters.sortBy, requestParameters.sortDir, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1628,3 +1719,20 @@ export class AdminGroupsApi extends BaseAPI implements AdminGroupsApiInterface {
     }
 }
 
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminGroupsListSortBy {
+    NAME = 'name',
+    SLUG = 'slug',
+    CREATED_AT = 'createdAt'
+}
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminGroupsListSortDir {
+    ASC = 'ASC',
+    DESC = 'DESC'
+}

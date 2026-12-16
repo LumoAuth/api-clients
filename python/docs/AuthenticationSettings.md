@@ -27,8 +27,9 @@ Name | Type | Description | Notes
 **cimd_enabled** | **bool** | Accept Client ID Metadata Documents (an https URL as client_id). On by default on every plan; set false to opt the organization out. | [optional] [default to True]
 **cimd_allowed_domains** | **List[str]** |  | [optional] 
 **cimd_localhost_redirect_policy** | **str** |  | [optional] 
-**xaa_idp_enabled** | **bool** |  | [optional] 
-**xaa_resource_enabled** | **bool** |  | [optional] 
+**xaa_idp_enabled** | **bool** | Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains). | [optional] 
+**xaa_resource_enabled** | **bool** | Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains). | [optional] 
+**xaa_resource_require_scope** | **bool** | Refuse an identity assertion that has no scope claim. | [optional] 
 **progressive_profiling** | [**AuthenticationSettingsProgressiveProfiling**](AuthenticationSettingsProgressiveProfiling.md) |  | [optional] 
 
 ## Example

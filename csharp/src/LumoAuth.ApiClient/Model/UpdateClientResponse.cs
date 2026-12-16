@@ -38,10 +38,12 @@ namespace LumoAuth.ApiClient.Model
         /// </summary>
         /// <param name="data">data.</param>
         /// <param name="message">message.</param>
-        public UpdateClientResponse(OAuthClient data = default, string message = default)
+        /// <param name="ignoredFields">Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none..</param>
+        public UpdateClientResponse(OAuthClient data = default, string message = default, List<string> ignoredFields = default)
         {
             this.Data = data;
             this.Message = message;
+            this.IgnoredFields = ignoredFields;
         }
 
         /// <summary>
@@ -57,6 +59,13 @@ namespace LumoAuth.ApiClient.Model
         public string Message { get; set; }
 
         /// <summary>
+        /// Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none.
+        /// </summary>
+        /// <value>Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none.</value>
+        [DataMember(Name = "ignoredFields", EmitDefaultValue = false)]
+        public List<string> IgnoredFields { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -66,6 +75,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("class UpdateClientResponse {\n");
             sb.Append("  Data: ").Append(Data).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
+            sb.Append("  IgnoredFields: ").Append(IgnoredFields).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

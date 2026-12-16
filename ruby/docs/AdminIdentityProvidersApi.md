@@ -533,7 +533,7 @@ end
 
 ## admin_social_providers_list
 
-> <AdminSocialProvidersListResponse> admin_social_providers_list(org_id)
+> <AdminSocialProvidersListResponse> admin_social_providers_list(org_id, opts)
 
 List social login providers
 
@@ -555,10 +555,18 @@ end
 
 api_instance = LumoAuthApiClient::AdminIdentityProvidersApi.new
 org_id = 'org_id_example' # String | 
+opts = {
+  page: 56, # Integer | Page number.
+  limit: 56, # Integer | Providers per page (1 to 100).
+  enabled: true, # Boolean | Only enabled (`true`) or disabled (`false`) providers.
+  provider: 'provider_example', # String | Only the provider with this key, for example `google`.
+  sort_by: 'provider', # String | Sort field.
+  sort_dir: 'ASC' # String | Sort direction. Used only together with sortBy.
+}
 
 begin
   # List social login providers
-  result = api_instance.admin_social_providers_list(org_id)
+  result = api_instance.admin_social_providers_list(org_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminIdentityProvidersApi->admin_social_providers_list: #{e}"
@@ -569,12 +577,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AdminSocialProvidersListResponse>, Integer, Hash)> admin_social_providers_list_with_http_info(org_id)
+> <Array(<AdminSocialProvidersListResponse>, Integer, Hash)> admin_social_providers_list_with_http_info(org_id, opts)
 
 ```ruby
 begin
   # List social login providers
-  data, status_code, headers = api_instance.admin_social_providers_list_with_http_info(org_id)
+  data, status_code, headers = api_instance.admin_social_providers_list_with_http_info(org_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AdminSocialProvidersListResponse>
@@ -588,6 +596,12 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Providers per page (1 to 100). | [optional][default to 25] |
+| **enabled** | **Boolean** | Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. | [optional] |
+| **provider** | **String** | Only the provider with this key, for example &#x60;google&#x60;. | [optional] |
+| **sort_by** | **String** | Sort field. | [optional] |
+| **sort_dir** | **String** | Sort direction. Used only together with sortBy. | [optional][default to &#39;ASC&#39;] |
 
 ### Return type
 

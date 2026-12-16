@@ -77,7 +77,7 @@ class OpenIdConfiguration(BaseModel):
     entity_profiles_supported: Optional[List[StrictStr]] = None
     client_id_metadata_document_supported: Optional[StrictBool] = Field(default=None, description="Present (true) unless the organization switched Client ID Metadata Documents off.")
     protected_resources: Optional[List[StrictStr]] = Field(default=None, description="Personal Agent Protocol: https://{domain} for each of the organization's Company domains, then the other resources that it offers personal agents. Only while the protocol is switched on, and only in the document of the issuer that the organization chose as its Company identifier.")
-    authorization_grant_profiles_supported: Optional[List[StrictStr]] = Field(default=None, description="Only when the organization accepts ID-JAGs.")
+    authorization_grant_profiles_supported: Optional[List[StrictStr]] = Field(default=None, description="Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).")
     authorization_details_types_supported: Optional[List[StrictStr]] = Field(default=None, description="RFC 9396 §10: the organization's authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one.")
     op_policy_uri: Optional[StrictStr] = Field(default=None, description="The Privacy policy URL of the organization's login page settings. Only when it is set.")
     op_tos_uri: Optional[StrictStr] = Field(default=None, description="The Terms of service URL of the organization's login page settings. Only when it is set.")

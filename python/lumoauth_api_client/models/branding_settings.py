@@ -65,75 +65,19 @@ class BrandingSettings(BaseModel):
     magic_link_expiry: Optional[StrictInt] = Field(default=None, description="Magic-link lifetime in seconds.")
     __properties: ClassVar[List[str]] = ["enabled", "logo_url", "favicon_url", "background_color", "primary_color", "button_text", "show_tenant_name", "custom_css", "custom_html", "theme", "self_registration_enabled", "layout", "background_type", "background_image_url", "background_gradient", "background_overlay_opacity", "show_background_pattern", "background_pattern_style", "welcome_title", "welcome_subtitle", "show_tenant_in_subtitle", "split_panel_title", "split_panel_subtitle", "split_panel_image_url", "terms_url", "privacy_url", "footer_text", "show_powered_by", "input_style", "button_style", "form_card_style", "apply_to_registration", "apply_to_consent", "magic_link_enabled", "magic_link_only", "magic_link_expiry"]
 
-    @field_validator('theme')
-    def theme_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `theme` is one of: 'auto', 'light', 'dark'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['auto', 'light', 'dark']):
-            raise ValueError("must be one of enum values ('auto', 'light', 'dark')")
-        return value
+    # `layout` is one of: 'centered', 'split-left', 'split-right'. Another value is kept as it is: a newer server can send it.
 
-    @field_validator('layout')
-    def layout_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `background_type` is one of: 'solid', 'gradient', 'image', 'pattern'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['centered', 'split-left', 'split-right']):
-            raise ValueError("must be one of enum values ('centered', 'split-left', 'split-right')")
-        return value
+    # `background_pattern_style` is one of: 'hexagonal', 'diamond', 'crosshatch', 'isometric', 'concentric'. Another value is kept as it is: a newer server can send it.
 
-    @field_validator('background_type')
-    def background_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `input_style` is one of: 'rounded', 'square', 'pill'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['solid', 'gradient', 'image', 'pattern']):
-            raise ValueError("must be one of enum values ('solid', 'gradient', 'image', 'pattern')")
-        return value
+    # `button_style` is one of: 'filled', 'outline', 'pill'. Another value is kept as it is: a newer server can send it.
 
-    @field_validator('background_pattern_style')
-    def background_pattern_style_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['hexagonal', 'diamond', 'crosshatch', 'isometric', 'concentric']):
-            raise ValueError("must be one of enum values ('hexagonal', 'diamond', 'crosshatch', 'isometric', 'concentric')")
-        return value
-
-    @field_validator('input_style')
-    def input_style_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['rounded', 'square', 'pill']):
-            raise ValueError("must be one of enum values ('rounded', 'square', 'pill')")
-        return value
-
-    @field_validator('button_style')
-    def button_style_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['filled', 'outline', 'pill']):
-            raise ValueError("must be one of enum values ('filled', 'outline', 'pill')")
-        return value
-
-    @field_validator('form_card_style')
-    def form_card_style_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['card', 'flat', 'glass']):
-            raise ValueError("must be one of enum values ('card', 'flat', 'glass')")
-        return value
+    # `form_card_style` is one of: 'card', 'flat', 'glass'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

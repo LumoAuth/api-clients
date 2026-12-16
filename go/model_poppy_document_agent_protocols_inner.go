@@ -200,7 +200,6 @@ func (o *PoppyDocumentAgentProtocolsInner) UnmarshalJSON(data []byte) (err error
 	varPoppyDocumentAgentProtocolsInner := _PoppyDocumentAgentProtocolsInner{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPoppyDocumentAgentProtocolsInner)
 
 	if err != nil {

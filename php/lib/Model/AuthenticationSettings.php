@@ -82,6 +82,7 @@ class AuthenticationSettings implements ModelInterface, ArrayAccess, \JsonSerial
         'cimdLocalhostRedirectPolicy' => 'string',
         'xaaIdpEnabled' => 'bool',
         'xaaResourceEnabled' => 'bool',
+        'xaaResourceRequireScope' => 'bool',
         'progressiveProfiling' => '\LumoAuth\ApiClient\Model\AuthenticationSettingsProgressiveProfiling'
     ];
 
@@ -116,6 +117,7 @@ class AuthenticationSettings implements ModelInterface, ArrayAccess, \JsonSerial
         'cimdLocalhostRedirectPolicy' => null,
         'xaaIdpEnabled' => null,
         'xaaResourceEnabled' => null,
+        'xaaResourceRequireScope' => null,
         'progressiveProfiling' => null
     ];
 
@@ -148,6 +150,7 @@ class AuthenticationSettings implements ModelInterface, ArrayAccess, \JsonSerial
         'cimdLocalhostRedirectPolicy' => false,
         'xaaIdpEnabled' => false,
         'xaaResourceEnabled' => false,
+        'xaaResourceRequireScope' => false,
         'progressiveProfiling' => false
     ];
 
@@ -260,6 +263,7 @@ class AuthenticationSettings implements ModelInterface, ArrayAccess, \JsonSerial
         'cimdLocalhostRedirectPolicy' => 'cimd_localhost_redirect_policy',
         'xaaIdpEnabled' => 'xaa_idp_enabled',
         'xaaResourceEnabled' => 'xaa_resource_enabled',
+        'xaaResourceRequireScope' => 'xaa_resource_require_scope',
         'progressiveProfiling' => 'progressive_profiling'
     ];
 
@@ -292,6 +296,7 @@ class AuthenticationSettings implements ModelInterface, ArrayAccess, \JsonSerial
         'cimdLocalhostRedirectPolicy' => 'setCimdLocalhostRedirectPolicy',
         'xaaIdpEnabled' => 'setXaaIdpEnabled',
         'xaaResourceEnabled' => 'setXaaResourceEnabled',
+        'xaaResourceRequireScope' => 'setXaaResourceRequireScope',
         'progressiveProfiling' => 'setProgressiveProfiling'
     ];
 
@@ -324,6 +329,7 @@ class AuthenticationSettings implements ModelInterface, ArrayAccess, \JsonSerial
         'cimdLocalhostRedirectPolicy' => 'getCimdLocalhostRedirectPolicy',
         'xaaIdpEnabled' => 'getXaaIdpEnabled',
         'xaaResourceEnabled' => 'getXaaResourceEnabled',
+        'xaaResourceRequireScope' => 'getXaaResourceRequireScope',
         'progressiveProfiling' => 'getProgressiveProfiling'
     ];
 
@@ -441,6 +447,7 @@ class AuthenticationSettings implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('cimdLocalhostRedirectPolicy', $data ?? [], null);
         $this->setIfExists('xaaIdpEnabled', $data ?? [], null);
         $this->setIfExists('xaaResourceEnabled', $data ?? [], null);
+        $this->setIfExists('xaaResourceRequireScope', $data ?? [], null);
         $this->setIfExists('progressiveProfiling', $data ?? [], null);
     }
 
@@ -946,16 +953,7 @@ class AuthenticationSettings implements ModelInterface, ArrayAccess, \JsonSerial
         if (is_null($noMfaAction)) {
             throw new \InvalidArgumentException('non-nullable noMfaAction cannot be null');
         }
-        $allowedValues = $this->getNoMfaActionAllowableValues();
-        if (!in_array($noMfaAction, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'noMfaAction', must be one of '%s'",
-                    $noMfaAction,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['noMfaAction'] = $noMfaAction;
 
         return $this;
@@ -1099,16 +1097,7 @@ class AuthenticationSettings implements ModelInterface, ArrayAccess, \JsonSerial
         if (is_null($cimdLocalhostRedirectPolicy)) {
             throw new \InvalidArgumentException('non-nullable cimdLocalhostRedirectPolicy cannot be null');
         }
-        $allowedValues = $this->getCimdLocalhostRedirectPolicyAllowableValues();
-        if (!in_array($cimdLocalhostRedirectPolicy, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'cimdLocalhostRedirectPolicy', must be one of '%s'",
-                    $cimdLocalhostRedirectPolicy,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['cimdLocalhostRedirectPolicy'] = $cimdLocalhostRedirectPolicy;
 
         return $this;
@@ -1127,7 +1116,7 @@ class AuthenticationSettings implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets xaaIdpEnabled
      *
-     * @param bool|null $xaaIdpEnabled xaaIdpEnabled
+     * @param bool|null $xaaIdpEnabled Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains).
      *
      * @return self
      */
@@ -1154,7 +1143,7 @@ class AuthenticationSettings implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets xaaResourceEnabled
      *
-     * @param bool|null $xaaResourceEnabled xaaResourceEnabled
+     * @param bool|null $xaaResourceEnabled Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains).
      *
      * @return self
      */
@@ -1164,6 +1153,33 @@ class AuthenticationSettings implements ModelInterface, ArrayAccess, \JsonSerial
             throw new \InvalidArgumentException('non-nullable xaaResourceEnabled cannot be null');
         }
         $this->container['xaaResourceEnabled'] = $xaaResourceEnabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets xaaResourceRequireScope
+     *
+     * @return bool|null
+     */
+    public function getXaaResourceRequireScope()
+    {
+        return $this->container['xaaResourceRequireScope'];
+    }
+
+    /**
+     * Sets xaaResourceRequireScope
+     *
+     * @param bool|null $xaaResourceRequireScope Refuse an identity assertion that has no scope claim.
+     *
+     * @return self
+     */
+    public function setXaaResourceRequireScope($xaaResourceRequireScope)
+    {
+        if (is_null($xaaResourceRequireScope)) {
+            throw new \InvalidArgumentException('non-nullable xaaResourceRequireScope cannot be null');
+        }
+        $this->container['xaaResourceRequireScope'] = $xaaResourceRequireScope;
 
         return $this;
     }

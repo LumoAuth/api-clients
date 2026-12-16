@@ -91,7 +91,7 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="entityProfilesSupported">entityProfilesSupported.</param>
         /// <param name="clientIdMetadataDocumentSupported">Present (true) unless the organization switched Client ID Metadata Documents off..</param>
         /// <param name="protectedResources">Personal Agent Protocol: https://{domain} for each of the organization&#39;s Company domains, then the other resources that it offers personal agents. Only while the protocol is switched on, and only in the document of the issuer that the organization chose as its Company identifier..</param>
-        /// <param name="authorizationGrantProfilesSupported">Only when the organization accepts ID-JAGs..</param>
+        /// <param name="authorizationGrantProfilesSupported">Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag)..</param>
         /// <param name="authorizationDetailsTypesSupported">RFC 9396 §10: the organization&#39;s authorization details types, which its applications may request with authorization_details in a user sign-in. Only when the organization defined at least one..</param>
         /// <param name="opPolicyUri">The Privacy policy URL of the organization&#39;s login page settings. Only when it is set..</param>
         /// <param name="opTosUri">The Terms of service URL of the organization&#39;s login page settings. Only when it is set..</param>
@@ -560,9 +560,9 @@ namespace LumoAuth.ApiClient.Model
         public List<string> ProtectedResources { get; set; }
 
         /// <summary>
-        /// Only when the organization accepts ID-JAGs.
+        /// Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).
         /// </summary>
-        /// <value>Only when the organization accepts ID-JAGs.</value>
+        /// <value>Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).</value>
         /*
         <example>[&quot;urn:ietf:params:oauth:grant-profile:id-jag&quot;]</example>
         */

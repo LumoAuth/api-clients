@@ -286,7 +286,7 @@ Name | Type | Description  | Notes
 
 # **adminOrgMembersList**
 ```swift
-    open class func adminOrgMembersList(orgId: String, organizationId: String, completion: @escaping (_ data: AdminOrgMembersListResponse?, _ error: Error?) -> Void)
+    open class func adminOrgMembersList(orgId: String, organizationId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, status: Status_adminOrgMembersList? = nil, completion: @escaping (_ data: AdminOrgMembersListResponse?, _ error: Error?) -> Void)
 ```
 
 List organization members
@@ -298,9 +298,13 @@ import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
 let organizationId = "organizationId_example" // String | 
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Members per page (1 to 100). (optional) (default to 25)
+let search = "search_example" // String | Members whose email address or name contains this text. (optional)
+let status = "status_example" // String | Only members with this status. (optional)
 
 // List organization members
-AdminOrganizationsAPI.adminOrgMembersList(orgId: orgId, organizationId: organizationId) { (response, error) in
+AdminOrganizationsAPI.adminOrgMembersList(orgId: orgId, organizationId: organizationId, page: page, limit: limit, search: search, status: status) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -318,6 +322,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
  **organizationId** | **String** |  | 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Members per page (1 to 100). | [optional] [default to 25]
+ **search** | **String** | Members whose email address or name contains this text. | [optional] 
+ **status** | **String** | Only members with this status. | [optional] 
 
 ### Return type
 
@@ -692,7 +700,7 @@ Name | Type | Description  | Notes
 
 # **adminOrganizationsList**
 ```swift
-    open class func adminOrganizationsList(orgId: String, completion: @escaping (_ data: AdminOrganizationsListResponse?, _ error: Error?) -> Void)
+    open class func adminOrganizationsList(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, isActive: Bool? = nil, completion: @escaping (_ data: AdminOrganizationsListResponse?, _ error: Error?) -> Void)
 ```
 
 List organizations
@@ -703,9 +711,13 @@ List organizations
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Organizations per page (1 to 100). (optional) (default to 25)
+let search = "search_example" // String | Organizations whose name or slug contains this text. (optional)
+let isActive = true // Bool | Only active (`true`) or inactive (`false`) organizations. (optional)
 
 // List organizations
-AdminOrganizationsAPI.adminOrganizationsList(orgId: orgId) { (response, error) in
+AdminOrganizationsAPI.adminOrganizationsList(orgId: orgId, page: page, limit: limit, search: search, isActive: isActive) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -722,6 +734,10 @@ AdminOrganizationsAPI.adminOrganizationsList(orgId: orgId) { (response, error) i
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Organizations per page (1 to 100). | [optional] [default to 25]
+ **search** | **String** | Organizations whose name or slug contains this text. | [optional] 
+ **isActive** | **Bool** | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. | [optional] 
 
 ### Return type
 

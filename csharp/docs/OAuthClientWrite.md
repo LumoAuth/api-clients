@@ -8,10 +8,10 @@ Name | Type | Description | Notes
 **Name** | **string** |  | [optional] 
 **RedirectUris** | **List&lt;string&gt;** | https, an http loopback address, or a custom native scheme. | [optional] 
 **Scopes** | **List&lt;string&gt;** |  | [optional] 
-**GrantTypes** | **List&lt;string&gt;** | At least one grant type. | [optional] 
+**GrantTypes** | **List&lt;string&gt;** | At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled. | [optional] 
 **IsConfidential** | **bool** | false makes a public client (no secret, PKCE). | [optional] 
 **RequiresPkce** | **bool** |  | [optional] 
-**CibaEnabled** | **bool** | Needs a confidential client and the ciba plan feature. | [optional] 
+**CibaEnabled** | **bool** | Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it. | [optional] 
 **AllowedOrigins** | **List&lt;string&gt;** | Browser CORS origins: http or https, a host, no path, query or fragment. Stored as scheme://host[:port]. | [optional] 
 **PostLogoutRedirectUris** | **List&lt;string&gt;** | Addresses that the end-session endpoint may return to (post_logout_redirect_uri). Same schemes as redirectUris. | [optional] 
 **FrontchannelLogoutUri** | **string** | OIDC Front-Channel Logout 1.0: scheme, host and port of a redirect URI, no fragment. | [optional] 
@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **AttesterIssuer** | **string** |  | [optional] 
 **AttesterJwksUri** | **string** | https address of the attester&#39;s public keys. | [optional] 
 **TokenExchangeEnabled** | **bool** | Allow token exchange (RFC 8693) for this client. | [optional] 
+**AudienceUris** | **List&lt;string&gt;** | Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] &#x3D; any. | [optional] 
 **AuthorizationDetailsTypes** | **List&lt;string&gt;** | The organization&#39;s authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] &#x3D; none. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

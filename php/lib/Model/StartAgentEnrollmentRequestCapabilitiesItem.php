@@ -402,16 +402,7 @@ class StartAgentEnrollmentRequestCapabilitiesItem implements ModelInterface, Arr
         if (is_null($risk)) {
             throw new \InvalidArgumentException('non-nullable risk cannot be null');
         }
-        $allowedValues = $this->getRiskAllowableValues();
-        if (!in_array($risk, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'risk', must be one of '%s'",
-                    $risk,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['risk'] = $risk;
 
         return $this;

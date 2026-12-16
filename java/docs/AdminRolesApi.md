@@ -470,7 +470,7 @@ public class Example {
 
 <a id="adminRolesGetUsers"></a>
 # **adminRolesGetUsers**
-> AdminRolesGetUsersResponse adminRolesGetUsers(orgId, roleId)
+> AdminRolesGetUsersResponse adminRolesGetUsers(orgId, roleId, page, limit)
 
 Get users assigned to a role
 
@@ -502,8 +502,10 @@ public class Example {
     AdminRolesApi apiInstance = new AdminRolesApi(defaultClient);
     String orgId = "orgId_example"; // String | 
     String roleId = "roleId_example"; // String | 
+    Integer page = 1; // Integer | Page number.
+    Integer limit = 25; // Integer | Users per page (1 to 100).
     try {
-      AdminRolesGetUsersResponse result = apiInstance.adminRolesGetUsers(orgId, roleId);
+      AdminRolesGetUsersResponse result = apiInstance.adminRolesGetUsers(orgId, roleId, page, limit);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminRolesApi#adminRolesGetUsers");
@@ -522,6 +524,8 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
 | **roleId** | **String**|  | |
+| **page** | **Integer**| Page number. | [optional] [default to 1] |
+| **limit** | **Integer**| Users per page (1 to 100). | [optional] [default to 25] |
 
 ### Return type
 
@@ -543,7 +547,7 @@ public class Example {
 
 <a id="adminRolesList"></a>
 # **adminRolesList**
-> AdminRolesListResponse adminRolesList(orgId)
+> AdminRolesListResponse adminRolesList(orgId, page, limit, search, isSystem, sortBy, sortDir)
 
 List all roles in the organization
 
@@ -574,8 +578,14 @@ public class Example {
 
     AdminRolesApi apiInstance = new AdminRolesApi(defaultClient);
     String orgId = "orgId_example"; // String | 
+    Integer page = 1; // Integer | Page number.
+    Integer limit = 25; // Integer | Roles per page (1 to 100).
+    String search = "search_example"; // String | Roles whose name or slug contains this text (case-sensitive).
+    Boolean isSystem = true; // Boolean | Only system roles (`true`) or only roles of the organization (`false`).
+    String sortBy = "name"; // String | Sort field.
+    String sortDir = "ASC"; // String | Sort direction.
     try {
-      AdminRolesListResponse result = apiInstance.adminRolesList(orgId);
+      AdminRolesListResponse result = apiInstance.adminRolesList(orgId, page, limit, search, isSystem, sortBy, sortDir);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminRolesApi#adminRolesList");
@@ -593,6 +603,12 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
+| **page** | **Integer**| Page number. | [optional] [default to 1] |
+| **limit** | **Integer**| Roles per page (1 to 100). | [optional] [default to 25] |
+| **search** | **String**| Roles whose name or slug contains this text (case-sensitive). | [optional] |
+| **isSystem** | **Boolean**| Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). | [optional] |
+| **sortBy** | **String**| Sort field. | [optional] [default to name] [enum: name, slug, createdAt] |
+| **sortDir** | **String**| Sort direction. | [optional] [default to ASC] [enum: ASC, DESC] |
 
 ### Return type
 

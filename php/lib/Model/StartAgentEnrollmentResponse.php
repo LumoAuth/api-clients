@@ -63,6 +63,7 @@ class StartAgentEnrollmentResponse implements ModelInterface, ArrayAccess, \Json
         'verificationUri' => 'string',
         'verificationUriComplete' => 'string',
         'keyFingerprint' => 'string',
+        'preTicked' => 'int',
         'expiresIn' => 'int',
         'interval' => 'int'
     ];
@@ -80,6 +81,7 @@ class StartAgentEnrollmentResponse implements ModelInterface, ArrayAccess, \Json
         'verificationUri' => 'uri',
         'verificationUriComplete' => 'uri',
         'keyFingerprint' => null,
+        'preTicked' => null,
         'expiresIn' => null,
         'interval' => null
     ];
@@ -95,6 +97,7 @@ class StartAgentEnrollmentResponse implements ModelInterface, ArrayAccess, \Json
         'verificationUri' => false,
         'verificationUriComplete' => false,
         'keyFingerprint' => false,
+        'preTicked' => false,
         'expiresIn' => false,
         'interval' => false
     ];
@@ -190,6 +193,7 @@ class StartAgentEnrollmentResponse implements ModelInterface, ArrayAccess, \Json
         'verificationUri' => 'verification_uri',
         'verificationUriComplete' => 'verification_uri_complete',
         'keyFingerprint' => 'key_fingerprint',
+        'preTicked' => 'pre_ticked',
         'expiresIn' => 'expires_in',
         'interval' => 'interval'
     ];
@@ -205,6 +209,7 @@ class StartAgentEnrollmentResponse implements ModelInterface, ArrayAccess, \Json
         'verificationUri' => 'setVerificationUri',
         'verificationUriComplete' => 'setVerificationUriComplete',
         'keyFingerprint' => 'setKeyFingerprint',
+        'preTicked' => 'setPreTicked',
         'expiresIn' => 'setExpiresIn',
         'interval' => 'setInterval'
     ];
@@ -220,6 +225,7 @@ class StartAgentEnrollmentResponse implements ModelInterface, ArrayAccess, \Json
         'verificationUri' => 'getVerificationUri',
         'verificationUriComplete' => 'getVerificationUriComplete',
         'keyFingerprint' => 'getKeyFingerprint',
+        'preTicked' => 'getPreTicked',
         'expiresIn' => 'getExpiresIn',
         'interval' => 'getInterval'
     ];
@@ -286,6 +292,7 @@ class StartAgentEnrollmentResponse implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('verificationUri', $data ?? [], null);
         $this->setIfExists('verificationUriComplete', $data ?? [], null);
         $this->setIfExists('keyFingerprint', $data ?? [], null);
+        $this->setIfExists('preTicked', $data ?? [], null);
         $this->setIfExists('expiresIn', $data ?? [], null);
         $this->setIfExists('interval', $data ?? [], null);
     }
@@ -332,6 +339,10 @@ class StartAgentEnrollmentResponse implements ModelInterface, ArrayAccess, \Json
         if ($this->container['keyFingerprint'] === null) {
             $invalidProperties[] = "'keyFingerprint' can't be null";
         }
+        if (!is_null($this->container['preTicked']) && ($this->container['preTicked'] < 0)) {
+            $invalidProperties[] = "invalid value for 'preTicked', must be bigger than or equal to 0.";
+        }
+
         if ($this->container['expiresIn'] === null) {
             $invalidProperties[] = "'expiresIn' can't be null";
         }
@@ -484,6 +495,38 @@ class StartAgentEnrollmentResponse implements ModelInterface, ArrayAccess, \Json
             throw new \InvalidArgumentException('non-nullable keyFingerprint cannot be null');
         }
         $this->container['keyFingerprint'] = $keyFingerprint;
+
+        return $this;
+    }
+
+    /**
+     * Gets preTicked
+     *
+     * @return int|null
+     */
+    public function getPreTicked()
+    {
+        return $this->container['preTicked'];
+    }
+
+    /**
+     * Sets preTicked
+     *
+     * @param int|null $preTicked How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read.
+     *
+     * @return self
+     */
+    public function setPreTicked($preTicked)
+    {
+        if (is_null($preTicked)) {
+            throw new \InvalidArgumentException('non-nullable preTicked cannot be null');
+        }
+
+        if (($preTicked < 0)) {
+            throw new \InvalidArgumentException('invalid value for $preTicked when calling StartAgentEnrollmentResponse., must be bigger than or equal to 0.');
+        }
+
+        $this->container['preTicked'] = $preTicked;
 
         return $this;
     }

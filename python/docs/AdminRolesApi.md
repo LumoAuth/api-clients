@@ -544,7 +544,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_roles_get_users**
-> AdminRolesGetUsersResponse admin_roles_get_users(org_id, role_id)
+> AdminRolesGetUsersResponse admin_roles_get_users(org_id, role_id, page=page, limit=limit)
 
 Get users assigned to a role
 
@@ -587,10 +587,12 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     api_instance = lumoauth_api_client.AdminRolesApi(api_client)
     org_id = 'org_id_example' # str | 
     role_id = 'role_id_example' # str | 
+    page = 1 # int | Page number. (optional) (default to 1)
+    limit = 25 # int | Users per page (1 to 100). (optional) (default to 25)
 
     try:
         # Get users assigned to a role
-        api_response = api_instance.admin_roles_get_users(org_id, role_id)
+        api_response = api_instance.admin_roles_get_users(org_id, role_id, page=page, limit=limit)
         print("The response of AdminRolesApi->admin_roles_get_users:\n")
         pprint(api_response)
     except Exception as e:
@@ -606,6 +608,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
  **role_id** | **str**|  | 
+ **page** | **int**| Page number. | [optional] [default to 1]
+ **limit** | **int**| Users per page (1 to 100). | [optional] [default to 25]
 
 ### Return type
 
@@ -629,7 +633,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_roles_list**
-> AdminRolesListResponse admin_roles_list(org_id)
+> AdminRolesListResponse admin_roles_list(org_id, page=page, limit=limit, search=search, is_system=is_system, sort_by=sort_by, sort_dir=sort_dir)
 
 List all roles in the organization
 
@@ -671,10 +675,16 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lumoauth_api_client.AdminRolesApi(api_client)
     org_id = 'org_id_example' # str | 
+    page = 1 # int | Page number. (optional) (default to 1)
+    limit = 25 # int | Roles per page (1 to 100). (optional) (default to 25)
+    search = 'search_example' # str | Roles whose name or slug contains this text (case-sensitive). (optional)
+    is_system = True # bool | Only system roles (`true`) or only roles of the organization (`false`). (optional)
+    sort_by = name # str | Sort field. (optional) (default to name)
+    sort_dir = ASC # str | Sort direction. (optional) (default to ASC)
 
     try:
         # List all roles in the organization
-        api_response = api_instance.admin_roles_list(org_id)
+        api_response = api_instance.admin_roles_list(org_id, page=page, limit=limit, search=search, is_system=is_system, sort_by=sort_by, sort_dir=sort_dir)
         print("The response of AdminRolesApi->admin_roles_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -689,6 +699,12 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
+ **page** | **int**| Page number. | [optional] [default to 1]
+ **limit** | **int**| Roles per page (1 to 100). | [optional] [default to 25]
+ **search** | **str**| Roles whose name or slug contains this text (case-sensitive). | [optional] 
+ **is_system** | **bool**| Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). | [optional] 
+ **sort_by** | **str**| Sort field. | [optional] [default to name]
+ **sort_dir** | **str**| Sort direction. | [optional] [default to ASC]
 
 ### Return type
 

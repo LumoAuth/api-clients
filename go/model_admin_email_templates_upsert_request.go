@@ -137,7 +137,6 @@ func (o *AdminEmailTemplatesUpsertRequest) UnmarshalJSON(data []byte) (err error
 	varAdminEmailTemplatesUpsertRequest := _AdminEmailTemplatesUpsertRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminEmailTemplatesUpsertRequest)
 
 	if err != nil {

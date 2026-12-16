@@ -183,6 +183,12 @@ export interface OAuthClient {
      */
     'tokenExchangeEnabled'?: boolean;
     /**
+     * Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] = any.
+     * @type {Array<string>}
+     * @memberof OAuthClient
+     */
+    'audienceUris'?: Array<string>;
+    /**
      * Detailed responses only. The organization\'s authorization details types that the client may request (RFC 9396 authorization_details_types).
      * @type {Array<string>}
      * @memberof OAuthClient

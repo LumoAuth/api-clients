@@ -403,9 +403,21 @@ const configuration = new Configuration();
 const apiInstance = new AdminIdentityProvidersApi(configuration);
 
 let orgId: string; // (default to undefined)
+let page: number; //Page number. (optional) (default to 1)
+let limit: number; //Providers per page (1 to 100). (optional) (default to 25)
+let enabled: boolean; //Only enabled (`true`) or disabled (`false`) providers. (optional) (default to undefined)
+let provider: string; //Only the provider with this key, for example `google`. (optional) (default to undefined)
+let sortBy: 'provider' | 'createdAt'; //Sort field. (optional) (default to undefined)
+let sortDir: 'ASC' | 'DESC'; //Sort direction. Used only together with sortBy. (optional) (default to 'ASC')
 
 const { status, data } = await apiInstance.adminSocialProvidersList(
-    orgId
+    orgId,
+    page,
+    limit,
+    enabled,
+    provider,
+    sortBy,
+    sortDir
 );
 ```
 
@@ -414,6 +426,12 @@ const { status, data } = await apiInstance.adminSocialProvidersList(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | [**string**] |  | defaults to undefined|
+| **page** | [**number**] | Page number. | (optional) defaults to 1|
+| **limit** | [**number**] | Providers per page (1 to 100). | (optional) defaults to 25|
+| **enabled** | [**boolean**] | Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. | (optional) defaults to undefined|
+| **provider** | [**string**] | Only the provider with this key, for example &#x60;google&#x60;. | (optional) defaults to undefined|
+| **sortBy** | [**&#39;provider&#39; | &#39;createdAt&#39;**]**Array<&#39;provider&#39; &#124; &#39;createdAt&#39;>** | Sort field. | (optional) defaults to undefined|
+| **sortDir** | [**&#39;ASC&#39; | &#39;DESC&#39;**]**Array<&#39;ASC&#39; &#124; &#39;DESC&#39;>** | Sort direction. Used only together with sortBy. | (optional) defaults to 'ASC'|
 
 
 ### Return type

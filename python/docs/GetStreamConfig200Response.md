@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**stream_id** | **str** |  | [optional] 
+**stream_id** | **str** |  | 
 **iss** | **str** |  | [optional] 
 **aud** | **str** |  | [optional] 
 **delivery** | [**SsfStreamDelivery**](SsfStreamDelivery.md) |  | [optional] 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **events_delivered** | **List[str]** |  | [optional] 
 **status** | **str** |  | [optional] 
 **created_at** | **datetime** |  | [optional] 
-**streams** | [**List[SsfStream]**](SsfStream.md) |  | [optional] 
+**streams** | [**List[SsfStream]**](SsfStream.md) |  | 
 
 ## Example
 

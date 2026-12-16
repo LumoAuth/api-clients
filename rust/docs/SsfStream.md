@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**stream_id** | Option<**String**> |  | [optional]
+**stream_id** | **String** |  | 
 **iss** | Option<**String**> |  | [optional]
 **aud** | Option<**String**> |  | [optional]
 **delivery** | Option<[**models::SsfStreamDelivery**](SsfStream_delivery.md)> |  | [optional]

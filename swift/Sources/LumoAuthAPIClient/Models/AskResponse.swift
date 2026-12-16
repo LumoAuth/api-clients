@@ -12,10 +12,11 @@ import AnyCodable
 
 public struct AskResponse: Codable, JSONEncodable, Hashable {
 
-    public enum DecidedBy: String, Codable, CaseIterable {
+    public enum DecidedBy: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case capability = "capability"
         case pdp = "pdp"
         case denyOverride = "deny_override"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var allowed: Bool?
     public var action: String?

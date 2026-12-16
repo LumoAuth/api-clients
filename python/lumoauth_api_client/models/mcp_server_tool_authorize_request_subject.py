@@ -31,12 +31,7 @@ class McpServerToolAuthorizeRequestSubject(BaseModel):
     id: StrictStr = Field(description="User UUID, or agent id (agt_…). For an MCP token, the user id is `sub`; for an agent token `sub` is `agent_<id>`.")
     __properties: ClassVar[List[str]] = ["type", "id"]
 
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['user', 'agent']):
-            raise ValueError("must be one of enum values ('user', 'agent')")
-        return value
+    # `type` is one of: 'user', 'agent'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

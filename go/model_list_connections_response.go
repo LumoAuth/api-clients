@@ -193,7 +193,6 @@ func (o *ListConnectionsResponse) UnmarshalJSON(data []byte) (err error) {
 	varListConnectionsResponse := _ListConnectionsResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varListConnectionsResponse)
 
 	if err != nil {

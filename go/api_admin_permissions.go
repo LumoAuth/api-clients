@@ -517,6 +517,48 @@ type ApiAdminPermissionsListRequest struct {
 	ctx context.Context
 	ApiService AdminPermissionsAPI
 	orgId string
+	page *int32
+	limit *int32
+	search *string
+	resource *string
+	sortBy *string
+	sortDir *string
+}
+
+// Page number.
+func (r ApiAdminPermissionsListRequest) Page(page int32) ApiAdminPermissionsListRequest {
+	r.page = &page
+	return r
+}
+
+// Permissions per page (1 to 100).
+func (r ApiAdminPermissionsListRequest) Limit(limit int32) ApiAdminPermissionsListRequest {
+	r.limit = &limit
+	return r
+}
+
+// Permissions whose name or slug contains this text (case-sensitive).
+func (r ApiAdminPermissionsListRequest) Search(search string) ApiAdminPermissionsListRequest {
+	r.search = &search
+	return r
+}
+
+// Only permissions on this resource.
+func (r ApiAdminPermissionsListRequest) Resource(resource string) ApiAdminPermissionsListRequest {
+	r.resource = &resource
+	return r
+}
+
+// Sort field.
+func (r ApiAdminPermissionsListRequest) SortBy(sortBy string) ApiAdminPermissionsListRequest {
+	r.sortBy = &sortBy
+	return r
+}
+
+// Sort direction.
+func (r ApiAdminPermissionsListRequest) SortDir(sortDir string) ApiAdminPermissionsListRequest {
+	r.sortDir = &sortDir
+	return r
 }
 
 func (r ApiAdminPermissionsListRequest) Execute() (*AdminPermissionsListResponse, *http.Response, error) {
@@ -560,6 +602,36 @@ func (a *AdminPermissionsAPIService) AdminPermissionsListExecute(r ApiAdminPermi
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
+	}
+	if r.resource != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "resource", r.resource, "form", "")
+	}
+	if r.sortBy != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sortBy", r.sortBy, "form", "")
+	} else {
+		var defaultValue string = "name"
+		r.sortBy = &defaultValue
+	}
+	if r.sortDir != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDir", r.sortDir, "form", "")
+	} else {
+		var defaultValue string = "ASC"
+		r.sortDir = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

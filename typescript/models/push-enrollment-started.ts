@@ -55,7 +55,7 @@ export interface PushEnrollmentStarted {
      * @type {string}
      * @memberof PushEnrollmentStarted
      */
-    'activation_code'?: string;
+    'activation_code': string;
     /**
      * 
      * @type {string}

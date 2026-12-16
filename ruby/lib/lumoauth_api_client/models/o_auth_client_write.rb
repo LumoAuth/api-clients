@@ -23,7 +23,7 @@ module LumoAuthApiClient
 
     attr_accessor :scopes
 
-    # At least one grant type.
+    # At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled.
     attr_accessor :grant_types
 
     # false makes a public client (no secret, PKCE).
@@ -31,7 +31,7 @@ module LumoAuthApiClient
 
     attr_accessor :requires_pkce
 
-    # Needs a confidential client and the ciba plan feature.
+    # Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it.
     attr_accessor :ciba_enabled
 
     # Browser CORS origins: http or https, a host, no path, query or fragment. Stored as scheme://host[:port].
@@ -77,6 +77,9 @@ module LumoAuthApiClient
 
     # Allow token exchange (RFC 8693) for this client.
     attr_accessor :token_exchange_enabled
+
+    # Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] = any.
+    attr_accessor :audience_uris
 
     # The organization's authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] = none.
     attr_accessor :authorization_details_types
@@ -128,6 +131,7 @@ module LumoAuthApiClient
         :'attester_issuer' => :'attesterIssuer',
         :'attester_jwks_uri' => :'attesterJwksUri',
         :'token_exchange_enabled' => :'tokenExchangeEnabled',
+        :'audience_uris' => :'audienceUris',
         :'authorization_details_types' => :'authorizationDetailsTypes'
       }
     end
@@ -167,6 +171,7 @@ module LumoAuthApiClient
         :'attester_issuer' => :'String',
         :'attester_jwks_uri' => :'String',
         :'token_exchange_enabled' => :'Boolean',
+        :'audience_uris' => :'Array<String>',
         :'authorization_details_types' => :'Array<String>'
       }
     end
@@ -182,6 +187,7 @@ module LumoAuthApiClient
         :'jwks',
         :'attester_issuer',
         :'attester_jwks_uri',
+        :'audience_uris',
         :'authorization_details_types'
       ])
     end
@@ -302,6 +308,12 @@ module LumoAuthApiClient
         self.token_exchange_enabled = attributes[:'token_exchange_enabled']
       end
 
+      if attributes.key?(:'audience_uris')
+        if (value = attributes[:'audience_uris']).is_a?(Array)
+          self.audience_uris = value
+        end
+      end
+
       if attributes.key?(:'authorization_details_types')
         if (value = attributes[:'authorization_details_types']).is_a?(Array)
           self.authorization_details_types = value
@@ -314,6 +326,10 @@ module LumoAuthApiClient
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@audience_uris.nil? && @audience_uris.length > 20
+        invalid_properties.push('invalid value for "audience_uris", number of items must be less than or equal to 20.')
+      end
+
       invalid_properties
     end
 
@@ -327,37 +343,39 @@ module LumoAuthApiClient
       return false unless token_endpoint_auth_method_validator.valid?(@token_endpoint_auth_method)
       fapi_mode_validator = EnumAttributeValidator.new('String', ["disabled", "fapi2_baseline", "fapi2_advanced"])
       return false unless fapi_mode_validator.valid?(@fapi_mode)
+      return false if !@audience_uris.nil? && @audience_uris.length > 20
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] access_token_format Object to be assigned
     def access_token_format=(access_token_format)
-      validator = EnumAttributeValidator.new('String', ["opaque", "jwt"])
-      unless validator.valid?(access_token_format)
-        fail ArgumentError, "invalid value for \"access_token_format\", must be one of #{validator.allowable_values}."
-      end
       @access_token_format = access_token_format
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] token_endpoint_auth_method Object to be assigned
     def token_endpoint_auth_method=(token_endpoint_auth_method)
-      validator = EnumAttributeValidator.new('String', ["client_secret_basic", "client_secret_post", "private_key_jwt", "none"])
-      unless validator.valid?(token_endpoint_auth_method)
-        fail ArgumentError, "invalid value for \"token_endpoint_auth_method\", must be one of #{validator.allowable_values}."
-      end
       @token_endpoint_auth_method = token_endpoint_auth_method
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] fapi_mode Object to be assigned
     def fapi_mode=(fapi_mode)
-      validator = EnumAttributeValidator.new('String', ["disabled", "fapi2_baseline", "fapi2_advanced"])
-      unless validator.valid?(fapi_mode)
-        fail ArgumentError, "invalid value for \"fapi_mode\", must be one of #{validator.allowable_values}."
-      end
       @fapi_mode = fapi_mode
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] audience_uris Value to be assigned
+    def audience_uris=(audience_uris)
+      if !audience_uris.nil? && audience_uris.length > 20
+        fail ArgumentError, 'invalid value for "audience_uris", number of items must be less than or equal to 20.'
+      end
+
+      @audience_uris = audience_uris
     end
 
     # Checks equality by comparing each attribute.
@@ -387,6 +405,7 @@ module LumoAuthApiClient
           attester_issuer == o.attester_issuer &&
           attester_jwks_uri == o.attester_jwks_uri &&
           token_exchange_enabled == o.token_exchange_enabled &&
+          audience_uris == o.audience_uris &&
           authorization_details_types == o.authorization_details_types
     end
 
@@ -399,7 +418,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, redirect_uris, scopes, grant_types, is_confidential, requires_pkce, ciba_enabled, allowed_origins, post_logout_redirect_uris, frontchannel_logout_uri, backchannel_logout_uri, access_token_format, token_endpoint_auth_method, jwks_uri, jwks, fapi_mode, require_par, dpop_bound_access_tokens, attestation_based_auth_enabled, attester_issuer, attester_jwks_uri, token_exchange_enabled, authorization_details_types].hash
+      [name, redirect_uris, scopes, grant_types, is_confidential, requires_pkce, ciba_enabled, allowed_origins, post_logout_redirect_uris, frontchannel_logout_uri, backchannel_logout_uri, access_token_format, token_endpoint_auth_method, jwks_uri, jwks, fapi_mode, require_par, dpop_bound_access_tokens, attestation_based_auth_enabled, attester_issuer, attester_jwks_uri, token_exchange_enabled, audience_uris, authorization_details_types].hash
     end
 
     # Builds the object from hash

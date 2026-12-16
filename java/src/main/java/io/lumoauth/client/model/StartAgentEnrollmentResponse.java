@@ -49,7 +49,7 @@ import io.lumoauth.client.JSON;
 /**
  * StartAgentEnrollmentResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class StartAgentEnrollmentResponse {
   public static final String SERIALIZED_NAME_ENROLLMENT_CODE = "enrollment_code";
   @SerializedName(SERIALIZED_NAME_ENROLLMENT_CODE)
@@ -75,6 +75,11 @@ public class StartAgentEnrollmentResponse {
   @SerializedName(SERIALIZED_NAME_KEY_FINGERPRINT)
   @javax.annotation.Nonnull
   private String keyFingerprint;
+
+  public static final String SERIALIZED_NAME_PRE_TICKED = "pre_ticked";
+  @SerializedName(SERIALIZED_NAME_PRE_TICKED)
+  @javax.annotation.Nullable
+  private Integer preTicked;
 
   public static final String SERIALIZED_NAME_EXPIRES_IN = "expires_in";
   @SerializedName(SERIALIZED_NAME_EXPIRES_IN)
@@ -184,6 +189,26 @@ public class StartAgentEnrollmentResponse {
   }
 
 
+  public StartAgentEnrollmentResponse preTicked(@javax.annotation.Nullable Integer preTicked) {
+    this.preTicked = preTicked;
+    return this;
+  }
+
+  /**
+   * How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read.
+   * minimum: 0
+   * @return preTicked
+   */
+  @javax.annotation.Nullable
+  public Integer getPreTicked() {
+    return preTicked;
+  }
+
+  public void setPreTicked(@javax.annotation.Nullable Integer preTicked) {
+    this.preTicked = preTicked;
+  }
+
+
   public StartAgentEnrollmentResponse expiresIn(@javax.annotation.Nonnull Integer expiresIn) {
     this.expiresIn = expiresIn;
     return this;
@@ -237,13 +262,14 @@ public class StartAgentEnrollmentResponse {
         Objects.equals(this.verificationUri, startAgentEnrollmentResponse.verificationUri) &&
         Objects.equals(this.verificationUriComplete, startAgentEnrollmentResponse.verificationUriComplete) &&
         Objects.equals(this.keyFingerprint, startAgentEnrollmentResponse.keyFingerprint) &&
+        Objects.equals(this.preTicked, startAgentEnrollmentResponse.preTicked) &&
         Objects.equals(this.expiresIn, startAgentEnrollmentResponse.expiresIn) &&
         Objects.equals(this.interval, startAgentEnrollmentResponse.interval);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enrollmentCode, userCode, verificationUri, verificationUriComplete, keyFingerprint, expiresIn, interval);
+    return Objects.hash(enrollmentCode, userCode, verificationUri, verificationUriComplete, keyFingerprint, preTicked, expiresIn, interval);
   }
 
   @Override
@@ -255,6 +281,7 @@ public class StartAgentEnrollmentResponse {
     sb.append("    verificationUri: ").append(toIndentedString(verificationUri)).append("\n");
     sb.append("    verificationUriComplete: ").append(toIndentedString(verificationUriComplete)).append("\n");
     sb.append("    keyFingerprint: ").append(toIndentedString(keyFingerprint)).append("\n");
+    sb.append("    preTicked: ").append(toIndentedString(preTicked)).append("\n");
     sb.append("    expiresIn: ").append(toIndentedString(expiresIn)).append("\n");
     sb.append("    interval: ").append(toIndentedString(interval)).append("\n");
     sb.append("}");
@@ -278,7 +305,7 @@ public class StartAgentEnrollmentResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("enrollment_code", "user_code", "verification_uri", "verification_uri_complete", "key_fingerprint", "expires_in", "interval"));
+    openapiFields = new HashSet<String>(Arrays.asList("enrollment_code", "user_code", "verification_uri", "verification_uri_complete", "key_fingerprint", "pre_ticked", "expires_in", "interval"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("enrollment_code", "user_code", "verification_uri", "verification_uri_complete", "key_fingerprint", "expires_in", "interval"));
@@ -298,12 +325,7 @@ public class StartAgentEnrollmentResponse {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!StartAgentEnrollmentResponse.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `StartAgentEnrollmentResponse` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
+      // Fields that this version does not know are ignored: a newer server can send them.
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : StartAgentEnrollmentResponse.openapiRequiredFields) {

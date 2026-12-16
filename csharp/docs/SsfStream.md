@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**StreamId** | **string** |  | [optional] 
+**StreamId** | **string** |  | 
 **Iss** | **string** |  | [optional] 
 **Aud** | **string** |  | [optional] 
 **Delivery** | [**SsfStreamDelivery**](SsfStreamDelivery.md) |  | [optional] 

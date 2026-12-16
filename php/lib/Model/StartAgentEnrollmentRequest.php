@@ -439,16 +439,7 @@ class StartAgentEnrollmentRequest implements ModelInterface, ArrayAccess, \JsonS
         if (is_null($host)) {
             throw new \InvalidArgumentException('non-nullable host cannot be null');
         }
-        $allowedValues = $this->getHostAllowableValues();
-        if (!in_array($host, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'host', must be one of '%s'",
-                    $host,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['host'] = $host;
 
         return $this;

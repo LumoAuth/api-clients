@@ -34,6 +34,8 @@ type AdminAgentsCreateRequest struct {
 	JwksUri *string `json:"jwksUri,omitempty"`
 	// Whether the agent may act for users of the organization: approval prompts on their phones, Token Vault connections, the on-behalf-of token exchange and JIT requests for a user. Needs the delegation feature of the plan. Default false.
 	CanActOnBehalfOfUsers *bool `json:"canActOnBehalfOfUsers,omitempty"`
+	// The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key.
+	OwnerId *string `json:"ownerId,omitempty"`
 }
 
 // NewAdminAgentsCreateRequest instantiates a new AdminAgentsCreateRequest object
@@ -310,6 +312,38 @@ func (o *AdminAgentsCreateRequest) SetCanActOnBehalfOfUsers(v bool) {
 	o.CanActOnBehalfOfUsers = &v
 }
 
+// GetOwnerId returns the OwnerId field value if set, zero value otherwise.
+func (o *AdminAgentsCreateRequest) GetOwnerId() string {
+	if o == nil || IsNil(o.OwnerId) {
+		var ret string
+		return ret
+	}
+	return *o.OwnerId
+}
+
+// GetOwnerIdOk returns a tuple with the OwnerId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminAgentsCreateRequest) GetOwnerIdOk() (*string, bool) {
+	if o == nil || IsNil(o.OwnerId) {
+		return nil, false
+	}
+	return o.OwnerId, true
+}
+
+// HasOwnerId returns a boolean if a field has been set.
+func (o *AdminAgentsCreateRequest) HasOwnerId() bool {
+	if o != nil && !IsNil(o.OwnerId) {
+		return true
+	}
+
+	return false
+}
+
+// SetOwnerId gets a reference to the given string and assigns it to the OwnerId field.
+func (o *AdminAgentsCreateRequest) SetOwnerId(v string) {
+	o.OwnerId = &v
+}
+
 func (o AdminAgentsCreateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -343,6 +377,9 @@ func (o AdminAgentsCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.CanActOnBehalfOfUsers) {
 		toSerialize["canActOnBehalfOfUsers"] = o.CanActOnBehalfOfUsers
+	}
+	if !IsNil(o.OwnerId) {
+		toSerialize["ownerId"] = o.OwnerId
 	}
 	return toSerialize, nil
 }

@@ -395,7 +395,6 @@ func (o *AgentsMeToolCallsRequestCallsItem) UnmarshalJSON(data []byte) (err erro
 	varAgentsMeToolCallsRequestCallsItem := _AgentsMeToolCallsRequestCallsItem{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAgentsMeToolCallsRequestCallsItem)
 
 	if err != nil {

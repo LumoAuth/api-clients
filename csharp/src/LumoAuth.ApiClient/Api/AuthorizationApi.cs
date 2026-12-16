@@ -29,6 +29,29 @@ namespace LumoAuth.ApiClient.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// The ABAC attributes of a user
+        /// </summary>
+        /// <remarks>
+        /// The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="userId"></param>
+        /// <returns>AbacUserAttributesResponse</returns>
+        AbacUserAttributesResponse AbacUserAttributes(string orgId, string userId);
+
+        /// <summary>
+        /// The ABAC attributes of a user
+        /// </summary>
+        /// <remarks>
+        /// The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="userId"></param>
+        /// <returns>ApiResponse of AbacUserAttributesResponse</returns>
+        ApiResponse<AbacUserAttributesResponse> AbacUserAttributesWithHttpInfo(string orgId, string userId);
+        /// <summary>
         /// Evaluate an ABAC policy decision for the caller
         /// </summary>
         /// <remarks>
@@ -438,6 +461,31 @@ namespace LumoAuth.ApiClient.Api
     public interface IAuthorizationApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// The ABAC attributes of a user
+        /// </summary>
+        /// <remarks>
+        /// The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="userId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AbacUserAttributesResponse</returns>
+        System.Threading.Tasks.Task<AbacUserAttributesResponse> AbacUserAttributesAsync(string orgId, string userId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// The ABAC attributes of a user
+        /// </summary>
+        /// <remarks>
+        /// The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="userId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AbacUserAttributesResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AbacUserAttributesResponse>> AbacUserAttributesWithHttpInfoAsync(string orgId, string userId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Evaluate an ABAC policy decision for the caller
         /// </summary>
@@ -1089,6 +1137,147 @@ namespace LumoAuth.ApiClient.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// The ABAC attributes of a user The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="userId"></param>
+        /// <returns>AbacUserAttributesResponse</returns>
+        public AbacUserAttributesResponse AbacUserAttributes(string orgId, string userId)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AbacUserAttributesResponse> localVarResponse = AbacUserAttributesWithHttpInfo(orgId, userId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// The ABAC attributes of a user The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="userId"></param>
+        /// <returns>ApiResponse of AbacUserAttributesResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AbacUserAttributesResponse> AbacUserAttributesWithHttpInfo(string orgId, string userId)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AuthorizationApi->AbacUserAttributes");
+
+            // verify the required parameter 'userId' is set
+            if (userId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'userId' when calling AuthorizationApi->AbacUserAttributes");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("userId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(userId)); // path parameter
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<AbacUserAttributesResponse>("/orgs/{orgId}/api/v1/abac/users/{userId}/attributes", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AbacUserAttributes", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// The ABAC attributes of a user The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="userId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AbacUserAttributesResponse</returns>
+        public async System.Threading.Tasks.Task<AbacUserAttributesResponse> AbacUserAttributesAsync(string orgId, string userId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AbacUserAttributesResponse> localVarResponse = await AbacUserAttributesWithHttpInfoAsync(orgId, userId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// The ABAC attributes of a user The values that policies read for this user: the same shape as &#x60;my-attributes&#x60;. Needs &#x60;abac.view&#x60; (or &#x60;abac.manage&#x60;) and &#x60;users.view&#x60;. A credential needs the scope &#x60;admin:users:read&#x60; besides &#x60;abac:read&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="userId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AbacUserAttributesResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AbacUserAttributesResponse>> AbacUserAttributesWithHttpInfoAsync(string orgId, string userId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AuthorizationApi->AbacUserAttributes");
+
+            // verify the required parameter 'userId' is set
+            if (userId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'userId' when calling AuthorizationApi->AbacUserAttributes");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("userId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(userId)); // path parameter
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<AbacUserAttributesResponse>("/orgs/{orgId}/api/v1/abac/users/{userId}/attributes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AbacUserAttributes", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

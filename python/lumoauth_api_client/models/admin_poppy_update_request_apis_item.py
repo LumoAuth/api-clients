@@ -32,15 +32,7 @@ class AdminPoppyUpdateRequestApisItem(BaseModel):
     description: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["type", "url", "description"]
 
-    @field_validator('type')
-    def type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['openapi', 'mcp']):
-            raise ValueError("must be one of enum values ('openapi', 'mcp')")
-        return value
+    # `type` is one of: 'openapi', 'mcp'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

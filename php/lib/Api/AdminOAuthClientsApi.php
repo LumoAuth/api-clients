@@ -1976,7 +1976,7 @@ class AdminOAuthClientsApi
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \LumoAuth\ApiClient\Model\UpdateClientResponse
+     * @return \LumoAuth\ApiClient\Model\EnableClientResponse
      */
     public function disableClient($orgId, $clientId, string $contentType = self::contentTypes['disableClient'][0])
     {
@@ -1995,7 +1995,7 @@ class AdminOAuthClientsApi
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \LumoAuth\ApiClient\Model\UpdateClientResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \LumoAuth\ApiClient\Model\EnableClientResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function disableClientWithHttpInfo($orgId, $clientId, string $contentType = self::contentTypes['disableClient'][0])
     {
@@ -2027,7 +2027,7 @@ class AdminOAuthClientsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\LumoAuth\ApiClient\Model\UpdateClientResponse',
+                        '\LumoAuth\ApiClient\Model\EnableClientResponse',
                         $request,
                         $response,
                     );
@@ -2049,7 +2049,7 @@ class AdminOAuthClientsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\LumoAuth\ApiClient\Model\UpdateClientResponse',
+                '\LumoAuth\ApiClient\Model\EnableClientResponse',
                 $request,
                 $response,
             );
@@ -2058,7 +2058,7 @@ class AdminOAuthClientsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\LumoAuth\ApiClient\Model\UpdateClientResponse',
+                        '\LumoAuth\ApiClient\Model\EnableClientResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2106,7 +2106,7 @@ class AdminOAuthClientsApi
      */
     public function disableClientAsyncWithHttpInfo($orgId, $clientId, string $contentType = self::contentTypes['disableClient'][0])
     {
-        $returnType = '\LumoAuth\ApiClient\Model\UpdateClientResponse';
+        $returnType = '\LumoAuth\ApiClient\Model\EnableClientResponse';
         $request = $this->disableClientRequest($orgId, $clientId, $contentType);
 
         return $this->client
@@ -2273,7 +2273,7 @@ class AdminOAuthClientsApi
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \LumoAuth\ApiClient\Model\UpdateClientResponse
+     * @return \LumoAuth\ApiClient\Model\EnableClientResponse
      */
     public function enableClient($orgId, $clientId, string $contentType = self::contentTypes['enableClient'][0])
     {
@@ -2292,7 +2292,7 @@ class AdminOAuthClientsApi
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \LumoAuth\ApiClient\Model\UpdateClientResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \LumoAuth\ApiClient\Model\EnableClientResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function enableClientWithHttpInfo($orgId, $clientId, string $contentType = self::contentTypes['enableClient'][0])
     {
@@ -2324,7 +2324,7 @@ class AdminOAuthClientsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\LumoAuth\ApiClient\Model\UpdateClientResponse',
+                        '\LumoAuth\ApiClient\Model\EnableClientResponse',
                         $request,
                         $response,
                     );
@@ -2346,7 +2346,7 @@ class AdminOAuthClientsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\LumoAuth\ApiClient\Model\UpdateClientResponse',
+                '\LumoAuth\ApiClient\Model\EnableClientResponse',
                 $request,
                 $response,
             );
@@ -2355,7 +2355,7 @@ class AdminOAuthClientsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\LumoAuth\ApiClient\Model\UpdateClientResponse',
+                        '\LumoAuth\ApiClient\Model\EnableClientResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2403,7 +2403,7 @@ class AdminOAuthClientsApi
      */
     public function enableClientAsyncWithHttpInfo($orgId, $clientId, string $contentType = self::contentTypes['enableClient'][0])
     {
-        $returnType = '\LumoAuth\ApiClient\Model\UpdateClientResponse';
+        $returnType = '\LumoAuth\ApiClient\Model\EnableClientResponse';
         $request = $this->enableClientRequest($orgId, $clientId, $contentType);
 
         return $this->client
@@ -3736,15 +3736,19 @@ class AdminOAuthClientsApi
      * List OAuth clients
      *
      * @param  string $orgId orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Clients per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Clients whose name or client ID contains this text (case-sensitive). (optional)
+     * @param  bool|null $isPublic Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClients'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\ListClientsResponse
      */
-    public function listClients($orgId, string $contentType = self::contentTypes['listClients'][0])
+    public function listClients($orgId, $page = 1, $limit = 25, $search = null, $isPublic = null, string $contentType = self::contentTypes['listClients'][0])
     {
-        list($response) = $this->listClientsWithHttpInfo($orgId, $contentType);
+        list($response) = $this->listClientsWithHttpInfo($orgId, $page, $limit, $search, $isPublic, $contentType);
         return $response;
     }
 
@@ -3754,15 +3758,19 @@ class AdminOAuthClientsApi
      * List OAuth clients
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Clients per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Clients whose name or client ID contains this text (case-sensitive). (optional)
+     * @param  bool|null $isPublic Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClients'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\ListClientsResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listClientsWithHttpInfo($orgId, string $contentType = self::contentTypes['listClients'][0])
+    public function listClientsWithHttpInfo($orgId, $page = 1, $limit = 25, $search = null, $isPublic = null, string $contentType = self::contentTypes['listClients'][0])
     {
-        $request = $this->listClientsRequest($orgId, $contentType);
+        $request = $this->listClientsRequest($orgId, $page, $limit, $search, $isPublic, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3839,14 +3847,18 @@ class AdminOAuthClientsApi
      * List OAuth clients
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Clients per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Clients whose name or client ID contains this text (case-sensitive). (optional)
+     * @param  bool|null $isPublic Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClients'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listClientsAsync($orgId, string $contentType = self::contentTypes['listClients'][0])
+    public function listClientsAsync($orgId, $page = 1, $limit = 25, $search = null, $isPublic = null, string $contentType = self::contentTypes['listClients'][0])
     {
-        return $this->listClientsAsyncWithHttpInfo($orgId, $contentType)
+        return $this->listClientsAsyncWithHttpInfo($orgId, $page, $limit, $search, $isPublic, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3860,15 +3872,19 @@ class AdminOAuthClientsApi
      * List OAuth clients
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Clients per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Clients whose name or client ID contains this text (case-sensitive). (optional)
+     * @param  bool|null $isPublic Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClients'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listClientsAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['listClients'][0])
+    public function listClientsAsyncWithHttpInfo($orgId, $page = 1, $limit = 25, $search = null, $isPublic = null, string $contentType = self::contentTypes['listClients'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\ListClientsResponse';
-        $request = $this->listClientsRequest($orgId, $contentType);
+        $request = $this->listClientsRequest($orgId, $page, $limit, $search, $isPublic, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3910,12 +3926,16 @@ class AdminOAuthClientsApi
      * Create request for operation 'listClients'
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Clients per page (1 to 100). (optional, default to 25)
+     * @param  string|null $search Clients whose name or client ID contains this text (case-sensitive). (optional)
+     * @param  bool|null $isPublic Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClients'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listClientsRequest($orgId, string $contentType = self::contentTypes['listClients'][0])
+    public function listClientsRequest($orgId, $page = 1, $limit = 25, $search = null, $isPublic = null, string $contentType = self::contentTypes['listClients'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -3925,6 +3945,19 @@ class AdminOAuthClientsApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminOAuthClientsApi.listClients, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminOAuthClientsApi.listClients, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminOAuthClientsApi.listClients, must be bigger than or equal to 1.');
+        }
+        
+
+
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/clients';
         $formParams = [];
@@ -3933,6 +3966,42 @@ class AdminOAuthClientsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $search,
+            'search', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $isPublic,
+            'isPublic', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params

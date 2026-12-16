@@ -352,7 +352,6 @@ func (o *PoppyDocument) UnmarshalJSON(data []byte) (err error) {
 	varPoppyDocument := _PoppyDocument{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPoppyDocument)
 
 	if err != nil {

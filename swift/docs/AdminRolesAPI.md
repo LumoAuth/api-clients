@@ -329,7 +329,7 @@ Name | Type | Description  | Notes
 
 # **adminRolesGetUsers**
 ```swift
-    open class func adminRolesGetUsers(orgId: String, roleId: String, completion: @escaping (_ data: AdminRolesGetUsersResponse?, _ error: Error?) -> Void)
+    open class func adminRolesGetUsers(orgId: String, roleId: String, page: Int? = nil, limit: Int? = nil, completion: @escaping (_ data: AdminRolesGetUsersResponse?, _ error: Error?) -> Void)
 ```
 
 Get users assigned to a role
@@ -341,9 +341,11 @@ import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
 let roleId = "roleId_example" // String | 
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Users per page (1 to 100). (optional) (default to 25)
 
 // Get users assigned to a role
-AdminRolesAPI.adminRolesGetUsers(orgId: orgId, roleId: roleId) { (response, error) in
+AdminRolesAPI.adminRolesGetUsers(orgId: orgId, roleId: roleId, page: page, limit: limit) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -361,6 +363,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
  **roleId** | **String** |  | 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Users per page (1 to 100). | [optional] [default to 25]
 
 ### Return type
 
@@ -379,7 +383,7 @@ Name | Type | Description  | Notes
 
 # **adminRolesList**
 ```swift
-    open class func adminRolesList(orgId: String, completion: @escaping (_ data: AdminRolesListResponse?, _ error: Error?) -> Void)
+    open class func adminRolesList(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, isSystem: Bool? = nil, sortBy: SortBy_adminRolesList? = nil, sortDir: SortDir_adminRolesList? = nil, completion: @escaping (_ data: AdminRolesListResponse?, _ error: Error?) -> Void)
 ```
 
 List all roles in the organization
@@ -390,9 +394,15 @@ List all roles in the organization
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Roles per page (1 to 100). (optional) (default to 25)
+let search = "search_example" // String | Roles whose name or slug contains this text (case-sensitive). (optional)
+let isSystem = true // Bool | Only system roles (`true`) or only roles of the organization (`false`). (optional)
+let sortBy = "sortBy_example" // String | Sort field. (optional) (default to .name)
+let sortDir = "sortDir_example" // String | Sort direction. (optional) (default to .asc)
 
 // List all roles in the organization
-AdminRolesAPI.adminRolesList(orgId: orgId) { (response, error) in
+AdminRolesAPI.adminRolesList(orgId: orgId, page: page, limit: limit, search: search, isSystem: isSystem, sortBy: sortBy, sortDir: sortDir) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -409,6 +419,12 @@ AdminRolesAPI.adminRolesList(orgId: orgId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Roles per page (1 to 100). | [optional] [default to 25]
+ **search** | **String** | Roles whose name or slug contains this text (case-sensitive). | [optional] 
+ **isSystem** | **Bool** | Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). | [optional] 
+ **sortBy** | **String** | Sort field. | [optional] [default to .name]
+ **sortDir** | **String** | Sort direction. | [optional] [default to .asc]
 
 ### Return type
 

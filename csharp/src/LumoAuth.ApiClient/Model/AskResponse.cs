@@ -37,9 +37,15 @@ namespace LumoAuth.ApiClient.Model
         /// Which check produced the answer. Always pdp for a user caller.
         /// </summary>
         /// <value>Which check produced the answer. Always pdp for a user caller.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum DecidedByEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Capability for value: capability
             /// </summary>

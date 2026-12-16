@@ -28,7 +28,7 @@ class TokenResponse(BaseModel):
     TokenResponse
     """ # noqa: E501
     access_token: StrictStr
-    token_type: StrictStr = Field(description="DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).")
+    token_type: StrictStr = Field(description="DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).")
     expires_in: StrictInt
     scope: Optional[StrictStr] = Field(default=None, description="Space-separated granted scopes. Omitted for Txn-Token and for ID-JAG when no scopes were granted.")
     refresh_token: Optional[StrictStr] = Field(default=None, description="Only when the client is registered for the refresh_token grant.")
@@ -39,22 +39,9 @@ class TokenResponse(BaseModel):
     task_id: Optional[StrictStr] = Field(default=None, description="Agent-initiated CIBA only.")
     __properties: ClassVar[List[str]] = ["access_token", "token_type", "expires_in", "scope", "refresh_token", "id_token", "issued_token_type", "authorization_details", "jit_request_id", "task_id"]
 
-    @field_validator('token_type')
-    def token_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['Bearer', 'DPoP', 'N_A']):
-            raise ValueError("must be one of enum values ('Bearer', 'DPoP', 'N_A')")
-        return value
+    # `token_type` is one of: 'Bearer', 'DPoP', 'N_A'. Another value is kept as it is: a newer server can send it.
 
-    @field_validator('issued_token_type')
-    def issued_token_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['urn:ietf:params:oauth:token-type:access_token', 'urn:ietf:params:oauth:token-type:id-jag', 'urn:ietf:params:oauth:token-type:txn_token']):
-            raise ValueError("must be one of enum values ('urn:ietf:params:oauth:token-type:access_token', 'urn:ietf:params:oauth:token-type:id-jag', 'urn:ietf:params:oauth:token-type:txn_token')")
-        return value
+    # `issued_token_type` is one of: 'urn:ietf:params:oauth:token-type:access_token', 'urn:ietf:params:oauth:token-type:id-jag', 'urn:ietf:params:oauth:token-type:txn_token', 'urn:ietf:params:oauth:token-type:wag'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

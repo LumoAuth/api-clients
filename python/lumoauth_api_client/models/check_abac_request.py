@@ -30,8 +30,9 @@ class CheckAbacRequest(BaseModel):
     resource_type: StrictStr = Field(alias="resourceType")
     action: StrictStr
     resource_id: Optional[StrictStr] = Field(default=None, alias="resourceId")
+    user_id: Optional[StrictStr] = Field(default=None, description="Ask about this user instead of the caller. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.", alias="userId")
     environment: Optional[Dict[str, Any]] = Field(default=None, description="Values of defined environment attributes.")
-    __properties: ClassVar[List[str]] = ["resourceType", "action", "resourceId", "environment"]
+    __properties: ClassVar[List[str]] = ["resourceType", "action", "resourceId", "userId", "environment"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,6 +88,7 @@ class CheckAbacRequest(BaseModel):
             "resourceType": obj.get("resourceType"),
             "action": obj.get("action"),
             "resourceId": obj.get("resourceId"),
+            "userId": obj.get("userId"),
             "environment": obj.get("environment")
         })
         return _obj

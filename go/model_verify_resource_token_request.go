@@ -196,7 +196,6 @@ func (o *VerifyResourceTokenRequest) UnmarshalJSON(data []byte) (err error) {
 	varVerifyResourceTokenRequest := _VerifyResourceTokenRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varVerifyResourceTokenRequest)
 
 	if err != nil {

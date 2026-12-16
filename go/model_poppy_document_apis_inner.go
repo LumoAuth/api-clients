@@ -164,7 +164,6 @@ func (o *PoppyDocumentApisInner) UnmarshalJSON(data []byte) (err error) {
 	varPoppyDocumentApisInner := _PoppyDocumentApisInner{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPoppyDocumentApisInner)
 
 	if err != nil {

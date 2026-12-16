@@ -35,15 +35,7 @@ class McpServerPosture(BaseModel):
     checks: Optional[List[McpServerPostureChecksInner]] = None
     __properties: ClassVar[List[str]] = ["level", "label", "passes", "applicable", "checks"]
 
-    @field_validator('level')
-    def level_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['strong', 'attention', 'weak']):
-            raise ValueError("must be one of enum values ('strong', 'attention', 'weak')")
-        return value
+    # `level` is one of: 'strong', 'attention', 'weak'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**StreamId** | Pointer to **string** |  | [optional] 
+**StreamId** | **string** |  | 
 **Iss** | Pointer to **string** |  | [optional] 
 **Aud** | Pointer to **string** |  | [optional] 
 **Delivery** | Pointer to [**SsfStreamDelivery**](SsfStreamDelivery.md) |  | [optional] 
@@ -13,13 +13,13 @@ Name | Type | Description | Notes
 **EventsDelivered** | Pointer to **[]string** |  | [optional] 
 **Status** | Pointer to **string** |  | [optional] 
 **CreatedAt** | Pointer to **time.Time** |  | [optional] 
-**Streams** | Pointer to [**[]SsfStream**](SsfStream.md) |  | [optional] 
+**Streams** | [**[]SsfStream**](SsfStream.md) |  | 
 
 ## Methods
 
 ### NewGetStreamConfig200Response
 
-`func NewGetStreamConfig200Response() *GetStreamConfig200Response`
+`func NewGetStreamConfig200Response(streamId string, streams []SsfStream, ) *GetStreamConfig200Response`
 
 NewGetStreamConfig200Response instantiates a new GetStreamConfig200Response object
 This constructor will assign default values to properties that have it defined,
@@ -53,11 +53,6 @@ and a boolean to check if the value has been set.
 
 SetStreamId sets StreamId field to given value.
 
-### HasStreamId
-
-`func (o *GetStreamConfig200Response) HasStreamId() bool`
-
-HasStreamId returns a boolean if a field has been set.
 
 ### GetIss
 
@@ -278,11 +273,6 @@ and a boolean to check if the value has been set.
 
 SetStreams sets Streams field to given value.
 
-### HasStreams
-
-`func (o *GetStreamConfig200Response) HasStreams() bool`
-
-HasStreams returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

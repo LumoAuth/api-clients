@@ -332,10 +332,18 @@ const apiInstance = new AdminOrganizationsApi(configuration);
 
 let orgId: string; // (default to undefined)
 let organizationId: string; // (default to undefined)
+let page: number; //Page number. (optional) (default to 1)
+let limit: number; //Members per page (1 to 100). (optional) (default to 25)
+let search: string; //Members whose email address or name contains this text. (optional) (default to undefined)
+let status: 'active' | 'suspended'; //Only members with this status. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.adminOrgMembersList(
     orgId,
-    organizationId
+    organizationId,
+    page,
+    limit,
+    search,
+    status
 );
 ```
 
@@ -345,6 +353,10 @@ const { status, data } = await apiInstance.adminOrgMembersList(
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | [**string**] |  | defaults to undefined|
 | **organizationId** | [**string**] |  | defaults to undefined|
+| **page** | [**number**] | Page number. | (optional) defaults to 1|
+| **limit** | [**number**] | Members per page (1 to 100). | (optional) defaults to 25|
+| **search** | [**string**] | Members whose email address or name contains this text. | (optional) defaults to undefined|
+| **status** | [**&#39;active&#39; | &#39;suspended&#39;**]**Array<&#39;active&#39; &#124; &#39;suspended&#39;>** | Only members with this status. | (optional) defaults to undefined|
 
 
 ### Return type
@@ -780,9 +792,17 @@ const configuration = new Configuration();
 const apiInstance = new AdminOrganizationsApi(configuration);
 
 let orgId: string; // (default to undefined)
+let page: number; //Page number. (optional) (default to 1)
+let limit: number; //Organizations per page (1 to 100). (optional) (default to 25)
+let search: string; //Organizations whose name or slug contains this text. (optional) (default to undefined)
+let isActive: boolean; //Only active (`true`) or inactive (`false`) organizations. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.adminOrganizationsList(
-    orgId
+    orgId,
+    page,
+    limit,
+    search,
+    isActive
 );
 ```
 
@@ -791,6 +811,10 @@ const { status, data } = await apiInstance.adminOrganizationsList(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | [**string**] |  | defaults to undefined|
+| **page** | [**number**] | Page number. | (optional) defaults to 1|
+| **limit** | [**number**] | Organizations per page (1 to 100). | (optional) defaults to 25|
+| **search** | [**string**] | Organizations whose name or slug contains this text. | (optional) defaults to undefined|
+| **isActive** | [**boolean**] | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. | (optional) defaults to undefined|
 
 
 ### Return type

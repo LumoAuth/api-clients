@@ -37,7 +37,7 @@ export interface PasskeyEnrollmentStarted {
      * @type {object}
      * @memberof PasskeyEnrollmentStarted
      */
-    'public_key'?: object;
+    'public_key': object;
 }
 
 /**

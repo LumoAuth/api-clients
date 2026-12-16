@@ -13,6 +13,8 @@ package lumoauthclient
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the SmsEnrollmentStarted type satisfies the MappedNullable interface at compile time
@@ -22,17 +24,20 @@ var _ MappedNullable = &SmsEnrollmentStarted{}
 type SmsEnrollmentStarted struct {
 	Id *string `json:"id,omitempty"`
 	State *string `json:"state,omitempty"`
-	MaskedPhone *string `json:"masked_phone,omitempty"`
+	MaskedPhone string `json:"masked_phone"`
 	// Seconds until a new code may be requested
 	ResendAfter *int32 `json:"resend_after,omitempty"`
 }
+
+type _SmsEnrollmentStarted SmsEnrollmentStarted
 
 // NewSmsEnrollmentStarted instantiates a new SmsEnrollmentStarted object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSmsEnrollmentStarted() *SmsEnrollmentStarted {
+func NewSmsEnrollmentStarted(maskedPhone string) *SmsEnrollmentStarted {
 	this := SmsEnrollmentStarted{}
+	this.MaskedPhone = maskedPhone
 	return &this
 }
 
@@ -108,36 +113,28 @@ func (o *SmsEnrollmentStarted) SetState(v string) {
 	o.State = &v
 }
 
-// GetMaskedPhone returns the MaskedPhone field value if set, zero value otherwise.
+// GetMaskedPhone returns the MaskedPhone field value
 func (o *SmsEnrollmentStarted) GetMaskedPhone() string {
-	if o == nil || IsNil(o.MaskedPhone) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.MaskedPhone
+
+	return o.MaskedPhone
 }
 
-// GetMaskedPhoneOk returns a tuple with the MaskedPhone field value if set, nil otherwise
+// GetMaskedPhoneOk returns a tuple with the MaskedPhone field value
 // and a boolean to check if the value has been set.
 func (o *SmsEnrollmentStarted) GetMaskedPhoneOk() (*string, bool) {
-	if o == nil || IsNil(o.MaskedPhone) {
+	if o == nil {
 		return nil, false
 	}
-	return o.MaskedPhone, true
+	return &o.MaskedPhone, true
 }
 
-// HasMaskedPhone returns a boolean if a field has been set.
-func (o *SmsEnrollmentStarted) HasMaskedPhone() bool {
-	if o != nil && !IsNil(o.MaskedPhone) {
-		return true
-	}
-
-	return false
-}
-
-// SetMaskedPhone gets a reference to the given string and assigns it to the MaskedPhone field.
+// SetMaskedPhone sets field value
 func (o *SmsEnrollmentStarted) SetMaskedPhone(v string) {
-	o.MaskedPhone = &v
+	o.MaskedPhone = v
 }
 
 // GetResendAfter returns the ResendAfter field value if set, zero value otherwise.
@@ -188,13 +185,47 @@ func (o SmsEnrollmentStarted) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.State) {
 		toSerialize["state"] = o.State
 	}
-	if !IsNil(o.MaskedPhone) {
-		toSerialize["masked_phone"] = o.MaskedPhone
-	}
+	toSerialize["masked_phone"] = o.MaskedPhone
 	if !IsNil(o.ResendAfter) {
 		toSerialize["resend_after"] = o.ResendAfter
 	}
 	return toSerialize, nil
+}
+
+func (o *SmsEnrollmentStarted) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"masked_phone",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varSmsEnrollmentStarted := _SmsEnrollmentStarted{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	err = decoder.Decode(&varSmsEnrollmentStarted)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SmsEnrollmentStarted(varSmsEnrollmentStarted)
+
+	return err
 }
 
 type NullableSmsEnrollmentStarted struct {

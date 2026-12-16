@@ -88,6 +88,9 @@ module LumoAuthApiClient
     # Detailed responses only. Whether the client may use token exchange (RFC 8693).
     attr_accessor :token_exchange_enabled
 
+    # Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] = any.
+    attr_accessor :audience_uris
+
     # Detailed responses only. The organization's authorization details types that the client may request (RFC 9396 authorization_details_types).
     attr_accessor :authorization_details_types
 
@@ -143,6 +146,7 @@ module LumoAuthApiClient
         :'attester_issuer' => :'attesterIssuer',
         :'attester_jwks_uri' => :'attesterJwksUri',
         :'token_exchange_enabled' => :'tokenExchangeEnabled',
+        :'audience_uris' => :'audienceUris',
         :'authorization_details_types' => :'authorizationDetailsTypes'
       }
     end
@@ -187,6 +191,7 @@ module LumoAuthApiClient
         :'attester_issuer' => :'String',
         :'attester_jwks_uri' => :'String',
         :'token_exchange_enabled' => :'Boolean',
+        :'audience_uris' => :'Array<String>',
         :'authorization_details_types' => :'Array<String>'
       }
     end
@@ -355,6 +360,12 @@ module LumoAuthApiClient
         self.token_exchange_enabled = attributes[:'token_exchange_enabled']
       end
 
+      if attributes.key?(:'audience_uris')
+        if (value = attributes[:'audience_uris']).is_a?(Array)
+          self.audience_uris = value
+        end
+      end
+
       if attributes.key?(:'authorization_details_types')
         if (value = attributes[:'authorization_details_types']).is_a?(Array)
           self.authorization_details_types = value
@@ -503,33 +514,24 @@ module LumoAuthApiClient
       @created_at = created_at
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] access_token_format Object to be assigned
     def access_token_format=(access_token_format)
-      validator = EnumAttributeValidator.new('String', ["opaque", "jwt"])
-      unless validator.valid?(access_token_format)
-        fail ArgumentError, "invalid value for \"access_token_format\", must be one of #{validator.allowable_values}."
-      end
       @access_token_format = access_token_format
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] token_endpoint_auth_method Object to be assigned
     def token_endpoint_auth_method=(token_endpoint_auth_method)
-      validator = EnumAttributeValidator.new('String', ["client_secret_basic", "private_key_jwt", "none", "attest_jwt_client_auth"])
-      unless validator.valid?(token_endpoint_auth_method)
-        fail ArgumentError, "invalid value for \"token_endpoint_auth_method\", must be one of #{validator.allowable_values}."
-      end
       @token_endpoint_auth_method = token_endpoint_auth_method
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] fapi_mode Object to be assigned
     def fapi_mode=(fapi_mode)
-      validator = EnumAttributeValidator.new('String', ["disabled", "fapi2_baseline", "fapi2_advanced"])
-      unless validator.valid?(fapi_mode)
-        fail ArgumentError, "invalid value for \"fapi_mode\", must be one of #{validator.allowable_values}."
-      end
       @fapi_mode = fapi_mode
     end
 
@@ -565,6 +567,7 @@ module LumoAuthApiClient
           attester_issuer == o.attester_issuer &&
           attester_jwks_uri == o.attester_jwks_uri &&
           token_exchange_enabled == o.token_exchange_enabled &&
+          audience_uris == o.audience_uris &&
           authorization_details_types == o.authorization_details_types
     end
 
@@ -577,7 +580,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, client_id, name, is_confidential, is_public, is_active, requires_pkce, created_at, redirect_uris, scopes, grant_types, ciba_enabled, allowed_origins, post_logout_redirect_uris, frontchannel_logout_uri, backchannel_logout_uri, access_token_format, token_endpoint_auth_method, jwks_uri, jwks, fapi_mode, require_par, dpop_bound_access_tokens, attestation_based_auth_enabled, attester_issuer, attester_jwks_uri, token_exchange_enabled, authorization_details_types].hash
+      [id, client_id, name, is_confidential, is_public, is_active, requires_pkce, created_at, redirect_uris, scopes, grant_types, ciba_enabled, allowed_origins, post_logout_redirect_uris, frontchannel_logout_uri, backchannel_logout_uri, access_token_format, token_endpoint_auth_method, jwks_uri, jwks, fapi_mode, require_par, dpop_bound_access_tokens, attestation_based_auth_enabled, attester_issuer, attester_jwks_uri, token_exchange_enabled, audience_uris, authorization_details_types].hash
     end
 
     # Builds the object from hash

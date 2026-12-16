@@ -36,9 +36,15 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Defines State
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum StateEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Pending for value: pending
             /// </summary>
@@ -55,14 +61,24 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="EmailEnrollmentStarted" /> class.
         /// </summary>
+        [JsonConstructorAttribute]
+        protected EmailEnrollmentStarted() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="EmailEnrollmentStarted" /> class.
+        /// </summary>
         /// <param name="id">id.</param>
         /// <param name="state">state.</param>
-        /// <param name="maskedEmail">maskedEmail.</param>
+        /// <param name="maskedEmail">maskedEmail (required).</param>
         public EmailEnrollmentStarted(string id = default, StateEnum? state = default, string maskedEmail = default)
         {
+            // to ensure "maskedEmail" is required (not null)
+            if (maskedEmail == null)
+            {
+                throw new ArgumentNullException("maskedEmail is a required property for EmailEnrollmentStarted and cannot be null");
+            }
+            this.MaskedEmail = maskedEmail;
             this.Id = id;
             this.State = state;
-            this.MaskedEmail = maskedEmail;
         }
 
         /// <summary>
@@ -77,7 +93,7 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Gets or Sets MaskedEmail
         /// </summary>
-        [DataMember(Name = "masked_email", EmitDefaultValue = false)]
+        [DataMember(Name = "masked_email", IsRequired = true, EmitDefaultValue = true)]
         public string MaskedEmail { get; set; }
 
         /// <summary>

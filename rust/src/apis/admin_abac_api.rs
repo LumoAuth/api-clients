@@ -274,13 +274,29 @@ pub async fn abac_attributes_get(configuration: &configuration::Configuration, o
     }
 }
 
-pub async fn abac_attributes_list(configuration: &configuration::Configuration, org_id: &str) -> Result<models::AbacAttributesListResponse, Error<AbacAttributesListError>> {
+pub async fn abac_attributes_list(configuration: &configuration::Configuration, org_id: &str, page: Option<i32>, limit: Option<i32>, r#type: Option<&str>, search: Option<&str>) -> Result<models::AbacAttributesListResponse, Error<AbacAttributesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
+    let p_page = page;
+    let p_limit = limit;
+    let p_type = r#type;
+    let p_search = search;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/attributes", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_type {
+        req_builder = req_builder.query(&[("type", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_search {
+        req_builder = req_builder.query(&[("search", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -466,16 +482,36 @@ pub async fn abac_policies_get(configuration: &configuration::Configuration, org
     }
 }
 
-pub async fn abac_policies_list(configuration: &configuration::Configuration, org_id: &str, action: Option<&str>) -> Result<models::AbacPoliciesListResponse, Error<AbacPoliciesListError>> {
+pub async fn abac_policies_list(configuration: &configuration::Configuration, org_id: &str, action: Option<&str>, page: Option<i32>, limit: Option<i32>, resource_type: Option<&str>, is_active: Option<bool>, search: Option<&str>) -> Result<models::AbacPoliciesListResponse, Error<AbacPoliciesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
     let p_action = action;
+    let p_page = page;
+    let p_limit = limit;
+    let p_resource_type = resource_type;
+    let p_is_active = is_active;
+    let p_search = search;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_action {
         req_builder = req_builder.query(&[("action", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_resource_type {
+        req_builder = req_builder.query(&[("resourceType", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_is_active {
+        req_builder = req_builder.query(&[("isActive", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_search {
+        req_builder = req_builder.query(&[("search", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());

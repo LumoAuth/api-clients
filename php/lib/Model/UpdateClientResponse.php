@@ -59,7 +59,8 @@ class UpdateClientResponse implements ModelInterface, ArrayAccess, \JsonSerializ
       */
     protected static $openAPITypes = [
         'data' => '\LumoAuth\ApiClient\Model\OAuthClient',
-        'message' => 'string'
+        'message' => 'string',
+        'ignoredFields' => 'string[]'
     ];
 
     /**
@@ -71,7 +72,8 @@ class UpdateClientResponse implements ModelInterface, ArrayAccess, \JsonSerializ
       */
     protected static $openAPIFormats = [
         'data' => null,
-        'message' => null
+        'message' => null,
+        'ignoredFields' => null
     ];
 
     /**
@@ -81,7 +83,8 @@ class UpdateClientResponse implements ModelInterface, ArrayAccess, \JsonSerializ
       */
     protected static array $openAPINullables = [
         'data' => false,
-        'message' => false
+        'message' => false,
+        'ignoredFields' => false
     ];
 
     /**
@@ -171,7 +174,8 @@ class UpdateClientResponse implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $attributeMap = [
         'data' => 'data',
-        'message' => 'message'
+        'message' => 'message',
+        'ignoredFields' => 'ignoredFields'
     ];
 
     /**
@@ -181,7 +185,8 @@ class UpdateClientResponse implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $setters = [
         'data' => 'setData',
-        'message' => 'setMessage'
+        'message' => 'setMessage',
+        'ignoredFields' => 'setIgnoredFields'
     ];
 
     /**
@@ -191,7 +196,8 @@ class UpdateClientResponse implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $getters = [
         'data' => 'getData',
-        'message' => 'getMessage'
+        'message' => 'getMessage',
+        'ignoredFields' => 'getIgnoredFields'
     ];
 
     /**
@@ -253,6 +259,7 @@ class UpdateClientResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     {
         $this->setIfExists('data', $data ?? [], null);
         $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('ignoredFields', $data ?? [], null);
     }
 
     /**
@@ -347,6 +354,33 @@ class UpdateClientResponse implements ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable message cannot be null');
         }
         $this->container['message'] = $message;
+
+        return $this;
+    }
+
+    /**
+     * Gets ignoredFields
+     *
+     * @return string[]|null
+     */
+    public function getIgnoredFields()
+    {
+        return $this->container['ignoredFields'];
+    }
+
+    /**
+     * Sets ignoredFields
+     *
+     * @param string[]|null $ignoredFields Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none.
+     *
+     * @return self
+     */
+    public function setIgnoredFields($ignoredFields)
+    {
+        if (is_null($ignoredFields)) {
+            throw new \InvalidArgumentException('non-nullable ignoredFields cannot be null');
+        }
+        $this->container['ignoredFields'] = $ignoredFields;
 
         return $this;
     }

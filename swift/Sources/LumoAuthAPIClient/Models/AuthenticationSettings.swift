@@ -13,15 +13,17 @@ import AnyCodable
 /** Authentication settings (entity defaults merged with the stored values). Any other stored key is returned as-is; secret-looking keys (e.g. initial_access_tokens) are redacted. */
 public struct AuthenticationSettings: Codable, JSONEncodable, Hashable {
 
-    public enum NoMfaAction: String, Codable, CaseIterable {
+    public enum NoMfaAction: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case allow = "allow"
         case prompt = "prompt"
         case email = "email"
         case block = "block"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum CimdLocalhostRedirectPolicy: String, Codable, CaseIterable {
+    public enum CimdLocalhostRedirectPolicy: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case warn = "warn"
         case block = "block"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let sessionTimeoutRule = NumericRule<Int>(minimum: 300, exclusiveMinimum: false, maximum: 1209600, exclusiveMaximum: false, multipleOf: nil)
     public var passkeyEnabled: Bool?
@@ -51,11 +53,15 @@ public struct AuthenticationSettings: Codable, JSONEncodable, Hashable {
     public var cimdEnabled: Bool? = true
     public var cimdAllowedDomains: [String]?
     public var cimdLocalhostRedirectPolicy: CimdLocalhostRedirectPolicy?
+    /** Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains). */
     public var xaaIdpEnabled: Bool?
+    /** Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains). */
     public var xaaResourceEnabled: Bool?
+    /** Refuse an identity assertion that has no scope claim. */
+    public var xaaResourceRequireScope: Bool?
     public var progressiveProfiling: AuthenticationSettingsProgressiveProfiling?
 
-    public init(passkeyEnabled: Bool? = nil, passkeys: AuthenticationSettingsPasskeys? = nil, mfaRequired: Bool? = nil, mfaMethods: [String]? = nil, mfaSmsEnabled: Bool? = nil, mfaPolicy: AuthenticationSettingsMfaPolicy? = nil, pushAuthRequired: Bool? = nil, pushAppName: String? = nil, socialLoginEnabled: Bool? = nil, socialProviders: [String]? = nil, socialConfigs: [String: [String: AnyCodable]]? = nil, passwordMinLength: Int? = nil, passwordRequireSpecial: Bool? = nil, passwordPolicy: AuthenticationSettingsPasswordPolicy? = nil, passwordRotationPolicy: AuthenticationSettingsPasswordRotationPolicy? = nil, noMfaAction: NoMfaAction? = nil, sessionTimeout: Int? = nil, dynamicClientRegistrationEnabled: Bool? = nil, cimdEnabled: Bool? = true, cimdAllowedDomains: [String]? = nil, cimdLocalhostRedirectPolicy: CimdLocalhostRedirectPolicy? = nil, xaaIdpEnabled: Bool? = nil, xaaResourceEnabled: Bool? = nil, progressiveProfiling: AuthenticationSettingsProgressiveProfiling? = nil) {
+    public init(passkeyEnabled: Bool? = nil, passkeys: AuthenticationSettingsPasskeys? = nil, mfaRequired: Bool? = nil, mfaMethods: [String]? = nil, mfaSmsEnabled: Bool? = nil, mfaPolicy: AuthenticationSettingsMfaPolicy? = nil, pushAuthRequired: Bool? = nil, pushAppName: String? = nil, socialLoginEnabled: Bool? = nil, socialProviders: [String]? = nil, socialConfigs: [String: [String: AnyCodable]]? = nil, passwordMinLength: Int? = nil, passwordRequireSpecial: Bool? = nil, passwordPolicy: AuthenticationSettingsPasswordPolicy? = nil, passwordRotationPolicy: AuthenticationSettingsPasswordRotationPolicy? = nil, noMfaAction: NoMfaAction? = nil, sessionTimeout: Int? = nil, dynamicClientRegistrationEnabled: Bool? = nil, cimdEnabled: Bool? = true, cimdAllowedDomains: [String]? = nil, cimdLocalhostRedirectPolicy: CimdLocalhostRedirectPolicy? = nil, xaaIdpEnabled: Bool? = nil, xaaResourceEnabled: Bool? = nil, xaaResourceRequireScope: Bool? = nil, progressiveProfiling: AuthenticationSettingsProgressiveProfiling? = nil) {
         self.passkeyEnabled = passkeyEnabled
         self.passkeys = passkeys
         self.mfaRequired = mfaRequired
@@ -79,6 +85,7 @@ public struct AuthenticationSettings: Codable, JSONEncodable, Hashable {
         self.cimdLocalhostRedirectPolicy = cimdLocalhostRedirectPolicy
         self.xaaIdpEnabled = xaaIdpEnabled
         self.xaaResourceEnabled = xaaResourceEnabled
+        self.xaaResourceRequireScope = xaaResourceRequireScope
         self.progressiveProfiling = progressiveProfiling
     }
 
@@ -106,6 +113,7 @@ public struct AuthenticationSettings: Codable, JSONEncodable, Hashable {
         case cimdLocalhostRedirectPolicy = "cimd_localhost_redirect_policy"
         case xaaIdpEnabled = "xaa_idp_enabled"
         case xaaResourceEnabled = "xaa_resource_enabled"
+        case xaaResourceRequireScope = "xaa_resource_require_scope"
         case progressiveProfiling = "progressive_profiling"
     }
 
@@ -151,6 +159,7 @@ public struct AuthenticationSettings: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(cimdLocalhostRedirectPolicy, forKey: .cimdLocalhostRedirectPolicy)
         try container.encodeIfPresent(xaaIdpEnabled, forKey: .xaaIdpEnabled)
         try container.encodeIfPresent(xaaResourceEnabled, forKey: .xaaResourceEnabled)
+        try container.encodeIfPresent(xaaResourceRequireScope, forKey: .xaaResourceRequireScope)
         try container.encodeIfPresent(progressiveProfiling, forKey: .progressiveProfiling)
         var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
         try additionalPropertiesContainer.encodeMap(additionalProperties)
@@ -184,6 +193,7 @@ public struct AuthenticationSettings: Codable, JSONEncodable, Hashable {
         cimdLocalhostRedirectPolicy = try container.decodeIfPresent(CimdLocalhostRedirectPolicy.self, forKey: .cimdLocalhostRedirectPolicy)
         xaaIdpEnabled = try container.decodeIfPresent(Bool.self, forKey: .xaaIdpEnabled)
         xaaResourceEnabled = try container.decodeIfPresent(Bool.self, forKey: .xaaResourceEnabled)
+        xaaResourceRequireScope = try container.decodeIfPresent(Bool.self, forKey: .xaaResourceRequireScope)
         progressiveProfiling = try container.decodeIfPresent(AuthenticationSettingsProgressiveProfiling.self, forKey: .progressiveProfiling)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("passkey_enabled")
@@ -209,6 +219,7 @@ public struct AuthenticationSettings: Codable, JSONEncodable, Hashable {
         nonAdditionalPropertyKeys.insert("cimd_localhost_redirect_policy")
         nonAdditionalPropertyKeys.insert("xaa_idp_enabled")
         nonAdditionalPropertyKeys.insert("xaa_resource_enabled")
+        nonAdditionalPropertyKeys.insert("xaa_resource_require_scope")
         nonAdditionalPropertyKeys.insert("progressive_profiling")
         let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)
         additionalProperties = try additionalPropertiesContainer.decodeMap(AnyCodable.self, excludedKeys: nonAdditionalPropertyKeys)

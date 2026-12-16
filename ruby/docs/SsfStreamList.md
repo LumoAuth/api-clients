@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **streams** | [**Array&lt;SsfStream&gt;**](SsfStream.md) |  | [optional] |
+| **streams** | [**Array&lt;SsfStream&gt;**](SsfStream.md) |  |  |
 
 ## Example
 

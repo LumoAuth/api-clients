@@ -12,10 +12,11 @@ import AnyCodable
 
 public struct GetPoppySessionStatusResponse: Codable, JSONEncodable, Hashable {
 
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case active = "active"
         case ended = "ended"
         case unknown = "unknown"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     /** unknown: no Session with this sid (never started, or forgotten after the idle period). */
     public var status: Status

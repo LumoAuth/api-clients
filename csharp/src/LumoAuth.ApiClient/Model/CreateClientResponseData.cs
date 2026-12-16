@@ -37,9 +37,15 @@ namespace LumoAuth.ApiClient.Model
         /// Detailed responses only. Format of the access tokens that the client receives.
         /// </summary>
         /// <value>Detailed responses only. Format of the access tokens that the client receives.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum AccessTokenFormatEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Opaque for value: opaque
             /// </summary>
@@ -64,9 +70,15 @@ namespace LumoAuth.ApiClient.Model
         /// Detailed responses only.
         /// </summary>
         /// <value>Detailed responses only.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum TokenEndpointAuthMethodEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum ClientSecretBasic for value: client_secret_basic
             /// </summary>
@@ -103,9 +115,15 @@ namespace LumoAuth.ApiClient.Model
         /// Detailed responses only. FAPI 2.0 security profile.
         /// </summary>
         /// <value>Detailed responses only. FAPI 2.0 security profile.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum FapiModeEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Disabled for value: disabled
             /// </summary>
@@ -167,10 +185,11 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="attesterIssuer">Detailed responses only..</param>
         /// <param name="attesterJwksUri">Detailed responses only..</param>
         /// <param name="tokenExchangeEnabled">Detailed responses only. Whether the client may use token exchange (RFC 8693)..</param>
+        /// <param name="audienceUris">Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] &#x3D; any..</param>
         /// <param name="authorizationDetailsTypes">Detailed responses only. The organization&#39;s authorization details types that the client may request (RFC 9396 authorization_details_types)..</param>
         /// <param name="secret">Plaintext client secret — returned only once, never retrievable again. Absent for a public client.</param>
         /// <param name="note">note.</param>
-        public CreateClientResponseData(int id = default, string clientId = default, string name = default, bool isConfidential = default, bool isPublic = default, bool isActive = default, bool requiresPkce = default, DateTime createdAt = default, List<string> redirectUris = default, List<string> scopes = default, List<string> grantTypes = default, bool cibaEnabled = default, List<string> allowedOrigins = default, List<string> postLogoutRedirectUris = default, string frontchannelLogoutUri = default, string backchannelLogoutUri = default, AccessTokenFormatEnum? accessTokenFormat = default, TokenEndpointAuthMethodEnum? tokenEndpointAuthMethod = default, string jwksUri = default, Dictionary<string, Object> jwks = default, FapiModeEnum? fapiMode = default, bool requirePar = default, bool dpopBoundAccessTokens = default, bool attestationBasedAuthEnabled = default, string attesterIssuer = default, string attesterJwksUri = default, bool tokenExchangeEnabled = default, List<string> authorizationDetailsTypes = default, string secret = default, string note = default)
+        public CreateClientResponseData(int id = default, string clientId = default, string name = default, bool isConfidential = default, bool isPublic = default, bool isActive = default, bool requiresPkce = default, DateTime createdAt = default, List<string> redirectUris = default, List<string> scopes = default, List<string> grantTypes = default, bool cibaEnabled = default, List<string> allowedOrigins = default, List<string> postLogoutRedirectUris = default, string frontchannelLogoutUri = default, string backchannelLogoutUri = default, AccessTokenFormatEnum? accessTokenFormat = default, TokenEndpointAuthMethodEnum? tokenEndpointAuthMethod = default, string jwksUri = default, Dictionary<string, Object> jwks = default, FapiModeEnum? fapiMode = default, bool requirePar = default, bool dpopBoundAccessTokens = default, bool attestationBasedAuthEnabled = default, string attesterIssuer = default, string attesterJwksUri = default, bool tokenExchangeEnabled = default, List<string> audienceUris = default, List<string> authorizationDetailsTypes = default, string secret = default, string note = default)
         {
             this.Id = id;
             // to ensure "clientId" is required (not null)
@@ -209,6 +228,7 @@ namespace LumoAuth.ApiClient.Model
             this.AttesterIssuer = attesterIssuer;
             this.AttesterJwksUri = attesterJwksUri;
             this.TokenExchangeEnabled = tokenExchangeEnabled;
+            this.AudienceUris = audienceUris;
             this.AuthorizationDetailsTypes = authorizationDetailsTypes;
             this.Secret = secret;
             this.Note = note;
@@ -375,6 +395,13 @@ namespace LumoAuth.ApiClient.Model
         public bool TokenExchangeEnabled { get; set; }
 
         /// <summary>
+        /// Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] &#x3D; any.
+        /// </summary>
+        /// <value>Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] &#x3D; any.</value>
+        [DataMember(Name = "audienceUris", EmitDefaultValue = false)]
+        public List<string> AudienceUris { get; set; }
+
+        /// <summary>
         /// Detailed responses only. The organization&#39;s authorization details types that the client may request (RFC 9396 authorization_details_types).
         /// </summary>
         /// <value>Detailed responses only. The organization&#39;s authorization details types that the client may request (RFC 9396 authorization_details_types).</value>
@@ -432,6 +459,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  AttesterIssuer: ").Append(AttesterIssuer).Append("\n");
             sb.Append("  AttesterJwksUri: ").Append(AttesterJwksUri).Append("\n");
             sb.Append("  TokenExchangeEnabled: ").Append(TokenExchangeEnabled).Append("\n");
+            sb.Append("  AudienceUris: ").Append(AudienceUris).Append("\n");
             sb.Append("  AuthorizationDetailsTypes: ").Append(AuthorizationDetailsTypes).Append("\n");
             sb.Append("  Secret: ").Append(Secret).Append("\n");
             sb.Append("  Note: ").Append(Note).Append("\n");

@@ -37,9 +37,15 @@ namespace LumoAuth.ApiClient.Model
         /// The machine&#39;s own classification. It can raise the level that the approval page shows for the scope, never lower it.
         /// </summary>
         /// <value>The machine&#39;s own classification. It can raise the level that the approval page shows for the scope, never lower it.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum RiskEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Read for value: read
             /// </summary>

@@ -241,7 +241,7 @@ public class Example {
 
 <a id="adminSessionsList"></a>
 # **adminSessionsList**
-> AdminSessionsListResponse adminSessionsList(orgId)
+> AdminSessionsListResponse adminSessionsList(orgId, page, limit, userId)
 
 List active sessions
 
@@ -274,8 +274,11 @@ public class Example {
 
     AdminSessionsApi apiInstance = new AdminSessionsApi(defaultClient);
     String orgId = "orgId_example"; // String | 
+    Integer page = 1; // Integer | Page number.
+    Integer limit = 25; // Integer | Sessions per page (1 to 100).
+    String userId = "userId_example"; // String | Only sessions of this user (ID or email address).
     try {
-      AdminSessionsListResponse result = apiInstance.adminSessionsList(orgId);
+      AdminSessionsListResponse result = apiInstance.adminSessionsList(orgId, page, limit, userId);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminSessionsApi#adminSessionsList");
@@ -293,6 +296,9 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
+| **page** | **Integer**| Page number. | [optional] [default to 1] |
+| **limit** | **Integer**| Sessions per page (1 to 100). | [optional] [default to 25] |
+| **userId** | **String**| Only sessions of this user (ID or email address). | [optional] |
 
 ### Return type
 
@@ -536,7 +542,7 @@ public class Example {
 
 <a id="adminTokensList"></a>
 # **adminTokensList**
-> AdminTokensListResponse adminTokensList(orgId)
+> AdminTokensListResponse adminTokensList(orgId, page, limit, revoked, clientId, userId)
 
 List stored (opaque) access tokens
 
@@ -569,8 +575,13 @@ public class Example {
 
     AdminSessionsApi apiInstance = new AdminSessionsApi(defaultClient);
     String orgId = "orgId_example"; // String | 
+    Integer page = 1; // Integer | Page number.
+    Integer limit = 25; // Integer | Tokens per page (1 to 100).
+    Boolean revoked = true; // Boolean | Only revoked (`true`) or not revoked (`false`) tokens.
+    String clientId = "clientId_example"; // String | Only tokens issued to the client with this client ID.
+    String userId = "userId_example"; // String | Only tokens of the user with this ID.
     try {
-      AdminTokensListResponse result = apiInstance.adminTokensList(orgId);
+      AdminTokensListResponse result = apiInstance.adminTokensList(orgId, page, limit, revoked, clientId, userId);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminSessionsApi#adminTokensList");
@@ -588,6 +599,11 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
+| **page** | **Integer**| Page number. | [optional] [default to 1] |
+| **limit** | **Integer**| Tokens per page (1 to 100). | [optional] [default to 25] |
+| **revoked** | **Boolean**| Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. | [optional] |
+| **clientId** | **String**| Only tokens issued to the client with this client ID. | [optional] |
+| **userId** | **String**| Only tokens of the user with this ID. | [optional] |
 
 ### Return type
 

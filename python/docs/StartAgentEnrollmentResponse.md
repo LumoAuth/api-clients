@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **verification_uri** | **str** |  | 
 **verification_uri_complete** | **str** |  | 
 **key_fingerprint** | **str** | First 16 characters of the RFC 7638 thumbprint of the key, in groups of four. | 
+**pre_ticked** | **int** | How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read. | [optional] 
 **expires_in** | **int** |  | 
 **interval** | **int** |  | 
 

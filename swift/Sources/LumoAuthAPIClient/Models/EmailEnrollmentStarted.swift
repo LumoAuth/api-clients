@@ -12,14 +12,15 @@ import AnyCodable
 
 public struct EmailEnrollmentStarted: Codable, JSONEncodable, Hashable {
 
-    public enum State: String, Codable, CaseIterable {
+    public enum State: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case pending = "pending"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var id: String?
     public var state: State?
-    public var maskedEmail: String?
+    public var maskedEmail: String
 
-    public init(id: String? = nil, state: State? = nil, maskedEmail: String? = nil) {
+    public init(id: String? = nil, state: State? = nil, maskedEmail: String) {
         self.id = id
         self.state = state
         self.maskedEmail = maskedEmail
@@ -37,7 +38,7 @@ public struct EmailEnrollmentStarted: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
         try container.encodeIfPresent(state, forKey: .state)
-        try container.encodeIfPresent(maskedEmail, forKey: .maskedEmail)
+        try container.encode(maskedEmail, forKey: .maskedEmail)
     }
 }
 

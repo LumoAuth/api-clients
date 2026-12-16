@@ -109,7 +109,6 @@ func (o *AdminPoppyDomainCheckRequest) UnmarshalJSON(data []byte) (err error) {
 	varAdminPoppyDomainCheckRequest := _AdminPoppyDomainCheckRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminPoppyDomainCheckRequest)
 
 	if err != nil {

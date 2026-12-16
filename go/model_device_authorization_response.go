@@ -254,7 +254,6 @@ func (o *DeviceAuthorizationResponse) UnmarshalJSON(data []byte) (err error) {
 	varDeviceAuthorizationResponse := _DeviceAuthorizationResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varDeviceAuthorizationResponse)
 
 	if err != nil {

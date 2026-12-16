@@ -24,6 +24,7 @@
 |---- | -----|
 | ALLOW | &quot;allow&quot; |
 | DENY | &quot;deny&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

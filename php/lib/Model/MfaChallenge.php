@@ -490,16 +490,7 @@ class MfaChallenge implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($purpose)) {
             throw new \InvalidArgumentException('non-nullable purpose cannot be null');
         }
-        $allowedValues = $this->getPurposeAllowableValues();
-        if (!in_array($purpose, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'purpose', must be one of '%s'",
-                    $purpose,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['purpose'] = $purpose;
 
         return $this;
@@ -527,16 +518,7 @@ class MfaChallenge implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($status)) {
             throw new \InvalidArgumentException('non-nullable status cannot be null');
         }
-        $allowedValues = $this->getStatusAllowableValues();
-        if (!in_array($status, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'status', must be one of '%s'",
-                    $status,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['status'] = $status;
 
         return $this;
@@ -679,16 +661,7 @@ class MfaChallenge implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($delivery)) {
             throw new \InvalidArgumentException('non-nullable delivery cannot be null');
         }
-        $allowedValues = $this->getDeliveryAllowableValues();
-        if (!in_array($delivery, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'delivery', must be one of '%s'",
-                    $delivery,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['delivery'] = $delivery;
 
         return $this;

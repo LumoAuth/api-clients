@@ -169,7 +169,7 @@ Name | Type | Description  | Notes
 
 ## AdminWebhooksDeliveriesList
 
-> AdminWebhooksDeliveriesListResponse AdminWebhooksDeliveriesList(ctx, orgId, webhookId).Execute()
+> AdminWebhooksDeliveriesListResponse AdminWebhooksDeliveriesList(ctx, orgId, webhookId).Limit(limit).Status(status).Execute()
 
 List recent deliveries
 
@@ -190,10 +190,12 @@ import (
 func main() {
 	orgId := "orgId_example" // string | 
 	webhookId := "webhookId_example" // string | 
+	limit := int32(56) // int32 | Deliveries to return (1 to 200). (optional) (default to 50)
+	status := "status_example" // string | Only deliveries with this status. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminWebhooksAPI.AdminWebhooksDeliveriesList(context.Background(), orgId, webhookId).Execute()
+	resp, r, err := apiClient.AdminWebhooksAPI.AdminWebhooksDeliveriesList(context.Background(), orgId, webhookId).Limit(limit).Status(status).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminWebhooksAPI.AdminWebhooksDeliveriesList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -221,6 +223,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **limit** | **int32** | Deliveries to return (1 to 200). | [default to 50]
+ **status** | **string** | Only deliveries with this status. | 
 
 ### Return type
 
@@ -533,7 +537,7 @@ Name | Type | Description  | Notes
 
 ## AdminWebhooksList
 
-> AdminWebhooksListResponse AdminWebhooksList(ctx, orgId).Execute()
+> AdminWebhooksListResponse AdminWebhooksList(ctx, orgId).Page(page).Limit(limit).IsActive(isActive).Event(event).SortBy(sortBy).SortDir(sortDir).Execute()
 
 List webhooks
 
@@ -553,10 +557,16 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Webhooks per page (1 to 100). (optional) (default to 25)
+	isActive := true // bool | Only active (`true`) or inactive (`false`) webhooks. (optional)
+	event := "event_example" // string | Only webhooks that receive this event type. (optional)
+	sortBy := "sortBy_example" // string | Sort field. (optional)
+	sortDir := "sortDir_example" // string | Sort direction. Used only together with sortBy. (optional) (default to "DESC")
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminWebhooksAPI.AdminWebhooksList(context.Background(), orgId).Execute()
+	resp, r, err := apiClient.AdminWebhooksAPI.AdminWebhooksList(context.Background(), orgId).Page(page).Limit(limit).IsActive(isActive).Event(event).SortBy(sortBy).SortDir(sortDir).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminWebhooksAPI.AdminWebhooksList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -582,6 +592,12 @@ Other parameters are passed through a pointer to a apiAdminWebhooksListRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Webhooks per page (1 to 100). | [default to 25]
+ **isActive** | **bool** | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) webhooks. | 
+ **event** | **string** | Only webhooks that receive this event type. | 
+ **sortBy** | **string** | Sort field. | 
+ **sortDir** | **string** | Sort direction. Used only together with sortBy. | [default to &quot;DESC&quot;]
 
 ### Return type
 

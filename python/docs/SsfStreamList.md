@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**streams** | [**List[SsfStream]**](SsfStream.md) |  | [optional] 
+**streams** | [**List[SsfStream]**](SsfStream.md) |  | 
 
 ## Example
 

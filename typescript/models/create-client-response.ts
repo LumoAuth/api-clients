@@ -35,5 +35,11 @@ export interface CreateClientResponse {
      * @memberof CreateClientResponse
      */
     'message'?: string;
+    /**
+     * Names of the request fields that had no effect: unknown ones, and read-only ones sent with another value (isPublic: send isConfidential). Absent when there are none.
+     * @type {Array<string>}
+     * @memberof CreateClientResponse
+     */
+    'ignoredFields'?: Array<string>;
 }
 

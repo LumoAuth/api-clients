@@ -24,6 +24,22 @@ import (
 type AuthorizationAPI interface {
 
 	/*
+	AbacUserAttributes The ABAC attributes of a user
+
+	The values that policies read for this user: the same shape as `my-attributes`. Needs `abac.view` (or `abac.manage`) and `users.view`. A credential needs the scope `admin:users:read` besides `abac:read`.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param userId
+	@return ApiAbacUserAttributesRequest
+	*/
+	AbacUserAttributes(ctx context.Context, orgId string, userId string) ApiAbacUserAttributesRequest
+
+	// AbacUserAttributesExecute executes the request
+	//  @return AbacUserAttributesResponse
+	AbacUserAttributesExecute(r ApiAbacUserAttributesRequest) (*AbacUserAttributesResponse, *http.Response, error)
+
+	/*
 	CheckAbac Evaluate an ABAC policy decision for the caller
 
 	POST /api/v1/abac/check
@@ -376,6 +392,113 @@ Body: { value: any }
 
 // AuthorizationAPIService AuthorizationAPI service
 type AuthorizationAPIService service
+
+type ApiAbacUserAttributesRequest struct {
+	ctx context.Context
+	ApiService AuthorizationAPI
+	orgId string
+	userId string
+}
+
+func (r ApiAbacUserAttributesRequest) Execute() (*AbacUserAttributesResponse, *http.Response, error) {
+	return r.ApiService.AbacUserAttributesExecute(r)
+}
+
+/*
+AbacUserAttributes The ABAC attributes of a user
+
+The values that policies read for this user: the same shape as `my-attributes`. Needs `abac.view` (or `abac.manage`) and `users.view`. A credential needs the scope `admin:users:read` besides `abac:read`.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param userId
+ @return ApiAbacUserAttributesRequest
+*/
+func (a *AuthorizationAPIService) AbacUserAttributes(ctx context.Context, orgId string, userId string) ApiAbacUserAttributesRequest {
+	return ApiAbacUserAttributesRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		userId: userId,
+	}
+}
+
+// Execute executes the request
+//  @return AbacUserAttributesResponse
+func (a *AuthorizationAPIService) AbacUserAttributesExecute(r ApiAbacUserAttributesRequest) (*AbacUserAttributesResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AbacUserAttributesResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuthorizationAPIService.AbacUserAttributes")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/abac/users/{userId}/attributes"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type ApiCheckAbacRequest struct {
 	ctx context.Context

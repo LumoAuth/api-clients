@@ -36,9 +36,15 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Defines Status
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum StatusEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Enabled for value: enabled
             /// </summary>
@@ -67,7 +73,12 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SsfStream" /> class.
         /// </summary>
-        /// <param name="streamId">streamId.</param>
+        [JsonConstructorAttribute]
+        protected SsfStream() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SsfStream" /> class.
+        /// </summary>
+        /// <param name="streamId">streamId (required).</param>
         /// <param name="iss">iss.</param>
         /// <param name="aud">aud.</param>
         /// <param name="delivery">delivery.</param>
@@ -78,6 +89,11 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="createdAt">createdAt.</param>
         public SsfStream(string streamId = default, string iss = default, string aud = default, SsfStreamDelivery delivery = default, List<string> eventsSupported = default, List<string> eventsRequested = default, List<string> eventsDelivered = default, StatusEnum? status = default, DateTime createdAt = default)
         {
+            // to ensure "streamId" is required (not null)
+            if (streamId == null)
+            {
+                throw new ArgumentNullException("streamId is a required property for SsfStream and cannot be null");
+            }
             this.StreamId = streamId;
             this.Iss = iss;
             this.Aud = aud;
@@ -92,7 +108,7 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Gets or Sets StreamId
         /// </summary>
-        [DataMember(Name = "stream_id", EmitDefaultValue = false)]
+        [DataMember(Name = "stream_id", IsRequired = true, EmitDefaultValue = true)]
         public string StreamId { get; set; }
 
         /// <summary>

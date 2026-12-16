@@ -276,7 +276,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_sessions_list**
-> AdminSessionsListResponse admin_sessions_list(org_id)
+> AdminSessionsListResponse admin_sessions_list(org_id, page=page, limit=limit, user_id=user_id)
 
 List active sessions
 
@@ -320,10 +320,13 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lumoauth_api_client.AdminSessionsApi(api_client)
     org_id = 'org_id_example' # str | 
+    page = 1 # int | Page number. (optional) (default to 1)
+    limit = 25 # int | Sessions per page (1 to 100). (optional) (default to 25)
+    user_id = 'user_id_example' # str | Only sessions of this user (ID or email address). (optional)
 
     try:
         # List active sessions
-        api_response = api_instance.admin_sessions_list(org_id)
+        api_response = api_instance.admin_sessions_list(org_id, page=page, limit=limit, user_id=user_id)
         print("The response of AdminSessionsApi->admin_sessions_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -338,6 +341,9 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
+ **page** | **int**| Page number. | [optional] [default to 1]
+ **limit** | **int**| Sessions per page (1 to 100). | [optional] [default to 25]
+ **user_id** | **str**| Only sessions of this user (ID or email address). | [optional] 
 
 ### Return type
 
@@ -620,7 +626,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_tokens_list**
-> AdminTokensListResponse admin_tokens_list(org_id)
+> AdminTokensListResponse admin_tokens_list(org_id, page=page, limit=limit, revoked=revoked, client_id=client_id, user_id=user_id)
 
 List stored (opaque) access tokens
 
@@ -664,10 +670,15 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lumoauth_api_client.AdminSessionsApi(api_client)
     org_id = 'org_id_example' # str | 
+    page = 1 # int | Page number. (optional) (default to 1)
+    limit = 25 # int | Tokens per page (1 to 100). (optional) (default to 25)
+    revoked = True # bool | Only revoked (`true`) or not revoked (`false`) tokens. (optional)
+    client_id = 'client_id_example' # str | Only tokens issued to the client with this client ID. (optional)
+    user_id = 'user_id_example' # str | Only tokens of the user with this ID. (optional)
 
     try:
         # List stored (opaque) access tokens
-        api_response = api_instance.admin_tokens_list(org_id)
+        api_response = api_instance.admin_tokens_list(org_id, page=page, limit=limit, revoked=revoked, client_id=client_id, user_id=user_id)
         print("The response of AdminSessionsApi->admin_tokens_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -682,6 +693,11 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
+ **page** | **int**| Page number. | [optional] [default to 1]
+ **limit** | **int**| Tokens per page (1 to 100). | [optional] [default to 25]
+ **revoked** | **bool**| Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. | [optional] 
+ **client_id** | **str**| Only tokens issued to the client with this client ID. | [optional] 
+ **user_id** | **str**| Only tokens of the user with this ID. | [optional] 
 
 ### Return type
 

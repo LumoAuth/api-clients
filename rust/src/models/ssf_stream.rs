@@ -13,8 +13,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SsfStream {
-    #[serde(rename = "stream_id", skip_serializing_if = "Option::is_none")]
-    pub stream_id: Option<String>,
+    #[serde(rename = "stream_id")]
+    pub stream_id: String,
     #[serde(rename = "iss", skip_serializing_if = "Option::is_none")]
     pub iss: Option<String>,
     #[serde(rename = "aud", skip_serializing_if = "Option::is_none")]
@@ -34,9 +34,9 @@ pub struct SsfStream {
 }
 
 impl SsfStream {
-    pub fn new() -> SsfStream {
+    pub fn new(stream_id: String) -> SsfStream {
         SsfStream {
-            stream_id: None,
+            stream_id,
             iss: None,
             aud: None,
             delivery: None,
@@ -57,6 +57,9 @@ pub enum Status {
     Paused,
     #[serde(rename = "disabled")]
     Disabled,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Status {

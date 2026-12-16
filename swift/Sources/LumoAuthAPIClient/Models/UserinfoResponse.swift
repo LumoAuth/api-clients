@@ -12,8 +12,9 @@ import AnyCodable
 
 public struct UserinfoResponse: Codable, JSONEncodable, Hashable {
 
-    public enum IdentityType: String, Codable, CaseIterable {
+    public enum IdentityType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case agent = "agent"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     /** User id; agent_<agent_id> for agents. */
     public var sub: String

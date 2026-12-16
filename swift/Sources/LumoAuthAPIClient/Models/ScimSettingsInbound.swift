@@ -13,10 +13,11 @@ import AnyCodable
 /** Inbound SCIM server settings (entity defaults merged with the stored values). */
 public struct ScimSettingsInbound: Codable, JSONEncodable, Hashable {
 
-    public enum DeprovisioningAction: String, Codable, CaseIterable {
+    public enum DeprovisioningAction: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case softDelete = "soft_delete"
         case deactivate = "deactivate"
         case hardDelete = "hard_delete"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var enabled: Bool?
     /** Write-only. Always null in responses: the token is stored as bearer_token_hash. */

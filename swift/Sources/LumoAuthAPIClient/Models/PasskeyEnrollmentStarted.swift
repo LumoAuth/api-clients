@@ -12,18 +12,20 @@ import AnyCodable
 
 public struct PasskeyEnrollmentStarted: Codable, JSONEncodable, Hashable {
 
-    public enum Id: String, Codable, CaseIterable {
+    public enum Id: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case passkeyPending = "passkey:pending"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum State: String, Codable, CaseIterable {
+    public enum State: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case pending = "pending"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var id: Id?
     public var state: State?
     /** WebAuthn PublicKeyCredentialCreationOptions */
-    public var publicKey: AnyCodable?
+    public var publicKey: AnyCodable
 
-    public init(id: Id? = nil, state: State? = nil, publicKey: AnyCodable? = nil) {
+    public init(id: Id? = nil, state: State? = nil, publicKey: AnyCodable) {
         self.id = id
         self.state = state
         self.publicKey = publicKey
@@ -41,7 +43,7 @@ public struct PasskeyEnrollmentStarted: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
         try container.encodeIfPresent(state, forKey: .state)
-        try container.encodeIfPresent(publicKey, forKey: .publicKey)
+        try container.encode(publicKey, forKey: .publicKey)
     }
 }
 

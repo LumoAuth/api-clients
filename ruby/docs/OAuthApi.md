@@ -1417,7 +1417,7 @@ No authorization required
 
 OAuth 2.1 token endpoint
 
-Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded or JSON bodies.
+Issues tokens for authorization_code, refresh_token, client_credentials, urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG, Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization Grant of a registered workload identity provider, which needs no client authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code. An agent that started a CIBA request with its own credential sends that credential as the bearer token when it collects the answer, with no client authentication. Accepts application/x-www-form-urlencoded or JSON bodies.
 
 ### Examples
 
@@ -1440,16 +1440,17 @@ opts = {
   code_verifier: 'code_verifier_example', # String | 
   refresh_token: 'refresh_token_example', # String | 
   device_code: 'device_code_example', # String | 
-  auth_req_id: 'auth_req_id_example', # String | CIBA
+  auth_req_id: 'auth_req_id_example', # String | CIBA: the auth_req_id that the backchannel authentication endpoint returned.
   scope: 'scope_example', # String | 
-  resource: 'resource_example', # String | 
+  resource: 'resource_example', # String | RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists.
   authorization_details: 'authorization_details_example', # String | RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details.
   subject_token: 'subject_token_example', # String | Token exchange (RFC 8693)
   subject_token_type: 'subject_token_type_example', # String | 
   actor_token: 'actor_token_example', # String | 
   actor_token_type: 'actor_token_type_example', # String | 
-  requested_token_type: 'requested_token_type_example', # String | 
-  assertion: 'assertion_example', # String | JWT bearer / ID-JAG grant
+  requested_token_type: 'requested_token_type_example', # String | Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience.
+  audience: 'audience_example', # String | Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for.
+  assertion: 'assertion_example', # String | JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt)
   client_id: 'client_id_example', # String | Required for a public client; a confidential client may authenticate with HTTP Basic instead.
   client_secret: 'client_secret_example', # String | client_secret_post
   client_assertion_type: 'client_assertion_type_example', # String | 
@@ -1494,16 +1495,17 @@ end
 | **code_verifier** | **String** |  | [optional] |
 | **refresh_token** | **String** |  | [optional] |
 | **device_code** | **String** |  | [optional] |
-| **auth_req_id** | **String** | CIBA | [optional] |
+| **auth_req_id** | **String** | CIBA: the auth_req_id that the backchannel authentication endpoint returned. | [optional] |
 | **scope** | **String** |  | [optional] |
-| **resource** | **String** |  | [optional] |
+| **resource** | **String** | RFC 8707 resource indicator. Required with a Workload Authorization Grant: exactly one resource that the provider registration lists. | [optional] |
 | **authorization_details** | **String** | RFC 9396 §6, authorization_code, refresh_token and device_code grants: a JSON array of authorization details for this access token, each within one detail of the grant (same type and members, values that the grant holds). Without it the access token gets every detail of the grant; [] asks for none. Otherwise invalid_authorization_details. | [optional] |
 | **subject_token** | **String** | Token exchange (RFC 8693) | [optional] |
 | **subject_token_type** | **String** |  | [optional] |
 | **actor_token** | **String** |  | [optional] |
 | **actor_token_type** | **String** |  | [optional] |
-| **requested_token_type** | **String** |  | [optional] |
-| **assertion** | **String** | JWT bearer / ID-JAG grant | [optional] |
+| **requested_token_type** | **String** | Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag asks for a Workload Authorization Grant that names the requesting agent at the authorization server given in audience. | [optional] |
+| **audience** | **String** | Token exchange for an ID-JAG or a Workload Authorization Grant: the issuer identifier of the authorization server that the assertion is for. | [optional] |
+| **assertion** | **String** | JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload Authorization Grant (typ oauth-wag+jwt) | [optional] |
 | **client_id** | **String** | Required for a public client; a confidential client may authenticate with HTTP Basic instead. | [optional] |
 | **client_secret** | **String** | client_secret_post | [optional] |
 | **client_assertion_type** | **String** |  | [optional] |

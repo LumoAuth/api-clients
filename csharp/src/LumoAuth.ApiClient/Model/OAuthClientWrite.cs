@@ -37,9 +37,15 @@ namespace LumoAuth.ApiClient.Model
         /// Format of the access tokens that the client receives.
         /// </summary>
         /// <value>Format of the access tokens that the client receives.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum AccessTokenFormatEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Opaque for value: opaque
             /// </summary>
@@ -64,9 +70,15 @@ namespace LumoAuth.ApiClient.Model
         /// How the client authenticates at the token endpoint. client_secret_post is stored as client_secret_basic (both are accepted). A public client cannot use private_key_jwt; with a secret method it is stored as none. private_key_jwt needs jwksUri or jwks.
         /// </summary>
         /// <value>How the client authenticates at the token endpoint. client_secret_post is stored as client_secret_basic (both are accepted). A public client cannot use private_key_jwt; with a secret method it is stored as none. private_key_jwt needs jwksUri or jwks.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum TokenEndpointAuthMethodEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum ClientSecretBasic for value: client_secret_basic
             /// </summary>
@@ -103,9 +115,15 @@ namespace LumoAuth.ApiClient.Model
         /// FAPI 2.0 security profile (plan feature fapi). A profile needs private_key_jwt with keys, or attestation-based client authentication, requires PAR and DPoP and turns requirePar and dpopBoundAccessTokens on. Setting it to disabled turns both off again unless the same request sets them.
         /// </summary>
         /// <value>FAPI 2.0 security profile (plan feature fapi). A profile needs private_key_jwt with keys, or attestation-based client authentication, requires PAR and DPoP and turns requirePar and dpopBoundAccessTokens on. Setting it to disabled turns both off again unless the same request sets them.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum FapiModeEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Disabled for value: disabled
             /// </summary>
@@ -138,10 +156,10 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="name">name.</param>
         /// <param name="redirectUris">https, an http loopback address, or a custom native scheme..</param>
         /// <param name="scopes">scopes.</param>
-        /// <param name="grantTypes">At least one grant type..</param>
+        /// <param name="grantTypes">At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled..</param>
         /// <param name="isConfidential">false makes a public client (no secret, PKCE)..</param>
         /// <param name="requiresPkce">requiresPkce.</param>
-        /// <param name="cibaEnabled">Needs a confidential client and the ciba plan feature..</param>
+        /// <param name="cibaEnabled">Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it..</param>
         /// <param name="allowedOrigins">Browser CORS origins: http or https, a host, no path, query or fragment. Stored as scheme://host[:port]..</param>
         /// <param name="postLogoutRedirectUris">Addresses that the end-session endpoint may return to (post_logout_redirect_uri). Same schemes as redirectUris..</param>
         /// <param name="frontchannelLogoutUri">OIDC Front-Channel Logout 1.0: scheme, host and port of a redirect URI, no fragment..</param>
@@ -157,8 +175,9 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="attesterIssuer">attesterIssuer.</param>
         /// <param name="attesterJwksUri">https address of the attester&#39;s public keys..</param>
         /// <param name="tokenExchangeEnabled">Allow token exchange (RFC 8693) for this client..</param>
+        /// <param name="audienceUris">Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] &#x3D; any..</param>
         /// <param name="authorizationDetailsTypes">The organization&#39;s authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] &#x3D; none..</param>
-        public OAuthClientWrite(string name = default, List<string> redirectUris = default, List<string> scopes = default, List<string> grantTypes = default, bool isConfidential = default, bool requiresPkce = default, bool cibaEnabled = default, List<string> allowedOrigins = default, List<string> postLogoutRedirectUris = default, string frontchannelLogoutUri = default, string backchannelLogoutUri = default, AccessTokenFormatEnum? accessTokenFormat = default, TokenEndpointAuthMethodEnum? tokenEndpointAuthMethod = default, string jwksUri = default, Dictionary<string, Object> jwks = default, FapiModeEnum? fapiMode = default, bool requirePar = default, bool dpopBoundAccessTokens = default, bool attestationBasedAuthEnabled = default, string attesterIssuer = default, string attesterJwksUri = default, bool tokenExchangeEnabled = default, List<string> authorizationDetailsTypes = default)
+        public OAuthClientWrite(string name = default, List<string> redirectUris = default, List<string> scopes = default, List<string> grantTypes = default, bool isConfidential = default, bool requiresPkce = default, bool cibaEnabled = default, List<string> allowedOrigins = default, List<string> postLogoutRedirectUris = default, string frontchannelLogoutUri = default, string backchannelLogoutUri = default, AccessTokenFormatEnum? accessTokenFormat = default, TokenEndpointAuthMethodEnum? tokenEndpointAuthMethod = default, string jwksUri = default, Dictionary<string, Object> jwks = default, FapiModeEnum? fapiMode = default, bool requirePar = default, bool dpopBoundAccessTokens = default, bool attestationBasedAuthEnabled = default, string attesterIssuer = default, string attesterJwksUri = default, bool tokenExchangeEnabled = default, List<string> audienceUris = default, List<string> authorizationDetailsTypes = default)
         {
             this.Name = name;
             this.RedirectUris = redirectUris;
@@ -182,6 +201,7 @@ namespace LumoAuth.ApiClient.Model
             this.AttesterIssuer = attesterIssuer;
             this.AttesterJwksUri = attesterJwksUri;
             this.TokenExchangeEnabled = tokenExchangeEnabled;
+            this.AudienceUris = audienceUris;
             this.AuthorizationDetailsTypes = authorizationDetailsTypes;
         }
 
@@ -214,9 +234,9 @@ namespace LumoAuth.ApiClient.Model
         public List<string> Scopes { get; set; }
 
         /// <summary>
-        /// At least one grant type.
+        /// At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled.
         /// </summary>
-        /// <value>At least one grant type.</value>
+        /// <value>At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled.</value>
         /*
         <example>[&quot;authorization_code&quot;,&quot;refresh_token&quot;]</example>
         */
@@ -237,9 +257,9 @@ namespace LumoAuth.ApiClient.Model
         public bool RequiresPkce { get; set; }
 
         /// <summary>
-        /// Needs a confidential client and the ciba plan feature.
+        /// Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it.
         /// </summary>
-        /// <value>Needs a confidential client and the ciba plan feature.</value>
+        /// <value>Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it.</value>
         [DataMember(Name = "cibaEnabled", EmitDefaultValue = true)]
         public bool CibaEnabled { get; set; }
 
@@ -339,6 +359,16 @@ namespace LumoAuth.ApiClient.Model
         public bool TokenExchangeEnabled { get; set; }
 
         /// <summary>
+        /// Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] &#x3D; any.
+        /// </summary>
+        /// <value>Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] &#x3D; any.</value>
+        /*
+        <example>[&quot;https://api.example.com/&quot;]</example>
+        */
+        [DataMember(Name = "audienceUris", EmitDefaultValue = true)]
+        public List<string> AudienceUris { get; set; }
+
+        /// <summary>
         /// The organization&#39;s authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] &#x3D; none.
         /// </summary>
         /// <value>The organization&#39;s authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] &#x3D; none.</value>
@@ -378,6 +408,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  AttesterIssuer: ").Append(AttesterIssuer).Append("\n");
             sb.Append("  AttesterJwksUri: ").Append(AttesterJwksUri).Append("\n");
             sb.Append("  TokenExchangeEnabled: ").Append(TokenExchangeEnabled).Append("\n");
+            sb.Append("  AudienceUris: ").Append(AudienceUris).Append("\n");
             sb.Append("  AuthorizationDetailsTypes: ").Append(AuthorizationDetailsTypes).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

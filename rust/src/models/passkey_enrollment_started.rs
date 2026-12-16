@@ -18,16 +18,16 @@ pub struct PasskeyEnrollmentStarted {
     #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
     pub state: Option<State>,
     /// WebAuthn PublicKeyCredentialCreationOptions
-    #[serde(rename = "public_key", skip_serializing_if = "Option::is_none")]
-    pub public_key: Option<serde_json::Value>,
+    #[serde(rename = "public_key")]
+    pub public_key: serde_json::Value,
 }
 
 impl PasskeyEnrollmentStarted {
-    pub fn new() -> PasskeyEnrollmentStarted {
+    pub fn new(public_key: serde_json::Value) -> PasskeyEnrollmentStarted {
         PasskeyEnrollmentStarted {
             id: None,
             state: None,
-            public_key: None,
+            public_key,
         }
     }
 }
@@ -36,6 +36,9 @@ impl PasskeyEnrollmentStarted {
 pub enum Id {
     #[serde(rename = "passkey:pending")]
     PasskeyColonPending,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for Id {
@@ -48,6 +51,9 @@ impl Default for Id {
 pub enum State {
     #[serde(rename = "pending")]
     Pending,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for State {

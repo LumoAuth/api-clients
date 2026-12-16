@@ -85,6 +85,7 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'attesterIssuer' => 'string',
         'attesterJwksUri' => 'string',
         'tokenExchangeEnabled' => 'bool',
+        'audienceUris' => 'string[]',
         'authorizationDetailsTypes' => 'string[]',
         'secret' => 'string',
         'note' => 'string'
@@ -125,6 +126,7 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'attesterIssuer' => null,
         'attesterJwksUri' => null,
         'tokenExchangeEnabled' => null,
+        'audienceUris' => null,
         'authorizationDetailsTypes' => null,
         'secret' => null,
         'note' => null
@@ -163,6 +165,7 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'attesterIssuer' => true,
         'attesterJwksUri' => true,
         'tokenExchangeEnabled' => false,
+        'audienceUris' => false,
         'authorizationDetailsTypes' => false,
         'secret' => false,
         'note' => false
@@ -281,6 +284,7 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'attesterIssuer' => 'attesterIssuer',
         'attesterJwksUri' => 'attesterJwksUri',
         'tokenExchangeEnabled' => 'tokenExchangeEnabled',
+        'audienceUris' => 'audienceUris',
         'authorizationDetailsTypes' => 'authorizationDetailsTypes',
         'secret' => 'secret',
         'note' => '_note'
@@ -319,6 +323,7 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'attesterIssuer' => 'setAttesterIssuer',
         'attesterJwksUri' => 'setAttesterJwksUri',
         'tokenExchangeEnabled' => 'setTokenExchangeEnabled',
+        'audienceUris' => 'setAudienceUris',
         'authorizationDetailsTypes' => 'setAuthorizationDetailsTypes',
         'secret' => 'setSecret',
         'note' => 'setNote'
@@ -357,6 +362,7 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'attesterIssuer' => 'getAttesterIssuer',
         'attesterJwksUri' => 'getAttesterJwksUri',
         'tokenExchangeEnabled' => 'getTokenExchangeEnabled',
+        'audienceUris' => 'getAudienceUris',
         'authorizationDetailsTypes' => 'getAuthorizationDetailsTypes',
         'secret' => 'getSecret',
         'note' => 'getNote'
@@ -497,6 +503,7 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('attesterIssuer', $data ?? [], null);
         $this->setIfExists('attesterJwksUri', $data ?? [], null);
         $this->setIfExists('tokenExchangeEnabled', $data ?? [], null);
+        $this->setIfExists('audienceUris', $data ?? [], null);
         $this->setIfExists('authorizationDetailsTypes', $data ?? [], null);
         $this->setIfExists('secret', $data ?? [], null);
         $this->setIfExists('note', $data ?? [], null);
@@ -1063,16 +1070,7 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         if (is_null($accessTokenFormat)) {
             throw new \InvalidArgumentException('non-nullable accessTokenFormat cannot be null');
         }
-        $allowedValues = $this->getAccessTokenFormatAllowableValues();
-        if (!in_array($accessTokenFormat, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'accessTokenFormat', must be one of '%s'",
-                    $accessTokenFormat,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['accessTokenFormat'] = $accessTokenFormat;
 
         return $this;
@@ -1100,16 +1098,7 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         if (is_null($tokenEndpointAuthMethod)) {
             throw new \InvalidArgumentException('non-nullable tokenEndpointAuthMethod cannot be null');
         }
-        $allowedValues = $this->getTokenEndpointAuthMethodAllowableValues();
-        if (!in_array($tokenEndpointAuthMethod, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'tokenEndpointAuthMethod', must be one of '%s'",
-                    $tokenEndpointAuthMethod,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['tokenEndpointAuthMethod'] = $tokenEndpointAuthMethod;
 
         return $this;
@@ -1205,16 +1194,7 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         if (is_null($fapiMode)) {
             throw new \InvalidArgumentException('non-nullable fapiMode cannot be null');
         }
-        $allowedValues = $this->getFapiModeAllowableValues();
-        if (!in_array($fapiMode, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'fapiMode', must be one of '%s'",
-                    $fapiMode,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['fapiMode'] = $fapiMode;
 
         return $this;
@@ -1392,6 +1372,33 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
             throw new \InvalidArgumentException('non-nullable tokenExchangeEnabled cannot be null');
         }
         $this->container['tokenExchangeEnabled'] = $tokenExchangeEnabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets audienceUris
+     *
+     * @return string[]|null
+     */
+    public function getAudienceUris()
+    {
+        return $this->container['audienceUris'];
+    }
+
+    /**
+     * Sets audienceUris
+     *
+     * @param string[]|null $audienceUris Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] = any.
+     *
+     * @return self
+     */
+    public function setAudienceUris($audienceUris)
+    {
+        if (is_null($audienceUris)) {
+            throw new \InvalidArgumentException('non-nullable audienceUris cannot be null');
+        }
+        $this->container['audienceUris'] = $audienceUris;
 
         return $this;
     }

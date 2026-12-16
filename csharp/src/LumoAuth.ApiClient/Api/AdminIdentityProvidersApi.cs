@@ -169,8 +169,14 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Providers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="enabled">Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)</param>
+        /// <param name="provider">Only the provider with this key, for example &#x60;google&#x60;. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to ASC)</param>
         /// <returns>AdminSocialProvidersListResponse</returns>
-        AdminSocialProvidersListResponse AdminSocialProvidersList(string orgId);
+        AdminSocialProvidersListResponse AdminSocialProvidersList(string orgId, int? page = default, int? limit = default, bool? enabled = default, string? provider = default, string? sortBy = default, string? sortDir = default);
 
         /// <summary>
         /// List social login providers
@@ -180,8 +186,14 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Providers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="enabled">Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)</param>
+        /// <param name="provider">Only the provider with this key, for example &#x60;google&#x60;. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to ASC)</param>
         /// <returns>ApiResponse of AdminSocialProvidersListResponse</returns>
-        ApiResponse<AdminSocialProvidersListResponse> AdminSocialProvidersListWithHttpInfo(string orgId);
+        ApiResponse<AdminSocialProvidersListResponse> AdminSocialProvidersListWithHttpInfo(string orgId, int? page = default, int? limit = default, bool? enabled = default, string? provider = default, string? sortBy = default, string? sortDir = default);
         /// <summary>
         /// List the available social login provider types
         /// </summary>
@@ -432,9 +444,15 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Providers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="enabled">Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)</param>
+        /// <param name="provider">Only the provider with this key, for example &#x60;google&#x60;. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminSocialProvidersListResponse</returns>
-        System.Threading.Tasks.Task<AdminSocialProvidersListResponse> AdminSocialProvidersListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AdminSocialProvidersListResponse> AdminSocialProvidersListAsync(string orgId, int? page = default, int? limit = default, bool? enabled = default, string? provider = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List social login providers
@@ -444,9 +462,15 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Providers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="enabled">Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)</param>
+        /// <param name="provider">Only the provider with this key, for example &#x60;google&#x60;. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminSocialProvidersListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AdminSocialProvidersListResponse>> AdminSocialProvidersListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AdminSocialProvidersListResponse>> AdminSocialProvidersListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, bool? enabled = default, string? provider = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List the available social login provider types
         /// </summary>
@@ -1773,10 +1797,16 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Providers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="enabled">Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)</param>
+        /// <param name="provider">Only the provider with this key, for example &#x60;google&#x60;. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to ASC)</param>
         /// <returns>AdminSocialProvidersListResponse</returns>
-        public AdminSocialProvidersListResponse AdminSocialProvidersList(string orgId)
+        public AdminSocialProvidersListResponse AdminSocialProvidersList(string orgId, int? page = default, int? limit = default, bool? enabled = default, string? provider = default, string? sortBy = default, string? sortDir = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminSocialProvidersListResponse> localVarResponse = AdminSocialProvidersListWithHttpInfo(orgId);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminSocialProvidersListResponse> localVarResponse = AdminSocialProvidersListWithHttpInfo(orgId, page, limit, enabled, provider, sortBy, sortDir);
             return localVarResponse.Data;
         }
 
@@ -1785,8 +1815,14 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Providers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="enabled">Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)</param>
+        /// <param name="provider">Only the provider with this key, for example &#x60;google&#x60;. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to ASC)</param>
         /// <returns>ApiResponse of AdminSocialProvidersListResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AdminSocialProvidersListResponse> AdminSocialProvidersListWithHttpInfo(string orgId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminSocialProvidersListResponse> AdminSocialProvidersListWithHttpInfo(string orgId, int? page = default, int? limit = default, bool? enabled = default, string? provider = default, string? sortBy = default, string? sortDir = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1809,6 +1845,30 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (enabled != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "enabled", enabled));
+            }
+            if (provider != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "provider", provider));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (sortDir != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortDir", sortDir));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1839,11 +1899,17 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Providers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="enabled">Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)</param>
+        /// <param name="provider">Only the provider with this key, for example &#x60;google&#x60;. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminSocialProvidersListResponse</returns>
-        public async System.Threading.Tasks.Task<AdminSocialProvidersListResponse> AdminSocialProvidersListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AdminSocialProvidersListResponse> AdminSocialProvidersListAsync(string orgId, int? page = default, int? limit = default, bool? enabled = default, string? provider = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminSocialProvidersListResponse> localVarResponse = await AdminSocialProvidersListWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminSocialProvidersListResponse> localVarResponse = await AdminSocialProvidersListWithHttpInfoAsync(orgId, page, limit, enabled, provider, sortBy, sortDir, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1852,9 +1918,15 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Providers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="enabled">Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. (optional)</param>
+        /// <param name="provider">Only the provider with this key, for example &#x60;google&#x60;. (optional)</param>
+        /// <param name="sortBy">Sort field. (optional)</param>
+        /// <param name="sortDir">Sort direction. Used only together with sortBy. (optional, default to ASC)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminSocialProvidersListResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminSocialProvidersListResponse>> AdminSocialProvidersListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminSocialProvidersListResponse>> AdminSocialProvidersListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, bool? enabled = default, string? provider = default, string? sortBy = default, string? sortDir = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1879,6 +1951,30 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (enabled != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "enabled", enabled));
+            }
+            if (provider != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "provider", provider));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortBy", sortBy));
+            }
+            if (sortDir != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "sortDir", sortDir));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))

@@ -480,7 +480,7 @@ end
 
 ## disable_client
 
-> <UpdateClientResponse> disable_client(org_id, client_id)
+> <EnableClientResponse> disable_client(org_id, client_id)
 
 Disable an OAuth client
 
@@ -517,7 +517,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateClientResponse>, Integer, Hash)> disable_client_with_http_info(org_id, client_id)
+> <Array(<EnableClientResponse>, Integer, Hash)> disable_client_with_http_info(org_id, client_id)
 
 ```ruby
 begin
@@ -525,7 +525,7 @@ begin
   data, status_code, headers = api_instance.disable_client_with_http_info(org_id, client_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateClientResponse>
+  p data # => <EnableClientResponse>
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminOAuthClientsApi->disable_client_with_http_info: #{e}"
 end
@@ -540,7 +540,7 @@ end
 
 ### Return type
 
-[**UpdateClientResponse**](UpdateClientResponse.md)
+[**EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -554,7 +554,7 @@ end
 
 ## enable_client
 
-> <UpdateClientResponse> enable_client(org_id, client_id)
+> <EnableClientResponse> enable_client(org_id, client_id)
 
 Enable an OAuth client
 
@@ -593,7 +593,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateClientResponse>, Integer, Hash)> enable_client_with_http_info(org_id, client_id)
+> <Array(<EnableClientResponse>, Integer, Hash)> enable_client_with_http_info(org_id, client_id)
 
 ```ruby
 begin
@@ -601,7 +601,7 @@ begin
   data, status_code, headers = api_instance.enable_client_with_http_info(org_id, client_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateClientResponse>
+  p data # => <EnableClientResponse>
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminOAuthClientsApi->enable_client_with_http_info: #{e}"
 end
@@ -616,7 +616,7 @@ end
 
 ### Return type
 
-[**UpdateClientResponse**](UpdateClientResponse.md)
+[**EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -926,7 +926,7 @@ end
 
 ## list_clients
 
-> <ListClientsResponse> list_clients(org_id)
+> <ListClientsResponse> list_clients(org_id, opts)
 
 List OAuth clients
 
@@ -948,10 +948,16 @@ end
 
 api_instance = LumoAuthApiClient::AdminOAuthClientsApi.new
 org_id = 'org_id_example' # String | 
+opts = {
+  page: 56, # Integer | Page number.
+  limit: 56, # Integer | Clients per page (1 to 100).
+  search: 'search_example', # String | Clients whose name or client ID contains this text (case-sensitive).
+  is_public: true # Boolean | Only public (`true`) or only confidential (`false`) clients.
+}
 
 begin
   # List OAuth clients
-  result = api_instance.list_clients(org_id)
+  result = api_instance.list_clients(org_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminOAuthClientsApi->list_clients: #{e}"
@@ -962,12 +968,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ListClientsResponse>, Integer, Hash)> list_clients_with_http_info(org_id)
+> <Array(<ListClientsResponse>, Integer, Hash)> list_clients_with_http_info(org_id, opts)
 
 ```ruby
 begin
   # List OAuth clients
-  data, status_code, headers = api_instance.list_clients_with_http_info(org_id)
+  data, status_code, headers = api_instance.list_clients_with_http_info(org_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ListClientsResponse>
@@ -981,6 +987,10 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Clients per page (1 to 100). | [optional][default to 25] |
+| **search** | **String** | Clients whose name or client ID contains this text (case-sensitive). | [optional] |
+| **is_public** | **Boolean** | Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. | [optional] |
 
 ### Return type
 

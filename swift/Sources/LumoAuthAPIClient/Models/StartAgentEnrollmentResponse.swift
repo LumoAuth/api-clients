@@ -12,6 +12,7 @@ import AnyCodable
 
 public struct StartAgentEnrollmentResponse: Codable, JSONEncodable, Hashable {
 
+    public static let preTickedRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     /** 43 characters, secret: only the poll needs it. */
     public var enrollmentCode: String
     public var userCode: String
@@ -19,15 +20,18 @@ public struct StartAgentEnrollmentResponse: Codable, JSONEncodable, Hashable {
     public var verificationUriComplete: String
     /** First 16 characters of the RFC 7638 thumbprint of the key, in groups of four. */
     public var keyFingerprint: String
+    /** How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read. */
+    public var preTicked: Int?
     public var expiresIn: Int
     public var interval: Int
 
-    public init(enrollmentCode: String, userCode: String, verificationUri: String, verificationUriComplete: String, keyFingerprint: String, expiresIn: Int, interval: Int) {
+    public init(enrollmentCode: String, userCode: String, verificationUri: String, verificationUriComplete: String, keyFingerprint: String, preTicked: Int? = nil, expiresIn: Int, interval: Int) {
         self.enrollmentCode = enrollmentCode
         self.userCode = userCode
         self.verificationUri = verificationUri
         self.verificationUriComplete = verificationUriComplete
         self.keyFingerprint = keyFingerprint
+        self.preTicked = preTicked
         self.expiresIn = expiresIn
         self.interval = interval
     }
@@ -38,6 +42,7 @@ public struct StartAgentEnrollmentResponse: Codable, JSONEncodable, Hashable {
         case verificationUri = "verification_uri"
         case verificationUriComplete = "verification_uri_complete"
         case keyFingerprint = "key_fingerprint"
+        case preTicked = "pre_ticked"
         case expiresIn = "expires_in"
         case interval
     }
@@ -51,6 +56,7 @@ public struct StartAgentEnrollmentResponse: Codable, JSONEncodable, Hashable {
         try container.encode(verificationUri, forKey: .verificationUri)
         try container.encode(verificationUriComplete, forKey: .verificationUriComplete)
         try container.encode(keyFingerprint, forKey: .keyFingerprint)
+        try container.encodeIfPresent(preTicked, forKey: .preTicked)
         try container.encode(expiresIn, forKey: .expiresIn)
         try container.encode(interval, forKey: .interval)
     }

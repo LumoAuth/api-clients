@@ -81,6 +81,7 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         'attesterIssuer' => 'string',
         'attesterJwksUri' => 'string',
         'tokenExchangeEnabled' => 'bool',
+        'audienceUris' => 'string[]',
         'authorizationDetailsTypes' => 'string[]'
     ];
 
@@ -114,6 +115,7 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         'attesterIssuer' => null,
         'attesterJwksUri' => null,
         'tokenExchangeEnabled' => null,
+        'audienceUris' => null,
         'authorizationDetailsTypes' => null
     ];
 
@@ -145,6 +147,7 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         'attesterIssuer' => true,
         'attesterJwksUri' => true,
         'tokenExchangeEnabled' => false,
+        'audienceUris' => true,
         'authorizationDetailsTypes' => true
     ];
 
@@ -256,6 +259,7 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         'attesterIssuer' => 'attesterIssuer',
         'attesterJwksUri' => 'attesterJwksUri',
         'tokenExchangeEnabled' => 'tokenExchangeEnabled',
+        'audienceUris' => 'audienceUris',
         'authorizationDetailsTypes' => 'authorizationDetailsTypes'
     ];
 
@@ -287,6 +291,7 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         'attesterIssuer' => 'setAttesterIssuer',
         'attesterJwksUri' => 'setAttesterJwksUri',
         'tokenExchangeEnabled' => 'setTokenExchangeEnabled',
+        'audienceUris' => 'setAudienceUris',
         'authorizationDetailsTypes' => 'setAuthorizationDetailsTypes'
     ];
 
@@ -318,6 +323,7 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         'attesterIssuer' => 'getAttesterIssuer',
         'attesterJwksUri' => 'getAttesterJwksUri',
         'tokenExchangeEnabled' => 'getTokenExchangeEnabled',
+        'audienceUris' => 'getAudienceUris',
         'authorizationDetailsTypes' => 'getAuthorizationDetailsTypes'
     ];
 
@@ -451,6 +457,7 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('attesterIssuer', $data ?? [], null);
         $this->setIfExists('attesterJwksUri', $data ?? [], null);
         $this->setIfExists('tokenExchangeEnabled', $data ?? [], null);
+        $this->setIfExists('audienceUris', $data ?? [], null);
         $this->setIfExists('authorizationDetailsTypes', $data ?? [], null);
     }
 
@@ -506,6 +513,10 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
                 $this->container['fapiMode'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        if (!is_null($this->container['audienceUris']) && (count($this->container['audienceUris']) > 20)) {
+            $invalidProperties[] = "invalid value for 'audienceUris', number of items must be less than or equal to 20.";
         }
 
         return $invalidProperties;
@@ -617,7 +628,7 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets grantTypes
      *
-     * @param string[]|null $grantTypes At least one grant type.
+     * @param string[]|null $grantTypes At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled.
      *
      * @return self
      */
@@ -698,7 +709,7 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets cibaEnabled
      *
-     * @param bool|null $cibaEnabled Needs a confidential client and the ciba plan feature.
+     * @param bool|null $cibaEnabled Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it.
      *
      * @return self
      */
@@ -870,16 +881,7 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($accessTokenFormat)) {
             throw new \InvalidArgumentException('non-nullable accessTokenFormat cannot be null');
         }
-        $allowedValues = $this->getAccessTokenFormatAllowableValues();
-        if (!in_array($accessTokenFormat, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'accessTokenFormat', must be one of '%s'",
-                    $accessTokenFormat,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['accessTokenFormat'] = $accessTokenFormat;
 
         return $this;
@@ -907,16 +909,7 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($tokenEndpointAuthMethod)) {
             throw new \InvalidArgumentException('non-nullable tokenEndpointAuthMethod cannot be null');
         }
-        $allowedValues = $this->getTokenEndpointAuthMethodAllowableValues();
-        if (!in_array($tokenEndpointAuthMethod, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'tokenEndpointAuthMethod', must be one of '%s'",
-                    $tokenEndpointAuthMethod,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['tokenEndpointAuthMethod'] = $tokenEndpointAuthMethod;
 
         return $this;
@@ -1012,16 +1005,7 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($fapiMode)) {
             throw new \InvalidArgumentException('non-nullable fapiMode cannot be null');
         }
-        $allowedValues = $this->getFapiModeAllowableValues();
-        if (!in_array($fapiMode, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'fapiMode', must be one of '%s'",
-                    $fapiMode,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['fapiMode'] = $fapiMode;
 
         return $this;
@@ -1199,6 +1183,44 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable tokenExchangeEnabled cannot be null');
         }
         $this->container['tokenExchangeEnabled'] = $tokenExchangeEnabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets audienceUris
+     *
+     * @return string[]|null
+     */
+    public function getAudienceUris()
+    {
+        return $this->container['audienceUris'];
+    }
+
+    /**
+     * Sets audienceUris
+     *
+     * @param string[]|null $audienceUris Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] = any.
+     *
+     * @return self
+     */
+    public function setAudienceUris($audienceUris)
+    {
+        if (is_null($audienceUris)) {
+            array_push($this->openAPINullablesSetToNull, 'audienceUris');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('audienceUris', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($audienceUris) && (count($audienceUris) > 20)) {
+            throw new \InvalidArgumentException('invalid value for $audienceUris when calling OAuthClientWrite., number of items must be less than or equal to 20.');
+        }
+        $this->container['audienceUris'] = $audienceUris;
 
         return $this;
     }

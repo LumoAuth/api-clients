@@ -9,14 +9,14 @@ Name | Type | Description | Notes
 **QrDataUri** | Pointer to **string** |  | [optional] 
 **DeepLink** | Pointer to **string** | https://&lt;server&gt;/push-auth/enroll?d&#x3D;… — an Android App Link / iOS Universal Link that opens the authenticator app on a phone (falls back to a help page without it). | [optional] 
 **DeepLinkAndroid** | Pointer to **NullableString** | Same link as an intent:// URL pinned to the Android app package, for pages served from this host (Chrome keeps same-site App Links in the browser). Null when it is not available. | [optional] 
-**ActivationCode** | Pointer to **string** |  | [optional] 
+**ActivationCode** | **string** |  | 
 **ExpiresAt** | Pointer to **time.Time** |  | [optional] 
 
 ## Methods
 
 ### NewPushEnrollmentStarted
 
-`func NewPushEnrollmentStarted() *PushEnrollmentStarted`
+`func NewPushEnrollmentStarted(activationCode string, ) *PushEnrollmentStarted`
 
 NewPushEnrollmentStarted instantiates a new PushEnrollmentStarted object
 This constructor will assign default values to properties that have it defined,
@@ -185,11 +185,6 @@ and a boolean to check if the value has been set.
 
 SetActivationCode sets ActivationCode field to given value.
 
-### HasActivationCode
-
-`func (o *PushEnrollmentStarted) HasActivationCode() bool`
-
-HasActivationCode returns a boolean if a field has been set.
 
 ### GetExpiresAt
 

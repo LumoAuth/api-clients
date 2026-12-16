@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct AskRequest: Codable, JSONEncodable, Hashable {
 
-    public enum Audit: String, Codable, CaseIterable {
+    public enum Audit: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case denials = "denials"
         case always = "always"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     /** The action to authorize. */
     public var action: String?

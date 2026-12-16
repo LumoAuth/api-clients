@@ -12,10 +12,11 @@ import AnyCodable
 
 public struct McpServerPostureChecksInner: Codable, JSONEncodable, Hashable {
 
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case pass = "pass"
         case warn = "warn"
         case fail = "fail"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var id: String?
     public var label: String?

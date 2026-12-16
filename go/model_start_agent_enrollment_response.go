@@ -29,6 +29,8 @@ type StartAgentEnrollmentResponse struct {
 	VerificationUriComplete string `json:"verification_uri_complete"`
 	// First 16 characters of the RFC 7638 thumbprint of the key, in groups of four.
 	KeyFingerprint string `json:"key_fingerprint"`
+	// How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read.
+	PreTicked *int32 `json:"pre_ticked,omitempty"`
 	ExpiresIn int32 `json:"expires_in"`
 	Interval int32 `json:"interval"`
 }
@@ -179,6 +181,38 @@ func (o *StartAgentEnrollmentResponse) SetKeyFingerprint(v string) {
 	o.KeyFingerprint = v
 }
 
+// GetPreTicked returns the PreTicked field value if set, zero value otherwise.
+func (o *StartAgentEnrollmentResponse) GetPreTicked() int32 {
+	if o == nil || IsNil(o.PreTicked) {
+		var ret int32
+		return ret
+	}
+	return *o.PreTicked
+}
+
+// GetPreTickedOk returns a tuple with the PreTicked field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StartAgentEnrollmentResponse) GetPreTickedOk() (*int32, bool) {
+	if o == nil || IsNil(o.PreTicked) {
+		return nil, false
+	}
+	return o.PreTicked, true
+}
+
+// HasPreTicked returns a boolean if a field has been set.
+func (o *StartAgentEnrollmentResponse) HasPreTicked() bool {
+	if o != nil && !IsNil(o.PreTicked) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreTicked gets a reference to the given int32 and assigns it to the PreTicked field.
+func (o *StartAgentEnrollmentResponse) SetPreTicked(v int32) {
+	o.PreTicked = &v
+}
+
 // GetExpiresIn returns the ExpiresIn field value
 func (o *StartAgentEnrollmentResponse) GetExpiresIn() int32 {
 	if o == nil {
@@ -242,6 +276,9 @@ func (o StartAgentEnrollmentResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["verification_uri"] = o.VerificationUri
 	toSerialize["verification_uri_complete"] = o.VerificationUriComplete
 	toSerialize["key_fingerprint"] = o.KeyFingerprint
+	if !IsNil(o.PreTicked) {
+		toSerialize["pre_ticked"] = o.PreTicked
+	}
 	toSerialize["expires_in"] = o.ExpiresIn
 	toSerialize["interval"] = o.Interval
 	return toSerialize, nil
@@ -278,7 +315,6 @@ func (o *StartAgentEnrollmentResponse) UnmarshalJSON(data []byte) (err error) {
 	varStartAgentEnrollmentResponse := _StartAgentEnrollmentResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varStartAgentEnrollmentResponse)
 
 	if err != nil {

@@ -240,23 +240,17 @@ module LumoAuthApiClient
       @tool = tool
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] decision Object to be assigned
     def decision=(decision)
-      validator = EnumAttributeValidator.new('String', ["allowed", "approved", "denied", "refused", "expired", "blocked"])
-      unless validator.valid?(decision)
-        fail ArgumentError, "invalid value for \"decision\", must be one of #{validator.allowable_values}."
-      end
       @decision = decision
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] outcome Object to be assigned
     def outcome=(outcome)
-      validator = EnumAttributeValidator.new('String', ["succeeded", "failed", "not_run"])
-      unless validator.valid?(outcome)
-        fail ArgumentError, "invalid value for \"outcome\", must be one of #{validator.allowable_values}."
-      end
       @outcome = outcome
     end
 

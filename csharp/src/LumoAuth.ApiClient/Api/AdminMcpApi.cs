@@ -164,8 +164,11 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">MCP servers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)</param>
         /// <returns>AdminMcpServersListResponse</returns>
-        AdminMcpServersListResponse AdminMcpServersList(string orgId);
+        AdminMcpServersListResponse AdminMcpServersList(string orgId, int? page = default, int? limit = default, string? search = default);
 
         /// <summary>
         /// List MCP servers
@@ -175,8 +178,83 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">MCP servers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)</param>
         /// <returns>ApiResponse of AdminMcpServersListResponse</returns>
-        ApiResponse<AdminMcpServersListResponse> AdminMcpServersListWithHttpInfo(string orgId);
+        ApiResponse<AdminMcpServersListResponse> AdminMcpServersListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? search = default);
+        /// <summary>
+        /// List the people allowed to call tools of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <returns>AdminMcpServersUserGrantsListResponse</returns>
+        AdminMcpServersUserGrantsListResponse AdminMcpServersUserGrantsList(string orgId, string serverId);
+
+        /// <summary>
+        /// List the people allowed to call tools of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <returns>ApiResponse of AdminMcpServersUserGrantsListResponse</returns>
+        ApiResponse<AdminMcpServersUserGrantsListResponse> AdminMcpServersUserGrantsListWithHttpInfo(string orgId, string serverId);
+        /// <summary>
+        /// Remove every grant of a user on an MCP server
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <returns>AdminMcpServersUserGrantsRemoveResponse</returns>
+        AdminMcpServersUserGrantsRemoveResponse AdminMcpServersUserGrantsRemove(string orgId, string serverId, string userId);
+
+        /// <summary>
+        /// Remove every grant of a user on an MCP server
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <returns>ApiResponse of AdminMcpServersUserGrantsRemoveResponse</returns>
+        ApiResponse<AdminMcpServersUserGrantsRemoveResponse> AdminMcpServersUserGrantsRemoveWithHttpInfo(string orgId, string serverId, string userId);
+        /// <summary>
+        /// Set the tools of an MCP server that a user may call
+        /// </summary>
+        /// <remarks>
+        /// Needs &#x60;agents.edit&#x60; and &#x60;zanzibar.create&#x60;; taking a grant away with it also needs &#x60;zanzibar.delete&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <param name="adminMcpServersGrantsSetRequest"></param>
+        /// <returns>AdminMcpServersUserGrantsSetResponse</returns>
+        AdminMcpServersUserGrantsSetResponse AdminMcpServersUserGrantsSet(string orgId, string serverId, string userId, AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest);
+
+        /// <summary>
+        /// Set the tools of an MCP server that a user may call
+        /// </summary>
+        /// <remarks>
+        /// Needs &#x60;agents.edit&#x60; and &#x60;zanzibar.create&#x60;; taking a grant away with it also needs &#x60;zanzibar.delete&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <param name="adminMcpServersGrantsSetRequest"></param>
+        /// <returns>ApiResponse of AdminMcpServersUserGrantsSetResponse</returns>
+        ApiResponse<AdminMcpServersUserGrantsSetResponse> AdminMcpServersUserGrantsSetWithHttpInfo(string orgId, string serverId, string userId, AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest);
         /// <summary>
         /// Update an MCP server
         /// </summary>
@@ -399,9 +477,12 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">MCP servers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminMcpServersListResponse</returns>
-        System.Threading.Tasks.Task<AdminMcpServersListResponse> AdminMcpServersListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AdminMcpServersListResponse> AdminMcpServersListAsync(string orgId, int? page = default, int? limit = default, string? search = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List MCP servers
@@ -411,9 +492,93 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">MCP servers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminMcpServersListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AdminMcpServersListResponse>> AdminMcpServersListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AdminMcpServersListResponse>> AdminMcpServersListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? search = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List the people allowed to call tools of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpServersUserGrantsListResponse</returns>
+        System.Threading.Tasks.Task<AdminMcpServersUserGrantsListResponse> AdminMcpServersUserGrantsListAsync(string orgId, string serverId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List the people allowed to call tools of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpServersUserGrantsListResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AdminMcpServersUserGrantsListResponse>> AdminMcpServersUserGrantsListWithHttpInfoAsync(string orgId, string serverId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Remove every grant of a user on an MCP server
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpServersUserGrantsRemoveResponse</returns>
+        System.Threading.Tasks.Task<AdminMcpServersUserGrantsRemoveResponse> AdminMcpServersUserGrantsRemoveAsync(string orgId, string serverId, string userId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Remove every grant of a user on an MCP server
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpServersUserGrantsRemoveResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AdminMcpServersUserGrantsRemoveResponse>> AdminMcpServersUserGrantsRemoveWithHttpInfoAsync(string orgId, string serverId, string userId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Set the tools of an MCP server that a user may call
+        /// </summary>
+        /// <remarks>
+        /// Needs &#x60;agents.edit&#x60; and &#x60;zanzibar.create&#x60;; taking a grant away with it also needs &#x60;zanzibar.delete&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <param name="adminMcpServersGrantsSetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpServersUserGrantsSetResponse</returns>
+        System.Threading.Tasks.Task<AdminMcpServersUserGrantsSetResponse> AdminMcpServersUserGrantsSetAsync(string orgId, string serverId, string userId, AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Set the tools of an MCP server that a user may call
+        /// </summary>
+        /// <remarks>
+        /// Needs &#x60;agents.edit&#x60; and &#x60;zanzibar.create&#x60;; taking a grant away with it also needs &#x60;zanzibar.delete&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <param name="adminMcpServersGrantsSetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpServersUserGrantsSetResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AdminMcpServersUserGrantsSetResponse>> AdminMcpServersUserGrantsSetWithHttpInfoAsync(string orgId, string serverId, string userId, AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update an MCP server
         /// </summary>
@@ -1650,10 +1815,13 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">MCP servers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)</param>
         /// <returns>AdminMcpServersListResponse</returns>
-        public AdminMcpServersListResponse AdminMcpServersList(string orgId)
+        public AdminMcpServersListResponse AdminMcpServersList(string orgId, int? page = default, int? limit = default, string? search = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersListResponse> localVarResponse = AdminMcpServersListWithHttpInfo(orgId);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersListResponse> localVarResponse = AdminMcpServersListWithHttpInfo(orgId, page, limit, search);
             return localVarResponse.Data;
         }
 
@@ -1662,8 +1830,11 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">MCP servers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)</param>
         /// <returns>ApiResponse of AdminMcpServersListResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersListResponse> AdminMcpServersListWithHttpInfo(string orgId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersListResponse> AdminMcpServersListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? search = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1686,6 +1857,18 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1716,11 +1899,14 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">MCP servers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminMcpServersListResponse</returns>
-        public async System.Threading.Tasks.Task<AdminMcpServersListResponse> AdminMcpServersListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AdminMcpServersListResponse> AdminMcpServersListAsync(string orgId, int? page = default, int? limit = default, string? search = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersListResponse> localVarResponse = await AdminMcpServersListWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersListResponse> localVarResponse = await AdminMcpServersListWithHttpInfoAsync(orgId, page, limit, search, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1729,9 +1915,12 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">MCP servers per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminMcpServersListResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersListResponse>> AdminMcpServersListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersListResponse>> AdminMcpServersListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? search = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1756,6 +1945,18 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1776,6 +1977,503 @@ namespace LumoAuth.ApiClient.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AdminMcpServersList", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the people allowed to call tools of an MCP server One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <returns>AdminMcpServersUserGrantsListResponse</returns>
+        public AdminMcpServersUserGrantsListResponse AdminMcpServersUserGrantsList(string orgId, string serverId)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersUserGrantsListResponse> localVarResponse = AdminMcpServersUserGrantsListWithHttpInfo(orgId, serverId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the people allowed to call tools of an MCP server One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <returns>ApiResponse of AdminMcpServersUserGrantsListResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersUserGrantsListResponse> AdminMcpServersUserGrantsListWithHttpInfo(string orgId, string serverId)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersUserGrantsList");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersUserGrantsList");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<AdminMcpServersUserGrantsListResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersUserGrantsList", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the people allowed to call tools of an MCP server One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpServersUserGrantsListResponse</returns>
+        public async System.Threading.Tasks.Task<AdminMcpServersUserGrantsListResponse> AdminMcpServersUserGrantsListAsync(string orgId, string serverId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersUserGrantsListResponse> localVarResponse = await AdminMcpServersUserGrantsListWithHttpInfoAsync(orgId, serverId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the people allowed to call tools of an MCP server One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpServersUserGrantsListResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersUserGrantsListResponse>> AdminMcpServersUserGrantsListWithHttpInfoAsync(string orgId, string serverId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersUserGrantsList");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersUserGrantsList");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<AdminMcpServersUserGrantsListResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersUserGrantsList", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Remove every grant of a user on an MCP server 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <returns>AdminMcpServersUserGrantsRemoveResponse</returns>
+        public AdminMcpServersUserGrantsRemoveResponse AdminMcpServersUserGrantsRemove(string orgId, string serverId, string userId)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersUserGrantsRemoveResponse> localVarResponse = AdminMcpServersUserGrantsRemoveWithHttpInfo(orgId, serverId, userId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove every grant of a user on an MCP server 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <returns>ApiResponse of AdminMcpServersUserGrantsRemoveResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersUserGrantsRemoveResponse> AdminMcpServersUserGrantsRemoveWithHttpInfo(string orgId, string serverId, string userId)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersUserGrantsRemove");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersUserGrantsRemove");
+
+            // verify the required parameter 'userId' is set
+            if (userId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'userId' when calling AdminMcpApi->AdminMcpServersUserGrantsRemove");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("userId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(userId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Delete<AdminMcpServersUserGrantsRemoveResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersUserGrantsRemove", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Remove every grant of a user on an MCP server 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpServersUserGrantsRemoveResponse</returns>
+        public async System.Threading.Tasks.Task<AdminMcpServersUserGrantsRemoveResponse> AdminMcpServersUserGrantsRemoveAsync(string orgId, string serverId, string userId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersUserGrantsRemoveResponse> localVarResponse = await AdminMcpServersUserGrantsRemoveWithHttpInfoAsync(orgId, serverId, userId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove every grant of a user on an MCP server 
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpServersUserGrantsRemoveResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersUserGrantsRemoveResponse>> AdminMcpServersUserGrantsRemoveWithHttpInfoAsync(string orgId, string serverId, string userId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersUserGrantsRemove");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersUserGrantsRemove");
+
+            // verify the required parameter 'userId' is set
+            if (userId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'userId' when calling AdminMcpApi->AdminMcpServersUserGrantsRemove");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("userId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(userId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.DeleteAsync<AdminMcpServersUserGrantsRemoveResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersUserGrantsRemove", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set the tools of an MCP server that a user may call Needs &#x60;agents.edit&#x60; and &#x60;zanzibar.create&#x60;; taking a grant away with it also needs &#x60;zanzibar.delete&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <param name="adminMcpServersGrantsSetRequest"></param>
+        /// <returns>AdminMcpServersUserGrantsSetResponse</returns>
+        public AdminMcpServersUserGrantsSetResponse AdminMcpServersUserGrantsSet(string orgId, string serverId, string userId, AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersUserGrantsSetResponse> localVarResponse = AdminMcpServersUserGrantsSetWithHttpInfo(orgId, serverId, userId, adminMcpServersGrantsSetRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set the tools of an MCP server that a user may call Needs &#x60;agents.edit&#x60; and &#x60;zanzibar.create&#x60;; taking a grant away with it also needs &#x60;zanzibar.delete&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <param name="adminMcpServersGrantsSetRequest"></param>
+        /// <returns>ApiResponse of AdminMcpServersUserGrantsSetResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersUserGrantsSetResponse> AdminMcpServersUserGrantsSetWithHttpInfo(string orgId, string serverId, string userId, AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersUserGrantsSet");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersUserGrantsSet");
+
+            // verify the required parameter 'userId' is set
+            if (userId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'userId' when calling AdminMcpApi->AdminMcpServersUserGrantsSet");
+
+            // verify the required parameter 'adminMcpServersGrantsSetRequest' is set
+            if (adminMcpServersGrantsSetRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminMcpServersGrantsSetRequest' when calling AdminMcpApi->AdminMcpServersUserGrantsSet");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("userId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(userId)); // path parameter
+            localVarRequestOptions.Data = adminMcpServersGrantsSetRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Put<AdminMcpServersUserGrantsSetResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersUserGrantsSet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set the tools of an MCP server that a user may call Needs &#x60;agents.edit&#x60; and &#x60;zanzibar.create&#x60;; taking a grant away with it also needs &#x60;zanzibar.delete&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <param name="adminMcpServersGrantsSetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpServersUserGrantsSetResponse</returns>
+        public async System.Threading.Tasks.Task<AdminMcpServersUserGrantsSetResponse> AdminMcpServersUserGrantsSetAsync(string orgId, string serverId, string userId, AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersUserGrantsSetResponse> localVarResponse = await AdminMcpServersUserGrantsSetWithHttpInfoAsync(orgId, serverId, userId, adminMcpServersGrantsSetRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set the tools of an MCP server that a user may call Needs &#x60;agents.edit&#x60; and &#x60;zanzibar.create&#x60;; taking a grant away with it also needs &#x60;zanzibar.delete&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="userId"></param>
+        /// <param name="adminMcpServersGrantsSetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpServersUserGrantsSetResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersUserGrantsSetResponse>> AdminMcpServersUserGrantsSetWithHttpInfoAsync(string orgId, string serverId, string userId, AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersUserGrantsSet");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersUserGrantsSet");
+
+            // verify the required parameter 'userId' is set
+            if (userId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'userId' when calling AdminMcpApi->AdminMcpServersUserGrantsSet");
+
+            // verify the required parameter 'adminMcpServersGrantsSetRequest' is set
+            if (adminMcpServersGrantsSetRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminMcpServersGrantsSetRequest' when calling AdminMcpApi->AdminMcpServersUserGrantsSet");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("userId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(userId)); // path parameter
+            localVarRequestOptions.Data = adminMcpServersGrantsSetRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PutAsync<AdminMcpServersUserGrantsSetResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersUserGrantsSet", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

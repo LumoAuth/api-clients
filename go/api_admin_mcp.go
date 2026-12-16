@@ -124,6 +124,54 @@ type AdminMcpAPI interface {
 	AdminMcpServersListExecute(r ApiAdminMcpServersListRequest) (*AdminMcpServersListResponse, *http.Response, error)
 
 	/*
+	AdminMcpServersUserGrantsList List the people allowed to call tools of an MCP server
+
+	One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param serverId
+	@return ApiAdminMcpServersUserGrantsListRequest
+	*/
+	AdminMcpServersUserGrantsList(ctx context.Context, orgId string, serverId string) ApiAdminMcpServersUserGrantsListRequest
+
+	// AdminMcpServersUserGrantsListExecute executes the request
+	//  @return AdminMcpServersUserGrantsListResponse
+	AdminMcpServersUserGrantsListExecute(r ApiAdminMcpServersUserGrantsListRequest) (*AdminMcpServersUserGrantsListResponse, *http.Response, error)
+
+	/*
+	AdminMcpServersUserGrantsRemove Remove every grant of a user on an MCP server
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param serverId
+	@param userId
+	@return ApiAdminMcpServersUserGrantsRemoveRequest
+	*/
+	AdminMcpServersUserGrantsRemove(ctx context.Context, orgId string, serverId string, userId string) ApiAdminMcpServersUserGrantsRemoveRequest
+
+	// AdminMcpServersUserGrantsRemoveExecute executes the request
+	//  @return AdminMcpServersUserGrantsRemoveResponse
+	AdminMcpServersUserGrantsRemoveExecute(r ApiAdminMcpServersUserGrantsRemoveRequest) (*AdminMcpServersUserGrantsRemoveResponse, *http.Response, error)
+
+	/*
+	AdminMcpServersUserGrantsSet Set the tools of an MCP server that a user may call
+
+	Needs `agents.edit` and `zanzibar.create`; taking a grant away with it also needs `zanzibar.delete`.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param serverId
+	@param userId
+	@return ApiAdminMcpServersUserGrantsSetRequest
+	*/
+	AdminMcpServersUserGrantsSet(ctx context.Context, orgId string, serverId string, userId string) ApiAdminMcpServersUserGrantsSetRequest
+
+	// AdminMcpServersUserGrantsSetExecute executes the request
+	//  @return AdminMcpServersUserGrantsSetResponse
+	AdminMcpServersUserGrantsSetExecute(r ApiAdminMcpServersUserGrantsSetRequest) (*AdminMcpServersUserGrantsSetResponse, *http.Response, error)
+
+	/*
 	PatchAdminMcpServersUpdate Update an MCP server
 
 	Only the fields that are sent change; each is judged as on create. `resource_uri` cannot be changed (400): register a new server for another address. Changes apply to the next token request.
@@ -913,6 +961,27 @@ type ApiAdminMcpServersListRequest struct {
 	ctx context.Context
 	ApiService AdminMcpAPI
 	orgId string
+	page *int32
+	limit *int32
+	search *string
+}
+
+// Page number.
+func (r ApiAdminMcpServersListRequest) Page(page int32) ApiAdminMcpServersListRequest {
+	r.page = &page
+	return r
+}
+
+// MCP servers per page (1 to 100).
+func (r ApiAdminMcpServersListRequest) Limit(limit int32) ApiAdminMcpServersListRequest {
+	r.limit = &limit
+	return r
+}
+
+// MCP servers whose name, server ID or resource URI contains this text (case-sensitive).
+func (r ApiAdminMcpServersListRequest) Search(search string) ApiAdminMcpServersListRequest {
+	r.search = &search
+	return r
 }
 
 func (r ApiAdminMcpServersListRequest) Execute() (*AdminMcpServersListResponse, *http.Response, error) {
@@ -956,6 +1025,21 @@ func (a *AdminMcpAPIService) AdminMcpServersListExecute(r ApiAdminMcpServersList
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -973,6 +1057,386 @@ func (a *AdminMcpAPIService) AdminMcpServersListExecute(r ApiAdminMcpServersList
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminMcpServersUserGrantsListRequest struct {
+	ctx context.Context
+	ApiService AdminMcpAPI
+	orgId string
+	serverId string
+}
+
+func (r ApiAdminMcpServersUserGrantsListRequest) Execute() (*AdminMcpServersUserGrantsListResponse, *http.Response, error) {
+	return r.ApiService.AdminMcpServersUserGrantsListExecute(r)
+}
+
+/*
+AdminMcpServersUserGrantsList List the people allowed to call tools of an MCP server
+
+One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param serverId
+ @return ApiAdminMcpServersUserGrantsListRequest
+*/
+func (a *AdminMcpAPIService) AdminMcpServersUserGrantsList(ctx context.Context, orgId string, serverId string) ApiAdminMcpServersUserGrantsListRequest {
+	return ApiAdminMcpServersUserGrantsListRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminMcpServersUserGrantsListResponse
+func (a *AdminMcpAPIService) AdminMcpServersUserGrantsListExecute(r ApiAdminMcpServersUserGrantsListRequest) (*AdminMcpServersUserGrantsListResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminMcpServersUserGrantsListResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminMcpAPIService.AdminMcpServersUserGrantsList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminMcpServersUserGrantsRemoveRequest struct {
+	ctx context.Context
+	ApiService AdminMcpAPI
+	orgId string
+	serverId string
+	userId string
+}
+
+func (r ApiAdminMcpServersUserGrantsRemoveRequest) Execute() (*AdminMcpServersUserGrantsRemoveResponse, *http.Response, error) {
+	return r.ApiService.AdminMcpServersUserGrantsRemoveExecute(r)
+}
+
+/*
+AdminMcpServersUserGrantsRemove Remove every grant of a user on an MCP server
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param serverId
+ @param userId
+ @return ApiAdminMcpServersUserGrantsRemoveRequest
+*/
+func (a *AdminMcpAPIService) AdminMcpServersUserGrantsRemove(ctx context.Context, orgId string, serverId string, userId string) ApiAdminMcpServersUserGrantsRemoveRequest {
+	return ApiAdminMcpServersUserGrantsRemoveRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		serverId: serverId,
+		userId: userId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminMcpServersUserGrantsRemoveResponse
+func (a *AdminMcpAPIService) AdminMcpServersUserGrantsRemoveExecute(r ApiAdminMcpServersUserGrantsRemoveRequest) (*AdminMcpServersUserGrantsRemoveResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminMcpServersUserGrantsRemoveResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminMcpAPIService.AdminMcpServersUserGrantsRemove")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminMcpServersUserGrantsSetRequest struct {
+	ctx context.Context
+	ApiService AdminMcpAPI
+	orgId string
+	serverId string
+	userId string
+	adminMcpServersGrantsSetRequest *AdminMcpServersGrantsSetRequest
+}
+
+func (r ApiAdminMcpServersUserGrantsSetRequest) AdminMcpServersGrantsSetRequest(adminMcpServersGrantsSetRequest AdminMcpServersGrantsSetRequest) ApiAdminMcpServersUserGrantsSetRequest {
+	r.adminMcpServersGrantsSetRequest = &adminMcpServersGrantsSetRequest
+	return r
+}
+
+func (r ApiAdminMcpServersUserGrantsSetRequest) Execute() (*AdminMcpServersUserGrantsSetResponse, *http.Response, error) {
+	return r.ApiService.AdminMcpServersUserGrantsSetExecute(r)
+}
+
+/*
+AdminMcpServersUserGrantsSet Set the tools of an MCP server that a user may call
+
+Needs `agents.edit` and `zanzibar.create`; taking a grant away with it also needs `zanzibar.delete`.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param serverId
+ @param userId
+ @return ApiAdminMcpServersUserGrantsSetRequest
+*/
+func (a *AdminMcpAPIService) AdminMcpServersUserGrantsSet(ctx context.Context, orgId string, serverId string, userId string) ApiAdminMcpServersUserGrantsSetRequest {
+	return ApiAdminMcpServersUserGrantsSetRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		serverId: serverId,
+		userId: userId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminMcpServersUserGrantsSetResponse
+func (a *AdminMcpAPIService) AdminMcpServersUserGrantsSetExecute(r ApiAdminMcpServersUserGrantsSetRequest) (*AdminMcpServersUserGrantsSetResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminMcpServersUserGrantsSetResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminMcpAPIService.AdminMcpServersUserGrantsSet")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.adminMcpServersGrantsSetRequest == nil {
+		return localVarReturnValue, nil, reportError("adminMcpServersGrantsSetRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.adminMcpServersGrantsSetRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

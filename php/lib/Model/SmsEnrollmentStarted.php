@@ -318,6 +318,9 @@ class SmsEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSerializ
             );
         }
 
+        if ($this->container['maskedPhone'] === null) {
+            $invalidProperties[] = "'maskedPhone' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -382,16 +385,7 @@ class SmsEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSerializ
         if (is_null($state)) {
             throw new \InvalidArgumentException('non-nullable state cannot be null');
         }
-        $allowedValues = $this->getStateAllowableValues();
-        if (!in_array($state, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'state', must be one of '%s'",
-                    $state,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['state'] = $state;
 
         return $this;
@@ -400,7 +394,7 @@ class SmsEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets maskedPhone
      *
-     * @return string|null
+     * @return string
      */
     public function getMaskedPhone()
     {
@@ -410,7 +404,7 @@ class SmsEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets maskedPhone
      *
-     * @param string|null $maskedPhone maskedPhone
+     * @param string $maskedPhone maskedPhone
      *
      * @return self
      */

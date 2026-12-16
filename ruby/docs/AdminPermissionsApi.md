@@ -239,7 +239,7 @@ end
 
 ## admin_permissions_list
 
-> <AdminPermissionsListResponse> admin_permissions_list(org_id)
+> <AdminPermissionsListResponse> admin_permissions_list(org_id, opts)
 
 List all available permissions for the organization
 
@@ -261,10 +261,18 @@ end
 
 api_instance = LumoAuthApiClient::AdminPermissionsApi.new
 org_id = 'org_id_example' # String | 
+opts = {
+  page: 56, # Integer | Page number.
+  limit: 56, # Integer | Permissions per page (1 to 100).
+  search: 'search_example', # String | Permissions whose name or slug contains this text (case-sensitive).
+  resource: 'resource_example', # String | Only permissions on this resource.
+  sort_by: 'name', # String | Sort field.
+  sort_dir: 'ASC' # String | Sort direction.
+}
 
 begin
   # List all available permissions for the organization
-  result = api_instance.admin_permissions_list(org_id)
+  result = api_instance.admin_permissions_list(org_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminPermissionsApi->admin_permissions_list: #{e}"
@@ -275,12 +283,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AdminPermissionsListResponse>, Integer, Hash)> admin_permissions_list_with_http_info(org_id)
+> <Array(<AdminPermissionsListResponse>, Integer, Hash)> admin_permissions_list_with_http_info(org_id, opts)
 
 ```ruby
 begin
   # List all available permissions for the organization
-  data, status_code, headers = api_instance.admin_permissions_list_with_http_info(org_id)
+  data, status_code, headers = api_instance.admin_permissions_list_with_http_info(org_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AdminPermissionsListResponse>
@@ -294,6 +302,12 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Permissions per page (1 to 100). | [optional][default to 25] |
+| **search** | **String** | Permissions whose name or slug contains this text (case-sensitive). | [optional] |
+| **resource** | **String** | Only permissions on this resource. | [optional] |
+| **sort_by** | **String** | Sort field. | [optional][default to &#39;name&#39;] |
+| **sort_dir** | **String** | Sort direction. | [optional][default to &#39;ASC&#39;] |
 
 ### Return type
 

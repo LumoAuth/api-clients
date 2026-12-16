@@ -862,6 +862,10 @@ public class AdminOrganizationsApi {
      * Build call for adminOrgMembersList
      * @param orgId  (required)
      * @param organizationId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Members per page (1 to 100). (optional, default to 25)
+     * @param search Members whose email address or name contains this text. (optional)
+     * @param status Only members with this status. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -873,7 +877,7 @@ public class AdminOrganizationsApi {
         <tr><td> 404 </td><td> Organization not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminOrgMembersListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String organizationId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminOrgMembersListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String organizationId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String status, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -900,6 +904,22 @@ public class AdminOrganizationsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (search != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search", search));
+        }
+
+        if (status != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -920,7 +940,7 @@ public class AdminOrganizationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminOrgMembersListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String organizationId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminOrgMembersListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String organizationId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String status, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminOrgMembersList(Async)");
@@ -931,7 +951,7 @@ public class AdminOrganizationsApi {
             throw new ApiException("Missing the required parameter 'organizationId' when calling adminOrgMembersList(Async)");
         }
 
-        return adminOrgMembersListCall(orgId, organizationId, _callback);
+        return adminOrgMembersListCall(orgId, organizationId, page, limit, search, status, _callback);
 
     }
 
@@ -940,6 +960,10 @@ public class AdminOrganizationsApi {
      * 
      * @param orgId  (required)
      * @param organizationId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Members per page (1 to 100). (optional, default to 25)
+     * @param search Members whose email address or name contains this text. (optional)
+     * @param status Only members with this status. (optional)
      * @return AdminOrgMembersListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -950,8 +974,8 @@ public class AdminOrganizationsApi {
         <tr><td> 404 </td><td> Organization not found </td><td>  -  </td></tr>
      </table>
      */
-    public AdminOrgMembersListResponse adminOrgMembersList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String organizationId) throws ApiException {
-        ApiResponse<AdminOrgMembersListResponse> localVarResp = adminOrgMembersListWithHttpInfo(orgId, organizationId);
+    public AdminOrgMembersListResponse adminOrgMembersList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String organizationId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String status) throws ApiException {
+        ApiResponse<AdminOrgMembersListResponse> localVarResp = adminOrgMembersListWithHttpInfo(orgId, organizationId, page, limit, search, status);
         return localVarResp.getData();
     }
 
@@ -960,6 +984,10 @@ public class AdminOrganizationsApi {
      * 
      * @param orgId  (required)
      * @param organizationId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Members per page (1 to 100). (optional, default to 25)
+     * @param search Members whose email address or name contains this text. (optional)
+     * @param status Only members with this status. (optional)
      * @return ApiResponse&lt;AdminOrgMembersListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -970,8 +998,8 @@ public class AdminOrganizationsApi {
         <tr><td> 404 </td><td> Organization not found </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminOrgMembersListResponse> adminOrgMembersListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String organizationId) throws ApiException {
-        okhttp3.Call localVarCall = adminOrgMembersListValidateBeforeCall(orgId, organizationId, null);
+    public ApiResponse<AdminOrgMembersListResponse> adminOrgMembersListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String organizationId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String status) throws ApiException {
+        okhttp3.Call localVarCall = adminOrgMembersListValidateBeforeCall(orgId, organizationId, page, limit, search, status, null);
         Type localVarReturnType = new TypeToken<AdminOrgMembersListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -981,6 +1009,10 @@ public class AdminOrganizationsApi {
      * 
      * @param orgId  (required)
      * @param organizationId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Members per page (1 to 100). (optional, default to 25)
+     * @param search Members whose email address or name contains this text. (optional)
+     * @param status Only members with this status. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -992,9 +1024,9 @@ public class AdminOrganizationsApi {
         <tr><td> 404 </td><td> Organization not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminOrgMembersListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String organizationId, final ApiCallback<AdminOrgMembersListResponse> _callback) throws ApiException {
+    public okhttp3.Call adminOrgMembersListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String organizationId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String status, final ApiCallback<AdminOrgMembersListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminOrgMembersListValidateBeforeCall(orgId, organizationId, _callback);
+        okhttp3.Call localVarCall = adminOrgMembersListValidateBeforeCall(orgId, organizationId, page, limit, search, status, _callback);
         Type localVarReturnType = new TypeToken<AdminOrgMembersListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -2043,6 +2075,10 @@ public class AdminOrganizationsApi {
     /**
      * Build call for adminOrganizationsList
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Organizations per page (1 to 100). (optional, default to 25)
+     * @param search Organizations whose name or slug contains this text. (optional)
+     * @param isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2053,7 +2089,7 @@ public class AdminOrganizationsApi {
         <tr><td> 200 </td><td> Organizations </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminOrganizationsListCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminOrganizationsListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isActive, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2079,6 +2115,22 @@ public class AdminOrganizationsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (search != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search", search));
+        }
+
+        if (isActive != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("isActive", isActive));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2099,13 +2151,13 @@ public class AdminOrganizationsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminOrganizationsListValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminOrganizationsListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isActive, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminOrganizationsList(Async)");
         }
 
-        return adminOrganizationsListCall(orgId, _callback);
+        return adminOrganizationsListCall(orgId, page, limit, search, isActive, _callback);
 
     }
 
@@ -2113,6 +2165,10 @@ public class AdminOrganizationsApi {
      * List organizations
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Organizations per page (1 to 100). (optional, default to 25)
+     * @param search Organizations whose name or slug contains this text. (optional)
+     * @param isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)
      * @return AdminOrganizationsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2122,8 +2178,8 @@ public class AdminOrganizationsApi {
         <tr><td> 200 </td><td> Organizations </td><td>  -  </td></tr>
      </table>
      */
-    public AdminOrganizationsListResponse adminOrganizationsList(@javax.annotation.Nonnull String orgId) throws ApiException {
-        ApiResponse<AdminOrganizationsListResponse> localVarResp = adminOrganizationsListWithHttpInfo(orgId);
+    public AdminOrganizationsListResponse adminOrganizationsList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isActive) throws ApiException {
+        ApiResponse<AdminOrganizationsListResponse> localVarResp = adminOrganizationsListWithHttpInfo(orgId, page, limit, search, isActive);
         return localVarResp.getData();
     }
 
@@ -2131,6 +2187,10 @@ public class AdminOrganizationsApi {
      * List organizations
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Organizations per page (1 to 100). (optional, default to 25)
+     * @param search Organizations whose name or slug contains this text. (optional)
+     * @param isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)
      * @return ApiResponse&lt;AdminOrganizationsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2140,8 +2200,8 @@ public class AdminOrganizationsApi {
         <tr><td> 200 </td><td> Organizations </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminOrganizationsListResponse> adminOrganizationsListWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
-        okhttp3.Call localVarCall = adminOrganizationsListValidateBeforeCall(orgId, null);
+    public ApiResponse<AdminOrganizationsListResponse> adminOrganizationsListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isActive) throws ApiException {
+        okhttp3.Call localVarCall = adminOrganizationsListValidateBeforeCall(orgId, page, limit, search, isActive, null);
         Type localVarReturnType = new TypeToken<AdminOrganizationsListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -2150,6 +2210,10 @@ public class AdminOrganizationsApi {
      * List organizations (asynchronously)
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Organizations per page (1 to 100). (optional, default to 25)
+     * @param search Organizations whose name or slug contains this text. (optional)
+     * @param isActive Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2160,9 +2224,9 @@ public class AdminOrganizationsApi {
         <tr><td> 200 </td><td> Organizations </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminOrganizationsListAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<AdminOrganizationsListResponse> _callback) throws ApiException {
+    public okhttp3.Call adminOrganizationsListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isActive, final ApiCallback<AdminOrganizationsListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminOrganizationsListValidateBeforeCall(orgId, _callback);
+        okhttp3.Call localVarCall = adminOrganizationsListValidateBeforeCall(orgId, page, limit, search, isActive, _callback);
         Type localVarReturnType = new TypeToken<AdminOrganizationsListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

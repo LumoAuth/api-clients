@@ -188,33 +188,24 @@ module LumoAuthApiClient
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] purpose Object to be assigned
     def purpose=(purpose)
-      validator = EnumAttributeValidator.new('String', ["login", "step_up", "enroll", "recovery"])
-      unless validator.valid?(purpose)
-        fail ArgumentError, "invalid value for \"purpose\", must be one of #{validator.allowable_values}."
-      end
       @purpose = purpose
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] status Object to be assigned
     def status=(status)
-      validator = EnumAttributeValidator.new('String', ["issued", "approved", "denied", "expired", "failed"])
-      unless validator.valid?(status)
-        fail ArgumentError, "invalid value for \"status\", must be one of #{validator.allowable_values}."
-      end
       @status = status
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] delivery Object to be assigned
     def delivery=(delivery)
-      validator = EnumAttributeValidator.new('String', ["push_sent", "sms_sent", "email_sent", "code_expected", "webauthn"])
-      unless validator.valid?(delivery)
-        fail ArgumentError, "invalid value for \"delivery\", must be one of #{validator.allowable_values}."
-      end
       @delivery = delivery
     end
 

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | [optional] 
 **state** | **str** |  | [optional] 
-**masked_email** | **str** |  | [optional] 
+**masked_email** | **str** |  | 
 
 ## Example
 

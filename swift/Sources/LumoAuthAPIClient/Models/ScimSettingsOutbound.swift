@@ -13,15 +13,17 @@ import AnyCodable
 /** Outbound SCIM client settings (entity defaults merged with the stored values). */
 public struct ScimSettingsOutbound: Codable, JSONEncodable, Hashable {
 
-    public enum AuthType: String, Codable, CaseIterable {
+    public enum AuthType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case bearer = "bearer"
         case basic = "basic"
         case oauth2 = "oauth2"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum BatchSyncInterval: String, Codable, CaseIterable {
+    public enum BatchSyncInterval: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case hourly = "hourly"
         case daily = "daily"
         case weekly = "weekly"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var enabled: Bool?
     public var endpointUrl: String?

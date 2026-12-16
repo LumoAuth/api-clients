@@ -142,8 +142,12 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="organizationId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Members whose email address or name contains this text. (optional)</param>
+        /// <param name="status">Only members with this status. (optional)</param>
         /// <returns>AdminOrgMembersListResponse</returns>
-        AdminOrgMembersListResponse AdminOrgMembersList(string orgId, string organizationId);
+        AdminOrgMembersListResponse AdminOrgMembersList(string orgId, string organizationId, int? page = default, int? limit = default, string? search = default, string? status = default);
 
         /// <summary>
         /// List organization members
@@ -154,8 +158,12 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="organizationId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Members whose email address or name contains this text. (optional)</param>
+        /// <param name="status">Only members with this status. (optional)</param>
         /// <returns>ApiResponse of AdminOrgMembersListResponse</returns>
-        ApiResponse<AdminOrgMembersListResponse> AdminOrgMembersListWithHttpInfo(string orgId, string organizationId);
+        ApiResponse<AdminOrgMembersListResponse> AdminOrgMembersListWithHttpInfo(string orgId, string organizationId, int? page = default, int? limit = default, string? search = default, string? status = default);
         /// <summary>
         /// Remove a member from an organization
         /// </summary>
@@ -307,8 +315,12 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Organizations per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Organizations whose name or slug contains this text. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)</param>
         /// <returns>AdminOrganizationsListResponse</returns>
-        AdminOrganizationsListResponse AdminOrganizationsList(string orgId);
+        AdminOrganizationsListResponse AdminOrganizationsList(string orgId, int? page = default, int? limit = default, string? search = default, bool? isActive = default);
 
         /// <summary>
         /// List organizations
@@ -318,8 +330,12 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Organizations per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Organizations whose name or slug contains this text. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)</param>
         /// <returns>ApiResponse of AdminOrganizationsListResponse</returns>
-        ApiResponse<AdminOrganizationsListResponse> AdminOrganizationsListWithHttpInfo(string orgId);
+        ApiResponse<AdminOrganizationsListResponse> AdminOrganizationsListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? search = default, bool? isActive = default);
         /// <summary>
         /// Update a member&#39;s role or status
         /// </summary>
@@ -611,9 +627,13 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="organizationId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Members whose email address or name contains this text. (optional)</param>
+        /// <param name="status">Only members with this status. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminOrgMembersListResponse</returns>
-        System.Threading.Tasks.Task<AdminOrgMembersListResponse> AdminOrgMembersListAsync(string orgId, string organizationId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AdminOrgMembersListResponse> AdminOrgMembersListAsync(string orgId, string organizationId, int? page = default, int? limit = default, string? search = default, string? status = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List organization members
@@ -624,9 +644,13 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="organizationId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Members whose email address or name contains this text. (optional)</param>
+        /// <param name="status">Only members with this status. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminOrgMembersListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AdminOrgMembersListResponse>> AdminOrgMembersListWithHttpInfoAsync(string orgId, string organizationId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AdminOrgMembersListResponse>> AdminOrgMembersListWithHttpInfoAsync(string orgId, string organizationId, int? page = default, int? limit = default, string? search = default, string? status = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Remove a member from an organization
         /// </summary>
@@ -816,9 +840,13 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Organizations per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Organizations whose name or slug contains this text. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminOrganizationsListResponse</returns>
-        System.Threading.Tasks.Task<AdminOrganizationsListResponse> AdminOrganizationsListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AdminOrganizationsListResponse> AdminOrganizationsListAsync(string orgId, int? page = default, int? limit = default, string? search = default, bool? isActive = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List organizations
@@ -828,9 +856,13 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Organizations per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Organizations whose name or slug contains this text. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminOrganizationsListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AdminOrganizationsListResponse>> AdminOrganizationsListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AdminOrganizationsListResponse>> AdminOrganizationsListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? search = default, bool? isActive = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a member&#39;s role or status
         /// </summary>
@@ -2035,10 +2067,14 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="organizationId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Members whose email address or name contains this text. (optional)</param>
+        /// <param name="status">Only members with this status. (optional)</param>
         /// <returns>AdminOrgMembersListResponse</returns>
-        public AdminOrgMembersListResponse AdminOrgMembersList(string orgId, string organizationId)
+        public AdminOrgMembersListResponse AdminOrgMembersList(string orgId, string organizationId, int? page = default, int? limit = default, string? search = default, string? status = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminOrgMembersListResponse> localVarResponse = AdminOrgMembersListWithHttpInfo(orgId, organizationId);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminOrgMembersListResponse> localVarResponse = AdminOrgMembersListWithHttpInfo(orgId, organizationId, page, limit, search, status);
             return localVarResponse.Data;
         }
 
@@ -2048,8 +2084,12 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="organizationId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Members whose email address or name contains this text. (optional)</param>
+        /// <param name="status">Only members with this status. (optional)</param>
         /// <returns>ApiResponse of AdminOrgMembersListResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AdminOrgMembersListResponse> AdminOrgMembersListWithHttpInfo(string orgId, string organizationId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminOrgMembersListResponse> AdminOrgMembersListWithHttpInfo(string orgId, string organizationId, int? page = default, int? limit = default, string? search = default, string? status = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2077,6 +2117,22 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("organizationId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(organizationId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (status != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "status", status));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -2108,11 +2164,15 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="organizationId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Members whose email address or name contains this text. (optional)</param>
+        /// <param name="status">Only members with this status. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminOrgMembersListResponse</returns>
-        public async System.Threading.Tasks.Task<AdminOrgMembersListResponse> AdminOrgMembersListAsync(string orgId, string organizationId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AdminOrgMembersListResponse> AdminOrgMembersListAsync(string orgId, string organizationId, int? page = default, int? limit = default, string? search = default, string? status = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminOrgMembersListResponse> localVarResponse = await AdminOrgMembersListWithHttpInfoAsync(orgId, organizationId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminOrgMembersListResponse> localVarResponse = await AdminOrgMembersListWithHttpInfoAsync(orgId, organizationId, page, limit, search, status, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2122,9 +2182,13 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="organizationId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Members per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Members whose email address or name contains this text. (optional)</param>
+        /// <param name="status">Only members with this status. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminOrgMembersListResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminOrgMembersListResponse>> AdminOrgMembersListWithHttpInfoAsync(string orgId, string organizationId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminOrgMembersListResponse>> AdminOrgMembersListWithHttpInfoAsync(string orgId, string organizationId, int? page = default, int? limit = default, string? search = default, string? status = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2154,6 +2218,22 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("organizationId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(organizationId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (status != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "status", status));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -3288,10 +3368,14 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Organizations per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Organizations whose name or slug contains this text. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)</param>
         /// <returns>AdminOrganizationsListResponse</returns>
-        public AdminOrganizationsListResponse AdminOrganizationsList(string orgId)
+        public AdminOrganizationsListResponse AdminOrganizationsList(string orgId, int? page = default, int? limit = default, string? search = default, bool? isActive = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminOrganizationsListResponse> localVarResponse = AdminOrganizationsListWithHttpInfo(orgId);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminOrganizationsListResponse> localVarResponse = AdminOrganizationsListWithHttpInfo(orgId, page, limit, search, isActive);
             return localVarResponse.Data;
         }
 
@@ -3300,8 +3384,12 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Organizations per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Organizations whose name or slug contains this text. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)</param>
         /// <returns>ApiResponse of AdminOrganizationsListResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AdminOrganizationsListResponse> AdminOrganizationsListWithHttpInfo(string orgId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminOrganizationsListResponse> AdminOrganizationsListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? search = default, bool? isActive = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -3324,6 +3412,22 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (isActive != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "isActive", isActive));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -3354,11 +3458,15 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Organizations per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Organizations whose name or slug contains this text. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminOrganizationsListResponse</returns>
-        public async System.Threading.Tasks.Task<AdminOrganizationsListResponse> AdminOrganizationsListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AdminOrganizationsListResponse> AdminOrganizationsListAsync(string orgId, int? page = default, int? limit = default, string? search = default, bool? isActive = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AdminOrganizationsListResponse> localVarResponse = await AdminOrganizationsListWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AdminOrganizationsListResponse> localVarResponse = await AdminOrganizationsListWithHttpInfoAsync(orgId, page, limit, search, isActive, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3367,9 +3475,13 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Organizations per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Organizations whose name or slug contains this text. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminOrganizationsListResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminOrganizationsListResponse>> AdminOrganizationsListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminOrganizationsListResponse>> AdminOrganizationsListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? search = default, bool? isActive = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -3394,6 +3506,22 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (isActive != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "isActive", isActive));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))

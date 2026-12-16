@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  | [optional] |
 | **state** | **String** |  | [optional] |
-| **public_key** | **Object** | WebAuthn PublicKeyCredentialCreationOptions | [optional] |
+| **public_key** | **Object** | WebAuthn PublicKeyCredentialCreationOptions |  |
 
 ## Example
 

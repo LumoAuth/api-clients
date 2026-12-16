@@ -174,7 +174,6 @@ func (o *BackchannelAuthorizeResponse) UnmarshalJSON(data []byte) (err error) {
 	varBackchannelAuthorizeResponse := _BackchannelAuthorizeResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varBackchannelAuthorizeResponse)
 
 	if err != nil {

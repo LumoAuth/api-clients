@@ -157,14 +157,27 @@ open class AdminAbacAPI {
     }
 
     /**
+     * enum for parameter type
+     */
+    public enum ModelType_abacAttributesList: String, CaseIterable {
+        case user = "user"
+        case resource = "resource"
+        case environment = "environment"
+    }
+
+    /**
      List attribute definitions
      
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Attribute definitions per page (1 to 100). (optional, default to 25)
+     - parameter type: (query) Only attributes of this type. (optional)
+     - parameter search: (query) Attributes whose name, slug or description contains this text (case-sensitive). (optional)
      - returns: AbacAttributesListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func abacAttributesList(orgId: String) async throws -> AbacAttributesListResponse {
-        return try await abacAttributesListWithRequestBuilder(orgId: orgId).execute().body
+    open class func abacAttributesList(orgId: String, page: Int? = nil, limit: Int? = nil, type: ModelType_abacAttributesList? = nil, search: String? = nil) async throws -> AbacAttributesListResponse {
+        return try await abacAttributesListWithRequestBuilder(orgId: orgId, page: page, limit: limit, type: type, search: search).execute().body
     }
 
     /**
@@ -177,9 +190,13 @@ open class AdminAbacAPI {
        - type: http
        - name: BearerAuth
      - parameter orgId: (path)  
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Attribute definitions per page (1 to 100). (optional, default to 25)
+     - parameter type: (query) Only attributes of this type. (optional)
+     - parameter search: (query) Attributes whose name, slug or description contains this text (case-sensitive). (optional)
      - returns: RequestBuilder<AbacAttributesListResponse> 
      */
-    open class func abacAttributesListWithRequestBuilder(orgId: String) -> RequestBuilder<AbacAttributesListResponse> {
+    open class func abacAttributesListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, type: ModelType_abacAttributesList? = nil, search: String? = nil) -> RequestBuilder<AbacAttributesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/attributes"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -187,7 +204,13 @@ open class AdminAbacAPI {
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "type": (wrappedValue: type?.encodeToJSON(), isExplode: true),
+            "search": (wrappedValue: search?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
@@ -349,11 +372,16 @@ open class AdminAbacAPI {
      
      - parameter orgId: (path)  
      - parameter action: (query) Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Policies per page (1 to 100). (optional, default to 25)
+     - parameter resourceType: (query) Only policies for this resource type. (optional)
+     - parameter isActive: (query) Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)
+     - parameter search: (query) Policies whose name, slug or description contains this text (case-sensitive). (optional)
      - returns: AbacPoliciesListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func abacPoliciesList(orgId: String, action: String? = nil) async throws -> AbacPoliciesListResponse {
-        return try await abacPoliciesListWithRequestBuilder(orgId: orgId, action: action).execute().body
+    open class func abacPoliciesList(orgId: String, action: String? = nil, page: Int? = nil, limit: Int? = nil, resourceType: String? = nil, isActive: Bool? = nil, search: String? = nil) async throws -> AbacPoliciesListResponse {
+        return try await abacPoliciesListWithRequestBuilder(orgId: orgId, action: action, page: page, limit: limit, resourceType: resourceType, isActive: isActive, search: search).execute().body
     }
 
     /**
@@ -367,9 +395,14 @@ open class AdminAbacAPI {
        - name: BearerAuth
      - parameter orgId: (path)  
      - parameter action: (query) Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)
+     - parameter page: (query) Page number. (optional, default to 1)
+     - parameter limit: (query) Policies per page (1 to 100). (optional, default to 25)
+     - parameter resourceType: (query) Only policies for this resource type. (optional)
+     - parameter isActive: (query) Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)
+     - parameter search: (query) Policies whose name, slug or description contains this text (case-sensitive). (optional)
      - returns: RequestBuilder<AbacPoliciesListResponse> 
      */
-    open class func abacPoliciesListWithRequestBuilder(orgId: String, action: String? = nil) -> RequestBuilder<AbacPoliciesListResponse> {
+    open class func abacPoliciesListWithRequestBuilder(orgId: String, action: String? = nil, page: Int? = nil, limit: Int? = nil, resourceType: String? = nil, isActive: Bool? = nil, search: String? = nil) -> RequestBuilder<AbacPoliciesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/policies"
         let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
         let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -380,6 +413,11 @@ open class AdminAbacAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "action": (wrappedValue: action?.encodeToJSON(), isExplode: true),
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+            "resourceType": (wrappedValue: resourceType?.encodeToJSON(), isExplode: true),
+            "isActive": (wrappedValue: isActive?.encodeToJSON(), isExplode: true),
+            "search": (wrappedValue: search?.encodeToJSON(), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [

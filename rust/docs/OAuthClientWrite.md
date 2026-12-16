@@ -7,10 +7,10 @@ Name | Type | Description | Notes
 **name** | Option<**String**> |  | [optional]
 **redirect_uris** | Option<**Vec<String>**> | https, an http loopback address, or a custom native scheme. | [optional]
 **scopes** | Option<**Vec<String>**> |  | [optional]
-**grant_types** | Option<**Vec<String>**> | At least one grant type. | [optional]
+**grant_types** | Option<**Vec<String>**> | At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled. | [optional]
 **is_confidential** | Option<**bool**> | false makes a public client (no secret, PKCE). | [optional]
 **requires_pkce** | Option<**bool**> |  | [optional]
-**ciba_enabled** | Option<**bool**> | Needs a confidential client and the ciba plan feature. | [optional]
+**ciba_enabled** | Option<**bool**> | Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it. | [optional]
 **allowed_origins** | Option<**Vec<String>**> | Browser CORS origins: http or https, a host, no path, query or fragment. Stored as scheme://host[:port]. | [optional]
 **post_logout_redirect_uris** | Option<**Vec<String>**> | Addresses that the end-session endpoint may return to (post_logout_redirect_uri). Same schemes as redirectUris. | [optional]
 **frontchannel_logout_uri** | Option<**String**> | OIDC Front-Channel Logout 1.0: scheme, host and port of a redirect URI, no fragment. | [optional]
@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **attester_issuer** | Option<**String**> |  | [optional]
 **attester_jwks_uri** | Option<**String**> | https address of the attester's public keys. | [optional]
 **token_exchange_enabled** | Option<**bool**> | Allow token exchange (RFC 8693) for this client. | [optional]
+**audience_uris** | Option<**Vec<String>**> | Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] = any. | [optional]
 **authorization_details_types** | Option<**Vec<String>**> | The organization's authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] = none. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

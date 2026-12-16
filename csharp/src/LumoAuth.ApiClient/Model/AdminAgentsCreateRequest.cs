@@ -37,9 +37,15 @@ namespace LumoAuth.ApiClient.Model
         /// How the agent authenticates. Default api_key.
         /// </summary>
         /// <value>How the agent authenticates. Default api_key.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum IdentityTypeEnum
         {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
             /// <summary>
             /// Enum Workload for value: workload
             /// </summary>
@@ -95,7 +101,8 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="jwks">For private_key_jwt: the public keys of the agent, inline (a JWK Set). Private key members are refused. Send jwks or jwksUri, not both..</param>
         /// <param name="jwksUri">For private_key_jwt: https URL of the public key set of the agent..</param>
         /// <param name="canActOnBehalfOfUsers">Whether the agent may act for users of the organization: approval prompts on their phones, Token Vault connections, the on-behalf-of token exchange and JIT requests for a user. Needs the delegation feature of the plan. Default false..</param>
-        public AdminAgentsCreateRequest(string name = default, string description = default, List<string> capabilities = default, Dictionary<string, Object> budgetPolicy = default, IdentityTypeEnum? identityType = default, Dictionary<string, Object> jwks = default, string jwksUri = default, bool canActOnBehalfOfUsers = default)
+        /// <param name="ownerId">The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key..</param>
+        public AdminAgentsCreateRequest(string name = default, string description = default, List<string> capabilities = default, Dictionary<string, Object> budgetPolicy = default, IdentityTypeEnum? identityType = default, Dictionary<string, Object> jwks = default, string jwksUri = default, bool canActOnBehalfOfUsers = default, string ownerId = default)
         {
             this.Name = name;
             this.Description = description;
@@ -105,6 +112,7 @@ namespace LumoAuth.ApiClient.Model
             this.Jwks = jwks;
             this.JwksUri = jwksUri;
             this.CanActOnBehalfOfUsers = canActOnBehalfOfUsers;
+            this.OwnerId = ownerId;
         }
 
         /// <summary>
@@ -161,6 +169,13 @@ namespace LumoAuth.ApiClient.Model
         public bool CanActOnBehalfOfUsers { get; set; }
 
         /// <summary>
+        /// The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key.
+        /// </summary>
+        /// <value>The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key.</value>
+        [DataMember(Name = "ownerId", EmitDefaultValue = false)]
+        public string OwnerId { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -176,6 +191,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  Jwks: ").Append(Jwks).Append("\n");
             sb.Append("  JwksUri: ").Append(JwksUri).Append("\n");
             sb.Append("  CanActOnBehalfOfUsers: ").Append(CanActOnBehalfOfUsers).Append("\n");
+            sb.Append("  OwnerId: ").Append(OwnerId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

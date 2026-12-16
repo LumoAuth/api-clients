@@ -333,6 +333,9 @@ class PasskeyEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSeri
             );
         }
 
+        if ($this->container['publicKey'] === null) {
+            $invalidProperties[] = "'publicKey' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -370,16 +373,7 @@ class PasskeyEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSeri
         if (is_null($id)) {
             throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
-        $allowedValues = $this->getIdAllowableValues();
-        if (!in_array($id, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'id', must be one of '%s'",
-                    $id,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['id'] = $id;
 
         return $this;
@@ -407,16 +401,7 @@ class PasskeyEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSeri
         if (is_null($state)) {
             throw new \InvalidArgumentException('non-nullable state cannot be null');
         }
-        $allowedValues = $this->getStateAllowableValues();
-        if (!in_array($state, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'state', must be one of '%s'",
-                    $state,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['state'] = $state;
 
         return $this;
@@ -425,7 +410,7 @@ class PasskeyEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets publicKey
      *
-     * @return object|null
+     * @return object
      */
     public function getPublicKey()
     {
@@ -435,7 +420,7 @@ class PasskeyEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets publicKey
      *
-     * @param object|null $publicKey WebAuthn PublicKeyCredentialCreationOptions
+     * @param object $publicKey WebAuthn PublicKeyCredentialCreationOptions
      *
      * @return self
      */

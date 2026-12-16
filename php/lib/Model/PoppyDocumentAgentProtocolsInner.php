@@ -447,16 +447,7 @@ class PoppyDocumentAgentProtocolsInner implements ModelInterface, ArrayAccess, \
         if (is_null($access)) {
             throw new \InvalidArgumentException('non-nullable access cannot be null');
         }
-        $allowedValues = $this->getAccessAllowableValues();
-        if (!in_array($access, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'access', must be one of '%s'",
-                    $access,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['access'] = $access;
 
         return $this;

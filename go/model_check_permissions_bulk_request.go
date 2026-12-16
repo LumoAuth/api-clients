@@ -182,7 +182,6 @@ func (o *CheckPermissionsBulkRequest) UnmarshalJSON(data []byte) (err error) {
 	varCheckPermissionsBulkRequest := _CheckPermissionsBulkRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCheckPermissionsBulkRequest)
 
 	if err != nil {

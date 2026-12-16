@@ -268,33 +268,24 @@ module LumoAuthApiClient
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] transport Object to be assigned
     def transport=(transport)
-      validator = EnumAttributeValidator.new('String', ["http_streamable", "http_sse", "stdio"])
-      unless validator.valid?(transport)
-        fail ArgumentError, "invalid value for \"transport\", must be one of #{validator.allowable_values}."
-      end
       @transport = transport
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] auth_mode Object to be assigned
     def auth_mode=(auth_mode)
-      validator = EnumAttributeValidator.new('String', ["oauth", "none"])
-      unless validator.valid?(auth_mode)
-        fail ArgumentError, "invalid value for \"auth_mode\", must be one of #{validator.allowable_values}."
-      end
       @auth_mode = auth_mode
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] status Object to be assigned
     def status=(status)
-      validator = EnumAttributeValidator.new('String', ["active", "inactive", "suspended"])
-      unless validator.valid?(status)
-        fail ArgumentError, "invalid value for \"status\", must be one of #{validator.allowable_values}."
-      end
       @status = status
     end
 

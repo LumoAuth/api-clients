@@ -190,9 +190,21 @@ const configuration = new Configuration();
 const apiInstance = new AdminPermissionsApi(configuration);
 
 let orgId: string; // (default to undefined)
+let page: number; //Page number. (optional) (default to 1)
+let limit: number; //Permissions per page (1 to 100). (optional) (default to 25)
+let search: string; //Permissions whose name or slug contains this text (case-sensitive). (optional) (default to undefined)
+let resource: string; //Only permissions on this resource. (optional) (default to undefined)
+let sortBy: 'name' | 'slug' | 'resource' | 'action' | 'createdAt'; //Sort field. (optional) (default to 'name')
+let sortDir: 'ASC' | 'DESC'; //Sort direction. (optional) (default to 'ASC')
 
 const { status, data } = await apiInstance.adminPermissionsList(
-    orgId
+    orgId,
+    page,
+    limit,
+    search,
+    resource,
+    sortBy,
+    sortDir
 );
 ```
 
@@ -201,6 +213,12 @@ const { status, data } = await apiInstance.adminPermissionsList(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | [**string**] |  | defaults to undefined|
+| **page** | [**number**] | Page number. | (optional) defaults to 1|
+| **limit** | [**number**] | Permissions per page (1 to 100). | (optional) defaults to 25|
+| **search** | [**string**] | Permissions whose name or slug contains this text (case-sensitive). | (optional) defaults to undefined|
+| **resource** | [**string**] | Only permissions on this resource. | (optional) defaults to undefined|
+| **sortBy** | [**&#39;name&#39; | &#39;slug&#39; | &#39;resource&#39; | &#39;action&#39; | &#39;createdAt&#39;**]**Array<&#39;name&#39; &#124; &#39;slug&#39; &#124; &#39;resource&#39; &#124; &#39;action&#39; &#124; &#39;createdAt&#39;>** | Sort field. | (optional) defaults to 'name'|
+| **sortDir** | [**&#39;ASC&#39; | &#39;DESC&#39;**]**Array<&#39;ASC&#39; &#124; &#39;DESC&#39;>** | Sort direction. | (optional) defaults to 'ASC'|
 
 
 ### Return type

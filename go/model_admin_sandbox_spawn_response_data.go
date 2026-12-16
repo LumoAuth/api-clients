@@ -332,7 +332,6 @@ func (o *AdminSandboxSpawnResponseData) UnmarshalJSON(data []byte) (err error) {
 	varAdminSandboxSpawnResponseData := _AdminSandboxSpawnResponseData{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminSandboxSpawnResponseData)
 
 	if err != nil {

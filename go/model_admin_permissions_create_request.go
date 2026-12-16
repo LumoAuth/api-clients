@@ -275,7 +275,6 @@ func (o *AdminPermissionsCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	varAdminPermissionsCreateRequest := _AdminPermissionsCreateRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminPermissionsCreateRequest)
 
 	if err != nil {

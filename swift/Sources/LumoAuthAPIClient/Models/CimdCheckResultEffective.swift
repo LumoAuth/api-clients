@@ -13,13 +13,15 @@ import AnyCodable
 /** The client LumoAuth derives from the document after organization policy. */
 public struct CimdCheckResultEffective: Codable, JSONEncodable, Hashable {
 
-    public enum ApplicationType: String, Codable, CaseIterable {
+    public enum ApplicationType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case web = "web"
         case native = "native"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum TokenEndpointAuthMethod: String, Codable, CaseIterable {
+    public enum TokenEndpointAuthMethod: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case _none = "none"
         case privateKeyJwt = "private_key_jwt"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var clientName: String?
     public var applicationType: ApplicationType?

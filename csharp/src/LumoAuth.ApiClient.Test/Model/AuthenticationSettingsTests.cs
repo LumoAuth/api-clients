@@ -263,6 +263,15 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'XaaResourceRequireScope'
+        /// </summary>
+        [Fact]
+        public void XaaResourceRequireScopeTest()
+        {
+            // TODO unit test for the property 'XaaResourceRequireScope'
+        }
+
+        /// <summary>
         /// Test the property 'ProgressiveProfiling'
         /// </summary>
         [Fact]

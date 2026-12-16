@@ -15,13 +15,16 @@ public struct CheckAbacRequest: Codable, JSONEncodable, Hashable {
     public var resourceType: String
     public var action: String
     public var resourceId: String?
+    /** Ask about this user instead of the caller. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key. */
+    public var userId: UUID?
     /** Values of defined environment attributes. */
     public var environment: [String: AnyCodable]?
 
-    public init(resourceType: String, action: String, resourceId: String? = nil, environment: [String: AnyCodable]? = nil) {
+    public init(resourceType: String, action: String, resourceId: String? = nil, userId: UUID? = nil, environment: [String: AnyCodable]? = nil) {
         self.resourceType = resourceType
         self.action = action
         self.resourceId = resourceId
+        self.userId = userId
         self.environment = environment
     }
 
@@ -29,6 +32,7 @@ public struct CheckAbacRequest: Codable, JSONEncodable, Hashable {
         case resourceType
         case action
         case resourceId
+        case userId
         case environment
     }
 
@@ -39,6 +43,7 @@ public struct CheckAbacRequest: Codable, JSONEncodable, Hashable {
         try container.encode(resourceType, forKey: .resourceType)
         try container.encode(action, forKey: .action)
         try container.encodeIfPresent(resourceId, forKey: .resourceId)
+        try container.encodeIfPresent(userId, forKey: .userId)
         try container.encodeIfPresent(environment, forKey: .environment)
     }
 }

@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct CreateMfaChallengeRequest: Codable, JSONEncodable, Hashable {
 
-    public enum Purpose: String, Codable, CaseIterable {
+    public enum Purpose: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case stepUp = "step_up"
         case login = "login"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let minTierRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 4, exclusiveMaximum: false, multipleOf: nil)
     public static let actionDescriptionRule = StringRule(minLength: nil, maxLength: 255, pattern: nil)

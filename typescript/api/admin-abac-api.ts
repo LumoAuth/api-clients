@@ -196,10 +196,14 @@ export const AdminAbacApiAxiosParamCreator = function (configuration?: Configura
          * 
          * @summary List attribute definitions
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Attribute definitions per page (1 to 100).
+         * @param {AbacAttributesListType} [type] Only attributes of this type.
+         * @param {string} [search] Attributes whose name, slug or description contains this text (case-sensitive).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        abacAttributesList: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        abacAttributesList: async (orgId: string, page?: number, limit?: number, type?: AbacAttributesListType, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('abacAttributesList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/abac/attributes`
@@ -221,6 +225,22 @@ export const AdminAbacApiAxiosParamCreator = function (configuration?: Configura
             // authentication BearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (type !== undefined) {
+                localVarQueryParameter['type'] = type;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
 
 
     
@@ -375,10 +395,15 @@ export const AdminAbacApiAxiosParamCreator = function (configuration?: Configura
          * @summary List ABAC policies
          * @param {string} orgId 
          * @param {string} [action] Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;.
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Policies per page (1 to 100).
+         * @param {string} [resourceType] Only policies for this resource type.
+         * @param {boolean} [isActive] Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies.
+         * @param {string} [search] Policies whose name, slug or description contains this text (case-sensitive).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        abacPoliciesList: async (orgId: string, action?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        abacPoliciesList: async (orgId: string, action?: string, page?: number, limit?: number, resourceType?: string, isActive?: boolean, search?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('abacPoliciesList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/abac/policies`
@@ -403,6 +428,26 @@ export const AdminAbacApiAxiosParamCreator = function (configuration?: Configura
 
             if (action !== undefined) {
                 localVarQueryParameter['action'] = action;
+            }
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (resourceType !== undefined) {
+                localVarQueryParameter['resourceType'] = resourceType;
+            }
+
+            if (isActive !== undefined) {
+                localVarQueryParameter['isActive'] = isActive;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
             }
 
 
@@ -721,11 +766,15 @@ export const AdminAbacApiFp = function(configuration?: Configuration) {
          * 
          * @summary List attribute definitions
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Attribute definitions per page (1 to 100).
+         * @param {AbacAttributesListType} [type] Only attributes of this type.
+         * @param {string} [search] Attributes whose name, slug or description contains this text (case-sensitive).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async abacAttributesList(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AbacAttributesListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.abacAttributesList(orgId, options);
+        async abacAttributesList(orgId: string, page?: number, limit?: number, type?: AbacAttributesListType, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AbacAttributesListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.abacAttributesList(orgId, page, limit, type, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminAbacApi.abacAttributesList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -777,11 +826,16 @@ export const AdminAbacApiFp = function(configuration?: Configuration) {
          * @summary List ABAC policies
          * @param {string} orgId 
          * @param {string} [action] Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;.
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Policies per page (1 to 100).
+         * @param {string} [resourceType] Only policies for this resource type.
+         * @param {boolean} [isActive] Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies.
+         * @param {string} [search] Policies whose name, slug or description contains this text (case-sensitive).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async abacPoliciesList(orgId: string, action?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AbacPoliciesListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.abacPoliciesList(orgId, action, options);
+        async abacPoliciesList(orgId: string, action?: string, page?: number, limit?: number, resourceType?: string, isActive?: boolean, search?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AbacPoliciesListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.abacPoliciesList(orgId, action, page, limit, resourceType, isActive, search, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminAbacApi.abacPoliciesList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -908,7 +962,7 @@ export const AdminAbacApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         abacAttributesList(requestParameters: AdminAbacApiAbacAttributesListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AbacAttributesListResponse> {
-            return localVarFp.abacAttributesList(requestParameters.orgId, options).then((request) => request(axios, basePath));
+            return localVarFp.abacAttributesList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.type, requestParameters.search, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -948,7 +1002,7 @@ export const AdminAbacApiFactory = function (configuration?: Configuration, base
          * @throws {RequiredError}
          */
         abacPoliciesList(requestParameters: AdminAbacApiAbacPoliciesListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AbacPoliciesListResponse> {
-            return localVarFp.abacPoliciesList(requestParameters.orgId, requestParameters.action, options).then((request) => request(axios, basePath));
+            return localVarFp.abacPoliciesList(requestParameters.orgId, requestParameters.action, requestParameters.page, requestParameters.limit, requestParameters.resourceType, requestParameters.isActive, requestParameters.search, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1216,6 +1270,34 @@ export interface AdminAbacApiAbacAttributesListRequest {
      * @memberof AdminAbacApiAbacAttributesList
      */
     readonly orgId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminAbacApiAbacAttributesList
+     */
+    readonly page?: number
+
+    /**
+     * Attribute definitions per page (1 to 100).
+     * @type {number}
+     * @memberof AdminAbacApiAbacAttributesList
+     */
+    readonly limit?: number
+
+    /**
+     * Only attributes of this type.
+     * @type {'user' | 'resource' | 'environment'}
+     * @memberof AdminAbacApiAbacAttributesList
+     */
+    readonly type?: AbacAttributesListType
+
+    /**
+     * Attributes whose name, slug or description contains this text (case-sensitive).
+     * @type {string}
+     * @memberof AdminAbacApiAbacAttributesList
+     */
+    readonly search?: string
 }
 
 /**
@@ -1300,6 +1382,41 @@ export interface AdminAbacApiAbacPoliciesListRequest {
      * @memberof AdminAbacApiAbacPoliciesList
      */
     readonly action?: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminAbacApiAbacPoliciesList
+     */
+    readonly page?: number
+
+    /**
+     * Policies per page (1 to 100).
+     * @type {number}
+     * @memberof AdminAbacApiAbacPoliciesList
+     */
+    readonly limit?: number
+
+    /**
+     * Only policies for this resource type.
+     * @type {string}
+     * @memberof AdminAbacApiAbacPoliciesList
+     */
+    readonly resourceType?: string
+
+    /**
+     * Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies.
+     * @type {boolean}
+     * @memberof AdminAbacApiAbacPoliciesList
+     */
+    readonly isActive?: boolean
+
+    /**
+     * Policies whose name, slug or description contains this text (case-sensitive).
+     * @type {string}
+     * @memberof AdminAbacApiAbacPoliciesList
+     */
+    readonly search?: string
 }
 
 /**
@@ -1487,7 +1604,7 @@ export class AdminAbacApi extends BaseAPI implements AdminAbacApiInterface {
      * @memberof AdminAbacApi
      */
     public abacAttributesList(requestParameters: AdminAbacApiAbacAttributesListRequest, options?: RawAxiosRequestConfig) {
-        return AdminAbacApiFp(this.configuration).abacAttributesList(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+        return AdminAbacApiFp(this.configuration).abacAttributesList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.type, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1535,7 +1652,7 @@ export class AdminAbacApi extends BaseAPI implements AdminAbacApiInterface {
      * @memberof AdminAbacApi
      */
     public abacPoliciesList(requestParameters: AdminAbacApiAbacPoliciesListRequest, options?: RawAxiosRequestConfig) {
-        return AdminAbacApiFp(this.configuration).abacPoliciesList(requestParameters.orgId, requestParameters.action, options).then((request) => request(this.axios, this.basePath));
+        return AdminAbacApiFp(this.configuration).abacPoliciesList(requestParameters.orgId, requestParameters.action, requestParameters.page, requestParameters.limit, requestParameters.resourceType, requestParameters.isActive, requestParameters.search, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1599,3 +1716,12 @@ export class AdminAbacApi extends BaseAPI implements AdminAbacApiInterface {
     }
 }
 
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AbacAttributesListType {
+    USER = 'user',
+    RESOURCE = 'resource',
+    ENVIRONMENT = 'environment'
+}

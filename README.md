@@ -4,7 +4,7 @@ This tree holds the **generated** LumoAuth API clients: nine languages,
 produced from the server's OpenAPI 3 spec by the codegen pipeline that lives
 in the server repository (`server/sdk-codegen/`). The spec
 they were generated from is committed here as [`openapi.json`](./openapi.json)
-(204 paths / ~300 operations, including the AAuth agent, MCP authorization,
+(about 400 operations, including the AAuth agent, MCP authorization,
 JIT permission, and AuthZEN `/api/v1/authz` surfaces).
 
 **Do not edit anything under a language directory by hand** — the pipeline
@@ -18,40 +18,38 @@ LumoAuth ships two kinds of client, on purpose:
 | | Hand-maintained SDKs | Generated clients (this repo) |
 |---|---|---|
 | **What** | Ergonomic, framework-native SDKs written by humans | Raw HTTP clients + typed models, machine-generated from the spec |
-| **Where** | [`sdk-js/`](../sdk-js/) → the 8-package npm workspace: `@lumoauth/shared`, `@lumoauth/client`, `@lumoauth/backend`, `@lumoauth/express`, `@lumoauth/agent`, `@lumoauth/react`, `@lumoauth/nextjs`, `create-lumo-agent` · [`sdk-python/`](../sdk-python/) → `lumoauth` (PyPI, extras `[aauth]`/`[fastapi]`) · [`sdk-go/`](../sdk-go/) → `github.com/lumoauth/lumo-auth-go` | `api-clients/<language>/` — `@lumoauth/api-client`, `lumoauth-api-client`, `io.lumoauth:lumoauth-api-client`, … |
+| **Where** | [`sdk-js/`](../sdk-js/) → the 8-package npm workspace: `@lumoauth/shared`, `@lumoauth/client`, `@lumoauth/backend`, `@lumoauth/express`, `@lumoauth/agent`, `@lumoauth/react`, `@lumoauth/nextjs`, `create-lumo-agent` · [`sdk-python/`](../sdk-python/) → `lumoauth` (PyPI, extras `[aauth]`/`[fastapi]`) · [`sdk-go/`](../sdk-go/) → `github.com/lumoauth/lumo-auth-go` · [`sdk-java/`](../sdk-java/) → `io.lumoauth:lumo-auth-java`, `io.lumoauth:lumo-auth-spring-boot-starter` · [`sdk-csharp/`](../sdk-csharp/) → `LumoAuth`, `LumoAuth.AspNetCore` · [`sdk-php/`](../sdk-php/) → `lumoauth/lumoauth`, `lumoauth/symfony-bundle`, `lumoauth/laravel` | `api-clients/<language>/` — `@lumoauth/api-client`, `lumoauth-api-client`, `io.lumoauth:lumoauth-api-client`, … |
 | **Coverage** | The curated 20%: login flows, session/JWT verification, middleware, AAuth agent identity | The full 100% of the REST API, including every admin endpoint |
-| **Ergonomics** | High — Express middleware, FastAPI dependencies, sensible defaults | Low — one method per operation, you wire auth headers yourself |
-| **When to use** | Building an app in Node/Python/Go | Any other language; or full raw API coverage (admin automation, SCIM tooling, backoffice scripts) in any language |
+| **Ergonomics** | High — middleware for Express, FastAPI, Spring Boot, ASP.NET Core, Symfony and Laravel, sensible defaults | Low — one method per operation, you wire auth headers yourself |
+| **When to use** | Building an app in JavaScript, Python, Go, Java, C# or PHP | Any other language; or full raw API coverage (admin automation, SCIM tooling, backoffice scripts) in any language |
 
 **Rule of thumb:** if a hand-maintained SDK exists for your language, start
 there; drop to the generated client when you need an endpoint it doesn't
-wrap. You usually don't even need a separate install for that: the
-server-side SDKs expose the generated client as a built-in escape hatch —
+wrap. In JavaScript and Python you don't even need a separate install for
+that: the server-side SDKs expose the generated client as a built-in escape hatch —
 `lumo.api.*` on `@lumoauth/backend` (which depends on `@lumoauth/api-client`)
 and `client.api` on the Python `lumoauth` package (lazy-imports
 `lumoauth-api-client`). Browser packages never ship the generated client.
-In Java/C#/Ruby/Rust/Swift/PHP the generated client *is* the SDK today —
-each is labeled "generated client — ergonomic wrapper next" in its README,
-and that's the roadmap: ergonomic wrappers will be layered **on top of**
-(importing, not replacing) these packages.
+Ruby, Rust and Swift have no hand-maintained SDK: the generated client is
+all there is for them.
 
 ## The packages
 
 | Language | Directory | Package | Version | Registry |
 |---|---|---|---|---|
-| TypeScript | `typescript/` | `@lumoauth/api-client` | 0.1.0 | npmjs.com |
-| Python | `python/` | `lumoauth-api-client` | 0.1.0 | pypi.org |
-| Go | `go/` | `github.com/lumoauth/api-clients/go` | 0.1.0 | module proxy (git tag) |
-| Java | `java/` | `io.lumoauth:lumoauth-api-client` | 0.1.0 | Maven Central |
-| C# | `csharp/` | `LumoAuth.ApiClient` | 0.1.0 | nuget.org |
-| Ruby | `ruby/` | `lumoauth_api_client` | 0.1.0 | rubygems.org |
-| Rust | `rust/` | `lumoauth-api-client` | 0.1.0 | crates.io |
-| Swift | `swift/` | `LumoAuthAPIClient` | 0.1.0 | SwiftPM (git tag) |
-| PHP | `php/` | `lumoauth/api-client` | 0.1.0 | packagist.org (via the `LumoAuth/api-client-php` split mirror) |
+| TypeScript | `typescript/` | `@lumoauth/api-client` | 1.6.0 | npmjs.com |
+| Python | `python/` | `lumoauth-api-client` | 1.6.0 | pypi.org |
+| Go | `go/` | `github.com/lumoauth/api-clients/go` | 1.6.0 | module proxy (git tag) |
+| Java | `java/` | `io.lumoauth:lumoauth-api-client` | 1.6.0 | Maven Central |
+| C# | `csharp/` | `LumoAuth.ApiClient` | 1.6.0 | nuget.org |
+| Ruby | `ruby/` | `lumoauth_api_client` | 1.6.0 | rubygems.org (not published yet) |
+| Rust | `rust/` | `lumoauth-api-client` | 1.6.0 | crates.io (not published yet) |
+| Swift | `swift/` | `LumoAuthAPIClient` | 1.6.0 | SwiftPM (git tag) (not published yet) |
+| PHP | `php/` | `lumoauth/api-client` | 1.6.0 | packagist.org (via the `LumoAuth/api-client-php` split mirror) |
 
 All versions move in lockstep and are set in
 `server/sdk-codegen/VERSION` (one file for all nine; the generator configs
-carry no version). The SDK version is independent of the server version.
+carry no version). That file is right when this table is not. The SDK version is independent of the server version.
 
 ## Regenerating
 
@@ -96,11 +94,11 @@ the table below is only the credential inventory.**
 | Maven Central | `OSSRH_USERNAME`, `OSSRH_PASSWORD`, `MAVEN_GPG_PRIVATE_KEY`, `MAVEN_GPG_PASSPHRASE` | Verify the `io.lumoauth` namespace with Sonatype Central (DNS TXT record on lumoauth.io or GitHub-org proof); generate a GPG signing key |
 | NuGet | `NUGET_API_KEY` | nuget.org account; reserve the `LumoAuth.*` prefix; push-scoped key |
 | crates.io | `CARGO_REGISTRY_TOKEN` | crates.io account; publish token |
-| Go | — | None. Tag `go/v0.1.0` on this repo; the module proxy picks it up |
-| Swift | — | None. Tag `0.1.0`; consumers point SwiftPM at this repo URL |
+| Go | — | None. Tag `go/v<version>` on this repo; the module proxy picks it up |
+| Swift | — | None. Tag `<version>`; consumers point SwiftPM at this repo URL |
 | Packagist (PHP) | `API_CLIENT_PHP_MIRROR_TOKEN` | Composer needs `composer.json` at the **root** of a git repo, so `php/` is pushed with `git subtree split` to the read-only mirror `LumoAuth/api-client-php` and tagged there; packagist.org points at the mirror and auto-updates from its GitHub hook. No registry token. See `playbooks/sdk-publish-packagist.md` |
 
-Release flow: merge the regeneration PR → tag `v0.1.0` (plus `go/v0.1.0`)
+Release flow: merge the regeneration PR → tag `v<version>` (plus `go/v<version>`)
 → the release workflow publishes each package with the secrets above and
 pushes the `php/` subtree to the Packagist mirror.
 Nothing else is hand-cranked.

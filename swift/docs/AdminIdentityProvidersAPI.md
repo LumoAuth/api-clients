@@ -365,7 +365,7 @@ Name | Type | Description  | Notes
 
 # **adminSocialProvidersList**
 ```swift
-    open class func adminSocialProvidersList(orgId: String, completion: @escaping (_ data: AdminSocialProvidersListResponse?, _ error: Error?) -> Void)
+    open class func adminSocialProvidersList(orgId: String, page: Int? = nil, limit: Int? = nil, enabled: Bool? = nil, provider: String? = nil, sortBy: SortBy_adminSocialProvidersList? = nil, sortDir: SortDir_adminSocialProvidersList? = nil, completion: @escaping (_ data: AdminSocialProvidersListResponse?, _ error: Error?) -> Void)
 ```
 
 List social login providers
@@ -376,9 +376,15 @@ List social login providers
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Providers per page (1 to 100). (optional) (default to 25)
+let enabled = true // Bool | Only enabled (`true`) or disabled (`false`) providers. (optional)
+let provider = "provider_example" // String | Only the provider with this key, for example `google`. (optional)
+let sortBy = "sortBy_example" // String | Sort field. (optional)
+let sortDir = "sortDir_example" // String | Sort direction. Used only together with sortBy. (optional) (default to .asc)
 
 // List social login providers
-AdminIdentityProvidersAPI.adminSocialProvidersList(orgId: orgId) { (response, error) in
+AdminIdentityProvidersAPI.adminSocialProvidersList(orgId: orgId, page: page, limit: limit, enabled: enabled, provider: provider, sortBy: sortBy, sortDir: sortDir) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -395,6 +401,12 @@ AdminIdentityProvidersAPI.adminSocialProvidersList(orgId: orgId) { (response, er
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Providers per page (1 to 100). | [optional] [default to 25]
+ **enabled** | **Bool** | Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. | [optional] 
+ **provider** | **String** | Only the provider with this key, for example &#x60;google&#x60;. | [optional] 
+ **sortBy** | **String** | Sort field. | [optional] 
+ **sortDir** | **String** | Sort direction. Used only together with sortBy. | [optional] [default to .asc]
 
 ### Return type
 

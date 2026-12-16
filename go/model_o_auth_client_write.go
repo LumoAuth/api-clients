@@ -24,12 +24,12 @@ type OAuthClientWrite struct {
 	// https, an http loopback address, or a custom native scheme.
 	RedirectUris []string `json:"redirectUris,omitempty"`
 	Scopes []string `json:"scopes,omitempty"`
-	// At least one grant type.
+	// At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled.
 	GrantTypes []string `json:"grantTypes,omitempty"`
 	// false makes a public client (no secret, PKCE).
 	IsConfidential *bool `json:"isConfidential,omitempty"`
 	RequiresPkce *bool `json:"requiresPkce,omitempty"`
-	// Needs a confidential client and the ciba plan feature.
+	// Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it.
 	CibaEnabled *bool `json:"cibaEnabled,omitempty"`
 	// Browser CORS origins: http or https, a host, no path, query or fragment. Stored as scheme://host[:port].
 	AllowedOrigins []string `json:"allowedOrigins,omitempty"`
@@ -60,6 +60,8 @@ type OAuthClientWrite struct {
 	AttesterJwksUri NullableString `json:"attesterJwksUri,omitempty"`
 	// Allow token exchange (RFC 8693) for this client.
 	TokenExchangeEnabled *bool `json:"tokenExchangeEnabled,omitempty"`
+	// Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] = any.
+	AudienceUris []string `json:"audienceUris,omitempty"`
 	// The organization's authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] = none.
 	AuthorizationDetailsTypes []string `json:"authorizationDetailsTypes,omitempty"`
 }
@@ -838,6 +840,39 @@ func (o *OAuthClientWrite) SetTokenExchangeEnabled(v bool) {
 	o.TokenExchangeEnabled = &v
 }
 
+// GetAudienceUris returns the AudienceUris field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OAuthClientWrite) GetAudienceUris() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.AudienceUris
+}
+
+// GetAudienceUrisOk returns a tuple with the AudienceUris field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OAuthClientWrite) GetAudienceUrisOk() ([]string, bool) {
+	if o == nil || IsNil(o.AudienceUris) {
+		return nil, false
+	}
+	return o.AudienceUris, true
+}
+
+// HasAudienceUris returns a boolean if a field has been set.
+func (o *OAuthClientWrite) HasAudienceUris() bool {
+	if o != nil && !IsNil(o.AudienceUris) {
+		return true
+	}
+
+	return false
+}
+
+// SetAudienceUris gets a reference to the given []string and assigns it to the AudienceUris field.
+func (o *OAuthClientWrite) SetAudienceUris(v []string) {
+	o.AudienceUris = v
+}
+
 // GetAuthorizationDetailsTypes returns the AuthorizationDetailsTypes field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *OAuthClientWrite) GetAuthorizationDetailsTypes() []string {
 	if o == nil {
@@ -946,6 +981,9 @@ func (o OAuthClientWrite) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TokenExchangeEnabled) {
 		toSerialize["tokenExchangeEnabled"] = o.TokenExchangeEnabled
+	}
+	if o.AudienceUris != nil {
+		toSerialize["audienceUris"] = o.AudienceUris
 	}
 	if o.AuthorizationDetailsTypes != nil {
 		toSerialize["authorizationDetailsTypes"] = o.AuthorizationDetailsTypes

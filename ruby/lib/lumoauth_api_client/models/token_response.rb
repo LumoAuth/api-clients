@@ -17,7 +17,7 @@ module LumoAuthApiClient
   class TokenResponse
     attr_accessor :access_token
 
-    # DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1).
+    # DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1).
     attr_accessor :token_type
 
     attr_accessor :expires_in
@@ -207,7 +207,7 @@ module LumoAuthApiClient
       token_type_validator = EnumAttributeValidator.new('String', ["Bearer", "DPoP", "N_A"])
       return false unless token_type_validator.valid?(@token_type)
       return false if @expires_in.nil?
-      issued_token_type_validator = EnumAttributeValidator.new('String', ["urn:ietf:params:oauth:token-type:access_token", "urn:ietf:params:oauth:token-type:id-jag", "urn:ietf:params:oauth:token-type:txn_token"])
+      issued_token_type_validator = EnumAttributeValidator.new('String', ["urn:ietf:params:oauth:token-type:access_token", "urn:ietf:params:oauth:token-type:id-jag", "urn:ietf:params:oauth:token-type:txn_token", "urn:ietf:params:oauth:token-type:wag"])
       return false unless issued_token_type_validator.valid?(@issued_token_type)
       true
     end
@@ -222,13 +222,10 @@ module LumoAuthApiClient
       @access_token = access_token
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] token_type Object to be assigned
     def token_type=(token_type)
-      validator = EnumAttributeValidator.new('String', ["Bearer", "DPoP", "N_A"])
-      unless validator.valid?(token_type)
-        fail ArgumentError, "invalid value for \"token_type\", must be one of #{validator.allowable_values}."
-      end
       @token_type = token_type
     end
 
@@ -242,13 +239,10 @@ module LumoAuthApiClient
       @expires_in = expires_in
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] issued_token_type Object to be assigned
     def issued_token_type=(issued_token_type)
-      validator = EnumAttributeValidator.new('String', ["urn:ietf:params:oauth:token-type:access_token", "urn:ietf:params:oauth:token-type:id-jag", "urn:ietf:params:oauth:token-type:txn_token"])
-      unless validator.valid?(issued_token_type)
-        fail ArgumentError, "invalid value for \"issued_token_type\", must be one of #{validator.allowable_values}."
-      end
       @issued_token_type = issued_token_type
     end
 

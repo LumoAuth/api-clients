@@ -12,11 +12,12 @@ import AnyCodable
 
 public struct OrganizationInvitation: Codable, JSONEncodable, Hashable {
 
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case pending = "pending"
         case accepted = "accepted"
         case revoked = "revoked"
         case expired = "expired"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var id: Int?
     public var email: String?

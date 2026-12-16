@@ -538,7 +538,7 @@ catch (ApiException e)
 
 <a id="admingroupsgetmembers"></a>
 # **AdminGroupsGetMembers**
-> AdminGroupsGetMembersResponse AdminGroupsGetMembers (string orgId, string groupId)
+> AdminGroupsGetMembersResponse AdminGroupsGetMembers (string orgId, string groupId, int? page = null, int? limit = null)
 
 Get group members
 
@@ -572,11 +572,13 @@ namespace Example
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var groupId = "groupId_example";  // string | 
+            var page = 1;  // int? | Page number. (optional)  (default to 1)
+            var limit = 25;  // int? | Members per page (1 to 100). (optional)  (default to 25)
 
             try
             {
                 // Get group members
-                AdminGroupsGetMembersResponse result = apiInstance.AdminGroupsGetMembers(orgId, groupId);
+                AdminGroupsGetMembersResponse result = apiInstance.AdminGroupsGetMembers(orgId, groupId, page, limit);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -597,7 +599,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Get group members
-    ApiResponse<AdminGroupsGetMembersResponse> response = apiInstance.AdminGroupsGetMembersWithHttpInfo(orgId, groupId);
+    ApiResponse<AdminGroupsGetMembersResponse> response = apiInstance.AdminGroupsGetMembersWithHttpInfo(orgId, groupId, page, limit);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -616,6 +618,8 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
 | **groupId** | **string** |  |  |
+| **page** | **int?** | Page number. | [optional] [default to 1] |
+| **limit** | **int?** | Members per page (1 to 100). | [optional] [default to 25] |
 
 ### Return type
 
@@ -742,7 +746,7 @@ catch (ApiException e)
 
 <a id="admingroupslist"></a>
 # **AdminGroupsList**
-> AdminGroupsListResponse AdminGroupsList (string orgId)
+> AdminGroupsListResponse AdminGroupsList (string orgId, int? page = null, int? limit = null, string? search = null, string? sortBy = null, string? sortDir = null)
 
 List all groups in the organization
 
@@ -775,11 +779,16 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
+            var page = 1;  // int? | Page number. (optional)  (default to 1)
+            var limit = 25;  // int? | Groups per page (1 to 100). (optional)  (default to 25)
+            var search = "search_example";  // string? | Groups whose name or slug contains this text (case-sensitive). (optional) 
+            var sortBy = "name";  // string? | Sort field. (optional)  (default to name)
+            var sortDir = "ASC";  // string? | Sort direction. (optional)  (default to ASC)
 
             try
             {
                 // List all groups in the organization
-                AdminGroupsListResponse result = apiInstance.AdminGroupsList(orgId);
+                AdminGroupsListResponse result = apiInstance.AdminGroupsList(orgId, page, limit, search, sortBy, sortDir);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -800,7 +809,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List all groups in the organization
-    ApiResponse<AdminGroupsListResponse> response = apiInstance.AdminGroupsListWithHttpInfo(orgId);
+    ApiResponse<AdminGroupsListResponse> response = apiInstance.AdminGroupsListWithHttpInfo(orgId, page, limit, search, sortBy, sortDir);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -818,6 +827,11 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
+| **page** | **int?** | Page number. | [optional] [default to 1] |
+| **limit** | **int?** | Groups per page (1 to 100). | [optional] [default to 25] |
+| **search** | **string?** | Groups whose name or slug contains this text (case-sensitive). | [optional]  |
+| **sortBy** | **string?** | Sort field. | [optional] [default to name] |
+| **sortDir** | **string?** | Sort direction. | [optional] [default to ASC] |
 
 ### Return type
 

@@ -19,6 +19,7 @@ use super::{Error, configuration, ContentType};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum AdminWebhooksCreateError {
+    Status409(),
     UnknownValue(serde_json::Value),
 }
 
@@ -90,6 +91,7 @@ pub enum AdminWebhooksRotateSecretError {
 #[serde(untagged)]
 pub enum AdminWebhooksTestError {
     Status404(),
+    Status429(),
     Status502(),
     UnknownValue(serde_json::Value),
 }
@@ -98,6 +100,7 @@ pub enum AdminWebhooksTestError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum AdminWebhooksTunnelStartError {
+    Status409(),
     UnknownValue(serde_json::Value),
 }
 
@@ -116,6 +119,7 @@ pub enum AdminWebhooksTunnelStopError {
 pub enum AdminWebhooksTunnelStreamError {
     Status400(),
     Status404(),
+    Status429(),
     UnknownValue(serde_json::Value),
 }
 
@@ -152,7 +156,7 @@ pub enum PutAdminWebhooksUpdateError {
 }
 
 
-/// Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400.
+/// Accepts `url`, `events`, `isActive` (also as `active` or `enabled`), `type` and `configuration`. The signing secret is generated server-side and returned once in this response only: a `secret` in the request, an unknown field and an event name that is not in the catalogue are refused with 400. An organization can have 50 webhooks; a further one is refused with 409 `webhook_limit_reached`.
 pub async fn admin_webhooks_create(configuration: &configuration::Configuration, org_id: &str, admin_webhooks_create_request: models::AdminWebhooksCreateRequest) -> Result<models::AdminWebhooksCreateResponse, Error<AdminWebhooksCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
@@ -251,14 +255,22 @@ pub async fn admin_webhooks_delete(configuration: &configuration::Configuration,
 }
 
 /// Most recent delivery attempts for the webhook (single page, newest first). Optional `status` filter (pending|success|failed|dead_lettered) and `limit` (1-200, default 50).
-pub async fn admin_webhooks_deliveries_list(configuration: &configuration::Configuration, org_id: &str, webhook_id: &str) -> Result<models::AdminWebhooksDeliveriesListResponse, Error<AdminWebhooksDeliveriesListError>> {
+pub async fn admin_webhooks_deliveries_list(configuration: &configuration::Configuration, org_id: &str, webhook_id: &str, limit: Option<i32>, status: Option<&str>) -> Result<models::AdminWebhooksDeliveriesListResponse, Error<AdminWebhooksDeliveriesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
     let p_webhook_id = webhook_id;
+    let p_limit = limit;
+    let p_status = status;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id));
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_status {
+        req_builder = req_builder.query(&[("status", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -495,13 +507,37 @@ pub async fn admin_webhooks_get(configuration: &configuration::Configuration, or
 }
 
 /// Paginated list of the organization's webhooks (summary shape, without `configuration`). Filter with `isActive`, `event`; sort with `sortBy` (createdAt|isActive) and `sortDir`.
-pub async fn admin_webhooks_list(configuration: &configuration::Configuration, org_id: &str) -> Result<models::AdminWebhooksListResponse, Error<AdminWebhooksListError>> {
+pub async fn admin_webhooks_list(configuration: &configuration::Configuration, org_id: &str, page: Option<i32>, limit: Option<i32>, is_active: Option<bool>, event: Option<&str>, sort_by: Option<&str>, sort_dir: Option<&str>) -> Result<models::AdminWebhooksListResponse, Error<AdminWebhooksListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
+    let p_page = page;
+    let p_limit = limit;
+    let p_is_active = is_active;
+    let p_event = event;
+    let p_sort_by = sort_by;
+    let p_sort_dir = sort_dir;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_is_active {
+        req_builder = req_builder.query(&[("isActive", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_event {
+        req_builder = req_builder.query(&[("event", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_sort_by {
+        req_builder = req_builder.query(&[("sortBy", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_sort_dir {
+        req_builder = req_builder.query(&[("sortDir", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -640,7 +676,7 @@ pub async fn admin_webhooks_test(configuration: &configuration::Configuration, o
     }
 }
 
-/// Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out.
+/// Creates a transient `tunnel://` webhook subscribed to every event (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`. Deliveries are not sent: each one keeps the signed request that a real delivery sends, and the stream endpoint hands it out. An organization can have 5 tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed closed for 6 hours is removed.
 pub async fn admin_webhooks_tunnel_start(configuration: &configuration::Configuration, org_id: &str) -> Result<models::AdminWebhooksTunnelStartResponse, Error<AdminWebhooksTunnelStartError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
@@ -737,7 +773,7 @@ pub async fn admin_webhooks_tunnel_stop(configuration: &configuration::Configura
     }
 }
 
-/// Long-lived Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes; clients should reconnect.
+/// Server-Sent Events stream of deliveries recorded for a tunnel webhook. The stream polls every 2 seconds and closes after about 25 seconds: connect again, and the next stream continues with the first delivery that the last one did not send. A credential can hold 2 open streams and an organization 4; a connect beyond that, or beyond the limit of the whole service, answers 429 with `Retry-After` before any stream output.
 pub async fn admin_webhooks_tunnel_stream(configuration: &configuration::Configuration, org_id: &str, webhook_id: &str) -> Result<String, Error<AdminWebhooksTunnelStreamError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**stream_id** | **string** |  | [optional] [default to undefined]
+**stream_id** | **string** |  | [default to undefined]
 **iss** | **string** |  | [optional] [default to undefined]
 **aud** | **string** |  | [optional] [default to undefined]
 **delivery** | [**SsfStreamDelivery**](SsfStreamDelivery.md) |  | [optional] [default to undefined]

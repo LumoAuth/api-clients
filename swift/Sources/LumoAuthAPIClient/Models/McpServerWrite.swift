@@ -13,19 +13,22 @@ import AnyCodable
 /** Fields of POST /admin/mcp/servers (name and resource_uri are required there) and PATCH|PUT /admin/mcp/servers/{serverId} (only the fields that are sent change; resource_uri cannot change). The same rules as the portal. */
 public struct McpServerWrite: Codable, JSONEncodable, Hashable {
 
-    public enum Transport: String, Codable, CaseIterable {
+    public enum Transport: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case httpStreamable = "http_streamable"
         case httpSse = "http_sse"
         case stdio = "stdio"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum AuthMode: String, Codable, CaseIterable {
+    public enum AuthMode: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case oauth = "oauth"
         case _none = "none"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case active = "active"
         case inactive = "inactive"
         case suspended = "suspended"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let tokenLifetimeRule = NumericRule<Int>(minimum: 60, exclusiveMinimum: false, maximum: 86400, exclusiveMaximum: false, multipleOf: nil)
     public var name: String?

@@ -25,8 +25,9 @@ Name | Type | Description | Notes
 **cimdEnabled** | **bool** | Accept Client ID Metadata Documents (an https URL as client_id). On by default on every plan; set false to opt the organization out. | [optional] [default to true]
 **cimdAllowedDomains** | **string[]** |  | [optional]
 **cimdLocalhostRedirectPolicy** | **string** |  | [optional]
-**xaaIdpEnabled** | **bool** |  | [optional]
-**xaaResourceEnabled** | **bool** |  | [optional]
+**xaaIdpEnabled** | **bool** | Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains). | [optional]
+**xaaResourceEnabled** | **bool** | Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains). | [optional]
+**xaaResourceRequireScope** | **bool** | Refuse an identity assertion that has no scope claim. | [optional]
 **progressiveProfiling** | [**\LumoAuth\ApiClient\Model\AuthenticationSettingsProgressiveProfiling**](AuthenticationSettingsProgressiveProfiling.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

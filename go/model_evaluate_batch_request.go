@@ -254,7 +254,6 @@ func (o *EvaluateBatchRequest) UnmarshalJSON(data []byte) (err error) {
 	varEvaluateBatchRequest := _EvaluateBatchRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varEvaluateBatchRequest)
 
 	if err != nil {

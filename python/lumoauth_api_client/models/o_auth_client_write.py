@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,10 +31,10 @@ class OAuthClientWrite(BaseModel):
     name: Optional[StrictStr] = None
     redirect_uris: Optional[List[StrictStr]] = Field(default=None, description="https, an http loopback address, or a custom native scheme.", alias="redirectUris")
     scopes: Optional[List[StrictStr]] = None
-    grant_types: Optional[List[StrictStr]] = Field(default=None, description="At least one grant type.", alias="grantTypes")
+    grant_types: Optional[List[StrictStr]] = Field(default=None, description="At least one grant type. urn:openid:params:grant-type:ciba goes together with cibaEnabled.", alias="grantTypes")
     is_confidential: Optional[StrictBool] = Field(default=None, description="false makes a public client (no secret, PKCE).", alias="isConfidential")
     requires_pkce: Optional[StrictBool] = Field(default=None, alias="requiresPkce")
-    ciba_enabled: Optional[StrictBool] = Field(default=None, description="Needs a confidential client and the ciba plan feature.", alias="cibaEnabled")
+    ciba_enabled: Optional[StrictBool] = Field(default=None, description="Needs a confidential client and the ciba plan feature. When it is not sent, the CIBA grant type in grantTypes turns it on, and a list without it turns it off for a client that had it.", alias="cibaEnabled")
     allowed_origins: Optional[List[StrictStr]] = Field(default=None, description="Browser CORS origins: http or https, a host, no path, query or fragment. Stored as scheme://host[:port].", alias="allowedOrigins")
     post_logout_redirect_uris: Optional[List[StrictStr]] = Field(default=None, description="Addresses that the end-session endpoint may return to (post_logout_redirect_uri). Same schemes as redirectUris.", alias="postLogoutRedirectUris")
     frontchannel_logout_uri: Optional[StrictStr] = Field(default=None, description="OIDC Front-Channel Logout 1.0: scheme, host and port of a redirect URI, no fragment.", alias="frontchannelLogoutUri")
@@ -49,38 +50,15 @@ class OAuthClientWrite(BaseModel):
     attester_issuer: Optional[StrictStr] = Field(default=None, alias="attesterIssuer")
     attester_jwks_uri: Optional[StrictStr] = Field(default=None, description="https address of the attester's public keys.", alias="attesterJwksUri")
     token_exchange_enabled: Optional[StrictBool] = Field(default=None, description="Allow token exchange (RFC 8693) for this client.", alias="tokenExchangeEnabled")
+    audience_uris: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=2048)]], Field(max_length=20)]] = Field(default=None, description="Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] = any.", alias="audienceUris")
     authorization_details_types: Optional[List[StrictStr]] = Field(default=None, description="The organization's authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] = none.", alias="authorizationDetailsTypes")
-    __properties: ClassVar[List[str]] = ["name", "redirectUris", "scopes", "grantTypes", "isConfidential", "requiresPkce", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "authorizationDetailsTypes"]
+    __properties: ClassVar[List[str]] = ["name", "redirectUris", "scopes", "grantTypes", "isConfidential", "requiresPkce", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "audienceUris", "authorizationDetailsTypes"]
 
-    @field_validator('access_token_format')
-    def access_token_format_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
+    # `access_token_format` is one of: 'opaque', 'jwt'. Another value is kept as it is: a newer server can send it.
 
-        if value not in set(['opaque', 'jwt']):
-            raise ValueError("must be one of enum values ('opaque', 'jwt')")
-        return value
+    # `token_endpoint_auth_method` is one of: 'client_secret_basic', 'client_secret_post', 'private_key_jwt', 'none'. Another value is kept as it is: a newer server can send it.
 
-    @field_validator('token_endpoint_auth_method')
-    def token_endpoint_auth_method_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['client_secret_basic', 'client_secret_post', 'private_key_jwt', 'none']):
-            raise ValueError("must be one of enum values ('client_secret_basic', 'client_secret_post', 'private_key_jwt', 'none')")
-        return value
-
-    @field_validator('fapi_mode')
-    def fapi_mode_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['disabled', 'fapi2_baseline', 'fapi2_advanced']):
-            raise ValueError("must be one of enum values ('disabled', 'fapi2_baseline', 'fapi2_advanced')")
-        return value
+    # `fapi_mode` is one of: 'disabled', 'fapi2_baseline', 'fapi2_advanced'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -161,6 +139,11 @@ class OAuthClientWrite(BaseModel):
         if self.attester_jwks_uri is None and "attester_jwks_uri" in self.model_fields_set:
             _dict['attesterJwksUri'] = None
 
+        # set to None if audience_uris (nullable) is None
+        # and model_fields_set contains the field
+        if self.audience_uris is None and "audience_uris" in self.model_fields_set:
+            _dict['audienceUris'] = None
+
         # set to None if authorization_details_types (nullable) is None
         # and model_fields_set contains the field
         if self.authorization_details_types is None and "authorization_details_types" in self.model_fields_set:
@@ -200,6 +183,7 @@ class OAuthClientWrite(BaseModel):
             "attesterIssuer": obj.get("attesterIssuer"),
             "attesterJwksUri": obj.get("attesterJwksUri"),
             "tokenExchangeEnabled": obj.get("tokenExchangeEnabled"),
+            "audienceUris": obj.get("audienceUris"),
             "authorizationDetailsTypes": obj.get("authorizationDetailsTypes")
         })
         return _obj

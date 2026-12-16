@@ -17,16 +17,16 @@ pub struct EmailEnrollmentStarted {
     pub id: Option<String>,
     #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
     pub state: Option<State>,
-    #[serde(rename = "masked_email", skip_serializing_if = "Option::is_none")]
-    pub masked_email: Option<String>,
+    #[serde(rename = "masked_email")]
+    pub masked_email: String,
 }
 
 impl EmailEnrollmentStarted {
-    pub fn new() -> EmailEnrollmentStarted {
+    pub fn new(masked_email: String) -> EmailEnrollmentStarted {
         EmailEnrollmentStarted {
             id: None,
             state: None,
-            masked_email: None,
+            masked_email,
         }
     }
 }
@@ -35,6 +35,9 @@ impl EmailEnrollmentStarted {
 pub enum State {
     #[serde(rename = "pending")]
     Pending,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for State {

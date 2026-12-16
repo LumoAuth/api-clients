@@ -13,6 +13,8 @@ package lumoauthclient
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the PasskeyEnrollmentStarted type satisfies the MappedNullable interface at compile time
@@ -23,15 +25,18 @@ type PasskeyEnrollmentStarted struct {
 	Id *string `json:"id,omitempty"`
 	State *string `json:"state,omitempty"`
 	// WebAuthn PublicKeyCredentialCreationOptions
-	PublicKey map[string]interface{} `json:"public_key,omitempty"`
+	PublicKey map[string]interface{} `json:"public_key"`
 }
+
+type _PasskeyEnrollmentStarted PasskeyEnrollmentStarted
 
 // NewPasskeyEnrollmentStarted instantiates a new PasskeyEnrollmentStarted object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPasskeyEnrollmentStarted() *PasskeyEnrollmentStarted {
+func NewPasskeyEnrollmentStarted(publicKey map[string]interface{}) *PasskeyEnrollmentStarted {
 	this := PasskeyEnrollmentStarted{}
+	this.PublicKey = publicKey
 	return &this
 }
 
@@ -107,34 +112,26 @@ func (o *PasskeyEnrollmentStarted) SetState(v string) {
 	o.State = &v
 }
 
-// GetPublicKey returns the PublicKey field value if set, zero value otherwise.
+// GetPublicKey returns the PublicKey field value
 func (o *PasskeyEnrollmentStarted) GetPublicKey() map[string]interface{} {
-	if o == nil || IsNil(o.PublicKey) {
+	if o == nil {
 		var ret map[string]interface{}
 		return ret
 	}
+
 	return o.PublicKey
 }
 
-// GetPublicKeyOk returns a tuple with the PublicKey field value if set, nil otherwise
+// GetPublicKeyOk returns a tuple with the PublicKey field value
 // and a boolean to check if the value has been set.
 func (o *PasskeyEnrollmentStarted) GetPublicKeyOk() (map[string]interface{}, bool) {
-	if o == nil || IsNil(o.PublicKey) {
+	if o == nil {
 		return map[string]interface{}{}, false
 	}
 	return o.PublicKey, true
 }
 
-// HasPublicKey returns a boolean if a field has been set.
-func (o *PasskeyEnrollmentStarted) HasPublicKey() bool {
-	if o != nil && !IsNil(o.PublicKey) {
-		return true
-	}
-
-	return false
-}
-
-// SetPublicKey gets a reference to the given map[string]interface{} and assigns it to the PublicKey field.
+// SetPublicKey sets field value
 func (o *PasskeyEnrollmentStarted) SetPublicKey(v map[string]interface{}) {
 	o.PublicKey = v
 }
@@ -155,10 +152,44 @@ func (o PasskeyEnrollmentStarted) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.State) {
 		toSerialize["state"] = o.State
 	}
-	if !IsNil(o.PublicKey) {
-		toSerialize["public_key"] = o.PublicKey
-	}
+	toSerialize["public_key"] = o.PublicKey
 	return toSerialize, nil
+}
+
+func (o *PasskeyEnrollmentStarted) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"public_key",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPasskeyEnrollmentStarted := _PasskeyEnrollmentStarted{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	err = decoder.Decode(&varPasskeyEnrollmentStarted)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PasskeyEnrollmentStarted(varPasskeyEnrollmentStarted)
+
+	return err
 }
 
 type NullablePasskeyEnrollmentStarted struct {

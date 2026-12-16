@@ -20,6 +20,7 @@
 |---- | -----|
 | STEP_UP | &quot;step_up&quot; |
 | LOGIN | &quot;login&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

@@ -86,6 +86,9 @@ pub struct OAuthClient {
     /// Detailed responses only. Whether the client may use token exchange (RFC 8693).
     #[serde(rename = "tokenExchangeEnabled", skip_serializing_if = "Option::is_none")]
     pub token_exchange_enabled: Option<bool>,
+    /// Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] = any.
+    #[serde(rename = "audienceUris", skip_serializing_if = "Option::is_none")]
+    pub audience_uris: Option<Vec<String>>,
     /// Detailed responses only. The organization's authorization details types that the client may request (RFC 9396 authorization_details_types).
     #[serde(rename = "authorizationDetailsTypes", skip_serializing_if = "Option::is_none")]
     pub authorization_details_types: Option<Vec<String>>,
@@ -121,6 +124,7 @@ impl OAuthClient {
             attester_issuer: None,
             attester_jwks_uri: None,
             token_exchange_enabled: None,
+            audience_uris: None,
             authorization_details_types: None,
         }
     }
@@ -132,6 +136,9 @@ pub enum AccessTokenFormat {
     Opaque,
     #[serde(rename = "jwt")]
     Jwt,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for AccessTokenFormat {
@@ -150,6 +157,9 @@ pub enum TokenEndpointAuthMethod {
     None,
     #[serde(rename = "attest_jwt_client_auth")]
     AttestJwtClientAuth,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for TokenEndpointAuthMethod {
@@ -166,6 +176,9 @@ pub enum FapiMode {
     Fapi2Baseline,
     #[serde(rename = "fapi2_advanced")]
     Fapi2Advanced,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
 }
 
 impl Default for FapiMode {

@@ -216,7 +216,7 @@ try {
 ## `adminSessionsList()`
 
 ```php
-adminSessionsList($orgId): \LumoAuth\ApiClient\Model\AdminSessionsListResponse
+adminSessionsList($orgId, $page, $limit, $userId): \LumoAuth\ApiClient\Model\AdminSessionsListResponse
 ```
 
 List active sessions
@@ -246,9 +246,12 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminSessionsApi(
     $config
 );
 $orgId = 'orgId_example'; // string
+$page = 1; // int | Page number.
+$limit = 25; // int | Sessions per page (1 to 100).
+$userId = 'userId_example'; // string | Only sessions of this user (ID or email address).
 
 try {
-    $result = $apiInstance->adminSessionsList($orgId);
+    $result = $apiInstance->adminSessionsList($orgId, $page, $limit, $userId);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminSessionsApi->adminSessionsList: ', $e->getMessage(), PHP_EOL;
@@ -260,6 +263,9 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| Sessions per page (1 to 100). | [optional] [default to 25] |
+| **userId** | **string**| Only sessions of this user (ID or email address). | [optional] |
 
 ### Return type
 
@@ -476,7 +482,7 @@ try {
 ## `adminTokensList()`
 
 ```php
-adminTokensList($orgId): \LumoAuth\ApiClient\Model\AdminTokensListResponse
+adminTokensList($orgId, $page, $limit, $revoked, $clientId, $userId): \LumoAuth\ApiClient\Model\AdminTokensListResponse
 ```
 
 List stored (opaque) access tokens
@@ -506,9 +512,14 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminSessionsApi(
     $config
 );
 $orgId = 'orgId_example'; // string
+$page = 1; // int | Page number.
+$limit = 25; // int | Tokens per page (1 to 100).
+$revoked = True; // bool | Only revoked (`true`) or not revoked (`false`) tokens.
+$clientId = 'clientId_example'; // string | Only tokens issued to the client with this client ID.
+$userId = 'userId_example'; // string | Only tokens of the user with this ID.
 
 try {
-    $result = $apiInstance->adminTokensList($orgId);
+    $result = $apiInstance->adminTokensList($orgId, $page, $limit, $revoked, $clientId, $userId);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminSessionsApi->adminTokensList: ', $e->getMessage(), PHP_EOL;
@@ -520,6 +531,11 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| Tokens per page (1 to 100). | [optional] [default to 25] |
+| **revoked** | **bool**| Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. | [optional] |
+| **clientId** | **string**| Only tokens issued to the client with this client ID. | [optional] |
+| **userId** | **string**| Only tokens of the user with this ID. | [optional] |
 
 ### Return type
 

@@ -1042,15 +1042,18 @@ class AdminSessionsApi
      * List active sessions
      *
      * @param  string $orgId orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Sessions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $userId Only sessions of this user (ID or email address). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminSessionsList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminSessionsListResponse
      */
-    public function adminSessionsList($orgId, string $contentType = self::contentTypes['adminSessionsList'][0])
+    public function adminSessionsList($orgId, $page = 1, $limit = 25, $userId = null, string $contentType = self::contentTypes['adminSessionsList'][0])
     {
-        list($response) = $this->adminSessionsListWithHttpInfo($orgId, $contentType);
+        list($response) = $this->adminSessionsListWithHttpInfo($orgId, $page, $limit, $userId, $contentType);
         return $response;
     }
 
@@ -1060,15 +1063,18 @@ class AdminSessionsApi
      * List active sessions
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Sessions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $userId Only sessions of this user (ID or email address). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminSessionsList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminSessionsListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminSessionsListWithHttpInfo($orgId, string $contentType = self::contentTypes['adminSessionsList'][0])
+    public function adminSessionsListWithHttpInfo($orgId, $page = 1, $limit = 25, $userId = null, string $contentType = self::contentTypes['adminSessionsList'][0])
     {
-        $request = $this->adminSessionsListRequest($orgId, $contentType);
+        $request = $this->adminSessionsListRequest($orgId, $page, $limit, $userId, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1145,14 +1151,17 @@ class AdminSessionsApi
      * List active sessions
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Sessions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $userId Only sessions of this user (ID or email address). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminSessionsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminSessionsListAsync($orgId, string $contentType = self::contentTypes['adminSessionsList'][0])
+    public function adminSessionsListAsync($orgId, $page = 1, $limit = 25, $userId = null, string $contentType = self::contentTypes['adminSessionsList'][0])
     {
-        return $this->adminSessionsListAsyncWithHttpInfo($orgId, $contentType)
+        return $this->adminSessionsListAsyncWithHttpInfo($orgId, $page, $limit, $userId, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1166,15 +1175,18 @@ class AdminSessionsApi
      * List active sessions
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Sessions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $userId Only sessions of this user (ID or email address). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminSessionsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminSessionsListAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['adminSessionsList'][0])
+    public function adminSessionsListAsyncWithHttpInfo($orgId, $page = 1, $limit = 25, $userId = null, string $contentType = self::contentTypes['adminSessionsList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminSessionsListResponse';
-        $request = $this->adminSessionsListRequest($orgId, $contentType);
+        $request = $this->adminSessionsListRequest($orgId, $page, $limit, $userId, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1216,12 +1228,15 @@ class AdminSessionsApi
      * Create request for operation 'adminSessionsList'
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Sessions per page (1 to 100). (optional, default to 25)
+     * @param  string|null $userId Only sessions of this user (ID or email address). (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminSessionsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminSessionsListRequest($orgId, string $contentType = self::contentTypes['adminSessionsList'][0])
+    public function adminSessionsListRequest($orgId, $page = 1, $limit = 25, $userId = null, string $contentType = self::contentTypes['adminSessionsList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -1231,6 +1246,18 @@ class AdminSessionsApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminSessionsApi.adminSessionsList, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminSessionsApi.adminSessionsList, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminSessionsApi.adminSessionsList, must be bigger than or equal to 1.');
+        }
+        
+
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/sessions';
         $formParams = [];
@@ -1239,6 +1266,33 @@ class AdminSessionsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $userId,
+            'userId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params
@@ -2192,15 +2246,20 @@ class AdminSessionsApi
      * List stored (opaque) access tokens
      *
      * @param  string $orgId orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Tokens per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $revoked Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)
+     * @param  string|null $clientId Only tokens issued to the client with this client ID. (optional)
+     * @param  string|null $userId Only tokens of the user with this ID. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTokensList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminTokensListResponse
      */
-    public function adminTokensList($orgId, string $contentType = self::contentTypes['adminTokensList'][0])
+    public function adminTokensList($orgId, $page = 1, $limit = 25, $revoked = null, $clientId = null, $userId = null, string $contentType = self::contentTypes['adminTokensList'][0])
     {
-        list($response) = $this->adminTokensListWithHttpInfo($orgId, $contentType);
+        list($response) = $this->adminTokensListWithHttpInfo($orgId, $page, $limit, $revoked, $clientId, $userId, $contentType);
         return $response;
     }
 
@@ -2210,15 +2269,20 @@ class AdminSessionsApi
      * List stored (opaque) access tokens
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Tokens per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $revoked Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)
+     * @param  string|null $clientId Only tokens issued to the client with this client ID. (optional)
+     * @param  string|null $userId Only tokens of the user with this ID. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTokensList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminTokensListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminTokensListWithHttpInfo($orgId, string $contentType = self::contentTypes['adminTokensList'][0])
+    public function adminTokensListWithHttpInfo($orgId, $page = 1, $limit = 25, $revoked = null, $clientId = null, $userId = null, string $contentType = self::contentTypes['adminTokensList'][0])
     {
-        $request = $this->adminTokensListRequest($orgId, $contentType);
+        $request = $this->adminTokensListRequest($orgId, $page, $limit, $revoked, $clientId, $userId, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2295,14 +2359,19 @@ class AdminSessionsApi
      * List stored (opaque) access tokens
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Tokens per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $revoked Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)
+     * @param  string|null $clientId Only tokens issued to the client with this client ID. (optional)
+     * @param  string|null $userId Only tokens of the user with this ID. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTokensList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminTokensListAsync($orgId, string $contentType = self::contentTypes['adminTokensList'][0])
+    public function adminTokensListAsync($orgId, $page = 1, $limit = 25, $revoked = null, $clientId = null, $userId = null, string $contentType = self::contentTypes['adminTokensList'][0])
     {
-        return $this->adminTokensListAsyncWithHttpInfo($orgId, $contentType)
+        return $this->adminTokensListAsyncWithHttpInfo($orgId, $page, $limit, $revoked, $clientId, $userId, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2316,15 +2385,20 @@ class AdminSessionsApi
      * List stored (opaque) access tokens
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Tokens per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $revoked Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)
+     * @param  string|null $clientId Only tokens issued to the client with this client ID. (optional)
+     * @param  string|null $userId Only tokens of the user with this ID. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTokensList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminTokensListAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['adminTokensList'][0])
+    public function adminTokensListAsyncWithHttpInfo($orgId, $page = 1, $limit = 25, $revoked = null, $clientId = null, $userId = null, string $contentType = self::contentTypes['adminTokensList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminTokensListResponse';
-        $request = $this->adminTokensListRequest($orgId, $contentType);
+        $request = $this->adminTokensListRequest($orgId, $page, $limit, $revoked, $clientId, $userId, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2366,12 +2440,17 @@ class AdminSessionsApi
      * Create request for operation 'adminTokensList'
      *
      * @param  string $orgId (required)
+     * @param  int|null $page Page number. (optional, default to 1)
+     * @param  int|null $limit Tokens per page (1 to 100). (optional, default to 25)
+     * @param  bool|null $revoked Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. (optional)
+     * @param  string|null $clientId Only tokens issued to the client with this client ID. (optional)
+     * @param  string|null $userId Only tokens of the user with this ID. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTokensList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminTokensListRequest($orgId, string $contentType = self::contentTypes['adminTokensList'][0])
+    public function adminTokensListRequest($orgId, $page = 1, $limit = 25, $revoked = null, $clientId = null, $userId = null, string $contentType = self::contentTypes['adminTokensList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -2381,6 +2460,20 @@ class AdminSessionsApi
             );
         }
 
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminSessionsApi.adminTokensList, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminSessionsApi.adminTokensList, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminSessionsApi.adminTokensList, must be bigger than or equal to 1.');
+        }
+        
+
+
+
 
         $resourcePath = '/orgs/{orgId}/api/v1/admin/tokens';
         $formParams = [];
@@ -2389,6 +2482,51 @@ class AdminSessionsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $revoked,
+            'revoked', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $clientId,
+            'clientId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $userId,
+            'userId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params

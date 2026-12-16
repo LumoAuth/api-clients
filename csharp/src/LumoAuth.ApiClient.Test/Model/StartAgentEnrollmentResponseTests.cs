@@ -101,6 +101,15 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'PreTicked'
+        /// </summary>
+        [Fact]
+        public void PreTickedTest()
+        {
+            // TODO unit test for the property 'PreTicked'
+        }
+
+        /// <summary>
         /// Test the property 'ExpiresIn'
         /// </summary>
         [Fact]

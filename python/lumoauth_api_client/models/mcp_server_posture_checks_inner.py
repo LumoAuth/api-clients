@@ -34,15 +34,7 @@ class McpServerPostureChecksInner(BaseModel):
     fix: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["id", "label", "status", "detail", "fix"]
 
-    @field_validator('status')
-    def status_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['pass', 'warn', 'fail']):
-            raise ValueError("must be one of enum values ('pass', 'warn', 'fail')")
-        return value
+    # `status` is one of: 'pass', 'warn', 'fail'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

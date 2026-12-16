@@ -54,6 +54,7 @@ Login page / branding settings (entity defaults merged with the stored values).
 | AUTO | &quot;auto&quot; |
 | LIGHT | &quot;light&quot; |
 | DARK | &quot;dark&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -64,6 +65,7 @@ Login page / branding settings (entity defaults merged with the stored values).
 | CENTERED | &quot;centered&quot; |
 | SPLIT_LEFT | &quot;split-left&quot; |
 | SPLIT_RIGHT | &quot;split-right&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -75,6 +77,7 @@ Login page / branding settings (entity defaults merged with the stored values).
 | GRADIENT | &quot;gradient&quot; |
 | IMAGE | &quot;image&quot; |
 | PATTERN | &quot;pattern&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -87,6 +90,7 @@ Login page / branding settings (entity defaults merged with the stored values).
 | CROSSHATCH | &quot;crosshatch&quot; |
 | ISOMETRIC | &quot;isometric&quot; |
 | CONCENTRIC | &quot;concentric&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -97,6 +101,7 @@ Login page / branding settings (entity defaults merged with the stored values).
 | ROUNDED | &quot;rounded&quot; |
 | SQUARE | &quot;square&quot; |
 | PILL | &quot;pill&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -107,6 +112,7 @@ Login page / branding settings (entity defaults merged with the stored values).
 | FILLED | &quot;filled&quot; |
 | OUTLINE | &quot;outline&quot; |
 | PILL | &quot;pill&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -117,6 +123,7 @@ Login page / branding settings (entity defaults merged with the stored values).
 | CARD | &quot;card&quot; |
 | FLAT | &quot;flat&quot; |
 | GLASS | &quot;glass&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

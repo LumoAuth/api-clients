@@ -101,7 +101,11 @@ namespace LumoAuth.ApiClient.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
-            //var response = instance.AbacAttributesList(orgId);
+            //int? page = null;
+            //int? limit = null;
+            //string? type = null;
+            //string? search = null;
+            //var response = instance.AbacAttributesList(orgId, page, limit, type, search);
             //Assert.IsType<AbacAttributesListResponse>(response);
         }
 
@@ -153,7 +157,12 @@ namespace LumoAuth.ApiClient.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
             //string? action = null;
-            //var response = instance.AbacPoliciesList(orgId, action);
+            //int? page = null;
+            //int? limit = null;
+            //string? resourceType = null;
+            //bool? isActive = null;
+            //string? search = null;
+            //var response = instance.AbacPoliciesList(orgId, action, page, limit, resourceType, isActive, search);
             //Assert.IsType<AbacPoliciesListResponse>(response);
         }
 

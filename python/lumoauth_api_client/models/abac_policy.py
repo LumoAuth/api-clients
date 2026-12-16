@@ -45,15 +45,7 @@ class AbacPolicy(BaseModel):
     updated_at: Optional[datetime] = Field(default=None, alias="updatedAt")
     __properties: ClassVar[List[str]] = ["id", "name", "slug", "description", "resourceType", "action", "effect", "priority", "conditions", "isActive", "isSystem", "builtIn", "createdAt", "updatedAt"]
 
-    @field_validator('effect')
-    def effect_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['allow', 'deny']):
-            raise ValueError("must be one of enum values ('allow', 'deny')")
-        return value
+    # `effect` is one of: 'allow', 'deny'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

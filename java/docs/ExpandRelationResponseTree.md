@@ -23,6 +23,7 @@ Userset tree node. Leaves carry subjects; union/intersection nodes carry childre
 | UNION | &quot;union&quot; |
 | INTERSECTION | &quot;intersection&quot; |
 | LEAF | &quot;leaf&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

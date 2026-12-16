@@ -18,12 +18,16 @@ module LumoAuthApiClient
     # Each {\"resourceType\", \"action\", \"resourceId\"}.
     attr_accessor :checks
 
+    # Ask about this user instead of the caller, for every check. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+    attr_accessor :user_id
+
     attr_accessor :environment
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'checks' => :'checks',
+        :'user_id' => :'userId',
         :'environment' => :'environment'
       }
     end
@@ -42,6 +46,7 @@ module LumoAuthApiClient
     def self.openapi_types
       {
         :'checks' => :'Array<Hash<String, Object>>',
+        :'user_id' => :'String',
         :'environment' => :'Hash<String, Object>'
       }
     end
@@ -74,6 +79,10 @@ module LumoAuthApiClient
         end
       else
         self.checks = nil
+      end
+
+      if attributes.key?(:'user_id')
+        self.user_id = attributes[:'user_id']
       end
 
       if attributes.key?(:'environment')
@@ -119,6 +128,7 @@ module LumoAuthApiClient
       return true if self.equal?(o)
       self.class == o.class &&
           checks == o.checks &&
+          user_id == o.user_id &&
           environment == o.environment
     end
 
@@ -131,7 +141,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [checks, environment].hash
+      [checks, user_id, environment].hash
     end
 
     # Builds the object from hash

@@ -28,7 +28,7 @@ export interface SsfStream {
      * @type {string}
      * @memberof SsfStream
      */
-    'stream_id'?: string;
+    'stream_id': string;
     /**
      * 
      * @type {string}

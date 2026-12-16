@@ -327,7 +327,7 @@ catch (ApiException e)
 
 <a id="adminsessionslist"></a>
 # **AdminSessionsList**
-> AdminSessionsListResponse AdminSessionsList (string orgId)
+> AdminSessionsListResponse AdminSessionsList (string orgId, int? page = null, int? limit = null, string? userId = null)
 
 List active sessions
 
@@ -362,11 +362,14 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdminSessionsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
+            var page = 1;  // int? | Page number. (optional)  (default to 1)
+            var limit = 25;  // int? | Sessions per page (1 to 100). (optional)  (default to 25)
+            var userId = "userId_example";  // string? | Only sessions of this user (ID or email address). (optional) 
 
             try
             {
                 // List active sessions
-                AdminSessionsListResponse result = apiInstance.AdminSessionsList(orgId);
+                AdminSessionsListResponse result = apiInstance.AdminSessionsList(orgId, page, limit, userId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -387,7 +390,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List active sessions
-    ApiResponse<AdminSessionsListResponse> response = apiInstance.AdminSessionsListWithHttpInfo(orgId);
+    ApiResponse<AdminSessionsListResponse> response = apiInstance.AdminSessionsListWithHttpInfo(orgId, page, limit, userId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -405,6 +408,9 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
+| **page** | **int?** | Page number. | [optional] [default to 1] |
+| **limit** | **int?** | Sessions per page (1 to 100). | [optional] [default to 25] |
+| **userId** | **string?** | Only sessions of this user (ID or email address). | [optional]  |
 
 ### Return type
 
@@ -738,7 +744,7 @@ catch (ApiException e)
 
 <a id="admintokenslist"></a>
 # **AdminTokensList**
-> AdminTokensListResponse AdminTokensList (string orgId)
+> AdminTokensListResponse AdminTokensList (string orgId, int? page = null, int? limit = null, bool? revoked = null, string? clientId = null, string? userId = null)
 
 List stored (opaque) access tokens
 
@@ -773,11 +779,16 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdminSessionsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
+            var page = 1;  // int? | Page number. (optional)  (default to 1)
+            var limit = 25;  // int? | Tokens per page (1 to 100). (optional)  (default to 25)
+            var revoked = true;  // bool? | Only revoked (`true`) or not revoked (`false`) tokens. (optional) 
+            var clientId = "clientId_example";  // string? | Only tokens issued to the client with this client ID. (optional) 
+            var userId = "userId_example";  // string? | Only tokens of the user with this ID. (optional) 
 
             try
             {
                 // List stored (opaque) access tokens
-                AdminTokensListResponse result = apiInstance.AdminTokensList(orgId);
+                AdminTokensListResponse result = apiInstance.AdminTokensList(orgId, page, limit, revoked, clientId, userId);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -798,7 +809,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List stored (opaque) access tokens
-    ApiResponse<AdminTokensListResponse> response = apiInstance.AdminTokensListWithHttpInfo(orgId);
+    ApiResponse<AdminTokensListResponse> response = apiInstance.AdminTokensListWithHttpInfo(orgId, page, limit, revoked, clientId, userId);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -816,6 +827,11 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
+| **page** | **int?** | Page number. | [optional] [default to 1] |
+| **limit** | **int?** | Tokens per page (1 to 100). | [optional] [default to 25] |
+| **revoked** | **bool?** | Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens. | [optional]  |
+| **clientId** | **string?** | Only tokens issued to the client with this client ID. | [optional]  |
+| **userId** | **string?** | Only tokens of the user with this ID. | [optional]  |
 
 ### Return type
 

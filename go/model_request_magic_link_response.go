@@ -108,7 +108,6 @@ func (o *RequestMagicLinkResponse) UnmarshalJSON(data []byte) (err error) {
 	varRequestMagicLinkResponse := _RequestMagicLinkResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varRequestMagicLinkResponse)
 
 	if err != nil {

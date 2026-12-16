@@ -217,7 +217,7 @@ try {
 ## `abacAttributesList()`
 
 ```php
-abacAttributesList($orgId): \LumoAuth\ApiClient\Model\AbacAttributesListResponse
+abacAttributesList($orgId, $page, $limit, $type, $search): \LumoAuth\ApiClient\Model\AbacAttributesListResponse
 ```
 
 List attribute definitions
@@ -245,9 +245,13 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminAbacApi(
     $config
 );
 $orgId = 'orgId_example'; // string
+$page = 1; // int | Page number.
+$limit = 25; // int | Attribute definitions per page (1 to 100).
+$type = 'type_example'; // string | Only attributes of this type.
+$search = 'search_example'; // string | Attributes whose name, slug or description contains this text (case-sensitive).
 
 try {
-    $result = $apiInstance->abacAttributesList($orgId);
+    $result = $apiInstance->abacAttributesList($orgId, $page, $limit, $type, $search);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminAbacApi->abacAttributesList: ', $e->getMessage(), PHP_EOL;
@@ -259,6 +263,10 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| Attribute definitions per page (1 to 100). | [optional] [default to 25] |
+| **type** | **string**| Only attributes of this type. | [optional] |
+| **search** | **string**| Attributes whose name, slug or description contains this text (case-sensitive). | [optional] |
 
 ### Return type
 
@@ -475,7 +483,7 @@ try {
 ## `abacPoliciesList()`
 
 ```php
-abacPoliciesList($orgId, $action): \LumoAuth\ApiClient\Model\AbacPoliciesListResponse
+abacPoliciesList($orgId, $action, $page, $limit, $resourceType, $isActive, $search): \LumoAuth\ApiClient\Model\AbacPoliciesListResponse
 ```
 
 List ABAC policies
@@ -504,9 +512,14 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminAbacApi(
 );
 $orgId = 'orgId_example'; // string
 $action = 'action_example'; // string | Only policies that name this action, alone or in a comma-separated list. `*` lists the policies that name `*`.
+$page = 1; // int | Page number.
+$limit = 25; // int | Policies per page (1 to 100).
+$resourceType = 'resourceType_example'; // string | Only policies for this resource type.
+$isActive = True; // bool | Only active (`true`) or inactive (`false`) policies.
+$search = 'search_example'; // string | Policies whose name, slug or description contains this text (case-sensitive).
 
 try {
-    $result = $apiInstance->abacPoliciesList($orgId, $action);
+    $result = $apiInstance->abacPoliciesList($orgId, $action, $page, $limit, $resourceType, $isActive, $search);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminAbacApi->abacPoliciesList: ', $e->getMessage(), PHP_EOL;
@@ -519,6 +532,11 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
 | **action** | **string**| Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. | [optional] |
+| **page** | **int**| Page number. | [optional] [default to 1] |
+| **limit** | **int**| Policies per page (1 to 100). | [optional] [default to 25] |
+| **resourceType** | **string**| Only policies for this resource type. | [optional] |
+| **isActive** | **bool**| Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. | [optional] |
+| **search** | **string**| Policies whose name, slug or description contains this text (case-sensitive). | [optional] |
 
 ### Return type
 

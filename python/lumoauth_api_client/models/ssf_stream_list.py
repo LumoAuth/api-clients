@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List
 from lumoauth_api_client.models.ssf_stream import SsfStream
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,7 +28,7 @@ class SsfStreamList(BaseModel):
     """
     SsfStreamList
     """ # noqa: E501
-    streams: Optional[List[SsfStream]] = None
+    streams: List[SsfStream]
     __properties: ClassVar[List[str]] = ["streams"]
 
     model_config = ConfigDict(

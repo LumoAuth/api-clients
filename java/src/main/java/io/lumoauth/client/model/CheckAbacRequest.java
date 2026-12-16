@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * CheckAbacRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class CheckAbacRequest {
   public static final String SERIALIZED_NAME_RESOURCE_TYPE = "resourceType";
   @SerializedName(SERIALIZED_NAME_RESOURCE_TYPE)
@@ -66,6 +67,11 @@ public class CheckAbacRequest {
   @SerializedName(SERIALIZED_NAME_RESOURCE_ID)
   @javax.annotation.Nullable
   private String resourceId;
+
+  public static final String SERIALIZED_NAME_USER_ID = "userId";
+  @SerializedName(SERIALIZED_NAME_USER_ID)
+  @javax.annotation.Nullable
+  private UUID userId;
 
   public static final String SERIALIZED_NAME_ENVIRONMENT = "environment";
   @SerializedName(SERIALIZED_NAME_ENVIRONMENT)
@@ -132,6 +138,25 @@ public class CheckAbacRequest {
   }
 
 
+  public CheckAbacRequest userId(@javax.annotation.Nullable UUID userId) {
+    this.userId = userId;
+    return this;
+  }
+
+  /**
+   * Ask about this user instead of the caller. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key.
+   * @return userId
+   */
+  @javax.annotation.Nullable
+  public UUID getUserId() {
+    return userId;
+  }
+
+  public void setUserId(@javax.annotation.Nullable UUID userId) {
+    this.userId = userId;
+  }
+
+
   public CheckAbacRequest environment(@javax.annotation.Nullable Map<String, Object> environment) {
     this.environment = environment;
     return this;
@@ -172,12 +197,13 @@ public class CheckAbacRequest {
     return Objects.equals(this.resourceType, checkAbacRequest.resourceType) &&
         Objects.equals(this.action, checkAbacRequest.action) &&
         Objects.equals(this.resourceId, checkAbacRequest.resourceId) &&
+        Objects.equals(this.userId, checkAbacRequest.userId) &&
         Objects.equals(this.environment, checkAbacRequest.environment);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(resourceType, action, resourceId, environment);
+    return Objects.hash(resourceType, action, resourceId, userId, environment);
   }
 
   @Override
@@ -187,6 +213,7 @@ public class CheckAbacRequest {
     sb.append("    resourceType: ").append(toIndentedString(resourceType)).append("\n");
     sb.append("    action: ").append(toIndentedString(action)).append("\n");
     sb.append("    resourceId: ").append(toIndentedString(resourceId)).append("\n");
+    sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    environment: ").append(toIndentedString(environment)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -209,7 +236,7 @@ public class CheckAbacRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("resourceType", "action", "resourceId", "environment"));
+    openapiFields = new HashSet<String>(Arrays.asList("resourceType", "action", "resourceId", "userId", "environment"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("resourceType", "action"));
@@ -229,12 +256,7 @@ public class CheckAbacRequest {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!CheckAbacRequest.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `CheckAbacRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
+      // Fields that this version does not know are ignored: a newer server can send them.
 
       // check to make sure all required properties/fields are present in the JSON string
       for (String requiredField : CheckAbacRequest.openapiRequiredFields) {
@@ -251,6 +273,9 @@ public class CheckAbacRequest {
       }
       if ((jsonObj.get("resourceId") != null && !jsonObj.get("resourceId").isJsonNull()) && !jsonObj.get("resourceId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `resourceId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("resourceId").toString()));
+      }
+      if ((jsonObj.get("userId") != null && !jsonObj.get("userId").isJsonNull()) && !jsonObj.get("userId").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `userId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("userId").toString()));
       }
   }
 

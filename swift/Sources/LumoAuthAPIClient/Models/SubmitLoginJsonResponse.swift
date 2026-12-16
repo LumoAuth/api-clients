@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct SubmitLoginJsonResponse: Codable, JSONEncodable, Hashable {
 
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case complete = "complete"
         case mfaRequired = "mfa_required"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var status: Status
     /** Path of the MFA challenge page; only when status=mfa_required. */

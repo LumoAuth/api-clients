@@ -25,6 +25,9 @@ pub struct StartAgentEnrollmentResponse {
     /// First 16 characters of the RFC 7638 thumbprint of the key, in groups of four.
     #[serde(rename = "key_fingerprint")]
     pub key_fingerprint: String,
+    /// How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read.
+    #[serde(rename = "pre_ticked", skip_serializing_if = "Option::is_none")]
+    pub pre_ticked: Option<i32>,
     #[serde(rename = "expires_in")]
     pub expires_in: i32,
     #[serde(rename = "interval")]
@@ -39,6 +42,7 @@ impl StartAgentEnrollmentResponse {
             verification_uri,
             verification_uri_complete,
             key_fingerprint,
+            pre_ticked: None,
             expires_in,
             interval,
         }

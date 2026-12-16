@@ -275,6 +275,9 @@ class SsfStreamList implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['streams'] === null) {
+            $invalidProperties[] = "'streams' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -293,7 +296,7 @@ class SsfStreamList implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets streams
      *
-     * @return \LumoAuth\ApiClient\Model\SsfStream[]|null
+     * @return \LumoAuth\ApiClient\Model\SsfStream[]
      */
     public function getStreams()
     {
@@ -303,7 +306,7 @@ class SsfStreamList implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets streams
      *
-     * @param \LumoAuth\ApiClient\Model\SsfStream[]|null $streams streams
+     * @param \LumoAuth\ApiClient\Model\SsfStream[] $streams streams
      *
      * @return self
      */

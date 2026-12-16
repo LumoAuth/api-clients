@@ -34,6 +34,7 @@ Fields of POST /admin/mcp/servers (name and resource_uri are required there) and
 | HTTP_STREAMABLE | &quot;http_streamable&quot; |
 | HTTP_SSE | &quot;http_sse&quot; |
 | STDIO | &quot;stdio&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -43,6 +44,7 @@ Fields of POST /admin/mcp/servers (name and resource_uri are required there) and
 |---- | -----|
 | OAUTH | &quot;oauth&quot; |
 | NONE | &quot;none&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -53,6 +55,7 @@ Fields of POST /admin/mcp/servers (name and resource_uri are required there) and
 | ACTIVE | &quot;active&quot; |
 | INACTIVE | &quot;inactive&quot; |
 | SUSPENDED | &quot;suspended&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct RegisteredClientMetadata: Codable, JSONEncodable, Hashable {
 
-    public enum ApplicationType: String, Codable, CaseIterable {
+    public enum ApplicationType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case web = "web"
         case native = "native"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var clientId: String
     /** Unix seconds; 0 = never expires (confidential clients only). */

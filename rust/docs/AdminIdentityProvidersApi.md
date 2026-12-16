@@ -221,7 +221,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_social_providers_list
 
-> models::AdminSocialProvidersListResponse admin_social_providers_list(org_id)
+> models::AdminSocialProvidersListResponse admin_social_providers_list(org_id, page, limit, enabled, provider, sort_by, sort_dir)
 List social login providers
 
 ### Parameters
@@ -230,6 +230,12 @@ List social login providers
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Providers per page (1 to 100). |  |[default to 25]
+**enabled** | Option<**bool**> | Only enabled (`true`) or disabled (`false`) providers. |  |
+**provider** | Option<**String**> | Only the provider with this key, for example `google`. |  |
+**sort_by** | Option<**String**> | Sort field. |  |
+**sort_dir** | Option<**String**> | Sort direction. Used only together with sortBy. |  |[default to ASC]
 
 ### Return type
 

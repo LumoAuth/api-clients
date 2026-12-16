@@ -556,7 +556,7 @@ catch (ApiException e)
 
 <a id="adminorgmemberslist"></a>
 # **AdminOrgMembersList**
-> AdminOrgMembersListResponse AdminOrgMembersList (string orgId, string organizationId)
+> AdminOrgMembersListResponse AdminOrgMembersList (string orgId, string organizationId, int? page = null, int? limit = null, string? search = null, string? status = null)
 
 List organization members
 
@@ -590,11 +590,15 @@ namespace Example
             var apiInstance = new AdminOrganizationsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var organizationId = "organizationId_example";  // string | 
+            var page = 1;  // int? | Page number. (optional)  (default to 1)
+            var limit = 25;  // int? | Members per page (1 to 100). (optional)  (default to 25)
+            var search = "search_example";  // string? | Members whose email address or name contains this text. (optional) 
+            var status = "active";  // string? | Only members with this status. (optional) 
 
             try
             {
                 // List organization members
-                AdminOrgMembersListResponse result = apiInstance.AdminOrgMembersList(orgId, organizationId);
+                AdminOrgMembersListResponse result = apiInstance.AdminOrgMembersList(orgId, organizationId, page, limit, search, status);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -615,7 +619,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List organization members
-    ApiResponse<AdminOrgMembersListResponse> response = apiInstance.AdminOrgMembersListWithHttpInfo(orgId, organizationId);
+    ApiResponse<AdminOrgMembersListResponse> response = apiInstance.AdminOrgMembersListWithHttpInfo(orgId, organizationId, page, limit, search, status);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -634,6 +638,10 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
 | **organizationId** | **string** |  |  |
+| **page** | **int?** | Page number. | [optional] [default to 1] |
+| **limit** | **int?** | Members per page (1 to 100). | [optional] [default to 25] |
+| **search** | **string?** | Members whose email address or name contains this text. | [optional]  |
+| **status** | **string?** | Only members with this status. | [optional]  |
 
 ### Return type
 
@@ -1392,7 +1400,7 @@ catch (ApiException e)
 
 <a id="adminorganizationslist"></a>
 # **AdminOrganizationsList**
-> AdminOrganizationsListResponse AdminOrganizationsList (string orgId)
+> AdminOrganizationsListResponse AdminOrganizationsList (string orgId, int? page = null, int? limit = null, string? search = null, bool? isActive = null)
 
 List organizations
 
@@ -1425,11 +1433,15 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdminOrganizationsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
+            var page = 1;  // int? | Page number. (optional)  (default to 1)
+            var limit = 25;  // int? | Organizations per page (1 to 100). (optional)  (default to 25)
+            var search = "search_example";  // string? | Organizations whose name or slug contains this text. (optional) 
+            var isActive = true;  // bool? | Only active (`true`) or inactive (`false`) organizations. (optional) 
 
             try
             {
                 // List organizations
-                AdminOrganizationsListResponse result = apiInstance.AdminOrganizationsList(orgId);
+                AdminOrganizationsListResponse result = apiInstance.AdminOrganizationsList(orgId, page, limit, search, isActive);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -1450,7 +1462,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List organizations
-    ApiResponse<AdminOrganizationsListResponse> response = apiInstance.AdminOrganizationsListWithHttpInfo(orgId);
+    ApiResponse<AdminOrganizationsListResponse> response = apiInstance.AdminOrganizationsListWithHttpInfo(orgId, page, limit, search, isActive);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -1468,6 +1480,10 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
+| **page** | **int?** | Page number. | [optional] [default to 1] |
+| **limit** | **int?** | Organizations per page (1 to 100). | [optional] [default to 25] |
+| **search** | **string?** | Organizations whose name or slug contains this text. | [optional]  |
+| **isActive** | **bool?** | Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations. | [optional]  |
 
 ### Return type
 

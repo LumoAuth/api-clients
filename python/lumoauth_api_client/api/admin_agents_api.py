@@ -1873,6 +1873,7 @@ class AdminAgentsApi:
             '401': None,
             '403': None,
             '404': None,
+            '409': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1946,6 +1947,7 @@ class AdminAgentsApi:
             '401': None,
             '403': None,
             '404': None,
+            '409': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2019,6 +2021,7 @@ class AdminAgentsApi:
             '401': None,
             '403': None,
             '404': None,
+            '409': None,
         }
         response_data = self.api_client.call_api(
             *_param,

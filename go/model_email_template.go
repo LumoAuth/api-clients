@@ -350,7 +350,6 @@ func (o *EmailTemplate) UnmarshalJSON(data []byte) (err error) {
 	varEmailTemplate := _EmailTemplate{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varEmailTemplate)
 
 	if err != nil {

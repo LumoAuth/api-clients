@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** |  | [optional] 
 **State** | Pointer to **string** |  | [optional] 
 **OtpauthUri** | Pointer to **string** |  | [optional] 
-**Secret** | Pointer to **string** |  | [optional] 
+**Secret** | **string** |  | 
 **SecretGrouped** | Pointer to **string** |  | [optional] 
 **QrDataUri** | Pointer to **string** |  | [optional] 
 **ExpiresAt** | Pointer to **time.Time** |  | [optional] 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewTotpEnrollmentStarted
 
-`func NewTotpEnrollmentStarted() *TotpEnrollmentStarted`
+`func NewTotpEnrollmentStarted(secret string, ) *TotpEnrollmentStarted`
 
 NewTotpEnrollmentStarted instantiates a new TotpEnrollmentStarted object
 This constructor will assign default values to properties that have it defined,
@@ -125,11 +125,6 @@ and a boolean to check if the value has been set.
 
 SetSecret sets Secret field to given value.
 
-### HasSecret
-
-`func (o *TotpEnrollmentStarted) HasSecret() bool`
-
-HasSecret returns a boolean if a field has been set.
 
 ### GetSecretGrouped
 

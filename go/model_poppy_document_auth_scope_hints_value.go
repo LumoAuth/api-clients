@@ -136,7 +136,6 @@ func (o *PoppyDocumentAuthScopeHintsValue) UnmarshalJSON(data []byte) (err error
 	varPoppyDocumentAuthScopeHintsValue := _PoppyDocumentAuthScopeHintsValue{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPoppyDocumentAuthScopeHintsValue)
 
 	if err != nil {

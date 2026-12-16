@@ -188,7 +188,6 @@ func (o *IssueTemporaryAccessCodeRequest) UnmarshalJSON(data []byte) (err error)
 	varIssueTemporaryAccessCodeRequest := _IssueTemporaryAccessCodeRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varIssueTemporaryAccessCodeRequest)
 
 	if err != nil {

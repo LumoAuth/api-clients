@@ -27,6 +27,12 @@ export interface CheckAbacBulkRequest {
      */
     'checks': Array<{ [key: string]: any; }>;
     /**
+     * Ask about this user instead of the caller, for every check. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+     * @type {string}
+     * @memberof CheckAbacBulkRequest
+     */
+    'userId'?: string;
+    /**
      * 
      * @type {{ [key: string]: any; }}
      * @memberof CheckAbacBulkRequest

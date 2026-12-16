@@ -72,5 +72,14 @@ namespace LumoAuth.ApiClient.Test.Model
         {
             // TODO unit test for the property 'Message'
         }
+
+        /// <summary>
+        /// Test the property 'IgnoredFields'
+        /// </summary>
+        [Fact]
+        public void IgnoredFieldsTest()
+        {
+            // TODO unit test for the property 'IgnoredFields'
+        }
     }
 }

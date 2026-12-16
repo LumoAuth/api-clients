@@ -21,6 +21,7 @@ import io.lumoauth.client.model.AdminClientsGetBrandingResponseData;
 import io.lumoauth.client.model.AuthorizationDetailsTypeWrite;
 import io.lumoauth.client.model.CreateAuthorizationDetailsTypeResponse;
 import io.lumoauth.client.model.CreateClientResponse;
+import io.lumoauth.client.model.EnableClientResponse;
 import io.lumoauth.client.model.GetAuthorizationDetailsTypeResponse;
 import io.lumoauth.client.model.GetClientResponse;
 import io.lumoauth.client.model.ListAuthorizationDetailsTypesResponse;
@@ -146,7 +147,7 @@ public class AdminOAuthClientsApiTest {
     public void disableClientTest() throws ApiException {
         String orgId = null;
         String clientId = null;
-        UpdateClientResponse response = api.disableClient(orgId, clientId);
+        EnableClientResponse response = api.disableClient(orgId, clientId);
         // TODO: test validations
     }
 
@@ -161,7 +162,7 @@ public class AdminOAuthClientsApiTest {
     public void enableClientTest() throws ApiException {
         String orgId = null;
         String clientId = null;
-        UpdateClientResponse response = api.enableClient(orgId, clientId);
+        EnableClientResponse response = api.enableClient(orgId, clientId);
         // TODO: test validations
     }
 
@@ -226,7 +227,11 @@ public class AdminOAuthClientsApiTest {
     @Test
     public void listClientsTest() throws ApiException {
         String orgId = null;
-        ListClientsResponse response = api.listClients(orgId);
+        Integer page = null;
+        Integer limit = null;
+        String search = null;
+        Boolean isPublic = null;
+        ListClientsResponse response = api.listClients(orgId, page, limit, search, isPublic);
         // TODO: test validations
     }
 

@@ -79,6 +79,14 @@ public class StartAgentEnrollmentResponseTest {
     }
 
     /**
+     * Test the property 'preTicked'
+     */
+    @Test
+    public void preTickedTest() {
+        // TODO: test preTicked
+    }
+
+    /**
      * Test the property 'expiresIn'
      */
     @Test

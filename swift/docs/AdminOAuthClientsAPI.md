@@ -193,7 +193,7 @@ Create an OAuth client
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
-let oAuthClientWrite = OAuthClientWrite(name: "name_example", redirectUris: ["redirectUris_example"], scopes: ["scopes_example"], grantTypes: ["grantTypes_example"], isConfidential: false, requiresPkce: false, cibaEnabled: false, allowedOrigins: ["allowedOrigins_example"], postLogoutRedirectUris: ["postLogoutRedirectUris_example"], frontchannelLogoutUri: "frontchannelLogoutUri_example", backchannelLogoutUri: "backchannelLogoutUri_example", accessTokenFormat: "accessTokenFormat_example", tokenEndpointAuthMethod: "tokenEndpointAuthMethod_example", jwksUri: "jwksUri_example", jwks: "TODO", fapiMode: "fapiMode_example", requirePar: false, dpopBoundAccessTokens: false, attestationBasedAuthEnabled: false, attesterIssuer: "attesterIssuer_example", attesterJwksUri: "attesterJwksUri_example", tokenExchangeEnabled: false, authorizationDetailsTypes: ["authorizationDetailsTypes_example"]) // OAuthClientWrite | 
+let oAuthClientWrite = OAuthClientWrite(name: "name_example", redirectUris: ["redirectUris_example"], scopes: ["scopes_example"], grantTypes: ["grantTypes_example"], isConfidential: false, requiresPkce: false, cibaEnabled: false, allowedOrigins: ["allowedOrigins_example"], postLogoutRedirectUris: ["postLogoutRedirectUris_example"], frontchannelLogoutUri: "frontchannelLogoutUri_example", backchannelLogoutUri: "backchannelLogoutUri_example", accessTokenFormat: "accessTokenFormat_example", tokenEndpointAuthMethod: "tokenEndpointAuthMethod_example", jwksUri: "jwksUri_example", jwks: "TODO", fapiMode: "fapiMode_example", requirePar: false, dpopBoundAccessTokens: false, attestationBasedAuthEnabled: false, attesterIssuer: "attesterIssuer_example", attesterJwksUri: "attesterJwksUri_example", tokenExchangeEnabled: false, audienceUris: ["audienceUris_example"], authorizationDetailsTypes: ["authorizationDetailsTypes_example"]) // OAuthClientWrite | 
 
 // Create an OAuth client
 AdminOAuthClientsAPI.createClient(orgId: orgId, oAuthClientWrite: oAuthClientWrite) { (response, error) in
@@ -336,7 +336,7 @@ Name | Type | Description  | Notes
 
 # **disableClient**
 ```swift
-    open class func disableClient(orgId: String, clientId: String, completion: @escaping (_ data: UpdateClientResponse?, _ error: Error?) -> Void)
+    open class func disableClient(orgId: String, clientId: String, completion: @escaping (_ data: EnableClientResponse?, _ error: Error?) -> Void)
 ```
 
 Disable an OAuth client
@@ -371,7 +371,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**UpdateClientResponse**](UpdateClientResponse.md)
+[**EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -386,7 +386,7 @@ Name | Type | Description  | Notes
 
 # **enableClient**
 ```swift
-    open class func enableClient(orgId: String, clientId: String, completion: @escaping (_ data: UpdateClientResponse?, _ error: Error?) -> Void)
+    open class func enableClient(orgId: String, clientId: String, completion: @escaping (_ data: EnableClientResponse?, _ error: Error?) -> Void)
 ```
 
 Enable an OAuth client
@@ -423,7 +423,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**UpdateClientResponse**](UpdateClientResponse.md)
+[**EnableClientResponse**](EnableClientResponse.md)
 
 ### Authorization
 
@@ -638,7 +638,7 @@ Name | Type | Description  | Notes
 
 # **listClients**
 ```swift
-    open class func listClients(orgId: String, completion: @escaping (_ data: ListClientsResponse?, _ error: Error?) -> Void)
+    open class func listClients(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil, isPublic: Bool? = nil, completion: @escaping (_ data: ListClientsResponse?, _ error: Error?) -> Void)
 ```
 
 List OAuth clients
@@ -649,9 +649,13 @@ List OAuth clients
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
+let page = 987 // Int | Page number. (optional) (default to 1)
+let limit = 987 // Int | Clients per page (1 to 100). (optional) (default to 25)
+let search = "search_example" // String | Clients whose name or client ID contains this text (case-sensitive). (optional)
+let isPublic = true // Bool | Only public (`true`) or only confidential (`false`) clients. (optional)
 
 // List OAuth clients
-AdminOAuthClientsAPI.listClients(orgId: orgId) { (response, error) in
+AdminOAuthClientsAPI.listClients(orgId: orgId, page: page, limit: limit, search: search, isPublic: isPublic) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -668,6 +672,10 @@ AdminOAuthClientsAPI.listClients(orgId: orgId) { (response, error) in
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
+ **page** | **Int** | Page number. | [optional] [default to 1]
+ **limit** | **Int** | Clients per page (1 to 100). | [optional] [default to 25]
+ **search** | **String** | Clients whose name or client ID contains this text (case-sensitive). | [optional] 
+ **isPublic** | **Bool** | Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. | [optional] 
 
 ### Return type
 
@@ -754,7 +762,7 @@ import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
 let clientId = "clientId_example" // String | 
-let oAuthClientWrite = OAuthClientWrite(name: "name_example", redirectUris: ["redirectUris_example"], scopes: ["scopes_example"], grantTypes: ["grantTypes_example"], isConfidential: false, requiresPkce: false, cibaEnabled: false, allowedOrigins: ["allowedOrigins_example"], postLogoutRedirectUris: ["postLogoutRedirectUris_example"], frontchannelLogoutUri: "frontchannelLogoutUri_example", backchannelLogoutUri: "backchannelLogoutUri_example", accessTokenFormat: "accessTokenFormat_example", tokenEndpointAuthMethod: "tokenEndpointAuthMethod_example", jwksUri: "jwksUri_example", jwks: "TODO", fapiMode: "fapiMode_example", requirePar: false, dpopBoundAccessTokens: false, attestationBasedAuthEnabled: false, attesterIssuer: "attesterIssuer_example", attesterJwksUri: "attesterJwksUri_example", tokenExchangeEnabled: false, authorizationDetailsTypes: ["authorizationDetailsTypes_example"]) // OAuthClientWrite | 
+let oAuthClientWrite = OAuthClientWrite(name: "name_example", redirectUris: ["redirectUris_example"], scopes: ["scopes_example"], grantTypes: ["grantTypes_example"], isConfidential: false, requiresPkce: false, cibaEnabled: false, allowedOrigins: ["allowedOrigins_example"], postLogoutRedirectUris: ["postLogoutRedirectUris_example"], frontchannelLogoutUri: "frontchannelLogoutUri_example", backchannelLogoutUri: "backchannelLogoutUri_example", accessTokenFormat: "accessTokenFormat_example", tokenEndpointAuthMethod: "tokenEndpointAuthMethod_example", jwksUri: "jwksUri_example", jwks: "TODO", fapiMode: "fapiMode_example", requirePar: false, dpopBoundAccessTokens: false, attestationBasedAuthEnabled: false, attesterIssuer: "attesterIssuer_example", attesterJwksUri: "attesterJwksUri_example", tokenExchangeEnabled: false, audienceUris: ["audienceUris_example"], authorizationDetailsTypes: ["authorizationDetailsTypes_example"]) // OAuthClientWrite | 
 
 // Update an OAuth client
 AdminOAuthClientsAPI.patchClient(orgId: orgId, clientId: clientId, oAuthClientWrite: oAuthClientWrite) { (response, error) in
@@ -1020,7 +1028,7 @@ import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
 let clientId = "clientId_example" // String | 
-let oAuthClientWrite = OAuthClientWrite(name: "name_example", redirectUris: ["redirectUris_example"], scopes: ["scopes_example"], grantTypes: ["grantTypes_example"], isConfidential: false, requiresPkce: false, cibaEnabled: false, allowedOrigins: ["allowedOrigins_example"], postLogoutRedirectUris: ["postLogoutRedirectUris_example"], frontchannelLogoutUri: "frontchannelLogoutUri_example", backchannelLogoutUri: "backchannelLogoutUri_example", accessTokenFormat: "accessTokenFormat_example", tokenEndpointAuthMethod: "tokenEndpointAuthMethod_example", jwksUri: "jwksUri_example", jwks: "TODO", fapiMode: "fapiMode_example", requirePar: false, dpopBoundAccessTokens: false, attestationBasedAuthEnabled: false, attesterIssuer: "attesterIssuer_example", attesterJwksUri: "attesterJwksUri_example", tokenExchangeEnabled: false, authorizationDetailsTypes: ["authorizationDetailsTypes_example"]) // OAuthClientWrite | 
+let oAuthClientWrite = OAuthClientWrite(name: "name_example", redirectUris: ["redirectUris_example"], scopes: ["scopes_example"], grantTypes: ["grantTypes_example"], isConfidential: false, requiresPkce: false, cibaEnabled: false, allowedOrigins: ["allowedOrigins_example"], postLogoutRedirectUris: ["postLogoutRedirectUris_example"], frontchannelLogoutUri: "frontchannelLogoutUri_example", backchannelLogoutUri: "backchannelLogoutUri_example", accessTokenFormat: "accessTokenFormat_example", tokenEndpointAuthMethod: "tokenEndpointAuthMethod_example", jwksUri: "jwksUri_example", jwks: "TODO", fapiMode: "fapiMode_example", requirePar: false, dpopBoundAccessTokens: false, attestationBasedAuthEnabled: false, attesterIssuer: "attesterIssuer_example", attesterJwksUri: "attesterJwksUri_example", tokenExchangeEnabled: false, audienceUris: ["audienceUris_example"], authorizationDetailsTypes: ["authorizationDetailsTypes_example"]) // OAuthClientWrite | 
 
 // Update an OAuth client (same as PATCH: only the fields that are sent change)
 AdminOAuthClientsAPI.updateClient(orgId: orgId, clientId: clientId, oAuthClientWrite: oAuthClientWrite) { (response, error) in

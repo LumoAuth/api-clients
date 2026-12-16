@@ -25,6 +25,8 @@ type CheckAbacRequest struct {
 	ResourceType string `json:"resourceType"`
 	Action string `json:"action"`
 	ResourceId *string `json:"resourceId,omitempty"`
+	// Ask about this user instead of the caller. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+	UserId *string `json:"userId,omitempty"`
 	// Values of defined environment attributes.
 	Environment map[string]interface{} `json:"environment,omitempty"`
 }
@@ -130,6 +132,38 @@ func (o *CheckAbacRequest) SetResourceId(v string) {
 	o.ResourceId = &v
 }
 
+// GetUserId returns the UserId field value if set, zero value otherwise.
+func (o *CheckAbacRequest) GetUserId() string {
+	if o == nil || IsNil(o.UserId) {
+		var ret string
+		return ret
+	}
+	return *o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CheckAbacRequest) GetUserIdOk() (*string, bool) {
+	if o == nil || IsNil(o.UserId) {
+		return nil, false
+	}
+	return o.UserId, true
+}
+
+// HasUserId returns a boolean if a field has been set.
+func (o *CheckAbacRequest) HasUserId() bool {
+	if o != nil && !IsNil(o.UserId) {
+		return true
+	}
+
+	return false
+}
+
+// SetUserId gets a reference to the given string and assigns it to the UserId field.
+func (o *CheckAbacRequest) SetUserId(v string) {
+	o.UserId = &v
+}
+
 // GetEnvironment returns the Environment field value if set, zero value otherwise.
 func (o *CheckAbacRequest) GetEnvironment() map[string]interface{} {
 	if o == nil || IsNil(o.Environment) {
@@ -177,6 +211,9 @@ func (o CheckAbacRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ResourceId) {
 		toSerialize["resourceId"] = o.ResourceId
 	}
+	if !IsNil(o.UserId) {
+		toSerialize["userId"] = o.UserId
+	}
 	if !IsNil(o.Environment) {
 		toSerialize["environment"] = o.Environment
 	}
@@ -209,7 +246,6 @@ func (o *CheckAbacRequest) UnmarshalJSON(data []byte) (err error) {
 	varCheckAbacRequest := _CheckAbacRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCheckAbacRequest)
 
 	if err != nil {

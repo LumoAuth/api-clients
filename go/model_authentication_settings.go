@@ -47,8 +47,12 @@ type AuthenticationSettings struct {
 	CimdEnabled *bool `json:"cimd_enabled,omitempty"`
 	CimdAllowedDomains []string `json:"cimd_allowed_domains,omitempty"`
 	CimdLocalhostRedirectPolicy *string `json:"cimd_localhost_redirect_policy,omitempty"`
+	// Cross App Access, identity provider role - issue identity assertions (plan feature delegation_chains).
 	XaaIdpEnabled *bool `json:"xaa_idp_enabled,omitempty"`
+	// Cross App Access, resource role - accept identity assertions of trusted issuers (plan feature delegation_chains).
 	XaaResourceEnabled *bool `json:"xaa_resource_enabled,omitempty"`
+	// Refuse an identity assertion that has no scope claim.
+	XaaResourceRequireScope *bool `json:"xaa_resource_require_scope,omitempty"`
 	ProgressiveProfiling *AuthenticationSettingsProgressiveProfiling `json:"progressive_profiling,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -822,6 +826,38 @@ func (o *AuthenticationSettings) SetXaaResourceEnabled(v bool) {
 	o.XaaResourceEnabled = &v
 }
 
+// GetXaaResourceRequireScope returns the XaaResourceRequireScope field value if set, zero value otherwise.
+func (o *AuthenticationSettings) GetXaaResourceRequireScope() bool {
+	if o == nil || IsNil(o.XaaResourceRequireScope) {
+		var ret bool
+		return ret
+	}
+	return *o.XaaResourceRequireScope
+}
+
+// GetXaaResourceRequireScopeOk returns a tuple with the XaaResourceRequireScope field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AuthenticationSettings) GetXaaResourceRequireScopeOk() (*bool, bool) {
+	if o == nil || IsNil(o.XaaResourceRequireScope) {
+		return nil, false
+	}
+	return o.XaaResourceRequireScope, true
+}
+
+// HasXaaResourceRequireScope returns a boolean if a field has been set.
+func (o *AuthenticationSettings) HasXaaResourceRequireScope() bool {
+	if o != nil && !IsNil(o.XaaResourceRequireScope) {
+		return true
+	}
+
+	return false
+}
+
+// SetXaaResourceRequireScope gets a reference to the given bool and assigns it to the XaaResourceRequireScope field.
+func (o *AuthenticationSettings) SetXaaResourceRequireScope(v bool) {
+	o.XaaResourceRequireScope = &v
+}
+
 // GetProgressiveProfiling returns the ProgressiveProfiling field value if set, zero value otherwise.
 func (o *AuthenticationSettings) GetProgressiveProfiling() AuthenticationSettingsProgressiveProfiling {
 	if o == nil || IsNil(o.ProgressiveProfiling) {
@@ -933,6 +969,9 @@ func (o AuthenticationSettings) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.XaaResourceEnabled) {
 		toSerialize["xaa_resource_enabled"] = o.XaaResourceEnabled
 	}
+	if !IsNil(o.XaaResourceRequireScope) {
+		toSerialize["xaa_resource_require_scope"] = o.XaaResourceRequireScope
+	}
 	if !IsNil(o.ProgressiveProfiling) {
 		toSerialize["progressive_profiling"] = o.ProgressiveProfiling
 	}
@@ -981,6 +1020,7 @@ func (o *AuthenticationSettings) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "cimd_localhost_redirect_policy")
 		delete(additionalProperties, "xaa_idp_enabled")
 		delete(additionalProperties, "xaa_resource_enabled")
+		delete(additionalProperties, "xaa_resource_require_scope")
 		delete(additionalProperties, "progressive_profiling")
 		o.AdditionalProperties = additionalProperties
 	}

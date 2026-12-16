@@ -93,8 +93,12 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Attribute definitions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="type">Only attributes of this type. (optional)</param>
+        /// <param name="search">Attributes whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <returns>AbacAttributesListResponse</returns>
-        AbacAttributesListResponse AbacAttributesList(string orgId);
+        AbacAttributesListResponse AbacAttributesList(string orgId, int? page = default, int? limit = default, string? type = default, string? search = default);
 
         /// <summary>
         /// List attribute definitions
@@ -104,8 +108,12 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Attribute definitions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="type">Only attributes of this type. (optional)</param>
+        /// <param name="search">Attributes whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <returns>ApiResponse of AbacAttributesListResponse</returns>
-        ApiResponse<AbacAttributesListResponse> AbacAttributesListWithHttpInfo(string orgId);
+        ApiResponse<AbacAttributesListResponse> AbacAttributesListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? type = default, string? search = default);
         /// <summary>
         /// Create an ABAC policy
         /// </summary>
@@ -172,8 +180,13 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="action">Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)</param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Policies per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="resourceType">Only policies for this resource type. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)</param>
+        /// <param name="search">Policies whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <returns>AbacPoliciesListResponse</returns>
-        AbacPoliciesListResponse AbacPoliciesList(string orgId, string? action = default);
+        AbacPoliciesListResponse AbacPoliciesList(string orgId, string? action = default, int? page = default, int? limit = default, string? resourceType = default, bool? isActive = default, string? search = default);
 
         /// <summary>
         /// List ABAC policies
@@ -184,8 +197,13 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="action">Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)</param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Policies per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="resourceType">Only policies for this resource type. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)</param>
+        /// <param name="search">Policies whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <returns>ApiResponse of AbacPoliciesListResponse</returns>
-        ApiResponse<AbacPoliciesListResponse> AbacPoliciesListWithHttpInfo(string orgId, string? action = default);
+        ApiResponse<AbacPoliciesListResponse> AbacPoliciesListWithHttpInfo(string orgId, string? action = default, int? page = default, int? limit = default, string? resourceType = default, bool? isActive = default, string? search = default);
         /// <summary>
         /// Toggle a policy between active and inactive
         /// </summary>
@@ -386,9 +404,13 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Attribute definitions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="type">Only attributes of this type. (optional)</param>
+        /// <param name="search">Attributes whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AbacAttributesListResponse</returns>
-        System.Threading.Tasks.Task<AbacAttributesListResponse> AbacAttributesListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AbacAttributesListResponse> AbacAttributesListAsync(string orgId, int? page = default, int? limit = default, string? type = default, string? search = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List attribute definitions
@@ -398,9 +420,13 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Attribute definitions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="type">Only attributes of this type. (optional)</param>
+        /// <param name="search">Attributes whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AbacAttributesListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AbacAttributesListResponse>> AbacAttributesListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AbacAttributesListResponse>> AbacAttributesListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? type = default, string? search = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create an ABAC policy
         /// </summary>
@@ -485,9 +511,14 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="action">Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)</param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Policies per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="resourceType">Only policies for this resource type. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)</param>
+        /// <param name="search">Policies whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AbacPoliciesListResponse</returns>
-        System.Threading.Tasks.Task<AbacPoliciesListResponse> AbacPoliciesListAsync(string orgId, string? action = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AbacPoliciesListResponse> AbacPoliciesListAsync(string orgId, string? action = default, int? page = default, int? limit = default, string? resourceType = default, bool? isActive = default, string? search = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List ABAC policies
@@ -498,9 +529,14 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="action">Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)</param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Policies per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="resourceType">Only policies for this resource type. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)</param>
+        /// <param name="search">Policies whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AbacPoliciesListResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AbacPoliciesListResponse>> AbacPoliciesListWithHttpInfoAsync(string orgId, string? action = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AbacPoliciesListResponse>> AbacPoliciesListWithHttpInfoAsync(string orgId, string? action = default, int? page = default, int? limit = default, string? resourceType = default, bool? isActive = default, string? search = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Toggle a policy between active and inactive
         /// </summary>
@@ -1307,10 +1343,14 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Attribute definitions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="type">Only attributes of this type. (optional)</param>
+        /// <param name="search">Attributes whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <returns>AbacAttributesListResponse</returns>
-        public AbacAttributesListResponse AbacAttributesList(string orgId)
+        public AbacAttributesListResponse AbacAttributesList(string orgId, int? page = default, int? limit = default, string? type = default, string? search = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AbacAttributesListResponse> localVarResponse = AbacAttributesListWithHttpInfo(orgId);
+            LumoAuth.ApiClient.Client.ApiResponse<AbacAttributesListResponse> localVarResponse = AbacAttributesListWithHttpInfo(orgId, page, limit, type, search);
             return localVarResponse.Data;
         }
 
@@ -1319,8 +1359,12 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Attribute definitions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="type">Only attributes of this type. (optional)</param>
+        /// <param name="search">Attributes whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <returns>ApiResponse of AbacAttributesListResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AbacAttributesListResponse> AbacAttributesListWithHttpInfo(string orgId)
+        public LumoAuth.ApiClient.Client.ApiResponse<AbacAttributesListResponse> AbacAttributesListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? type = default, string? search = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1343,6 +1387,22 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (type != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1373,11 +1433,15 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Attribute definitions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="type">Only attributes of this type. (optional)</param>
+        /// <param name="search">Attributes whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AbacAttributesListResponse</returns>
-        public async System.Threading.Tasks.Task<AbacAttributesListResponse> AbacAttributesListAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AbacAttributesListResponse> AbacAttributesListAsync(string orgId, int? page = default, int? limit = default, string? type = default, string? search = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AbacAttributesListResponse> localVarResponse = await AbacAttributesListWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AbacAttributesListResponse> localVarResponse = await AbacAttributesListWithHttpInfoAsync(orgId, page, limit, type, search, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1386,9 +1450,13 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Attribute definitions per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="type">Only attributes of this type. (optional)</param>
+        /// <param name="search">Attributes whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AbacAttributesListResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AbacAttributesListResponse>> AbacAttributesListWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AbacAttributesListResponse>> AbacAttributesListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? type = default, string? search = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1413,6 +1481,22 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (type != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "type", type));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -1900,10 +1984,15 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="action">Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)</param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Policies per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="resourceType">Only policies for this resource type. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)</param>
+        /// <param name="search">Policies whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <returns>AbacPoliciesListResponse</returns>
-        public AbacPoliciesListResponse AbacPoliciesList(string orgId, string? action = default)
+        public AbacPoliciesListResponse AbacPoliciesList(string orgId, string? action = default, int? page = default, int? limit = default, string? resourceType = default, bool? isActive = default, string? search = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AbacPoliciesListResponse> localVarResponse = AbacPoliciesListWithHttpInfo(orgId, action);
+            LumoAuth.ApiClient.Client.ApiResponse<AbacPoliciesListResponse> localVarResponse = AbacPoliciesListWithHttpInfo(orgId, action, page, limit, resourceType, isActive, search);
             return localVarResponse.Data;
         }
 
@@ -1913,8 +2002,13 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="action">Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)</param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Policies per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="resourceType">Only policies for this resource type. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)</param>
+        /// <param name="search">Policies whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <returns>ApiResponse of AbacPoliciesListResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<AbacPoliciesListResponse> AbacPoliciesListWithHttpInfo(string orgId, string? action = default)
+        public LumoAuth.ApiClient.Client.ApiResponse<AbacPoliciesListResponse> AbacPoliciesListWithHttpInfo(string orgId, string? action = default, int? page = default, int? limit = default, string? resourceType = default, bool? isActive = default, string? search = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -1940,6 +2034,26 @@ namespace LumoAuth.ApiClient.Api
             if (action != null)
             {
                 localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "action", action));
+            }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (resourceType != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "resourceType", resourceType));
+            }
+            if (isActive != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "isActive", isActive));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
             }
 
             // authentication (ApiKeyAuth) required
@@ -1972,11 +2086,16 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="action">Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)</param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Policies per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="resourceType">Only policies for this resource type. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)</param>
+        /// <param name="search">Policies whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AbacPoliciesListResponse</returns>
-        public async System.Threading.Tasks.Task<AbacPoliciesListResponse> AbacPoliciesListAsync(string orgId, string? action = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AbacPoliciesListResponse> AbacPoliciesListAsync(string orgId, string? action = default, int? page = default, int? limit = default, string? resourceType = default, bool? isActive = default, string? search = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<AbacPoliciesListResponse> localVarResponse = await AbacPoliciesListWithHttpInfoAsync(orgId, action, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<AbacPoliciesListResponse> localVarResponse = await AbacPoliciesListWithHttpInfoAsync(orgId, action, page, limit, resourceType, isActive, search, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1986,9 +2105,14 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="action">Only policies that name this action, alone or in a comma-separated list. &#x60;*&#x60; lists the policies that name &#x60;*&#x60;. (optional)</param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Policies per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="resourceType">Only policies for this resource type. (optional)</param>
+        /// <param name="isActive">Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) policies. (optional)</param>
+        /// <param name="search">Policies whose name, slug or description contains this text (case-sensitive). (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AbacPoliciesListResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AbacPoliciesListResponse>> AbacPoliciesListWithHttpInfoAsync(string orgId, string? action = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AbacPoliciesListResponse>> AbacPoliciesListWithHttpInfoAsync(string orgId, string? action = default, int? page = default, int? limit = default, string? resourceType = default, bool? isActive = default, string? search = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2016,6 +2140,26 @@ namespace LumoAuth.ApiClient.Api
             if (action != null)
             {
                 localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "action", action));
+            }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (resourceType != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "resourceType", resourceType));
+            }
+            if (isActive != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "isActive", isActive));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
             }
 
             // authentication (ApiKeyAuth) required

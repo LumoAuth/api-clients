@@ -12,18 +12,21 @@ import AnyCodable
 
 public struct TokenResponse: Codable, JSONEncodable, Hashable {
 
-    public enum TokenType: String, Codable, CaseIterable {
+    public enum TokenType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case bearer = "Bearer"
         case dpop = "DPoP"
         case nA = "N_A"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public enum IssuedTokenType: String, Codable, CaseIterable {
+    public enum IssuedTokenType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case urnIetfParamsOauthTokenTypeAccessToken = "urn:ietf:params:oauth:token-type:access_token"
         case urnIetfParamsOauthTokenTypeIdJag = "urn:ietf:params:oauth:token-type:id-jag"
         case urnIetfParamsOauthTokenTypeTxnToken = "urn:ietf:params:oauth:token-type:txn_token"
+        case urnIetfParamsOauthTokenTypeWag = "urn:ietf:params:oauth:token-type:wag"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var accessToken: String
-    /** DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token exchanges (RFC 8693 §2.2.1). */
+    /** DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token and Workload Authorization Grant exchanges (RFC 8693 §2.2.1). */
     public var tokenType: TokenType
     public var expiresIn: Int
     /** Space-separated granted scopes. Omitted for Txn-Token and for ID-JAG when no scopes were granted. */

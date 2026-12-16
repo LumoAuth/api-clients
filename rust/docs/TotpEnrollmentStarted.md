@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **id** | Option<**String**> |  | [optional]
 **state** | Option<**String**> |  | [optional]
 **otpauth_uri** | Option<**String**> |  | [optional]
-**secret** | Option<**String**> |  | [optional]
+**secret** | **String** |  | 
 **secret_grouped** | Option<**String**> |  | [optional]
 **qr_data_uri** | Option<**String**> |  | [optional]
 **expires_at** | Option<**String**> |  | [optional]

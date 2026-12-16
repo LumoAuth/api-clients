@@ -1082,7 +1082,6 @@ func (o *UserinfoResponse) UnmarshalJSON(data []byte) (err error) {
 	varUserinfoResponse := _UserinfoResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varUserinfoResponse)
 
 	if err != nil {

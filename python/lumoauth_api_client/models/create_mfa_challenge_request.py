@@ -34,15 +34,7 @@ class CreateMfaChallengeRequest(BaseModel):
     action_description: Optional[Annotated[str, Field(strict=True, max_length=255)]] = None
     __properties: ClassVar[List[str]] = ["purpose", "authenticator_id", "min_tier", "action_description"]
 
-    @field_validator('purpose')
-    def purpose_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['step_up', 'login']):
-            raise ValueError("must be one of enum values ('step_up', 'login')")
-        return value
+    # `purpose` is one of: 'step_up', 'login'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

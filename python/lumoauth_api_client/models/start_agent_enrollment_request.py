@@ -40,12 +40,7 @@ class StartAgentEnrollmentRequest(BaseModel):
     inventory: Optional[StartAgentEnrollmentRequestInventory] = None
     __properties: ClassVar[List[str]] = ["name", "host", "host_label", "jwks", "capabilities", "delegation", "inventory"]
 
-    @field_validator('host')
-    def host_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['openclaw', 'hermes', 'other']):
-            raise ValueError("must be one of enum values ('openclaw', 'hermes', 'other')")
-        return value
+    # `host` is one of: 'openclaw', 'hermes', 'other'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

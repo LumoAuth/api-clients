@@ -528,16 +528,7 @@ class MfaAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($type)) {
             throw new \InvalidArgumentException('non-nullable type cannot be null');
         }
-        $allowedValues = $this->getTypeAllowableValues();
-        if (!in_array($type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'type', must be one of '%s'",
-                    $type,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['type'] = $type;
 
         return $this;
@@ -596,16 +587,7 @@ class MfaAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($state)) {
             throw new \InvalidArgumentException('non-nullable state cannot be null');
         }
-        $allowedValues = $this->getStateAllowableValues();
-        if (!in_array($state, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'state', must be one of '%s'",
-                    $state,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['state'] = $state;
 
         return $this;
@@ -695,16 +677,7 @@ class MfaAuthenticator implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($tierLabel)) {
             throw new \InvalidArgumentException('non-nullable tierLabel cannot be null');
         }
-        $allowedValues = $this->getTierLabelAllowableValues();
-        if (!in_array($tierLabel, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'tierLabel', must be one of '%s'",
-                    $tierLabel,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['tierLabel'] = $tierLabel;
 
         return $this;

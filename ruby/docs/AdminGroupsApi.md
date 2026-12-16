@@ -399,7 +399,7 @@ end
 
 ## admin_groups_get_members
 
-> <AdminGroupsGetMembersResponse> admin_groups_get_members(org_id, group_id)
+> <AdminGroupsGetMembersResponse> admin_groups_get_members(org_id, group_id, opts)
 
 Get group members
 
@@ -422,10 +422,14 @@ end
 api_instance = LumoAuthApiClient::AdminGroupsApi.new
 org_id = 'org_id_example' # String | 
 group_id = 'group_id_example' # String | 
+opts = {
+  page: 56, # Integer | Page number.
+  limit: 56 # Integer | Members per page (1 to 100).
+}
 
 begin
   # Get group members
-  result = api_instance.admin_groups_get_members(org_id, group_id)
+  result = api_instance.admin_groups_get_members(org_id, group_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminGroupsApi->admin_groups_get_members: #{e}"
@@ -436,12 +440,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AdminGroupsGetMembersResponse>, Integer, Hash)> admin_groups_get_members_with_http_info(org_id, group_id)
+> <Array(<AdminGroupsGetMembersResponse>, Integer, Hash)> admin_groups_get_members_with_http_info(org_id, group_id, opts)
 
 ```ruby
 begin
   # Get group members
-  data, status_code, headers = api_instance.admin_groups_get_members_with_http_info(org_id, group_id)
+  data, status_code, headers = api_instance.admin_groups_get_members_with_http_info(org_id, group_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AdminGroupsGetMembersResponse>
@@ -456,6 +460,8 @@ end
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
 | **group_id** | **String** |  |  |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Members per page (1 to 100). | [optional][default to 25] |
 
 ### Return type
 
@@ -547,7 +553,7 @@ end
 
 ## admin_groups_list
 
-> <AdminGroupsListResponse> admin_groups_list(org_id)
+> <AdminGroupsListResponse> admin_groups_list(org_id, opts)
 
 List all groups in the organization
 
@@ -569,10 +575,17 @@ end
 
 api_instance = LumoAuthApiClient::AdminGroupsApi.new
 org_id = 'org_id_example' # String | 
+opts = {
+  page: 56, # Integer | Page number.
+  limit: 56, # Integer | Groups per page (1 to 100).
+  search: 'search_example', # String | Groups whose name or slug contains this text (case-sensitive).
+  sort_by: 'name', # String | Sort field.
+  sort_dir: 'ASC' # String | Sort direction.
+}
 
 begin
   # List all groups in the organization
-  result = api_instance.admin_groups_list(org_id)
+  result = api_instance.admin_groups_list(org_id, opts)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminGroupsApi->admin_groups_list: #{e}"
@@ -583,12 +596,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AdminGroupsListResponse>, Integer, Hash)> admin_groups_list_with_http_info(org_id)
+> <Array(<AdminGroupsListResponse>, Integer, Hash)> admin_groups_list_with_http_info(org_id, opts)
 
 ```ruby
 begin
   # List all groups in the organization
-  data, status_code, headers = api_instance.admin_groups_list_with_http_info(org_id)
+  data, status_code, headers = api_instance.admin_groups_list_with_http_info(org_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AdminGroupsListResponse>
@@ -602,6 +615,11 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
+| **page** | **Integer** | Page number. | [optional][default to 1] |
+| **limit** | **Integer** | Groups per page (1 to 100). | [optional][default to 25] |
+| **search** | **String** | Groups whose name or slug contains this text (case-sensitive). | [optional] |
+| **sort_by** | **String** | Sort field. | [optional][default to &#39;name&#39;] |
+| **sort_dir** | **String** | Sort direction. | [optional][default to &#39;ASC&#39;] |
 
 ### Return type
 

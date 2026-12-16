@@ -51,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * AuthenticationSettingsMfaPolicy
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-29T01:51:42.344070551Z[Etc/UTC]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class AuthenticationSettingsMfaPolicy {
   /**
    * Gets or Sets requirement
@@ -64,7 +64,9 @@ public class AuthenticationSettingsMfaPolicy {
     
     REQUIRED("required"),
     
-    RISK_BASED("risk_based");
+    RISK_BASED("risk_based"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -87,7 +89,7 @@ public class AuthenticationSettingsMfaPolicy {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<RequirementEnum> {
@@ -127,7 +129,9 @@ public class AuthenticationSettingsMfaPolicy {
     
     SMS_OTP("sms_otp"),
     
-    EMAIL_OTP("email_otp");
+    EMAIL_OTP("email_otp"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
     private String value;
 
@@ -150,7 +154,7 @@ public class AuthenticationSettingsMfaPolicy {
           return b;
         }
       }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+      return UNKNOWN_DEFAULT_OPEN_API;
     }
 
     public static class Adapter extends TypeAdapter<AllowedFactorsEnum> {
@@ -696,12 +700,7 @@ public class AuthenticationSettingsMfaPolicy {
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
-      // check to see if the JSON string contains additional fields
-      for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!AuthenticationSettingsMfaPolicy.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `AuthenticationSettingsMfaPolicy` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
+      // Fields that this version does not know are ignored: a newer server can send them.
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("requirement") != null && !jsonObj.get("requirement").isJsonNull()) && !jsonObj.get("requirement").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `requirement` to be a primitive type in the JSON string but got `%s`", jsonObj.get("requirement").toString()));

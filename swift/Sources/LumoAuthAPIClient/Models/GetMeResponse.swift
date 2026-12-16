@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct GetMeResponse: Codable, JSONEncodable, Hashable {
 
-    public enum SubjectType: String, Codable, CaseIterable {
+    public enum SubjectType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case user = "user"
         case agent = "agent"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var subjectType: SubjectType?
     public var id: String?

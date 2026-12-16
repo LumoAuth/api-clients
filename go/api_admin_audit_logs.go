@@ -325,7 +325,7 @@ func (r ApiAdminAuditLogsExportRequest) IpAddress(ipAddress string) ApiAdminAudi
 	return r
 }
 
-// Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+// Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
 func (r ApiAdminAuditLogsExportRequest) Search(search string) ApiAdminAuditLogsExportRequest {
 	r.search = &search
 	return r
@@ -697,7 +697,7 @@ func (r ApiAdminAuditLogsListRequest) IpAddress(ipAddress string) ApiAdminAuditL
 	return r
 }
 
-// Text in the message, error message, event type, actor id or name, target name, client id or trace ID.
+// Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
 func (r ApiAdminAuditLogsListRequest) Search(search string) ApiAdminAuditLogsListRequest {
 	r.search = &search
 	return r

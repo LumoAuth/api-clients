@@ -671,16 +671,7 @@ class RegisterClientRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         if (is_null($applicationType)) {
             throw new \InvalidArgumentException('non-nullable applicationType cannot be null');
         }
-        $allowedValues = $this->getApplicationTypeAllowableValues();
-        if (!in_array($applicationType, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'applicationType', must be one of '%s'",
-                    $applicationType,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['applicationType'] = $applicationType;
 
         return $this;

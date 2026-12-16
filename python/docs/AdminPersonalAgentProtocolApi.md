@@ -98,6 +98,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | The checks |  -  |
 **422** | validation_error: the domain is not one of the organization&#39;s Company domains. |  -  |
+**429** | rate_limit_exceeded, with Retry-After: at most 20 checks a minute for one organization. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

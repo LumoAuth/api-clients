@@ -17,7 +17,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictStr, field_validator
+from typing import Optional
 from typing_extensions import Annotated
 from lumoauth_api_client.models.admin_client_tokens_revoke_all_response import AdminClientTokensRevokeAllResponse
 from lumoauth_api_client.models.admin_sessions_count_response import AdminSessionsCountResponse
@@ -869,6 +870,9 @@ class AdminSessionsApi:
     def admin_sessions_list(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Sessions per page (1 to 100).")] = None,
+        user_id: Annotated[Optional[StrictStr], Field(description="Only sessions of this user (ID or email address).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -888,6 +892,12 @@ class AdminSessionsApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Sessions per page (1 to 100).
+        :type limit: int
+        :param user_id: Only sessions of this user (ID or email address).
+        :type user_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -912,6 +922,9 @@ class AdminSessionsApi:
 
         _param = self._admin_sessions_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            user_id=user_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -936,6 +949,9 @@ class AdminSessionsApi:
     def admin_sessions_list_with_http_info(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Sessions per page (1 to 100).")] = None,
+        user_id: Annotated[Optional[StrictStr], Field(description="Only sessions of this user (ID or email address).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -955,6 +971,12 @@ class AdminSessionsApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Sessions per page (1 to 100).
+        :type limit: int
+        :param user_id: Only sessions of this user (ID or email address).
+        :type user_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -979,6 +1001,9 @@ class AdminSessionsApi:
 
         _param = self._admin_sessions_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            user_id=user_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1003,6 +1028,9 @@ class AdminSessionsApi:
     def admin_sessions_list_without_preload_content(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Sessions per page (1 to 100).")] = None,
+        user_id: Annotated[Optional[StrictStr], Field(description="Only sessions of this user (ID or email address).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1022,6 +1050,12 @@ class AdminSessionsApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Sessions per page (1 to 100).
+        :type limit: int
+        :param user_id: Only sessions of this user (ID or email address).
+        :type user_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1046,6 +1080,9 @@ class AdminSessionsApi:
 
         _param = self._admin_sessions_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            user_id=user_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1065,6 +1102,9 @@ class AdminSessionsApi:
     def _admin_sessions_list_serialize(
         self,
         org_id,
+        page,
+        limit,
+        user_id,
         _request_auth,
         _content_type,
         _headers,
@@ -1089,6 +1129,18 @@ class AdminSessionsApi:
         if org_id is not None:
             _path_params['orgId'] = org_id
         # process the query parameters
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if user_id is not None:
+            
+            _query_params.append(('userId', user_id))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -1963,6 +2015,11 @@ class AdminSessionsApi:
     def admin_tokens_list(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Tokens per page (1 to 100).")] = None,
+        revoked: Annotated[Optional[StrictBool], Field(description="Only revoked (`true`) or not revoked (`false`) tokens.")] = None,
+        client_id: Annotated[Optional[StrictStr], Field(description="Only tokens issued to the client with this client ID.")] = None,
+        user_id: Annotated[Optional[StrictStr], Field(description="Only tokens of the user with this ID.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1982,6 +2039,16 @@ class AdminSessionsApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Tokens per page (1 to 100).
+        :type limit: int
+        :param revoked: Only revoked (`true`) or not revoked (`false`) tokens.
+        :type revoked: bool
+        :param client_id: Only tokens issued to the client with this client ID.
+        :type client_id: str
+        :param user_id: Only tokens of the user with this ID.
+        :type user_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2006,6 +2073,11 @@ class AdminSessionsApi:
 
         _param = self._admin_tokens_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            revoked=revoked,
+            client_id=client_id,
+            user_id=user_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2030,6 +2102,11 @@ class AdminSessionsApi:
     def admin_tokens_list_with_http_info(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Tokens per page (1 to 100).")] = None,
+        revoked: Annotated[Optional[StrictBool], Field(description="Only revoked (`true`) or not revoked (`false`) tokens.")] = None,
+        client_id: Annotated[Optional[StrictStr], Field(description="Only tokens issued to the client with this client ID.")] = None,
+        user_id: Annotated[Optional[StrictStr], Field(description="Only tokens of the user with this ID.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2049,6 +2126,16 @@ class AdminSessionsApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Tokens per page (1 to 100).
+        :type limit: int
+        :param revoked: Only revoked (`true`) or not revoked (`false`) tokens.
+        :type revoked: bool
+        :param client_id: Only tokens issued to the client with this client ID.
+        :type client_id: str
+        :param user_id: Only tokens of the user with this ID.
+        :type user_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2073,6 +2160,11 @@ class AdminSessionsApi:
 
         _param = self._admin_tokens_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            revoked=revoked,
+            client_id=client_id,
+            user_id=user_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2097,6 +2189,11 @@ class AdminSessionsApi:
     def admin_tokens_list_without_preload_content(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Tokens per page (1 to 100).")] = None,
+        revoked: Annotated[Optional[StrictBool], Field(description="Only revoked (`true`) or not revoked (`false`) tokens.")] = None,
+        client_id: Annotated[Optional[StrictStr], Field(description="Only tokens issued to the client with this client ID.")] = None,
+        user_id: Annotated[Optional[StrictStr], Field(description="Only tokens of the user with this ID.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2116,6 +2213,16 @@ class AdminSessionsApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Tokens per page (1 to 100).
+        :type limit: int
+        :param revoked: Only revoked (`true`) or not revoked (`false`) tokens.
+        :type revoked: bool
+        :param client_id: Only tokens issued to the client with this client ID.
+        :type client_id: str
+        :param user_id: Only tokens of the user with this ID.
+        :type user_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2140,6 +2247,11 @@ class AdminSessionsApi:
 
         _param = self._admin_tokens_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            revoked=revoked,
+            client_id=client_id,
+            user_id=user_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2159,6 +2271,11 @@ class AdminSessionsApi:
     def _admin_tokens_list_serialize(
         self,
         org_id,
+        page,
+        limit,
+        revoked,
+        client_id,
+        user_id,
         _request_auth,
         _content_type,
         _headers,
@@ -2183,6 +2300,26 @@ class AdminSessionsApi:
         if org_id is not None:
             _path_params['orgId'] = org_id
         # process the query parameters
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if revoked is not None:
+            
+            _query_params.append(('revoked', revoked))
+            
+        if client_id is not None:
+            
+            _query_params.append(('clientId', client_id))
+            
+        if user_id is not None:
+            
+            _query_params.append(('userId', user_id))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

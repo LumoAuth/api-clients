@@ -68,6 +68,12 @@ export interface AdminAgentsCreateRequest {
      * @memberof AdminAgentsCreateRequest
      */
     'canActOnBehalfOfUsers'?: boolean;
+    /**
+     * The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key.
+     * @type {string}
+     * @memberof AdminAgentsCreateRequest
+     */
+    'ownerId'?: string;
 }
 
 /**

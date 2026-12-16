@@ -38,12 +38,7 @@ class GetJwksResponseKeysItem(BaseModel):
     y: Optional[StrictStr] = Field(default=None, description="EC y coordinate, base64url (EC keys).")
     __properties: ClassVar[List[str]] = ["kty", "kid", "use", "alg", "n", "e", "crv", "x", "y"]
 
-    @field_validator('kty')
-    def kty_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set(['RSA', 'EC']):
-            raise ValueError("must be one of enum values ('RSA', 'EC')")
-        return value
+    # `kty` is one of: 'RSA', 'EC'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

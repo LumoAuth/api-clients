@@ -166,8 +166,8 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
-        /// <returns>UpdateClientResponse</returns>
-        UpdateClientResponse DisableClient(string orgId, string clientId);
+        /// <returns>EnableClientResponse</returns>
+        EnableClientResponse DisableClient(string orgId, string clientId);
 
         /// <summary>
         /// Disable an OAuth client
@@ -178,8 +178,8 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
-        /// <returns>ApiResponse of UpdateClientResponse</returns>
-        ApiResponse<UpdateClientResponse> DisableClientWithHttpInfo(string orgId, string clientId);
+        /// <returns>ApiResponse of EnableClientResponse</returns>
+        ApiResponse<EnableClientResponse> DisableClientWithHttpInfo(string orgId, string clientId);
         /// <summary>
         /// Enable an OAuth client
         /// </summary>
@@ -189,8 +189,8 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
-        /// <returns>UpdateClientResponse</returns>
-        UpdateClientResponse EnableClient(string orgId, string clientId);
+        /// <returns>EnableClientResponse</returns>
+        EnableClientResponse EnableClient(string orgId, string clientId);
 
         /// <summary>
         /// Enable an OAuth client
@@ -201,8 +201,8 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
-        /// <returns>ApiResponse of UpdateClientResponse</returns>
-        ApiResponse<UpdateClientResponse> EnableClientWithHttpInfo(string orgId, string clientId);
+        /// <returns>ApiResponse of EnableClientResponse</returns>
+        ApiResponse<EnableClientResponse> EnableClientWithHttpInfo(string orgId, string clientId);
         /// <summary>
         /// Get an authorization details type
         /// </summary>
@@ -289,8 +289,12 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Clients per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Clients whose name or client ID contains this text (case-sensitive). (optional)</param>
+        /// <param name="isPublic">Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)</param>
         /// <returns>ListClientsResponse</returns>
-        ListClientsResponse ListClients(string orgId);
+        ListClientsResponse ListClients(string orgId, int? page = default, int? limit = default, string? search = default, bool? isPublic = default);
 
         /// <summary>
         /// List OAuth clients
@@ -300,8 +304,12 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Clients per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Clients whose name or client ID contains this text (case-sensitive). (optional)</param>
+        /// <param name="isPublic">Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)</param>
         /// <returns>ApiResponse of ListClientsResponse</returns>
-        ApiResponse<ListClientsResponse> ListClientsWithHttpInfo(string orgId);
+        ApiResponse<ListClientsResponse> ListClientsWithHttpInfo(string orgId, int? page = default, int? limit = default, string? search = default, bool? isPublic = default);
         /// <summary>
         /// Change keys of an OAuth client&#39;s login and/or consent page branding
         /// </summary>
@@ -641,8 +649,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of UpdateClientResponse</returns>
-        System.Threading.Tasks.Task<UpdateClientResponse> DisableClientAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of EnableClientResponse</returns>
+        System.Threading.Tasks.Task<EnableClientResponse> DisableClientAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Disable an OAuth client
@@ -654,8 +662,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (UpdateClientResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UpdateClientResponse>> DisableClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (EnableClientResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<EnableClientResponse>> DisableClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Enable an OAuth client
         /// </summary>
@@ -666,8 +674,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of UpdateClientResponse</returns>
-        System.Threading.Tasks.Task<UpdateClientResponse> EnableClientAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of EnableClientResponse</returns>
+        System.Threading.Tasks.Task<EnableClientResponse> EnableClientAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Enable an OAuth client
@@ -679,8 +687,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (UpdateClientResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UpdateClientResponse>> EnableClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (EnableClientResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<EnableClientResponse>> EnableClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get an authorization details type
         /// </summary>
@@ -787,9 +795,13 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Clients per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Clients whose name or client ID contains this text (case-sensitive). (optional)</param>
+        /// <param name="isPublic">Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListClientsResponse</returns>
-        System.Threading.Tasks.Task<ListClientsResponse> ListClientsAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ListClientsResponse> ListClientsAsync(string orgId, int? page = default, int? limit = default, string? search = default, bool? isPublic = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List OAuth clients
@@ -799,9 +811,13 @@ namespace LumoAuth.ApiClient.Api
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Clients per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Clients whose name or client ID contains this text (case-sensitive). (optional)</param>
+        /// <param name="isPublic">Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListClientsResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ListClientsResponse>> ListClientsWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<ListClientsResponse>> ListClientsWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? search = default, bool? isPublic = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Change keys of an OAuth client&#39;s login and/or consent page branding
         /// </summary>
@@ -2120,10 +2136,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
-        /// <returns>UpdateClientResponse</returns>
-        public UpdateClientResponse DisableClient(string orgId, string clientId)
+        /// <returns>EnableClientResponse</returns>
+        public EnableClientResponse DisableClient(string orgId, string clientId)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> localVarResponse = DisableClientWithHttpInfo(orgId, clientId);
+            LumoAuth.ApiClient.Client.ApiResponse<EnableClientResponse> localVarResponse = DisableClientWithHttpInfo(orgId, clientId);
             return localVarResponse.Data;
         }
 
@@ -2133,8 +2149,8 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
-        /// <returns>ApiResponse of UpdateClientResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> DisableClientWithHttpInfo(string orgId, string clientId)
+        /// <returns>ApiResponse of EnableClientResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<EnableClientResponse> DisableClientWithHttpInfo(string orgId, string clientId)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2176,7 +2192,7 @@ namespace LumoAuth.ApiClient.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<UpdateClientResponse>("/orgs/{orgId}/api/v1/admin/clients/{clientId}/disable", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<EnableClientResponse>("/orgs/{orgId}/api/v1/admin/clients/{clientId}/disable", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2194,10 +2210,10 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of UpdateClientResponse</returns>
-        public async System.Threading.Tasks.Task<UpdateClientResponse> DisableClientAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of EnableClientResponse</returns>
+        public async System.Threading.Tasks.Task<EnableClientResponse> DisableClientAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> localVarResponse = await DisableClientWithHttpInfoAsync(orgId, clientId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<EnableClientResponse> localVarResponse = await DisableClientWithHttpInfoAsync(orgId, clientId, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2208,8 +2224,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (UpdateClientResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse>> DisableClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (EnableClientResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<EnableClientResponse>> DisableClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2254,7 +2270,7 @@ namespace LumoAuth.ApiClient.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<UpdateClientResponse>("/orgs/{orgId}/api/v1/admin/clients/{clientId}/disable", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<EnableClientResponse>("/orgs/{orgId}/api/v1/admin/clients/{clientId}/disable", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2271,10 +2287,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
-        /// <returns>UpdateClientResponse</returns>
-        public UpdateClientResponse EnableClient(string orgId, string clientId)
+        /// <returns>EnableClientResponse</returns>
+        public EnableClientResponse EnableClient(string orgId, string clientId)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> localVarResponse = EnableClientWithHttpInfo(orgId, clientId);
+            LumoAuth.ApiClient.Client.ApiResponse<EnableClientResponse> localVarResponse = EnableClientWithHttpInfo(orgId, clientId);
             return localVarResponse.Data;
         }
 
@@ -2284,8 +2300,8 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
-        /// <returns>ApiResponse of UpdateClientResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> EnableClientWithHttpInfo(string orgId, string clientId)
+        /// <returns>ApiResponse of EnableClientResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<EnableClientResponse> EnableClientWithHttpInfo(string orgId, string clientId)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2327,7 +2343,7 @@ namespace LumoAuth.ApiClient.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<UpdateClientResponse>("/orgs/{orgId}/api/v1/admin/clients/{clientId}/enable", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<EnableClientResponse>("/orgs/{orgId}/api/v1/admin/clients/{clientId}/enable", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2345,10 +2361,10 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of UpdateClientResponse</returns>
-        public async System.Threading.Tasks.Task<UpdateClientResponse> EnableClientAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of EnableClientResponse</returns>
+        public async System.Threading.Tasks.Task<EnableClientResponse> EnableClientAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse> localVarResponse = await EnableClientWithHttpInfoAsync(orgId, clientId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<EnableClientResponse> localVarResponse = await EnableClientWithHttpInfoAsync(orgId, clientId, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2359,8 +2375,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="orgId"></param>
         /// <param name="clientId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (UpdateClientResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<UpdateClientResponse>> EnableClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (EnableClientResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<EnableClientResponse>> EnableClientWithHttpInfoAsync(string orgId, string clientId, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -2405,7 +2421,7 @@ namespace LumoAuth.ApiClient.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<UpdateClientResponse>("/orgs/{orgId}/api/v1/admin/clients/{clientId}/enable", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<EnableClientResponse>("/orgs/{orgId}/api/v1/admin/clients/{clientId}/enable", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -3011,10 +3027,14 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Clients per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Clients whose name or client ID contains this text (case-sensitive). (optional)</param>
+        /// <param name="isPublic">Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)</param>
         /// <returns>ListClientsResponse</returns>
-        public ListClientsResponse ListClients(string orgId)
+        public ListClientsResponse ListClients(string orgId, int? page = default, int? limit = default, string? search = default, bool? isPublic = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<ListClientsResponse> localVarResponse = ListClientsWithHttpInfo(orgId);
+            LumoAuth.ApiClient.Client.ApiResponse<ListClientsResponse> localVarResponse = ListClientsWithHttpInfo(orgId, page, limit, search, isPublic);
             return localVarResponse.Data;
         }
 
@@ -3023,8 +3043,12 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Clients per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Clients whose name or client ID contains this text (case-sensitive). (optional)</param>
+        /// <param name="isPublic">Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)</param>
         /// <returns>ApiResponse of ListClientsResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<ListClientsResponse> ListClientsWithHttpInfo(string orgId)
+        public LumoAuth.ApiClient.Client.ApiResponse<ListClientsResponse> ListClientsWithHttpInfo(string orgId, int? page = default, int? limit = default, string? search = default, bool? isPublic = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -3047,6 +3071,22 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (isPublic != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "isPublic", isPublic));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -3077,11 +3117,15 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Clients per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Clients whose name or client ID contains this text (case-sensitive). (optional)</param>
+        /// <param name="isPublic">Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListClientsResponse</returns>
-        public async System.Threading.Tasks.Task<ListClientsResponse> ListClientsAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<ListClientsResponse> ListClientsAsync(string orgId, int? page = default, int? limit = default, string? search = default, bool? isPublic = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<ListClientsResponse> localVarResponse = await ListClientsWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<ListClientsResponse> localVarResponse = await ListClientsWithHttpInfoAsync(orgId, page, limit, search, isPublic, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3090,9 +3134,13 @@ namespace LumoAuth.ApiClient.Api
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
+        /// <param name="page">Page number. (optional, default to 1)</param>
+        /// <param name="limit">Clients per page (1 to 100). (optional, default to 25)</param>
+        /// <param name="search">Clients whose name or client ID contains this text (case-sensitive). (optional)</param>
+        /// <param name="isPublic">Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListClientsResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<ListClientsResponse>> ListClientsWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<ListClientsResponse>> ListClientsWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? search = default, bool? isPublic = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -3117,6 +3165,22 @@ namespace LumoAuth.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (search != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "search", search));
+            }
+            if (isPublic != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "isPublic", isPublic));
+            }
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))

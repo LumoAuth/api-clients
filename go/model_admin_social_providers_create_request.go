@@ -835,7 +835,6 @@ func (o *AdminSocialProvidersCreateRequest) UnmarshalJSON(data []byte) (err erro
 	varAdminSocialProvidersCreateRequest := _AdminSocialProvidersCreateRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminSocialProvidersCreateRequest)
 
 	if err != nil {

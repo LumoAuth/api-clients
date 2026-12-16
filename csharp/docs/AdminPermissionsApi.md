@@ -322,7 +322,7 @@ catch (ApiException e)
 
 <a id="adminpermissionslist"></a>
 # **AdminPermissionsList**
-> AdminPermissionsListResponse AdminPermissionsList (string orgId)
+> AdminPermissionsListResponse AdminPermissionsList (string orgId, int? page = null, int? limit = null, string? search = null, string? resource = null, string? sortBy = null, string? sortDir = null)
 
 List all available permissions for the organization
 
@@ -355,11 +355,17 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdminPermissionsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
+            var page = 1;  // int? | Page number. (optional)  (default to 1)
+            var limit = 25;  // int? | Permissions per page (1 to 100). (optional)  (default to 25)
+            var search = "search_example";  // string? | Permissions whose name or slug contains this text (case-sensitive). (optional) 
+            var resource = "resource_example";  // string? | Only permissions on this resource. (optional) 
+            var sortBy = "name";  // string? | Sort field. (optional)  (default to name)
+            var sortDir = "ASC";  // string? | Sort direction. (optional)  (default to ASC)
 
             try
             {
                 // List all available permissions for the organization
-                AdminPermissionsListResponse result = apiInstance.AdminPermissionsList(orgId);
+                AdminPermissionsListResponse result = apiInstance.AdminPermissionsList(orgId, page, limit, search, resource, sortBy, sortDir);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -380,7 +386,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List all available permissions for the organization
-    ApiResponse<AdminPermissionsListResponse> response = apiInstance.AdminPermissionsListWithHttpInfo(orgId);
+    ApiResponse<AdminPermissionsListResponse> response = apiInstance.AdminPermissionsListWithHttpInfo(orgId, page, limit, search, resource, sortBy, sortDir);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -398,6 +404,12 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
+| **page** | **int?** | Page number. | [optional] [default to 1] |
+| **limit** | **int?** | Permissions per page (1 to 100). | [optional] [default to 25] |
+| **search** | **string?** | Permissions whose name or slug contains this text (case-sensitive). | [optional]  |
+| **resource** | **string?** | Only permissions on this resource. | [optional]  |
+| **sortBy** | **string?** | Sort field. | [optional] [default to name] |
+| **sortDir** | **string?** | Sort direction. | [optional] [default to ASC] |
 
 ### Return type
 

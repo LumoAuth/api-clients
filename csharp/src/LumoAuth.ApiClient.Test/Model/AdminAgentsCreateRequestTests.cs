@@ -126,5 +126,14 @@ namespace LumoAuth.ApiClient.Test.Model
         {
             // TODO unit test for the property 'CanActOnBehalfOfUsers'
         }
+
+        /// <summary>
+        /// Test the property 'OwnerId'
+        /// </summary>
+        [Fact]
+        public void OwnerIdTest()
+        {
+            // TODO unit test for the property 'OwnerId'
+        }
     }
 }

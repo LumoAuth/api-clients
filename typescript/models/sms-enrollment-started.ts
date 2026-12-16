@@ -37,7 +37,7 @@ export interface SmsEnrollmentStarted {
      * @type {string}
      * @memberof SmsEnrollmentStarted
      */
-    'masked_phone'?: string;
+    'masked_phone': string;
     /**
      * Seconds until a new code may be requested
      * @type {number}

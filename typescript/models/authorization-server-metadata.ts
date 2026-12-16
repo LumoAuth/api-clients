@@ -237,7 +237,7 @@ export interface AuthorizationServerMetadata {
      */
     'protected_resources'?: Array<string>;
     /**
-     * Only when the organization accepts ID-JAGs.
+     * Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag) or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).
      * @type {Array<string>}
      * @memberof AuthorizationServerMetadata
      */

@@ -109,7 +109,6 @@ func (o *SetClientScopesRequest) UnmarshalJSON(data []byte) (err error) {
 	varSetClientScopesRequest := _SetClientScopesRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varSetClientScopesRequest)
 
 	if err != nil {

@@ -12,10 +12,11 @@ import AnyCodable
 
 public struct AdminIdentitiesLinkRequest: Codable, JSONEncodable, Hashable {
 
-    public enum ModelType: String, Codable, CaseIterable {
+    public enum ModelType: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case saml = "saml"
         case oidc = "oidc"
         case ldap = "ldap"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var type: ModelType
     /** SAML IdP config id (type=saml) or OpenID Connect connection id (type=oidc) */

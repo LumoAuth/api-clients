@@ -190,10 +190,13 @@ export const AdminSessionsApiAxiosParamCreator = function (configuration?: Confi
          * Paginated active sessions for the organization (expired and idle-timed-out sessions are invalidated first). Optional `userId` filter accepts a user UUID or email.
          * @summary List active sessions
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Sessions per page (1 to 100).
+         * @param {string} [userId] Only sessions of this user (ID or email address).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminSessionsList: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminSessionsList: async (orgId: string, page?: number, limit?: number, userId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminSessionsList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/sessions`
@@ -215,6 +218,18 @@ export const AdminSessionsApiAxiosParamCreator = function (configuration?: Confi
             // authentication BearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (userId !== undefined) {
+                localVarQueryParameter['userId'] = userId;
+            }
 
 
     
@@ -364,10 +379,15 @@ export const AdminSessionsApiAxiosParamCreator = function (configuration?: Confi
          * Paginated OPAQUE access tokens issued by the organization\'s clients: the ones that LumoAuth stores. JWT access tokens (the default format of a new application) are not stored and never appear here, and neither do refresh tokens. To end a user\'s or a client\'s tokens of every kind, use POST /users/{userId}/tokens/revoke or POST /clients/{clientId}/tokens/revoke; a single token is revoked with the OAuth revocation endpoint (RFC 7009). Filters: `revoked` (bool), `clientId`, `userId`.
          * @summary List stored (opaque) access tokens
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Tokens per page (1 to 100).
+         * @param {boolean} [revoked] Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens.
+         * @param {string} [clientId] Only tokens issued to the client with this client ID.
+         * @param {string} [userId] Only tokens of the user with this ID.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminTokensList: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminTokensList: async (orgId: string, page?: number, limit?: number, revoked?: boolean, clientId?: string, userId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminTokensList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tokens`
@@ -389,6 +409,26 @@ export const AdminSessionsApiAxiosParamCreator = function (configuration?: Confi
             // authentication BearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (revoked !== undefined) {
+                localVarQueryParameter['revoked'] = revoked;
+            }
+
+            if (clientId !== undefined) {
+                localVarQueryParameter['clientId'] = clientId;
+            }
+
+            if (userId !== undefined) {
+                localVarQueryParameter['userId'] = userId;
+            }
 
 
     
@@ -726,11 +766,14 @@ export const AdminSessionsApiFp = function(configuration?: Configuration) {
          * Paginated active sessions for the organization (expired and idle-timed-out sessions are invalidated first). Optional `userId` filter accepts a user UUID or email.
          * @summary List active sessions
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Sessions per page (1 to 100).
+         * @param {string} [userId] Only sessions of this user (ID or email address).
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminSessionsList(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminSessionsListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminSessionsList(orgId, options);
+        async adminSessionsList(orgId: string, page?: number, limit?: number, userId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminSessionsListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminSessionsList(orgId, page, limit, userId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminSessionsApi.adminSessionsList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -780,11 +823,16 @@ export const AdminSessionsApiFp = function(configuration?: Configuration) {
          * Paginated OPAQUE access tokens issued by the organization\'s clients: the ones that LumoAuth stores. JWT access tokens (the default format of a new application) are not stored and never appear here, and neither do refresh tokens. To end a user\'s or a client\'s tokens of every kind, use POST /users/{userId}/tokens/revoke or POST /clients/{clientId}/tokens/revoke; a single token is revoked with the OAuth revocation endpoint (RFC 7009). Filters: `revoked` (bool), `clientId`, `userId`.
          * @summary List stored (opaque) access tokens
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Tokens per page (1 to 100).
+         * @param {boolean} [revoked] Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens.
+         * @param {string} [clientId] Only tokens issued to the client with this client ID.
+         * @param {string} [userId] Only tokens of the user with this ID.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminTokensList(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminTokensListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminTokensList(orgId, options);
+        async adminTokensList(orgId: string, page?: number, limit?: number, revoked?: boolean, clientId?: string, userId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminTokensListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminTokensList(orgId, page, limit, revoked, clientId, userId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminSessionsApi.adminTokensList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -921,7 +969,7 @@ export const AdminSessionsApiFactory = function (configuration?: Configuration, 
          * @throws {RequiredError}
          */
         adminSessionsList(requestParameters: AdminSessionsApiAdminSessionsListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminSessionsListResponse> {
-            return localVarFp.adminSessionsList(requestParameters.orgId, options).then((request) => request(axios, basePath));
+            return localVarFp.adminSessionsList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.userId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -961,7 +1009,7 @@ export const AdminSessionsApiFactory = function (configuration?: Configuration, 
          * @throws {RequiredError}
          */
         adminTokensList(requestParameters: AdminSessionsApiAdminTokensListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminTokensListResponse> {
-            return localVarFp.adminTokensList(requestParameters.orgId, options).then((request) => request(axios, basePath));
+            return localVarFp.adminTokensList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.revoked, requestParameters.clientId, requestParameters.userId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1242,6 +1290,27 @@ export interface AdminSessionsApiAdminSessionsListRequest {
      * @memberof AdminSessionsApiAdminSessionsList
      */
     readonly orgId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminSessionsApiAdminSessionsList
+     */
+    readonly page?: number
+
+    /**
+     * Sessions per page (1 to 100).
+     * @type {number}
+     * @memberof AdminSessionsApiAdminSessionsList
+     */
+    readonly limit?: number
+
+    /**
+     * Only sessions of this user (ID or email address).
+     * @type {string}
+     * @memberof AdminSessionsApiAdminSessionsList
+     */
+    readonly userId?: string
 }
 
 /**
@@ -1312,6 +1381,41 @@ export interface AdminSessionsApiAdminTokensListRequest {
      * @memberof AdminSessionsApiAdminTokensList
      */
     readonly orgId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminSessionsApiAdminTokensList
+     */
+    readonly page?: number
+
+    /**
+     * Tokens per page (1 to 100).
+     * @type {number}
+     * @memberof AdminSessionsApiAdminTokensList
+     */
+    readonly limit?: number
+
+    /**
+     * Only revoked (&#x60;true&#x60;) or not revoked (&#x60;false&#x60;) tokens.
+     * @type {boolean}
+     * @memberof AdminSessionsApiAdminTokensList
+     */
+    readonly revoked?: boolean
+
+    /**
+     * Only tokens issued to the client with this client ID.
+     * @type {string}
+     * @memberof AdminSessionsApiAdminTokensList
+     */
+    readonly clientId?: string
+
+    /**
+     * Only tokens of the user with this ID.
+     * @type {string}
+     * @memberof AdminSessionsApiAdminTokensList
+     */
+    readonly userId?: string
 }
 
 /**
@@ -1492,7 +1596,7 @@ export class AdminSessionsApi extends BaseAPI implements AdminSessionsApiInterfa
      * @memberof AdminSessionsApi
      */
     public adminSessionsList(requestParameters: AdminSessionsApiAdminSessionsListRequest, options?: RawAxiosRequestConfig) {
-        return AdminSessionsApiFp(this.configuration).adminSessionsList(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+        return AdminSessionsApiFp(this.configuration).adminSessionsList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.userId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1540,7 +1644,7 @@ export class AdminSessionsApi extends BaseAPI implements AdminSessionsApiInterfa
      * @memberof AdminSessionsApi
      */
     public adminTokensList(requestParameters: AdminSessionsApiAdminTokensListRequest, options?: RawAxiosRequestConfig) {
-        return AdminSessionsApiFp(this.configuration).adminTokensList(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+        return AdminSessionsApiFp(this.configuration).adminTokensList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.revoked, requestParameters.clientId, requestParameters.userId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

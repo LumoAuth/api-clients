@@ -339,6 +339,9 @@ class PushEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSeriali
             );
         }
 
+        if ($this->container['activationCode'] === null) {
+            $invalidProperties[] = "'activationCode' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -403,16 +406,7 @@ class PushEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSeriali
         if (is_null($state)) {
             throw new \InvalidArgumentException('non-nullable state cannot be null');
         }
-        $allowedValues = $this->getStateAllowableValues();
-        if (!in_array($state, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'state', must be one of '%s'",
-                    $state,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['state'] = $state;
 
         return $this;
@@ -509,7 +503,7 @@ class PushEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets activationCode
      *
-     * @return string|null
+     * @return string
      */
     public function getActivationCode()
     {
@@ -519,7 +513,7 @@ class PushEnrollmentStarted implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets activationCode
      *
-     * @param string|null $activationCode activationCode
+     * @param string $activationCode activationCode
      *
      * @return self
      */

@@ -394,7 +394,7 @@ public class Example {
 
 <a id="adminGroupsGetMembers"></a>
 # **adminGroupsGetMembers**
-> AdminGroupsGetMembersResponse adminGroupsGetMembers(orgId, groupId)
+> AdminGroupsGetMembersResponse adminGroupsGetMembers(orgId, groupId, page, limit)
 
 Get group members
 
@@ -426,8 +426,10 @@ public class Example {
     AdminGroupsApi apiInstance = new AdminGroupsApi(defaultClient);
     String orgId = "orgId_example"; // String | 
     String groupId = "groupId_example"; // String | 
+    Integer page = 1; // Integer | Page number.
+    Integer limit = 25; // Integer | Members per page (1 to 100).
     try {
-      AdminGroupsGetMembersResponse result = apiInstance.adminGroupsGetMembers(orgId, groupId);
+      AdminGroupsGetMembersResponse result = apiInstance.adminGroupsGetMembers(orgId, groupId, page, limit);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminGroupsApi#adminGroupsGetMembers");
@@ -446,6 +448,8 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
 | **groupId** | **String**|  | |
+| **page** | **Integer**| Page number. | [optional] [default to 1] |
+| **limit** | **Integer**| Members per page (1 to 100). | [optional] [default to 25] |
 
 ### Return type
 
@@ -540,7 +544,7 @@ public class Example {
 
 <a id="adminGroupsList"></a>
 # **adminGroupsList**
-> AdminGroupsListResponse adminGroupsList(orgId)
+> AdminGroupsListResponse adminGroupsList(orgId, page, limit, search, sortBy, sortDir)
 
 List all groups in the organization
 
@@ -571,8 +575,13 @@ public class Example {
 
     AdminGroupsApi apiInstance = new AdminGroupsApi(defaultClient);
     String orgId = "orgId_example"; // String | 
+    Integer page = 1; // Integer | Page number.
+    Integer limit = 25; // Integer | Groups per page (1 to 100).
+    String search = "search_example"; // String | Groups whose name or slug contains this text (case-sensitive).
+    String sortBy = "name"; // String | Sort field.
+    String sortDir = "ASC"; // String | Sort direction.
     try {
-      AdminGroupsListResponse result = apiInstance.adminGroupsList(orgId);
+      AdminGroupsListResponse result = apiInstance.adminGroupsList(orgId, page, limit, search, sortBy, sortDir);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminGroupsApi#adminGroupsList");
@@ -590,6 +599,11 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
+| **page** | **Integer**| Page number. | [optional] [default to 1] |
+| **limit** | **Integer**| Groups per page (1 to 100). | [optional] [default to 25] |
+| **search** | **String**| Groups whose name or slug contains this text (case-sensitive). | [optional] |
+| **sortBy** | **String**| Sort field. | [optional] [default to name] [enum: name, slug, createdAt] |
+| **sortDir** | **String**| Sort direction. | [optional] [default to ASC] [enum: ASC, DESC] |
 
 ### Return type
 

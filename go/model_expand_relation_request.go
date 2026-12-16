@@ -137,7 +137,6 @@ func (o *ExpandRelationRequest) UnmarshalJSON(data []byte) (err error) {
 	varExpandRelationRequest := _ExpandRelationRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varExpandRelationRequest)
 
 	if err != nil {

@@ -69,6 +69,8 @@ type OAuthClient struct {
 	AttesterJwksUri NullableString `json:"attesterJwksUri,omitempty"`
 	// Detailed responses only. Whether the client may use token exchange (RFC 8693).
 	TokenExchangeEnabled *bool `json:"tokenExchangeEnabled,omitempty"`
+	// Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] = any.
+	AudienceUris []string `json:"audienceUris,omitempty"`
 	// Detailed responses only. The organization's authorization details types that the client may request (RFC 9396 authorization_details_types).
 	AuthorizationDetailsTypes []string `json:"authorizationDetailsTypes,omitempty"`
 }
@@ -951,6 +953,38 @@ func (o *OAuthClient) SetTokenExchangeEnabled(v bool) {
 	o.TokenExchangeEnabled = &v
 }
 
+// GetAudienceUris returns the AudienceUris field value if set, zero value otherwise.
+func (o *OAuthClient) GetAudienceUris() []string {
+	if o == nil || IsNil(o.AudienceUris) {
+		var ret []string
+		return ret
+	}
+	return o.AudienceUris
+}
+
+// GetAudienceUrisOk returns a tuple with the AudienceUris field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OAuthClient) GetAudienceUrisOk() ([]string, bool) {
+	if o == nil || IsNil(o.AudienceUris) {
+		return nil, false
+	}
+	return o.AudienceUris, true
+}
+
+// HasAudienceUris returns a boolean if a field has been set.
+func (o *OAuthClient) HasAudienceUris() bool {
+	if o != nil && !IsNil(o.AudienceUris) {
+		return true
+	}
+
+	return false
+}
+
+// SetAudienceUris gets a reference to the given []string and assigns it to the AudienceUris field.
+func (o *OAuthClient) SetAudienceUris(v []string) {
+	o.AudienceUris = v
+}
+
 // GetAuthorizationDetailsTypes returns the AuthorizationDetailsTypes field value if set, zero value otherwise.
 func (o *OAuthClient) GetAuthorizationDetailsTypes() []string {
 	if o == nil || IsNil(o.AuthorizationDetailsTypes) {
@@ -1058,6 +1092,9 @@ func (o OAuthClient) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TokenExchangeEnabled) {
 		toSerialize["tokenExchangeEnabled"] = o.TokenExchangeEnabled
 	}
+	if !IsNil(o.AudienceUris) {
+		toSerialize["audienceUris"] = o.AudienceUris
+	}
 	if !IsNil(o.AuthorizationDetailsTypes) {
 		toSerialize["authorizationDetailsTypes"] = o.AuthorizationDetailsTypes
 	}
@@ -1096,7 +1133,6 @@ func (o *OAuthClient) UnmarshalJSON(data []byte) (err error) {
 	varOAuthClient := _OAuthClient{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varOAuthClient)
 
 	if err != nil {

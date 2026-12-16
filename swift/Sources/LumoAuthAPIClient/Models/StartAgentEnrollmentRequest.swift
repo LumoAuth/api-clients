@@ -12,10 +12,11 @@ import AnyCodable
 
 public struct StartAgentEnrollmentRequest: Codable, JSONEncodable, Hashable {
 
-    public enum Host: String, Codable, CaseIterable {
+    public enum Host: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case openclaw = "openclaw"
         case hermes = "hermes"
         case other = "other"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let nameRule = StringRule(minLength: nil, maxLength: 100, pattern: nil)
     public static let hostLabelRule = StringRule(minLength: nil, maxLength: 100, pattern: nil)

@@ -16,6 +16,9 @@ pub struct CheckAbacBulkRequest {
     /// Each {\"resourceType\", \"action\", \"resourceId\"}.
     #[serde(rename = "checks")]
     pub checks: Vec<std::collections::HashMap<String, serde_json::Value>>,
+    /// Ask about this user instead of the caller, for every check. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+    #[serde(rename = "userId", skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<uuid::Uuid>,
     #[serde(rename = "environment", skip_serializing_if = "Option::is_none")]
     pub environment: Option<std::collections::HashMap<String, serde_json::Value>>,
 }
@@ -24,6 +27,7 @@ impl CheckAbacBulkRequest {
     pub fn new(checks: Vec<std::collections::HashMap<String, serde_json::Value>>) -> CheckAbacBulkRequest {
         CheckAbacBulkRequest {
             checks,
+            user_id: None,
             environment: None,
         }
     }

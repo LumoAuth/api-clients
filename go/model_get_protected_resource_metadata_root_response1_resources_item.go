@@ -166,7 +166,6 @@ func (o *GetProtectedResourceMetadataRootResponse1ResourcesItem) UnmarshalJSON(d
 	varGetProtectedResourceMetadataRootResponse1ResourcesItem := _GetProtectedResourceMetadataRootResponse1ResourcesItem{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varGetProtectedResourceMetadataRootResponse1ResourcesItem)
 
 	if err != nil {

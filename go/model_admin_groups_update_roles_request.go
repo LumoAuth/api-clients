@@ -109,7 +109,6 @@ func (o *AdminGroupsUpdateRolesRequest) UnmarshalJSON(data []byte) (err error) {
 	varAdminGroupsUpdateRolesRequest := _AdminGroupsUpdateRolesRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAdminGroupsUpdateRolesRequest)
 
 	if err != nil {

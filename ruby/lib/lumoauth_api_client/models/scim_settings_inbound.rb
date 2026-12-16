@@ -202,13 +202,10 @@ module LumoAuthApiClient
       true
     end
 
-    # Custom attribute writer method checking allowed values (enum).
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
     # @param [Object] deprovisioning_action Object to be assigned
     def deprovisioning_action=(deprovisioning_action)
-      validator = EnumAttributeValidator.new('String', ["soft_delete", "deactivate", "hard_delete"])
-      unless validator.valid?(deprovisioning_action)
-        fail ArgumentError, "invalid value for \"deprovisioning_action\", must be one of #{validator.allowable_values}."
-      end
       @deprovisioning_action = deprovisioning_action
     end
 

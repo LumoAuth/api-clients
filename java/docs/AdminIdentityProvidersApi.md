@@ -531,7 +531,7 @@ public class Example {
 
 <a id="adminSocialProvidersList"></a>
 # **adminSocialProvidersList**
-> AdminSocialProvidersListResponse adminSocialProvidersList(orgId)
+> AdminSocialProvidersListResponse adminSocialProvidersList(orgId, page, limit, enabled, provider, sortBy, sortDir)
 
 List social login providers
 
@@ -562,8 +562,14 @@ public class Example {
 
     AdminIdentityProvidersApi apiInstance = new AdminIdentityProvidersApi(defaultClient);
     String orgId = "orgId_example"; // String | 
+    Integer page = 1; // Integer | Page number.
+    Integer limit = 25; // Integer | Providers per page (1 to 100).
+    Boolean enabled = true; // Boolean | Only enabled (`true`) or disabled (`false`) providers.
+    String provider = "provider_example"; // String | Only the provider with this key, for example `google`.
+    String sortBy = "provider"; // String | Sort field.
+    String sortDir = "ASC"; // String | Sort direction. Used only together with sortBy.
     try {
-      AdminSocialProvidersListResponse result = apiInstance.adminSocialProvidersList(orgId);
+      AdminSocialProvidersListResponse result = apiInstance.adminSocialProvidersList(orgId, page, limit, enabled, provider, sortBy, sortDir);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminIdentityProvidersApi#adminSocialProvidersList");
@@ -581,6 +587,12 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
+| **page** | **Integer**| Page number. | [optional] [default to 1] |
+| **limit** | **Integer**| Providers per page (1 to 100). | [optional] [default to 25] |
+| **enabled** | **Boolean**| Only enabled (&#x60;true&#x60;) or disabled (&#x60;false&#x60;) providers. | [optional] |
+| **provider** | **String**| Only the provider with this key, for example &#x60;google&#x60;. | [optional] |
+| **sortBy** | **String**| Sort field. | [optional] [enum: provider, createdAt] |
+| **sortDir** | **String**| Sort direction. Used only together with sortBy. | [optional] [default to ASC] [enum: ASC, DESC] |
 
 ### Return type
 

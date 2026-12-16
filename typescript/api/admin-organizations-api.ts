@@ -313,10 +313,14 @@ export const AdminOrganizationsApiAxiosParamCreator = function (configuration?: 
          * @summary List organization members
          * @param {string} orgId 
          * @param {string} organizationId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Members per page (1 to 100).
+         * @param {string} [search] Members whose email address or name contains this text.
+         * @param {AdminOrgMembersListStatus} [status] Only members with this status.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminOrgMembersList: async (orgId: string, organizationId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminOrgMembersList: async (orgId: string, organizationId: string, page?: number, limit?: number, search?: string, status?: AdminOrgMembersListStatus, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminOrgMembersList', 'orgId', orgId)
             // verify required parameter 'organizationId' is not null or undefined
@@ -341,6 +345,22 @@ export const AdminOrganizationsApiAxiosParamCreator = function (configuration?: 
             // authentication BearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
+            if (status !== undefined) {
+                localVarQueryParameter['status'] = status;
+            }
 
 
     
@@ -688,10 +708,14 @@ export const AdminOrganizationsApiAxiosParamCreator = function (configuration?: 
          * 
          * @summary List organizations
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Organizations per page (1 to 100).
+         * @param {string} [search] Organizations whose name or slug contains this text.
+         * @param {boolean} [isActive] Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminOrganizationsList: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminOrganizationsList: async (orgId: string, page?: number, limit?: number, search?: string, isActive?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminOrganizationsList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/organizations`
@@ -713,6 +737,22 @@ export const AdminOrganizationsApiAxiosParamCreator = function (configuration?: 
             // authentication BearerAuth required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (search !== undefined) {
+                localVarQueryParameter['search'] = search;
+            }
+
+            if (isActive !== undefined) {
+                localVarQueryParameter['isActive'] = isActive;
+            }
 
 
     
@@ -1136,11 +1176,15 @@ export const AdminOrganizationsApiFp = function(configuration?: Configuration) {
          * @summary List organization members
          * @param {string} orgId 
          * @param {string} organizationId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Members per page (1 to 100).
+         * @param {string} [search] Members whose email address or name contains this text.
+         * @param {AdminOrgMembersListStatus} [status] Only members with this status.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminOrgMembersList(orgId: string, organizationId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminOrgMembersListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminOrgMembersList(orgId, organizationId, options);
+        async adminOrgMembersList(orgId: string, organizationId: string, page?: number, limit?: number, search?: string, status?: AdminOrgMembersListStatus, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminOrgMembersListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminOrgMembersList(orgId, organizationId, page, limit, search, status, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminOrganizationsApi.adminOrgMembersList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1250,11 +1294,15 @@ export const AdminOrganizationsApiFp = function(configuration?: Configuration) {
          * 
          * @summary List organizations
          * @param {string} orgId 
+         * @param {number} [page] Page number.
+         * @param {number} [limit] Organizations per page (1 to 100).
+         * @param {string} [search] Organizations whose name or slug contains this text.
+         * @param {boolean} [isActive] Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminOrganizationsList(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminOrganizationsListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminOrganizationsList(orgId, options);
+        async adminOrganizationsList(orgId: string, page?: number, limit?: number, search?: string, isActive?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminOrganizationsListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminOrganizationsList(orgId, page, limit, search, isActive, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminOrganizationsApi.adminOrganizationsList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1421,7 +1469,7 @@ export const AdminOrganizationsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         adminOrgMembersList(requestParameters: AdminOrganizationsApiAdminOrgMembersListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminOrgMembersListResponse> {
-            return localVarFp.adminOrgMembersList(requestParameters.orgId, requestParameters.organizationId, options).then((request) => request(axios, basePath));
+            return localVarFp.adminOrgMembersList(requestParameters.orgId, requestParameters.organizationId, requestParameters.page, requestParameters.limit, requestParameters.search, requestParameters.status, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1501,7 +1549,7 @@ export const AdminOrganizationsApiFactory = function (configuration?: Configurat
          * @throws {RequiredError}
          */
         adminOrganizationsList(requestParameters: AdminOrganizationsApiAdminOrganizationsListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminOrganizationsListResponse> {
-            return localVarFp.adminOrganizationsList(requestParameters.orgId, options).then((request) => request(axios, basePath));
+            return localVarFp.adminOrganizationsList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.search, requestParameters.isActive, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1926,6 +1974,34 @@ export interface AdminOrganizationsApiAdminOrgMembersListRequest {
      * @memberof AdminOrganizationsApiAdminOrgMembersList
      */
     readonly organizationId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminOrganizationsApiAdminOrgMembersList
+     */
+    readonly page?: number
+
+    /**
+     * Members per page (1 to 100).
+     * @type {number}
+     * @memberof AdminOrganizationsApiAdminOrgMembersList
+     */
+    readonly limit?: number
+
+    /**
+     * Members whose email address or name contains this text.
+     * @type {string}
+     * @memberof AdminOrganizationsApiAdminOrgMembersList
+     */
+    readonly search?: string
+
+    /**
+     * Only members with this status.
+     * @type {'active' | 'suspended'}
+     * @memberof AdminOrganizationsApiAdminOrgMembersList
+     */
+    readonly status?: AdminOrgMembersListStatus
 }
 
 /**
@@ -2108,6 +2184,34 @@ export interface AdminOrganizationsApiAdminOrganizationsListRequest {
      * @memberof AdminOrganizationsApiAdminOrganizationsList
      */
     readonly orgId: string
+
+    /**
+     * Page number.
+     * @type {number}
+     * @memberof AdminOrganizationsApiAdminOrganizationsList
+     */
+    readonly page?: number
+
+    /**
+     * Organizations per page (1 to 100).
+     * @type {number}
+     * @memberof AdminOrganizationsApiAdminOrganizationsList
+     */
+    readonly limit?: number
+
+    /**
+     * Organizations whose name or slug contains this text.
+     * @type {string}
+     * @memberof AdminOrganizationsApiAdminOrganizationsList
+     */
+    readonly search?: string
+
+    /**
+     * Only active (&#x60;true&#x60;) or inactive (&#x60;false&#x60;) organizations.
+     * @type {boolean}
+     * @memberof AdminOrganizationsApiAdminOrganizationsList
+     */
+    readonly isActive?: boolean
 }
 
 /**
@@ -2382,7 +2486,7 @@ export class AdminOrganizationsApi extends BaseAPI implements AdminOrganizations
      * @memberof AdminOrganizationsApi
      */
     public adminOrgMembersList(requestParameters: AdminOrganizationsApiAdminOrgMembersListRequest, options?: RawAxiosRequestConfig) {
-        return AdminOrganizationsApiFp(this.configuration).adminOrgMembersList(requestParameters.orgId, requestParameters.organizationId, options).then((request) => request(this.axios, this.basePath));
+        return AdminOrganizationsApiFp(this.configuration).adminOrgMembersList(requestParameters.orgId, requestParameters.organizationId, requestParameters.page, requestParameters.limit, requestParameters.search, requestParameters.status, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2478,7 +2582,7 @@ export class AdminOrganizationsApi extends BaseAPI implements AdminOrganizations
      * @memberof AdminOrganizationsApi
      */
     public adminOrganizationsList(requestParameters: AdminOrganizationsApiAdminOrganizationsListRequest, options?: RawAxiosRequestConfig) {
-        return AdminOrganizationsApiFp(this.configuration).adminOrganizationsList(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+        return AdminOrganizationsApiFp(this.configuration).adminOrganizationsList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.search, requestParameters.isActive, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2554,3 +2658,11 @@ export class AdminOrganizationsApi extends BaseAPI implements AdminOrganizations
     }
 }
 
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminOrgMembersListStatus {
+    ACTIVE = 'active',
+    SUSPENDED = 'suspended'
+}

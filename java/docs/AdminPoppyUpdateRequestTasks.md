@@ -23,6 +23,7 @@
 | OFF | &quot;off&quot; |
 | HOSTED | &quot;hosted&quot; |
 | EXTERNAL | &quot;external&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -33,6 +34,7 @@
 | OFF | &quot;off&quot; |
 | HOSTED | &quot;hosted&quot; |
 | EXTERNAL | &quot;external&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

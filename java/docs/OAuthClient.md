@@ -34,6 +34,7 @@
 |**attesterIssuer** | **String** | Detailed responses only. |  [optional] |
 |**attesterJwksUri** | **String** | Detailed responses only. |  [optional] |
 |**tokenExchangeEnabled** | **Boolean** | Detailed responses only. Whether the client may use token exchange (RFC 8693). |  [optional] |
+|**audienceUris** | **List&lt;String&gt;** | Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] &#x3D; any. |  [optional] |
 |**authorizationDetailsTypes** | **List&lt;String&gt;** | Detailed responses only. The organization&#39;s authorization details types that the client may request (RFC 9396 authorization_details_types). |  [optional] |
 
 
@@ -44,6 +45,7 @@
 |---- | -----|
 | OPAQUE | &quot;opaque&quot; |
 | JWT | &quot;jwt&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -55,6 +57,7 @@
 | PRIVATE_KEY_JWT | &quot;private_key_jwt&quot; |
 | NONE | &quot;none&quot; |
 | ATTEST_JWT_CLIENT_AUTH | &quot;attest_jwt_client_auth&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 
@@ -65,6 +68,7 @@
 | DISABLED | &quot;disabled&quot; |
 | FAPI2_BASELINE | &quot;fapi2_baseline&quot; |
 | FAPI2_ADVANCED | &quot;fapi2_advanced&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

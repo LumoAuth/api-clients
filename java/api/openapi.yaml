@@ -61,6 +61,9 @@ tags:
   x-displayName: MFA
 - description: OAuth client lifecycle.
   name: "Admin: OAuth Clients"
+- description: "Application flags, grant policies and trusted issuers of Cross App\
+    \ Access (identity assertions)."
+  name: "Admin: Cross App Access"
 - description: Admin-side agent registry CRUD.
   name: "Admin: Agents"
 - description: Group membership management.
@@ -98,6 +101,9 @@ tags:
 - description: "Settings, generated documents, domain checks, Sessions and feedback\
     \ reports of Personal Agent Protocol."
   name: "Admin: Personal Agent Protocol"
+- description: "Coding agents on developer computers: devices, enrollment tokens,\
+    \ collection policy, rules, settings, sessions and events."
+  name: "Admin: Lumo Tether"
 paths:
   /orgs/{orgId}/api/v1/aauth/agent/token:
     post:
@@ -926,6 +932,48 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
+  /orgs/{orgId}/api/v1/abac/users/{userId}/attributes:
+    get:
+      description: "The values that policies read for this user: the same shape as\
+        \ `my-attributes`. Needs `abac.view` (or `abac.manage`) and `users.view`.\
+        \ A credential needs the scope `admin:users:read` besides `abac:read`."
+      operationId: abacUserAttributes
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: userId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AbacUserAttributesResponse"
+          description: Built-in identity attributes plus trait_<key> entries and custom
+            attributes that the organization defined
+        "403":
+          description: "The caller lacks abac.view or users.view, or the credential\
+            \ lacks admin:users:read."
+        "404":
+          description: No user of this organization has this id.
+      security:
+      - BearerAuth: []
+      summary: The ABAC attributes of a user
+      tags:
+      - Authorization
+      x-symfony-route: api_abac_user_attributes
+      x-accepts:
+      - application/json
   /orgs/{orgId}/api/v1/abac/users/{userId}/attributes/{attributeSlug}:
     put:
       description: |-
@@ -1025,6 +1073,48 @@ paths:
     get:
       operationId: abacAttributesList
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Attribute definitions per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Only attributes of this type.
+        explode: true
+        in: query
+        name: type
+        required: false
+        schema:
+          enum:
+          - user
+          - resource
+          - environment
+          type: string
+        style: form
+      - description: "Attributes whose name, slug or description contains this text\
+          \ (case-sensitive)."
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          type: string
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -1262,6 +1352,52 @@ paths:
         explode: true
         in: query
         name: action
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Policies per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Only policies for this resource type.
+        explode: true
+        in: query
+        name: resourceType
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only active (`true`) or inactive (`false`) policies.
+        explode: true
+        in: query
+        name: isActive
+        required: false
+        schema:
+          type: boolean
+        style: form
+      - description: "Policies whose name, slug or description contains this text\
+          \ (case-sensitive)."
+        explode: true
+        in: query
+        name: search
         required: false
         schema:
           type: string
@@ -1625,8 +1761,10 @@ paths:
           description: Agent created. The generated credential/secret is returned
             ONCE and cannot be retrieved again.
         "400":
-          description: "Missing required field: name, or an invalid budgetPolicy (unknown\
-            \ key, or a value that is not a number greater than zero)."
+          description: "Missing required field: name; an invalid budgetPolicy (unknown\
+            \ key, or a value that is not a number greater than zero); or an ownerId\
+            \ that is not an active account of the organization, or one that holds\
+            \ permissions the caller does not hold."
         "401":
           description: Authentication required.
         "403":
@@ -1671,6 +1809,9 @@ paths:
           description: Admin privileges required.
         "404":
           description: Organization or agent not found.
+        "409":
+          description: The agent belongs to a registered agent platform. Revoke it
+            instead; remove the agent platform to remove its agents.
       summary: Delete an agent
       tags:
       - "Admin: Agents"
@@ -2402,7 +2543,8 @@ paths:
           type: string
         style: form
       - description: "Text in the message, error message, event type, actor id or\
-          \ name, target name, client id or trace ID."
+          \ name, target name, client id, trace ID, or the audit_id of an Ask API\
+          \ answer."
         explode: true
         in: query
         name: search
@@ -2725,7 +2867,8 @@ paths:
           type: string
         style: form
       - description: "Text in the message, error message, event type, actor id or\
-          \ name, target name, client id or trace ID."
+          \ name, target name, client id, trace ID, or the audit_id of an Ask API\
+          \ answer."
         explode: true
         in: query
         name: search
@@ -3129,6 +3272,43 @@ paths:
     get:
       operationId: listClients
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Clients per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Clients whose name or client ID contains this text (case-sensitive).
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only public (`true`) or only confidential (`false`) clients.
+        explode: true
+        in: query
+        name: isPublic
+        required: false
+        schema:
+          type: boolean
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -3381,7 +3561,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UpdateClientResponse"
+                $ref: "#/components/schemas/EnableClientResponse"
           description: Client enabled (summary fields only)
         "403":
           description: The client holds a privilege that the caller may not hand out
@@ -3416,7 +3596,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/UpdateClientResponse"
+                $ref: "#/components/schemas/EnableClientResponse"
           description: Client disabled (summary fields only)
         "404":
           description: Client not found
@@ -3548,6 +3728,439 @@ paths:
       tags:
       - "Admin: OAuth Clients"
       x-symfony-route: api_admin_clients_rotate_secret
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}:
+    get:
+      operationId: adminCrossAppAccessClientGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: clientId
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\\
+            d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\\
+            d|214748364[0-7]"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCrossAppAccessClientGetResponse"
+          description: The flags
+        "404":
+          description: OAuth client not found
+      summary: Get the Cross App Access flags of an OAuth client
+      tags:
+      - "Admin: Cross App Access"
+      x-symfony-route: api_admin_cross_app_access_client_get
+      x-accepts:
+      - application/json
+    patch:
+      operationId: adminCrossAppAccessClientUpdate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: clientId
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\\
+            d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\\
+            d|214748364[0-7]"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CrossAppAccessClientWrite"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCrossAppAccessClientUpdateResponse"
+          description: Updated
+        "400":
+          description: "A field is invalid, or a public client should redeem assertions."
+        "403":
+          description: The client holds a privilege that the caller may not hand out.
+        "404":
+          description: OAuth client not found
+      summary: Set the Cross App Access flags of an OAuth client (only the fields
+        that are sent change)
+      tags:
+      - "Admin: Cross App Access"
+      x-symfony-route: api_admin_cross_app_access_client_update
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/cross-app-access/policies:
+    get:
+      description: "Which application may obtain identity assertions for which authorization\
+        \ server, newest first."
+      operationId: adminCrossAppAccessPoliciesList
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCrossAppAccessPoliciesListResponse"
+          description: Grant policies
+      summary: List the Cross App Access grant policies
+      tags:
+      - "Admin: Cross App Access"
+      x-symfony-route: api_admin_cross_app_access_policies_list
+      x-accepts:
+      - application/json
+    post:
+      operationId: adminCrossAppAccessPoliciesCreate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CrossAppAccessPolicyWrite"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCrossAppAccessPoliciesCreateResponse"
+          description: Created
+        "400":
+          description: "A field is missing, unknown or invalid (details names each\
+            \ one), or the application already has a policy for this target."
+      summary: Create a Cross App Access grant policy
+      tags:
+      - "Admin: Cross App Access"
+      x-symfony-route: api_admin_cross_app_access_policies_create
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}:
+    delete:
+      operationId: adminCrossAppAccessPoliciesDelete
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: policyId
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\\
+            d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\\
+            d|214748364[0-7]"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+          description: Deleted
+        "404":
+          description: Grant policy not found
+      summary: Delete a Cross App Access grant policy
+      tags:
+      - "Admin: Cross App Access"
+      x-symfony-route: api_admin_cross_app_access_policies_delete
+      x-accepts:
+      - application/json
+    get:
+      operationId: adminCrossAppAccessPoliciesGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: policyId
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\\
+            d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\\
+            d|214748364[0-7]"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCrossAppAccessPoliciesGetResponse"
+          description: The policy
+        "404":
+          description: Grant policy not found
+      summary: Get a Cross App Access grant policy
+      tags:
+      - "Admin: Cross App Access"
+      x-symfony-route: api_admin_cross_app_access_policies_get
+      x-accepts:
+      - application/json
+    patch:
+      operationId: adminCrossAppAccessPoliciesUpdate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: policyId
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\\
+            d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\\
+            d|214748364[0-7]"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CrossAppAccessPolicyWrite"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCrossAppAccessPoliciesCreateResponse"
+          description: Updated
+        "400":
+          description: A field is unknown or invalid (details names each one).
+        "404":
+          description: Grant policy not found
+      summary: Update a Cross App Access grant policy (only the fields that are sent
+        change)
+      tags:
+      - "Admin: Cross App Access"
+      x-symfony-route: api_admin_cross_app_access_policies_update
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers:
+    get:
+      description: "The external identity providers whose identity assertions the\
+        \ organization accepts, newest first."
+      operationId: adminCrossAppAccessIssuersList
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCrossAppAccessIssuersListResponse"
+          description: Trusted issuers
+      summary: List the trusted issuers of Cross App Access
+      tags:
+      - "Admin: Cross App Access"
+      x-symfony-route: api_admin_cross_app_access_issuers_list
+      x-accepts:
+      - application/json
+    post:
+      operationId: adminCrossAppAccessIssuersCreate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CrossAppAccessIssuerWrite"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCrossAppAccessIssuersCreateResponse"
+          description: Registered
+        "400":
+          description: "A field is missing, unknown or invalid (details names each\
+            \ one), or the issuer is already registered."
+      summary: Register a trusted issuer of Cross App Access
+      tags:
+      - "Admin: Cross App Access"
+      x-symfony-route: api_admin_cross_app_access_issuers_create
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}:
+    delete:
+      operationId: adminCrossAppAccessIssuersDelete
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: issuerId
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\\
+            d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\\
+            d|214748364[0-7]"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+          description: Removed
+        "404":
+          description: Trusted issuer not found
+      summary: Remove a trusted issuer of Cross App Access
+      tags:
+      - "Admin: Cross App Access"
+      x-symfony-route: api_admin_cross_app_access_issuers_delete
+      x-accepts:
+      - application/json
+    get:
+      operationId: adminCrossAppAccessIssuersGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: issuerId
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\\
+            d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\\
+            d|214748364[0-7]"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCrossAppAccessIssuersGetResponse"
+          description: The trusted issuer
+        "404":
+          description: Trusted issuer not found
+      summary: Get a trusted issuer of Cross App Access
+      tags:
+      - "Admin: Cross App Access"
+      x-symfony-route: api_admin_cross_app_access_issuers_get
+      x-accepts:
+      - application/json
+    patch:
+      operationId: adminCrossAppAccessIssuersUpdate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: issuerId
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\\
+            d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\\
+            d|214748364[0-7]"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CrossAppAccessIssuerWrite"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminCrossAppAccessIssuersCreateResponse"
+          description: Updated
+        "400":
+          description: A field is unknown or invalid (details names each one).
+        "404":
+          description: Trusted issuer not found
+      summary: Update a trusted issuer of Cross App Access (only the fields that are
+        sent change)
+      tags:
+      - "Admin: Cross App Access"
+      x-symfony-route: api_admin_cross_app_access_issuers_update
+      x-content-type: application/json
       x-accepts:
       - application/json
   /orgs/{orgId}/api/v1/admin/email-templates:
@@ -3799,6 +4412,60 @@ paths:
     get:
       operationId: adminGroupsList
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Groups per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Groups whose name or slug contains this text (case-sensitive).
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Sort field.
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          default: name
+          enum:
+          - name
+          - slug
+          - createdAt
+          type: string
+        style: form
+      - description: Sort direction.
+        explode: true
+        in: query
+        name: sortDir
+        required: false
+        schema:
+          default: ASC
+          enum:
+          - ASC
+          - DESC
+          type: string
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -3998,6 +4665,27 @@ paths:
     get:
       operationId: adminGroupsGetMembers
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Members per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -4590,6 +5278,36 @@ paths:
     get:
       operationId: adminMcpServersList
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: MCP servers per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: "MCP servers whose name, server ID or resource URI contains this\
+          \ text (case-sensitive)."
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          type: string
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -4938,6 +5656,135 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
+  /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users:
+    get:
+      description: One entry per user with a grant of their own. People who are allowed
+        through a group relation are not listed.
+      operationId: adminMcpServersUserGrantsList
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: serverId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminMcpServersUserGrantsListResponse"
+          description: One entry per user that holds a grant on the server.
+        "404":
+          description: MCP server not found
+      summary: List the people allowed to call tools of an MCP server
+      tags:
+      - "Admin: Mcp"
+      x-symfony-route: api_admin_mcp_servers_user_grants_list
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}:
+    delete:
+      operationId: adminMcpServersUserGrantsRemove
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: serverId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: userId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminMcpServersUserGrantsRemoveResponse"
+          description: The user holds no grant of their own on the server. The same
+            shape as after PUT.
+        "404":
+          description: MCP server or user not found
+      summary: Remove every grant of a user on an MCP server
+      tags:
+      - "Admin: Mcp"
+      x-symfony-route: api_admin_mcp_servers_user_grants_remove
+      x-accepts:
+      - application/json
+    put:
+      description: Needs `agents.edit` and `zanzibar.create`; taking a grant away
+        with it also needs `zanzibar.delete`.
+      operationId: adminMcpServersUserGrantsSet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: serverId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: userId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminMcpServersGrantsSetRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminMcpServersUserGrantsSetResponse"
+          description: The user's grants on the server after the change.
+        "400":
+          description: "Neither tools nor all_tools sent, tools is not a list of names,\
+            \ a name contains / : # or *, is empty or too long, or more than 200 names"
+        "403":
+          description: "plan: granting needs the Fine-grained authorization feature"
+        "404":
+          description: MCP server or user not found
+      summary: Set the tools of an MCP server that a user may call
+      tags:
+      - "Admin: Mcp"
+      x-symfony-route: api_admin_mcp_servers_user_grants_set
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /orgs/{orgId}/api/v1/admin/users/{userId}/authenticators:
     get:
       description: "Every enrolled authenticator (passkeys, push devices, authenticator\
@@ -5166,6 +6013,43 @@ paths:
     get:
       operationId: adminOrganizationsList
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Organizations per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Organizations whose name or slug contains this text.
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only active (`true`) or inactive (`false`) organizations.
+        explode: true
+        in: query
+        name: isActive
+        required: false
+        schema:
+          type: boolean
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -5381,6 +6265,46 @@ paths:
     get:
       operationId: adminOrgMembersList
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Members per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Members whose email address or name contains this text.
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only members with this status.
+        explode: true
+        in: query
+        name: status
+        required: false
+        schema:
+          enum:
+          - active
+          - suspended
+          type: string
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -5992,6 +6916,70 @@ paths:
     get:
       operationId: adminPermissionsList
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Permissions per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Permissions whose name or slug contains this text (case-sensitive).
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only permissions on this resource.
+        explode: true
+        in: query
+        name: resource
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Sort field.
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          default: name
+          enum:
+          - name
+          - slug
+          - resource
+          - action
+          - createdAt
+          type: string
+        style: form
+      - description: Sort direction.
+        explode: true
+        in: query
+        name: sortDir
+        required: false
+        schema:
+          default: ASC
+          enum:
+          - ASC
+          - DESC
+          type: string
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -6357,6 +7345,9 @@ paths:
         "422":
           description: "validation_error: the domain is not one of the organization's\
             \ Company domains."
+        "429":
+          description: "rate_limit_exceeded, with Retry-After: at most 20 checks a\
+            \ minute for one organization."
       summary: Check a Company domain
       tags:
       - "Admin: Personal Agent Protocol"
@@ -6517,6 +7508,69 @@ paths:
     get:
       operationId: adminRolesList
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Roles per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Roles whose name or slug contains this text (case-sensitive).
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only system roles (`true`) or only roles of the organization
+          (`false`).
+        explode: true
+        in: query
+        name: isSystem
+        required: false
+        schema:
+          type: boolean
+        style: form
+      - description: Sort field.
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          default: name
+          enum:
+          - name
+          - slug
+          - createdAt
+          type: string
+        style: form
+      - description: Sort direction.
+        explode: true
+        in: query
+        name: sortDir
+        required: false
+        schema:
+          default: ASC
+          enum:
+          - ASC
+          - DESC
+          type: string
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -6896,6 +7950,27 @@ paths:
     get:
       operationId: adminRolesGetUsers
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Users per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -7107,6 +8182,35 @@ paths:
         or email.
       operationId: adminSessionsList
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Sessions per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Only sessions of this user (ID or email address).
+        explode: true
+        in: query
+        name: userId
+        required: false
+        schema:
+          type: string
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -7245,6 +8349,51 @@ paths:
         \ Filters: `revoked` (bool), `clientId`, `userId`."
       operationId: adminTokensList
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Tokens per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Only revoked (`true`) or not revoked (`false`) tokens.
+        explode: true
+        in: query
+        name: revoked
+        required: false
+        schema:
+          type: boolean
+        style: form
+      - description: Only tokens issued to the client with this client ID.
+        explode: true
+        in: query
+        name: clientId
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only tokens of the user with this ID.
+        explode: true
+        in: query
+        name: userId
+        required: false
+        schema:
+          type: string
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -8577,6 +9726,66 @@ paths:
     get:
       operationId: adminSocialProvidersList
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Providers per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Only enabled (`true`) or disabled (`false`) providers.
+        explode: true
+        in: query
+        name: enabled
+        required: false
+        schema:
+          type: boolean
+        style: form
+      - description: "Only the provider with this key, for example `google`."
+        explode: true
+        in: query
+        name: provider
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Sort field.
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          enum:
+          - provider
+          - createdAt
+          type: string
+        style: form
+      - description: Sort direction. Used only together with sortBy.
+        explode: true
+        in: query
+        name: sortDir
+        required: false
+        schema:
+          default: ASC
+          enum:
+          - ASC
+          - DESC
+          type: string
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -9048,6 +10257,1048 @@ paths:
       - Ssf
       x-symfony-route: ssf_stream_verify
       x-content-type: application/json
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/devices:
+    get:
+      description: "The computers that are enrolled in Lumo Tether, newest enrollment\
+        \ first."
+      operationId: adminTetherDevicesList
+      parameters:
+      - explode: true
+        in: query
+        name: status
+        required: false
+        schema:
+          default: all
+          enum:
+          - all
+          - active
+          - pending
+          - revoked
+          type: string
+        style: form
+      - description: "Part of a host name, device ID, serial number, or of the name,\
+          \ email address or OS account of a person on the device."
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          maxLength: 100
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherDevicesListResponse"
+          description: A page of devices
+        "422":
+          description: "validation_error: unknown status"
+      summary: List Lumo Tether devices
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_devices_list
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}:
+    get:
+      description: "One computer: its state, the people on it, and the coding tools\
+        \ that are used there."
+      operationId: adminTetherDevicesGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: deviceId
+        required: true
+        schema:
+          pattern: "tdv_[0-9a-f]{32}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The device
+        "404":
+          description: No such device
+      summary: Get a Lumo Tether device
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_devices_get
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve:
+    post:
+      description: Accepts a device that waits for approval. It sends its records
+        at its next sync.
+      operationId: adminTetherDevicesApprove
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: deviceId
+        required: true
+        schema:
+          pattern: "tdv_[0-9a-f]{32}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The device
+        "404":
+          description: No such device
+        "409":
+          description: "conflict: the device does not wait for approval, or every\
+            \ seat is in use"
+      summary: Approve a Lumo Tether device
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_devices_approve
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke:
+    post:
+      description: Refuses every later request of the device and frees its seat. Its
+        records stay. A device that is already revoked stays as it is.
+      operationId: adminTetherDevicesRevoke
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: deviceId
+        required: true
+        schema:
+          pattern: "tdv_[0-9a-f]{32}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The device
+        "404":
+          description: No such device
+      summary: Revoke a Lumo Tether device
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_devices_revoke
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens:
+    get:
+      description: "The enrollment tokens, newest first. The token itself is never\
+        \ returned here, only its first characters."
+      operationId: adminTetherTokensList
+      parameters:
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherDevicesListResponse"
+          description: A page of tokens
+      summary: List Lumo Tether enrollment tokens
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_tokens_list
+      x-accepts:
+      - application/json
+    post:
+      description: A computer enrolls with the token without anyone signing in. The
+        answer holds the token; it cannot be read again.
+      operationId: adminTetherTokensCreate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminTetherTokensCreateRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The token. `token` is returned only here.
+        "422":
+          description: validation_error
+      summary: Create a Lumo Tether enrollment token
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_tokens_create
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke:
+    post:
+      description: No more computers can enroll with the token. Computers that it
+        enrolled stay enrolled.
+      operationId: adminTetherTokensRevoke
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\\
+            d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\\
+            d|214748364[0-7]"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: "The token, without its value"
+        "404":
+          description: No such token
+      summary: Revoke a Lumo Tether enrollment token
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_tokens_revoke
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/policy:
+    get:
+      description: What Lumo Tether records on developers' computers. The rules have
+        their own endpoint; both share one version number.
+      operationId: adminTetherPolicyGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The policy
+      summary: Get the Lumo Tether collection policy
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_policy_get
+      x-accepts:
+      - application/json
+    put:
+      description: "Send the settings that change; a setting that is not sent keeps\
+        \ its value. Devices apply the new version at their next sync. Tell your developers\
+        \ before you record what they type: in some countries the law or a works council\
+        \ requires it."
+      operationId: adminTetherPolicyUpdate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminTetherPolicyUpdateRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The stored policy
+        "409":
+          description: "conflict: the stored version is another one; `details.version`\
+            \ names it"
+        "422":
+          description: "validation_error: the message names the setting"
+      summary: Update the Lumo Tether collection policy
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_policy_update
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/rules:
+    get:
+      description: "The rules that devices apply before a coding agent runs a tool,\
+        \ in order: the first enabled rule that matches decides."
+      operationId: adminTetherRulesGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The rules
+      summary: Get the Lumo Tether rules
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_rules_get
+      x-accepts:
+      - application/json
+    put:
+      description: Replaces the whole rule set. A rule that is not in `list` is deleted.
+        Keep the `id` of a rule to keep its history; a rule without one gets a new
+        ID. Devices apply the new version at their next sync.
+      operationId: adminTetherRulesReplace
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminTetherRulesReplaceRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The stored rules
+        "409":
+          description: "conflict: the stored version is another one; `details.version`\
+            \ names it"
+        "422":
+          description: "validation_error: the message names the rule and the setting"
+      summary: Replace the Lumo Tether rules
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_rules_replace
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/settings:
+    get:
+      description: "Whether a new device waits for approval, and how long records\
+        \ are kept."
+      operationId: adminTetherSettingsGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherSettingsGetResponse"
+          description: The settings
+      summary: Get the Lumo Tether settings
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_settings_get
+      x-accepts:
+      - application/json
+    patch:
+      description: A setting that is not sent keeps its value. A shorter retention
+        period deletes older records the next night; they cannot be restored. Switching
+        approval off does not approve the devices that already wait.
+      operationId: adminTetherSettingsUpdate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminTetherSettingsUpdateRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The stored settings
+        "422":
+          description: validation_error
+      summary: Update the Lumo Tether settings
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_settings_update
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/sessions:
+    get:
+      description: "The sessions of coding agents, latest activity first. Times are\
+        \ UTC. Records older than the organization's retention period are never returned."
+      operationId: adminTetherSessionsList
+      parameters:
+      - description: "Part of a name, an email address or an OS account."
+        explode: true
+        in: query
+        name: person
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Part of a host name, or a device ID."
+        explode: true
+        in: query
+        name: computer
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: repo
+        required: false
+        schema:
+          example: github.com/acme/app
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: tool
+        required: false
+        schema:
+          enum:
+          - claude-code
+          - codex
+          - copilot
+          - cursor
+          - windsurf
+          - devin
+          - kiro
+          type: string
+        style: form
+      - description: First day.
+        explode: true
+        in: query
+        name: from
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "Last day, included."
+        explode: true
+        in: query
+        name: to
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherDevicesListResponse"
+          description: A page of sessions
+        "422":
+          description: "validation_error: an unknown filter value or an unreadable\
+            \ date"
+      summary: List coding agent sessions
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_sessions_list
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/sessions/{id}:
+    get:
+      operationId: adminTetherSessionsGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,17}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminPoppyUpdateResponse"
+          description: The session
+        "404":
+          description: "No such session, or it is older than the retention period"
+      summary: Get a coding agent session
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_sessions_get
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events:
+    get:
+      description: "What happened in a session, oldest first, 100 events at a time,\
+        \ without content. `has_content` says that content was recorded."
+      operationId: adminTetherSessionsEvents
+      parameters:
+      - description: '`next_cursor` of the previous answer.'
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,17}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherSessionsEventsResponse"
+          description: Events
+        "404":
+          description: No such session
+      summary: List the events of a session
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_sessions_events
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content:
+    get:
+      description: "Like the events of a session, with the recorded prompts, commands,\
+        \ inputs and outputs. Needs the permission `tether.view-content` and the scope\
+        \ `admin:tether-content:read`. Each request is written to the audit log."
+      operationId: adminTetherSessionsEventsContent
+      parameters:
+      - description: '`next_cursor` of the previous answer.'
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,17}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherSessionsEventsResponse"
+          description: Events
+        "404":
+          description: No such session
+      summary: List the events of a session with their content
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_sessions_events_content
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/events:
+    get:
+      description: "Prompts, commands, file changes and tool calls of every device,\
+        \ newest first, without content. Without `from`, the last 30 days. Times are\
+        \ UTC. Records older than the organization's retention period are never returned."
+      operationId: adminTetherEventsList
+      parameters:
+      - explode: true
+        in: query
+        name: person
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: computer
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: repo
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: tool
+        required: false
+        schema:
+          enum:
+          - claude-code
+          - codex
+          - copilot
+          - cursor
+          - windsurf
+          - devin
+          - kiro
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: kind
+        required: false
+        schema:
+          enum:
+          - session.start
+          - session.end
+          - prompt.submit
+          - tool.pre
+          - tool.post
+          - subagent.stop
+          - turn.stop
+          - notice
+          - model.usage
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: category
+        required: false
+        schema:
+          enum:
+          - sessions
+          - prompts
+          - shell
+          - shell_output
+          - file_reads
+          - file_edits
+          - mcp
+          - web
+          - skills
+          - subagents
+          - model
+          - other
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: risk
+        required: false
+        schema:
+          enum:
+          - read
+          - write
+          - execute
+          - external
+          - destructive
+          - admin
+          type: string
+        style: form
+      - description: "`blocked`: a rule stopped the action."
+        explode: true
+        in: query
+        name: outcome
+        required: false
+        schema:
+          enum:
+          - succeeded
+          - failed
+          - denied
+          - blocked
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: from
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: to
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: '`next_cursor` of the previous answer.'
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherSessionsEventsResponse"
+          description: Events
+        "422":
+          description: "validation_error: an unknown filter value, an unreadable date\
+            \ or cursor"
+      summary: List coding agent events
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_events_list
+      x-accepts:
+      - application/json
+  /orgs/{orgId}/api/v1/admin/tether/events-with-content:
+    get:
+      description: "Like the list of events, with the recorded prompts, commands,\
+        \ inputs and outputs, and with the same filters. Needs the permission `tether.view-content`\
+        \ and the scope `admin:tether-content:read`. Each request is written to the\
+        \ audit log."
+      operationId: adminTetherEventsListContent
+      parameters:
+      - explode: true
+        in: query
+        name: person
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: computer
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: repo
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: tool
+        required: false
+        schema:
+          enum:
+          - claude-code
+          - codex
+          - copilot
+          - cursor
+          - windsurf
+          - devin
+          - kiro
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: kind
+        required: false
+        schema:
+          enum:
+          - session.start
+          - session.end
+          - prompt.submit
+          - tool.pre
+          - tool.post
+          - subagent.stop
+          - turn.stop
+          - notice
+          - model.usage
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: category
+        required: false
+        schema:
+          enum:
+          - sessions
+          - prompts
+          - shell
+          - shell_output
+          - file_reads
+          - file_edits
+          - mcp
+          - web
+          - skills
+          - subagents
+          - model
+          - other
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: risk
+        required: false
+        schema:
+          enum:
+          - read
+          - write
+          - execute
+          - external
+          - destructive
+          - admin
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: outcome
+        required: false
+        schema:
+          enum:
+          - succeeded
+          - failed
+          - denied
+          - blocked
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: from
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: to
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherSessionsEventsResponse"
+          description: Events
+        "422":
+          description: validation_error
+      summary: List coding agent events with their content
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_events_list_content
       x-accepts:
       - application/json
   /orgs/{orgId}/api/v1/admin/users:
@@ -10147,6 +12398,66 @@ paths:
         \ (createdAt|isActive) and `sortDir`."
       operationId: adminWebhooksList
       parameters:
+      - description: Page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - description: Webhooks per page (1 to 100).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Only active (`true`) or inactive (`false`) webhooks.
+        explode: true
+        in: query
+        name: isActive
+        required: false
+        schema:
+          type: boolean
+        style: form
+      - description: Only webhooks that receive this event type.
+        explode: true
+        in: query
+        name: event
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Sort field.
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          enum:
+          - createdAt
+          - isActive
+          type: string
+        style: form
+      - description: Sort direction. Used only together with sortBy.
+        explode: true
+        in: query
+        name: sortDir
+        required: false
+        schema:
+          default: DESC
+          enum:
+          - ASC
+          - DESC
+          type: string
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -10171,7 +12482,9 @@ paths:
       description: "Accepts `url`, `events`, `isActive` (also as `active` or `enabled`),\
         \ `type` and `configuration`. The signing secret is generated server-side\
         \ and returned once in this response only: a `secret` in the request, an unknown\
-        \ field and an event name that is not in the catalogue are refused with 400."
+        \ field and an event name that is not in the catalogue are refused with 400.\
+        \ An organization can have 50 webhooks; a further one is refused with 409\
+        \ `webhook_limit_reached`."
       operationId: adminWebhooksCreate
       parameters:
       - explode: false
@@ -10188,6 +12501,8 @@ paths:
               $ref: "#/components/schemas/AdminWebhooksCreateRequest"
         required: true
       responses:
+        "409":
+          description: "`webhook_limit_reached`: the organization already has 50 webhooks"
         "201":
           content:
             application/json:
@@ -10493,6 +12808,9 @@ paths:
           description: Test result
         "404":
           description: Webhook not found
+        "429":
+          description: More than 6 test deliveries of the organization in a minute;
+            `Retry-After` says when to try again
         "502":
           description: Failed to deliver test webhook
       summary: Send a test delivery
@@ -10548,6 +12866,30 @@ paths:
         \ and `limit` (1-200, default 50)."
       operationId: adminWebhooksDeliveriesList
       parameters:
+      - description: Deliveries to return (1 to 200).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 50
+          maximum: 200
+          minimum: 1
+          type: integer
+        style: form
+      - description: Only deliveries with this status.
+        explode: true
+        in: query
+        name: status
+        required: false
+        schema:
+          enum:
+          - pending
+          - success
+          - failed
+          - dead_lettered
+          type: string
+        style: form
       - explode: false
         in: path
         name: orgId
@@ -10678,7 +13020,9 @@ paths:
       description: "Creates a transient `tunnel://` webhook subscribed to every event\
         \ (`*`) for `lumo tunnel`, with its own signing secret, returned once as `signing_secret`.\
         \ Deliveries are not sent: each one keeps the signed request that a real delivery\
-        \ sends, and the stream endpoint hands it out."
+        \ sends, and the stream endpoint hands it out. An organization can have 5\
+        \ tunnels at once (409 `tunnel_limit_reached`); a tunnel whose stream stayed\
+        \ closed for 6 hours is removed."
       operationId: adminWebhooksTunnelStart
       parameters:
       - explode: false
@@ -10689,6 +13033,9 @@ paths:
           type: string
         style: simple
       responses:
+        "409":
+          description: "`tunnel_limit_reached`: the organization already has 5 open\
+            \ tunnels"
         "200":
           content:
             application/json:
@@ -10743,9 +13090,12 @@ paths:
       - application/json
   /orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stream:
     get:
-      description: Long-lived Server-Sent Events stream of deliveries recorded for
-        a tunnel webhook. The stream polls every 2 seconds and closes after 10 minutes;
-        clients should reconnect.
+      description: "Server-Sent Events stream of deliveries recorded for a tunnel\
+        \ webhook. The stream polls every 2 seconds and closes after about 25 seconds:\
+        \ connect again, and the next stream continues with the first delivery that\
+        \ the last one did not send. A credential can hold 2 open streams and an organization\
+        \ 4; a connect beyond that, or beyond the limit of the whole service, answers\
+        \ 429 with `Retry-After` before any stream output."
       operationId: adminWebhooksTunnelStream
       parameters:
       - explode: false
@@ -10785,11 +13135,15 @@ paths:
             \ headers of a real delivery (`X-LumoAuth-Signature`, `X-LumoAuth-Timestamp`,\
             \ `X-LumoAuth-Delivery`, `X-LumoAuth-Event`, `Content-Type`, `User-Agent`);\
             \ both are null for a delivery without a stored request. A `: heartbeat`\
-            \ comment is sent roughly every 15 seconds while idle."
+            \ comment is sent every few seconds while idle. A delivery can arrive\
+            \ twice when a stream breaks off: compare `delivery_id`."
         "400":
           description: Not a tunnel webhook
         "404":
           description: Webhook not found
+        "429":
+          description: "Too many open event streams for this credential, this organization\
+            \ or the service; `Retry-After` says when to try again"
       summary: Stream tunnel deliveries (SSE)
       tags:
       - "Admin: Webhooks"
@@ -11939,9 +14293,12 @@ paths:
         "401":
           description: Invalid or missing agent token.
         "403":
-          description: "Request belongs to a different agent, is not yet approved,\
-            \ is no longer redeemable (expired window, ended task, inactive agent/organization),\
-            \ or a JIT token was used."
+          description: "`access_denied`: the request was denied (with `status` `denied`\
+            \ and the reviewer's `agent_message`), belongs to another agent, or the\
+            \ token acts for another user. `authorization_pending`: the request still\
+            \ waits; the only code to poll on. `request_not_redeemable`: final (expired,\
+            \ already exchanged, task ended, agent or organization inactive; see `status`).\
+            \ `jit_principal_not_allowed`: a JIT token was used."
         "404":
           description: Organization or request not found.
         "429":
@@ -13873,10 +16230,14 @@ paths:
   /orgs/{orgId}/api/v1/oauth/token:
     post:
       description: "Issues tokens for authorization_code, refresh_token, client_credentials,\
-        \ urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, ID-JAG and Txn-Token\
-        \ profiles), urn:ietf:params:oauth:grant-type:jwt-bearer (RFC 7523), urn:openid:params:grant-type:ciba\
-        \ and urn:ietf:params:oauth:grant-type:device_code. Accepts application/x-www-form-urlencoded\
-        \ or JSON bodies."
+        \ urn:ietf:params:oauth:grant-type:token-exchange (RFC 8693, with the ID-JAG,\
+        \ Txn-Token and Workload Authorization Grant profiles), urn:ietf:params:oauth:grant-type:jwt-bearer\
+        \ (RFC 7523: ID-JAG redemption by an authenticated client, or a Workload Authorization\
+        \ Grant of a registered workload identity provider, which needs no client\
+        \ authentication), urn:openid:params:grant-type:ciba and urn:ietf:params:oauth:grant-type:device_code.\
+        \ An agent that started a CIBA request with its own credential sends that\
+        \ credential as the bearer token when it collects the answer, with no client\
+        \ authentication. Accepts application/x-www-form-urlencoded or JSON bodies."
       operationId: token
       parameters:
       - explode: false
@@ -14180,9 +16541,9 @@ paths:
                 $ref: "#/components/schemas/OpenIdConfiguration"
           description: "OpenID Provider metadata. Conditional members: client_id_metadata_document_supported\
             \ (CIMD on, the default), authorization_grant_profiles_supported and the\
-            \ jwt-bearer grant (Cross App Access resource role), op_policy_uri / op_tos_uri\
-            \ (the Privacy policy URL and Terms of service URL of the login page settings,\
-            \ when set)."
+            \ jwt-bearer grant (Cross App Access resource role, Workload Authorization\
+            \ Grant), op_policy_uri / op_tos_uri (the Privacy policy URL and Terms\
+            \ of service URL of the login page settings, when set)."
         "404":
           description: invalid_tenant — unknown or inactive organization.
       security: []
@@ -14216,9 +16577,9 @@ paths:
                 $ref: "#/components/schemas/AuthorizationServerMetadata"
           description: "Authorization server metadata. Conditional members: client_id_metadata_document_supported\
             \ (CIMD on, the default), authorization_grant_profiles_supported and the\
-            \ jwt-bearer grant (Cross App Access resource role), op_policy_uri / op_tos_uri\
-            \ (the Privacy policy URL and Terms of service URL of the login page settings,\
-            \ when set)."
+            \ jwt-bearer grant (Cross App Access resource role, Workload Authorization\
+            \ Grant), op_policy_uri / op_tos_uri (the Privacy policy URL and Terms\
+            \ of service URL of the login page settings, when set)."
         "404":
           description: invalid_tenant — unknown or inactive organization.
       security: []
@@ -15517,7 +17878,6 @@ components:
         values). Any other stored key is returned as-is; secret-looking keys (e.g.
         initial_access_tokens) are redacted.
       example:
-        cimd_enabled: true
         passkeys:
           require_certified_authenticator: true
         push_auth_required: true
@@ -15556,6 +17916,19 @@ components:
           required_since: 3
           grace_period_days: 53
           sms_block_voip: false
+        xaa_idp_enabled: true
+        progressive_profiling:
+          rules:
+          - key: ""
+          - key: ""
+          enabled: true
+        password_min_length: 2
+        xaa_resource_enabled: true
+        mfa_required: true
+        social_login_enabled: true
+        password_require_special: true
+        cimd_enabled: true
+        xaa_resource_require_scope: true
         password_policy:
           template: fair
           require_numbers: true
@@ -15566,23 +17939,12 @@ components:
           check_breached_on_login: true
           require_special: true
           breached_password_min_count: 1
-        xaa_idp_enabled: true
-        progressive_profiling:
-          rules:
-          - key: ""
-          - key: ""
-          enabled: true
-        password_min_length: 2
-        xaa_resource_enabled: true
-        mfa_required: true
         social_configs:
           key:
             key: ""
         cimd_allowed_domains:
         - cimd_allowed_domains
         - cimd_allowed_domains
-        social_login_enabled: true
-        password_require_special: true
         cimd_localhost_redirect_policy: warn
         push_app_name: push_app_name
         mfa_sms_enabled: true
@@ -15666,8 +18028,15 @@ components:
           - block
           type: string
         xaa_idp_enabled:
+          description: "Cross App Access, identity provider role - issue identity\
+            \ assertions (plan feature delegation_chains)."
           type: boolean
         xaa_resource_enabled:
+          description: "Cross App Access, resource role - accept identity assertions\
+            \ of trusted issuers (plan feature delegation_chains)."
+          type: boolean
+        xaa_resource_require_scope:
+          description: Refuse an identity assertion that has no scope claim.
           type: boolean
         progressive_profiling:
           $ref: "#/components/schemas/AuthenticationSettings_progressive_profiling"
@@ -16471,6 +18840,9 @@ components:
         clientId: clientId
         isConfidential: true
         backchannelLogoutUri: backchannelLogoutUri
+        audienceUris:
+        - audienceUris
+        - audienceUris
         redirectUris:
         - redirectUris
         - redirectUris
@@ -16597,6 +18969,12 @@ components:
           description: Detailed responses only. Whether the client may use token exchange
             (RFC 8693).
           type: boolean
+        audienceUris:
+          description: "Detailed responses only. Resource indicators (RFC 8707) that\
+            \ the client may request; [] = any."
+          items:
+            type: string
+          type: array
         authorizationDetailsTypes:
           description: Detailed responses only. The organization's authorization details
             types that the client may request (RFC 9396 authorization_details_types).
@@ -16731,6 +19109,8 @@ components:
         fapiMode: disabled
         requirePar: true
         jwksUri: jwksUri
+        audienceUris:
+        - https://api.example.com/
         authorizationDetailsTypes:
         - payment_initiation
         tokenExchangeEnabled: true
@@ -16775,7 +19155,8 @@ components:
             type: string
           type: array
         grantTypes:
-          description: At least one grant type.
+          description: At least one grant type. urn:openid:params:grant-type:ciba
+            goes together with cibaEnabled.
           example:
           - authorization_code
           - refresh_token
@@ -16788,7 +19169,9 @@ components:
         requiresPkce:
           type: boolean
         cibaEnabled:
-          description: Needs a confidential client and the ciba plan feature.
+          description: "Needs a confidential client and the ciba plan feature. When\
+            \ it is not sent, the CIBA grant type in grantTypes turns it on, and a\
+            \ list without it turns it off for a client that had it."
           type: boolean
         allowedOrigins:
           description: "Browser CORS origins: http or https, a host, no path, query\
@@ -16878,6 +19261,19 @@ components:
         tokenExchangeEnabled:
           description: Allow token exchange (RFC 8693) for this client.
           type: boolean
+        audienceUris:
+          description: "Resource indicators (RFC 8707) that the client may request\
+            \ with resource: https (http for localhost and private networks), no fragment.\
+            \ An entry that ends with / also allows the addresses below it. null or\
+            \ [] = any."
+          example:
+          - https://api.example.com/
+          items:
+            maxLength: 2048
+            type: string
+          maxItems: 20
+          nullable: true
+          type: array
         authorizationDetailsTypes:
           description: "The organization's authorization details types (RFC 9396)\
             \ that the client may request with authorization_details in a user sign-in.\
@@ -16888,6 +19284,219 @@ components:
             type: string
           nullable: true
           type: array
+      type: object
+    CrossAppAccessClient:
+      description: The Cross App Access flags of an OAuth client.
+      example:
+        clientId: clientId
+        crossAppAccessEnabled: true
+        idJagRedemptionEnabled: true
+        name: name
+        id: 0
+      properties:
+        id:
+          type: integer
+        clientId:
+          type: string
+        name:
+          type: string
+        crossAppAccessEnabled:
+          description: The client may obtain identity assertions (it also needs a
+            grant policy).
+          type: boolean
+        idJagRedemptionEnabled:
+          description: The client may redeem identity assertions of trusted issuers.
+          type: boolean
+      required:
+      - clientId
+      - crossAppAccessEnabled
+      - id
+      - idJagRedemptionEnabled
+      - name
+      type: object
+    CrossAppAccessClientWrite:
+      example:
+        crossAppAccessEnabled: true
+        idJagRedemptionEnabled: true
+      properties:
+        crossAppAccessEnabled:
+          type: boolean
+        idJagRedemptionEnabled:
+          description: Confidential clients only.
+          type: boolean
+      type: object
+    CrossAppAccessPolicy:
+      description: Lets one client obtain identity assertions for one authorization
+        server.
+      example:
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        clientId: clientId
+        targetAudience: https://auth.partner.example
+        targetClientId: targetClientId
+        active: true
+        id: 0
+        allowedScopes:
+        - allowedScopes
+        - allowedScopes
+      properties:
+        id:
+          type: integer
+        clientId:
+          description: client_id of the requesting client in this organization.
+          type: string
+        targetAudience:
+          description: Issuer URL of the target authorization server.
+          example: https://auth.partner.example
+          type: string
+        targetClientId:
+          description: The client ID that this client has at the target; the client_id
+            of the assertions.
+          nullable: true
+          type: string
+        allowedScopes:
+          description: "The most that an assertion may carry; [] = no scopes."
+          items:
+            type: string
+          type: array
+        active:
+          type: boolean
+        createdAt:
+          format: date-time
+          type: string
+      required:
+      - active
+      - allowedScopes
+      - clientId
+      - createdAt
+      - id
+      - targetAudience
+      - targetClientId
+      type: object
+    CrossAppAccessPolicyWrite:
+      description: "Fields of POST /admin/cross-app-access/policies (clientId and\
+        \ targetAudience are required there) and PATCH /admin/cross-app-access/policies/{policyId}\
+        \ (only the fields that are sent change). An unknown field is refused."
+      example:
+        clientId: clientId
+        targetAudience: https://auth.partner.example
+        targetClientId: targetClientId
+        active: true
+        allowedScopes:
+        - calendar.read
+      properties:
+        clientId:
+          description: client_id of one of the organization's clients.
+          type: string
+        targetAudience:
+          description: https issuer URL. One policy per client and target.
+          example: https://auth.partner.example
+          maxLength: 500
+          type: string
+        targetClientId:
+          description: "Required for an active policy, except for a client that is\
+            \ identified by a client ID metadata document."
+          maxLength: 255
+          nullable: true
+          type: string
+        allowedScopes:
+          example:
+          - calendar.read
+          items:
+            type: string
+          type: array
+        active:
+          default: true
+          type: boolean
+      type: object
+    CrossAppAccessIssuer:
+      description: An external identity provider whose identity assertions the organization
+        accepts.
+      example:
+        subjectMappingStrategy: subjectMappingStrategy
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        jwksUri: jwksUri
+        allowedRedeemingClientIds:
+        - allowedRedeemingClientIds
+        - allowedRedeemingClientIds
+        id: 0
+        allowedClientId: allowedClientId
+        issuer: https://idp.partner.example
+        enabled: true
+      properties:
+        id:
+          type: integer
+        issuer:
+          example: https://idp.partner.example
+          type: string
+        jwksUri:
+          description: null = found through the issuer's metadata.
+          nullable: true
+          type: string
+        allowedClientId:
+          description: Only assertions that name this client_id are accepted.
+          nullable: true
+          type: string
+        allowedRedeemingClientIds:
+          description: "The clients that may redeem; [] = every client with redemption\
+            \ on."
+          items:
+            type: string
+          type: array
+        subjectMappingStrategy:
+          description: "How the person of an assertion is found: email = by verified\
+            \ email address."
+          readOnly: true
+          type: string
+        enabled:
+          type: boolean
+        createdAt:
+          format: date-time
+          type: string
+      required:
+      - allowedClientId
+      - allowedRedeemingClientIds
+      - createdAt
+      - enabled
+      - id
+      - issuer
+      - jwksUri
+      - subjectMappingStrategy
+      type: object
+    CrossAppAccessIssuerWrite:
+      description: "Fields of POST /admin/cross-app-access/trusted-issuers (issuer\
+        \ is required there) and PATCH /admin/cross-app-access/trusted-issuers/{issuerId}\
+        \ (only the fields that are sent change). An unknown field is refused."
+      example:
+        jwksUri: jwksUri
+        allowedRedeemingClientIds:
+        - allowedRedeemingClientIds
+        - allowedRedeemingClientIds
+        allowedClientId: allowedClientId
+        issuer: https://idp.partner.example
+        enabled: true
+      properties:
+        issuer:
+          description: "https issuer URL, as in the iss claim. Unique in the organization."
+          example: https://idp.partner.example
+          maxLength: 500
+          type: string
+        jwksUri:
+          description: "https address of the provider's public keys, publicly reachable."
+          maxLength: 500
+          nullable: true
+          type: string
+        allowedClientId:
+          description: client_id of a confidential client of the organization.
+          nullable: true
+          type: string
+        allowedRedeemingClientIds:
+          items:
+            type: string
+          nullable: true
+          type: array
+        enabled:
+          default: true
+          type: boolean
       type: object
     Webhook:
       example:
@@ -17674,6 +20283,8 @@ components:
         created_at:
           format: date-time
           type: string
+      required:
+      - stream_id
       type: object
     EmailTemplate:
       example:
@@ -18325,6 +20936,7 @@ components:
         environment:
           key: ""
         action: action
+        userId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         resourceType: resourceType
       properties:
         resourceType:
@@ -18332,6 +20944,11 @@ components:
         action:
           type: string
         resourceId:
+          type: string
+        userId:
+          description: Ask about this user instead of the caller. Needs the `authz:check`
+            scope (or the `authz.check` permission). Required with an API key.
+          format: uuid
           type: string
         environment:
           additionalProperties: true
@@ -18396,6 +21013,7 @@ components:
         checks:
         - key: ""
         - key: ""
+        userId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
       properties:
         checks:
           description: "Each {\"resourceType\", \"action\", \"resourceId\"}."
@@ -18403,6 +21021,12 @@ components:
             additionalProperties: true
             type: object
           type: array
+        userId:
+          description: "Ask about this user instead of the caller, for every check.\
+            \ Needs the `authz:check` scope (or the `authz.check` permission). Required\
+            \ with an API key."
+          format: uuid
+          type: string
         environment:
           additionalProperties: true
           type: object
@@ -18643,6 +21267,19 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/AbacResourceAttribute"
+      type: object
+    AbacUserAttributesResponse:
+      example:
+        user_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        attributes:
+          key: ""
+      properties:
+        user_id:
+          format: uuid
+          type: string
+        attributes:
+          additionalProperties: true
+          type: object
       type: object
     SetUserAttributeResponseData:
       example:
@@ -19182,6 +21819,7 @@ components:
           max_api_calls_per_hour: 500
           max_tokens_per_day: 100000
           max_cost_per_month_usd: 50
+        ownerId: ownerId
         canActOnBehalfOfUsers: true
       properties:
         name:
@@ -19235,6 +21873,13 @@ components:
             \ exchange and JIT requests for a user. Needs the delegation feature of\
             \ the plan. Default false."
           type: boolean
+        ownerId:
+          description: "The owner of the agent: the id or the email address of an\
+            \ active account of the organization. The caller must hold every permission\
+            \ of that account (naming yourself always works). Left out, the owner\
+            \ is the account that creates the agent; with an API key, the account\
+            \ that created the key."
+          type: string
       type: object
     AdminAgentsCreateResponse:
       example:
@@ -20188,6 +22833,9 @@ components:
           clientId: clientId
           isConfidential: true
           backchannelLogoutUri: backchannelLogoutUri
+          audienceUris:
+          - audienceUris
+          - audienceUris
           redirectUris:
           - redirectUris
           - redirectUris
@@ -20229,6 +22877,9 @@ components:
           clientId: clientId
           isConfidential: true
           backchannelLogoutUri: backchannelLogoutUri
+          audienceUris:
+          - audienceUris
+          - audienceUris
           redirectUris:
           - redirectUris
           - redirectUris
@@ -20305,6 +22956,9 @@ components:
           clientId: clientId
           isConfidential: true
           backchannelLogoutUri: backchannelLogoutUri
+          audienceUris:
+          - audienceUris
+          - audienceUris
           redirectUris:
           - redirectUris
           - redirectUris
@@ -20321,12 +22975,22 @@ components:
           - scopes
           attesterJwksUri: attesterJwksUri
           _note: Store the secret securely. It will not be shown again.
+        ignoredFields:
+        - ignoredFields
+        - ignoredFields
         message: message
       properties:
         data:
           $ref: "#/components/schemas/CreateClientResponse_data"
         message:
           type: string
+        ignoredFields:
+          description: "Names of the request fields that had no effect: unknown ones,\
+            \ and read-only ones sent with another value (isPublic: send isConfidential).\
+            \ Absent when there are none."
+          items:
+            type: string
+          type: array
       type: object
     GetClientResponse:
       example:
@@ -20357,6 +23021,9 @@ components:
           clientId: clientId
           isConfidential: true
           backchannelLogoutUri: backchannelLogoutUri
+          audienceUris:
+          - audienceUris
+          - audienceUris
           redirectUris:
           - redirectUris
           - redirectUris
@@ -20405,6 +23072,73 @@ components:
           clientId: clientId
           isConfidential: true
           backchannelLogoutUri: backchannelLogoutUri
+          audienceUris:
+          - audienceUris
+          - audienceUris
+          redirectUris:
+          - redirectUris
+          - redirectUris
+          attestationBasedAuthEnabled: true
+          grantTypes:
+          - grantTypes
+          - grantTypes
+          dpopBoundAccessTokens: true
+          frontchannelLogoutUri: frontchannelLogoutUri
+          tokenEndpointAuthMethod: client_secret_basic
+          name: name
+          scopes:
+          - scopes
+          - scopes
+          attesterJwksUri: attesterJwksUri
+        ignoredFields:
+        - ignoredFields
+        - ignoredFields
+        message: message
+      properties:
+        data:
+          $ref: "#/components/schemas/OAuthClient"
+        message:
+          type: string
+        ignoredFields:
+          description: "Names of the request fields that had no effect: unknown ones,\
+            \ and read-only ones sent with another value (isPublic: send isConfidential).\
+            \ Absent when there are none."
+          items:
+            type: string
+          type: array
+      type: object
+    EnableClientResponse:
+      example:
+        data:
+          cibaEnabled: true
+          accessTokenFormat: opaque
+          jwks:
+            key: ""
+          fapiMode: disabled
+          requirePar: true
+          jwksUri: jwksUri
+          authorizationDetailsTypes:
+          - authorizationDetailsTypes
+          - authorizationDetailsTypes
+          tokenExchangeEnabled: true
+          isActive: true
+          attesterIssuer: attesterIssuer
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          allowedOrigins:
+          - allowedOrigins
+          - allowedOrigins
+          requiresPkce: true
+          postLogoutRedirectUris:
+          - postLogoutRedirectUris
+          - postLogoutRedirectUris
+          isPublic: true
+          id: 0
+          clientId: clientId
+          isConfidential: true
+          backchannelLogoutUri: backchannelLogoutUri
+          audienceUris:
+          - audienceUris
+          - audienceUris
           redirectUris:
           - redirectUris
           - redirectUris
@@ -20422,10 +23156,10 @@ components:
           attesterJwksUri: attesterJwksUri
         message: message
       properties:
-        data:
-          $ref: "#/components/schemas/OAuthClient"
         message:
           type: string
+        data:
+          $ref: "#/components/schemas/OAuthClient"
       type: object
     ListClientScopesResponse:
       example:
@@ -20508,6 +23242,187 @@ components:
           $ref: "#/components/schemas/RotateClientSecretResponseData"
         message:
           type: string
+      type: object
+    AdminCrossAppAccessClientGetResponse:
+      example:
+        data:
+          clientId: clientId
+          crossAppAccessEnabled: true
+          idJagRedemptionEnabled: true
+          name: name
+          id: 0
+      properties:
+        data:
+          $ref: "#/components/schemas/CrossAppAccessClient"
+      type: object
+    AdminCrossAppAccessClientUpdateResponse:
+      example:
+        data:
+          clientId: clientId
+          crossAppAccessEnabled: true
+          idJagRedemptionEnabled: true
+          name: name
+          id: 0
+        message: message
+      properties:
+        data:
+          $ref: "#/components/schemas/CrossAppAccessClient"
+        message:
+          type: string
+      type: object
+    AdminCrossAppAccessPoliciesListResponse:
+      example:
+        pagination:
+          total: 6
+          hasNextPage: true
+          limit: 5
+          totalPages: 5
+          hasPreviousPage: true
+          page: 1
+        data:
+        - createdAt: 2000-01-23T04:56:07.000+00:00
+          clientId: clientId
+          targetAudience: https://auth.partner.example
+          targetClientId: targetClientId
+          active: true
+          id: 0
+          allowedScopes:
+          - allowedScopes
+          - allowedScopes
+        - createdAt: 2000-01-23T04:56:07.000+00:00
+          clientId: clientId
+          targetAudience: https://auth.partner.example
+          targetClientId: targetClientId
+          active: true
+          id: 0
+          allowedScopes:
+          - allowedScopes
+          - allowedScopes
+        meta:
+          total: 6
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/CrossAppAccessPolicy"
+          type: array
+        meta:
+          $ref: "#/components/schemas/ListAuthorizationDetailsTypesResponseMeta"
+        pagination:
+          $ref: "#/components/schemas/PaginationMeta"
+      type: object
+    AdminCrossAppAccessPoliciesCreateResponse:
+      example:
+        data:
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          clientId: clientId
+          targetAudience: https://auth.partner.example
+          targetClientId: targetClientId
+          active: true
+          id: 0
+          allowedScopes:
+          - allowedScopes
+          - allowedScopes
+        message: message
+      properties:
+        data:
+          $ref: "#/components/schemas/CrossAppAccessPolicy"
+        message:
+          type: string
+      type: object
+    AdminCrossAppAccessPoliciesGetResponse:
+      example:
+        data:
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          clientId: clientId
+          targetAudience: https://auth.partner.example
+          targetClientId: targetClientId
+          active: true
+          id: 0
+          allowedScopes:
+          - allowedScopes
+          - allowedScopes
+      properties:
+        data:
+          $ref: "#/components/schemas/CrossAppAccessPolicy"
+      type: object
+    AdminCrossAppAccessIssuersListResponse:
+      example:
+        pagination:
+          total: 6
+          hasNextPage: true
+          limit: 5
+          totalPages: 5
+          hasPreviousPage: true
+          page: 1
+        data:
+        - subjectMappingStrategy: subjectMappingStrategy
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          jwksUri: jwksUri
+          allowedRedeemingClientIds:
+          - allowedRedeemingClientIds
+          - allowedRedeemingClientIds
+          id: 0
+          allowedClientId: allowedClientId
+          issuer: https://idp.partner.example
+          enabled: true
+        - subjectMappingStrategy: subjectMappingStrategy
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          jwksUri: jwksUri
+          allowedRedeemingClientIds:
+          - allowedRedeemingClientIds
+          - allowedRedeemingClientIds
+          id: 0
+          allowedClientId: allowedClientId
+          issuer: https://idp.partner.example
+          enabled: true
+        meta:
+          total: 6
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/CrossAppAccessIssuer"
+          type: array
+        meta:
+          $ref: "#/components/schemas/ListAuthorizationDetailsTypesResponseMeta"
+        pagination:
+          $ref: "#/components/schemas/PaginationMeta"
+      type: object
+    AdminCrossAppAccessIssuersCreateResponse:
+      example:
+        data:
+          subjectMappingStrategy: subjectMappingStrategy
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          jwksUri: jwksUri
+          allowedRedeemingClientIds:
+          - allowedRedeemingClientIds
+          - allowedRedeemingClientIds
+          id: 0
+          allowedClientId: allowedClientId
+          issuer: https://idp.partner.example
+          enabled: true
+        message: message
+      properties:
+        data:
+          $ref: "#/components/schemas/CrossAppAccessIssuer"
+        message:
+          type: string
+      type: object
+    AdminCrossAppAccessIssuersGetResponse:
+      example:
+        data:
+          subjectMappingStrategy: subjectMappingStrategy
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          jwksUri: jwksUri
+          allowedRedeemingClientIds:
+          - allowedRedeemingClientIds
+          - allowedRedeemingClientIds
+          id: 0
+          allowedClientId: allowedClientId
+          issuer: https://idp.partner.example
+          enabled: true
+      properties:
+        data:
+          $ref: "#/components/schemas/CrossAppAccessIssuer"
       type: object
     AdminEmailTemplatesListResponse:
       example:
@@ -21689,6 +24604,154 @@ components:
       properties:
         data:
           $ref: "#/components/schemas/AdminMcpServersGrantsRemoveResponseData"
+      type: object
+    AdminMcpServersUserGrantsListResponseDataItem:
+      example:
+        user_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        all_tools: true
+        tools:
+        - tools
+        - tools
+      properties:
+        user_id:
+          format: uuid
+          type: string
+        all_tools:
+          description: The user may call every tool of the server.
+          type: boolean
+        tools:
+          description: Tools granted one by one.
+          items:
+            type: string
+          type: array
+      type: object
+    AdminMcpServersUserGrantsListResponse:
+      example:
+        data:
+        - user_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          all_tools: true
+          tools:
+          - tools
+          - tools
+        - user_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          all_tools: true
+          tools:
+          - tools
+          - tools
+        server_id: server_id
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/AdminMcpServersUserGrantsListResponseDataItem"
+          type: array
+        server_id:
+          type: string
+      type: object
+    AdminMcpServersUserGrantsSetResponseData:
+      example:
+        removed:
+        - removed
+        - removed
+        user_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        added:
+        - added
+        - added
+        server_id: server_id
+        all_tools: true
+        tools:
+        - tools
+        - tools
+      properties:
+        user_id:
+          format: uuid
+          type: string
+        server_id:
+          type: string
+        all_tools:
+          type: boolean
+        tools:
+          items:
+            type: string
+          type: array
+        added:
+          items:
+            type: string
+          type: array
+        removed:
+          items:
+            type: string
+          type: array
+      type: object
+    AdminMcpServersUserGrantsSetResponse:
+      example:
+        data:
+          removed:
+          - removed
+          - removed
+          user_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          added:
+          - added
+          - added
+          server_id: server_id
+          all_tools: true
+          tools:
+          - tools
+          - tools
+      properties:
+        data:
+          $ref: "#/components/schemas/AdminMcpServersUserGrantsSetResponseData"
+      type: object
+    AdminMcpServersUserGrantsRemoveResponseData:
+      example:
+        removed:
+        - removed
+        - removed
+        user_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        added:
+        - added
+        - added
+        server_id: server_id
+        all_tools: false
+        tools: []
+      properties:
+        user_id:
+          format: uuid
+          type: string
+        server_id:
+          type: string
+        all_tools:
+          example: false
+          type: boolean
+        tools:
+          example: []
+          items:
+            type: string
+          type: array
+        added:
+          items:
+            type: string
+          type: array
+        removed:
+          items:
+            type: string
+          type: array
+      type: object
+    AdminMcpServersUserGrantsRemoveResponse:
+      example:
+        data:
+          removed:
+          - removed
+          - removed
+          user_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+          added:
+          - added
+          - added
+          server_id: server_id
+          all_tools: false
+          tools: []
+      properties:
+        data:
+          $ref: "#/components/schemas/AdminMcpServersUserGrantsRemoveResponseData"
       type: object
     ListUserAuthenticatorsResponse:
       example:
@@ -23980,7 +27043,6 @@ components:
           replyToEmail: replyToEmail
           fromEmail: fromEmail
         authentication:
-          cimd_enabled: true
           passkeys:
             require_certified_authenticator: true
           push_auth_required: true
@@ -24019,6 +27081,19 @@ components:
             required_since: 3
             grace_period_days: 53
             sms_block_voip: false
+          xaa_idp_enabled: true
+          progressive_profiling:
+            rules:
+            - key: ""
+            - key: ""
+            enabled: true
+          password_min_length: 2
+          xaa_resource_enabled: true
+          mfa_required: true
+          social_login_enabled: true
+          password_require_special: true
+          cimd_enabled: true
+          xaa_resource_require_scope: true
           password_policy:
             template: fair
             require_numbers: true
@@ -24029,23 +27104,12 @@ components:
             check_breached_on_login: true
             require_special: true
             breached_password_min_count: 1
-          xaa_idp_enabled: true
-          progressive_profiling:
-            rules:
-            - key: ""
-            - key: ""
-            enabled: true
-          password_min_length: 2
-          xaa_resource_enabled: true
-          mfa_required: true
           social_configs:
             key:
               key: ""
           cimd_allowed_domains:
           - cimd_allowed_domains
           - cimd_allowed_domains
-          social_login_enabled: true
-          password_require_special: true
           cimd_localhost_redirect_policy: warn
           push_app_name: push_app_name
           mfa_sms_enabled: true
@@ -24116,7 +27180,6 @@ components:
             replyToEmail: replyToEmail
             fromEmail: fromEmail
           authentication:
-            cimd_enabled: true
             passkeys:
               require_certified_authenticator: true
             push_auth_required: true
@@ -24155,6 +27218,19 @@ components:
               required_since: 3
               grace_period_days: 53
               sms_block_voip: false
+            xaa_idp_enabled: true
+            progressive_profiling:
+              rules:
+              - key: ""
+              - key: ""
+              enabled: true
+            password_min_length: 2
+            xaa_resource_enabled: true
+            mfa_required: true
+            social_login_enabled: true
+            password_require_special: true
+            cimd_enabled: true
+            xaa_resource_require_scope: true
             password_policy:
               template: fair
               require_numbers: true
@@ -24165,23 +27241,12 @@ components:
               check_breached_on_login: true
               require_special: true
               breached_password_min_count: 1
-            xaa_idp_enabled: true
-            progressive_profiling:
-              rules:
-              - key: ""
-              - key: ""
-              enabled: true
-            password_min_length: 2
-            xaa_resource_enabled: true
-            mfa_required: true
             social_configs:
               key:
                 key: ""
             cimd_allowed_domains:
             - cimd_allowed_domains
             - cimd_allowed_domains
-            social_login_enabled: true
-            password_require_special: true
             cimd_localhost_redirect_policy: warn
             push_app_name: push_app_name
             mfa_sms_enabled: true
@@ -24275,7 +27340,6 @@ components:
     AdminSettingsAuthenticationGetResponse:
       example:
         data:
-          cimd_enabled: true
           passkeys:
             require_certified_authenticator: true
           push_auth_required: true
@@ -24314,6 +27378,19 @@ components:
             required_since: 3
             grace_period_days: 53
             sms_block_voip: false
+          xaa_idp_enabled: true
+          progressive_profiling:
+            rules:
+            - key: ""
+            - key: ""
+            enabled: true
+          password_min_length: 2
+          xaa_resource_enabled: true
+          mfa_required: true
+          social_login_enabled: true
+          password_require_special: true
+          cimd_enabled: true
+          xaa_resource_require_scope: true
           password_policy:
             template: fair
             require_numbers: true
@@ -24324,23 +27401,12 @@ components:
             check_breached_on_login: true
             require_special: true
             breached_password_min_count: 1
-          xaa_idp_enabled: true
-          progressive_profiling:
-            rules:
-            - key: ""
-            - key: ""
-            enabled: true
-          password_min_length: 2
-          xaa_resource_enabled: true
-          mfa_required: true
           social_configs:
             key:
               key: ""
           cimd_allowed_domains:
           - cimd_allowed_domains
           - cimd_allowed_domains
-          social_login_enabled: true
-          password_require_special: true
           cimd_localhost_redirect_policy: warn
           push_app_name: push_app_name
           mfa_sms_enabled: true
@@ -24352,7 +27418,6 @@ components:
     PutAdminSettingsAuthenticationUpdateResponse:
       example:
         data:
-          cimd_enabled: true
           passkeys:
             require_certified_authenticator: true
           push_auth_required: true
@@ -24391,6 +27456,19 @@ components:
             required_since: 3
             grace_period_days: 53
             sms_block_voip: false
+          xaa_idp_enabled: true
+          progressive_profiling:
+            rules:
+            - key: ""
+            - key: ""
+            enabled: true
+          password_min_length: 2
+          xaa_resource_enabled: true
+          mfa_required: true
+          social_login_enabled: true
+          password_require_special: true
+          cimd_enabled: true
+          xaa_resource_require_scope: true
           password_policy:
             template: fair
             require_numbers: true
@@ -24401,23 +27479,12 @@ components:
             check_breached_on_login: true
             require_special: true
             breached_password_min_count: 1
-          xaa_idp_enabled: true
-          progressive_profiling:
-            rules:
-            - key: ""
-            - key: ""
-            enabled: true
-          password_min_length: 2
-          xaa_resource_enabled: true
-          mfa_required: true
           social_configs:
             key:
               key: ""
           cimd_allowed_domains:
           - cimd_allowed_domains
           - cimd_allowed_domains
-          social_login_enabled: true
-          password_require_special: true
           cimd_localhost_redirect_policy: warn
           push_app_name: push_app_name
           mfa_sms_enabled: true
@@ -25456,6 +28523,8 @@ components:
           items:
             $ref: "#/components/schemas/SsfStream"
           type: array
+      required:
+      - streams
       type: object
     CreateStreamConfigRequest:
       example:
@@ -25488,6 +28557,335 @@ components:
           type: string
         state:
           description: Echoed in the verification event.
+          type: string
+      type: object
+    AdminTetherDevicesListResponse:
+      example:
+        pagination:
+          key: ""
+        data:
+        - key: ""
+        - key: ""
+      properties:
+        data:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        pagination:
+          additionalProperties: true
+          type: object
+      type: object
+    AdminTetherTokensCreateRequest:
+      example:
+        expires_in_days: 30
+        max_uses: 1
+        name: Jamf
+      properties:
+        name:
+          example: Jamf
+          maxLength: 100
+          type: string
+        expires_in_days:
+          default: 30
+          maximum: 365
+          minimum: 1
+          type: integer
+        max_uses:
+          description: "How many computers can enroll with it. null: no limit."
+          minimum: 1
+          nullable: true
+          type: integer
+      required:
+      - name
+      type: object
+    AdminTetherPolicyUpdateRequestLimits:
+      example:
+        field_bytes: 6
+        prompt_bytes: 1
+      properties:
+        field_bytes:
+          type: integer
+        prompt_bytes:
+          type: integer
+      type: object
+    AdminTetherPolicyUpdateRequestRedactionPatternsItem:
+      example:
+        regex: regex
+        name: name
+      properties:
+        name:
+          type: string
+        regex:
+          type: string
+      type: object
+    AdminTetherPolicyUpdateRequestRedaction:
+      example:
+        builtin: true
+        patterns:
+        - regex: regex
+          name: name
+        - regex: regex
+          name: name
+      properties:
+        builtin:
+          type: boolean
+        patterns:
+          items:
+            $ref: "#/components/schemas/AdminTetherPolicyUpdateRequestRedactionPatternsItem"
+          type: array
+      type: object
+    AdminTetherPolicyUpdateRequestPaths:
+      example:
+        exclude_content:
+        - exclude_content
+        - exclude_content
+        hash: true
+      properties:
+        hash:
+          type: boolean
+        exclude_content:
+          items:
+            type: string
+          type: array
+      type: object
+    AdminTetherPolicyUpdateRequestNotice:
+      example:
+        enabled: true
+      properties:
+        enabled:
+          description: Tell the developer that the coding tool is recorded.
+          type: boolean
+      type: object
+    AdminTetherPolicyUpdateRequest:
+      example:
+        paths:
+          exclude_content:
+          - exclude_content
+          - exclude_content
+          hash: true
+        redaction:
+          builtin: true
+          patterns:
+          - regex: regex
+            name: name
+          - regex: regex
+            name: name
+        categories:
+          key: "off"
+        version: 0
+        tools:
+          key: true
+        limits:
+          field_bytes: 6
+          prompt_bytes: 1
+        notice:
+          enabled: true
+      properties:
+        version:
+          description: "The version the change was made from. When the stored version\
+            \ is another one, nothing is changed and the answer is 409. Without it\
+            \ there is no such check."
+          type: integer
+        categories:
+          additionalProperties:
+            enum:
+            - "off"
+            - metadata
+            - content
+            type: string
+          description: "Category => level. Categories: sessions, prompts, shell, shell_output,\
+            \ file_reads, file_edits, mcp, web, skills, subagents, model, other."
+          type: object
+        limits:
+          $ref: "#/components/schemas/AdminTetherPolicyUpdateRequestLimits"
+        redaction:
+          $ref: "#/components/schemas/AdminTetherPolicyUpdateRequestRedaction"
+        paths:
+          $ref: "#/components/schemas/AdminTetherPolicyUpdateRequestPaths"
+        tools:
+          additionalProperties:
+            type: boolean
+          description: Coding tool => recorded or not.
+          type: object
+        notice:
+          $ref: "#/components/schemas/AdminTetherPolicyUpdateRequestNotice"
+      type: object
+    AdminTetherRulesReplaceRequestListItem:
+      example:
+        effect: allow
+        name: name
+        match:
+          key:
+          - match
+          - match
+        id: tr_0123456789abcdef
+        message: message
+        enabled: true
+      properties:
+        id:
+          example: tr_0123456789abcdef
+          type: string
+        name:
+          maxLength: 80
+          type: string
+        effect:
+          enum:
+          - allow
+          - deny
+          type: string
+        enabled:
+          default: true
+          type: boolean
+        match:
+          additionalProperties:
+            items:
+              type: string
+            type: array
+          description: "tools, capabilities, risks, commands, paths, mcp_servers,\
+            \ repos: lists of text. Every list that is sent must match."
+          type: object
+        message:
+          nullable: true
+          type: string
+      required:
+      - effect
+      - match
+      - name
+      type: object
+    AdminTetherRulesReplaceRequest:
+      example:
+        fail: open
+        message: message
+        list:
+        - effect: allow
+          name: name
+          match:
+            key:
+            - match
+            - match
+          id: tr_0123456789abcdef
+          message: message
+          enabled: true
+        - effect: allow
+          name: name
+          match:
+            key:
+            - match
+            - match
+          id: tr_0123456789abcdef
+          message: message
+          enabled: true
+        - effect: allow
+          name: name
+          match:
+            key:
+            - match
+            - match
+          id: tr_0123456789abcdef
+          message: message
+          enabled: true
+        - effect: allow
+          name: name
+          match:
+            key:
+            - match
+            - match
+          id: tr_0123456789abcdef
+          message: message
+          enabled: true
+        - effect: allow
+          name: name
+          match:
+            key:
+            - match
+            - match
+          id: tr_0123456789abcdef
+          message: message
+          enabled: true
+        version: 0
+      properties:
+        version:
+          description: "The version the change was made from. When the stored version\
+            \ is another one, nothing is changed and the answer is 409. Without it\
+            \ there is no such check."
+          type: integer
+        fail:
+          description: "What a device does when it cannot read its rules. Not sent:\
+            \ no change."
+          enum:
+          - open
+          - closed
+          type: string
+        message:
+          description: "What the coding agent is told when a rule blocks it. Not sent:\
+            \ no change."
+          maxLength: 300
+          type: string
+        list:
+          items:
+            $ref: "#/components/schemas/AdminTetherRulesReplaceRequestListItem"
+          maxItems: 200
+          type: array
+      required:
+      - list
+      type: object
+    AdminTetherSettingsGetResponseData:
+      example:
+        require_device_approval: true
+        effective_retention_days: 6
+        retention_days: 0
+      properties:
+        require_device_approval:
+          type: boolean
+        retention_days:
+          description: "The organization's own period. null: as long as the plan keeps\
+            \ records."
+          nullable: true
+          type: integer
+        effective_retention_days:
+          description: "The period in force: the shorter of the own period and the\
+            \ plan's. null: no limit."
+          nullable: true
+          type: integer
+      type: object
+    AdminTetherSettingsGetResponse:
+      example:
+        data:
+          require_device_approval: true
+          effective_retention_days: 6
+          retention_days: 0
+      properties:
+        data:
+          $ref: "#/components/schemas/AdminTetherSettingsGetResponseData"
+      type: object
+    AdminTetherSettingsUpdateRequest:
+      example:
+        require_device_approval: true
+        retention_days: 293
+      properties:
+        require_device_approval:
+          type: boolean
+        retention_days:
+          maximum: 3650
+          minimum: 1
+          nullable: true
+          type: integer
+      type: object
+    AdminTetherSessionsEventsResponse:
+      example:
+        next_cursor: next_cursor
+        data:
+        - key: ""
+        - key: ""
+      properties:
+        data:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        next_cursor:
+          nullable: true
           type: string
       type: object
     ListUsersResponse:
@@ -28104,6 +31502,7 @@ components:
       type: object
     StartAgentEnrollmentResponse:
       example:
+        pre_ticked: 12
         user_code: BCDF-GHJK
         key_fingerprint: Zx3a-91Kc-p0Qe-7tLm
         interval: 5
@@ -28129,6 +31528,13 @@ components:
             \ in groups of four."
           example: Zx3a-91Kc-p0Qe-7tLm
           type: string
+        pre_ticked:
+          description: "How many of the capabilities are ticked when the approval\
+            \ page opens: the ones sent with checked that LumoAuth reads as a plain\
+            \ read."
+          example: 12
+          minimum: 0
+          type: integer
         expires_in:
           example: 900
           type: integer
@@ -29516,6 +32922,8 @@ components:
         expires_at:
           format: date-time
           type: string
+      required:
+      - secret
       title: TotpEnrollmentStarted
       type: object
     SmsEnrollmentStarted:
@@ -29532,6 +32940,8 @@ components:
         resend_after:
           description: Seconds until a new code may be requested
           type: integer
+      required:
+      - masked_phone
       title: SmsEnrollmentStarted
       type: object
     EmailEnrollmentStarted:
@@ -29545,6 +32955,8 @@ components:
           type: string
         masked_email:
           type: string
+      required:
+      - masked_email
       title: EmailEnrollmentStarted
       type: object
     PushEnrollmentStarted:
@@ -29576,6 +32988,8 @@ components:
         expires_at:
           format: date-time
           type: string
+      required:
+      - activation_code
       title: PushEnrollmentStarted
       type: object
     PasskeyEnrollmentStarted:
@@ -29591,6 +33005,8 @@ components:
         public_key:
           description: WebAuthn PublicKeyCredentialCreationOptions
           type: object
+      required:
+      - public_key
       title: PasskeyEnrollmentStarted
       type: object
     UpdateAuthenticatorRequest:
@@ -30205,11 +33621,14 @@ components:
         device_code:
           type: string
         auth_req_id:
-          description: CIBA
+          description: "CIBA: the auth_req_id that the backchannel authentication\
+            \ endpoint returned."
           type: string
         scope:
           type: string
         resource:
+          description: "RFC 8707 resource indicator. Required with a Workload Authorization\
+            \ Grant: exactly one resource that the provider registration lists."
           format: uri
           type: string
         authorization_details:
@@ -30229,9 +33648,18 @@ components:
         actor_token_type:
           type: string
         requested_token_type:
+          description: "Token exchange: the token type asked for. urn:ietf:params:oauth:token-type:wag\
+            \ asks for a Workload Authorization Grant that names the requesting agent\
+            \ at the authorization server given in audience."
+          type: string
+        audience:
+          description: "Token exchange for an ID-JAG or a Workload Authorization Grant:\
+            \ the issuer identifier of the authorization server that the assertion\
+            \ is for."
           type: string
         assertion:
-          description: JWT bearer / ID-JAG grant
+          description: "JWT bearer grant: an ID-JAG (typ oauth-id-jag+jwt) or a Workload\
+            \ Authorization Grant (typ oauth-wag+jwt)"
           type: string
         client_id:
           description: Required for a public client; a confidential client may authenticate
@@ -30267,8 +33695,8 @@ components:
         access_token:
           type: string
         token_type:
-          description: DPoP for sender-constrained tokens; N_A for ID-JAG and Txn-Token
-            exchanges (RFC 8693 §2.2.1).
+          description: "DPoP for sender-constrained tokens; N_A for ID-JAG, Txn-Token\
+            \ and Workload Authorization Grant exchanges (RFC 8693 §2.2.1)."
           enum:
           - Bearer
           - DPoP
@@ -30294,6 +33722,7 @@ components:
           - urn:ietf:params:oauth:token-type:access_token
           - urn:ietf:params:oauth:token-type:id-jag
           - urn:ietf:params:oauth:token-type:txn_token
+          - urn:ietf:params:oauth:token-type:wag
           type: string
         authorization_details:
           description: "RFC 9396 §7: the authorization details of this access token.\
@@ -31204,7 +34633,8 @@ components:
             type: string
           type: array
         authorization_grant_profiles_supported:
-          description: Only when the organization accepts ID-JAGs.
+          description: Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag)
+            or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).
           example:
           - urn:ietf:params:oauth:grant-profile:id-jag
           items:
@@ -31474,7 +34904,8 @@ components:
             type: string
           type: array
         authorization_grant_profiles_supported:
-          description: Only when the organization accepts ID-JAGs.
+          description: Only when the organization accepts ID-JAGs (urn:ietf:params:oauth:grant-profile:id-jag)
+            or Workload Authorization Grants (urn:ietf:params:oauth:grant-profile:wag).
           example:
           - urn:ietf:params:oauth:grant-profile:id-jag
           items:
@@ -32693,6 +36124,9 @@ components:
         clientId: clientId
         isConfidential: true
         backchannelLogoutUri: backchannelLogoutUri
+        audienceUris:
+        - audienceUris
+        - audienceUris
         redirectUris:
         - redirectUris
         - redirectUris

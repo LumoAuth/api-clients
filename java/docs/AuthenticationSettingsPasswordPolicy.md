@@ -28,6 +28,7 @@ The password rules that apply. A write is merged with the stored object. A named
 | MODERATE | &quot;moderate&quot; |
 | STRICT | &quot;strict&quot; |
 | CUSTOM | &quot;custom&quot; |
+| UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 
 

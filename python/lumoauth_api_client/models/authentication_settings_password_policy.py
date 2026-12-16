@@ -39,15 +39,7 @@ class AuthenticationSettingsPasswordPolicy(BaseModel):
     check_breached_on_login: Optional[StrictBool] = None
     __properties: ClassVar[List[str]] = ["template", "min_length", "require_special", "require_numbers", "require_uppercase", "require_lowercase", "reject_breached_passwords", "breached_password_min_count", "check_breached_on_login"]
 
-    @field_validator('template')
-    def template_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['fair', 'moderate', 'strict', 'custom']):
-            raise ValueError("must be one of enum values ('fair', 'moderate', 'strict', 'custom')")
-        return value
+    # `template` is one of: 'fair', 'moderate', 'strict', 'custom'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

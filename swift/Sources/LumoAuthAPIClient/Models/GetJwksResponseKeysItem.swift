@@ -12,9 +12,10 @@ import AnyCodable
 
 public struct GetJwksResponseKeysItem: Codable, JSONEncodable, Hashable {
 
-    public enum Kty: String, Codable, CaseIterable {
+    public enum Kty: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case rsa = "RSA"
         case ec = "EC"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var kty: Kty
     public var kid: String

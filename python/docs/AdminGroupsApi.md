@@ -456,7 +456,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_groups_get_members**
-> AdminGroupsGetMembersResponse admin_groups_get_members(org_id, group_id)
+> AdminGroupsGetMembersResponse admin_groups_get_members(org_id, group_id, page=page, limit=limit)
 
 Get group members
 
@@ -499,10 +499,12 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     api_instance = lumoauth_api_client.AdminGroupsApi(api_client)
     org_id = 'org_id_example' # str | 
     group_id = 'group_id_example' # str | 
+    page = 1 # int | Page number. (optional) (default to 1)
+    limit = 25 # int | Members per page (1 to 100). (optional) (default to 25)
 
     try:
         # Get group members
-        api_response = api_instance.admin_groups_get_members(org_id, group_id)
+        api_response = api_instance.admin_groups_get_members(org_id, group_id, page=page, limit=limit)
         print("The response of AdminGroupsApi->admin_groups_get_members:\n")
         pprint(api_response)
     except Exception as e:
@@ -518,6 +520,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
  **group_id** | **str**|  | 
+ **page** | **int**| Page number. | [optional] [default to 1]
+ **limit** | **int**| Members per page (1 to 100). | [optional] [default to 25]
 
 ### Return type
 
@@ -626,7 +630,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_groups_list**
-> AdminGroupsListResponse admin_groups_list(org_id)
+> AdminGroupsListResponse admin_groups_list(org_id, page=page, limit=limit, search=search, sort_by=sort_by, sort_dir=sort_dir)
 
 List all groups in the organization
 
@@ -668,10 +672,15 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lumoauth_api_client.AdminGroupsApi(api_client)
     org_id = 'org_id_example' # str | 
+    page = 1 # int | Page number. (optional) (default to 1)
+    limit = 25 # int | Groups per page (1 to 100). (optional) (default to 25)
+    search = 'search_example' # str | Groups whose name or slug contains this text (case-sensitive). (optional)
+    sort_by = name # str | Sort field. (optional) (default to name)
+    sort_dir = ASC # str | Sort direction. (optional) (default to ASC)
 
     try:
         # List all groups in the organization
-        api_response = api_instance.admin_groups_list(org_id)
+        api_response = api_instance.admin_groups_list(org_id, page=page, limit=limit, search=search, sort_by=sort_by, sort_dir=sort_dir)
         print("The response of AdminGroupsApi->admin_groups_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -686,6 +695,11 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
+ **page** | **int**| Page number. | [optional] [default to 1]
+ **limit** | **int**| Groups per page (1 to 100). | [optional] [default to 25]
+ **search** | **str**| Groups whose name or slug contains this text (case-sensitive). | [optional] 
+ **sort_by** | **str**| Sort field. | [optional] [default to name]
+ **sort_dir** | **str**| Sort direction. | [optional] [default to ASC]
 
 ### Return type
 

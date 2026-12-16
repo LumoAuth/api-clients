@@ -135,7 +135,13 @@ public class AdminIdentityProvidersApiTest {
     @Test
     public void adminSocialProvidersListTest() throws ApiException {
         String orgId = null;
-        AdminSocialProvidersListResponse response = api.adminSocialProvidersList(orgId);
+        Integer page = null;
+        Integer limit = null;
+        Boolean enabled = null;
+        String provider = null;
+        String sortBy = null;
+        String sortDir = null;
+        AdminSocialProvidersListResponse response = api.adminSocialProvidersList(orgId, page, limit, enabled, provider, sortBy, sortDir);
         // TODO: test validations
     }
 

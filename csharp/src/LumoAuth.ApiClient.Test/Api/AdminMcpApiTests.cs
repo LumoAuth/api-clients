@@ -144,8 +144,53 @@ namespace LumoAuth.ApiClient.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
-            //var response = instance.AdminMcpServersList(orgId);
+            //int? page = null;
+            //int? limit = null;
+            //string? search = null;
+            //var response = instance.AdminMcpServersList(orgId, page, limit, search);
             //Assert.IsType<AdminMcpServersListResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AdminMcpServersUserGrantsList
+        /// </summary>
+        [Fact]
+        public void AdminMcpServersUserGrantsListTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string serverId = null;
+            //var response = instance.AdminMcpServersUserGrantsList(orgId, serverId);
+            //Assert.IsType<AdminMcpServersUserGrantsListResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AdminMcpServersUserGrantsRemove
+        /// </summary>
+        [Fact]
+        public void AdminMcpServersUserGrantsRemoveTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string serverId = null;
+            //string userId = null;
+            //var response = instance.AdminMcpServersUserGrantsRemove(orgId, serverId, userId);
+            //Assert.IsType<AdminMcpServersUserGrantsRemoveResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AdminMcpServersUserGrantsSet
+        /// </summary>
+        [Fact]
+        public void AdminMcpServersUserGrantsSetTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string serverId = null;
+            //string userId = null;
+            //AdminMcpServersGrantsSetRequest adminMcpServersGrantsSetRequest = null;
+            //var response = instance.AdminMcpServersUserGrantsSet(orgId, serverId, userId, adminMcpServersGrantsSetRequest);
+            //Assert.IsType<AdminMcpServersUserGrantsSetResponse>(response);
         }
 
         /// <summary>

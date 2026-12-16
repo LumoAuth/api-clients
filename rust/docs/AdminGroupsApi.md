@@ -173,7 +173,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_groups_get_members
 
-> models::AdminGroupsGetMembersResponse admin_groups_get_members(org_id, group_id)
+> models::AdminGroupsGetMembersResponse admin_groups_get_members(org_id, group_id, page, limit)
 Get group members
 
 ### Parameters
@@ -183,6 +183,8 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
 **group_id** | **String** |  | [required] |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Members per page (1 to 100). |  |[default to 25]
 
 ### Return type
 
@@ -231,7 +233,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_groups_list
 
-> models::AdminGroupsListResponse admin_groups_list(org_id)
+> models::AdminGroupsListResponse admin_groups_list(org_id, page, limit, search, sort_by, sort_dir)
 List all groups in the organization
 
 ### Parameters
@@ -240,6 +242,11 @@ List all groups in the organization
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Groups per page (1 to 100). |  |[default to 25]
+**search** | Option<**String**> | Groups whose name or slug contains this text (case-sensitive). |  |
+**sort_by** | Option<**String**> | Sort field. |  |[default to name]
+**sort_dir** | Option<**String**> | Sort direction. |  |[default to ASC]
 
 ### Return type
 

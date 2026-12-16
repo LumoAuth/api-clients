@@ -17,7 +17,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr
+from pydantic import Field, StrictBool, StrictStr, field_validator
+from typing import Optional
 from typing_extensions import Annotated
 from lumoauth_api_client.models.admin_social_providers_available_response import AdminSocialProvidersAvailableResponse
 from lumoauth_api_client.models.admin_social_providers_callback_urls_response import AdminSocialProvidersCallbackUrlsResponse
@@ -1966,6 +1967,12 @@ class AdminIdentityProvidersApi:
     def admin_social_providers_list(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Providers per page (1 to 100).")] = None,
+        enabled: Annotated[Optional[StrictBool], Field(description="Only enabled (`true`) or disabled (`false`) providers.")] = None,
+        provider: Annotated[Optional[StrictStr], Field(description="Only the provider with this key, for example `google`.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sort field.")] = None,
+        sort_dir: Annotated[Optional[StrictStr], Field(description="Sort direction. Used only together with sortBy.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1984,6 +1991,18 @@ class AdminIdentityProvidersApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Providers per page (1 to 100).
+        :type limit: int
+        :param enabled: Only enabled (`true`) or disabled (`false`) providers.
+        :type enabled: bool
+        :param provider: Only the provider with this key, for example `google`.
+        :type provider: str
+        :param sort_by: Sort field.
+        :type sort_by: str
+        :param sort_dir: Sort direction. Used only together with sortBy.
+        :type sort_dir: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2008,6 +2027,12 @@ class AdminIdentityProvidersApi:
 
         _param = self._admin_social_providers_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            enabled=enabled,
+            provider=provider,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2032,6 +2057,12 @@ class AdminIdentityProvidersApi:
     def admin_social_providers_list_with_http_info(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Providers per page (1 to 100).")] = None,
+        enabled: Annotated[Optional[StrictBool], Field(description="Only enabled (`true`) or disabled (`false`) providers.")] = None,
+        provider: Annotated[Optional[StrictStr], Field(description="Only the provider with this key, for example `google`.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sort field.")] = None,
+        sort_dir: Annotated[Optional[StrictStr], Field(description="Sort direction. Used only together with sortBy.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2050,6 +2081,18 @@ class AdminIdentityProvidersApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Providers per page (1 to 100).
+        :type limit: int
+        :param enabled: Only enabled (`true`) or disabled (`false`) providers.
+        :type enabled: bool
+        :param provider: Only the provider with this key, for example `google`.
+        :type provider: str
+        :param sort_by: Sort field.
+        :type sort_by: str
+        :param sort_dir: Sort direction. Used only together with sortBy.
+        :type sort_dir: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2074,6 +2117,12 @@ class AdminIdentityProvidersApi:
 
         _param = self._admin_social_providers_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            enabled=enabled,
+            provider=provider,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2098,6 +2147,12 @@ class AdminIdentityProvidersApi:
     def admin_social_providers_list_without_preload_content(
         self,
         org_id: StrictStr,
+        page: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Page number.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Providers per page (1 to 100).")] = None,
+        enabled: Annotated[Optional[StrictBool], Field(description="Only enabled (`true`) or disabled (`false`) providers.")] = None,
+        provider: Annotated[Optional[StrictStr], Field(description="Only the provider with this key, for example `google`.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Sort field.")] = None,
+        sort_dir: Annotated[Optional[StrictStr], Field(description="Sort direction. Used only together with sortBy.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2116,6 +2171,18 @@ class AdminIdentityProvidersApi:
 
         :param org_id: (required)
         :type org_id: str
+        :param page: Page number.
+        :type page: int
+        :param limit: Providers per page (1 to 100).
+        :type limit: int
+        :param enabled: Only enabled (`true`) or disabled (`false`) providers.
+        :type enabled: bool
+        :param provider: Only the provider with this key, for example `google`.
+        :type provider: str
+        :param sort_by: Sort field.
+        :type sort_by: str
+        :param sort_dir: Sort direction. Used only together with sortBy.
+        :type sort_dir: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2140,6 +2207,12 @@ class AdminIdentityProvidersApi:
 
         _param = self._admin_social_providers_list_serialize(
             org_id=org_id,
+            page=page,
+            limit=limit,
+            enabled=enabled,
+            provider=provider,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2159,6 +2232,12 @@ class AdminIdentityProvidersApi:
     def _admin_social_providers_list_serialize(
         self,
         org_id,
+        page,
+        limit,
+        enabled,
+        provider,
+        sort_by,
+        sort_dir,
         _request_auth,
         _content_type,
         _headers,
@@ -2183,6 +2262,30 @@ class AdminIdentityProvidersApi:
         if org_id is not None:
             _path_params['orgId'] = org_id
         # process the query parameters
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        if enabled is not None:
+            
+            _query_params.append(('enabled', enabled))
+            
+        if provider is not None:
+            
+            _query_params.append(('provider', provider))
+            
+        if sort_by is not None:
+            
+            _query_params.append(('sortBy', sort_by))
+            
+        if sort_dir is not None:
+            
+            _query_params.append(('sortDir', sort_dir))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

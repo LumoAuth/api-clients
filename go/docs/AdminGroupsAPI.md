@@ -384,7 +384,7 @@ Name | Type | Description  | Notes
 
 ## AdminGroupsGetMembers
 
-> AdminGroupsGetMembersResponse AdminGroupsGetMembers(ctx, orgId, groupId).Execute()
+> AdminGroupsGetMembersResponse AdminGroupsGetMembers(ctx, orgId, groupId).Page(page).Limit(limit).Execute()
 
 Get group members
 
@@ -403,10 +403,12 @@ import (
 func main() {
 	orgId := "orgId_example" // string | 
 	groupId := "groupId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Members per page (1 to 100). (optional) (default to 25)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminGroupsAPI.AdminGroupsGetMembers(context.Background(), orgId, groupId).Execute()
+	resp, r, err := apiClient.AdminGroupsAPI.AdminGroupsGetMembers(context.Background(), orgId, groupId).Page(page).Limit(limit).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminGroupsAPI.AdminGroupsGetMembers``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -434,6 +436,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Members per page (1 to 100). | [default to 25]
 
 ### Return type
 
@@ -526,7 +530,7 @@ Name | Type | Description  | Notes
 
 ## AdminGroupsList
 
-> AdminGroupsListResponse AdminGroupsList(ctx, orgId).Execute()
+> AdminGroupsListResponse AdminGroupsList(ctx, orgId).Page(page).Limit(limit).Search(search).SortBy(sortBy).SortDir(sortDir).Execute()
 
 List all groups in the organization
 
@@ -544,10 +548,15 @@ import (
 
 func main() {
 	orgId := "orgId_example" // string | 
+	page := int32(56) // int32 | Page number. (optional) (default to 1)
+	limit := int32(56) // int32 | Groups per page (1 to 100). (optional) (default to 25)
+	search := "search_example" // string | Groups whose name or slug contains this text (case-sensitive). (optional)
+	sortBy := "sortBy_example" // string | Sort field. (optional) (default to "name")
+	sortDir := "sortDir_example" // string | Sort direction. (optional) (default to "ASC")
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminGroupsAPI.AdminGroupsList(context.Background(), orgId).Execute()
+	resp, r, err := apiClient.AdminGroupsAPI.AdminGroupsList(context.Background(), orgId).Page(page).Limit(limit).Search(search).SortBy(sortBy).SortDir(sortDir).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminGroupsAPI.AdminGroupsList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -573,6 +582,11 @@ Other parameters are passed through a pointer to a apiAdminGroupsListRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **page** | **int32** | Page number. | [default to 1]
+ **limit** | **int32** | Groups per page (1 to 100). | [default to 25]
+ **search** | **string** | Groups whose name or slug contains this text (case-sensitive). | 
+ **sortBy** | **string** | Sort field. | [default to &quot;name&quot;]
+ **sortDir** | **string** | Sort direction. | [default to &quot;ASC&quot;]
 
 ### Return type
 

@@ -46,9 +46,10 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="verificationUri">verificationUri (required).</param>
         /// <param name="verificationUriComplete">verificationUriComplete (required).</param>
         /// <param name="keyFingerprint">First 16 characters of the RFC 7638 thumbprint of the key, in groups of four. (required).</param>
+        /// <param name="preTicked">How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read..</param>
         /// <param name="expiresIn">expiresIn (required).</param>
         /// <param name="interval">interval (required).</param>
-        public StartAgentEnrollmentResponse(string enrollmentCode = default, string userCode = default, string verificationUri = default, string verificationUriComplete = default, string keyFingerprint = default, int expiresIn = default, int interval = default)
+        public StartAgentEnrollmentResponse(string enrollmentCode = default, string userCode = default, string verificationUri = default, string verificationUriComplete = default, string keyFingerprint = default, int preTicked = default, int expiresIn = default, int interval = default)
         {
             // to ensure "enrollmentCode" is required (not null)
             if (enrollmentCode == null)
@@ -82,6 +83,7 @@ namespace LumoAuth.ApiClient.Model
             this.KeyFingerprint = keyFingerprint;
             this.ExpiresIn = expiresIn;
             this.Interval = interval;
+            this.PreTicked = preTicked;
         }
 
         /// <summary>
@@ -123,6 +125,16 @@ namespace LumoAuth.ApiClient.Model
         public string KeyFingerprint { get; set; }
 
         /// <summary>
+        /// How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read.
+        /// </summary>
+        /// <value>How many of the capabilities are ticked when the approval page opens: the ones sent with checked that LumoAuth reads as a plain read.</value>
+        /*
+        <example>12</example>
+        */
+        [DataMember(Name = "pre_ticked", EmitDefaultValue = false)]
+        public int PreTicked { get; set; }
+
+        /// <summary>
         /// Gets or Sets ExpiresIn
         /// </summary>
         /*
@@ -153,6 +165,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  VerificationUri: ").Append(VerificationUri).Append("\n");
             sb.Append("  VerificationUriComplete: ").Append(VerificationUriComplete).Append("\n");
             sb.Append("  KeyFingerprint: ").Append(KeyFingerprint).Append("\n");
+            sb.Append("  PreTicked: ").Append(PreTicked).Append("\n");
             sb.Append("  ExpiresIn: ").Append(ExpiresIn).Append("\n");
             sb.Append("  Interval: ").Append(Interval).Append("\n");
             sb.Append("}\n");
@@ -175,6 +188,12 @@ namespace LumoAuth.ApiClient.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // PreTicked (int) minimum
+            if (this.PreTicked < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for PreTicked, must be a value greater than or equal to 0.", new [] { "PreTicked" });
+            }
+
             yield break;
         }
     }

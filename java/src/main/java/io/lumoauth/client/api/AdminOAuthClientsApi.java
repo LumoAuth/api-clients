@@ -34,6 +34,7 @@ import io.lumoauth.client.model.AdminClientsGetBrandingResponseData;
 import io.lumoauth.client.model.AuthorizationDetailsTypeWrite;
 import io.lumoauth.client.model.CreateAuthorizationDetailsTypeResponse;
 import io.lumoauth.client.model.CreateClientResponse;
+import io.lumoauth.client.model.EnableClientResponse;
 import io.lumoauth.client.model.GetAuthorizationDetailsTypeResponse;
 import io.lumoauth.client.model.GetClientResponse;
 import io.lumoauth.client.model.ListAuthorizationDetailsTypesResponse;
@@ -1028,7 +1029,7 @@ public class AdminOAuthClientsApi {
      * 
      * @param orgId  (required)
      * @param clientId  (required)
-     * @return UpdateClientResponse
+     * @return EnableClientResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1038,8 +1039,8 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> Client not found </td><td>  -  </td></tr>
      </table>
      */
-    public UpdateClientResponse disableClient(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
-        ApiResponse<UpdateClientResponse> localVarResp = disableClientWithHttpInfo(orgId, clientId);
+    public EnableClientResponse disableClient(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
+        ApiResponse<EnableClientResponse> localVarResp = disableClientWithHttpInfo(orgId, clientId);
         return localVarResp.getData();
     }
 
@@ -1048,7 +1049,7 @@ public class AdminOAuthClientsApi {
      * 
      * @param orgId  (required)
      * @param clientId  (required)
-     * @return ApiResponse&lt;UpdateClientResponse&gt;
+     * @return ApiResponse&lt;EnableClientResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1058,9 +1059,9 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> Client not found </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<UpdateClientResponse> disableClientWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
+    public ApiResponse<EnableClientResponse> disableClientWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
         okhttp3.Call localVarCall = disableClientValidateBeforeCall(orgId, clientId, null);
-        Type localVarReturnType = new TypeToken<UpdateClientResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<EnableClientResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -1080,10 +1081,10 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> Client not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call disableClientAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, final ApiCallback<UpdateClientResponse> _callback) throws ApiException {
+    public okhttp3.Call disableClientAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, final ApiCallback<EnableClientResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = disableClientValidateBeforeCall(orgId, clientId, _callback);
-        Type localVarReturnType = new TypeToken<UpdateClientResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<EnableClientResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1170,7 +1171,7 @@ public class AdminOAuthClientsApi {
      * A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403.
      * @param orgId  (required)
      * @param clientId  (required)
-     * @return UpdateClientResponse
+     * @return EnableClientResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1181,8 +1182,8 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> Client not found </td><td>  -  </td></tr>
      </table>
      */
-    public UpdateClientResponse enableClient(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
-        ApiResponse<UpdateClientResponse> localVarResp = enableClientWithHttpInfo(orgId, clientId);
+    public EnableClientResponse enableClient(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
+        ApiResponse<EnableClientResponse> localVarResp = enableClientWithHttpInfo(orgId, clientId);
         return localVarResp.getData();
     }
 
@@ -1191,7 +1192,7 @@ public class AdminOAuthClientsApi {
      * A client that can administer the organization (it carries &#x60;admin&#x60; or an &#x60;admin:&#x60; scope, is provided by LumoAuth, or is a connection to the LumoAuth MCP server) is changed only by a full administrator (&#x60;settings.manage&#x60; and &#x60;users.delete&#x60;); a client with &#x60;authz:check&#x60; only by a caller with &#x60;policies.view&#x60;. Otherwise 403.
      * @param orgId  (required)
      * @param clientId  (required)
-     * @return ApiResponse&lt;UpdateClientResponse&gt;
+     * @return ApiResponse&lt;EnableClientResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1202,9 +1203,9 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> Client not found </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<UpdateClientResponse> enableClientWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
+    public ApiResponse<EnableClientResponse> enableClientWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId) throws ApiException {
         okhttp3.Call localVarCall = enableClientValidateBeforeCall(orgId, clientId, null);
-        Type localVarReturnType = new TypeToken<UpdateClientResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<EnableClientResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -1225,10 +1226,10 @@ public class AdminOAuthClientsApi {
         <tr><td> 404 </td><td> Client not found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call enableClientAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, final ApiCallback<UpdateClientResponse> _callback) throws ApiException {
+    public okhttp3.Call enableClientAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String clientId, final ApiCallback<EnableClientResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = enableClientValidateBeforeCall(orgId, clientId, _callback);
-        Type localVarReturnType = new TypeToken<UpdateClientResponse>(){}.getType();
+        Type localVarReturnType = new TypeToken<EnableClientResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1785,6 +1786,10 @@ public class AdminOAuthClientsApi {
     /**
      * Build call for listClients
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Clients per page (1 to 100). (optional, default to 25)
+     * @param search Clients whose name or client ID contains this text (case-sensitive). (optional)
+     * @param isPublic Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1795,7 +1800,7 @@ public class AdminOAuthClientsApi {
         <tr><td> 200 </td><td> OAuth clients (summary fields only) </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listClientsCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call listClientsCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isPublic, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1821,6 +1826,22 @@ public class AdminOAuthClientsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (search != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search", search));
+        }
+
+        if (isPublic != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("isPublic", isPublic));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1841,13 +1862,13 @@ public class AdminOAuthClientsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listClientsValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call listClientsValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isPublic, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling listClients(Async)");
         }
 
-        return listClientsCall(orgId, _callback);
+        return listClientsCall(orgId, page, limit, search, isPublic, _callback);
 
     }
 
@@ -1855,6 +1876,10 @@ public class AdminOAuthClientsApi {
      * List OAuth clients
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Clients per page (1 to 100). (optional, default to 25)
+     * @param search Clients whose name or client ID contains this text (case-sensitive). (optional)
+     * @param isPublic Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)
      * @return ListClientsResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1864,8 +1889,8 @@ public class AdminOAuthClientsApi {
         <tr><td> 200 </td><td> OAuth clients (summary fields only) </td><td>  -  </td></tr>
      </table>
      */
-    public ListClientsResponse listClients(@javax.annotation.Nonnull String orgId) throws ApiException {
-        ApiResponse<ListClientsResponse> localVarResp = listClientsWithHttpInfo(orgId);
+    public ListClientsResponse listClients(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isPublic) throws ApiException {
+        ApiResponse<ListClientsResponse> localVarResp = listClientsWithHttpInfo(orgId, page, limit, search, isPublic);
         return localVarResp.getData();
     }
 
@@ -1873,6 +1898,10 @@ public class AdminOAuthClientsApi {
      * List OAuth clients
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Clients per page (1 to 100). (optional, default to 25)
+     * @param search Clients whose name or client ID contains this text (case-sensitive). (optional)
+     * @param isPublic Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)
      * @return ApiResponse&lt;ListClientsResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1882,8 +1911,8 @@ public class AdminOAuthClientsApi {
         <tr><td> 200 </td><td> OAuth clients (summary fields only) </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ListClientsResponse> listClientsWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
-        okhttp3.Call localVarCall = listClientsValidateBeforeCall(orgId, null);
+    public ApiResponse<ListClientsResponse> listClientsWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isPublic) throws ApiException {
+        okhttp3.Call localVarCall = listClientsValidateBeforeCall(orgId, page, limit, search, isPublic, null);
         Type localVarReturnType = new TypeToken<ListClientsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1892,6 +1921,10 @@ public class AdminOAuthClientsApi {
      * List OAuth clients (asynchronously)
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Clients per page (1 to 100). (optional, default to 25)
+     * @param search Clients whose name or client ID contains this text (case-sensitive). (optional)
+     * @param isPublic Only public (&#x60;true&#x60;) or only confidential (&#x60;false&#x60;) clients. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1902,9 +1935,9 @@ public class AdminOAuthClientsApi {
         <tr><td> 200 </td><td> OAuth clients (summary fields only) </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call listClientsAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<ListClientsResponse> _callback) throws ApiException {
+    public okhttp3.Call listClientsAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable Boolean isPublic, final ApiCallback<ListClientsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listClientsValidateBeforeCall(orgId, _callback);
+        okhttp3.Call localVarCall = listClientsValidateBeforeCall(orgId, page, limit, search, isPublic, _callback);
         Type localVarReturnType = new TypeToken<ListClientsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

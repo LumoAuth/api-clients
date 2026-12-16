@@ -643,7 +643,7 @@ catch (ApiException e)
 
 <a id="adminrolesgetusers"></a>
 # **AdminRolesGetUsers**
-> AdminRolesGetUsersResponse AdminRolesGetUsers (string orgId, string roleId)
+> AdminRolesGetUsersResponse AdminRolesGetUsers (string orgId, string roleId, int? page = null, int? limit = null)
 
 Get users assigned to a role
 
@@ -677,11 +677,13 @@ namespace Example
             var apiInstance = new AdminRolesApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var roleId = "roleId_example";  // string | 
+            var page = 1;  // int? | Page number. (optional)  (default to 1)
+            var limit = 25;  // int? | Users per page (1 to 100). (optional)  (default to 25)
 
             try
             {
                 // Get users assigned to a role
-                AdminRolesGetUsersResponse result = apiInstance.AdminRolesGetUsers(orgId, roleId);
+                AdminRolesGetUsersResponse result = apiInstance.AdminRolesGetUsers(orgId, roleId, page, limit);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -702,7 +704,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Get users assigned to a role
-    ApiResponse<AdminRolesGetUsersResponse> response = apiInstance.AdminRolesGetUsersWithHttpInfo(orgId, roleId);
+    ApiResponse<AdminRolesGetUsersResponse> response = apiInstance.AdminRolesGetUsersWithHttpInfo(orgId, roleId, page, limit);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -721,6 +723,8 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
 | **roleId** | **string** |  |  |
+| **page** | **int?** | Page number. | [optional] [default to 1] |
+| **limit** | **int?** | Users per page (1 to 100). | [optional] [default to 25] |
 
 ### Return type
 
@@ -745,7 +749,7 @@ catch (ApiException e)
 
 <a id="adminroleslist"></a>
 # **AdminRolesList**
-> AdminRolesListResponse AdminRolesList (string orgId)
+> AdminRolesListResponse AdminRolesList (string orgId, int? page = null, int? limit = null, string? search = null, bool? isSystem = null, string? sortBy = null, string? sortDir = null)
 
 List all roles in the organization
 
@@ -778,11 +782,17 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new AdminRolesApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
+            var page = 1;  // int? | Page number. (optional)  (default to 1)
+            var limit = 25;  // int? | Roles per page (1 to 100). (optional)  (default to 25)
+            var search = "search_example";  // string? | Roles whose name or slug contains this text (case-sensitive). (optional) 
+            var isSystem = true;  // bool? | Only system roles (`true`) or only roles of the organization (`false`). (optional) 
+            var sortBy = "name";  // string? | Sort field. (optional)  (default to name)
+            var sortDir = "ASC";  // string? | Sort direction. (optional)  (default to ASC)
 
             try
             {
                 // List all roles in the organization
-                AdminRolesListResponse result = apiInstance.AdminRolesList(orgId);
+                AdminRolesListResponse result = apiInstance.AdminRolesList(orgId, page, limit, search, isSystem, sortBy, sortDir);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -803,7 +813,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List all roles in the organization
-    ApiResponse<AdminRolesListResponse> response = apiInstance.AdminRolesListWithHttpInfo(orgId);
+    ApiResponse<AdminRolesListResponse> response = apiInstance.AdminRolesListWithHttpInfo(orgId, page, limit, search, isSystem, sortBy, sortDir);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -821,6 +831,12 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
+| **page** | **int?** | Page number. | [optional] [default to 1] |
+| **limit** | **int?** | Roles per page (1 to 100). | [optional] [default to 25] |
+| **search** | **string?** | Roles whose name or slug contains this text (case-sensitive). | [optional]  |
+| **isSystem** | **bool?** | Only system roles (&#x60;true&#x60;) or only roles of the organization (&#x60;false&#x60;). | [optional]  |
+| **sortBy** | **string?** | Sort field. | [optional] [default to name] |
+| **sortDir** | **string?** | Sort direction. | [optional] [default to ASC] |
 
 ### Return type
 

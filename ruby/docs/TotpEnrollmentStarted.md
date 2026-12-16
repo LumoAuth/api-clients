@@ -7,7 +7,7 @@
 | **id** | **String** |  | [optional] |
 | **state** | **String** |  | [optional] |
 | **otpauth_uri** | **String** |  | [optional] |
-| **secret** | **String** |  | [optional] |
+| **secret** | **String** |  |  |
 | **secret_grouped** | **String** |  | [optional] |
 | **qr_data_uri** | **String** |  | [optional] |
 | **expires_at** | **Time** |  | [optional] |

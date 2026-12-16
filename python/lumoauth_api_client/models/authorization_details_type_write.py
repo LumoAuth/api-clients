@@ -35,16 +35,7 @@ class AuthorizationDetailsTypeWrite(BaseModel):
     allowed_actions: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=128)]], Field(max_length=50)]] = Field(default=None, description="null (the default) = any action.", alias="allowedActions")
     __properties: ClassVar[List[str]] = ["type", "name", "description", "allowedFields", "allowedActions"]
 
-    @field_validator('allowed_fields')
-    def allowed_fields_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        for i in value:
-            if i not in set(['actions', 'locations', 'datatypes', 'identifier', 'privileges']):
-                raise ValueError("each list item must be one of ('actions', 'locations', 'datatypes', 'identifier', 'privileges')")
-        return value
+    # `allowed_fields` is one of: 'actions', 'locations', 'datatypes', 'identifier', 'privileges'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

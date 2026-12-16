@@ -105,7 +105,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_permissions_list
 
-> models::AdminPermissionsListResponse admin_permissions_list(org_id)
+> models::AdminPermissionsListResponse admin_permissions_list(org_id, page, limit, search, resource, sort_by, sort_dir)
 List all available permissions for the organization
 
 ### Parameters
@@ -114,6 +114,12 @@ List all available permissions for the organization
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
+**page** | Option<**i32**> | Page number. |  |[default to 1]
+**limit** | Option<**i32**> | Permissions per page (1 to 100). |  |[default to 25]
+**search** | Option<**String**> | Permissions whose name or slug contains this text (case-sensitive). |  |
+**resource** | Option<**String**> | Only permissions on this resource. |  |
+**sort_by** | Option<**String**> | Sort field. |  |[default to name]
+**sort_dir** | Option<**String**> | Sort direction. |  |[default to ASC]
 
 ### Return type
 

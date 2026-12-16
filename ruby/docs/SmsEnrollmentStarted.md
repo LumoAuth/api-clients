@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  | [optional] |
 | **state** | **String** |  | [optional] |
-| **masked_phone** | **String** |  | [optional] |
+| **masked_phone** | **String** |  |  |
 | **resend_after** | **Integer** | Seconds until a new code may be requested | [optional] |
 
 ## Example

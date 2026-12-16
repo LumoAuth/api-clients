@@ -635,16 +635,7 @@ class ScimSettingsOutbound implements ModelInterface, ArrayAccess, \JsonSerializ
         if (is_null($authType)) {
             throw new \InvalidArgumentException('non-nullable authType cannot be null');
         }
-        $allowedValues = $this->getAuthTypeAllowableValues();
-        if (!in_array($authType, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'authType', must be one of '%s'",
-                    $authType,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['authType'] = $authType;
 
         return $this;
@@ -1099,16 +1090,7 @@ class ScimSettingsOutbound implements ModelInterface, ArrayAccess, \JsonSerializ
         if (is_null($batchSyncInterval)) {
             throw new \InvalidArgumentException('non-nullable batchSyncInterval cannot be null');
         }
-        $allowedValues = $this->getBatchSyncIntervalAllowableValues();
-        if (!in_array($batchSyncInterval, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'batchSyncInterval', must be one of '%s'",
-                    $batchSyncInterval,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['batchSyncInterval'] = $batchSyncInterval;
 
         return $this;

@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **AttesterIssuer** | Pointer to **NullableString** | Detailed responses only. | [optional] 
 **AttesterJwksUri** | Pointer to **NullableString** | Detailed responses only. | [optional] 
 **TokenExchangeEnabled** | Pointer to **bool** | Detailed responses only. Whether the client may use token exchange (RFC 8693). | [optional] 
+**AudienceUris** | Pointer to **[]string** | Detailed responses only. Resource indicators (RFC 8707) that the client may request; [] &#x3D; any. | [optional] 
 **AuthorizationDetailsTypes** | Pointer to **[]string** | Detailed responses only. The organization&#39;s authorization details types that the client may request (RFC 9396 authorization_details_types). | [optional] 
 **Secret** | Pointer to **string** | Plaintext client secret — returned only once, never retrievable again. Absent for a public client | [optional] 
 **Note** | Pointer to **string** |  | [optional] 
@@ -748,6 +749,31 @@ SetTokenExchangeEnabled sets TokenExchangeEnabled field to given value.
 `func (o *CreateClientResponseData) HasTokenExchangeEnabled() bool`
 
 HasTokenExchangeEnabled returns a boolean if a field has been set.
+
+### GetAudienceUris
+
+`func (o *CreateClientResponseData) GetAudienceUris() []string`
+
+GetAudienceUris returns the AudienceUris field if non-nil, zero value otherwise.
+
+### GetAudienceUrisOk
+
+`func (o *CreateClientResponseData) GetAudienceUrisOk() (*[]string, bool)`
+
+GetAudienceUrisOk returns a tuple with the AudienceUris field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAudienceUris
+
+`func (o *CreateClientResponseData) SetAudienceUris(v []string)`
+
+SetAudienceUris sets AudienceUris field to given value.
+
+### HasAudienceUris
+
+`func (o *CreateClientResponseData) HasAudienceUris() bool`
+
+HasAudienceUris returns a boolean if a field has been set.
 
 ### GetAuthorizationDetailsTypes
 

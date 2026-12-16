@@ -791,6 +791,8 @@ public class AdminGroupsApi {
      * Build call for adminGroupsGetMembers
      * @param orgId  (required)
      * @param groupId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Members per page (1 to 100). (optional, default to 25)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -801,7 +803,7 @@ public class AdminGroupsApi {
         <tr><td> 200 </td><td> Group members </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminGroupsGetMembersCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String groupId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminGroupsGetMembersCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String groupId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -828,6 +830,14 @@ public class AdminGroupsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -848,7 +858,7 @@ public class AdminGroupsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminGroupsGetMembersValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String groupId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminGroupsGetMembersValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String groupId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminGroupsGetMembers(Async)");
@@ -859,7 +869,7 @@ public class AdminGroupsApi {
             throw new ApiException("Missing the required parameter 'groupId' when calling adminGroupsGetMembers(Async)");
         }
 
-        return adminGroupsGetMembersCall(orgId, groupId, _callback);
+        return adminGroupsGetMembersCall(orgId, groupId, page, limit, _callback);
 
     }
 
@@ -868,6 +878,8 @@ public class AdminGroupsApi {
      * 
      * @param orgId  (required)
      * @param groupId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Members per page (1 to 100). (optional, default to 25)
      * @return AdminGroupsGetMembersResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -877,8 +889,8 @@ public class AdminGroupsApi {
         <tr><td> 200 </td><td> Group members </td><td>  -  </td></tr>
      </table>
      */
-    public AdminGroupsGetMembersResponse adminGroupsGetMembers(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String groupId) throws ApiException {
-        ApiResponse<AdminGroupsGetMembersResponse> localVarResp = adminGroupsGetMembersWithHttpInfo(orgId, groupId);
+    public AdminGroupsGetMembersResponse adminGroupsGetMembers(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String groupId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit) throws ApiException {
+        ApiResponse<AdminGroupsGetMembersResponse> localVarResp = adminGroupsGetMembersWithHttpInfo(orgId, groupId, page, limit);
         return localVarResp.getData();
     }
 
@@ -887,6 +899,8 @@ public class AdminGroupsApi {
      * 
      * @param orgId  (required)
      * @param groupId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Members per page (1 to 100). (optional, default to 25)
      * @return ApiResponse&lt;AdminGroupsGetMembersResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -896,8 +910,8 @@ public class AdminGroupsApi {
         <tr><td> 200 </td><td> Group members </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminGroupsGetMembersResponse> adminGroupsGetMembersWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String groupId) throws ApiException {
-        okhttp3.Call localVarCall = adminGroupsGetMembersValidateBeforeCall(orgId, groupId, null);
+    public ApiResponse<AdminGroupsGetMembersResponse> adminGroupsGetMembersWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String groupId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = adminGroupsGetMembersValidateBeforeCall(orgId, groupId, page, limit, null);
         Type localVarReturnType = new TypeToken<AdminGroupsGetMembersResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -907,6 +921,8 @@ public class AdminGroupsApi {
      * 
      * @param orgId  (required)
      * @param groupId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Members per page (1 to 100). (optional, default to 25)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -917,9 +933,9 @@ public class AdminGroupsApi {
         <tr><td> 200 </td><td> Group members </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminGroupsGetMembersAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String groupId, final ApiCallback<AdminGroupsGetMembersResponse> _callback) throws ApiException {
+    public okhttp3.Call adminGroupsGetMembersAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String groupId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, final ApiCallback<AdminGroupsGetMembersResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminGroupsGetMembersValidateBeforeCall(orgId, groupId, _callback);
+        okhttp3.Call localVarCall = adminGroupsGetMembersValidateBeforeCall(orgId, groupId, page, limit, _callback);
         Type localVarReturnType = new TypeToken<AdminGroupsGetMembersResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1064,6 +1080,11 @@ public class AdminGroupsApi {
     /**
      * Build call for adminGroupsList
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Groups per page (1 to 100). (optional, default to 25)
+     * @param search Groups whose name or slug contains this text (case-sensitive). (optional)
+     * @param sortBy Sort field. (optional, default to name)
+     * @param sortDir Sort direction. (optional, default to ASC)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1074,7 +1095,7 @@ public class AdminGroupsApi {
         <tr><td> 200 </td><td> Groups </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminGroupsListCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminGroupsListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1100,6 +1121,26 @@ public class AdminGroupsApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (search != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("search", search));
+        }
+
+        if (sortBy != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortBy", sortBy));
+        }
+
+        if (sortDir != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("sortDir", sortDir));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1120,13 +1161,13 @@ public class AdminGroupsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminGroupsListValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminGroupsListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminGroupsList(Async)");
         }
 
-        return adminGroupsListCall(orgId, _callback);
+        return adminGroupsListCall(orgId, page, limit, search, sortBy, sortDir, _callback);
 
     }
 
@@ -1134,6 +1175,11 @@ public class AdminGroupsApi {
      * List all groups in the organization
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Groups per page (1 to 100). (optional, default to 25)
+     * @param search Groups whose name or slug contains this text (case-sensitive). (optional)
+     * @param sortBy Sort field. (optional, default to name)
+     * @param sortDir Sort direction. (optional, default to ASC)
      * @return AdminGroupsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1143,8 +1189,8 @@ public class AdminGroupsApi {
         <tr><td> 200 </td><td> Groups </td><td>  -  </td></tr>
      </table>
      */
-    public AdminGroupsListResponse adminGroupsList(@javax.annotation.Nonnull String orgId) throws ApiException {
-        ApiResponse<AdminGroupsListResponse> localVarResp = adminGroupsListWithHttpInfo(orgId);
+    public AdminGroupsListResponse adminGroupsList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir) throws ApiException {
+        ApiResponse<AdminGroupsListResponse> localVarResp = adminGroupsListWithHttpInfo(orgId, page, limit, search, sortBy, sortDir);
         return localVarResp.getData();
     }
 
@@ -1152,6 +1198,11 @@ public class AdminGroupsApi {
      * List all groups in the organization
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Groups per page (1 to 100). (optional, default to 25)
+     * @param search Groups whose name or slug contains this text (case-sensitive). (optional)
+     * @param sortBy Sort field. (optional, default to name)
+     * @param sortDir Sort direction. (optional, default to ASC)
      * @return ApiResponse&lt;AdminGroupsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1161,8 +1212,8 @@ public class AdminGroupsApi {
         <tr><td> 200 </td><td> Groups </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminGroupsListResponse> adminGroupsListWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
-        okhttp3.Call localVarCall = adminGroupsListValidateBeforeCall(orgId, null);
+    public ApiResponse<AdminGroupsListResponse> adminGroupsListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir) throws ApiException {
+        okhttp3.Call localVarCall = adminGroupsListValidateBeforeCall(orgId, page, limit, search, sortBy, sortDir, null);
         Type localVarReturnType = new TypeToken<AdminGroupsListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1171,6 +1222,11 @@ public class AdminGroupsApi {
      * List all groups in the organization (asynchronously)
      * 
      * @param orgId  (required)
+     * @param page Page number. (optional, default to 1)
+     * @param limit Groups per page (1 to 100). (optional, default to 25)
+     * @param search Groups whose name or slug contains this text (case-sensitive). (optional)
+     * @param sortBy Sort field. (optional, default to name)
+     * @param sortDir Sort direction. (optional, default to ASC)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1181,9 +1237,9 @@ public class AdminGroupsApi {
         <tr><td> 200 </td><td> Groups </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminGroupsListAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<AdminGroupsListResponse> _callback) throws ApiException {
+    public okhttp3.Call adminGroupsListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String search, @javax.annotation.Nullable String sortBy, @javax.annotation.Nullable String sortDir, final ApiCallback<AdminGroupsListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminGroupsListValidateBeforeCall(orgId, _callback);
+        okhttp3.Call localVarCall = adminGroupsListValidateBeforeCall(orgId, page, limit, search, sortBy, sortDir, _callback);
         Type localVarReturnType = new TypeToken<AdminGroupsListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

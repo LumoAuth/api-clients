@@ -35,17 +35,10 @@ class AdminAgentsCreateRequest(BaseModel):
     jwks: Optional[Dict[str, Any]] = Field(default=None, description="For private_key_jwt: the public keys of the agent, inline (a JWK Set). Private key members are refused. Send jwks or jwksUri, not both.")
     jwks_uri: Optional[StrictStr] = Field(default=None, description="For private_key_jwt: https URL of the public key set of the agent.", alias="jwksUri")
     can_act_on_behalf_of_users: Optional[StrictBool] = Field(default=None, description="Whether the agent may act for users of the organization: approval prompts on their phones, Token Vault connections, the on-behalf-of token exchange and JIT requests for a user. Needs the delegation feature of the plan. Default false.", alias="canActOnBehalfOfUsers")
-    __properties: ClassVar[List[str]] = ["name", "description", "capabilities", "budgetPolicy", "identityType", "jwks", "jwksUri", "canActOnBehalfOfUsers"]
+    owner_id: Optional[StrictStr] = Field(default=None, description="The owner of the agent: the id or the email address of an active account of the organization. The caller must hold every permission of that account (naming yourself always works). Left out, the owner is the account that creates the agent; with an API key, the account that created the key.", alias="ownerId")
+    __properties: ClassVar[List[str]] = ["name", "description", "capabilities", "budgetPolicy", "identityType", "jwks", "jwksUri", "canActOnBehalfOfUsers", "ownerId"]
 
-    @field_validator('identity_type')
-    def identity_type_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
-        if value not in set(['workload', 'aauth', 'private_key_jwt', 'client_secret', 'api_key', 'custom']):
-            raise ValueError("must be one of enum values ('workload', 'aauth', 'private_key_jwt', 'client_secret', 'api_key', 'custom')")
-        return value
+    # `identity_type` is one of: 'workload', 'aauth', 'private_key_jwt', 'client_secret', 'api_key', 'custom'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -110,7 +103,8 @@ class AdminAgentsCreateRequest(BaseModel):
             "identityType": obj.get("identityType"),
             "jwks": obj.get("jwks"),
             "jwksUri": obj.get("jwksUri"),
-            "canActOnBehalfOfUsers": obj.get("canActOnBehalfOfUsers")
+            "canActOnBehalfOfUsers": obj.get("canActOnBehalfOfUsers"),
+            "ownerId": obj.get("ownerId")
         })
         return _obj
 

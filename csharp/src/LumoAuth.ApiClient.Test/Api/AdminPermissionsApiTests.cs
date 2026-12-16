@@ -101,7 +101,13 @@ namespace LumoAuth.ApiClient.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
-            //var response = instance.AdminPermissionsList(orgId);
+            //int? page = null;
+            //int? limit = null;
+            //string? search = null;
+            //string? resource = null;
+            //string? sortBy = null;
+            //string? sortDir = null;
+            //var response = instance.AdminPermissionsList(orgId, page, limit, search, resource, sortBy, sortDir);
             //Assert.IsType<AdminPermissionsListResponse>(response);
         }
 
