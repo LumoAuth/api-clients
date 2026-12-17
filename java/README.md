@@ -12,7 +12,7 @@
 
 LumoAuth API
 - API version: 1.0.0
-  - Build date: 2026-12-17T13:36:28.940162991-08:00[America/Los_Angeles]
+  - Build date: 2026-12-17T21:43:25.980382608Z[Etc/UTC]
   - Generator version: 7.14.0
 
 LumoAuth REST API — authentication, authorization, agent registry,

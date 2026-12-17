@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func Test_lumoauthclient_AdminPersonalAgentProtocolAPIService(t *testing.T) {
