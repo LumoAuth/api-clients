@@ -12,11 +12,7 @@
 
 LumoAuth API
 - API version: 1.0.0
-<<<<<<< HEAD
-  - Build date: 2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]
-=======
-  - Build date: 2026-12-09T03:23:33.636692492Z[Etc/UTC]
->>>>>>> 62a00dcbefb61234c41f8c1bc6bb8fdae827fdc4
+  - Build date: 2026-12-17T13:36:28.940162991-08:00[America/Los_Angeles]
   - Generator version: 7.14.0
 
 LumoAuth REST API — authentication, authorization, agent registry,
@@ -59,7 +55,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>io.lumoauth</groupId>
   <artifactId>lumoauth-api-client</artifactId>
-  <version>1.6.0</version>
+  <version>2.0.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -75,7 +71,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "io.lumoauth:lumoauth-api-client:1.6.0"
+     implementation "io.lumoauth:lumoauth-api-client:2.0.0"
   }
 ```
 
@@ -89,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-* `target/lumoauth-api-client-1.6.0.jar`
+* `target/lumoauth-api-client-2.0.0.jar`
 * `target/lib/*.jar`
 
 ## Getting Started

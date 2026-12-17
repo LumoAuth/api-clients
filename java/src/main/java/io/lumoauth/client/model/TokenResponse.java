@@ -51,11 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * TokenResponse
  */
-<<<<<<< HEAD
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T07:22:26.717384136-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
-=======
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T03:23:33.636692492Z[Etc/UTC]", comments = "Generator version: 7.14.0")
->>>>>>> 62a00dcbefb61234c41f8c1bc6bb8fdae827fdc4
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:36:28.940162991-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class TokenResponse {
   public static final String SERIALIZED_NAME_ACCESS_TOKEN = "access_token";
   @SerializedName(SERIALIZED_NAME_ACCESS_TOKEN)
@@ -154,13 +150,9 @@ public class TokenResponse {
     
     URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_TXN_TOKEN("urn:ietf:params:oauth:token-type:txn_token"),
     
-<<<<<<< HEAD
     URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_WAG("urn:ietf:params:oauth:token-type:wag"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
-=======
-    URN_IETF_PARAMS_OAUTH_TOKEN_TYPE_WAG("urn:ietf:params:oauth:token-type:wag");
->>>>>>> 62a00dcbefb61234c41f8c1bc6bb8fdae827fdc4
 
     private String value;
 
