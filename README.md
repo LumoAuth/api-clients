@@ -37,15 +37,15 @@ all there is for them.
 
 | Language | Directory | Package | Version | Registry |
 |---|---|---|---|---|
-| TypeScript | `typescript/` | `@lumoauth/api-client` | 1.6.0 | npmjs.com |
-| Python | `python/` | `lumoauth-api-client` | 1.6.0 | pypi.org |
-| Go | `go/` | `github.com/lumoauth/api-clients/go` | 1.6.0 | module proxy (git tag) |
-| Java | `java/` | `io.lumoauth:lumoauth-api-client` | 1.6.0 | Maven Central |
-| C# | `csharp/` | `LumoAuth.ApiClient` | 1.6.0 | nuget.org |
-| Ruby | `ruby/` | `lumoauth_api_client` | 1.6.0 | rubygems.org (not published yet) |
-| Rust | `rust/` | `lumoauth-api-client` | 1.6.0 | crates.io (not published yet) |
-| Swift | `swift/` | `LumoAuthAPIClient` | 1.6.0 | SwiftPM (git tag) (not published yet) |
-| PHP | `php/` | `lumoauth/api-client` | 1.6.0 | packagist.org (via the `LumoAuth/api-client-php` split mirror) |
+| TypeScript | `typescript/` | `@lumoauth/api-client` | 2.0.0 | npmjs.com |
+| Python | `python/` | `lumoauth-api-client` | 2.0.0 | pypi.org |
+| Go | `go/` | `github.com/lumoauth/api-clients/go/v2` | 2.0.0 | module proxy (git tag) |
+| Java | `java/` | `io.lumoauth:lumoauth-api-client` | 2.0.0 | Maven Central |
+| C# | `csharp/` | `LumoAuth.ApiClient` | 2.0.0 | nuget.org |
+| Ruby | `ruby/` | `lumoauth_api_client` | 2.0.0 | rubygems.org (not published yet) |
+| Rust | `rust/` | `lumoauth-api-client` | 2.0.0 | crates.io (not published yet) |
+| Swift | `swift/` | `LumoAuthAPIClient` | 2.0.0 | SwiftPM (git tag) (not published yet) |
+| PHP | `php/` | `lumoauth/api-client` | 2.0.0 | packagist.org (via the `LumoAuth/api-client-php` split mirror) |
 
 All versions move in lockstep and are set in
 `server/sdk-codegen/VERSION` (one file for all nine; the generator configs
