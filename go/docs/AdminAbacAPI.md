@@ -35,7 +35,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func main() {
@@ -105,7 +105,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func main() {
@@ -176,7 +176,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func main() {
@@ -247,7 +247,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func main() {
@@ -323,7 +323,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func main() {
@@ -393,7 +393,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func main() {
@@ -464,7 +464,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func main() {
@@ -535,7 +535,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func main() {
@@ -615,7 +615,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func main() {
@@ -686,7 +686,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func main() {
@@ -759,7 +759,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func main() {
@@ -832,7 +832,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func main() {
@@ -905,7 +905,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/lumoauth/api-clients/go"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
 )
 
 func main() {
