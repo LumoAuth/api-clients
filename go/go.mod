@@ -1,4 +1,4 @@
-module github.com/lumoauth/api-clients/go
+module github.com/lumoauth/api-clients/go/v2
 
 go 1.18
 
