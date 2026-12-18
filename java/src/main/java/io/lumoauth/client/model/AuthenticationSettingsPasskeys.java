@@ -48,7 +48,7 @@ import io.lumoauth.client.JSON;
 /**
  * AuthenticationSettingsPasskeys
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T18:35:49.811953029Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AuthenticationSettingsPasskeys {
   public static final String SERIALIZED_NAME_REQUIRE_CERTIFIED_AUTHENTICATOR = "require_certified_authenticator";
   @SerializedName(SERIALIZED_NAME_REQUIRE_CERTIFIED_AUTHENTICATOR)
