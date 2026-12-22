@@ -51,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * Fields of POST /admin/cross-app-access/trusted-issuers (issuer is required there) and PATCH /admin/cross-app-access/trusted-issuers/{issuerId} (only the fields that are sent change). An unknown field is refused.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T23:11:55.691325801Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class CrossAppAccessIssuerWrite {
   public static final String SERIALIZED_NAME_ISSUER = "issuer";
   @SerializedName(SERIALIZED_NAME_ISSUER)
