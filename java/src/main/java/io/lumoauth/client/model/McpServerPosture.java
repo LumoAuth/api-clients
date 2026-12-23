@@ -51,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * Computed security posture checklist (src/Service/McpPosture).
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T17:59:02.503065636Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class McpServerPosture {
   /**
    * Gets or Sets level
