@@ -38,7 +38,10 @@ class AgentsMeToolCallsRequestCallsItem(BaseModel):
     audit_id: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="audit_id of the Ask API answer that allowed or denied the call.")
     occurred_at: Optional[datetime] = Field(default=None, description="When the call ran; within the last 24 hours.")
     error_code: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="A short code for a failed call, never a message.")
-    __properties: ClassVar[List[str]] = ["tool", "server_id", "decision", "outcome", "duration_ms", "arguments_sha256", "audit_id", "occurred_at", "error_code"]
+    action_id: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent.")
+    task_id: Optional[Annotated[str, Field(strict=True, max_length=100)]] = Field(default=None, description="The task that the call belongs to.")
+    traceparent: Optional[StrictStr] = Field(default=None, description="W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used.")
+    __properties: ClassVar[List[str]] = ["tool", "server_id", "decision", "outcome", "duration_ms", "arguments_sha256", "audit_id", "occurred_at", "error_code", "action_id", "task_id", "traceparent"]
 
     # `decision` is one of: 'allowed', 'approved', 'denied', 'refused', 'expired', 'blocked'. Another value is kept as it is: a newer server can send it.
 
@@ -72,6 +75,16 @@ class AgentsMeToolCallsRequestCallsItem(BaseModel):
 
         if not re.match(r"^[A-Za-z0-9_.:-]{1,64}$", value):
             raise ValueError(r"must validate the regular expression /^[A-Za-z0-9_.:-]{1,64}$/")
+        return value
+
+    @field_validator('action_id')
+    def action_id_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^act_[0-9a-f]{24}$", value):
+            raise ValueError(r"must validate the regular expression /^act_[0-9a-f]{24}$/")
         return value
 
     model_config = ConfigDict(
@@ -133,7 +146,10 @@ class AgentsMeToolCallsRequestCallsItem(BaseModel):
             "arguments_sha256": obj.get("arguments_sha256"),
             "audit_id": obj.get("audit_id"),
             "occurred_at": obj.get("occurred_at"),
-            "error_code": obj.get("error_code")
+            "error_code": obj.get("error_code"),
+            "action_id": obj.get("action_id"),
+            "task_id": obj.get("task_id"),
+            "traceparent": obj.get("traceparent")
         })
         return _obj
 

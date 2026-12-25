@@ -34,6 +34,12 @@ import io.lumoauth.client.model.AdminMcpServersGrantsRemoveResponse;
 import io.lumoauth.client.model.AdminMcpServersGrantsSetRequest;
 import io.lumoauth.client.model.AdminMcpServersGrantsSetResponse;
 import io.lumoauth.client.model.AdminMcpServersListResponse;
+import io.lumoauth.client.model.AdminMcpServersServerKeyCreateRequest;
+import io.lumoauth.client.model.AdminMcpServersServerKeyCreateResponse;
+import io.lumoauth.client.model.AdminMcpServersToolsApproveRequest;
+import io.lumoauth.client.model.AdminMcpServersToolsApproveResponse;
+import io.lumoauth.client.model.AdminMcpServersToolsKindRequest;
+import io.lumoauth.client.model.AdminMcpServersToolsListResponse;
 import io.lumoauth.client.model.AdminMcpServersUserGrantsListResponse;
 import io.lumoauth.client.model.AdminMcpServersUserGrantsRemoveResponse;
 import io.lumoauth.client.model.AdminMcpServersUserGrantsSetResponse;
@@ -829,7 +835,6 @@ public class AdminMcpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The agent&#39;s grants on the server after the change. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> plan: granting needs the Fine-grained authorization feature </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> MCP server or agent not found </td><td>  -  </td></tr>
      </table>
      */
@@ -922,7 +927,6 @@ public class AdminMcpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The agent&#39;s grants on the server after the change. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> plan: granting needs the Fine-grained authorization feature </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> MCP server or agent not found </td><td>  -  </td></tr>
      </table>
      */
@@ -946,7 +950,6 @@ public class AdminMcpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The agent&#39;s grants on the server after the change. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> plan: granting needs the Fine-grained authorization feature </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> MCP server or agent not found </td><td>  -  </td></tr>
      </table>
      */
@@ -972,7 +975,6 @@ public class AdminMcpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The agent&#39;s grants on the server after the change. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> plan: granting needs the Fine-grained authorization feature </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> MCP server or agent not found </td><td>  -  </td></tr>
      </table>
      */
@@ -1131,6 +1133,772 @@ public class AdminMcpApi {
 
         okhttp3.Call localVarCall = adminMcpServersListValidateBeforeCall(orgId, page, limit, search, _callback);
         Type localVarReturnType = new TypeToken<AdminMcpServersListResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminMcpServersServerKeyCreate
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param adminMcpServersServerKeyCreateRequest  (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The key. &#x60;server_key&#x60; is returned only here. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> public_key is not an Ed25519 public key, or the server checks no token </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> insufficient_user_authentication: the access token needs a recent sign-in </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersServerKeyCreateCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nullable AdminMcpServersServerKeyCreateRequest adminMcpServersServerKeyCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = adminMcpServersServerKeyCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "serverId" + "}", localVarApiClient.escapeString(serverId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminMcpServersServerKeyCreateValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nullable AdminMcpServersServerKeyCreateRequest adminMcpServersServerKeyCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminMcpServersServerKeyCreate(Async)");
+        }
+
+        // verify the required parameter 'serverId' is set
+        if (serverId == null) {
+            throw new ApiException("Missing the required parameter 'serverId' when calling adminMcpServersServerKeyCreate(Async)");
+        }
+
+        return adminMcpServersServerKeyCreateCall(orgId, serverId, adminMcpServersServerKeyCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create or replace the server key of an MCP server
+     * The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (&#x60;server_key&#x60;, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With &#x60;public_key&#x60; it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param adminMcpServersServerKeyCreateRequest  (optional)
+     * @return AdminMcpServersServerKeyCreateResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The key. &#x60;server_key&#x60; is returned only here. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> public_key is not an Ed25519 public key, or the server checks no token </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> insufficient_user_authentication: the access token needs a recent sign-in </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdminMcpServersServerKeyCreateResponse adminMcpServersServerKeyCreate(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nullable AdminMcpServersServerKeyCreateRequest adminMcpServersServerKeyCreateRequest) throws ApiException {
+        ApiResponse<AdminMcpServersServerKeyCreateResponse> localVarResp = adminMcpServersServerKeyCreateWithHttpInfo(orgId, serverId, adminMcpServersServerKeyCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create or replace the server key of an MCP server
+     * The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (&#x60;server_key&#x60;, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With &#x60;public_key&#x60; it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param adminMcpServersServerKeyCreateRequest  (optional)
+     * @return ApiResponse&lt;AdminMcpServersServerKeyCreateResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The key. &#x60;server_key&#x60; is returned only here. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> public_key is not an Ed25519 public key, or the server checks no token </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> insufficient_user_authentication: the access token needs a recent sign-in </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdminMcpServersServerKeyCreateResponse> adminMcpServersServerKeyCreateWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nullable AdminMcpServersServerKeyCreateRequest adminMcpServersServerKeyCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = adminMcpServersServerKeyCreateValidateBeforeCall(orgId, serverId, adminMcpServersServerKeyCreateRequest, null);
+        Type localVarReturnType = new TypeToken<AdminMcpServersServerKeyCreateResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create or replace the server key of an MCP server (asynchronously)
+     * The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (&#x60;server_key&#x60;, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With &#x60;public_key&#x60; it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param adminMcpServersServerKeyCreateRequest  (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The key. &#x60;server_key&#x60; is returned only here. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> public_key is not an Ed25519 public key, or the server checks no token </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> insufficient_user_authentication: the access token needs a recent sign-in </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersServerKeyCreateAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nullable AdminMcpServersServerKeyCreateRequest adminMcpServersServerKeyCreateRequest, final ApiCallback<AdminMcpServersServerKeyCreateResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminMcpServersServerKeyCreateValidateBeforeCall(orgId, serverId, adminMcpServersServerKeyCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<AdminMcpServersServerKeyCreateResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminMcpServersServerKeyRevoke
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Removed </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersServerKeyRevokeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "serverId" + "}", localVarApiClient.escapeString(serverId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminMcpServersServerKeyRevokeValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminMcpServersServerKeyRevoke(Async)");
+        }
+
+        // verify the required parameter 'serverId' is set
+        if (serverId == null) {
+            throw new ApiException("Missing the required parameter 'serverId' when calling adminMcpServersServerKeyRevoke(Async)");
+        }
+
+        return adminMcpServersServerKeyRevokeCall(orgId, serverId, _callback);
+
+    }
+
+    /**
+     * Remove every server key of an MCP server
+     * After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @return MessageResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Removed </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public MessageResponse adminMcpServersServerKeyRevoke(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId) throws ApiException {
+        ApiResponse<MessageResponse> localVarResp = adminMcpServersServerKeyRevokeWithHttpInfo(orgId, serverId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Remove every server key of an MCP server
+     * After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @return ApiResponse&lt;MessageResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Removed </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<MessageResponse> adminMcpServersServerKeyRevokeWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId) throws ApiException {
+        okhttp3.Call localVarCall = adminMcpServersServerKeyRevokeValidateBeforeCall(orgId, serverId, null);
+        Type localVarReturnType = new TypeToken<MessageResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Remove every server key of an MCP server (asynchronously)
+     * After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Removed </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersServerKeyRevokeAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, final ApiCallback<MessageResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminMcpServersServerKeyRevokeValidateBeforeCall(orgId, serverId, _callback);
+        Type localVarReturnType = new TypeToken<MessageResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminMcpServersToolsApprove
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param adminMcpServersToolsApproveRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Approved. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Neither tools nor all, all without waiting_version, or a malformed entry </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A named tool is unknown (&#x60;reason: unknown_tool&#x60;), its name can never be granted (&#x60;not_grantable&#x60;), its waiting definition has another hash now (&#x60;definition_changed&#x60;), or the waiting list is not the reviewed one (&#x60;inventory_changed&#x60;). Nothing was approved. The answer carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; as they are now. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersToolsApproveCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = adminMcpServersToolsApproveRequest;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "serverId" + "}", localVarApiClient.escapeString(serverId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminMcpServersToolsApproveValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminMcpServersToolsApprove(Async)");
+        }
+
+        // verify the required parameter 'serverId' is set
+        if (serverId == null) {
+            throw new ApiException("Missing the required parameter 'serverId' when calling adminMcpServersToolsApprove(Async)");
+        }
+
+        // verify the required parameter 'adminMcpServersToolsApproveRequest' is set
+        if (adminMcpServersToolsApproveRequest == null) {
+            throw new ApiException("Missing the required parameter 'adminMcpServersToolsApproveRequest' when calling adminMcpServersToolsApprove(Async)");
+        }
+
+        return adminMcpServersToolsApproveCall(orgId, serverId, adminMcpServersToolsApproveRequest, _callback);
+
+    }
+
+    /**
+     * Approve tool definitions of an MCP server
+     * Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (&#x60;waiting_hash&#x60; from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send &#x60;\&quot;all\&quot;: true&#x60; with &#x60;waiting_version&#x60; from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; (name and hash of each waiting definition) as they are now.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param adminMcpServersToolsApproveRequest  (required)
+     * @return AdminMcpServersToolsApproveResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Approved. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Neither tools nor all, all without waiting_version, or a malformed entry </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A named tool is unknown (&#x60;reason: unknown_tool&#x60;), its name can never be granted (&#x60;not_grantable&#x60;), its waiting definition has another hash now (&#x60;definition_changed&#x60;), or the waiting list is not the reviewed one (&#x60;inventory_changed&#x60;). Nothing was approved. The answer carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; as they are now. </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdminMcpServersToolsApproveResponse adminMcpServersToolsApprove(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest) throws ApiException {
+        ApiResponse<AdminMcpServersToolsApproveResponse> localVarResp = adminMcpServersToolsApproveWithHttpInfo(orgId, serverId, adminMcpServersToolsApproveRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Approve tool definitions of an MCP server
+     * Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (&#x60;waiting_hash&#x60; from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send &#x60;\&quot;all\&quot;: true&#x60; with &#x60;waiting_version&#x60; from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; (name and hash of each waiting definition) as they are now.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param adminMcpServersToolsApproveRequest  (required)
+     * @return ApiResponse&lt;AdminMcpServersToolsApproveResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Approved. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Neither tools nor all, all without waiting_version, or a malformed entry </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A named tool is unknown (&#x60;reason: unknown_tool&#x60;), its name can never be granted (&#x60;not_grantable&#x60;), its waiting definition has another hash now (&#x60;definition_changed&#x60;), or the waiting list is not the reviewed one (&#x60;inventory_changed&#x60;). Nothing was approved. The answer carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; as they are now. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdminMcpServersToolsApproveResponse> adminMcpServersToolsApproveWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest) throws ApiException {
+        okhttp3.Call localVarCall = adminMcpServersToolsApproveValidateBeforeCall(orgId, serverId, adminMcpServersToolsApproveRequest, null);
+        Type localVarReturnType = new TypeToken<AdminMcpServersToolsApproveResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Approve tool definitions of an MCP server (asynchronously)
+     * Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (&#x60;waiting_hash&#x60; from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send &#x60;\&quot;all\&quot;: true&#x60; with &#x60;waiting_version&#x60; from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; (name and hash of each waiting definition) as they are now.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param adminMcpServersToolsApproveRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Approved. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Neither tools nor all, all without waiting_version, or a malformed entry </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A named tool is unknown (&#x60;reason: unknown_tool&#x60;), its name can never be granted (&#x60;not_grantable&#x60;), its waiting definition has another hash now (&#x60;definition_changed&#x60;), or the waiting list is not the reviewed one (&#x60;inventory_changed&#x60;). Nothing was approved. The answer carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; as they are now. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersToolsApproveAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest, final ApiCallback<AdminMcpServersToolsApproveResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminMcpServersToolsApproveValidateBeforeCall(orgId, serverId, adminMcpServersToolsApproveRequest, _callback);
+        Type localVarReturnType = new TypeToken<AdminMcpServersToolsApproveResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminMcpServersToolsKind
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param adminMcpServersToolsKindRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Set </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Unknown kind </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server or tool not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersToolsKindCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = adminMcpServersToolsKindRequest;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "serverId" + "}", localVarApiClient.escapeString(serverId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminMcpServersToolsKindValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminMcpServersToolsKind(Async)");
+        }
+
+        // verify the required parameter 'serverId' is set
+        if (serverId == null) {
+            throw new ApiException("Missing the required parameter 'serverId' when calling adminMcpServersToolsKind(Async)");
+        }
+
+        // verify the required parameter 'adminMcpServersToolsKindRequest' is set
+        if (adminMcpServersToolsKindRequest == null) {
+            throw new ApiException("Missing the required parameter 'adminMcpServersToolsKindRequest' when calling adminMcpServersToolsKind(Async)");
+        }
+
+        return adminMcpServersToolsKindCall(orgId, serverId, adminMcpServersToolsKindRequest, _callback);
+
+    }
+
+    /**
+     * Set the kind of a tool of an MCP server
+     * The kind (&#x60;read&#x60;, &#x60;write&#x60;, &#x60;execute&#x60;, &#x60;external&#x60;, &#x60;destructive&#x60; or &#x60;admin&#x60;) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. &#x60;kind: null&#x60; returns to that default. The list of tools shows the kind that they suggest now as &#x60;suggested_kind&#x60;.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param adminMcpServersToolsKindRequest  (required)
+     * @return MessageResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Set </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Unknown kind </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server or tool not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public MessageResponse adminMcpServersToolsKind(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest) throws ApiException {
+        ApiResponse<MessageResponse> localVarResp = adminMcpServersToolsKindWithHttpInfo(orgId, serverId, adminMcpServersToolsKindRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Set the kind of a tool of an MCP server
+     * The kind (&#x60;read&#x60;, &#x60;write&#x60;, &#x60;execute&#x60;, &#x60;external&#x60;, &#x60;destructive&#x60; or &#x60;admin&#x60;) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. &#x60;kind: null&#x60; returns to that default. The list of tools shows the kind that they suggest now as &#x60;suggested_kind&#x60;.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param adminMcpServersToolsKindRequest  (required)
+     * @return ApiResponse&lt;MessageResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Set </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Unknown kind </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server or tool not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<MessageResponse> adminMcpServersToolsKindWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest) throws ApiException {
+        okhttp3.Call localVarCall = adminMcpServersToolsKindValidateBeforeCall(orgId, serverId, adminMcpServersToolsKindRequest, null);
+        Type localVarReturnType = new TypeToken<MessageResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Set the kind of a tool of an MCP server (asynchronously)
+     * The kind (&#x60;read&#x60;, &#x60;write&#x60;, &#x60;execute&#x60;, &#x60;external&#x60;, &#x60;destructive&#x60; or &#x60;admin&#x60;) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. &#x60;kind: null&#x60; returns to that default. The list of tools shows the kind that they suggest now as &#x60;suggested_kind&#x60;.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param adminMcpServersToolsKindRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Set </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Unknown kind </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server or tool not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersToolsKindAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest, final ApiCallback<MessageResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminMcpServersToolsKindValidateBeforeCall(orgId, serverId, adminMcpServersToolsKindRequest, _callback);
+        Type localVarReturnType = new TypeToken<MessageResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminMcpServersToolsList
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param include  (optional)
+     * @param state Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The inventory. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersToolsListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nullable String include, @javax.annotation.Nullable String state, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "serverId" + "}", localVarApiClient.escapeString(serverId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (include != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("include", include));
+        }
+
+        if (state != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("state", state));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminMcpServersToolsListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nullable String include, @javax.annotation.Nullable String state, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminMcpServersToolsList(Async)");
+        }
+
+        // verify the required parameter 'serverId' is set
+        if (serverId == null) {
+            throw new ApiException("Missing the required parameter 'serverId' when calling adminMcpServersToolsList(Async)");
+        }
+
+        return adminMcpServersToolsListCall(orgId, serverId, include, state, _callback);
+
+    }
+
+    /**
+     * List the tools of an MCP server (tool inventory)
+     * The tools that the MCP server reported, each with its state: &#x60;approved&#x60;, &#x60;new&#x60; (never approved) or &#x60;changed&#x60; (a definition that differs from the approved one waits). A tool whose name cannot be granted (&#x60;grantable: false&#x60;) stays &#x60;new&#x60;, has no &#x60;waiting_hash&#x60; and cannot be approved. &#x60;include&#x3D;definitions&#x60; adds the approved and the waiting definition of each tool.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param include  (optional)
+     * @param state Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)
+     * @return AdminMcpServersToolsListResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The inventory. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdminMcpServersToolsListResponse adminMcpServersToolsList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nullable String include, @javax.annotation.Nullable String state) throws ApiException {
+        ApiResponse<AdminMcpServersToolsListResponse> localVarResp = adminMcpServersToolsListWithHttpInfo(orgId, serverId, include, state);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List the tools of an MCP server (tool inventory)
+     * The tools that the MCP server reported, each with its state: &#x60;approved&#x60;, &#x60;new&#x60; (never approved) or &#x60;changed&#x60; (a definition that differs from the approved one waits). A tool whose name cannot be granted (&#x60;grantable: false&#x60;) stays &#x60;new&#x60;, has no &#x60;waiting_hash&#x60; and cannot be approved. &#x60;include&#x3D;definitions&#x60; adds the approved and the waiting definition of each tool.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param include  (optional)
+     * @param state Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)
+     * @return ApiResponse&lt;AdminMcpServersToolsListResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The inventory. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdminMcpServersToolsListResponse> adminMcpServersToolsListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nullable String include, @javax.annotation.Nullable String state) throws ApiException {
+        okhttp3.Call localVarCall = adminMcpServersToolsListValidateBeforeCall(orgId, serverId, include, state, null);
+        Type localVarReturnType = new TypeToken<AdminMcpServersToolsListResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List the tools of an MCP server (tool inventory) (asynchronously)
+     * The tools that the MCP server reported, each with its state: &#x60;approved&#x60;, &#x60;new&#x60; (never approved) or &#x60;changed&#x60; (a definition that differs from the approved one waits). A tool whose name cannot be granted (&#x60;grantable: false&#x60;) stays &#x60;new&#x60;, has no &#x60;waiting_hash&#x60; and cannot be approved. &#x60;include&#x3D;definitions&#x60; adds the approved and the waiting definition of each tool.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param include  (optional)
+     * @param state Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The inventory. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> MCP server not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpServersToolsListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nullable String include, @javax.annotation.Nullable String state, final ApiCallback<AdminMcpServersToolsListResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminMcpServersToolsListValidateBeforeCall(orgId, serverId, include, state, _callback);
+        Type localVarReturnType = new TypeToken<AdminMcpServersToolsListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1441,7 +2209,6 @@ public class AdminMcpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The user&#39;s grants on the server after the change. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> plan: granting needs the Fine-grained authorization feature </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> MCP server or user not found </td><td>  -  </td></tr>
      </table>
      */
@@ -1534,7 +2301,6 @@ public class AdminMcpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The user&#39;s grants on the server after the change. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> plan: granting needs the Fine-grained authorization feature </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> MCP server or user not found </td><td>  -  </td></tr>
      </table>
      */
@@ -1558,7 +2324,6 @@ public class AdminMcpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The user&#39;s grants on the server after the change. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> plan: granting needs the Fine-grained authorization feature </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> MCP server or user not found </td><td>  -  </td></tr>
      </table>
      */
@@ -1584,7 +2349,6 @@ public class AdminMcpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The user&#39;s grants on the server after the change. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> plan: granting needs the Fine-grained authorization feature </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> MCP server or user not found </td><td>  -  </td></tr>
      </table>
      */

@@ -59,7 +59,14 @@ class McpServerToolAuthorizeRequest implements ModelInterface, ArrayAccess, \Jso
       */
     protected static $openAPITypes = [
         'subject' => '\LumoAuth\ApiClient\Model\McpServerToolAuthorizeRequestSubject',
-        'tool' => 'string'
+        'tool' => 'string',
+        'tools' => 'string[]',
+        'approval' => 'string',
+        'onBehalfOf' => 'string',
+        'actor' => '\LumoAuth\ApiClient\Model\McpServerToolAuthorizeRequestActor',
+        'amount' => 'string',
+        'currency' => 'string',
+        'taskId' => 'string'
     ];
 
     /**
@@ -71,7 +78,14 @@ class McpServerToolAuthorizeRequest implements ModelInterface, ArrayAccess, \Jso
       */
     protected static $openAPIFormats = [
         'subject' => null,
-        'tool' => null
+        'tool' => null,
+        'tools' => null,
+        'approval' => null,
+        'onBehalfOf' => null,
+        'actor' => null,
+        'amount' => null,
+        'currency' => null,
+        'taskId' => null
     ];
 
     /**
@@ -81,7 +95,14 @@ class McpServerToolAuthorizeRequest implements ModelInterface, ArrayAccess, \Jso
       */
     protected static array $openAPINullables = [
         'subject' => false,
-        'tool' => false
+        'tool' => false,
+        'tools' => false,
+        'approval' => false,
+        'onBehalfOf' => false,
+        'actor' => false,
+        'amount' => false,
+        'currency' => false,
+        'taskId' => false
     ];
 
     /**
@@ -171,7 +192,14 @@ class McpServerToolAuthorizeRequest implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $attributeMap = [
         'subject' => 'subject',
-        'tool' => 'tool'
+        'tool' => 'tool',
+        'tools' => 'tools',
+        'approval' => 'approval',
+        'onBehalfOf' => 'on_behalf_of',
+        'actor' => 'actor',
+        'amount' => 'amount',
+        'currency' => 'currency',
+        'taskId' => 'task_id'
     ];
 
     /**
@@ -181,7 +209,14 @@ class McpServerToolAuthorizeRequest implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $setters = [
         'subject' => 'setSubject',
-        'tool' => 'setTool'
+        'tool' => 'setTool',
+        'tools' => 'setTools',
+        'approval' => 'setApproval',
+        'onBehalfOf' => 'setOnBehalfOf',
+        'actor' => 'setActor',
+        'amount' => 'setAmount',
+        'currency' => 'setCurrency',
+        'taskId' => 'setTaskId'
     ];
 
     /**
@@ -191,7 +226,14 @@ class McpServerToolAuthorizeRequest implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $getters = [
         'subject' => 'getSubject',
-        'tool' => 'getTool'
+        'tool' => 'getTool',
+        'tools' => 'getTools',
+        'approval' => 'getApproval',
+        'onBehalfOf' => 'getOnBehalfOf',
+        'actor' => 'getActor',
+        'amount' => 'getAmount',
+        'currency' => 'getCurrency',
+        'taskId' => 'getTaskId'
     ];
 
     /**
@@ -235,6 +277,19 @@ class McpServerToolAuthorizeRequest implements ModelInterface, ArrayAccess, \Jso
         return self::$openAPIModelName;
     }
 
+    public const APPROVAL_VERIFIED = 'verified';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getApprovalAllowableValues()
+    {
+        return [
+            self::APPROVAL_VERIFIED,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -253,6 +308,13 @@ class McpServerToolAuthorizeRequest implements ModelInterface, ArrayAccess, \Jso
     {
         $this->setIfExists('subject', $data ?? [], null);
         $this->setIfExists('tool', $data ?? [], null);
+        $this->setIfExists('tools', $data ?? [], null);
+        $this->setIfExists('approval', $data ?? [], null);
+        $this->setIfExists('onBehalfOf', $data ?? [], null);
+        $this->setIfExists('actor', $data ?? [], null);
+        $this->setIfExists('amount', $data ?? [], null);
+        $this->setIfExists('currency', $data ?? [], null);
+        $this->setIfExists('taskId', $data ?? [], null);
     }
 
     /**
@@ -285,9 +347,15 @@ class McpServerToolAuthorizeRequest implements ModelInterface, ArrayAccess, \Jso
         if ($this->container['subject'] === null) {
             $invalidProperties[] = "'subject' can't be null";
         }
-        if ($this->container['tool'] === null) {
-            $invalidProperties[] = "'tool' can't be null";
+        $allowedValues = $this->getApprovalAllowableValues();
+        if (!is_null($this->container['approval']) && !in_array($this->container['approval'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'approval', must be one of '%s'",
+                $this->container['approval'],
+                implode("', '", $allowedValues)
+            );
         }
+
         return $invalidProperties;
     }
 
@@ -333,7 +401,7 @@ class McpServerToolAuthorizeRequest implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets tool
      *
-     * @return string
+     * @return string|null
      */
     public function getTool()
     {
@@ -343,7 +411,7 @@ class McpServerToolAuthorizeRequest implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets tool
      *
-     * @param string $tool tool
+     * @param string|null $tool tool
      *
      * @return self
      */
@@ -353,6 +421,196 @@ class McpServerToolAuthorizeRequest implements ModelInterface, ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable tool cannot be null');
         }
         $this->container['tool'] = $tool;
+
+        return $this;
+    }
+
+    /**
+     * Gets tools
+     *
+     * @return string[]|null
+     */
+    public function getTools()
+    {
+        return $this->container['tools'];
+    }
+
+    /**
+     * Sets tools
+     *
+     * @param string[]|null $tools Several tools at once, for filtering a tool list. Use `tool` or `tools`, not both.
+     *
+     * @return self
+     */
+    public function setTools($tools)
+    {
+        if (is_null($tools)) {
+            throw new \InvalidArgumentException('non-nullable tools cannot be null');
+        }
+        $this->container['tools'] = $tools;
+
+        return $this;
+    }
+
+    /**
+     * Gets approval
+     *
+     * @return string|null
+     */
+    public function getApproval()
+    {
+        return $this->container['approval'];
+    }
+
+    /**
+     * Sets approval
+     *
+     * @param string|null $approval The MCP server found a person's approval for this call in the caller's token (for a tool whose rule is `ask`).
+     *
+     * @return self
+     */
+    public function setApproval($approval)
+    {
+        if (is_null($approval)) {
+            throw new \InvalidArgumentException('non-nullable approval cannot be null');
+        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
+        $this->container['approval'] = $approval;
+
+        return $this;
+    }
+
+    /**
+     * Gets onBehalfOf
+     *
+     * @return string|null
+     */
+    public function getOnBehalfOf()
+    {
+        return $this->container['onBehalfOf'];
+    }
+
+    /**
+     * Sets onBehalfOf
+     *
+     * @param string|null $onBehalfOf Single form, agent subject: the user whom the agent acts for (the `sub` of a delegated token). Limit rules with the scope `user` count per this user.
+     *
+     * @return self
+     */
+    public function setOnBehalfOf($onBehalfOf)
+    {
+        if (is_null($onBehalfOf)) {
+            throw new \InvalidArgumentException('non-nullable onBehalfOf cannot be null');
+        }
+        $this->container['onBehalfOf'] = $onBehalfOf;
+
+        return $this;
+    }
+
+    /**
+     * Gets actor
+     *
+     * @return \LumoAuth\ApiClient\Model\McpServerToolAuthorizeRequestActor|null
+     */
+    public function getActor()
+    {
+        return $this->container['actor'];
+    }
+
+    /**
+     * Sets actor
+     *
+     * @param \LumoAuth\ApiClient\Model\McpServerToolAuthorizeRequestActor|null $actor actor
+     *
+     * @return self
+     */
+    public function setActor($actor)
+    {
+        if (is_null($actor)) {
+            throw new \InvalidArgumentException('non-nullable actor cannot be null');
+        }
+        $this->container['actor'] = $actor;
+
+        return $this;
+    }
+
+    /**
+     * Gets amount
+     *
+     * @return string|null
+     */
+    public function getAmount()
+    {
+        return $this->container['amount'];
+    }
+
+    /**
+     * Sets amount
+     *
+     * @param string|null $amount Single form: the amount of the call, for limit rules that sum amounts. With `currency`.
+     *
+     * @return self
+     */
+    public function setAmount($amount)
+    {
+        if (is_null($amount)) {
+            throw new \InvalidArgumentException('non-nullable amount cannot be null');
+        }
+        $this->container['amount'] = $amount;
+
+        return $this;
+    }
+
+    /**
+     * Gets currency
+     *
+     * @return string|null
+     */
+    public function getCurrency()
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param string|null $currency currency
+     *
+     * @return self
+     */
+    public function setCurrency($currency)
+    {
+        if (is_null($currency)) {
+            throw new \InvalidArgumentException('non-nullable currency cannot be null');
+        }
+        $this->container['currency'] = $currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets taskId
+     *
+     * @return string|null
+     */
+    public function getTaskId()
+    {
+        return $this->container['taskId'];
+    }
+
+    /**
+     * Sets taskId
+     *
+     * @param string|null $taskId Single form: the task of the call, for limit rules per task.
+     *
+     * @return self
+     */
+    public function setTaskId($taskId)
+    {
+        if (is_null($taskId)) {
+            throw new \InvalidArgumentException('non-nullable taskId cannot be null');
+        }
+        $this->container['taskId'] = $taskId;
 
         return $this;
     }

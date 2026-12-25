@@ -7,8 +7,9 @@ Name | Type | Description | Notes
 **TaskId** | Pointer to **string** | Agent task identifier (&lt;&#x3D;128 chars). | [optional] 
 **Reason** | Pointer to **string** | Human-readable action description (&lt;&#x3D;480 chars). | [optional] 
 **Impact** | Pointer to **string** | One of low, medium, high, critical. | [optional] 
-**OnBehalfOf** | Pointer to **string** | User id or email the agent acts for (delegation required). When it is the agent&#39;s owner, the request also goes to the organization&#39;s Slack and Discord approval channels that have agent approvals switched on. | [optional] 
+**OnBehalfOf** | Pointer to **NullableString** | Leave it out (or send null) to ask the agent&#39;s own owner: that form is on every plan, needs no delegation switch, always waits in the owner&#39;s approvals inbox in the portal, and counts against the plan&#39;s monthly agent approvals. A user id or email asks that user instead and needs \&quot;May act on behalf of users\&quot; on the agent, also when it names the owner. A request for the owner also goes to the owner&#39;s LumoAuth app and to the organization&#39;s Slack and Discord approval channels that have agent approvals switched on. | [optional] 
 **ExpiresIn** | Pointer to **int32** | Seconds the person has to answer (60-600, default 120). An integer outside the range is clamped. | [optional] [default to 120]
+**AuthorizationDetails** | Pointer to [**CreateApprovalRequestAuthorizationDetails**](CreateApprovalRequestAuthorizationDetails.md) |  | [optional] 
 **Meta** | Pointer to [**CreateApprovalRequestMeta**](CreateApprovalRequestMeta.md) |  | [optional] 
 
 ## Methods
@@ -130,6 +131,16 @@ SetOnBehalfOf sets OnBehalfOf field to given value.
 
 HasOnBehalfOf returns a boolean if a field has been set.
 
+### SetOnBehalfOfNil
+
+`func (o *CreateApprovalRequest) SetOnBehalfOfNil(b bool)`
+
+ SetOnBehalfOfNil sets the value for OnBehalfOf to be an explicit nil
+
+### UnsetOnBehalfOf
+`func (o *CreateApprovalRequest) UnsetOnBehalfOf()`
+
+UnsetOnBehalfOf ensures that no value is present for OnBehalfOf, not even an explicit nil
 ### GetExpiresIn
 
 `func (o *CreateApprovalRequest) GetExpiresIn() int32`
@@ -154,6 +165,31 @@ SetExpiresIn sets ExpiresIn field to given value.
 `func (o *CreateApprovalRequest) HasExpiresIn() bool`
 
 HasExpiresIn returns a boolean if a field has been set.
+
+### GetAuthorizationDetails
+
+`func (o *CreateApprovalRequest) GetAuthorizationDetails() CreateApprovalRequestAuthorizationDetails`
+
+GetAuthorizationDetails returns the AuthorizationDetails field if non-nil, zero value otherwise.
+
+### GetAuthorizationDetailsOk
+
+`func (o *CreateApprovalRequest) GetAuthorizationDetailsOk() (*CreateApprovalRequestAuthorizationDetails, bool)`
+
+GetAuthorizationDetailsOk returns a tuple with the AuthorizationDetails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthorizationDetails
+
+`func (o *CreateApprovalRequest) SetAuthorizationDetails(v CreateApprovalRequestAuthorizationDetails)`
+
+SetAuthorizationDetails sets AuthorizationDetails field to given value.
+
+### HasAuthorizationDetails
+
+`func (o *CreateApprovalRequest) HasAuthorizationDetails() bool`
+
+HasAuthorizationDetails returns a boolean if a field has been set.
 
 ### GetMeta
 

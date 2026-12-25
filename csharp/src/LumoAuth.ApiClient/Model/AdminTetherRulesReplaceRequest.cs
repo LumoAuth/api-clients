@@ -67,6 +67,39 @@ namespace LumoAuth.ApiClient.Model
         [DataMember(Name = "fail", EmitDefaultValue = false)]
         public FailEnum? Fail { get; set; }
         /// <summary>
+        /// monitor: every rule records what it would have done and blocks nothing. enforce: Deny and Ask rules apply, except the rules that are in monitor mode themselves. A new organization starts with monitor. Not sent: no change.
+        /// </summary>
+        /// <value>monitor: every rule records what it would have done and blocks nothing. enforce: Deny and Ask rules apply, except the rules that are in monitor mode themselves. A new organization starts with monitor. Not sent: no change.</value>
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
+        public enum ModeEnum
+        {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
+            /// <summary>
+            /// Enum Enforce for value: enforce
+            /// </summary>
+            [EnumMember(Value = "enforce")]
+            Enforce = 1,
+
+            /// <summary>
+            /// Enum Monitor for value: monitor
+            /// </summary>
+            [EnumMember(Value = "monitor")]
+            Monitor = 2
+        }
+
+
+        /// <summary>
+        /// monitor: every rule records what it would have done and blocks nothing. enforce: Deny and Ask rules apply, except the rules that are in monitor mode themselves. A new organization starts with monitor. Not sent: no change.
+        /// </summary>
+        /// <value>monitor: every rule records what it would have done and blocks nothing. enforce: Deny and Ask rules apply, except the rules that are in monitor mode themselves. A new organization starts with monitor. Not sent: no change.</value>
+        [DataMember(Name = "mode", EmitDefaultValue = false)]
+        public ModeEnum? Mode { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="AdminTetherRulesReplaceRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -77,8 +110,11 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="varVersion">The version the change was made from. When the stored version is another one, nothing is changed and the answer is 409. Without it there is no such check..</param>
         /// <param name="fail">What a device does when it cannot read its rules. Not sent: no change..</param>
         /// <param name="message">What the coding agent is told when a rule blocks it. Not sent: no change..</param>
+        /// <param name="mode">monitor: every rule records what it would have done and blocks nothing. enforce: Deny and Ask rules apply, except the rules that are in monitor mode themselves. A new organization starts with monitor. Not sent: no change..</param>
+        /// <param name="monitorUntil">With mode monitor: the day (UTC) from which the rules enforce by themselves. null: until mode is set to enforce. Not sent: no change, and null when mode is sent as enforce..</param>
+        /// <param name="askSeconds">How long an Ask rule waits for a person before the action is blocked. Not sent: no change..</param>
         /// <param name="list">list (required).</param>
-        public AdminTetherRulesReplaceRequest(int varVersion = default, FailEnum? fail = default, string message = default, List<AdminTetherRulesReplaceRequestListItem> list = default)
+        public AdminTetherRulesReplaceRequest(int varVersion = default, FailEnum? fail = default, string message = default, ModeEnum? mode = default, DateOnly? monitorUntil = default, int askSeconds = default, List<AdminTetherRulesReplaceRequestListItem> list = default)
         {
             // to ensure "list" is required (not null)
             if (list == null)
@@ -89,6 +125,9 @@ namespace LumoAuth.ApiClient.Model
             this.VarVersion = varVersion;
             this.Fail = fail;
             this.Message = message;
+            this.Mode = mode;
+            this.MonitorUntil = monitorUntil;
+            this.AskSeconds = askSeconds;
         }
 
         /// <summary>
@@ -104,6 +143,20 @@ namespace LumoAuth.ApiClient.Model
         /// <value>What the coding agent is told when a rule blocks it. Not sent: no change.</value>
         [DataMember(Name = "message", EmitDefaultValue = false)]
         public string Message { get; set; }
+
+        /// <summary>
+        /// With mode monitor: the day (UTC) from which the rules enforce by themselves. null: until mode is set to enforce. Not sent: no change, and null when mode is sent as enforce.
+        /// </summary>
+        /// <value>With mode monitor: the day (UTC) from which the rules enforce by themselves. null: until mode is set to enforce. Not sent: no change, and null when mode is sent as enforce.</value>
+        [DataMember(Name = "monitor_until", EmitDefaultValue = true)]
+        public DateOnly? MonitorUntil { get; set; }
+
+        /// <summary>
+        /// How long an Ask rule waits for a person before the action is blocked. Not sent: no change.
+        /// </summary>
+        /// <value>How long an Ask rule waits for a person before the action is blocked. Not sent: no change.</value>
+        [DataMember(Name = "ask_seconds", EmitDefaultValue = false)]
+        public int AskSeconds { get; set; }
 
         /// <summary>
         /// Gets or Sets List
@@ -122,6 +175,9 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  Fail: ").Append(Fail).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
+            sb.Append("  Mode: ").Append(Mode).Append("\n");
+            sb.Append("  MonitorUntil: ").Append(MonitorUntil).Append("\n");
+            sb.Append("  AskSeconds: ").Append(AskSeconds).Append("\n");
             sb.Append("  List: ").Append(List).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -147,6 +203,18 @@ namespace LumoAuth.ApiClient.Model
             if (this.Message != null && this.Message.Length > 300)
             {
                 yield return new ValidationResult("Invalid value for Message, length must be less than 300.", new [] { "Message" });
+            }
+
+            // AskSeconds (int) maximum
+            if (this.AskSeconds > (int)300)
+            {
+                yield return new ValidationResult("Invalid value for AskSeconds, must be a value less than or equal to 300.", new [] { "AskSeconds" });
+            }
+
+            // AskSeconds (int) minimum
+            if (this.AskSeconds < (int)30)
+            {
+                yield return new ValidationResult("Invalid value for AskSeconds, must be a value greater than or equal to 30.", new [] { "AskSeconds" });
             }
 
             yield break;

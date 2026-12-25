@@ -24,9 +24,43 @@ import (
 type AgentsAPI interface {
 
 	/*
+	ActionRecordKeys Public keys of the signed action records
+
+	Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; `lumo_key_status` gives its state. Public and cacheable (Cache-Control: public, max-age=3600). Do not use this document to verify tokens.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@return ApiActionRecordKeysRequest
+	*/
+	ActionRecordKeys(ctx context.Context, orgId string) ApiActionRecordKeysRequest
+
+	// ActionRecordKeysExecute executes the request
+	//  @return ActionRecordKeysResponse
+	ActionRecordKeysExecute(r ApiActionRecordKeysRequest) (*ActionRecordKeysResponse, *http.Response, error)
+
+	/*
+	AgentApprovalRedeem Spend one use of an approved action, for one exact call.
+
+	The agent's enforcement code calls this BEFORE it runs the approved
+call, and runs the call only when the answer is 200 with
+`redeemed: true`. An approval says yes once (or `max_uses` times),
+within ten minutes of the decision.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param token
+	@return ApiAgentApprovalRedeemRequest
+	*/
+	AgentApprovalRedeem(ctx context.Context, orgId string, token string) ApiAgentApprovalRedeemRequest
+
+	// AgentApprovalRedeemExecute executes the request
+	//  @return AgentApprovalRedeemResponse
+	AgentApprovalRedeemExecute(r ApiAgentApprovalRedeemRequest) (*AgentApprovalRedeemResponse, *http.Response, error)
+
+	/*
 	AgentsMeToolCalls Report the tool calls that the agent's host gated
 
-	Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+	Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param orgId
@@ -234,6 +268,241 @@ Body: { "server_id": "mcp_0123…", "tool": "send_payment_reminder" }
 // AgentsAPIService AgentsAPI service
 type AgentsAPIService service
 
+type ApiActionRecordKeysRequest struct {
+	ctx context.Context
+	ApiService AgentsAPI
+	orgId string
+}
+
+func (r ApiActionRecordKeysRequest) Execute() (*ActionRecordKeysResponse, *http.Response, error) {
+	return r.ApiService.ActionRecordKeysExecute(r)
+}
+
+/*
+ActionRecordKeys Public keys of the signed action records
+
+Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; `lumo_key_status` gives its state. Public and cacheable (Cache-Control: public, max-age=3600). Do not use this document to verify tokens.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @return ApiActionRecordKeysRequest
+*/
+func (a *AgentsAPIService) ActionRecordKeys(ctx context.Context, orgId string) ApiActionRecordKeysRequest {
+	return ApiActionRecordKeysRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+	}
+}
+
+// Execute executes the request
+//  @return ActionRecordKeysResponse
+func (a *AgentsAPIService) ActionRecordKeysExecute(r ApiActionRecordKeysRequest) (*ActionRecordKeysResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ActionRecordKeysResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ActionRecordKeys")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/.well-known/action-record-keys.json"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAgentApprovalRedeemRequest struct {
+	ctx context.Context
+	ApiService AgentsAPI
+	orgId string
+	token string
+	agentApprovalRedeemRequest *AgentApprovalRedeemRequest
+}
+
+func (r ApiAgentApprovalRedeemRequest) AgentApprovalRedeemRequest(agentApprovalRedeemRequest AgentApprovalRedeemRequest) ApiAgentApprovalRedeemRequest {
+	r.agentApprovalRedeemRequest = &agentApprovalRedeemRequest
+	return r
+}
+
+func (r ApiAgentApprovalRedeemRequest) Execute() (*AgentApprovalRedeemResponse, *http.Response, error) {
+	return r.ApiService.AgentApprovalRedeemExecute(r)
+}
+
+/*
+AgentApprovalRedeem Spend one use of an approved action, for one exact call.
+
+The agent's enforcement code calls this BEFORE it runs the approved
+call, and runs the call only when the answer is 200 with
+`redeemed: true`. An approval says yes once (or `max_uses` times),
+within ten minutes of the decision.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param token
+ @return ApiAgentApprovalRedeemRequest
+*/
+func (a *AgentsAPIService) AgentApprovalRedeem(ctx context.Context, orgId string, token string) ApiAgentApprovalRedeemRequest {
+	return ApiAgentApprovalRedeemRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		token: token,
+	}
+}
+
+// Execute executes the request
+//  @return AgentApprovalRedeemResponse
+func (a *AgentsAPIService) AgentApprovalRedeemExecute(r ApiAgentApprovalRedeemRequest) (*AgentApprovalRedeemResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AgentApprovalRedeemResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.AgentApprovalRedeem")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"token"+"}", url.PathEscape(parameterValueToString(r.token, "token")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.agentApprovalRedeemRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiAgentsMeToolCallsRequest struct {
 	ctx context.Context
 	ApiService AgentsAPI
@@ -253,7 +522,7 @@ func (r ApiAgentsMeToolCallsRequest) Execute() (*AgentsMeToolCallsResponse, *htt
 /*
 AgentsMeToolCalls Report the tool calls that the agent's host gated
 
-Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId

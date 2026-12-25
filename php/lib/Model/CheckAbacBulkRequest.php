@@ -347,7 +347,7 @@ class CheckAbacBulkRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets userId
      *
-     * @param string|null $userId Ask about this user instead of the caller, for every check. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+     * @param string|null $userId Ask about this user instead of the caller, for every check. Needs the `authz:check` scope. Required with an API key.
      *
      * @return self
      */

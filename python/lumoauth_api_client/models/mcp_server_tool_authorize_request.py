@@ -18,8 +18,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional
+from lumoauth_api_client.models.mcp_server_tool_authorize_request_actor import McpServerToolAuthorizeRequestActor
 from lumoauth_api_client.models.mcp_server_tool_authorize_request_subject import McpServerToolAuthorizeRequestSubject
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,8 +30,17 @@ class McpServerToolAuthorizeRequest(BaseModel):
     McpServerToolAuthorizeRequest
     """ # noqa: E501
     subject: McpServerToolAuthorizeRequestSubject
-    tool: StrictStr
-    __properties: ClassVar[List[str]] = ["subject", "tool"]
+    tool: Optional[StrictStr] = None
+    tools: Optional[List[StrictStr]] = Field(default=None, description="Several tools at once, for filtering a tool list. Use `tool` or `tools`, not both.")
+    approval: Optional[StrictStr] = Field(default=None, description="The MCP server found a person's approval for this call in the caller's token (for a tool whose rule is `ask`).")
+    on_behalf_of: Optional[StrictStr] = Field(default=None, description="Single form, agent subject: the user whom the agent acts for (the `sub` of a delegated token). Limit rules with the scope `user` count per this user.")
+    actor: Optional[McpServerToolAuthorizeRequestActor] = None
+    amount: Optional[StrictStr] = Field(default=None, description="Single form: the amount of the call, for limit rules that sum amounts. With `currency`.")
+    currency: Optional[StrictStr] = None
+    task_id: Optional[StrictStr] = Field(default=None, description="Single form: the task of the call, for limit rules per task.")
+    __properties: ClassVar[List[str]] = ["subject", "tool", "tools", "approval", "on_behalf_of", "actor", "amount", "currency", "task_id"]
+
+    # `approval` is one of: 'verified'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -74,6 +84,9 @@ class McpServerToolAuthorizeRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of subject
         if self.subject:
             _dict['subject'] = self.subject.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of actor
+        if self.actor:
+            _dict['actor'] = self.actor.to_dict()
         return _dict
 
     @classmethod
@@ -87,7 +100,14 @@ class McpServerToolAuthorizeRequest(BaseModel):
 
         _obj = cls.model_validate({
             "subject": McpServerToolAuthorizeRequestSubject.from_dict(obj["subject"]) if obj.get("subject") is not None else None,
-            "tool": obj.get("tool")
+            "tool": obj.get("tool"),
+            "tools": obj.get("tools"),
+            "approval": obj.get("approval"),
+            "on_behalf_of": obj.get("on_behalf_of"),
+            "actor": McpServerToolAuthorizeRequestActor.from_dict(obj["actor"]) if obj.get("actor") is not None else None,
+            "amount": obj.get("amount"),
+            "currency": obj.get("currency"),
+            "task_id": obj.get("task_id")
         })
         return _obj
 

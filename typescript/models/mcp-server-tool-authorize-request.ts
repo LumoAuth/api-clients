@@ -15,6 +15,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { McpServerToolAuthorizeRequestActor } from './mcp-server-tool-authorize-request-actor';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { McpServerToolAuthorizeRequestSubject } from './mcp-server-tool-authorize-request-subject';
 
 /**
@@ -34,6 +37,57 @@ export interface McpServerToolAuthorizeRequest {
      * @type {string}
      * @memberof McpServerToolAuthorizeRequest
      */
-    'tool': string;
+    'tool'?: string;
+    /**
+     * Several tools at once, for filtering a tool list. Use `tool` or `tools`, not both.
+     * @type {Array<string>}
+     * @memberof McpServerToolAuthorizeRequest
+     */
+    'tools'?: Array<string>;
+    /**
+     * The MCP server found a person\'s approval for this call in the caller\'s token (for a tool whose rule is `ask`).
+     * @type {string}
+     * @memberof McpServerToolAuthorizeRequest
+     */
+    'approval'?: McpServerToolAuthorizeRequestApproval;
+    /**
+     * Single form, agent subject: the user whom the agent acts for (the `sub` of a delegated token). Limit rules with the scope `user` count per this user.
+     * @type {string}
+     * @memberof McpServerToolAuthorizeRequest
+     */
+    'on_behalf_of'?: string;
+    /**
+     * 
+     * @type {McpServerToolAuthorizeRequestActor}
+     * @memberof McpServerToolAuthorizeRequest
+     */
+    'actor'?: McpServerToolAuthorizeRequestActor;
+    /**
+     * Single form: the amount of the call, for limit rules that sum amounts. With `currency`.
+     * @type {string}
+     * @memberof McpServerToolAuthorizeRequest
+     */
+    'amount'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof McpServerToolAuthorizeRequest
+     */
+    'currency'?: string;
+    /**
+     * Single form: the task of the call, for limit rules per task.
+     * @type {string}
+     * @memberof McpServerToolAuthorizeRequest
+     */
+    'task_id'?: string;
 }
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum McpServerToolAuthorizeRequestApproval {
+    VERIFIED = 'verified'
+}
+
 

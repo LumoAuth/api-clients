@@ -22,7 +22,13 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { ActionRecordKeysResponse } from '../models';
+// @ts-ignore
 import type { AdminAgentsReportUsageRequest } from '../models';
+// @ts-ignore
+import type { AgentApprovalRedeemRequest } from '../models';
+// @ts-ignore
+import type { AgentApprovalRedeemResponse } from '../models';
 // @ts-ignore
 import type { AgentsMeToolCallsRequest } from '../models';
 // @ts-ignore
@@ -74,7 +80,90 @@ import type { VerifyAgentCardResponse } from '../models';
 export const AgentsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host\'s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+         * Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; `lumo_key_status` gives its state. Public and cacheable (Cache-Control: public, max-age=3600). Do not use this document to verify tokens.
+         * @summary Public keys of the signed action records
+         * @param {string} orgId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        actionRecordKeys: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('actionRecordKeys', 'orgId', orgId)
+            const localVarPath = `/orgs/{orgId}/api/v1/.well-known/action-record-keys.json`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * The agent\'s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with `redeemed: true`. An approval says yes once (or `max_uses` times), within ten minutes of the decision.
+         * @summary Spend one use of an approved action, for one exact call.
+         * @param {string} orgId 
+         * @param {string} token 
+         * @param {AgentApprovalRedeemRequest} [agentApprovalRedeemRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        agentApprovalRedeem: async (orgId: string, token: string, agentApprovalRedeemRequest?: AgentApprovalRedeemRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('agentApprovalRedeem', 'orgId', orgId)
+            // verify required parameter 'token' is not null or undefined
+            assertParamExists('agentApprovalRedeem', 'token', token)
+            const localVarPath = `/orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"token"}}`, encodeURIComponent(String(token)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(agentApprovalRedeemRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host\'s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
          * @summary Report the tool calls that the agent\'s host gated
          * @param {string} orgId 
          * @param {AgentsMeToolCallsRequest} agentsMeToolCallsRequest 
@@ -666,7 +755,35 @@ export const AgentsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = AgentsApiAxiosParamCreator(configuration)
     return {
         /**
-         * Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host\'s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+         * Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; `lumo_key_status` gives its state. Public and cacheable (Cache-Control: public, max-age=3600). Do not use this document to verify tokens.
+         * @summary Public keys of the signed action records
+         * @param {string} orgId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async actionRecordKeys(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ActionRecordKeysResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.actionRecordKeys(orgId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentsApi.actionRecordKeys']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * The agent\'s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with `redeemed: true`. An approval says yes once (or `max_uses` times), within ten minutes of the decision.
+         * @summary Spend one use of an approved action, for one exact call.
+         * @param {string} orgId 
+         * @param {string} token 
+         * @param {AgentApprovalRedeemRequest} [agentApprovalRedeemRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async agentApprovalRedeem(orgId: string, token: string, agentApprovalRedeemRequest?: AgentApprovalRedeemRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AgentApprovalRedeemResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.agentApprovalRedeem(orgId, token, agentApprovalRedeemRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AgentsApi.agentApprovalRedeem']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host\'s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
          * @summary Report the tool calls that the agent\'s host gated
          * @param {string} orgId 
          * @param {AgentsMeToolCallsRequest} agentsMeToolCallsRequest 
@@ -856,7 +973,27 @@ export const AgentsApiFactory = function (configuration?: Configuration, basePat
     const localVarFp = AgentsApiFp(configuration)
     return {
         /**
-         * Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host\'s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+         * Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; `lumo_key_status` gives its state. Public and cacheable (Cache-Control: public, max-age=3600). Do not use this document to verify tokens.
+         * @summary Public keys of the signed action records
+         * @param {AgentsApiActionRecordKeysRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        actionRecordKeys(requestParameters: AgentsApiActionRecordKeysRequest, options?: RawAxiosRequestConfig): AxiosPromise<ActionRecordKeysResponse> {
+            return localVarFp.actionRecordKeys(requestParameters.orgId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * The agent\'s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with `redeemed: true`. An approval says yes once (or `max_uses` times), within ten minutes of the decision.
+         * @summary Spend one use of an approved action, for one exact call.
+         * @param {AgentsApiAgentApprovalRedeemRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        agentApprovalRedeem(requestParameters: AgentsApiAgentApprovalRedeemRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentApprovalRedeemResponse> {
+            return localVarFp.agentApprovalRedeem(requestParameters.orgId, requestParameters.token, requestParameters.agentApprovalRedeemRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host\'s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
          * @summary Report the tool calls that the agent\'s host gated
          * @param {AgentsApiAgentsMeToolCallsRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -993,7 +1130,27 @@ export const AgentsApiFactory = function (configuration?: Configuration, basePat
  */
 export interface AgentsApiInterface {
     /**
-     * Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host\'s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+     * Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; `lumo_key_status` gives its state. Public and cacheable (Cache-Control: public, max-age=3600). Do not use this document to verify tokens.
+     * @summary Public keys of the signed action records
+     * @param {AgentsApiActionRecordKeysRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentsApiInterface
+     */
+    actionRecordKeys(requestParameters: AgentsApiActionRecordKeysRequest, options?: RawAxiosRequestConfig): AxiosPromise<ActionRecordKeysResponse>;
+
+    /**
+     * The agent\'s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with `redeemed: true`. An approval says yes once (or `max_uses` times), within ten minutes of the decision.
+     * @summary Spend one use of an approved action, for one exact call.
+     * @param {AgentsApiAgentApprovalRedeemRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentsApiInterface
+     */
+    agentApprovalRedeem(requestParameters: AgentsApiAgentApprovalRedeemRequest, options?: RawAxiosRequestConfig): AxiosPromise<AgentApprovalRedeemResponse>;
+
+    /**
+     * Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host\'s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
      * @summary Report the tool calls that the agent\'s host gated
      * @param {AgentsApiAgentsMeToolCallsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1120,6 +1277,48 @@ export interface AgentsApiInterface {
      */
     verifyAgentCard(requestParameters: AgentsApiVerifyAgentCardRequest, options?: RawAxiosRequestConfig): AxiosPromise<VerifyAgentCardResponse>;
 
+}
+
+/**
+ * Request parameters for actionRecordKeys operation in AgentsApi.
+ * @export
+ * @interface AgentsApiActionRecordKeysRequest
+ */
+export interface AgentsApiActionRecordKeysRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentsApiActionRecordKeys
+     */
+    readonly orgId: string
+}
+
+/**
+ * Request parameters for agentApprovalRedeem operation in AgentsApi.
+ * @export
+ * @interface AgentsApiAgentApprovalRedeemRequest
+ */
+export interface AgentsApiAgentApprovalRedeemRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentsApiAgentApprovalRedeem
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AgentsApiAgentApprovalRedeem
+     */
+    readonly token: string
+
+    /**
+     * 
+     * @type {AgentApprovalRedeemRequest}
+     * @memberof AgentsApiAgentApprovalRedeem
+     */
+    readonly agentApprovalRedeemRequest?: AgentApprovalRedeemRequest
 }
 
 /**
@@ -1403,7 +1602,31 @@ export interface AgentsApiVerifyAgentCardRequest {
  */
 export class AgentsApi extends BaseAPI implements AgentsApiInterface {
     /**
-     * Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host\'s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+     * Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; `lumo_key_status` gives its state. Public and cacheable (Cache-Control: public, max-age=3600). Do not use this document to verify tokens.
+     * @summary Public keys of the signed action records
+     * @param {AgentsApiActionRecordKeysRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentsApi
+     */
+    public actionRecordKeys(requestParameters: AgentsApiActionRecordKeysRequest, options?: RawAxiosRequestConfig) {
+        return AgentsApiFp(this.configuration).actionRecordKeys(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * The agent\'s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with `redeemed: true`. An approval says yes once (or `max_uses` times), within ten minutes of the decision.
+     * @summary Spend one use of an approved action, for one exact call.
+     * @param {AgentsApiAgentApprovalRedeemRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AgentsApi
+     */
+    public agentApprovalRedeem(requestParameters: AgentsApiAgentApprovalRedeemRequest, options?: RawAxiosRequestConfig) {
+        return AgentsApiFp(this.configuration).agentApprovalRedeem(requestParameters.orgId, requestParameters.token, requestParameters.agentApprovalRedeemRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host\'s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
      * @summary Report the tool calls that the agent\'s host gated
      * @param {AgentsApiAgentsMeToolCallsRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

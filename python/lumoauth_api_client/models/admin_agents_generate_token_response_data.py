@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,12 +28,15 @@ class AdminAgentsGenerateTokenResponseData(BaseModel):
     AdminAgentsGenerateTokenResponseData
     """ # noqa: E501
     access_token: Optional[StrictStr] = Field(default=None, alias="accessToken")
-    token_type: Optional[StrictStr] = Field(default=None, alias="tokenType")
+    token_type: Optional[StrictStr] = Field(default=None, description="`DPoP` when the token is bound to a key (`dpopJkt` was sent): send it as `Authorization: DPoP <token>` with a proof.", alias="tokenType")
     expires_in: Optional[StrictInt] = Field(default=None, alias="expiresIn")
+    dpop_jkt: Optional[StrictStr] = Field(default=None, description="The key thumbprint the token is bound to (`cnf.jkt`), or null for a bearer token.", alias="dpopJkt")
     jti: Optional[StrictStr] = Field(default=None, description="The token id. Written to the agent.token_issued audit event; the kill switch and a capability reduction deny-list it.")
     scopes: Optional[List[StrictStr]] = None
     resource: Optional[StrictStr] = Field(default=None, description="The MCP server the token is bound to, when `resource` was sent.")
-    __properties: ClassVar[List[str]] = ["accessToken", "tokenType", "expiresIn", "jti", "scopes", "resource"]
+    __properties: ClassVar[List[str]] = ["accessToken", "tokenType", "expiresIn", "dpopJkt", "jti", "scopes", "resource"]
+
+    # `token_type` is one of: 'Bearer', 'DPoP'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -74,6 +77,11 @@ class AdminAgentsGenerateTokenResponseData(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if dpop_jkt (nullable) is None
+        # and model_fields_set contains the field
+        if self.dpop_jkt is None and "dpop_jkt" in self.model_fields_set:
+            _dict['dpopJkt'] = None
+
         # set to None if resource (nullable) is None
         # and model_fields_set contains the field
         if self.resource is None and "resource" in self.model_fields_set:
@@ -94,6 +102,7 @@ class AdminAgentsGenerateTokenResponseData(BaseModel):
             "accessToken": obj.get("accessToken"),
             "tokenType": obj.get("tokenType"),
             "expiresIn": obj.get("expiresIn"),
+            "dpopJkt": obj.get("dpopJkt"),
             "jti": obj.get("jti"),
             "scopes": obj.get("scopes"),
             "resource": obj.get("resource")

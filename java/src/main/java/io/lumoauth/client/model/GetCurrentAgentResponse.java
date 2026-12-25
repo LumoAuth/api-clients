@@ -20,11 +20,13 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.lumoauth.client.model.GetCurrentAgentResponseIdentity;
+import io.lumoauth.client.model.GetCurrentAgentResponseOwner;
 import io.lumoauth.client.model.GetCurrentAgentResponseWorkspace;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -52,7 +54,7 @@ import io.lumoauth.client.JSON;
 /**
  * GetCurrentAgentResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class GetCurrentAgentResponse {
   public static final String SERIALIZED_NAME_IDENTITY = "identity";
   @SerializedName(SERIALIZED_NAME_IDENTITY)
@@ -63,6 +65,11 @@ public class GetCurrentAgentResponse {
   @SerializedName(SERIALIZED_NAME_CAPABILITIES)
   @javax.annotation.Nullable
   private List<String> capabilities = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_OWNER = "owner";
+  @SerializedName(SERIALIZED_NAME_OWNER)
+  @javax.annotation.Nullable
+  private GetCurrentAgentResponseOwner owner;
 
   public static final String SERIALIZED_NAME_WORKSPACE = "workspace";
   @SerializedName(SERIALIZED_NAME_WORKSPACE)
@@ -118,6 +125,25 @@ public class GetCurrentAgentResponse {
   }
 
 
+  public GetCurrentAgentResponse owner(@javax.annotation.Nullable GetCurrentAgentResponseOwner owner) {
+    this.owner = owner;
+    return this;
+  }
+
+  /**
+   * Get owner
+   * @return owner
+   */
+  @javax.annotation.Nullable
+  public GetCurrentAgentResponseOwner getOwner() {
+    return owner;
+  }
+
+  public void setOwner(@javax.annotation.Nullable GetCurrentAgentResponseOwner owner) {
+    this.owner = owner;
+  }
+
+
   public GetCurrentAgentResponse workspace(@javax.annotation.Nullable GetCurrentAgentResponseWorkspace workspace) {
     this.workspace = workspace;
     return this;
@@ -149,12 +175,24 @@ public class GetCurrentAgentResponse {
     GetCurrentAgentResponse getCurrentAgentResponse = (GetCurrentAgentResponse) o;
     return Objects.equals(this.identity, getCurrentAgentResponse.identity) &&
         Objects.equals(this.capabilities, getCurrentAgentResponse.capabilities) &&
+        Objects.equals(this.owner, getCurrentAgentResponse.owner) &&
         Objects.equals(this.workspace, getCurrentAgentResponse.workspace);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(identity, capabilities, workspace);
+    return Objects.hash(identity, capabilities, owner, workspace);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -163,6 +201,7 @@ public class GetCurrentAgentResponse {
     sb.append("class GetCurrentAgentResponse {\n");
     sb.append("    identity: ").append(toIndentedString(identity)).append("\n");
     sb.append("    capabilities: ").append(toIndentedString(capabilities)).append("\n");
+    sb.append("    owner: ").append(toIndentedString(owner)).append("\n");
     sb.append("    workspace: ").append(toIndentedString(workspace)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -185,7 +224,7 @@ public class GetCurrentAgentResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("identity", "capabilities", "workspace"));
+    openapiFields = new HashSet<String>(Arrays.asList("identity", "capabilities", "owner", "workspace"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -214,6 +253,10 @@ public class GetCurrentAgentResponse {
       // ensure the optional json data is an array if present
       if (jsonObj.get("capabilities") != null && !jsonObj.get("capabilities").isJsonNull() && !jsonObj.get("capabilities").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `capabilities` to be an array in the JSON string but got `%s`", jsonObj.get("capabilities").toString()));
+      }
+      // validate the optional field `owner`
+      if (jsonObj.get("owner") != null && !jsonObj.get("owner").isJsonNull()) {
+        GetCurrentAgentResponseOwner.validateJsonElement(jsonObj.get("owner"));
       }
       // validate the optional field `workspace`
       if (jsonObj.get("workspace") != null && !jsonObj.get("workspace").isJsonNull()) {

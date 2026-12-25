@@ -62,6 +62,10 @@ class AdminTetherRulesReplaceRequestListItem implements ModelInterface, ArrayAcc
         'name' => 'string',
         'effect' => 'string',
         'enabled' => 'bool',
+        'severity' => 'string',
+        'mode' => 'string',
+        'monitorUntil' => '\DateTime',
+        'approver' => 'array<string,mixed>',
         'match' => 'array<string,string[]>',
         'message' => 'string'
     ];
@@ -78,6 +82,10 @@ class AdminTetherRulesReplaceRequestListItem implements ModelInterface, ArrayAcc
         'name' => null,
         'effect' => null,
         'enabled' => null,
+        'severity' => null,
+        'mode' => null,
+        'monitorUntil' => 'date',
+        'approver' => null,
         'match' => null,
         'message' => null
     ];
@@ -92,6 +100,10 @@ class AdminTetherRulesReplaceRequestListItem implements ModelInterface, ArrayAcc
         'name' => false,
         'effect' => false,
         'enabled' => false,
+        'severity' => false,
+        'mode' => false,
+        'monitorUntil' => true,
+        'approver' => false,
         'match' => false,
         'message' => true
     ];
@@ -186,6 +198,10 @@ class AdminTetherRulesReplaceRequestListItem implements ModelInterface, ArrayAcc
         'name' => 'name',
         'effect' => 'effect',
         'enabled' => 'enabled',
+        'severity' => 'severity',
+        'mode' => 'mode',
+        'monitorUntil' => 'monitor_until',
+        'approver' => 'approver',
         'match' => 'match',
         'message' => 'message'
     ];
@@ -200,6 +216,10 @@ class AdminTetherRulesReplaceRequestListItem implements ModelInterface, ArrayAcc
         'name' => 'setName',
         'effect' => 'setEffect',
         'enabled' => 'setEnabled',
+        'severity' => 'setSeverity',
+        'mode' => 'setMode',
+        'monitorUntil' => 'setMonitorUntil',
+        'approver' => 'setApprover',
         'match' => 'setMatch',
         'message' => 'setMessage'
     ];
@@ -214,6 +234,10 @@ class AdminTetherRulesReplaceRequestListItem implements ModelInterface, ArrayAcc
         'name' => 'getName',
         'effect' => 'getEffect',
         'enabled' => 'getEnabled',
+        'severity' => 'getSeverity',
+        'mode' => 'getMode',
+        'monitorUntil' => 'getMonitorUntil',
+        'approver' => 'getApprover',
         'match' => 'getMatch',
         'message' => 'getMessage'
     ];
@@ -261,6 +285,12 @@ class AdminTetherRulesReplaceRequestListItem implements ModelInterface, ArrayAcc
 
     public const EFFECT_ALLOW = 'allow';
     public const EFFECT_DENY = 'deny';
+    public const EFFECT_ASK = 'ask';
+    public const SEVERITY_LOW = 'low';
+    public const SEVERITY_MEDIUM = 'medium';
+    public const SEVERITY_HIGH = 'high';
+    public const MODE_ENFORCE = 'enforce';
+    public const MODE_MONITOR = 'monitor';
 
     /**
      * Gets allowable values of the enum
@@ -272,6 +302,34 @@ class AdminTetherRulesReplaceRequestListItem implements ModelInterface, ArrayAcc
         return [
             self::EFFECT_ALLOW,
             self::EFFECT_DENY,
+            self::EFFECT_ASK,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getSeverityAllowableValues()
+    {
+        return [
+            self::SEVERITY_LOW,
+            self::SEVERITY_MEDIUM,
+            self::SEVERITY_HIGH,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getModeAllowableValues()
+    {
+        return [
+            self::MODE_ENFORCE,
+            self::MODE_MONITOR,
         ];
     }
 
@@ -294,6 +352,10 @@ class AdminTetherRulesReplaceRequestListItem implements ModelInterface, ArrayAcc
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('effect', $data ?? [], null);
         $this->setIfExists('enabled', $data ?? [], true);
+        $this->setIfExists('severity', $data ?? [], 'medium');
+        $this->setIfExists('mode', $data ?? [], 'enforce');
+        $this->setIfExists('monitorUntil', $data ?? [], null);
+        $this->setIfExists('approver', $data ?? [], null);
         $this->setIfExists('match', $data ?? [], null);
         $this->setIfExists('message', $data ?? [], null);
     }
@@ -340,6 +402,24 @@ class AdminTetherRulesReplaceRequestListItem implements ModelInterface, ArrayAcc
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'effect', must be one of '%s'",
                 $this->container['effect'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getSeverityAllowableValues();
+        if (!is_null($this->container['severity']) && !in_array($this->container['severity'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'severity', must be one of '%s'",
+                $this->container['severity'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getModeAllowableValues();
+        if (!is_null($this->container['mode']) && !in_array($this->container['mode'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'mode', must be one of '%s'",
+                $this->container['mode'],
                 implode("', '", $allowedValues)
             );
         }
@@ -433,7 +513,7 @@ class AdminTetherRulesReplaceRequestListItem implements ModelInterface, ArrayAcc
     /**
      * Sets effect
      *
-     * @param string $effect effect
+     * @param string $effect ask: the action waits until a person answers; without an answer in time it is blocked.
      *
      * @return self
      */
@@ -471,6 +551,123 @@ class AdminTetherRulesReplaceRequestListItem implements ModelInterface, ArrayAcc
             throw new \InvalidArgumentException('non-nullable enabled cannot be null');
         }
         $this->container['enabled'] = $enabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets severity
+     *
+     * @return string|null
+     */
+    public function getSeverity()
+    {
+        return $this->container['severity'];
+    }
+
+    /**
+     * Sets severity
+     *
+     * @param string|null $severity How serious a match is, for alerts.
+     *
+     * @return self
+     */
+    public function setSeverity($severity)
+    {
+        if (is_null($severity)) {
+            throw new \InvalidArgumentException('non-nullable severity cannot be null');
+        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
+        $this->container['severity'] = $severity;
+
+        return $this;
+    }
+
+    /**
+     * Gets mode
+     *
+     * @return string|null
+     */
+    public function getMode()
+    {
+        return $this->container['mode'];
+    }
+
+    /**
+     * Sets mode
+     *
+     * @param string|null $mode Deny and Ask rules only. monitor: this rule records what it would have done.
+     *
+     * @return self
+     */
+    public function setMode($mode)
+    {
+        if (is_null($mode)) {
+            throw new \InvalidArgumentException('non-nullable mode cannot be null');
+        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
+        $this->container['mode'] = $mode;
+
+        return $this;
+    }
+
+    /**
+     * Gets monitorUntil
+     *
+     * @return \DateTime|null
+     */
+    public function getMonitorUntil()
+    {
+        return $this->container['monitorUntil'];
+    }
+
+    /**
+     * Sets monitorUntil
+     *
+     * @param \DateTime|null $monitorUntil Deny and Ask rules with mode monitor: the day (UTC) from which the rule enforces by itself.
+     *
+     * @return self
+     */
+    public function setMonitorUntil($monitorUntil)
+    {
+        if (is_null($monitorUntil)) {
+            array_push($this->openAPINullablesSetToNull, 'monitorUntil');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('monitorUntil', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['monitorUntil'] = $monitorUntil;
+
+        return $this;
+    }
+
+    /**
+     * Gets approver
+     *
+     * @return array<string,mixed>|null
+     */
+    public function getApprover()
+    {
+        return $this->container['approver'];
+    }
+
+    /**
+     * Sets approver
+     *
+     * @param array<string,mixed>|null $approver Ask rules only: who answers. `{\"type\":\"admins\"}` (default), `{\"type\":\"user\",\"user_id\":\"<id of a user of this organization>\"}` or `{\"type\":\"self\"}` (the developer confirms in the coding tool).
+     *
+     * @return self
+     */
+    public function setApprover($approver)
+    {
+        if (is_null($approver)) {
+            throw new \InvalidArgumentException('non-nullable approver cannot be null');
+        }
+        $this->container['approver'] = $approver;
 
         return $this;
     }

@@ -24,6 +24,84 @@ import (
 type AdminAgentsAPI interface {
 
 	/*
+	AdminAgentLimitsCreate Create a limit rule
+
+	Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@return ApiAdminAgentLimitsCreateRequest
+	*/
+	AdminAgentLimitsCreate(ctx context.Context, orgId string) ApiAdminAgentLimitsCreateRequest
+
+	// AdminAgentLimitsCreateExecute executes the request
+	//  @return AdminAgentLimitsCreateResponse
+	AdminAgentLimitsCreateExecute(r ApiAdminAgentLimitsCreateRequest) (*AdminAgentLimitsCreateResponse, *http.Response, error)
+
+	/*
+	AdminAgentLimitsDelete Delete a limit rule
+
+	Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param limitId
+	@return ApiAdminAgentLimitsDeleteRequest
+	*/
+	AdminAgentLimitsDelete(ctx context.Context, orgId string, limitId string) ApiAdminAgentLimitsDeleteRequest
+
+	// AdminAgentLimitsDeleteExecute executes the request
+	//  @return MessageResponse
+	AdminAgentLimitsDeleteExecute(r ApiAdminAgentLimitsDeleteRequest) (*MessageResponse, *http.Response, error)
+
+	/*
+	AdminAgentLimitsGet Get a limit rule
+
+	One rule, with what it has counted in the window that is running now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param limitId
+	@return ApiAdminAgentLimitsGetRequest
+	*/
+	AdminAgentLimitsGet(ctx context.Context, orgId string, limitId string) ApiAdminAgentLimitsGetRequest
+
+	// AdminAgentLimitsGetExecute executes the request
+	//  @return AdminAgentLimitsCreateResponse
+	AdminAgentLimitsGetExecute(r ApiAdminAgentLimitsGetRequest) (*AdminAgentLimitsCreateResponse, *http.Response, error)
+
+	/*
+	AdminAgentLimitsList List limit rules
+
+	Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@return ApiAdminAgentLimitsListRequest
+	*/
+	AdminAgentLimitsList(ctx context.Context, orgId string) ApiAdminAgentLimitsListRequest
+
+	// AdminAgentLimitsListExecute executes the request
+	//  @return AdminAgentLimitsListResponse
+	AdminAgentLimitsListExecute(r ApiAdminAgentLimitsListRequest) (*AdminAgentLimitsListResponse, *http.Response, error)
+
+	/*
+	AdminAgentLimitsUpdate Change a limit rule
+
+	Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send "max_amount": null or "max_count": null to remove one ceiling; a rule keeps at least one.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param limitId
+	@return ApiAdminAgentLimitsUpdateRequest
+	*/
+	AdminAgentLimitsUpdate(ctx context.Context, orgId string, limitId string) ApiAdminAgentLimitsUpdateRequest
+
+	// AdminAgentLimitsUpdateExecute executes the request
+	//  @return AdminAgentLimitsCreateResponse
+	AdminAgentLimitsUpdateExecute(r ApiAdminAgentLimitsUpdateRequest) (*AdminAgentLimitsCreateResponse, *http.Response, error)
+
+	/*
 	AdminAgentsActivate Activate an agent
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -264,6 +342,635 @@ type AdminAgentsAPI interface {
 
 // AdminAgentsAPIService AdminAgentsAPI service
 type AdminAgentsAPIService service
+
+type ApiAdminAgentLimitsCreateRequest struct {
+	ctx context.Context
+	ApiService AdminAgentsAPI
+	orgId string
+	adminAgentLimitsCreateRequest *AdminAgentLimitsCreateRequest
+}
+
+func (r ApiAdminAgentLimitsCreateRequest) AdminAgentLimitsCreateRequest(adminAgentLimitsCreateRequest AdminAgentLimitsCreateRequest) ApiAdminAgentLimitsCreateRequest {
+	r.adminAgentLimitsCreateRequest = &adminAgentLimitsCreateRequest
+	return r
+}
+
+func (r ApiAdminAgentLimitsCreateRequest) Execute() (*AdminAgentLimitsCreateResponse, *http.Response, error) {
+	return r.ApiService.AdminAgentLimitsCreateExecute(r)
+}
+
+/*
+AdminAgentLimitsCreate Create a limit rule
+
+Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @return ApiAdminAgentLimitsCreateRequest
+*/
+func (a *AdminAgentsAPIService) AdminAgentLimitsCreate(ctx context.Context, orgId string) ApiAdminAgentLimitsCreateRequest {
+	return ApiAdminAgentLimitsCreateRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminAgentLimitsCreateResponse
+func (a *AdminAgentsAPIService) AdminAgentLimitsCreateExecute(r ApiAdminAgentLimitsCreateRequest) (*AdminAgentLimitsCreateResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminAgentLimitsCreateResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminAgentsAPIService.AdminAgentLimitsCreate")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/agent-limits"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.adminAgentLimitsCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("adminAgentLimitsCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.adminAgentLimitsCreateRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminAgentLimitsDeleteRequest struct {
+	ctx context.Context
+	ApiService AdminAgentsAPI
+	orgId string
+	limitId string
+}
+
+func (r ApiAdminAgentLimitsDeleteRequest) Execute() (*MessageResponse, *http.Response, error) {
+	return r.ApiService.AdminAgentLimitsDeleteExecute(r)
+}
+
+/*
+AdminAgentLimitsDelete Delete a limit rule
+
+Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param limitId
+ @return ApiAdminAgentLimitsDeleteRequest
+*/
+func (a *AdminAgentsAPIService) AdminAgentLimitsDelete(ctx context.Context, orgId string, limitId string) ApiAdminAgentLimitsDeleteRequest {
+	return ApiAdminAgentLimitsDeleteRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		limitId: limitId,
+	}
+}
+
+// Execute executes the request
+//  @return MessageResponse
+func (a *AdminAgentsAPIService) AdminAgentLimitsDeleteExecute(r ApiAdminAgentLimitsDeleteRequest) (*MessageResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *MessageResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminAgentsAPIService.AdminAgentLimitsDelete")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"limitId"+"}", url.PathEscape(parameterValueToString(r.limitId, "limitId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminAgentLimitsGetRequest struct {
+	ctx context.Context
+	ApiService AdminAgentsAPI
+	orgId string
+	limitId string
+}
+
+func (r ApiAdminAgentLimitsGetRequest) Execute() (*AdminAgentLimitsCreateResponse, *http.Response, error) {
+	return r.ApiService.AdminAgentLimitsGetExecute(r)
+}
+
+/*
+AdminAgentLimitsGet Get a limit rule
+
+One rule, with what it has counted in the window that is running now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param limitId
+ @return ApiAdminAgentLimitsGetRequest
+*/
+func (a *AdminAgentsAPIService) AdminAgentLimitsGet(ctx context.Context, orgId string, limitId string) ApiAdminAgentLimitsGetRequest {
+	return ApiAdminAgentLimitsGetRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		limitId: limitId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminAgentLimitsCreateResponse
+func (a *AdminAgentsAPIService) AdminAgentLimitsGetExecute(r ApiAdminAgentLimitsGetRequest) (*AdminAgentLimitsCreateResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminAgentLimitsCreateResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminAgentsAPIService.AdminAgentLimitsGet")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"limitId"+"}", url.PathEscape(parameterValueToString(r.limitId, "limitId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminAgentLimitsListRequest struct {
+	ctx context.Context
+	ApiService AdminAgentsAPI
+	orgId string
+	agentId *string
+}
+
+// Only the rules written for this agent.
+func (r ApiAdminAgentLimitsListRequest) AgentId(agentId string) ApiAdminAgentLimitsListRequest {
+	r.agentId = &agentId
+	return r
+}
+
+func (r ApiAdminAgentLimitsListRequest) Execute() (*AdminAgentLimitsListResponse, *http.Response, error) {
+	return r.ApiService.AdminAgentLimitsListExecute(r)
+}
+
+/*
+AdminAgentLimitsList List limit rules
+
+Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @return ApiAdminAgentLimitsListRequest
+*/
+func (a *AdminAgentsAPIService) AdminAgentLimitsList(ctx context.Context, orgId string) ApiAdminAgentLimitsListRequest {
+	return ApiAdminAgentLimitsListRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminAgentLimitsListResponse
+func (a *AdminAgentsAPIService) AdminAgentLimitsListExecute(r ApiAdminAgentLimitsListRequest) (*AdminAgentLimitsListResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminAgentLimitsListResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminAgentsAPIService.AdminAgentLimitsList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/agent-limits"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.agentId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "agent_id", r.agentId, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminAgentLimitsUpdateRequest struct {
+	ctx context.Context
+	ApiService AdminAgentsAPI
+	orgId string
+	limitId string
+	adminAgentLimitsUpdateRequest *AdminAgentLimitsUpdateRequest
+}
+
+func (r ApiAdminAgentLimitsUpdateRequest) AdminAgentLimitsUpdateRequest(adminAgentLimitsUpdateRequest AdminAgentLimitsUpdateRequest) ApiAdminAgentLimitsUpdateRequest {
+	r.adminAgentLimitsUpdateRequest = &adminAgentLimitsUpdateRequest
+	return r
+}
+
+func (r ApiAdminAgentLimitsUpdateRequest) Execute() (*AdminAgentLimitsCreateResponse, *http.Response, error) {
+	return r.ApiService.AdminAgentLimitsUpdateExecute(r)
+}
+
+/*
+AdminAgentLimitsUpdate Change a limit rule
+
+Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send "max_amount": null or "max_count": null to remove one ceiling; a rule keeps at least one.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param limitId
+ @return ApiAdminAgentLimitsUpdateRequest
+*/
+func (a *AdminAgentsAPIService) AdminAgentLimitsUpdate(ctx context.Context, orgId string, limitId string) ApiAdminAgentLimitsUpdateRequest {
+	return ApiAdminAgentLimitsUpdateRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		limitId: limitId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminAgentLimitsCreateResponse
+func (a *AdminAgentsAPIService) AdminAgentLimitsUpdateExecute(r ApiAdminAgentLimitsUpdateRequest) (*AdminAgentLimitsCreateResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminAgentLimitsCreateResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminAgentsAPIService.AdminAgentLimitsUpdate")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"limitId"+"}", url.PathEscape(parameterValueToString(r.limitId, "limitId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.adminAgentLimitsUpdateRequest == nil {
+		return localVarReturnValue, nil, reportError("adminAgentLimitsUpdateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.adminAgentLimitsUpdateRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type ApiAdminAgentsActivateRequest struct {
 	ctx context.Context

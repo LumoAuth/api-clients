@@ -40,6 +40,12 @@ import type { GetRequestStatusResponse } from '../models';
 // @ts-ignore
 import type { GetRequestTokenResponse } from '../models';
 // @ts-ignore
+import type { JitPendingRequestResponse } from '../models';
+// @ts-ignore
+import type { JitRedeemRequest } from '../models';
+// @ts-ignore
+import type { JitRedeemResponse } from '../models';
+// @ts-ignore
 import type { ListPendingRequestsResponse } from '../models';
 // @ts-ignore
 import type { RequestPermissionRequest } from '../models';
@@ -354,6 +360,90 @@ export const JitApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
+         * Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (`jit.approve`), and for the user whose own consent the request waits for. `can_decide` says whether the caller\'s approve or deny would be accepted, and `reason` why not.
+         * @summary One pending request of the review inbox
+         * @param {string} orgId 
+         * @param {string} requestId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        jitPendingRequest: async (orgId: string, requestId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('jitPendingRequest', 'orgId', orgId)
+            // verify required parameter 'requestId' is not null or undefined
+            assertParamExists('jitPendingRequest', 'requestId', requestId)
+            const localVarPath = `/orgs/{orgId}/api/v1/jit/pending/{requestId}`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"requestId"}}`, encodeURIComponent(String(requestId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with `redeemed: true`.
+         * @summary Spend one use of a just-in-time grant, for one exact call.
+         * @param {string} orgId 
+         * @param {JitRedeemRequest} [jitRedeemRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        jitRedeem: async (orgId: string, jitRedeemRequest?: JitRedeemRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('jitRedeem', 'orgId', orgId)
+            const localVarPath = `/orgs/{orgId}/api/v1/jit/redeem`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(jitRedeemRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * 
          * @summary Get pending HITL requests for the tenant.
          * @param {string} orgId 
@@ -546,6 +636,34 @@ export const JitApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (`jit.approve`), and for the user whose own consent the request waits for. `can_decide` says whether the caller\'s approve or deny would be accepted, and `reason` why not.
+         * @summary One pending request of the review inbox
+         * @param {string} orgId 
+         * @param {string} requestId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async jitPendingRequest(orgId: string, requestId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<JitPendingRequestResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.jitPendingRequest(orgId, requestId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['JitApi.jitPendingRequest']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with `redeemed: true`.
+         * @summary Spend one use of a just-in-time grant, for one exact call.
+         * @param {string} orgId 
+         * @param {JitRedeemRequest} [jitRedeemRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async jitRedeem(orgId: string, jitRedeemRequest?: JitRedeemRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<JitRedeemResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.jitRedeem(orgId, jitRedeemRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['JitApi.jitRedeem']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * 
          * @summary Get pending HITL requests for the tenant.
          * @param {string} orgId 
@@ -653,6 +771,26 @@ export const JitApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getRequestToken(requestParameters.orgId, requestParameters.requestId, options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (`jit.approve`), and for the user whose own consent the request waits for. `can_decide` says whether the caller\'s approve or deny would be accepted, and `reason` why not.
+         * @summary One pending request of the review inbox
+         * @param {JitApiJitPendingRequestRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        jitPendingRequest(requestParameters: JitApiJitPendingRequestRequest, options?: RawAxiosRequestConfig): AxiosPromise<JitPendingRequestResponse> {
+            return localVarFp.jitPendingRequest(requestParameters.orgId, requestParameters.requestId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with `redeemed: true`.
+         * @summary Spend one use of a just-in-time grant, for one exact call.
+         * @param {JitApiJitRedeemRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        jitRedeem(requestParameters: JitApiJitRedeemRequest, options?: RawAxiosRequestConfig): AxiosPromise<JitRedeemResponse> {
+            return localVarFp.jitRedeem(requestParameters.orgId, requestParameters.jitRedeemRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
          * 
          * @summary Get pending HITL requests for the tenant.
          * @param {JitApiListPendingRequestsRequest} requestParameters Request parameters.
@@ -750,6 +888,26 @@ export interface JitApiInterface {
      * @memberof JitApiInterface
      */
     getRequestToken(requestParameters: JitApiGetRequestTokenRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetRequestTokenResponse>;
+
+    /**
+     * Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (`jit.approve`), and for the user whose own consent the request waits for. `can_decide` says whether the caller\'s approve or deny would be accepted, and `reason` why not.
+     * @summary One pending request of the review inbox
+     * @param {JitApiJitPendingRequestRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof JitApiInterface
+     */
+    jitPendingRequest(requestParameters: JitApiJitPendingRequestRequest, options?: RawAxiosRequestConfig): AxiosPromise<JitPendingRequestResponse>;
+
+    /**
+     * The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with `redeemed: true`.
+     * @summary Spend one use of a just-in-time grant, for one exact call.
+     * @param {JitApiJitRedeemRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof JitApiInterface
+     */
+    jitRedeem(requestParameters: JitApiJitRedeemRequest, options?: RawAxiosRequestConfig): AxiosPromise<JitRedeemResponse>;
 
     /**
      * 
@@ -935,6 +1093,48 @@ export interface JitApiGetRequestTokenRequest {
 }
 
 /**
+ * Request parameters for jitPendingRequest operation in JitApi.
+ * @export
+ * @interface JitApiJitPendingRequestRequest
+ */
+export interface JitApiJitPendingRequestRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof JitApiJitPendingRequest
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof JitApiJitPendingRequest
+     */
+    readonly requestId: string
+}
+
+/**
+ * Request parameters for jitRedeem operation in JitApi.
+ * @export
+ * @interface JitApiJitRedeemRequest
+ */
+export interface JitApiJitRedeemRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof JitApiJitRedeem
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {JitRedeemRequest}
+     * @memberof JitApiJitRedeem
+     */
+    readonly jitRedeemRequest?: JitRedeemRequest
+}
+
+/**
  * Request parameters for listPendingRequests operation in JitApi.
  * @export
  * @interface JitApiListPendingRequestsRequest
@@ -1058,6 +1258,30 @@ export class JitApi extends BaseAPI implements JitApiInterface {
      */
     public getRequestToken(requestParameters: JitApiGetRequestTokenRequest, options?: RawAxiosRequestConfig) {
         return JitApiFp(this.configuration).getRequestToken(requestParameters.orgId, requestParameters.requestId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (`jit.approve`), and for the user whose own consent the request waits for. `can_decide` says whether the caller\'s approve or deny would be accepted, and `reason` why not.
+     * @summary One pending request of the review inbox
+     * @param {JitApiJitPendingRequestRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof JitApi
+     */
+    public jitPendingRequest(requestParameters: JitApiJitPendingRequestRequest, options?: RawAxiosRequestConfig) {
+        return JitApiFp(this.configuration).jitPendingRequest(requestParameters.orgId, requestParameters.requestId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with `redeemed: true`.
+     * @summary Spend one use of a just-in-time grant, for one exact call.
+     * @param {JitApiJitRedeemRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof JitApi
+     */
+    public jitRedeem(requestParameters: JitApiJitRedeemRequest, options?: RawAxiosRequestConfig) {
+        return JitApiFp(this.configuration).jitRedeem(requestParameters.orgId, requestParameters.jitRedeemRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

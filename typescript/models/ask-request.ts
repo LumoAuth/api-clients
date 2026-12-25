@@ -33,11 +33,41 @@ export interface AskRequest {
      */
     'context'?: object;
     /**
+     * What the call is worth, as a decimal string. Required for an action that has an amount limit. Used by limit rules only.
+     * @type {string}
+     * @memberof AskRequest
+     */
+    'amount'?: string;
+    /**
+     * ISO 4217 code of amount.
+     * @type {string}
+     * @memberof AskRequest
+     */
+    'currency'?: string;
+    /**
+     * The user whom the agent acts for (id or email). Used by limit rules with the scope user.
+     * @type {string}
+     * @memberof AskRequest
+     */
+    'on_behalf_of'?: string;
+    /**
      * Which decisions go to the audit log. denials (default): refusals only. always: allowed decisions too (agent.capability_check_allowed), for a tool-call hook that wants every decision on record.
      * @type {string}
      * @memberof AskRequest
      */
     'audit'?: AskRequestAudit;
+    /**
+     * Agent callers: the task that this question belongs to. Limit rules per task count by it, and it is kept on the action record, so the records of one task can be read together. A value of another form is refused with 400 invalid_request and field task_id.
+     * @type {string}
+     * @memberof AskRequest
+     */
+    'task_id'?: string;
+    /**
+     * Agent callers: SHA-256 of the arguments of the call that the question is about. Only the digest is kept, on the action record.
+     * @type {string}
+     * @memberof AskRequest
+     */
+    'arguments_digest'?: string;
 }
 
 /**

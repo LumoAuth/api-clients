@@ -63,7 +63,8 @@ class CreateApprovalResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'expiresAt' => '\DateTime',
         'taskId' => 'string',
         'impact' => 'string',
-        'delivery' => 'string[]'
+        'delivery' => 'string[]',
+        'approvalUrl' => 'string'
     ];
 
     /**
@@ -79,7 +80,8 @@ class CreateApprovalResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'expiresAt' => 'date-time',
         'taskId' => null,
         'impact' => null,
-        'delivery' => null
+        'delivery' => null,
+        'approvalUrl' => 'uri'
     ];
 
     /**
@@ -93,7 +95,8 @@ class CreateApprovalResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'expiresAt' => false,
         'taskId' => false,
         'impact' => false,
-        'delivery' => false
+        'delivery' => false,
+        'approvalUrl' => false
     ];
 
     /**
@@ -187,7 +190,8 @@ class CreateApprovalResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'expiresAt' => 'expires_at',
         'taskId' => 'task_id',
         'impact' => 'impact',
-        'delivery' => 'delivery'
+        'delivery' => 'delivery',
+        'approvalUrl' => 'approval_url'
     ];
 
     /**
@@ -201,7 +205,8 @@ class CreateApprovalResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'expiresAt' => 'setExpiresAt',
         'taskId' => 'setTaskId',
         'impact' => 'setImpact',
-        'delivery' => 'setDelivery'
+        'delivery' => 'setDelivery',
+        'approvalUrl' => 'setApprovalUrl'
     ];
 
     /**
@@ -215,7 +220,8 @@ class CreateApprovalResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'expiresAt' => 'getExpiresAt',
         'taskId' => 'getTaskId',
         'impact' => 'getImpact',
-        'delivery' => 'getDelivery'
+        'delivery' => 'getDelivery',
+        'approvalUrl' => 'getApprovalUrl'
     ];
 
     /**
@@ -262,6 +268,7 @@ class CreateApprovalResponse implements ModelInterface, ArrayAccess, \JsonSerial
     public const DELIVERY_PUSH = 'push';
     public const DELIVERY_SLACK = 'slack';
     public const DELIVERY_DISCORD = 'discord';
+    public const DELIVERY_INBOX = 'inbox';
 
     /**
      * Gets allowable values of the enum
@@ -274,6 +281,7 @@ class CreateApprovalResponse implements ModelInterface, ArrayAccess, \JsonSerial
             self::DELIVERY_PUSH,
             self::DELIVERY_SLACK,
             self::DELIVERY_DISCORD,
+            self::DELIVERY_INBOX,
         ];
     }
 
@@ -298,6 +306,7 @@ class CreateApprovalResponse implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('taskId', $data ?? [], null);
         $this->setIfExists('impact', $data ?? [], null);
         $this->setIfExists('delivery', $data ?? [], null);
+        $this->setIfExists('approvalUrl', $data ?? [], null);
     }
 
     /**
@@ -490,7 +499,7 @@ class CreateApprovalResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets delivery
      *
-     * @param string[]|null $delivery Where the request went: `push` (the LumoAuth app), `slack`, `discord`.
+     * @param string[]|null $delivery Where the request went: `push` (the LumoAuth app), `slack`, `discord`, `inbox` (the owner's approvals inbox in the portal; only for a request without on_behalf_of).
      *
      * @return self
      */
@@ -501,6 +510,33 @@ class CreateApprovalResponse implements ModelInterface, ArrayAccess, \JsonSerial
         }
         // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['delivery'] = $delivery;
+
+        return $this;
+    }
+
+    /**
+     * Gets approvalUrl
+     *
+     * @return string|null
+     */
+    public function getApprovalUrl()
+    {
+        return $this->container['approvalUrl'];
+    }
+
+    /**
+     * Sets approvalUrl
+     *
+     * @param string|null $approvalUrl Only for a request without on_behalf_of: the page where the owner answers after signing in. The address carries no credential; show it to the person who runs the agent.
+     *
+     * @return self
+     */
+    public function setApprovalUrl($approvalUrl)
+    {
+        if (is_null($approvalUrl)) {
+            throw new \InvalidArgumentException('non-nullable approvalUrl cannot be null');
+        }
+        $this->container['approvalUrl'] = $approvalUrl;
 
         return $this;
     }

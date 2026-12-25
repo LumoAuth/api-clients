@@ -15,22 +15,47 @@ public struct AdminTetherRulesReplaceRequestListItem: Codable, JSONEncodable, Ha
     public enum Effect: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case allow = "allow"
         case deny = "deny"
+        case ask = "ask"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
+    }
+    public enum Severity: String, Codable, CaseIterable, CaseIterableDefaultsLast {
+        case low = "low"
+        case medium = "medium"
+        case high = "high"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
+    }
+    public enum Mode: String, Codable, CaseIterable, CaseIterableDefaultsLast {
+        case enforce = "enforce"
+        case monitor = "monitor"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let nameRule = StringRule(minLength: nil, maxLength: 80, pattern: nil)
     public var id: String?
     public var name: String
+    /** ask: the action waits until a person answers; without an answer in time it is blocked. */
     public var effect: Effect
     public var enabled: Bool? = true
+    /** How serious a match is, for alerts. */
+    public var severity: Severity? = .medium
+    /** Deny and Ask rules only. monitor: this rule records what it would have done. */
+    public var mode: Mode? = .enforce
+    /** Deny and Ask rules with mode monitor: the day (UTC) from which the rule enforces by itself. */
+    public var monitorUntil: Date?
+    /** Ask rules only: who answers. `{\"type\":\"admins\"}` (default), `{\"type\":\"user\",\"user_id\":\"<id of a user of this organization>\"}` or `{\"type\":\"self\"}` (the developer confirms in the coding tool). */
+    public var approver: [String: AnyCodable]?
     /** tools, capabilities, risks, commands, paths, mcp_servers, repos: lists of text. Every list that is sent must match. */
     public var match: [String: [String]]
     public var message: String?
 
-    public init(id: String? = nil, name: String, effect: Effect, enabled: Bool? = true, match: [String: [String]], message: String? = nil) {
+    public init(id: String? = nil, name: String, effect: Effect, enabled: Bool? = true, severity: Severity? = .medium, mode: Mode? = .enforce, monitorUntil: Date? = nil, approver: [String: AnyCodable]? = nil, match: [String: [String]], message: String? = nil) {
         self.id = id
         self.name = name
         self.effect = effect
         self.enabled = enabled
+        self.severity = severity
+        self.mode = mode
+        self.monitorUntil = monitorUntil
+        self.approver = approver
         self.match = match
         self.message = message
     }
@@ -40,6 +65,10 @@ public struct AdminTetherRulesReplaceRequestListItem: Codable, JSONEncodable, Ha
         case name
         case effect
         case enabled
+        case severity
+        case mode
+        case monitorUntil = "monitor_until"
+        case approver
         case match
         case message
     }
@@ -52,6 +81,10 @@ public struct AdminTetherRulesReplaceRequestListItem: Codable, JSONEncodable, Ha
         try container.encode(name, forKey: .name)
         try container.encode(effect, forKey: .effect)
         try container.encodeIfPresent(enabled, forKey: .enabled)
+        try container.encodeIfPresent(severity, forKey: .severity)
+        try container.encodeIfPresent(mode, forKey: .mode)
+        try container.encodeIfPresent(monitorUntil, forKey: .monitorUntil)
+        try container.encodeIfPresent(approver, forKey: .approver)
         try container.encode(match, forKey: .match)
         try container.encodeIfPresent(message, forKey: .message)
     }

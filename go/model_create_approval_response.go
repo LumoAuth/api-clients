@@ -26,8 +26,10 @@ type CreateApprovalResponse struct {
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 	TaskId *string `json:"task_id,omitempty"`
 	Impact *string `json:"impact,omitempty"`
-	// Where the request went: `push` (the LumoAuth app), `slack`, `discord`.
+	// Where the request went: `push` (the LumoAuth app), `slack`, `discord`, `inbox` (the owner's approvals inbox in the portal; only for a request without on_behalf_of).
 	Delivery []string `json:"delivery,omitempty"`
+	// Only for a request without on_behalf_of: the page where the owner answers after signing in. The address carries no credential; show it to the person who runs the agent.
+	ApprovalUrl *string `json:"approval_url,omitempty"`
 }
 
 // NewCreateApprovalResponse instantiates a new CreateApprovalResponse object
@@ -239,6 +241,38 @@ func (o *CreateApprovalResponse) SetDelivery(v []string) {
 	o.Delivery = v
 }
 
+// GetApprovalUrl returns the ApprovalUrl field value if set, zero value otherwise.
+func (o *CreateApprovalResponse) GetApprovalUrl() string {
+	if o == nil || IsNil(o.ApprovalUrl) {
+		var ret string
+		return ret
+	}
+	return *o.ApprovalUrl
+}
+
+// GetApprovalUrlOk returns a tuple with the ApprovalUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateApprovalResponse) GetApprovalUrlOk() (*string, bool) {
+	if o == nil || IsNil(o.ApprovalUrl) {
+		return nil, false
+	}
+	return o.ApprovalUrl, true
+}
+
+// HasApprovalUrl returns a boolean if a field has been set.
+func (o *CreateApprovalResponse) HasApprovalUrl() bool {
+	if o != nil && !IsNil(o.ApprovalUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetApprovalUrl gets a reference to the given string and assigns it to the ApprovalUrl field.
+func (o *CreateApprovalResponse) SetApprovalUrl(v string) {
+	o.ApprovalUrl = &v
+}
+
 func (o CreateApprovalResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -266,6 +300,9 @@ func (o CreateApprovalResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Delivery) {
 		toSerialize["delivery"] = o.Delivery
+	}
+	if !IsNil(o.ApprovalUrl) {
+		toSerialize["approval_url"] = o.ApprovalUrl
 	}
 	return toSerialize, nil
 }

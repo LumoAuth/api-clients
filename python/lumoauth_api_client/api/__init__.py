@@ -3,6 +3,8 @@
 # import apis into api package
 from lumoauth_api_client.api.a_auth_api import AAuthApi
 from lumoauth_api_client.api.admin_abac_api import AdminAbacApi
+from lumoauth_api_client.api.admin_action_records_api import AdminActionRecordsApi
+from lumoauth_api_client.api.admin_agent_stops_api import AdminAgentStopsApi
 from lumoauth_api_client.api.admin_agents_api import AdminAgentsApi
 from lumoauth_api_client.api.admin_audit_logs_api import AdminAuditLogsApi
 from lumoauth_api_client.api.admin_cross_app_access_api import AdminCrossAppAccessApi

@@ -11,6 +11,8 @@ Method | HTTP request | Description
 [**evaluateTask**](JitAPI.md#evaluatetask) | **POST** /orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate | CAEP: Trigger continuous access evaluation for a task.
 [**getRequestStatus**](JitAPI.md#getrequeststatus) | **GET** /orgs/{orgId}/api/v1/jit/request/{requestId}/status | Get the status of a JIT permission request.
 [**getRequestToken**](JitAPI.md#getrequesttoken) | **POST** /orgs/{orgId}/api/v1/jit/request/{requestId}/token | Exchange an approved JIT request for a downscoped token.
+[**jitPendingRequest**](JitAPI.md#jitpendingrequest) | **GET** /orgs/{orgId}/api/v1/jit/pending/{requestId} | One pending request of the review inbox
+[**jitRedeem**](JitAPI.md#jitredeem) | **POST** /orgs/{orgId}/api/v1/jit/redeem | Spend one use of a just-in-time grant, for one exact call.
 [**listPendingRequests**](JitAPI.md#listpendingrequests) | **GET** /orgs/{orgId}/api/v1/jit/pending | Get pending HITL requests for the tenant.
 [**requestPermission**](JitAPI.md#requestpermission) | **POST** /orgs/{orgId}/api/v1/jit/request | Request a JIT permission using RFC 9396 authorization_details.
 
@@ -371,6 +373,110 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **jitPendingRequest**
+```swift
+    open class func jitPendingRequest(orgId: String, requestId: String, completion: @escaping (_ data: JitPendingRequestResponse?, _ error: Error?) -> Void)
+```
+
+One pending request of the review inbox
+
+Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (`jit.approve`), and for the user whose own consent the request waits for. `can_decide` says whether the caller's approve or deny would be accepted, and `reason` why not.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let requestId = "requestId_example" // String | 
+
+// One pending request of the review inbox
+JitAPI.jitPendingRequest(orgId: orgId, requestId: requestId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **requestId** | **String** |  | 
+
+### Return type
+
+[**JitPendingRequestResponse**](JitPendingRequestResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **jitRedeem**
+```swift
+    open class func jitRedeem(orgId: String, jitRedeemRequest: JitRedeemRequest? = nil, completion: @escaping (_ data: JitRedeemResponse?, _ error: Error?) -> Void)
+```
+
+Spend one use of a just-in-time grant, for one exact call.
+
+The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with `redeemed: true`.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let jitRedeemRequest = JitRedeemRequest(grantId: "grantId_example", callSha256: "callSha256_example", amount: "amount_example", currency: "currency_example") // JitRedeemRequest |  (optional)
+
+// Spend one use of a just-in-time grant, for one exact call.
+JitAPI.jitRedeem(orgId: orgId, jitRedeemRequest: jitRedeemRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **jitRedeemRequest** | [**JitRedeemRequest**](JitRedeemRequest.md) |  | [optional] 
+
+### Return type
+
+[**JitRedeemResponse**](JitRedeemResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

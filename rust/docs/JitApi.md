@@ -11,6 +11,8 @@ Method | HTTP request | Description
 [**evaluate_task**](JitApi.md#evaluate_task) | **POST** /orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate | CAEP: Trigger continuous access evaluation for a task.
 [**get_request_status**](JitApi.md#get_request_status) | **GET** /orgs/{orgId}/api/v1/jit/request/{requestId}/status | Get the status of a JIT permission request.
 [**get_request_token**](JitApi.md#get_request_token) | **POST** /orgs/{orgId}/api/v1/jit/request/{requestId}/token | Exchange an approved JIT request for a downscoped token.
+[**jit_pending_request**](JitApi.md#jit_pending_request) | **GET** /orgs/{orgId}/api/v1/jit/pending/{requestId} | One pending request of the review inbox
+[**jit_redeem**](JitApi.md#jit_redeem) | **POST** /orgs/{orgId}/api/v1/jit/redeem | Spend one use of a just-in-time grant, for one exact call.
 [**list_pending_requests**](JitApi.md#list_pending_requests) | **GET** /orgs/{orgId}/api/v1/jit/pending | Get pending HITL requests for the tenant.
 [**request_permission**](JitApi.md#request_permission) | **POST** /orgs/{orgId}/api/v1/jit/request | Request a JIT permission using RFC 9396 authorization_details.
 
@@ -222,6 +224,68 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## jit_pending_request
+
+> models::JitPendingRequestResponse jit_pending_request(org_id, request_id)
+One pending request of the review inbox
+
+Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (`jit.approve`), and for the user whose own consent the request waits for. `can_decide` says whether the caller's approve or deny would be accepted, and `reason` why not.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | **String** |  | [required] |
+**request_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::JitPendingRequestResponse**](JitPendingRequestResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## jit_redeem
+
+> models::JitRedeemResponse jit_redeem(org_id, jit_redeem_request)
+Spend one use of a just-in-time grant, for one exact call.
+
+The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with `redeemed: true`.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | **String** |  | [required] |
+**jit_redeem_request** | Option<[**JitRedeemRequest**](JitRedeemRequest.md)> |  |  |
+
+### Return type
+
+[**models::JitRedeemResponse**](JitRedeemResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -24,8 +24,17 @@ var _ MappedNullable = &AdminTetherRulesReplaceRequestListItem{}
 type AdminTetherRulesReplaceRequestListItem struct {
 	Id *string `json:"id,omitempty"`
 	Name string `json:"name"`
+	// ask: the action waits until a person answers; without an answer in time it is blocked.
 	Effect string `json:"effect"`
 	Enabled *bool `json:"enabled,omitempty"`
+	// How serious a match is, for alerts.
+	Severity *string `json:"severity,omitempty"`
+	// Deny and Ask rules only. monitor: this rule records what it would have done.
+	Mode *string `json:"mode,omitempty"`
+	// Deny and Ask rules with mode monitor: the day (UTC) from which the rule enforces by itself.
+	MonitorUntil NullableString `json:"monitor_until,omitempty"`
+	// Ask rules only: who answers. `{\"type\":\"admins\"}` (default), `{\"type\":\"user\",\"user_id\":\"<id of a user of this organization>\"}` or `{\"type\":\"self\"}` (the developer confirms in the coding tool).
+	Approver map[string]interface{} `json:"approver,omitempty"`
 	// tools, capabilities, risks, commands, paths, mcp_servers, repos: lists of text. Every list that is sent must match.
 	Match map[string][]string `json:"match"`
 	Message NullableString `json:"message,omitempty"`
@@ -43,6 +52,10 @@ func NewAdminTetherRulesReplaceRequestListItem(name string, effect string, match
 	this.Effect = effect
 	var enabled bool = true
 	this.Enabled = &enabled
+	var severity string = "medium"
+	this.Severity = &severity
+	var mode string = "enforce"
+	this.Mode = &mode
 	this.Match = match
 	return &this
 }
@@ -54,6 +67,10 @@ func NewAdminTetherRulesReplaceRequestListItemWithDefaults() *AdminTetherRulesRe
 	this := AdminTetherRulesReplaceRequestListItem{}
 	var enabled bool = true
 	this.Enabled = &enabled
+	var severity string = "medium"
+	this.Severity = &severity
+	var mode string = "enforce"
+	this.Mode = &mode
 	return &this
 }
 
@@ -169,6 +186,144 @@ func (o *AdminTetherRulesReplaceRequestListItem) SetEnabled(v bool) {
 	o.Enabled = &v
 }
 
+// GetSeverity returns the Severity field value if set, zero value otherwise.
+func (o *AdminTetherRulesReplaceRequestListItem) GetSeverity() string {
+	if o == nil || IsNil(o.Severity) {
+		var ret string
+		return ret
+	}
+	return *o.Severity
+}
+
+// GetSeverityOk returns a tuple with the Severity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminTetherRulesReplaceRequestListItem) GetSeverityOk() (*string, bool) {
+	if o == nil || IsNil(o.Severity) {
+		return nil, false
+	}
+	return o.Severity, true
+}
+
+// HasSeverity returns a boolean if a field has been set.
+func (o *AdminTetherRulesReplaceRequestListItem) HasSeverity() bool {
+	if o != nil && !IsNil(o.Severity) {
+		return true
+	}
+
+	return false
+}
+
+// SetSeverity gets a reference to the given string and assigns it to the Severity field.
+func (o *AdminTetherRulesReplaceRequestListItem) SetSeverity(v string) {
+	o.Severity = &v
+}
+
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *AdminTetherRulesReplaceRequestListItem) GetMode() string {
+	if o == nil || IsNil(o.Mode) {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminTetherRulesReplaceRequestListItem) GetModeOk() (*string, bool) {
+	if o == nil || IsNil(o.Mode) {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *AdminTetherRulesReplaceRequestListItem) HasMode() bool {
+	if o != nil && !IsNil(o.Mode) {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *AdminTetherRulesReplaceRequestListItem) SetMode(v string) {
+	o.Mode = &v
+}
+
+// GetMonitorUntil returns the MonitorUntil field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AdminTetherRulesReplaceRequestListItem) GetMonitorUntil() string {
+	if o == nil || IsNil(o.MonitorUntil.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.MonitorUntil.Get()
+}
+
+// GetMonitorUntilOk returns a tuple with the MonitorUntil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AdminTetherRulesReplaceRequestListItem) GetMonitorUntilOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MonitorUntil.Get(), o.MonitorUntil.IsSet()
+}
+
+// HasMonitorUntil returns a boolean if a field has been set.
+func (o *AdminTetherRulesReplaceRequestListItem) HasMonitorUntil() bool {
+	if o != nil && o.MonitorUntil.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMonitorUntil gets a reference to the given NullableString and assigns it to the MonitorUntil field.
+func (o *AdminTetherRulesReplaceRequestListItem) SetMonitorUntil(v string) {
+	o.MonitorUntil.Set(&v)
+}
+// SetMonitorUntilNil sets the value for MonitorUntil to be an explicit nil
+func (o *AdminTetherRulesReplaceRequestListItem) SetMonitorUntilNil() {
+	o.MonitorUntil.Set(nil)
+}
+
+// UnsetMonitorUntil ensures that no value is present for MonitorUntil, not even an explicit nil
+func (o *AdminTetherRulesReplaceRequestListItem) UnsetMonitorUntil() {
+	o.MonitorUntil.Unset()
+}
+
+// GetApprover returns the Approver field value if set, zero value otherwise.
+func (o *AdminTetherRulesReplaceRequestListItem) GetApprover() map[string]interface{} {
+	if o == nil || IsNil(o.Approver) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Approver
+}
+
+// GetApproverOk returns a tuple with the Approver field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminTetherRulesReplaceRequestListItem) GetApproverOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Approver) {
+		return map[string]interface{}{}, false
+	}
+	return o.Approver, true
+}
+
+// HasApprover returns a boolean if a field has been set.
+func (o *AdminTetherRulesReplaceRequestListItem) HasApprover() bool {
+	if o != nil && !IsNil(o.Approver) {
+		return true
+	}
+
+	return false
+}
+
+// SetApprover gets a reference to the given map[string]interface{} and assigns it to the Approver field.
+func (o *AdminTetherRulesReplaceRequestListItem) SetApprover(v map[string]interface{}) {
+	o.Approver = v
+}
+
 // GetMatch returns the Match field value
 func (o *AdminTetherRulesReplaceRequestListItem) GetMatch() map[string][]string {
 	if o == nil {
@@ -252,6 +407,18 @@ func (o AdminTetherRulesReplaceRequestListItem) ToMap() (map[string]interface{},
 	toSerialize["effect"] = o.Effect
 	if !IsNil(o.Enabled) {
 		toSerialize["enabled"] = o.Enabled
+	}
+	if !IsNil(o.Severity) {
+		toSerialize["severity"] = o.Severity
+	}
+	if !IsNil(o.Mode) {
+		toSerialize["mode"] = o.Mode
+	}
+	if o.MonitorUntil.IsSet() {
+		toSerialize["monitor_until"] = o.MonitorUntil.Get()
+	}
+	if !IsNil(o.Approver) {
+		toSerialize["approver"] = o.Approver
 	}
 	toSerialize["match"] = o.Match
 	if o.Message.IsSet() {

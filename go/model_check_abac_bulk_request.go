@@ -24,7 +24,7 @@ var _ MappedNullable = &CheckAbacBulkRequest{}
 type CheckAbacBulkRequest struct {
 	// Each {\"resourceType\", \"action\", \"resourceId\"}.
 	Checks []map[string]interface{} `json:"checks"`
-	// Ask about this user instead of the caller, for every check. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+	// Ask about this user instead of the caller, for every check. Needs the `authz:check` scope. Required with an API key.
 	UserId *string `json:"userId,omitempty"`
 	Environment map[string]interface{} `json:"environment,omitempty"`
 }

@@ -12,22 +12,57 @@ import AnyCodable
 
 public struct AdminTetherSettingsGetResponseData: Codable, JSONEncodable, Hashable {
 
+    public enum Mode: String, Codable, CaseIterable, CaseIterableDefaultsLast {
+        case enforce = "enforce"
+        case record = "record"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
+    }
+    public enum ModeReason: String, Codable, CaseIterable, CaseIterableDefaultsLast {
+        case plan = "plan"
+        case seats = "seats"
+        case trial = "trial"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
+    }
     public var requireDeviceApproval: Bool?
     /** The organization's own period. null: as long as the plan keeps records. */
     public var retentionDays: Int?
     /** The period in force: the shorter of the own period and the plan's. null: no limit. */
     public var effectiveRetentionDays: Int?
+    /** What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done. */
+    public var mode: Mode?
+    /** Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce. */
+    public var modeReason: ModeReason?
+    /** Lumo Tether device seats that the organization holds. Rules deny while every enrolled device has a seat. */
+    public var deviceSeats: Int?
+    /** Devices that hold a place now: active devices, and waiting ones while approval is required. */
+    public var devices: Int?
+    /** How many devices the organization may have. The larger of free_devices and device_seats; exactly device_seats while the mode is enforce for the plan. null: no limit. */
+    public var deviceAllowance: Int?
+    /** Devices that every plan records at no charge. */
+    public var freeDevices: Int?
 
-    public init(requireDeviceApproval: Bool? = nil, retentionDays: Int? = nil, effectiveRetentionDays: Int? = nil) {
+    public init(requireDeviceApproval: Bool? = nil, retentionDays: Int? = nil, effectiveRetentionDays: Int? = nil, mode: Mode? = nil, modeReason: ModeReason? = nil, deviceSeats: Int? = nil, devices: Int? = nil, deviceAllowance: Int? = nil, freeDevices: Int? = nil) {
         self.requireDeviceApproval = requireDeviceApproval
         self.retentionDays = retentionDays
         self.effectiveRetentionDays = effectiveRetentionDays
+        self.mode = mode
+        self.modeReason = modeReason
+        self.deviceSeats = deviceSeats
+        self.devices = devices
+        self.deviceAllowance = deviceAllowance
+        self.freeDevices = freeDevices
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case requireDeviceApproval = "require_device_approval"
         case retentionDays = "retention_days"
         case effectiveRetentionDays = "effective_retention_days"
+        case mode
+        case modeReason = "mode_reason"
+        case deviceSeats = "device_seats"
+        case devices
+        case deviceAllowance = "device_allowance"
+        case freeDevices = "free_devices"
     }
 
     // Encodable protocol methods
@@ -37,6 +72,12 @@ public struct AdminTetherSettingsGetResponseData: Codable, JSONEncodable, Hashab
         try container.encodeIfPresent(requireDeviceApproval, forKey: .requireDeviceApproval)
         try container.encodeIfPresent(retentionDays, forKey: .retentionDays)
         try container.encodeIfPresent(effectiveRetentionDays, forKey: .effectiveRetentionDays)
+        try container.encodeIfPresent(mode, forKey: .mode)
+        try container.encodeIfPresent(modeReason, forKey: .modeReason)
+        try container.encodeIfPresent(deviceSeats, forKey: .deviceSeats)
+        try container.encodeIfPresent(devices, forKey: .devices)
+        try container.encodeIfPresent(deviceAllowance, forKey: .deviceAllowance)
+        try container.encodeIfPresent(freeDevices, forKey: .freeDevices)
     }
 }
 

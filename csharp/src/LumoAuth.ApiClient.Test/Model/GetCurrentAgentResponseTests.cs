@@ -74,6 +74,15 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Owner'
+        /// </summary>
+        [Fact]
+        public void OwnerTest()
+        {
+            // TODO unit test for the property 'Owner'
+        }
+
+        /// <summary>
         /// Test the property 'Workspace'
         /// </summary>
         [Fact]

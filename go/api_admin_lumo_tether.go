@@ -56,6 +56,38 @@ type AdminLumoTetherAPI interface {
 	AdminTetherDevicesGetExecute(r ApiAdminTetherDevicesGetRequest) (*AdminPoppyUpdateResponse, *http.Response, error)
 
 	/*
+	AdminTetherDevicesInventory List the inventory files of a Lumo Tether device
+
+	The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization's retention period are not returned.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param deviceId
+	@return ApiAdminTetherDevicesInventoryRequest
+	*/
+	AdminTetherDevicesInventory(ctx context.Context, orgId string, deviceId string) ApiAdminTetherDevicesInventoryRequest
+
+	// AdminTetherDevicesInventoryExecute executes the request
+	//  @return AdminTetherDevicesListResponse
+	AdminTetherDevicesInventoryExecute(r ApiAdminTetherDevicesInventoryRequest) (*AdminTetherDevicesListResponse, *http.Response, error)
+
+	/*
+	AdminTetherDevicesInventoryChanges List the inventory changes of a Lumo Tether device
+
+	What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization's retention period are not returned.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param deviceId
+	@return ApiAdminTetherDevicesInventoryChangesRequest
+	*/
+	AdminTetherDevicesInventoryChanges(ctx context.Context, orgId string, deviceId string) ApiAdminTetherDevicesInventoryChangesRequest
+
+	// AdminTetherDevicesInventoryChangesExecute executes the request
+	//  @return AdminTetherDevicesListResponse
+	AdminTetherDevicesInventoryChangesExecute(r ApiAdminTetherDevicesInventoryChangesRequest) (*AdminTetherDevicesListResponse, *http.Response, error)
+
+	/*
 	AdminTetherDevicesList List Lumo Tether devices
 
 	The computers that are enrolled in Lumo Tether, newest enrollment first.
@@ -73,7 +105,7 @@ type AdminLumoTetherAPI interface {
 	/*
 	AdminTetherDevicesRevoke Revoke a Lumo Tether device
 
-	Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+	Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param orgId
@@ -164,7 +196,7 @@ type AdminLumoTetherAPI interface {
 	/*
 	AdminTetherRulesReplace Replace the Lumo Tether rules
 
-	Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+	Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param orgId
@@ -240,7 +272,7 @@ type AdminLumoTetherAPI interface {
 	/*
 	AdminTetherSettingsGet Get the Lumo Tether settings
 
-	Whether a new device waits for approval, and how long records are kept.
+	Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param orgId
@@ -281,6 +313,22 @@ type AdminLumoTetherAPI interface {
 	// AdminTetherTokensCreateExecute executes the request
 	//  @return AdminPoppyUpdateResponse
 	AdminTetherTokensCreateExecute(r ApiAdminTetherTokensCreateRequest) (*AdminPoppyUpdateResponse, *http.Response, error)
+
+	/*
+	AdminTetherTokensDelete Delete a Lumo Tether enrollment token
+
+	Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param id
+	@return ApiAdminTetherTokensDeleteRequest
+	*/
+	AdminTetherTokensDelete(ctx context.Context, orgId string, id string) ApiAdminTetherTokensDeleteRequest
+
+	// AdminTetherTokensDeleteExecute executes the request
+	//  @return MessageResponse
+	AdminTetherTokensDeleteExecute(r ApiAdminTetherTokensDeleteRequest) (*MessageResponse, *http.Response, error)
 
 	/*
 	AdminTetherTokensList List Lumo Tether enrollment tokens
@@ -559,6 +607,296 @@ func (a *AdminLumoTetherAPIService) AdminTetherDevicesGetExecute(r ApiAdminTethe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiAdminTetherDevicesInventoryRequest struct {
+	ctx context.Context
+	ApiService AdminLumoTetherAPI
+	orgId string
+	deviceId string
+	page *int32
+	limit *int32
+}
+
+func (r ApiAdminTetherDevicesInventoryRequest) Page(page int32) ApiAdminTetherDevicesInventoryRequest {
+	r.page = &page
+	return r
+}
+
+func (r ApiAdminTetherDevicesInventoryRequest) Limit(limit int32) ApiAdminTetherDevicesInventoryRequest {
+	r.limit = &limit
+	return r
+}
+
+func (r ApiAdminTetherDevicesInventoryRequest) Execute() (*AdminTetherDevicesListResponse, *http.Response, error) {
+	return r.ApiService.AdminTetherDevicesInventoryExecute(r)
+}
+
+/*
+AdminTetherDevicesInventory List the inventory files of a Lumo Tether device
+
+The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization's retention period are not returned.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param deviceId
+ @return ApiAdminTetherDevicesInventoryRequest
+*/
+func (a *AdminLumoTetherAPIService) AdminTetherDevicesInventory(ctx context.Context, orgId string, deviceId string) ApiAdminTetherDevicesInventoryRequest {
+	return ApiAdminTetherDevicesInventoryRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		deviceId: deviceId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminTetherDevicesListResponse
+func (a *AdminLumoTetherAPIService) AdminTetherDevicesInventoryExecute(r ApiAdminTetherDevicesInventoryRequest) (*AdminTetherDevicesListResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminTetherDevicesListResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminLumoTetherAPIService.AdminTetherDevicesInventory")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceId"+"}", url.PathEscape(parameterValueToString(r.deviceId, "deviceId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminTetherDevicesInventoryChangesRequest struct {
+	ctx context.Context
+	ApiService AdminLumoTetherAPI
+	orgId string
+	deviceId string
+	page *int32
+	limit *int32
+}
+
+func (r ApiAdminTetherDevicesInventoryChangesRequest) Page(page int32) ApiAdminTetherDevicesInventoryChangesRequest {
+	r.page = &page
+	return r
+}
+
+func (r ApiAdminTetherDevicesInventoryChangesRequest) Limit(limit int32) ApiAdminTetherDevicesInventoryChangesRequest {
+	r.limit = &limit
+	return r
+}
+
+func (r ApiAdminTetherDevicesInventoryChangesRequest) Execute() (*AdminTetherDevicesListResponse, *http.Response, error) {
+	return r.ApiService.AdminTetherDevicesInventoryChangesExecute(r)
+}
+
+/*
+AdminTetherDevicesInventoryChanges List the inventory changes of a Lumo Tether device
+
+What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization's retention period are not returned.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param deviceId
+ @return ApiAdminTetherDevicesInventoryChangesRequest
+*/
+func (a *AdminLumoTetherAPIService) AdminTetherDevicesInventoryChanges(ctx context.Context, orgId string, deviceId string) ApiAdminTetherDevicesInventoryChangesRequest {
+	return ApiAdminTetherDevicesInventoryChangesRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		deviceId: deviceId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminTetherDevicesListResponse
+func (a *AdminLumoTetherAPIService) AdminTetherDevicesInventoryChangesExecute(r ApiAdminTetherDevicesInventoryChangesRequest) (*AdminTetherDevicesListResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminTetherDevicesListResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminLumoTetherAPIService.AdminTetherDevicesInventoryChanges")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceId"+"}", url.PathEscape(parameterValueToString(r.deviceId, "deviceId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		r.page = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		r.limit = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiAdminTetherDevicesListRequest struct {
 	ctx context.Context
 	ApiService AdminLumoTetherAPI
@@ -736,7 +1074,7 @@ func (r ApiAdminTetherDevicesRevokeRequest) Execute() (*AdminPoppyUpdateResponse
 /*
 AdminTetherDevicesRevoke Revoke a Lumo Tether device
 
-Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId
@@ -896,7 +1234,7 @@ func (r ApiAdminTetherEventsListRequest) Risk(risk string) ApiAdminTetherEventsL
 	return r
 }
 
-// &#x60;blocked&#x60;: a rule stopped the action.
+// &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;).
 func (r ApiAdminTetherEventsListRequest) Outcome(outcome string) ApiAdminTetherEventsListRequest {
 	r.outcome = &outcome
 	return r
@@ -1126,6 +1464,7 @@ func (r ApiAdminTetherEventsListContentRequest) Risk(risk string) ApiAdminTether
 	return r
 }
 
+// As on the list of events.
 func (r ApiAdminTetherEventsListContentRequest) Outcome(outcome string) ApiAdminTetherEventsListContentRequest {
 	r.outcome = &outcome
 	return r
@@ -1682,7 +2021,7 @@ func (r ApiAdminTetherRulesReplaceRequest) Execute() (*AdminPoppyUpdateResponse,
 /*
 AdminTetherRulesReplace Replace the Lumo Tether rules
 
-Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId
@@ -2384,7 +2723,7 @@ func (r ApiAdminTetherSettingsGetRequest) Execute() (*AdminTetherSettingsGetResp
 /*
 AdminTetherSettingsGet Get the Lumo Tether settings
 
-Whether a new device waits for approval, and how long records are kept.
+Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId
@@ -2693,6 +3032,127 @@ func (a *AdminLumoTetherAPIService) AdminTetherTokensCreateExecute(r ApiAdminTet
 	}
 	// body params
 	localVarPostBody = r.adminTetherTokensCreateRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminTetherTokensDeleteRequest struct {
+	ctx context.Context
+	ApiService AdminLumoTetherAPI
+	orgId string
+	id string
+}
+
+func (r ApiAdminTetherTokensDeleteRequest) Execute() (*MessageResponse, *http.Response, error) {
+	return r.ApiService.AdminTetherTokensDeleteExecute(r)
+}
+
+/*
+AdminTetherTokensDelete Delete a Lumo Tether enrollment token
+
+Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param id
+ @return ApiAdminTetherTokensDeleteRequest
+*/
+func (a *AdminLumoTetherAPIService) AdminTetherTokensDelete(ctx context.Context, orgId string, id string) ApiAdminTetherTokensDeleteRequest {
+	return ApiAdminTetherTokensDeleteRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return MessageResponse
+func (a *AdminLumoTetherAPIService) AdminTetherTokensDeleteExecute(r ApiAdminTetherTokensDeleteRequest) (*MessageResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *MessageResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminLumoTetherAPIService.AdminTetherTokensDelete")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
@@ -30,13 +31,21 @@ class AdminTetherRulesReplaceRequestListItem(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = None
     name: Annotated[str, Field(strict=True, max_length=80)]
-    effect: StrictStr
+    effect: StrictStr = Field(description="ask: the action waits until a person answers; without an answer in time it is blocked.")
     enabled: Optional[StrictBool] = True
+    severity: Optional[StrictStr] = Field(default='medium', description="How serious a match is, for alerts.")
+    mode: Optional[StrictStr] = Field(default='enforce', description="Deny and Ask rules only. monitor: this rule records what it would have done.")
+    monitor_until: Optional[date] = Field(default=None, description="Deny and Ask rules with mode monitor: the day (UTC) from which the rule enforces by itself.")
+    approver: Optional[Dict[str, Any]] = Field(default=None, description="Ask rules only: who answers. `{\"type\":\"admins\"}` (default), `{\"type\":\"user\",\"user_id\":\"<id of a user of this organization>\"}` or `{\"type\":\"self\"}` (the developer confirms in the coding tool).")
     match: Dict[str, List[StrictStr]] = Field(description="tools, capabilities, risks, commands, paths, mcp_servers, repos: lists of text. Every list that is sent must match.")
     message: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id", "name", "effect", "enabled", "match", "message"]
+    __properties: ClassVar[List[str]] = ["id", "name", "effect", "enabled", "severity", "mode", "monitor_until", "approver", "match", "message"]
 
-    # `effect` is one of: 'allow', 'deny'. Another value is kept as it is: a newer server can send it.
+    # `effect` is one of: 'allow', 'deny', 'ask'. Another value is kept as it is: a newer server can send it.
+
+    # `severity` is one of: 'low', 'medium', 'high'. Another value is kept as it is: a newer server can send it.
+
+    # `mode` is one of: 'enforce', 'monitor'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -77,6 +86,11 @@ class AdminTetherRulesReplaceRequestListItem(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if monitor_until (nullable) is None
+        # and model_fields_set contains the field
+        if self.monitor_until is None and "monitor_until" in self.model_fields_set:
+            _dict['monitor_until'] = None
+
         # set to None if message (nullable) is None
         # and model_fields_set contains the field
         if self.message is None and "message" in self.model_fields_set:
@@ -98,6 +112,10 @@ class AdminTetherRulesReplaceRequestListItem(BaseModel):
             "name": obj.get("name"),
             "effect": obj.get("effect"),
             "enabled": obj.get("enabled") if obj.get("enabled") is not None else True,
+            "severity": obj.get("severity") if obj.get("severity") is not None else 'medium',
+            "mode": obj.get("mode") if obj.get("mode") is not None else 'enforce',
+            "monitor_until": obj.get("monitor_until"),
+            "approver": obj.get("approver"),
             "match": obj.get("match"),
             "message": obj.get("message")
         })

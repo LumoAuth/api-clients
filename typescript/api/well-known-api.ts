@@ -28,6 +28,8 @@ import type { GetSsfConfigurationResponse } from '../models';
 // @ts-ignore
 import type { JsonWebKeySet } from '../models';
 // @ts-ignore
+import type { OauthCliClientMetadataResponse } from '../models';
+// @ts-ignore
 import type { OpenIdConfiguration } from '../models';
 /**
  * WellKnownApi - axios parameter creator
@@ -171,6 +173,40 @@ export const WellKnownApiAxiosParamCreator = function (configuration?: Configura
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Public and cacheable. The document that the LumoAuth command line tool names as its `client_id` when it signs a developer in with the authorization code flow on a loopback address (`lumo mcp doctor --interactive`). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as `lumoauth_cli_client_id`.
+         * @summary Client ID Metadata Document of the LumoAuth CLI
+         * @param {string} orgId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        oauthCliClientMetadata: async (orgId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('oauthCliClientMetadata', 'orgId', orgId)
+            const localVarPath = `/orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -233,6 +269,19 @@ export const WellKnownApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['WellKnownApi.getSsfConfiguration']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Public and cacheable. The document that the LumoAuth command line tool names as its `client_id` when it signs a developer in with the authorization code flow on a loopback address (`lumo mcp doctor --interactive`). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as `lumoauth_cli_client_id`.
+         * @summary Client ID Metadata Document of the LumoAuth CLI
+         * @param {string} orgId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async oauthCliClientMetadata(orgId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OauthCliClientMetadataResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.oauthCliClientMetadata(orgId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['WellKnownApi.oauthCliClientMetadata']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -283,6 +332,16 @@ export const WellKnownApiFactory = function (configuration?: Configuration, base
         getSsfConfiguration(requestParameters: WellKnownApiGetSsfConfigurationRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetSsfConfigurationResponse> {
             return localVarFp.getSsfConfiguration(requestParameters.orgId, options).then((request) => request(axios, basePath));
         },
+        /**
+         * Public and cacheable. The document that the LumoAuth command line tool names as its `client_id` when it signs a developer in with the authorization code flow on a loopback address (`lumo mcp doctor --interactive`). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as `lumoauth_cli_client_id`.
+         * @summary Client ID Metadata Document of the LumoAuth CLI
+         * @param {WellKnownApiOauthCliClientMetadataRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        oauthCliClientMetadata(requestParameters: WellKnownApiOauthCliClientMetadataRequest, options?: RawAxiosRequestConfig): AxiosPromise<OauthCliClientMetadataResponse> {
+            return localVarFp.oauthCliClientMetadata(requestParameters.orgId, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -331,6 +390,16 @@ export interface WellKnownApiInterface {
      * @memberof WellKnownApiInterface
      */
     getSsfConfiguration(requestParameters: WellKnownApiGetSsfConfigurationRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetSsfConfigurationResponse>;
+
+    /**
+     * Public and cacheable. The document that the LumoAuth command line tool names as its `client_id` when it signs a developer in with the authorization code flow on a loopback address (`lumo mcp doctor --interactive`). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as `lumoauth_cli_client_id`.
+     * @summary Client ID Metadata Document of the LumoAuth CLI
+     * @param {WellKnownApiOauthCliClientMetadataRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WellKnownApiInterface
+     */
+    oauthCliClientMetadata(requestParameters: WellKnownApiOauthCliClientMetadataRequest, options?: RawAxiosRequestConfig): AxiosPromise<OauthCliClientMetadataResponse>;
 
 }
 
@@ -391,6 +460,20 @@ export interface WellKnownApiGetSsfConfigurationRequest {
 }
 
 /**
+ * Request parameters for oauthCliClientMetadata operation in WellKnownApi.
+ * @export
+ * @interface WellKnownApiOauthCliClientMetadataRequest
+ */
+export interface WellKnownApiOauthCliClientMetadataRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof WellKnownApiOauthCliClientMetadata
+     */
+    readonly orgId: string
+}
+
+/**
  * WellKnownApi - object-oriented interface
  * @export
  * @class WellKnownApi
@@ -443,6 +526,18 @@ export class WellKnownApi extends BaseAPI implements WellKnownApiInterface {
      */
     public getSsfConfiguration(requestParameters: WellKnownApiGetSsfConfigurationRequest, options?: RawAxiosRequestConfig) {
         return WellKnownApiFp(this.configuration).getSsfConfiguration(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Public and cacheable. The document that the LumoAuth command line tool names as its `client_id` when it signs a developer in with the authorization code flow on a loopback address (`lumo mcp doctor --interactive`). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as `lumoauth_cli_client_id`.
+     * @summary Client ID Metadata Document of the LumoAuth CLI
+     * @param {WellKnownApiOauthCliClientMetadataRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof WellKnownApi
+     */
+    public oauthCliClientMetadata(requestParameters: WellKnownApiOauthCliClientMetadataRequest, options?: RawAxiosRequestConfig) {
+        return WellKnownApiFp(this.configuration).oauthCliClientMetadata(requestParameters.orgId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

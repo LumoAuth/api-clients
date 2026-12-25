@@ -24,8 +24,18 @@ type AskRequest struct {
 	Action *string `json:"action,omitempty"`
 	// Optional resource/attribute context for the decision.
 	Context map[string]interface{} `json:"context,omitempty"`
+	// What the call is worth, as a decimal string. Required for an action that has an amount limit. Used by limit rules only.
+	Amount *string `json:"amount,omitempty"`
+	// ISO 4217 code of amount.
+	Currency *string `json:"currency,omitempty"`
+	// The user whom the agent acts for (id or email). Used by limit rules with the scope user.
+	OnBehalfOf *string `json:"on_behalf_of,omitempty"`
 	// Which decisions go to the audit log. denials (default): refusals only. always: allowed decisions too (agent.capability_check_allowed), for a tool-call hook that wants every decision on record.
 	Audit *string `json:"audit,omitempty"`
+	// Agent callers: the task that this question belongs to. Limit rules per task count by it, and it is kept on the action record, so the records of one task can be read together. A value of another form is refused with 400 invalid_request and field task_id.
+	TaskId *string `json:"task_id,omitempty" validate:"regexp=^[A-Za-z0-9_.:-]{1,100}$"`
+	// Agent callers: SHA-256 of the arguments of the call that the question is about. Only the digest is kept, on the action record.
+	ArgumentsDigest *string `json:"arguments_digest,omitempty" validate:"regexp=^sha256:[0-9a-f]{64}$"`
 }
 
 // NewAskRequest instantiates a new AskRequest object
@@ -113,6 +123,102 @@ func (o *AskRequest) SetContext(v map[string]interface{}) {
 	o.Context = v
 }
 
+// GetAmount returns the Amount field value if set, zero value otherwise.
+func (o *AskRequest) GetAmount() string {
+	if o == nil || IsNil(o.Amount) {
+		var ret string
+		return ret
+	}
+	return *o.Amount
+}
+
+// GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AskRequest) GetAmountOk() (*string, bool) {
+	if o == nil || IsNil(o.Amount) {
+		return nil, false
+	}
+	return o.Amount, true
+}
+
+// HasAmount returns a boolean if a field has been set.
+func (o *AskRequest) HasAmount() bool {
+	if o != nil && !IsNil(o.Amount) {
+		return true
+	}
+
+	return false
+}
+
+// SetAmount gets a reference to the given string and assigns it to the Amount field.
+func (o *AskRequest) SetAmount(v string) {
+	o.Amount = &v
+}
+
+// GetCurrency returns the Currency field value if set, zero value otherwise.
+func (o *AskRequest) GetCurrency() string {
+	if o == nil || IsNil(o.Currency) {
+		var ret string
+		return ret
+	}
+	return *o.Currency
+}
+
+// GetCurrencyOk returns a tuple with the Currency field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AskRequest) GetCurrencyOk() (*string, bool) {
+	if o == nil || IsNil(o.Currency) {
+		return nil, false
+	}
+	return o.Currency, true
+}
+
+// HasCurrency returns a boolean if a field has been set.
+func (o *AskRequest) HasCurrency() bool {
+	if o != nil && !IsNil(o.Currency) {
+		return true
+	}
+
+	return false
+}
+
+// SetCurrency gets a reference to the given string and assigns it to the Currency field.
+func (o *AskRequest) SetCurrency(v string) {
+	o.Currency = &v
+}
+
+// GetOnBehalfOf returns the OnBehalfOf field value if set, zero value otherwise.
+func (o *AskRequest) GetOnBehalfOf() string {
+	if o == nil || IsNil(o.OnBehalfOf) {
+		var ret string
+		return ret
+	}
+	return *o.OnBehalfOf
+}
+
+// GetOnBehalfOfOk returns a tuple with the OnBehalfOf field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AskRequest) GetOnBehalfOfOk() (*string, bool) {
+	if o == nil || IsNil(o.OnBehalfOf) {
+		return nil, false
+	}
+	return o.OnBehalfOf, true
+}
+
+// HasOnBehalfOf returns a boolean if a field has been set.
+func (o *AskRequest) HasOnBehalfOf() bool {
+	if o != nil && !IsNil(o.OnBehalfOf) {
+		return true
+	}
+
+	return false
+}
+
+// SetOnBehalfOf gets a reference to the given string and assigns it to the OnBehalfOf field.
+func (o *AskRequest) SetOnBehalfOf(v string) {
+	o.OnBehalfOf = &v
+}
+
 // GetAudit returns the Audit field value if set, zero value otherwise.
 func (o *AskRequest) GetAudit() string {
 	if o == nil || IsNil(o.Audit) {
@@ -145,6 +251,70 @@ func (o *AskRequest) SetAudit(v string) {
 	o.Audit = &v
 }
 
+// GetTaskId returns the TaskId field value if set, zero value otherwise.
+func (o *AskRequest) GetTaskId() string {
+	if o == nil || IsNil(o.TaskId) {
+		var ret string
+		return ret
+	}
+	return *o.TaskId
+}
+
+// GetTaskIdOk returns a tuple with the TaskId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AskRequest) GetTaskIdOk() (*string, bool) {
+	if o == nil || IsNil(o.TaskId) {
+		return nil, false
+	}
+	return o.TaskId, true
+}
+
+// HasTaskId returns a boolean if a field has been set.
+func (o *AskRequest) HasTaskId() bool {
+	if o != nil && !IsNil(o.TaskId) {
+		return true
+	}
+
+	return false
+}
+
+// SetTaskId gets a reference to the given string and assigns it to the TaskId field.
+func (o *AskRequest) SetTaskId(v string) {
+	o.TaskId = &v
+}
+
+// GetArgumentsDigest returns the ArgumentsDigest field value if set, zero value otherwise.
+func (o *AskRequest) GetArgumentsDigest() string {
+	if o == nil || IsNil(o.ArgumentsDigest) {
+		var ret string
+		return ret
+	}
+	return *o.ArgumentsDigest
+}
+
+// GetArgumentsDigestOk returns a tuple with the ArgumentsDigest field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AskRequest) GetArgumentsDigestOk() (*string, bool) {
+	if o == nil || IsNil(o.ArgumentsDigest) {
+		return nil, false
+	}
+	return o.ArgumentsDigest, true
+}
+
+// HasArgumentsDigest returns a boolean if a field has been set.
+func (o *AskRequest) HasArgumentsDigest() bool {
+	if o != nil && !IsNil(o.ArgumentsDigest) {
+		return true
+	}
+
+	return false
+}
+
+// SetArgumentsDigest gets a reference to the given string and assigns it to the ArgumentsDigest field.
+func (o *AskRequest) SetArgumentsDigest(v string) {
+	o.ArgumentsDigest = &v
+}
+
 func (o AskRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -161,8 +331,23 @@ func (o AskRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Context) {
 		toSerialize["context"] = o.Context
 	}
+	if !IsNil(o.Amount) {
+		toSerialize["amount"] = o.Amount
+	}
+	if !IsNil(o.Currency) {
+		toSerialize["currency"] = o.Currency
+	}
+	if !IsNil(o.OnBehalfOf) {
+		toSerialize["on_behalf_of"] = o.OnBehalfOf
+	}
 	if !IsNil(o.Audit) {
 		toSerialize["audit"] = o.Audit
+	}
+	if !IsNil(o.TaskId) {
+		toSerialize["task_id"] = o.TaskId
+	}
+	if !IsNil(o.ArgumentsDigest) {
+		toSerialize["arguments_digest"] = o.ArgumentsDigest
 	}
 	return toSerialize, nil
 }

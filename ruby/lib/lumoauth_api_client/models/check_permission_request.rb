@@ -20,7 +20,7 @@ module LumoAuthApiClient
     # Optional: resource_id and the slugs of defined environment attributes.
     attr_accessor :context
 
-    # Optional: the user or agent to ask about ({\"type\": \"user\"|\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller. Another subject needs the authz.check permission or the authz:check scope.
+    # Optional: the user or agent to ask about ({\"type\": \"user\"|\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller. Another subject needs the authz:check scope on the access token or API key.
     attr_accessor :subject
 
     # Attribute mapping from ruby-style variable name to JSON key.

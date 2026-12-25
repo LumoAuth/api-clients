@@ -109,6 +109,27 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="orgId"></param>
         /// <returns>ApiResponse of GetSsfConfigurationResponse</returns>
         ApiResponse<GetSsfConfigurationResponse> GetSsfConfigurationWithHttpInfo(string orgId);
+        /// <summary>
+        /// Client ID Metadata Document of the LumoAuth CLI
+        /// </summary>
+        /// <remarks>
+        /// Public and cacheable. The document that the LumoAuth command line tool names as its &#x60;client_id&#x60; when it signs a developer in with the authorization code flow on a loopback address (&#x60;lumo mcp doctor - -interactive&#x60;). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as &#x60;lumoauth_cli_client_id&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <returns>OauthCliClientMetadataResponse</returns>
+        OauthCliClientMetadataResponse OauthCliClientMetadata(string orgId);
+
+        /// <summary>
+        /// Client ID Metadata Document of the LumoAuth CLI
+        /// </summary>
+        /// <remarks>
+        /// Public and cacheable. The document that the LumoAuth command line tool names as its &#x60;client_id&#x60; when it signs a developer in with the authorization code flow on a loopback address (&#x60;lumo mcp doctor - -interactive&#x60;). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as &#x60;lumoauth_cli_client_id&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <returns>ApiResponse of OauthCliClientMetadataResponse</returns>
+        ApiResponse<OauthCliClientMetadataResponse> OauthCliClientMetadataWithHttpInfo(string orgId);
         #endregion Synchronous Operations
     }
 
@@ -210,6 +231,29 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (GetSsfConfigurationResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<GetSsfConfigurationResponse>> GetSsfConfigurationWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Client ID Metadata Document of the LumoAuth CLI
+        /// </summary>
+        /// <remarks>
+        /// Public and cacheable. The document that the LumoAuth command line tool names as its &#x60;client_id&#x60; when it signs a developer in with the authorization code flow on a loopback address (&#x60;lumo mcp doctor - -interactive&#x60;). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as &#x60;lumoauth_cli_client_id&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OauthCliClientMetadataResponse</returns>
+        System.Threading.Tasks.Task<OauthCliClientMetadataResponse> OauthCliClientMetadataAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Client ID Metadata Document of the LumoAuth CLI
+        /// </summary>
+        /// <remarks>
+        /// Public and cacheable. The document that the LumoAuth command line tool names as its &#x60;client_id&#x60; when it signs a developer in with the authorization code flow on a loopback address (&#x60;lumo mcp doctor - -interactive&#x60;). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as &#x60;lumoauth_cli_client_id&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OauthCliClientMetadataResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<OauthCliClientMetadataResponse>> OauthCliClientMetadataWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -877,6 +921,121 @@ namespace LumoAuth.ApiClient.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetSsfConfiguration", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Client ID Metadata Document of the LumoAuth CLI Public and cacheable. The document that the LumoAuth command line tool names as its &#x60;client_id&#x60; when it signs a developer in with the authorization code flow on a loopback address (&#x60;lumo mcp doctor - -interactive&#x60;). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as &#x60;lumoauth_cli_client_id&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <returns>OauthCliClientMetadataResponse</returns>
+        public OauthCliClientMetadataResponse OauthCliClientMetadata(string orgId)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<OauthCliClientMetadataResponse> localVarResponse = OauthCliClientMetadataWithHttpInfo(orgId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Client ID Metadata Document of the LumoAuth CLI Public and cacheable. The document that the LumoAuth command line tool names as its &#x60;client_id&#x60; when it signs a developer in with the authorization code flow on a loopback address (&#x60;lumo mcp doctor - -interactive&#x60;). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as &#x60;lumoauth_cli_client_id&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <returns>ApiResponse of OauthCliClientMetadataResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<OauthCliClientMetadataResponse> OauthCliClientMetadataWithHttpInfo(string orgId)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling WellKnownApi->OauthCliClientMetadata");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<OauthCliClientMetadataResponse>("/orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OauthCliClientMetadata", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Client ID Metadata Document of the LumoAuth CLI Public and cacheable. The document that the LumoAuth command line tool names as its &#x60;client_id&#x60; when it signs a developer in with the authorization code flow on a loopback address (&#x60;lumo mcp doctor - -interactive&#x60;). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as &#x60;lumoauth_cli_client_id&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OauthCliClientMetadataResponse</returns>
+        public async System.Threading.Tasks.Task<OauthCliClientMetadataResponse> OauthCliClientMetadataAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<OauthCliClientMetadataResponse> localVarResponse = await OauthCliClientMetadataWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Client ID Metadata Document of the LumoAuth CLI Public and cacheable. The document that the LumoAuth command line tool names as its &#x60;client_id&#x60; when it signs a developer in with the authorization code flow on a loopback address (&#x60;lumo mcp doctor - -interactive&#x60;). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as &#x60;lumoauth_cli_client_id&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OauthCliClientMetadataResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<OauthCliClientMetadataResponse>> OauthCliClientMetadataWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling WellKnownApi->OauthCliClientMetadata");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<OauthCliClientMetadataResponse>("/orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OauthCliClientMetadata", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

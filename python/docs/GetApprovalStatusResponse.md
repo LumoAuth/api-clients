@@ -12,6 +12,9 @@ Name | Type | Description | Notes
 **reason** | **str** |  | [optional] 
 **responded_at** | **datetime** |  | [optional] 
 **approved_by** | [**GetApprovalStatusResponseApprovedBy**](GetApprovalStatusResponseApprovedBy.md) |  | [optional] 
+**max_uses** | **int** | How often the approval may be redeemed. | [optional] 
+**uses_remaining** | **int** |  | [optional] 
+**redeemable_until** | **datetime** | Set once approved: until when the approval can be redeemed. | [optional] 
 
 ## Example
 

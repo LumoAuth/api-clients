@@ -148,6 +148,32 @@ namespace LumoAuth.ApiClient.Test.Api
         }
 
         /// <summary>
+        /// Test JitPendingRequest
+        /// </summary>
+        [Fact]
+        public void JitPendingRequestTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string requestId = null;
+            //var response = instance.JitPendingRequest(orgId, requestId);
+            //Assert.IsType<JitPendingRequestResponse>(response);
+        }
+
+        /// <summary>
+        /// Test JitRedeem
+        /// </summary>
+        [Fact]
+        public void JitRedeemTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //JitRedeemRequest? jitRedeemRequest = null;
+            //var response = instance.JitRedeem(orgId, jitRedeemRequest);
+            //Assert.IsType<JitRedeemResponse>(response);
+        }
+
+        /// <summary>
         /// Test ListPendingRequests
         /// </summary>
         [Fact]

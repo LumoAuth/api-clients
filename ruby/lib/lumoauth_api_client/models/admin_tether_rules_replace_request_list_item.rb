@@ -19,9 +19,22 @@ module LumoAuthApiClient
 
     attr_accessor :name
 
+    # ask: the action waits until a person answers; without an answer in time it is blocked.
     attr_accessor :effect
 
     attr_accessor :enabled
+
+    # How serious a match is, for alerts.
+    attr_accessor :severity
+
+    # Deny and Ask rules only. monitor: this rule records what it would have done.
+    attr_accessor :mode
+
+    # Deny and Ask rules with mode monitor: the day (UTC) from which the rule enforces by itself.
+    attr_accessor :monitor_until
+
+    # Ask rules only: who answers. `{\"type\":\"admins\"}` (default), `{\"type\":\"user\",\"user_id\":\"<id of a user of this organization>\"}` or `{\"type\":\"self\"}` (the developer confirms in the coding tool).
+    attr_accessor :approver
 
     # tools, capabilities, risks, commands, paths, mcp_servers, repos: lists of text. Every list that is sent must match.
     attr_accessor :match
@@ -57,6 +70,10 @@ module LumoAuthApiClient
         :'name' => :'name',
         :'effect' => :'effect',
         :'enabled' => :'enabled',
+        :'severity' => :'severity',
+        :'mode' => :'mode',
+        :'monitor_until' => :'monitor_until',
+        :'approver' => :'approver',
         :'match' => :'match',
         :'message' => :'message'
       }
@@ -79,6 +96,10 @@ module LumoAuthApiClient
         :'name' => :'String',
         :'effect' => :'String',
         :'enabled' => :'Boolean',
+        :'severity' => :'String',
+        :'mode' => :'String',
+        :'monitor_until' => :'Date',
+        :'approver' => :'Hash<String, Object>',
         :'match' => :'Hash<String, Array<String>>',
         :'message' => :'String'
       }
@@ -87,6 +108,7 @@ module LumoAuthApiClient
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'monitor_until',
         :'message'
       ])
     end
@@ -127,6 +149,28 @@ module LumoAuthApiClient
         self.enabled = attributes[:'enabled']
       else
         self.enabled = true
+      end
+
+      if attributes.key?(:'severity')
+        self.severity = attributes[:'severity']
+      else
+        self.severity = 'medium'
+      end
+
+      if attributes.key?(:'mode')
+        self.mode = attributes[:'mode']
+      else
+        self.mode = 'enforce'
+      end
+
+      if attributes.key?(:'monitor_until')
+        self.monitor_until = attributes[:'monitor_until']
+      end
+
+      if attributes.key?(:'approver')
+        if (value = attributes[:'approver']).is_a?(Hash)
+          self.approver = value
+        end
       end
 
       if attributes.key?(:'match')
@@ -173,8 +217,12 @@ module LumoAuthApiClient
       return false if @name.nil?
       return false if @name.to_s.length > 80
       return false if @effect.nil?
-      effect_validator = EnumAttributeValidator.new('String', ["allow", "deny"])
+      effect_validator = EnumAttributeValidator.new('String', ["allow", "deny", "ask"])
       return false unless effect_validator.valid?(@effect)
+      severity_validator = EnumAttributeValidator.new('String', ["low", "medium", "high"])
+      return false unless severity_validator.valid?(@severity)
+      mode_validator = EnumAttributeValidator.new('String', ["enforce", "monitor"])
+      return false unless mode_validator.valid?(@mode)
       return false if @match.nil?
       true
     end
@@ -200,6 +248,20 @@ module LumoAuthApiClient
       @effect = effect
     end
 
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
+    # @param [Object] severity Object to be assigned
+    def severity=(severity)
+      @severity = severity
+    end
+
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
+    # @param [Object] mode Object to be assigned
+    def mode=(mode)
+      @mode = mode
+    end
+
     # Custom attribute writer method with validation
     # @param [Object] match Value to be assigned
     def match=(match)
@@ -219,6 +281,10 @@ module LumoAuthApiClient
           name == o.name &&
           effect == o.effect &&
           enabled == o.enabled &&
+          severity == o.severity &&
+          mode == o.mode &&
+          monitor_until == o.monitor_until &&
+          approver == o.approver &&
           match == o.match &&
           message == o.message
     end
@@ -232,7 +298,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, effect, enabled, match, message].hash
+      [id, name, effect, enabled, severity, mode, monitor_until, approver, match, message].hash
     end
 
     # Builds the object from hash

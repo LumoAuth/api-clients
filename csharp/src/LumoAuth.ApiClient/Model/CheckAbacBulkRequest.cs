@@ -42,7 +42,7 @@ namespace LumoAuth.ApiClient.Model
         /// Initializes a new instance of the <see cref="CheckAbacBulkRequest" /> class.
         /// </summary>
         /// <param name="checks">Each {\&quot;resourceType\&quot;, \&quot;action\&quot;, \&quot;resourceId\&quot;}. (required).</param>
-        /// <param name="userId">Ask about this user instead of the caller, for every check. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key..</param>
+        /// <param name="userId">Ask about this user instead of the caller, for every check. Needs the &#x60;authz:check&#x60; scope. Required with an API key..</param>
         /// <param name="varEnvironment">varEnvironment.</param>
         public CheckAbacBulkRequest(List<Dictionary<string, Object>> checks = default, Guid userId = default, Dictionary<string, Object> varEnvironment = default)
         {
@@ -64,9 +64,9 @@ namespace LumoAuth.ApiClient.Model
         public List<Dictionary<string, Object>> Checks { get; set; }
 
         /// <summary>
-        /// Ask about this user instead of the caller, for every check. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key.
+        /// Ask about this user instead of the caller, for every check. Needs the &#x60;authz:check&#x60; scope. Required with an API key.
         /// </summary>
-        /// <value>Ask about this user instead of the caller, for every check. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key.</value>
+        /// <value>Ask about this user instead of the caller, for every check. Needs the &#x60;authz:check&#x60; scope. Required with an API key.</value>
         [DataMember(Name = "userId", EmitDefaultValue = false)]
         public Guid UserId { get; set; }
 

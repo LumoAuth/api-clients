@@ -61,7 +61,13 @@ namespace LumoAuth.ApiClient.Model
             /// Enum Discord for value: discord
             /// </summary>
             [EnumMember(Value = "discord")]
-            Discord = 3
+            Discord = 3,
+
+            /// <summary>
+            /// Enum Inbox for value: inbox
+            /// </summary>
+            [EnumMember(Value = "inbox")]
+            Inbox = 4
         }
 
         /// <summary>
@@ -72,8 +78,9 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="expiresAt">expiresAt.</param>
         /// <param name="taskId">taskId.</param>
         /// <param name="impact">impact.</param>
-        /// <param name="delivery">Where the request went: &#x60;push&#x60; (the LumoAuth app), &#x60;slack&#x60;, &#x60;discord&#x60;..</param>
-        public CreateApprovalResponse(string approvalToken = default, string status = default, DateTime expiresAt = default, string taskId = default, string impact = default, List<DeliveryEnum> delivery = default)
+        /// <param name="delivery">Where the request went: &#x60;push&#x60; (the LumoAuth app), &#x60;slack&#x60;, &#x60;discord&#x60;, &#x60;inbox&#x60; (the owner&#39;s approvals inbox in the portal; only for a request without on_behalf_of)..</param>
+        /// <param name="approvalUrl">Only for a request without on_behalf_of: the page where the owner answers after signing in. The address carries no credential; show it to the person who runs the agent..</param>
+        public CreateApprovalResponse(string approvalToken = default, string status = default, DateTime expiresAt = default, string taskId = default, string impact = default, List<DeliveryEnum> delivery = default, string approvalUrl = default)
         {
             this.ApprovalToken = approvalToken;
             this.Status = status;
@@ -81,6 +88,7 @@ namespace LumoAuth.ApiClient.Model
             this.TaskId = taskId;
             this.Impact = impact;
             this.Delivery = delivery;
+            this.ApprovalUrl = approvalUrl;
         }
 
         /// <summary>
@@ -117,11 +125,18 @@ namespace LumoAuth.ApiClient.Model
         public string Impact { get; set; }
 
         /// <summary>
-        /// Where the request went: &#x60;push&#x60; (the LumoAuth app), &#x60;slack&#x60;, &#x60;discord&#x60;.
+        /// Where the request went: &#x60;push&#x60; (the LumoAuth app), &#x60;slack&#x60;, &#x60;discord&#x60;, &#x60;inbox&#x60; (the owner&#39;s approvals inbox in the portal; only for a request without on_behalf_of).
         /// </summary>
-        /// <value>Where the request went: &#x60;push&#x60; (the LumoAuth app), &#x60;slack&#x60;, &#x60;discord&#x60;.</value>
+        /// <value>Where the request went: &#x60;push&#x60; (the LumoAuth app), &#x60;slack&#x60;, &#x60;discord&#x60;, &#x60;inbox&#x60; (the owner&#39;s approvals inbox in the portal; only for a request without on_behalf_of).</value>
         [DataMember(Name = "delivery", EmitDefaultValue = false)]
         public List<CreateApprovalResponse.DeliveryEnum> Delivery { get; set; }
+
+        /// <summary>
+        /// Only for a request without on_behalf_of: the page where the owner answers after signing in. The address carries no credential; show it to the person who runs the agent.
+        /// </summary>
+        /// <value>Only for a request without on_behalf_of: the page where the owner answers after signing in. The address carries no credential; show it to the person who runs the agent.</value>
+        [DataMember(Name = "approval_url", EmitDefaultValue = false)]
+        public string ApprovalUrl { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -137,6 +152,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  TaskId: ").Append(TaskId).Append("\n");
             sb.Append("  Impact: ").Append(Impact).Append("\n");
             sb.Append("  Delivery: ").Append(Delivery).Append("\n");
+            sb.Append("  ApprovalUrl: ").Append(ApprovalUrl).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

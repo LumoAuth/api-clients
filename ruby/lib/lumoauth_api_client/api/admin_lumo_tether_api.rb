@@ -167,6 +167,190 @@ module LumoAuthApiClient
       return data, status_code, headers
     end
 
+    # List the inventory files of a Lumo Tether device
+    # The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization's retention period are not returned.
+    # @param org_id [String] 
+    # @param device_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page  (default to 1)
+    # @option opts [Integer] :limit  (default to 25)
+    # @return [AdminTetherDevicesListResponse]
+    def admin_tether_devices_inventory(org_id, device_id, opts = {})
+      data, _status_code, _headers = admin_tether_devices_inventory_with_http_info(org_id, device_id, opts)
+      data
+    end
+
+    # List the inventory files of a Lumo Tether device
+    # The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: &#x60;secret_vars&#x60; are the names of the variables, headers or options that hold one. A path is &#x60;sha256:&lt;hex&gt;&#x60; when the collection policy hashes paths. Files that the device has not reported within the organization&#39;s retention period are not returned.
+    # @param org_id [String] 
+    # @param device_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page  (default to 1)
+    # @option opts [Integer] :limit  (default to 25)
+    # @return [Array<(AdminTetherDevicesListResponse, Integer, Hash)>] AdminTetherDevicesListResponse data, response status code and response headers
+    def admin_tether_devices_inventory_with_http_info(org_id, device_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminLumoTetherApi.admin_tether_devices_inventory ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminLumoTetherApi.admin_tether_devices_inventory"
+      end
+      # verify the required parameter 'device_id' is set
+      if @api_client.config.client_side_validation && device_id.nil?
+        fail ArgumentError, "Missing the required parameter 'device_id' when calling AdminLumoTetherApi.admin_tether_devices_inventory"
+      end
+      pattern = Regexp.new(/tdv_[0-9a-f]{32}/)
+      if @api_client.config.client_side_validation && device_id !~ pattern
+        fail ArgumentError, "invalid value for 'device_id' when calling AdminLumoTetherApi.admin_tether_devices_inventory, must conform to the pattern #{pattern}."
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminLumoTetherApi.admin_tether_devices_inventory, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminLumoTetherApi.admin_tether_devices_inventory, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminLumoTetherApi.admin_tether_devices_inventory, must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'deviceId' + '}', CGI.escape(device_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AdminTetherDevicesListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminLumoTetherApi.admin_tether_devices_inventory",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminLumoTetherApi#admin_tether_devices_inventory\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List the inventory changes of a Lumo Tether device
+    # What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization's retention period are not returned.
+    # @param org_id [String] 
+    # @param device_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page  (default to 1)
+    # @option opts [Integer] :limit  (default to 25)
+    # @return [AdminTetherDevicesListResponse]
+    def admin_tether_devices_inventory_changes(org_id, device_id, opts = {})
+      data, _status_code, _headers = admin_tether_devices_inventory_changes_with_http_info(org_id, device_id, opts)
+      data
+    end
+
+    # List the inventory changes of a Lumo Tether device
+    # What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. &#x60;alerting&#x60; says that a finding of the change raises an alert. Changes older than the organization&#39;s retention period are not returned.
+    # @param org_id [String] 
+    # @param device_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page  (default to 1)
+    # @option opts [Integer] :limit  (default to 25)
+    # @return [Array<(AdminTetherDevicesListResponse, Integer, Hash)>] AdminTetherDevicesListResponse data, response status code and response headers
+    def admin_tether_devices_inventory_changes_with_http_info(org_id, device_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminLumoTetherApi.admin_tether_devices_inventory_changes ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminLumoTetherApi.admin_tether_devices_inventory_changes"
+      end
+      # verify the required parameter 'device_id' is set
+      if @api_client.config.client_side_validation && device_id.nil?
+        fail ArgumentError, "Missing the required parameter 'device_id' when calling AdminLumoTetherApi.admin_tether_devices_inventory_changes"
+      end
+      pattern = Regexp.new(/tdv_[0-9a-f]{32}/)
+      if @api_client.config.client_side_validation && device_id !~ pattern
+        fail ArgumentError, "invalid value for 'device_id' when calling AdminLumoTetherApi.admin_tether_devices_inventory_changes, must conform to the pattern #{pattern}."
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'page'].nil? && opts[:'page'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"page"]" when calling AdminLumoTetherApi.admin_tether_devices_inventory_changes, must be greater than or equal to 1.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] > 100
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminLumoTetherApi.admin_tether_devices_inventory_changes, must be smaller than or equal to 100.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling AdminLumoTetherApi.admin_tether_devices_inventory_changes, must be greater than or equal to 1.'
+      end
+
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'deviceId' + '}', CGI.escape(device_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AdminTetherDevicesListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminLumoTetherApi.admin_tether_devices_inventory_changes",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminLumoTetherApi#admin_tether_devices_inventory_changes\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List Lumo Tether devices
     # The computers that are enrolled in Lumo Tether, newest enrollment first.
     # @param org_id [String] 
@@ -263,7 +447,7 @@ module LumoAuthApiClient
     end
 
     # Revoke a Lumo Tether device
-    # Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+    # Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
     # @param org_id [String] 
     # @param device_id [String] 
     # @param [Hash] opts the optional parameters
@@ -274,7 +458,7 @@ module LumoAuthApiClient
     end
 
     # Revoke a Lumo Tether device
-    # Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+    # Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
     # @param org_id [String] 
     # @param device_id [String] 
     # @param [Hash] opts the optional parameters
@@ -347,7 +531,7 @@ module LumoAuthApiClient
     # @option opts [String] :kind 
     # @option opts [String] :category 
     # @option opts [String] :risk 
-    # @option opts [String] :outcome &#x60;blocked&#x60;: a rule stopped the action.
+    # @option opts [String] :outcome &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;).
     # @option opts [Date] :from 
     # @option opts [Date] :to 
     # @option opts [String] :cursor &#x60;next_cursor&#x60; of the previous answer.
@@ -369,7 +553,7 @@ module LumoAuthApiClient
     # @option opts [String] :kind 
     # @option opts [String] :category 
     # @option opts [String] :risk 
-    # @option opts [String] :outcome &#x60;blocked&#x60;: a rule stopped the action.
+    # @option opts [String] :outcome &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;).
     # @option opts [Date] :from 
     # @option opts [Date] :to 
     # @option opts [String] :cursor &#x60;next_cursor&#x60; of the previous answer.
@@ -399,7 +583,7 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && opts[:'risk'] && !allowable_values.include?(opts[:'risk'])
         fail ArgumentError, "invalid value for \"risk\", must be one of #{allowable_values}"
       end
-      allowable_values = ["succeeded", "failed", "denied", "blocked"]
+      allowable_values = ["succeeded", "failed", "denied", "blocked", "would_block", "would_ask", "asked"]
       if @api_client.config.client_side_validation && opts[:'outcome'] && !allowable_values.include?(opts[:'outcome'])
         fail ArgumentError, "invalid value for \"outcome\", must be one of #{allowable_values}"
       end
@@ -474,7 +658,7 @@ module LumoAuthApiClient
     # @option opts [String] :kind 
     # @option opts [String] :category 
     # @option opts [String] :risk 
-    # @option opts [String] :outcome 
+    # @option opts [String] :outcome As on the list of events.
     # @option opts [Date] :from 
     # @option opts [Date] :to 
     # @option opts [String] :cursor 
@@ -496,7 +680,7 @@ module LumoAuthApiClient
     # @option opts [String] :kind 
     # @option opts [String] :category 
     # @option opts [String] :risk 
-    # @option opts [String] :outcome 
+    # @option opts [String] :outcome As on the list of events.
     # @option opts [Date] :from 
     # @option opts [Date] :to 
     # @option opts [String] :cursor 
@@ -526,7 +710,7 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && opts[:'risk'] && !allowable_values.include?(opts[:'risk'])
         fail ArgumentError, "invalid value for \"risk\", must be one of #{allowable_values}"
       end
-      allowable_values = ["succeeded", "failed", "denied", "blocked"]
+      allowable_values = ["succeeded", "failed", "denied", "blocked", "would_block", "would_ask", "asked"]
       if @api_client.config.client_side_validation && opts[:'outcome'] && !allowable_values.include?(opts[:'outcome'])
         fail ArgumentError, "invalid value for \"outcome\", must be one of #{allowable_values}"
       end
@@ -791,7 +975,7 @@ module LumoAuthApiClient
     end
 
     # Replace the Lumo Tether rules
-    # Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+    # Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
     # @param org_id [String] 
     # @param admin_tether_rules_replace_request [AdminTetherRulesReplaceRequest] 
     # @param [Hash] opts the optional parameters
@@ -802,7 +986,7 @@ module LumoAuthApiClient
     end
 
     # Replace the Lumo Tether rules
-    # Replaces the whole rule set. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+    # Replaces the whole list of rules. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its &#x60;id&#x60; and its &#x60;effect&#x60; also keeps &#x60;severity&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60; and &#x60;approver&#x60; when they are not sent. The settings of the rule set (&#x60;fail&#x60;, &#x60;message&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60;, &#x60;ask_seconds&#x60;) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see &#x60;mode&#x60; in the settings.
     # @param org_id [String] 
     # @param admin_tether_rules_replace_request [AdminTetherRulesReplaceRequest] 
     # @param [Hash] opts the optional parameters
@@ -1194,7 +1378,7 @@ module LumoAuthApiClient
     end
 
     # Get the Lumo Tether settings
-    # Whether a new device waits for approval, and how long records are kept.
+    # Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
     # @return [AdminTetherSettingsGetResponse]
@@ -1204,7 +1388,7 @@ module LumoAuthApiClient
     end
 
     # Get the Lumo Tether settings
-    # Whether a new device waits for approval, and how long records are kept.
+    # Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(AdminTetherSettingsGetResponse, Integer, Hash)>] AdminTetherSettingsGetResponse data, response status code and response headers
@@ -1400,6 +1584,80 @@ module LumoAuthApiClient
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: AdminLumoTetherApi#admin_tether_tokens_create\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a Lumo Tether enrollment token
+    # Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+    # @param org_id [String] 
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [MessageResponse]
+    def admin_tether_tokens_delete(org_id, id, opts = {})
+      data, _status_code, _headers = admin_tether_tokens_delete_with_http_info(org_id, id, opts)
+      data
+    end
+
+    # Delete a Lumo Tether enrollment token
+    # Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+    # @param org_id [String] 
+    # @param id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(MessageResponse, Integer, Hash)>] MessageResponse data, response status code and response headers
+    def admin_tether_tokens_delete_with_http_info(org_id, id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminLumoTetherApi.admin_tether_tokens_delete ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminLumoTetherApi.admin_tether_tokens_delete"
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling AdminLumoTetherApi.admin_tether_tokens_delete"
+      end
+      pattern = Regexp.new(/[1-9]\d{0,8}|1\d{9}|20\d{8}|21[0-3]\d{7}|214[0-6]\d{6}|2147[0-3]\d{5}|21474[0-7]\d{4}|214748[0-2]\d{3}|2147483[0-5]\d{2}|21474836[0-3]\d|214748364[0-7]/)
+      if @api_client.config.client_side_validation && id !~ pattern
+        fail ArgumentError, "invalid value for 'id' when calling AdminLumoTetherApi.admin_tether_tokens_delete, must conform to the pattern #{pattern}."
+      end
+
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MessageResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminLumoTetherApi.admin_tether_tokens_delete",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminLumoTetherApi#admin_tether_tokens_delete\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

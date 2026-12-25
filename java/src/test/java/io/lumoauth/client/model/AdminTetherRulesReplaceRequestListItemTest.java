@@ -19,6 +19,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -71,6 +72,38 @@ public class AdminTetherRulesReplaceRequestListItemTest {
     @Test
     public void enabledTest() {
         // TODO: test enabled
+    }
+
+    /**
+     * Test the property 'severity'
+     */
+    @Test
+    public void severityTest() {
+        // TODO: test severity
+    }
+
+    /**
+     * Test the property 'mode'
+     */
+    @Test
+    public void modeTest() {
+        // TODO: test mode
+    }
+
+    /**
+     * Test the property 'monitorUntil'
+     */
+    @Test
+    public void monitorUntilTest() {
+        // TODO: test monitorUntil
+    }
+
+    /**
+     * Test the property 'approver'
+     */
+    @Test
+    public void approverTest() {
+        // TODO: test approver
     }
 
     /**

@@ -27,6 +27,14 @@ pub struct GetApprovalStatusResponse {
     pub responded_at: Option<String>,
     #[serde(rename = "approved_by", skip_serializing_if = "Option::is_none")]
     pub approved_by: Option<Box<models::GetApprovalStatusResponseApprovedBy>>,
+    /// How often the approval may be redeemed.
+    #[serde(rename = "max_uses", skip_serializing_if = "Option::is_none")]
+    pub max_uses: Option<i32>,
+    #[serde(rename = "uses_remaining", skip_serializing_if = "Option::is_none")]
+    pub uses_remaining: Option<i32>,
+    /// Set once approved: until when the approval can be redeemed.
+    #[serde(rename = "redeemable_until", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub redeemable_until: Option<Option<String>>,
 }
 
 impl GetApprovalStatusResponse {
@@ -39,6 +47,9 @@ impl GetApprovalStatusResponse {
             reason: None,
             responded_at: None,
             approved_by: None,
+            max_uses: None,
+            uses_remaining: None,
+            redeemable_until: None,
         }
     }
 }

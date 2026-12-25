@@ -6,6 +6,8 @@ All URIs are relative to *https://app.lumoauth.dev*
 |------------- | ------------- | -------------|
 |[**adminTetherDevicesApprove**](#admintetherdevicesapprove) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve | Approve a Lumo Tether device|
 |[**adminTetherDevicesGet**](#admintetherdevicesget) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId} | Get a Lumo Tether device|
+|[**adminTetherDevicesInventory**](#admintetherdevicesinventory) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory | List the inventory files of a Lumo Tether device|
+|[**adminTetherDevicesInventoryChanges**](#admintetherdevicesinventorychanges) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes | List the inventory changes of a Lumo Tether device|
 |[**adminTetherDevicesList**](#admintetherdeviceslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices | List Lumo Tether devices|
 |[**adminTetherDevicesRevoke**](#admintetherdevicesrevoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke | Revoke a Lumo Tether device|
 |[**adminTetherEventsList**](#admintethereventslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/events | List coding agent events|
@@ -21,6 +23,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 |[**adminTetherSettingsGet**](#admintethersettingsget) | **GET** /orgs/{orgId}/api/v1/admin/tether/settings | Get the Lumo Tether settings|
 |[**adminTetherSettingsUpdate**](#admintethersettingsupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/tether/settings | Update the Lumo Tether settings|
 |[**adminTetherTokensCreate**](#admintethertokenscreate) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | Create a Lumo Tether enrollment token|
+|[**adminTetherTokensDelete**](#admintethertokensdelete) | **DELETE** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token|
 |[**adminTetherTokensList**](#admintethertokenslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens|
 |[**adminTetherTokensRevoke**](#admintethertokensrevoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token|
 
@@ -76,7 +79,7 @@ const { status, data } = await apiInstance.adminTetherDevicesApprove(
 |-------------|-------------|------------------|
 |**200** | The device |  -  |
 |**404** | No such device |  -  |
-|**409** | conflict: the device does not wait for approval, or every seat is in use |  -  |
+|**409** | conflict: the device does not wait for approval, or the organization\&#39;s device allowance is used up (the message says how many devices it may have and how to get more) |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -131,6 +134,128 @@ const { status, data } = await apiInstance.adminTetherDevicesGet(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | The device |  -  |
+|**404** | No such device |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminTetherDevicesInventory**
+> AdminTetherDevicesListResponse adminTetherDevicesInventory()
+
+The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization\'s retention period are not returned.
+
+### Example
+
+```typescript
+import {
+    AdminLumoTetherApi,
+    Configuration
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminLumoTetherApi(configuration);
+
+let orgId: string; // (default to undefined)
+let deviceId: string; // (default to undefined)
+let page: number; // (optional) (default to 1)
+let limit: number; // (optional) (default to 25)
+
+const { status, data } = await apiInstance.adminTetherDevicesInventory(
+    orgId,
+    deviceId,
+    page,
+    limit
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | [**string**] |  | defaults to undefined|
+| **deviceId** | [**string**] |  | defaults to undefined|
+| **page** | [**number**] |  | (optional) defaults to 1|
+| **limit** | [**number**] |  | (optional) defaults to 25|
+
+
+### Return type
+
+**AdminTetherDevicesListResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | A page of files |  -  |
+|**404** | No such device |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminTetherDevicesInventoryChanges**
+> AdminTetherDevicesListResponse adminTetherDevicesInventoryChanges()
+
+What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization\'s retention period are not returned.
+
+### Example
+
+```typescript
+import {
+    AdminLumoTetherApi,
+    Configuration
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminLumoTetherApi(configuration);
+
+let orgId: string; // (default to undefined)
+let deviceId: string; // (default to undefined)
+let page: number; // (optional) (default to 1)
+let limit: number; // (optional) (default to 25)
+
+const { status, data } = await apiInstance.adminTetherDevicesInventoryChanges(
+    orgId,
+    deviceId,
+    page,
+    limit
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | [**string**] |  | defaults to undefined|
+| **deviceId** | [**string**] |  | defaults to undefined|
+| **page** | [**number**] |  | (optional) defaults to 1|
+| **limit** | [**number**] |  | (optional) defaults to 25|
+
+
+### Return type
+
+**AdminTetherDevicesListResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | A page of changes |  -  |
 |**404** | No such device |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -202,7 +327,7 @@ const { status, data } = await apiInstance.adminTetherDevicesList(
 # **adminTetherDevicesRevoke**
 > AdminPoppyUpdateResponse adminTetherDevicesRevoke()
 
-Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
 
 ### Example
 
@@ -278,7 +403,7 @@ let tool: 'claude-code' | 'codex' | 'copilot' | 'cursor' | 'windsurf' | 'devin' 
 let kind: 'session.start' | 'session.end' | 'prompt.submit' | 'tool.pre' | 'tool.post' | 'subagent.stop' | 'turn.stop' | 'notice' | 'model.usage'; // (optional) (default to undefined)
 let category: 'sessions' | 'prompts' | 'shell' | 'shell_output' | 'file_reads' | 'file_edits' | 'mcp' | 'web' | 'skills' | 'subagents' | 'model' | 'other'; // (optional) (default to undefined)
 let risk: 'read' | 'write' | 'execute' | 'external' | 'destructive' | 'admin'; // (optional) (default to undefined)
-let outcome: 'succeeded' | 'failed' | 'denied' | 'blocked'; //`blocked`: a rule stopped the action. (optional) (default to undefined)
+let outcome: 'succeeded' | 'failed' | 'denied' | 'blocked' | 'would_block' | 'would_ask' | 'asked'; //`blocked`: a rule stopped the action. `would_block` and `would_ask`: a rule matched and only recorded the action. `asked`: a rule put the action to a person or to the developer (the event carries `approval`). (optional) (default to undefined)
 let from: string; // (optional) (default to undefined)
 let to: string; // (optional) (default to undefined)
 let cursor: string; //`next_cursor` of the previous answer. (optional) (default to undefined)
@@ -313,7 +438,7 @@ const { status, data } = await apiInstance.adminTetherEventsList(
 | **kind** | [**&#39;session.start&#39; | &#39;session.end&#39; | &#39;prompt.submit&#39; | &#39;tool.pre&#39; | &#39;tool.post&#39; | &#39;subagent.stop&#39; | &#39;turn.stop&#39; | &#39;notice&#39; | &#39;model.usage&#39;**]**Array<&#39;session.start&#39; &#124; &#39;session.end&#39; &#124; &#39;prompt.submit&#39; &#124; &#39;tool.pre&#39; &#124; &#39;tool.post&#39; &#124; &#39;subagent.stop&#39; &#124; &#39;turn.stop&#39; &#124; &#39;notice&#39; &#124; &#39;model.usage&#39;>** |  | (optional) defaults to undefined|
 | **category** | [**&#39;sessions&#39; | &#39;prompts&#39; | &#39;shell&#39; | &#39;shell_output&#39; | &#39;file_reads&#39; | &#39;file_edits&#39; | &#39;mcp&#39; | &#39;web&#39; | &#39;skills&#39; | &#39;subagents&#39; | &#39;model&#39; | &#39;other&#39;**]**Array<&#39;sessions&#39; &#124; &#39;prompts&#39; &#124; &#39;shell&#39; &#124; &#39;shell_output&#39; &#124; &#39;file_reads&#39; &#124; &#39;file_edits&#39; &#124; &#39;mcp&#39; &#124; &#39;web&#39; &#124; &#39;skills&#39; &#124; &#39;subagents&#39; &#124; &#39;model&#39; &#124; &#39;other&#39;>** |  | (optional) defaults to undefined|
 | **risk** | [**&#39;read&#39; | &#39;write&#39; | &#39;execute&#39; | &#39;external&#39; | &#39;destructive&#39; | &#39;admin&#39;**]**Array<&#39;read&#39; &#124; &#39;write&#39; &#124; &#39;execute&#39; &#124; &#39;external&#39; &#124; &#39;destructive&#39; &#124; &#39;admin&#39;>** |  | (optional) defaults to undefined|
-| **outcome** | [**&#39;succeeded&#39; | &#39;failed&#39; | &#39;denied&#39; | &#39;blocked&#39;**]**Array<&#39;succeeded&#39; &#124; &#39;failed&#39; &#124; &#39;denied&#39; &#124; &#39;blocked&#39;>** | &#x60;blocked&#x60;: a rule stopped the action. | (optional) defaults to undefined|
+| **outcome** | [**&#39;succeeded&#39; | &#39;failed&#39; | &#39;denied&#39; | &#39;blocked&#39; | &#39;would_block&#39; | &#39;would_ask&#39; | &#39;asked&#39;**]**Array<&#39;succeeded&#39; &#124; &#39;failed&#39; &#124; &#39;denied&#39; &#124; &#39;blocked&#39; &#124; &#39;would_block&#39; &#124; &#39;would_ask&#39; &#124; &#39;asked&#39;>** | &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). | (optional) defaults to undefined|
 | **from** | [**string**] |  | (optional) defaults to undefined|
 | **to** | [**string**] |  | (optional) defaults to undefined|
 | **cursor** | [**string**] | &#x60;next_cursor&#x60; of the previous answer. | (optional) defaults to undefined|
@@ -366,7 +491,7 @@ let tool: 'claude-code' | 'codex' | 'copilot' | 'cursor' | 'windsurf' | 'devin' 
 let kind: 'session.start' | 'session.end' | 'prompt.submit' | 'tool.pre' | 'tool.post' | 'subagent.stop' | 'turn.stop' | 'notice' | 'model.usage'; // (optional) (default to undefined)
 let category: 'sessions' | 'prompts' | 'shell' | 'shell_output' | 'file_reads' | 'file_edits' | 'mcp' | 'web' | 'skills' | 'subagents' | 'model' | 'other'; // (optional) (default to undefined)
 let risk: 'read' | 'write' | 'execute' | 'external' | 'destructive' | 'admin'; // (optional) (default to undefined)
-let outcome: 'succeeded' | 'failed' | 'denied' | 'blocked'; // (optional) (default to undefined)
+let outcome: 'succeeded' | 'failed' | 'denied' | 'blocked' | 'would_block' | 'would_ask' | 'asked'; //As on the list of events. (optional) (default to undefined)
 let from: string; // (optional) (default to undefined)
 let to: string; // (optional) (default to undefined)
 let cursor: string; // (optional) (default to undefined)
@@ -401,7 +526,7 @@ const { status, data } = await apiInstance.adminTetherEventsListContent(
 | **kind** | [**&#39;session.start&#39; | &#39;session.end&#39; | &#39;prompt.submit&#39; | &#39;tool.pre&#39; | &#39;tool.post&#39; | &#39;subagent.stop&#39; | &#39;turn.stop&#39; | &#39;notice&#39; | &#39;model.usage&#39;**]**Array<&#39;session.start&#39; &#124; &#39;session.end&#39; &#124; &#39;prompt.submit&#39; &#124; &#39;tool.pre&#39; &#124; &#39;tool.post&#39; &#124; &#39;subagent.stop&#39; &#124; &#39;turn.stop&#39; &#124; &#39;notice&#39; &#124; &#39;model.usage&#39;>** |  | (optional) defaults to undefined|
 | **category** | [**&#39;sessions&#39; | &#39;prompts&#39; | &#39;shell&#39; | &#39;shell_output&#39; | &#39;file_reads&#39; | &#39;file_edits&#39; | &#39;mcp&#39; | &#39;web&#39; | &#39;skills&#39; | &#39;subagents&#39; | &#39;model&#39; | &#39;other&#39;**]**Array<&#39;sessions&#39; &#124; &#39;prompts&#39; &#124; &#39;shell&#39; &#124; &#39;shell_output&#39; &#124; &#39;file_reads&#39; &#124; &#39;file_edits&#39; &#124; &#39;mcp&#39; &#124; &#39;web&#39; &#124; &#39;skills&#39; &#124; &#39;subagents&#39; &#124; &#39;model&#39; &#124; &#39;other&#39;>** |  | (optional) defaults to undefined|
 | **risk** | [**&#39;read&#39; | &#39;write&#39; | &#39;execute&#39; | &#39;external&#39; | &#39;destructive&#39; | &#39;admin&#39;**]**Array<&#39;read&#39; &#124; &#39;write&#39; &#124; &#39;execute&#39; &#124; &#39;external&#39; &#124; &#39;destructive&#39; &#124; &#39;admin&#39;>** |  | (optional) defaults to undefined|
-| **outcome** | [**&#39;succeeded&#39; | &#39;failed&#39; | &#39;denied&#39; | &#39;blocked&#39;**]**Array<&#39;succeeded&#39; &#124; &#39;failed&#39; &#124; &#39;denied&#39; &#124; &#39;blocked&#39;>** |  | (optional) defaults to undefined|
+| **outcome** | [**&#39;succeeded&#39; | &#39;failed&#39; | &#39;denied&#39; | &#39;blocked&#39; | &#39;would_block&#39; | &#39;would_ask&#39; | &#39;asked&#39;**]**Array<&#39;succeeded&#39; &#124; &#39;failed&#39; &#124; &#39;denied&#39; &#124; &#39;blocked&#39; &#124; &#39;would_block&#39; &#124; &#39;would_ask&#39; &#124; &#39;asked&#39;>** | As on the list of events. | (optional) defaults to undefined|
 | **from** | [**string**] |  | (optional) defaults to undefined|
 | **to** | [**string**] |  | (optional) defaults to undefined|
 | **cursor** | [**string**] |  | (optional) defaults to undefined|
@@ -592,7 +717,7 @@ const { status, data } = await apiInstance.adminTetherRulesGet(
 # **adminTetherRulesReplace**
 > AdminPoppyUpdateResponse adminTetherRulesReplace(adminTetherRulesReplaceRequest)
 
-Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
 
 ### Example
 
@@ -895,7 +1020,7 @@ const { status, data } = await apiInstance.adminTetherSessionsList(
 # **adminTetherSettingsGet**
 > AdminTetherSettingsGetResponse adminTetherSettingsGet()
 
-Whether a new device waits for approval, and how long records are kept.
+Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
 
 ### Example
 
@@ -1052,6 +1177,62 @@ const { status, data } = await apiInstance.adminTetherTokensCreate(
 |-------------|-------------|------------------|
 |**201** | The token. &#x60;token&#x60; is returned only here. |  -  |
 |**422** | validation_error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminTetherTokensDelete**
+> MessageResponse adminTetherTokensDelete()
+
+Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+
+### Example
+
+```typescript
+import {
+    AdminLumoTetherApi,
+    Configuration
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminLumoTetherApi(configuration);
+
+let orgId: string; // (default to undefined)
+let id: string; // (default to undefined)
+
+const { status, data } = await apiInstance.adminTetherTokensDelete(
+    orgId,
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | [**string**] |  | defaults to undefined|
+| **id** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**MessageResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | The token is deleted |  -  |
+|**404** | No such token |  -  |
+|**409** | conflict: the token is neither revoked nor expired |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

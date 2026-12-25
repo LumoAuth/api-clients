@@ -28,7 +28,7 @@ class CheckAbacBulkRequest(BaseModel):
     CheckAbacBulkRequest
     """ # noqa: E501
     checks: List[Dict[str, Any]] = Field(description="Each {\"resourceType\", \"action\", \"resourceId\"}.")
-    user_id: Optional[StrictStr] = Field(default=None, description="Ask about this user instead of the caller, for every check. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.", alias="userId")
+    user_id: Optional[StrictStr] = Field(default=None, description="Ask about this user instead of the caller, for every check. Needs the `authz:check` scope. Required with an API key.", alias="userId")
     environment: Optional[Dict[str, Any]] = None
     __properties: ClassVar[List[str]] = ["checks", "userId", "environment"]
 

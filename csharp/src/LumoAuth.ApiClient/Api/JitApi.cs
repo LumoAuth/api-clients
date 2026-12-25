@@ -182,6 +182,52 @@ namespace LumoAuth.ApiClient.Api
         /// <returns>ApiResponse of GetRequestTokenResponse</returns>
         ApiResponse<GetRequestTokenResponse> GetRequestTokenWithHttpInfo(string orgId, string requestId);
         /// <summary>
+        /// One pending request of the review inbox
+        /// </summary>
+        /// <remarks>
+        /// Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="requestId"></param>
+        /// <returns>JitPendingRequestResponse</returns>
+        JitPendingRequestResponse JitPendingRequest(string orgId, string requestId);
+
+        /// <summary>
+        /// One pending request of the review inbox
+        /// </summary>
+        /// <remarks>
+        /// Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="requestId"></param>
+        /// <returns>ApiResponse of JitPendingRequestResponse</returns>
+        ApiResponse<JitPendingRequestResponse> JitPendingRequestWithHttpInfo(string orgId, string requestId);
+        /// <summary>
+        /// Spend one use of a just-in-time grant, for one exact call.
+        /// </summary>
+        /// <remarks>
+        /// The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="jitRedeemRequest"> (optional)</param>
+        /// <returns>JitRedeemResponse</returns>
+        JitRedeemResponse JitRedeem(string orgId, JitRedeemRequest? jitRedeemRequest = default);
+
+        /// <summary>
+        /// Spend one use of a just-in-time grant, for one exact call.
+        /// </summary>
+        /// <remarks>
+        /// The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="jitRedeemRequest"> (optional)</param>
+        /// <returns>ApiResponse of JitRedeemResponse</returns>
+        ApiResponse<JitRedeemResponse> JitRedeemWithHttpInfo(string orgId, JitRedeemRequest? jitRedeemRequest = default);
+        /// <summary>
         /// Get pending HITL requests for the tenant.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
@@ -410,6 +456,56 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (GetRequestTokenResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<GetRequestTokenResponse>> GetRequestTokenWithHttpInfoAsync(string orgId, string requestId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// One pending request of the review inbox
+        /// </summary>
+        /// <remarks>
+        /// Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="requestId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of JitPendingRequestResponse</returns>
+        System.Threading.Tasks.Task<JitPendingRequestResponse> JitPendingRequestAsync(string orgId, string requestId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// One pending request of the review inbox
+        /// </summary>
+        /// <remarks>
+        /// Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="requestId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (JitPendingRequestResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<JitPendingRequestResponse>> JitPendingRequestWithHttpInfoAsync(string orgId, string requestId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Spend one use of a just-in-time grant, for one exact call.
+        /// </summary>
+        /// <remarks>
+        /// The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="jitRedeemRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of JitRedeemResponse</returns>
+        System.Threading.Tasks.Task<JitRedeemResponse> JitRedeemAsync(string orgId, JitRedeemRequest? jitRedeemRequest = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Spend one use of a just-in-time grant, for one exact call.
+        /// </summary>
+        /// <remarks>
+        /// The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="jitRedeemRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (JitRedeemResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<JitRedeemResponse>> JitRedeemWithHttpInfoAsync(string orgId, JitRedeemRequest? jitRedeemRequest = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get pending HITL requests for the tenant.
         /// </summary>
@@ -1662,6 +1758,282 @@ namespace LumoAuth.ApiClient.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetRequestToken", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// One pending request of the review inbox Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="requestId"></param>
+        /// <returns>JitPendingRequestResponse</returns>
+        public JitPendingRequestResponse JitPendingRequest(string orgId, string requestId)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<JitPendingRequestResponse> localVarResponse = JitPendingRequestWithHttpInfo(orgId, requestId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// One pending request of the review inbox Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="requestId"></param>
+        /// <returns>ApiResponse of JitPendingRequestResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<JitPendingRequestResponse> JitPendingRequestWithHttpInfo(string orgId, string requestId)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling JitApi->JitPendingRequest");
+
+            // verify the required parameter 'requestId' is set
+            if (requestId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'requestId' when calling JitApi->JitPendingRequest");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("requestId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(requestId)); // path parameter
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<JitPendingRequestResponse>("/orgs/{orgId}/api/v1/jit/pending/{requestId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("JitPendingRequest", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// One pending request of the review inbox Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="requestId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of JitPendingRequestResponse</returns>
+        public async System.Threading.Tasks.Task<JitPendingRequestResponse> JitPendingRequestAsync(string orgId, string requestId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<JitPendingRequestResponse> localVarResponse = await JitPendingRequestWithHttpInfoAsync(orgId, requestId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// One pending request of the review inbox Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="requestId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (JitPendingRequestResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<JitPendingRequestResponse>> JitPendingRequestWithHttpInfoAsync(string orgId, string requestId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling JitApi->JitPendingRequest");
+
+            // verify the required parameter 'requestId' is set
+            if (requestId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'requestId' when calling JitApi->JitPendingRequest");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("requestId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(requestId)); // path parameter
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<JitPendingRequestResponse>("/orgs/{orgId}/api/v1/jit/pending/{requestId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("JitPendingRequest", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Spend one use of a just-in-time grant, for one exact call. The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="jitRedeemRequest"> (optional)</param>
+        /// <returns>JitRedeemResponse</returns>
+        public JitRedeemResponse JitRedeem(string orgId, JitRedeemRequest? jitRedeemRequest = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<JitRedeemResponse> localVarResponse = JitRedeemWithHttpInfo(orgId, jitRedeemRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Spend one use of a just-in-time grant, for one exact call. The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="jitRedeemRequest"> (optional)</param>
+        /// <returns>ApiResponse of JitRedeemResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<JitRedeemResponse> JitRedeemWithHttpInfo(string orgId, JitRedeemRequest? jitRedeemRequest = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling JitApi->JitRedeem");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.Data = jitRedeemRequest;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<JitRedeemResponse>("/orgs/{orgId}/api/v1/jit/redeem", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("JitRedeem", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Spend one use of a just-in-time grant, for one exact call. The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="jitRedeemRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of JitRedeemResponse</returns>
+        public async System.Threading.Tasks.Task<JitRedeemResponse> JitRedeemAsync(string orgId, JitRedeemRequest? jitRedeemRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<JitRedeemResponse> localVarResponse = await JitRedeemWithHttpInfoAsync(orgId, jitRedeemRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Spend one use of a just-in-time grant, for one exact call. The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="jitRedeemRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (JitRedeemResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<JitRedeemResponse>> JitRedeemWithHttpInfoAsync(string orgId, JitRedeemRequest? jitRedeemRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling JitApi->JitRedeem");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.Data = jitRedeemRequest;
+
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<JitRedeemResponse>("/orgs/{orgId}/api/v1/jit/redeem", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("JitRedeem", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

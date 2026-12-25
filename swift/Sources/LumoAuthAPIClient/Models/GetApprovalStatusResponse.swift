@@ -19,8 +19,13 @@ public struct GetApprovalStatusResponse: Codable, JSONEncodable, Hashable {
     public var reason: String?
     public var respondedAt: Date?
     public var approvedBy: GetApprovalStatusResponseApprovedBy?
+    /** How often the approval may be redeemed. */
+    public var maxUses: Int?
+    public var usesRemaining: Int?
+    /** Set once approved: until when the approval can be redeemed. */
+    public var redeemableUntil: Date?
 
-    public init(approvalToken: String? = nil, status: String? = nil, taskId: String? = nil, impact: String? = nil, reason: String? = nil, respondedAt: Date? = nil, approvedBy: GetApprovalStatusResponseApprovedBy? = nil) {
+    public init(approvalToken: String? = nil, status: String? = nil, taskId: String? = nil, impact: String? = nil, reason: String? = nil, respondedAt: Date? = nil, approvedBy: GetApprovalStatusResponseApprovedBy? = nil, maxUses: Int? = nil, usesRemaining: Int? = nil, redeemableUntil: Date? = nil) {
         self.approvalToken = approvalToken
         self.status = status
         self.taskId = taskId
@@ -28,6 +33,9 @@ public struct GetApprovalStatusResponse: Codable, JSONEncodable, Hashable {
         self.reason = reason
         self.respondedAt = respondedAt
         self.approvedBy = approvedBy
+        self.maxUses = maxUses
+        self.usesRemaining = usesRemaining
+        self.redeemableUntil = redeemableUntil
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -38,6 +46,9 @@ public struct GetApprovalStatusResponse: Codable, JSONEncodable, Hashable {
         case reason
         case respondedAt = "responded_at"
         case approvedBy = "approved_by"
+        case maxUses = "max_uses"
+        case usesRemaining = "uses_remaining"
+        case redeemableUntil = "redeemable_until"
     }
 
     // Encodable protocol methods
@@ -51,6 +62,9 @@ public struct GetApprovalStatusResponse: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(reason, forKey: .reason)
         try container.encodeIfPresent(respondedAt, forKey: .respondedAt)
         try container.encodeIfPresent(approvedBy, forKey: .approvedBy)
+        try container.encodeIfPresent(maxUses, forKey: .maxUses)
+        try container.encodeIfPresent(usesRemaining, forKey: .usesRemaining)
+        try container.encodeIfPresent(redeemableUntil, forKey: .redeemableUntil)
     }
 }
 

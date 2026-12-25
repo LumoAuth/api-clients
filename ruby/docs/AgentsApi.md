@@ -4,6 +4,8 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**action_record_keys**](AgentsApi.md#action_record_keys) | **GET** /orgs/{orgId}/api/v1/.well-known/action-record-keys.json | Public keys of the signed action records |
+| [**agent_approval_redeem**](AgentsApi.md#agent_approval_redeem) | **POST** /orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem | Spend one use of an approved action, for one exact call. |
 | [**agents_me_tool_calls**](AgentsApi.md#agents_me_tool_calls) | **POST** /orgs/{orgId}/api/v1/agents/me/tool-calls | Report the tool calls that the agent&#39;s host gated |
 | [**ask**](AgentsApi.md#ask) | **POST** /orgs/{orgId}/api/v1/agents/ask | Agent-friendly permission check (Natural Language style) |
 | [**attest**](AgentsApi.md#attest) | **POST** /orgs/{orgId}/api/v1/agents/{agentId}/attest | Workload attestation: exchange a cloud OIDC token for an agent access token |
@@ -19,13 +21,157 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**verify_agent_card**](AgentsApi.md#verify_agent_card) | **POST** /orgs/{orgId}/api/v1/agents/agent-card/verify | Verify a signed A2A agent card |
 
 
+## action_record_keys
+
+> <ActionRecordKeysResponse> action_record_keys(org_id)
+
+Public keys of the signed action records
+
+Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; `lumo_key_status` gives its state. Public and cacheable (Cache-Control: public, max-age=3600). Do not use this document to verify tokens.
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+
+api_instance = LumoAuthApiClient::AgentsApi.new
+org_id = 'org_id_example' # String | 
+
+begin
+  # Public keys of the signed action records
+  result = api_instance.action_record_keys(org_id)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AgentsApi->action_record_keys: #{e}"
+end
+```
+
+#### Using the action_record_keys_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ActionRecordKeysResponse>, Integer, Hash)> action_record_keys_with_http_info(org_id)
+
+```ruby
+begin
+  # Public keys of the signed action records
+  data, status_code, headers = api_instance.action_record_keys_with_http_info(org_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ActionRecordKeysResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AgentsApi->action_record_keys_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+
+### Return type
+
+[**ActionRecordKeysResponse**](ActionRecordKeysResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## agent_approval_redeem
+
+> <AgentApprovalRedeemResponse> agent_approval_redeem(org_id, token, opts)
+
+Spend one use of an approved action, for one exact call.
+
+The agent's enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with `redeemed: true`. An approval says yes once (or `max_uses` times), within ten minutes of the decision.
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+# setup authorization
+LumoAuthApiClient.configure do |config|
+  # Configure API key authorization: ApiKeyAuth
+  config.api_key['X-API-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-API-Key'] = 'Bearer'
+
+  # Configure Bearer authorization (JWT): BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LumoAuthApiClient::AgentsApi.new
+org_id = 'org_id_example' # String | 
+token = 'token_example' # String | 
+opts = {
+  agent_approval_redeem_request: LumoAuthApiClient::AgentApprovalRedeemRequest.new # AgentApprovalRedeemRequest | 
+}
+
+begin
+  # Spend one use of an approved action, for one exact call.
+  result = api_instance.agent_approval_redeem(org_id, token, opts)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AgentsApi->agent_approval_redeem: #{e}"
+end
+```
+
+#### Using the agent_approval_redeem_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AgentApprovalRedeemResponse>, Integer, Hash)> agent_approval_redeem_with_http_info(org_id, token, opts)
+
+```ruby
+begin
+  # Spend one use of an approved action, for one exact call.
+  data, status_code, headers = api_instance.agent_approval_redeem_with_http_info(org_id, token, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AgentApprovalRedeemResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AgentsApi->agent_approval_redeem_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+| **token** | **String** |  |  |
+| **agent_approval_redeem_request** | [**AgentApprovalRedeemRequest**](AgentApprovalRedeemRequest.md) |  | [optional] |
+
+### Return type
+
+[**AgentApprovalRedeemResponse**](AgentApprovalRedeemResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## agents_me_tool_calls
 
 > <AgentsMeToolCallsResponse> agents_me_tool_calls(org_id, agents_me_tool_calls_request)
 
 Report the tool calls that the agent's host gated
 
-Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
 
 ### Examples
 

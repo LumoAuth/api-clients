@@ -23,10 +23,22 @@ module LumoAuthApiClient
 
     attr_accessor :reason
 
-    # Which check produced the answer. Always pdp for a user caller.
+    # Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed.
     attr_accessor :decided_by
 
+    # Only with decided_by limit: the rule (limit_id, rule, reason, action, scope, window, on_exceed, max_count, used_count, max_amount, used_amount, currency, window_ends_at).
+    attr_accessor :limit
+
+    # Only with decided_by limit: seconds until the window ends (also in the Retry-After header); null for a limit per task.
+    attr_accessor :retry_after
+
+    # Only with decided_by limit: the rule sends a use above the ceiling to a person. Ask for an approval.
+    attr_accessor :needs_approval
+
     attr_accessor :audit_id
+
+    # Agent callers: the id of the signed action record of this decision. Also sent as the Lumo-Action-Id response header. Send it back as action_id in the tool-call report.
+    attr_accessor :action_id
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -58,7 +70,11 @@ module LumoAuthApiClient
         :'context' => :'context',
         :'reason' => :'reason',
         :'decided_by' => :'decided_by',
-        :'audit_id' => :'audit_id'
+        :'limit' => :'limit',
+        :'retry_after' => :'retry_after',
+        :'needs_approval' => :'needs_approval',
+        :'audit_id' => :'audit_id',
+        :'action_id' => :'action_id'
       }
     end
 
@@ -80,13 +96,18 @@ module LumoAuthApiClient
         :'context' => :'Object',
         :'reason' => :'String',
         :'decided_by' => :'String',
-        :'audit_id' => :'String'
+        :'limit' => :'Object',
+        :'retry_after' => :'Integer',
+        :'needs_approval' => :'Boolean',
+        :'audit_id' => :'String',
+        :'action_id' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'retry_after',
       ])
     end
 
@@ -126,8 +147,24 @@ module LumoAuthApiClient
         self.decided_by = attributes[:'decided_by']
       end
 
+      if attributes.key?(:'limit')
+        self.limit = attributes[:'limit']
+      end
+
+      if attributes.key?(:'retry_after')
+        self.retry_after = attributes[:'retry_after']
+      end
+
+      if attributes.key?(:'needs_approval')
+        self.needs_approval = attributes[:'needs_approval']
+      end
+
       if attributes.key?(:'audit_id')
         self.audit_id = attributes[:'audit_id']
+      end
+
+      if attributes.key?(:'action_id')
+        self.action_id = attributes[:'action_id']
       end
     end
 
@@ -143,7 +180,7 @@ module LumoAuthApiClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      decided_by_validator = EnumAttributeValidator.new('String', ["capability", "pdp", "deny_override"])
+      decided_by_validator = EnumAttributeValidator.new('String', ["capability", "pdp", "deny_override", "limit"])
       return false unless decided_by_validator.valid?(@decided_by)
       true
     end
@@ -165,7 +202,11 @@ module LumoAuthApiClient
           context == o.context &&
           reason == o.reason &&
           decided_by == o.decided_by &&
-          audit_id == o.audit_id
+          limit == o.limit &&
+          retry_after == o.retry_after &&
+          needs_approval == o.needs_approval &&
+          audit_id == o.audit_id &&
+          action_id == o.action_id
     end
 
     # @see the `==` method
@@ -177,7 +218,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [allowed, action, context, reason, decided_by, audit_id].hash
+      [allowed, action, context, reason, decided_by, limit, retry_after, needs_approval, audit_id, action_id].hash
     end
 
     # Builds the object from hash

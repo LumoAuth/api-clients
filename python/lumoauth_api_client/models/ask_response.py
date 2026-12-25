@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,11 +31,15 @@ class AskResponse(BaseModel):
     action: Optional[StrictStr] = None
     context: Optional[Dict[str, Any]] = None
     reason: Optional[StrictStr] = None
-    decided_by: Optional[StrictStr] = Field(default=None, description="Which check produced the answer. Always pdp for a user caller.")
+    decided_by: Optional[StrictStr] = Field(default=None, description="Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed.")
+    limit: Optional[Dict[str, Any]] = Field(default=None, description="Only with decided_by limit: the rule (limit_id, rule, reason, action, scope, window, on_exceed, max_count, used_count, max_amount, used_amount, currency, window_ends_at).")
+    retry_after: Optional[StrictInt] = Field(default=None, description="Only with decided_by limit: seconds until the window ends (also in the Retry-After header); null for a limit per task.")
+    needs_approval: Optional[StrictBool] = Field(default=None, description="Only with decided_by limit: the rule sends a use above the ceiling to a person. Ask for an approval.")
     audit_id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["allowed", "action", "context", "reason", "decided_by", "audit_id"]
+    action_id: Optional[StrictStr] = Field(default=None, description="Agent callers: the id of the signed action record of this decision. Also sent as the Lumo-Action-Id response header. Send it back as action_id in the tool-call report.")
+    __properties: ClassVar[List[str]] = ["allowed", "action", "context", "reason", "decided_by", "limit", "retry_after", "needs_approval", "audit_id", "action_id"]
 
-    # `decided_by` is one of: 'capability', 'pdp', 'deny_override'. Another value is kept as it is: a newer server can send it.
+    # `decided_by` is one of: 'capability', 'pdp', 'deny_override', 'limit'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -76,6 +80,11 @@ class AskResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if retry_after (nullable) is None
+        # and model_fields_set contains the field
+        if self.retry_after is None and "retry_after" in self.model_fields_set:
+            _dict['retry_after'] = None
+
         return _dict
 
     @classmethod
@@ -93,7 +102,11 @@ class AskResponse(BaseModel):
             "context": obj.get("context"),
             "reason": obj.get("reason"),
             "decided_by": obj.get("decided_by"),
-            "audit_id": obj.get("audit_id")
+            "limit": obj.get("limit"),
+            "retry_after": obj.get("retry_after"),
+            "needs_approval": obj.get("needs_approval"),
+            "audit_id": obj.get("audit_id"),
+            "action_id": obj.get("action_id")
         })
         return _obj
 

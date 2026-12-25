@@ -19,6 +19,8 @@ module LumoAuthApiClient
 
     attr_accessor :capabilities
 
+    attr_accessor :owner
+
     attr_accessor :workspace
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -26,6 +28,7 @@ module LumoAuthApiClient
       {
         :'identity' => :'identity',
         :'capabilities' => :'capabilities',
+        :'owner' => :'owner',
         :'workspace' => :'workspace'
       }
     end
@@ -45,6 +48,7 @@ module LumoAuthApiClient
       {
         :'identity' => :'GetCurrentAgentResponseIdentity',
         :'capabilities' => :'Array<String>',
+        :'owner' => :'GetCurrentAgentResponseOwner',
         :'workspace' => :'GetCurrentAgentResponseWorkspace'
       }
     end
@@ -52,6 +56,7 @@ module LumoAuthApiClient
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'owner',
       ])
     end
 
@@ -81,6 +86,10 @@ module LumoAuthApiClient
         end
       end
 
+      if attributes.key?(:'owner')
+        self.owner = attributes[:'owner']
+      end
+
       if attributes.key?(:'workspace')
         self.workspace = attributes[:'workspace']
       end
@@ -108,6 +117,7 @@ module LumoAuthApiClient
       self.class == o.class &&
           identity == o.identity &&
           capabilities == o.capabilities &&
+          owner == o.owner &&
           workspace == o.workspace
     end
 
@@ -120,7 +130,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [identity, capabilities, workspace].hash
+      [identity, capabilities, owner, workspace].hash
     end
 
     # Builds the object from hash

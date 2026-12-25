@@ -108,5 +108,14 @@ namespace LumoAuth.ApiClient.Test.Model
         {
             // TODO unit test for the property 'Delivery'
         }
+
+        /// <summary>
+        /// Test the property 'ApprovalUrl'
+        /// </summary>
+        [Fact]
+        public void ApprovalUrlTest()
+        {
+            // TODO unit test for the property 'ApprovalUrl'
+        }
     }
 }

@@ -23,6 +23,7 @@ import io.lumoauth.client.model.GetApprovalStatusResponseApprovedBy;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * GetApprovalStatusResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class GetApprovalStatusResponse {
   public static final String SERIALIZED_NAME_APPROVAL_TOKEN = "approval_token";
   @SerializedName(SERIALIZED_NAME_APPROVAL_TOKEN)
@@ -86,6 +87,21 @@ public class GetApprovalStatusResponse {
   @SerializedName(SERIALIZED_NAME_APPROVED_BY)
   @javax.annotation.Nullable
   private GetApprovalStatusResponseApprovedBy approvedBy;
+
+  public static final String SERIALIZED_NAME_MAX_USES = "max_uses";
+  @SerializedName(SERIALIZED_NAME_MAX_USES)
+  @javax.annotation.Nullable
+  private Integer maxUses;
+
+  public static final String SERIALIZED_NAME_USES_REMAINING = "uses_remaining";
+  @SerializedName(SERIALIZED_NAME_USES_REMAINING)
+  @javax.annotation.Nullable
+  private Integer usesRemaining;
+
+  public static final String SERIALIZED_NAME_REDEEMABLE_UNTIL = "redeemable_until";
+  @SerializedName(SERIALIZED_NAME_REDEEMABLE_UNTIL)
+  @javax.annotation.Nullable
+  private OffsetDateTime redeemableUntil;
 
   public GetApprovalStatusResponse() {
   }
@@ -223,6 +239,63 @@ public class GetApprovalStatusResponse {
   }
 
 
+  public GetApprovalStatusResponse maxUses(@javax.annotation.Nullable Integer maxUses) {
+    this.maxUses = maxUses;
+    return this;
+  }
+
+  /**
+   * How often the approval may be redeemed.
+   * @return maxUses
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxUses() {
+    return maxUses;
+  }
+
+  public void setMaxUses(@javax.annotation.Nullable Integer maxUses) {
+    this.maxUses = maxUses;
+  }
+
+
+  public GetApprovalStatusResponse usesRemaining(@javax.annotation.Nullable Integer usesRemaining) {
+    this.usesRemaining = usesRemaining;
+    return this;
+  }
+
+  /**
+   * Get usesRemaining
+   * @return usesRemaining
+   */
+  @javax.annotation.Nullable
+  public Integer getUsesRemaining() {
+    return usesRemaining;
+  }
+
+  public void setUsesRemaining(@javax.annotation.Nullable Integer usesRemaining) {
+    this.usesRemaining = usesRemaining;
+  }
+
+
+  public GetApprovalStatusResponse redeemableUntil(@javax.annotation.Nullable OffsetDateTime redeemableUntil) {
+    this.redeemableUntil = redeemableUntil;
+    return this;
+  }
+
+  /**
+   * Set once approved: until when the approval can be redeemed.
+   * @return redeemableUntil
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getRedeemableUntil() {
+    return redeemableUntil;
+  }
+
+  public void setRedeemableUntil(@javax.annotation.Nullable OffsetDateTime redeemableUntil) {
+    this.redeemableUntil = redeemableUntil;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -239,12 +312,26 @@ public class GetApprovalStatusResponse {
         Objects.equals(this.impact, getApprovalStatusResponse.impact) &&
         Objects.equals(this.reason, getApprovalStatusResponse.reason) &&
         Objects.equals(this.respondedAt, getApprovalStatusResponse.respondedAt) &&
-        Objects.equals(this.approvedBy, getApprovalStatusResponse.approvedBy);
+        Objects.equals(this.approvedBy, getApprovalStatusResponse.approvedBy) &&
+        Objects.equals(this.maxUses, getApprovalStatusResponse.maxUses) &&
+        Objects.equals(this.usesRemaining, getApprovalStatusResponse.usesRemaining) &&
+        Objects.equals(this.redeemableUntil, getApprovalStatusResponse.redeemableUntil);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(approvalToken, status, taskId, impact, reason, respondedAt, approvedBy);
+    return Objects.hash(approvalToken, status, taskId, impact, reason, respondedAt, approvedBy, maxUses, usesRemaining, redeemableUntil);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -258,6 +345,9 @@ public class GetApprovalStatusResponse {
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    respondedAt: ").append(toIndentedString(respondedAt)).append("\n");
     sb.append("    approvedBy: ").append(toIndentedString(approvedBy)).append("\n");
+    sb.append("    maxUses: ").append(toIndentedString(maxUses)).append("\n");
+    sb.append("    usesRemaining: ").append(toIndentedString(usesRemaining)).append("\n");
+    sb.append("    redeemableUntil: ").append(toIndentedString(redeemableUntil)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -279,7 +369,7 @@ public class GetApprovalStatusResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("approval_token", "status", "task_id", "impact", "reason", "responded_at", "approved_by"));
+    openapiFields = new HashSet<String>(Arrays.asList("approval_token", "status", "task_id", "impact", "reason", "responded_at", "approved_by", "max_uses", "uses_remaining", "redeemable_until"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

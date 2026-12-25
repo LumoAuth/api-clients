@@ -60,7 +60,8 @@ class AdminAgentsGenerateTokenRequest implements ModelInterface, ArrayAccess, \J
     protected static $openAPITypes = [
         'expiresIn' => 'int',
         'scopes' => 'string[]',
-        'resource' => 'string'
+        'resource' => 'string',
+        'dpopJkt' => 'string'
     ];
 
     /**
@@ -73,7 +74,8 @@ class AdminAgentsGenerateTokenRequest implements ModelInterface, ArrayAccess, \J
     protected static $openAPIFormats = [
         'expiresIn' => null,
         'scopes' => null,
-        'resource' => 'uri'
+        'resource' => 'uri',
+        'dpopJkt' => null
     ];
 
     /**
@@ -84,7 +86,8 @@ class AdminAgentsGenerateTokenRequest implements ModelInterface, ArrayAccess, \J
     protected static array $openAPINullables = [
         'expiresIn' => false,
         'scopes' => false,
-        'resource' => false
+        'resource' => false,
+        'dpopJkt' => false
     ];
 
     /**
@@ -175,7 +178,8 @@ class AdminAgentsGenerateTokenRequest implements ModelInterface, ArrayAccess, \J
     protected static $attributeMap = [
         'expiresIn' => 'expiresIn',
         'scopes' => 'scopes',
-        'resource' => 'resource'
+        'resource' => 'resource',
+        'dpopJkt' => 'dpopJkt'
     ];
 
     /**
@@ -186,7 +190,8 @@ class AdminAgentsGenerateTokenRequest implements ModelInterface, ArrayAccess, \J
     protected static $setters = [
         'expiresIn' => 'setExpiresIn',
         'scopes' => 'setScopes',
-        'resource' => 'setResource'
+        'resource' => 'setResource',
+        'dpopJkt' => 'setDpopJkt'
     ];
 
     /**
@@ -197,7 +202,8 @@ class AdminAgentsGenerateTokenRequest implements ModelInterface, ArrayAccess, \J
     protected static $getters = [
         'expiresIn' => 'getExpiresIn',
         'scopes' => 'getScopes',
-        'resource' => 'getResource'
+        'resource' => 'getResource',
+        'dpopJkt' => 'getDpopJkt'
     ];
 
     /**
@@ -260,6 +266,7 @@ class AdminAgentsGenerateTokenRequest implements ModelInterface, ArrayAccess, \J
         $this->setIfExists('expiresIn', $data ?? [], null);
         $this->setIfExists('scopes', $data ?? [], null);
         $this->setIfExists('resource', $data ?? [], null);
+        $this->setIfExists('dpopJkt', $data ?? [], null);
     }
 
     /**
@@ -288,6 +295,10 @@ class AdminAgentsGenerateTokenRequest implements ModelInterface, ArrayAccess, \J
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['dpopJkt']) && !preg_match("/^[A-Za-z0-9_-]{43}$/", $this->container['dpopJkt'])) {
+            $invalidProperties[] = "invalid value for 'dpopJkt', must be conform to the pattern /^[A-Za-z0-9_-]{43}$/.";
+        }
 
         return $invalidProperties;
     }
@@ -371,7 +382,7 @@ class AdminAgentsGenerateTokenRequest implements ModelInterface, ArrayAccess, \J
     /**
      * Sets resource
      *
-     * @param string|null $resource Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server's token lifetime. Servers that require DPoP are refused with 400.
+     * @param string|null $resource Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server's token lifetime. A server that requires DPoP needs `dpopJkt` too.
      *
      * @return self
      */
@@ -381,6 +392,38 @@ class AdminAgentsGenerateTokenRequest implements ModelInterface, ArrayAccess, \J
             throw new \InvalidArgumentException('non-nullable resource cannot be null');
         }
         $this->container['resource'] = $resource;
+
+        return $this;
+    }
+
+    /**
+     * Gets dpopJkt
+     *
+     * @return string|null
+     */
+    public function getDpopJkt()
+    {
+        return $this->container['dpopJkt'];
+    }
+
+    /**
+     * Sets dpopJkt
+     *
+     * @param string|null $dpopJkt Optional. The RFC 7638 SHA-256 thumbprint of the public JWK of the key that will present the token. The token then carries it as `cnf.jkt` (RFC 9449), `tokenType` is `DPoP`, and every request with the token needs a DPoP proof signed with that key. Required for an agent that only takes DPoP-bound tokens and for an MCP server that requires DPoP. The spelling `dpop_jkt` is accepted too.
+     *
+     * @return self
+     */
+    public function setDpopJkt($dpopJkt)
+    {
+        if (is_null($dpopJkt)) {
+            throw new \InvalidArgumentException('non-nullable dpopJkt cannot be null');
+        }
+
+        if ((!preg_match("/^[A-Za-z0-9_-]{43}$/", ObjectSerializer::toString($dpopJkt)))) {
+            throw new \InvalidArgumentException("invalid value for \$dpopJkt when calling AdminAgentsGenerateTokenRequest., must conform to the pattern /^[A-Za-z0-9_-]{43}$/.");
+        }
+
+        $this->container['dpopJkt'] = $dpopJkt;
 
         return $this;
     }

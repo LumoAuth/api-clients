@@ -4,6 +4,11 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**adminAgentLimitsCreate**](AdminAgentsAPI.md#adminagentlimitscreate) | **POST** /orgs/{orgId}/api/v1/admin/agent-limits | Create a limit rule
+[**adminAgentLimitsDelete**](AdminAgentsAPI.md#adminagentlimitsdelete) | **DELETE** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Delete a limit rule
+[**adminAgentLimitsGet**](AdminAgentsAPI.md#adminagentlimitsget) | **GET** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Get a limit rule
+[**adminAgentLimitsList**](AdminAgentsAPI.md#adminagentlimitslist) | **GET** /orgs/{orgId}/api/v1/admin/agent-limits | List limit rules
+[**adminAgentLimitsUpdate**](AdminAgentsAPI.md#adminagentlimitsupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Change a limit rule
 [**adminAgentsActivate**](AdminAgentsAPI.md#adminagentsactivate) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/activate | Activate an agent
 [**adminAgentsAgentsDisable**](AdminAgentsAPI.md#adminagentsagentsdisable) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/disable | Disable agent
 [**adminAgentsAgentsEnable**](AdminAgentsAPI.md#adminagentsagentsenable) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/enable | Enable agent
@@ -22,6 +27,268 @@ Method | HTTP request | Description
 [**patchAdminAgentsUpdate**](AdminAgentsAPI.md#patchadminagentsupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/agents/{agentId} | Update an existing agent
 [**putAdminAgentsUpdate**](AdminAgentsAPI.md#putadminagentsupdate) | **PUT** /orgs/{orgId}/api/v1/admin/agents/{agentId} | Update an existing agent
 
+
+# **adminAgentLimitsCreate**
+```swift
+    open class func adminAgentLimitsCreate(orgId: String, adminAgentLimitsCreateRequest: AdminAgentLimitsCreateRequest, completion: @escaping (_ data: AdminAgentLimitsCreateResponse?, _ error: Error?) -> Void)
+```
+
+Create a limit rule
+
+Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let adminAgentLimitsCreateRequest = AdminAgentLimitsCreateRequest(action: "action_example", agentId: "agentId_example", scope: "scope_example", window: "window_example", maxCount: 123, maxAmount: "maxAmount_example", currency: "currency_example", onExceed: "onExceed_example", enabled: false) // AdminAgentLimitsCreateRequest | 
+
+// Create a limit rule
+AdminAgentsAPI.adminAgentLimitsCreate(orgId: orgId, adminAgentLimitsCreateRequest: adminAgentLimitsCreateRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **adminAgentLimitsCreateRequest** | [**AdminAgentLimitsCreateRequest**](AdminAgentLimitsCreateRequest.md) |  | 
+
+### Return type
+
+[**AdminAgentLimitsCreateResponse**](AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminAgentLimitsDelete**
+```swift
+    open class func adminAgentLimitsDelete(orgId: String, limitId: String, completion: @escaping (_ data: MessageResponse?, _ error: Error?) -> Void)
+```
+
+Delete a limit rule
+
+Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let limitId = "limitId_example" // String | 
+
+// Delete a limit rule
+AdminAgentsAPI.adminAgentLimitsDelete(orgId: orgId, limitId: limitId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **limitId** | **String** |  | 
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminAgentLimitsGet**
+```swift
+    open class func adminAgentLimitsGet(orgId: String, limitId: String, completion: @escaping (_ data: AdminAgentLimitsCreateResponse?, _ error: Error?) -> Void)
+```
+
+Get a limit rule
+
+One rule, with what it has counted in the window that is running now.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let limitId = "limitId_example" // String | 
+
+// Get a limit rule
+AdminAgentsAPI.adminAgentLimitsGet(orgId: orgId, limitId: limitId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **limitId** | **String** |  | 
+
+### Return type
+
+[**AdminAgentLimitsCreateResponse**](AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminAgentLimitsList**
+```swift
+    open class func adminAgentLimitsList(orgId: String, agentId: String? = nil, completion: @escaping (_ data: AdminAgentLimitsListResponse?, _ error: Error?) -> Void)
+```
+
+List limit rules
+
+Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let agentId = "agentId_example" // String | Only the rules written for this agent. (optional)
+
+// List limit rules
+AdminAgentsAPI.adminAgentLimitsList(orgId: orgId, agentId: agentId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **agentId** | **String** | Only the rules written for this agent. | [optional] 
+
+### Return type
+
+[**AdminAgentLimitsListResponse**](AdminAgentLimitsListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminAgentLimitsUpdate**
+```swift
+    open class func adminAgentLimitsUpdate(orgId: String, limitId: String, adminAgentLimitsUpdateRequest: AdminAgentLimitsUpdateRequest, completion: @escaping (_ data: AdminAgentLimitsCreateResponse?, _ error: Error?) -> Void)
+```
+
+Change a limit rule
+
+Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \"max_amount\": null or \"max_count\": null to remove one ceiling; a rule keeps at least one.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let limitId = "limitId_example" // String | 
+let adminAgentLimitsUpdateRequest = AdminAgentLimitsUpdateRequest(action: "action_example", agentId: "agentId_example", scope: "scope_example", window: "window_example", maxCount: 123, maxAmount: "maxAmount_example", currency: "currency_example", onExceed: "onExceed_example", enabled: false) // AdminAgentLimitsUpdateRequest | 
+
+// Change a limit rule
+AdminAgentsAPI.adminAgentLimitsUpdate(orgId: orgId, limitId: limitId, adminAgentLimitsUpdateRequest: adminAgentLimitsUpdateRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **limitId** | **String** |  | 
+ **adminAgentLimitsUpdateRequest** | [**AdminAgentLimitsUpdateRequest**](AdminAgentLimitsUpdateRequest.md) |  | 
+
+### Return type
+
+[**AdminAgentLimitsCreateResponse**](AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **adminAgentsActivate**
 ```swift
@@ -389,7 +656,7 @@ import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
 let agentId = "agentId_example" // String | 
-let adminAgentsGenerateTokenRequest = AdminAgentsGenerateTokenRequest(expiresIn: 123, scopes: ["scopes_example"], resource: "resource_example") // AdminAgentsGenerateTokenRequest |  (optional)
+let adminAgentsGenerateTokenRequest = AdminAgentsGenerateTokenRequest(expiresIn: 123, scopes: ["scopes_example"], resource: "resource_example", dpopJkt: "dpopJkt_example") // AdminAgentsGenerateTokenRequest |  (optional)
 
 // Generate a token for the agent
 AdminAgentsAPI.adminAgentsGenerateToken(orgId: orgId, agentId: agentId, adminAgentsGenerateTokenRequest: adminAgentsGenerateTokenRequest) { (response, error) in

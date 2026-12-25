@@ -63,6 +63,7 @@ class CreateApprovalRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'impact' => 'string',
         'onBehalfOf' => 'string',
         'expiresIn' => 'int',
+        'authorizationDetails' => '\LumoAuth\ApiClient\Model\CreateApprovalRequestAuthorizationDetails',
         'meta' => '\LumoAuth\ApiClient\Model\CreateApprovalRequestMeta'
     ];
 
@@ -79,6 +80,7 @@ class CreateApprovalRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'impact' => null,
         'onBehalfOf' => null,
         'expiresIn' => null,
+        'authorizationDetails' => null,
         'meta' => null
     ];
 
@@ -91,8 +93,9 @@ class CreateApprovalRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'taskId' => false,
         'reason' => false,
         'impact' => false,
-        'onBehalfOf' => false,
+        'onBehalfOf' => true,
         'expiresIn' => false,
+        'authorizationDetails' => false,
         'meta' => false
     ];
 
@@ -187,6 +190,7 @@ class CreateApprovalRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'impact' => 'impact',
         'onBehalfOf' => 'on_behalf_of',
         'expiresIn' => 'expires_in',
+        'authorizationDetails' => 'authorization_details',
         'meta' => 'meta'
     ];
 
@@ -201,6 +205,7 @@ class CreateApprovalRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'impact' => 'setImpact',
         'onBehalfOf' => 'setOnBehalfOf',
         'expiresIn' => 'setExpiresIn',
+        'authorizationDetails' => 'setAuthorizationDetails',
         'meta' => 'setMeta'
     ];
 
@@ -215,6 +220,7 @@ class CreateApprovalRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         'impact' => 'getImpact',
         'onBehalfOf' => 'getOnBehalfOf',
         'expiresIn' => 'getExpiresIn',
+        'authorizationDetails' => 'getAuthorizationDetails',
         'meta' => 'getMeta'
     ];
 
@@ -280,6 +286,7 @@ class CreateApprovalRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('impact', $data ?? [], null);
         $this->setIfExists('onBehalfOf', $data ?? [], null);
         $this->setIfExists('expiresIn', $data ?? [], 120);
+        $this->setIfExists('authorizationDetails', $data ?? [], null);
         $this->setIfExists('meta', $data ?? [], null);
     }
 
@@ -427,14 +434,21 @@ class CreateApprovalRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets onBehalfOf
      *
-     * @param string|null $onBehalfOf User id or email the agent acts for (delegation required). When it is the agent's owner, the request also goes to the organization's Slack and Discord approval channels that have agent approvals switched on.
+     * @param string|null $onBehalfOf Leave it out (or send null) to ask the agent's own owner: that form is on every plan, needs no delegation switch, always waits in the owner's approvals inbox in the portal, and counts against the plan's monthly agent approvals. A user id or email asks that user instead and needs \"May act on behalf of users\" on the agent, also when it names the owner. A request for the owner also goes to the owner's LumoAuth app and to the organization's Slack and Discord approval channels that have agent approvals switched on.
      *
      * @return self
      */
     public function setOnBehalfOf($onBehalfOf)
     {
         if (is_null($onBehalfOf)) {
-            throw new \InvalidArgumentException('non-nullable onBehalfOf cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'onBehalfOf');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('onBehalfOf', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['onBehalfOf'] = $onBehalfOf;
 
@@ -472,6 +486,33 @@ class CreateApprovalRequest implements ModelInterface, ArrayAccess, \JsonSeriali
         }
 
         $this->container['expiresIn'] = $expiresIn;
+
+        return $this;
+    }
+
+    /**
+     * Gets authorizationDetails
+     *
+     * @return \LumoAuth\ApiClient\Model\CreateApprovalRequestAuthorizationDetails|null
+     */
+    public function getAuthorizationDetails()
+    {
+        return $this->container['authorizationDetails'];
+    }
+
+    /**
+     * Sets authorizationDetails
+     *
+     * @param \LumoAuth\ApiClient\Model\CreateApprovalRequestAuthorizationDetails|null $authorizationDetails authorizationDetails
+     *
+     * @return self
+     */
+    public function setAuthorizationDetails($authorizationDetails)
+    {
+        if (is_null($authorizationDetails)) {
+            throw new \InvalidArgumentException('non-nullable authorizationDetails cannot be null');
+        }
+        $this->container['authorizationDetails'] = $authorizationDetails;
 
         return $this;
     }

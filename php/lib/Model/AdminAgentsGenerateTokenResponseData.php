@@ -61,6 +61,7 @@ class AdminAgentsGenerateTokenResponseData implements ModelInterface, ArrayAcces
         'accessToken' => 'string',
         'tokenType' => 'string',
         'expiresIn' => 'int',
+        'dpopJkt' => 'string',
         'jti' => 'string',
         'scopes' => 'string[]',
         'resource' => 'string'
@@ -77,6 +78,7 @@ class AdminAgentsGenerateTokenResponseData implements ModelInterface, ArrayAcces
         'accessToken' => null,
         'tokenType' => null,
         'expiresIn' => null,
+        'dpopJkt' => null,
         'jti' => null,
         'scopes' => null,
         'resource' => null
@@ -91,6 +93,7 @@ class AdminAgentsGenerateTokenResponseData implements ModelInterface, ArrayAcces
         'accessToken' => false,
         'tokenType' => false,
         'expiresIn' => false,
+        'dpopJkt' => true,
         'jti' => false,
         'scopes' => false,
         'resource' => true
@@ -185,6 +188,7 @@ class AdminAgentsGenerateTokenResponseData implements ModelInterface, ArrayAcces
         'accessToken' => 'accessToken',
         'tokenType' => 'tokenType',
         'expiresIn' => 'expiresIn',
+        'dpopJkt' => 'dpopJkt',
         'jti' => 'jti',
         'scopes' => 'scopes',
         'resource' => 'resource'
@@ -199,6 +203,7 @@ class AdminAgentsGenerateTokenResponseData implements ModelInterface, ArrayAcces
         'accessToken' => 'setAccessToken',
         'tokenType' => 'setTokenType',
         'expiresIn' => 'setExpiresIn',
+        'dpopJkt' => 'setDpopJkt',
         'jti' => 'setJti',
         'scopes' => 'setScopes',
         'resource' => 'setResource'
@@ -213,6 +218,7 @@ class AdminAgentsGenerateTokenResponseData implements ModelInterface, ArrayAcces
         'accessToken' => 'getAccessToken',
         'tokenType' => 'getTokenType',
         'expiresIn' => 'getExpiresIn',
+        'dpopJkt' => 'getDpopJkt',
         'jti' => 'getJti',
         'scopes' => 'getScopes',
         'resource' => 'getResource'
@@ -259,6 +265,21 @@ class AdminAgentsGenerateTokenResponseData implements ModelInterface, ArrayAcces
         return self::$openAPIModelName;
     }
 
+    public const TOKEN_TYPE_BEARER = 'Bearer';
+    public const TOKEN_TYPE_DPO_P = 'DPoP';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTokenTypeAllowableValues()
+    {
+        return [
+            self::TOKEN_TYPE_BEARER,
+            self::TOKEN_TYPE_DPO_P,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -278,6 +299,7 @@ class AdminAgentsGenerateTokenResponseData implements ModelInterface, ArrayAcces
         $this->setIfExists('accessToken', $data ?? [], null);
         $this->setIfExists('tokenType', $data ?? [], null);
         $this->setIfExists('expiresIn', $data ?? [], null);
+        $this->setIfExists('dpopJkt', $data ?? [], null);
         $this->setIfExists('jti', $data ?? [], null);
         $this->setIfExists('scopes', $data ?? [], null);
         $this->setIfExists('resource', $data ?? [], null);
@@ -309,6 +331,15 @@ class AdminAgentsGenerateTokenResponseData implements ModelInterface, ArrayAcces
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getTokenTypeAllowableValues();
+        if (!is_null($this->container['tokenType']) && !in_array($this->container['tokenType'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'tokenType', must be one of '%s'",
+                $this->container['tokenType'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -365,7 +396,7 @@ class AdminAgentsGenerateTokenResponseData implements ModelInterface, ArrayAcces
     /**
      * Sets tokenType
      *
-     * @param string|null $tokenType tokenType
+     * @param string|null $tokenType `DPoP` when the token is bound to a key (`dpopJkt` was sent): send it as `Authorization: DPoP <token>` with a proof.
      *
      * @return self
      */
@@ -374,6 +405,7 @@ class AdminAgentsGenerateTokenResponseData implements ModelInterface, ArrayAcces
         if (is_null($tokenType)) {
             throw new \InvalidArgumentException('non-nullable tokenType cannot be null');
         }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['tokenType'] = $tokenType;
 
         return $this;
@@ -402,6 +434,40 @@ class AdminAgentsGenerateTokenResponseData implements ModelInterface, ArrayAcces
             throw new \InvalidArgumentException('non-nullable expiresIn cannot be null');
         }
         $this->container['expiresIn'] = $expiresIn;
+
+        return $this;
+    }
+
+    /**
+     * Gets dpopJkt
+     *
+     * @return string|null
+     */
+    public function getDpopJkt()
+    {
+        return $this->container['dpopJkt'];
+    }
+
+    /**
+     * Sets dpopJkt
+     *
+     * @param string|null $dpopJkt The key thumbprint the token is bound to (`cnf.jkt`), or null for a bearer token.
+     *
+     * @return self
+     */
+    public function setDpopJkt($dpopJkt)
+    {
+        if (is_null($dpopJkt)) {
+            array_push($this->openAPINullablesSetToNull, 'dpopJkt');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('dpopJkt', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['dpopJkt'] = $dpopJkt;
 
         return $this;
     }

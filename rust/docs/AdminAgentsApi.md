@@ -4,6 +4,11 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**admin_agent_limits_create**](AdminAgentsApi.md#admin_agent_limits_create) | **POST** /orgs/{orgId}/api/v1/admin/agent-limits | Create a limit rule
+[**admin_agent_limits_delete**](AdminAgentsApi.md#admin_agent_limits_delete) | **DELETE** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Delete a limit rule
+[**admin_agent_limits_get**](AdminAgentsApi.md#admin_agent_limits_get) | **GET** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Get a limit rule
+[**admin_agent_limits_list**](AdminAgentsApi.md#admin_agent_limits_list) | **GET** /orgs/{orgId}/api/v1/admin/agent-limits | List limit rules
+[**admin_agent_limits_update**](AdminAgentsApi.md#admin_agent_limits_update) | **PATCH** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Change a limit rule
 [**admin_agents_activate**](AdminAgentsApi.md#admin_agents_activate) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/activate | Activate an agent
 [**admin_agents_agents_disable**](AdminAgentsApi.md#admin_agents_agents_disable) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/disable | Disable agent
 [**admin_agents_agents_enable**](AdminAgentsApi.md#admin_agents_agents_enable) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/enable | Enable agent
@@ -22,6 +27,162 @@ Method | HTTP request | Description
 [**patch_admin_agents_update**](AdminAgentsApi.md#patch_admin_agents_update) | **PATCH** /orgs/{orgId}/api/v1/admin/agents/{agentId} | Update an existing agent
 [**put_admin_agents_update**](AdminAgentsApi.md#put_admin_agents_update) | **PUT** /orgs/{orgId}/api/v1/admin/agents/{agentId} | Update an existing agent
 
+
+
+## admin_agent_limits_create
+
+> models::AdminAgentLimitsCreateResponse admin_agent_limits_create(org_id, admin_agent_limits_create_request)
+Create a limit rule
+
+Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | **String** |  | [required] |
+**admin_agent_limits_create_request** | [**AdminAgentLimitsCreateRequest**](AdminAgentLimitsCreateRequest.md) |  | [required] |
+
+### Return type
+
+[**models::AdminAgentLimitsCreateResponse**](AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## admin_agent_limits_delete
+
+> models::MessageResponse admin_agent_limits_delete(org_id, limit_id)
+Delete a limit rule
+
+Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | **String** |  | [required] |
+**limit_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## admin_agent_limits_get
+
+> models::AdminAgentLimitsCreateResponse admin_agent_limits_get(org_id, limit_id)
+Get a limit rule
+
+One rule, with what it has counted in the window that is running now.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | **String** |  | [required] |
+**limit_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::AdminAgentLimitsCreateResponse**](AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## admin_agent_limits_list
+
+> models::AdminAgentLimitsListResponse admin_agent_limits_list(org_id, agent_id)
+List limit rules
+
+Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | **String** |  | [required] |
+**agent_id** | Option<**String**> | Only the rules written for this agent. |  |
+
+### Return type
+
+[**models::AdminAgentLimitsListResponse**](AdminAgentLimitsListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## admin_agent_limits_update
+
+> models::AdminAgentLimitsCreateResponse admin_agent_limits_update(org_id, limit_id, admin_agent_limits_update_request)
+Change a limit rule
+
+Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \"max_amount\": null or \"max_count\": null to remove one ceiling; a rule keeps at least one.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | **String** |  | [required] |
+**limit_id** | **String** |  | [required] |
+**admin_agent_limits_update_request** | [**AdminAgentLimitsUpdateRequest**](AdminAgentLimitsUpdateRequest.md) |  | [required] |
+
+### Return type
+
+[**models::AdminAgentLimitsCreateResponse**](AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## admin_agents_activate

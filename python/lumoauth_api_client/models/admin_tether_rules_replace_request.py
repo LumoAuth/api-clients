@@ -18,6 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
@@ -32,10 +33,15 @@ class AdminTetherRulesReplaceRequest(BaseModel):
     version: Optional[StrictInt] = Field(default=None, description="The version the change was made from. When the stored version is another one, nothing is changed and the answer is 409. Without it there is no such check.")
     fail: Optional[StrictStr] = Field(default=None, description="What a device does when it cannot read its rules. Not sent: no change.")
     message: Optional[Annotated[str, Field(strict=True, max_length=300)]] = Field(default=None, description="What the coding agent is told when a rule blocks it. Not sent: no change.")
+    mode: Optional[StrictStr] = Field(default=None, description="monitor: every rule records what it would have done and blocks nothing. enforce: Deny and Ask rules apply, except the rules that are in monitor mode themselves. A new organization starts with monitor. Not sent: no change.")
+    monitor_until: Optional[date] = Field(default=None, description="With mode monitor: the day (UTC) from which the rules enforce by themselves. null: until mode is set to enforce. Not sent: no change, and null when mode is sent as enforce.")
+    ask_seconds: Optional[Annotated[int, Field(le=300, strict=True, ge=30)]] = Field(default=None, description="How long an Ask rule waits for a person before the action is blocked. Not sent: no change.")
     list: Annotated[List[AdminTetherRulesReplaceRequestListItem], Field(max_length=200)]
-    __properties: ClassVar[List[str]] = ["version", "fail", "message", "list"]
+    __properties: ClassVar[List[str]] = ["version", "fail", "message", "mode", "monitor_until", "ask_seconds", "list"]
 
     # `fail` is one of: 'open', 'closed'. Another value is kept as it is: a newer server can send it.
+
+    # `mode` is one of: 'enforce', 'monitor'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -83,6 +89,11 @@ class AdminTetherRulesReplaceRequest(BaseModel):
                 if _item_list:
                     _items.append(_item_list.to_dict())
             _dict['list'] = _items
+        # set to None if monitor_until (nullable) is None
+        # and model_fields_set contains the field
+        if self.monitor_until is None and "monitor_until" in self.model_fields_set:
+            _dict['monitor_until'] = None
+
         return _dict
 
     @classmethod
@@ -98,6 +109,9 @@ class AdminTetherRulesReplaceRequest(BaseModel):
             "version": obj.get("version"),
             "fail": obj.get("fail"),
             "message": obj.get("message"),
+            "mode": obj.get("mode"),
+            "monitor_until": obj.get("monitor_until"),
+            "ask_seconds": obj.get("ask_seconds"),
             "list": [AdminTetherRulesReplaceRequestListItem.from_dict(_item) for _item in obj["list"]] if obj.get("list") is not None else None
         })
         return _obj

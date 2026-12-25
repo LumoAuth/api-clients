@@ -66,7 +66,10 @@ class AgentsMeToolCallsRequestCallsItem implements ModelInterface, ArrayAccess, 
         'argumentsSha256' => 'string',
         'auditId' => 'string',
         'occurredAt' => '\DateTime',
-        'errorCode' => 'string'
+        'errorCode' => 'string',
+        'actionId' => 'string',
+        'taskId' => 'string',
+        'traceparent' => 'string'
     ];
 
     /**
@@ -85,7 +88,10 @@ class AgentsMeToolCallsRequestCallsItem implements ModelInterface, ArrayAccess, 
         'argumentsSha256' => null,
         'auditId' => null,
         'occurredAt' => 'date-time',
-        'errorCode' => null
+        'errorCode' => null,
+        'actionId' => null,
+        'taskId' => null,
+        'traceparent' => null
     ];
 
     /**
@@ -102,7 +108,10 @@ class AgentsMeToolCallsRequestCallsItem implements ModelInterface, ArrayAccess, 
         'argumentsSha256' => false,
         'auditId' => false,
         'occurredAt' => false,
-        'errorCode' => false
+        'errorCode' => false,
+        'actionId' => false,
+        'taskId' => false,
+        'traceparent' => false
     ];
 
     /**
@@ -199,7 +208,10 @@ class AgentsMeToolCallsRequestCallsItem implements ModelInterface, ArrayAccess, 
         'argumentsSha256' => 'arguments_sha256',
         'auditId' => 'audit_id',
         'occurredAt' => 'occurred_at',
-        'errorCode' => 'error_code'
+        'errorCode' => 'error_code',
+        'actionId' => 'action_id',
+        'taskId' => 'task_id',
+        'traceparent' => 'traceparent'
     ];
 
     /**
@@ -216,7 +228,10 @@ class AgentsMeToolCallsRequestCallsItem implements ModelInterface, ArrayAccess, 
         'argumentsSha256' => 'setArgumentsSha256',
         'auditId' => 'setAuditId',
         'occurredAt' => 'setOccurredAt',
-        'errorCode' => 'setErrorCode'
+        'errorCode' => 'setErrorCode',
+        'actionId' => 'setActionId',
+        'taskId' => 'setTaskId',
+        'traceparent' => 'setTraceparent'
     ];
 
     /**
@@ -233,7 +248,10 @@ class AgentsMeToolCallsRequestCallsItem implements ModelInterface, ArrayAccess, 
         'argumentsSha256' => 'getArgumentsSha256',
         'auditId' => 'getAuditId',
         'occurredAt' => 'getOccurredAt',
-        'errorCode' => 'getErrorCode'
+        'errorCode' => 'getErrorCode',
+        'actionId' => 'getActionId',
+        'taskId' => 'getTaskId',
+        'traceparent' => 'getTraceparent'
     ];
 
     /**
@@ -342,6 +360,9 @@ class AgentsMeToolCallsRequestCallsItem implements ModelInterface, ArrayAccess, 
         $this->setIfExists('auditId', $data ?? [], null);
         $this->setIfExists('occurredAt', $data ?? [], null);
         $this->setIfExists('errorCode', $data ?? [], null);
+        $this->setIfExists('actionId', $data ?? [], null);
+        $this->setIfExists('taskId', $data ?? [], null);
+        $this->setIfExists('traceparent', $data ?? [], null);
     }
 
     /**
@@ -417,6 +438,14 @@ class AgentsMeToolCallsRequestCallsItem implements ModelInterface, ArrayAccess, 
 
         if (!is_null($this->container['errorCode']) && !preg_match("/^[A-Za-z0-9_.:-]{1,64}$/", $this->container['errorCode'])) {
             $invalidProperties[] = "invalid value for 'errorCode', must be conform to the pattern /^[A-Za-z0-9_.:-]{1,64}$/.";
+        }
+
+        if (!is_null($this->container['actionId']) && !preg_match("/^act_[0-9a-f]{24}$/", $this->container['actionId'])) {
+            $invalidProperties[] = "invalid value for 'actionId', must be conform to the pattern /^act_[0-9a-f]{24}$/.";
+        }
+
+        if (!is_null($this->container['taskId']) && (mb_strlen($this->container['taskId']) > 100)) {
+            $invalidProperties[] = "invalid value for 'taskId', the character length must be smaller than or equal to 100.";
         }
 
         return $invalidProperties;
@@ -702,6 +731,96 @@ class AgentsMeToolCallsRequestCallsItem implements ModelInterface, ArrayAccess, 
         }
 
         $this->container['errorCode'] = $errorCode;
+
+        return $this;
+    }
+
+    /**
+     * Gets actionId
+     *
+     * @return string|null
+     */
+    public function getActionId()
+    {
+        return $this->container['actionId'];
+    }
+
+    /**
+     * Sets actionId
+     *
+     * @param string|null $actionId The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent.
+     *
+     * @return self
+     */
+    public function setActionId($actionId)
+    {
+        if (is_null($actionId)) {
+            throw new \InvalidArgumentException('non-nullable actionId cannot be null');
+        }
+
+        if ((!preg_match("/^act_[0-9a-f]{24}$/", ObjectSerializer::toString($actionId)))) {
+            throw new \InvalidArgumentException("invalid value for \$actionId when calling AgentsMeToolCallsRequestCallsItem., must conform to the pattern /^act_[0-9a-f]{24}$/.");
+        }
+
+        $this->container['actionId'] = $actionId;
+
+        return $this;
+    }
+
+    /**
+     * Gets taskId
+     *
+     * @return string|null
+     */
+    public function getTaskId()
+    {
+        return $this->container['taskId'];
+    }
+
+    /**
+     * Sets taskId
+     *
+     * @param string|null $taskId The task that the call belongs to.
+     *
+     * @return self
+     */
+    public function setTaskId($taskId)
+    {
+        if (is_null($taskId)) {
+            throw new \InvalidArgumentException('non-nullable taskId cannot be null');
+        }
+        if ((mb_strlen($taskId) > 100)) {
+            throw new \InvalidArgumentException('invalid length for $taskId when calling AgentsMeToolCallsRequestCallsItem., must be smaller than or equal to 100.');
+        }
+
+        $this->container['taskId'] = $taskId;
+
+        return $this;
+    }
+
+    /**
+     * Gets traceparent
+     *
+     * @return string|null
+     */
+    public function getTraceparent()
+    {
+        return $this->container['traceparent'];
+    }
+
+    /**
+     * Sets traceparent
+     *
+     * @param string|null $traceparent W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used.
+     *
+     * @return self
+     */
+    public function setTraceparent($traceparent)
+    {
+        if (is_null($traceparent)) {
+            throw new \InvalidArgumentException('non-nullable traceparent cannot be null');
+        }
+        $this->container['traceparent'] = $traceparent;
 
         return $this;
     }

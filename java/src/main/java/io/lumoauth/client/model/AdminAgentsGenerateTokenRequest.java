@@ -51,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminAgentsGenerateTokenRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class AdminAgentsGenerateTokenRequest {
   public static final String SERIALIZED_NAME_EXPIRES_IN = "expiresIn";
   @SerializedName(SERIALIZED_NAME_EXPIRES_IN)
@@ -67,6 +67,11 @@ public class AdminAgentsGenerateTokenRequest {
   @SerializedName(SERIALIZED_NAME_RESOURCE)
   @javax.annotation.Nullable
   private URI resource;
+
+  public static final String SERIALIZED_NAME_DPOP_JKT = "dpopJkt";
+  @SerializedName(SERIALIZED_NAME_DPOP_JKT)
+  @javax.annotation.Nullable
+  private String dpopJkt;
 
   public AdminAgentsGenerateTokenRequest() {
   }
@@ -123,7 +128,7 @@ public class AdminAgentsGenerateTokenRequest {
   }
 
   /**
-   * Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server&#39;s token lifetime. Servers that require DPoP are refused with 400.
+   * Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server&#39;s token lifetime. A server that requires DPoP needs &#x60;dpopJkt&#x60; too.
    * @return resource
    */
   @javax.annotation.Nullable
@@ -133,6 +138,25 @@ public class AdminAgentsGenerateTokenRequest {
 
   public void setResource(@javax.annotation.Nullable URI resource) {
     this.resource = resource;
+  }
+
+
+  public AdminAgentsGenerateTokenRequest dpopJkt(@javax.annotation.Nullable String dpopJkt) {
+    this.dpopJkt = dpopJkt;
+    return this;
+  }
+
+  /**
+   * Optional. The RFC 7638 SHA-256 thumbprint of the public JWK of the key that will present the token. The token then carries it as &#x60;cnf.jkt&#x60; (RFC 9449), &#x60;tokenType&#x60; is &#x60;DPoP&#x60;, and every request with the token needs a DPoP proof signed with that key. Required for an agent that only takes DPoP-bound tokens and for an MCP server that requires DPoP. The spelling &#x60;dpop_jkt&#x60; is accepted too.
+   * @return dpopJkt
+   */
+  @javax.annotation.Nullable
+  public String getDpopJkt() {
+    return dpopJkt;
+  }
+
+  public void setDpopJkt(@javax.annotation.Nullable String dpopJkt) {
+    this.dpopJkt = dpopJkt;
   }
 
 
@@ -148,12 +172,13 @@ public class AdminAgentsGenerateTokenRequest {
     AdminAgentsGenerateTokenRequest adminAgentsGenerateTokenRequest = (AdminAgentsGenerateTokenRequest) o;
     return Objects.equals(this.expiresIn, adminAgentsGenerateTokenRequest.expiresIn) &&
         Objects.equals(this.scopes, adminAgentsGenerateTokenRequest.scopes) &&
-        Objects.equals(this.resource, adminAgentsGenerateTokenRequest.resource);
+        Objects.equals(this.resource, adminAgentsGenerateTokenRequest.resource) &&
+        Objects.equals(this.dpopJkt, adminAgentsGenerateTokenRequest.dpopJkt);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(expiresIn, scopes, resource);
+    return Objects.hash(expiresIn, scopes, resource, dpopJkt);
   }
 
   @Override
@@ -163,6 +188,7 @@ public class AdminAgentsGenerateTokenRequest {
     sb.append("    expiresIn: ").append(toIndentedString(expiresIn)).append("\n");
     sb.append("    scopes: ").append(toIndentedString(scopes)).append("\n");
     sb.append("    resource: ").append(toIndentedString(resource)).append("\n");
+    sb.append("    dpopJkt: ").append(toIndentedString(dpopJkt)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -184,7 +210,7 @@ public class AdminAgentsGenerateTokenRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("expiresIn", "scopes", "resource"));
+    openapiFields = new HashSet<String>(Arrays.asList("expiresIn", "scopes", "resource", "dpopJkt"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -212,6 +238,9 @@ public class AdminAgentsGenerateTokenRequest {
       }
       if ((jsonObj.get("resource") != null && !jsonObj.get("resource").isJsonNull()) && !jsonObj.get("resource").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `resource` to be a primitive type in the JSON string but got `%s`", jsonObj.get("resource").toString()));
+      }
+      if ((jsonObj.get("dpopJkt") != null && !jsonObj.get("dpopJkt").isJsonNull()) && !jsonObj.get("dpopJkt").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `dpopJkt` to be a primitive type in the JSON string but got `%s`", jsonObj.get("dpopJkt").toString()));
       }
   }
 

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **ResourceType** | **string** |  | 
 **Action** | **string** |  | 
 **ResourceId** | Pointer to **string** |  | [optional] 
-**UserId** | Pointer to **string** | Ask about this user instead of the caller. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key. | [optional] 
+**UserId** | Pointer to **string** | Ask about this user instead of the caller. Needs the &#x60;authz:check&#x60; scope. Required with an API key. | [optional] 
 **Environment** | Pointer to **map[string]interface{}** | Values of defined environment attributes. | [optional] 
 
 ## Methods

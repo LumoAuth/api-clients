@@ -38,5 +38,60 @@ export interface AdminTetherSettingsGetResponseData {
      * @memberof AdminTetherSettingsGetResponseData
      */
     'effective_retention_days'?: number | null;
+    /**
+     * What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done.
+     * @type {string}
+     * @memberof AdminTetherSettingsGetResponseData
+     */
+    'mode'?: AdminTetherSettingsGetResponseDataMode;
+    /**
+     * Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce.
+     * @type {string}
+     * @memberof AdminTetherSettingsGetResponseData
+     */
+    'mode_reason'?: AdminTetherSettingsGetResponseDataModeReason | null;
+    /**
+     * Lumo Tether device seats that the organization holds. Rules deny while every enrolled device has a seat.
+     * @type {number}
+     * @memberof AdminTetherSettingsGetResponseData
+     */
+    'device_seats'?: number;
+    /**
+     * Devices that hold a place now: active devices, and waiting ones while approval is required.
+     * @type {number}
+     * @memberof AdminTetherSettingsGetResponseData
+     */
+    'devices'?: number;
+    /**
+     * How many devices the organization may have. The larger of free_devices and device_seats; exactly device_seats while the mode is enforce for the plan. null: no limit.
+     * @type {number}
+     * @memberof AdminTetherSettingsGetResponseData
+     */
+    'device_allowance'?: number | null;
+    /**
+     * Devices that every plan records at no charge.
+     * @type {number}
+     * @memberof AdminTetherSettingsGetResponseData
+     */
+    'free_devices'?: number;
 }
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum AdminTetherSettingsGetResponseDataMode {
+    ENFORCE = 'enforce',
+    RECORD = 'record'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum AdminTetherSettingsGetResponseDataModeReason {
+    PLAN = 'plan',
+    SEATS = 'seats',
+    TRIAL = 'trial'
+}
+
 

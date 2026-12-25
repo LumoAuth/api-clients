@@ -184,6 +184,131 @@ namespace LumoAuth.ApiClient.Api
         /// <returns>ApiResponse of AdminMcpServersListResponse</returns>
         ApiResponse<AdminMcpServersListResponse> AdminMcpServersListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? search = default);
         /// <summary>
+        /// Create or replace the server key of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (&#x60;server_key&#x60;, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With &#x60;public_key&#x60; it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersServerKeyCreateRequest"> (optional)</param>
+        /// <returns>AdminMcpServersServerKeyCreateResponse</returns>
+        AdminMcpServersServerKeyCreateResponse AdminMcpServersServerKeyCreate(string orgId, string serverId, AdminMcpServersServerKeyCreateRequest? adminMcpServersServerKeyCreateRequest = default);
+
+        /// <summary>
+        /// Create or replace the server key of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (&#x60;server_key&#x60;, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With &#x60;public_key&#x60; it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersServerKeyCreateRequest"> (optional)</param>
+        /// <returns>ApiResponse of AdminMcpServersServerKeyCreateResponse</returns>
+        ApiResponse<AdminMcpServersServerKeyCreateResponse> AdminMcpServersServerKeyCreateWithHttpInfo(string orgId, string serverId, AdminMcpServersServerKeyCreateRequest? adminMcpServersServerKeyCreateRequest = default);
+        /// <summary>
+        /// Remove every server key of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <returns>MessageResponse</returns>
+        MessageResponse AdminMcpServersServerKeyRevoke(string orgId, string serverId);
+
+        /// <summary>
+        /// Remove every server key of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <returns>ApiResponse of MessageResponse</returns>
+        ApiResponse<MessageResponse> AdminMcpServersServerKeyRevokeWithHttpInfo(string orgId, string serverId);
+        /// <summary>
+        /// Approve tool definitions of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (&#x60;waiting_hash&#x60; from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send &#x60;\&quot;all\&quot;: true&#x60; with &#x60;waiting_version&#x60; from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; (name and hash of each waiting definition) as they are now.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsApproveRequest"></param>
+        /// <returns>AdminMcpServersToolsApproveResponse</returns>
+        AdminMcpServersToolsApproveResponse AdminMcpServersToolsApprove(string orgId, string serverId, AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest);
+
+        /// <summary>
+        /// Approve tool definitions of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (&#x60;waiting_hash&#x60; from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send &#x60;\&quot;all\&quot;: true&#x60; with &#x60;waiting_version&#x60; from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; (name and hash of each waiting definition) as they are now.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsApproveRequest"></param>
+        /// <returns>ApiResponse of AdminMcpServersToolsApproveResponse</returns>
+        ApiResponse<AdminMcpServersToolsApproveResponse> AdminMcpServersToolsApproveWithHttpInfo(string orgId, string serverId, AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest);
+        /// <summary>
+        /// Set the kind of a tool of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// The kind (&#x60;read&#x60;, &#x60;write&#x60;, &#x60;execute&#x60;, &#x60;external&#x60;, &#x60;destructive&#x60; or &#x60;admin&#x60;) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. &#x60;kind: null&#x60; returns to that default. The list of tools shows the kind that they suggest now as &#x60;suggested_kind&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsKindRequest"></param>
+        /// <returns>MessageResponse</returns>
+        MessageResponse AdminMcpServersToolsKind(string orgId, string serverId, AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest);
+
+        /// <summary>
+        /// Set the kind of a tool of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// The kind (&#x60;read&#x60;, &#x60;write&#x60;, &#x60;execute&#x60;, &#x60;external&#x60;, &#x60;destructive&#x60; or &#x60;admin&#x60;) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. &#x60;kind: null&#x60; returns to that default. The list of tools shows the kind that they suggest now as &#x60;suggested_kind&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsKindRequest"></param>
+        /// <returns>ApiResponse of MessageResponse</returns>
+        ApiResponse<MessageResponse> AdminMcpServersToolsKindWithHttpInfo(string orgId, string serverId, AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest);
+        /// <summary>
+        /// List the tools of an MCP server (tool inventory)
+        /// </summary>
+        /// <remarks>
+        /// The tools that the MCP server reported, each with its state: &#x60;approved&#x60;, &#x60;new&#x60; (never approved) or &#x60;changed&#x60; (a definition that differs from the approved one waits). A tool whose name cannot be granted (&#x60;grantable: false&#x60;) stays &#x60;new&#x60;, has no &#x60;waiting_hash&#x60; and cannot be approved. &#x60;include&#x3D;definitions&#x60; adds the approved and the waiting definition of each tool.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="include"> (optional)</param>
+        /// <param name="state">Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)</param>
+        /// <returns>AdminMcpServersToolsListResponse</returns>
+        AdminMcpServersToolsListResponse AdminMcpServersToolsList(string orgId, string serverId, string? include = default, string? state = default);
+
+        /// <summary>
+        /// List the tools of an MCP server (tool inventory)
+        /// </summary>
+        /// <remarks>
+        /// The tools that the MCP server reported, each with its state: &#x60;approved&#x60;, &#x60;new&#x60; (never approved) or &#x60;changed&#x60; (a definition that differs from the approved one waits). A tool whose name cannot be granted (&#x60;grantable: false&#x60;) stays &#x60;new&#x60;, has no &#x60;waiting_hash&#x60; and cannot be approved. &#x60;include&#x3D;definitions&#x60; adds the approved and the waiting definition of each tool.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="include"> (optional)</param>
+        /// <param name="state">Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)</param>
+        /// <returns>ApiResponse of AdminMcpServersToolsListResponse</returns>
+        ApiResponse<AdminMcpServersToolsListResponse> AdminMcpServersToolsListWithHttpInfo(string orgId, string serverId, string? include = default, string? state = default);
+        /// <summary>
         /// List the people allowed to call tools of an MCP server
         /// </summary>
         /// <remarks>
@@ -498,6 +623,141 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminMcpServersListResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<AdminMcpServersListResponse>> AdminMcpServersListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? search = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Create or replace the server key of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (&#x60;server_key&#x60;, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With &#x60;public_key&#x60; it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersServerKeyCreateRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpServersServerKeyCreateResponse</returns>
+        System.Threading.Tasks.Task<AdminMcpServersServerKeyCreateResponse> AdminMcpServersServerKeyCreateAsync(string orgId, string serverId, AdminMcpServersServerKeyCreateRequest? adminMcpServersServerKeyCreateRequest = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create or replace the server key of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (&#x60;server_key&#x60;, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With &#x60;public_key&#x60; it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersServerKeyCreateRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpServersServerKeyCreateResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AdminMcpServersServerKeyCreateResponse>> AdminMcpServersServerKeyCreateWithHttpInfoAsync(string orgId, string serverId, AdminMcpServersServerKeyCreateRequest? adminMcpServersServerKeyCreateRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Remove every server key of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MessageResponse</returns>
+        System.Threading.Tasks.Task<MessageResponse> AdminMcpServersServerKeyRevokeAsync(string orgId, string serverId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Remove every server key of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MessageResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<MessageResponse>> AdminMcpServersServerKeyRevokeWithHttpInfoAsync(string orgId, string serverId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Approve tool definitions of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (&#x60;waiting_hash&#x60; from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send &#x60;\&quot;all\&quot;: true&#x60; with &#x60;waiting_version&#x60; from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; (name and hash of each waiting definition) as they are now.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsApproveRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpServersToolsApproveResponse</returns>
+        System.Threading.Tasks.Task<AdminMcpServersToolsApproveResponse> AdminMcpServersToolsApproveAsync(string orgId, string serverId, AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Approve tool definitions of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (&#x60;waiting_hash&#x60; from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send &#x60;\&quot;all\&quot;: true&#x60; with &#x60;waiting_version&#x60; from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; (name and hash of each waiting definition) as they are now.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsApproveRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpServersToolsApproveResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AdminMcpServersToolsApproveResponse>> AdminMcpServersToolsApproveWithHttpInfoAsync(string orgId, string serverId, AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Set the kind of a tool of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// The kind (&#x60;read&#x60;, &#x60;write&#x60;, &#x60;execute&#x60;, &#x60;external&#x60;, &#x60;destructive&#x60; or &#x60;admin&#x60;) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. &#x60;kind: null&#x60; returns to that default. The list of tools shows the kind that they suggest now as &#x60;suggested_kind&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsKindRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MessageResponse</returns>
+        System.Threading.Tasks.Task<MessageResponse> AdminMcpServersToolsKindAsync(string orgId, string serverId, AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Set the kind of a tool of an MCP server
+        /// </summary>
+        /// <remarks>
+        /// The kind (&#x60;read&#x60;, &#x60;write&#x60;, &#x60;execute&#x60;, &#x60;external&#x60;, &#x60;destructive&#x60; or &#x60;admin&#x60;) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. &#x60;kind: null&#x60; returns to that default. The list of tools shows the kind that they suggest now as &#x60;suggested_kind&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsKindRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MessageResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<MessageResponse>> AdminMcpServersToolsKindWithHttpInfoAsync(string orgId, string serverId, AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List the tools of an MCP server (tool inventory)
+        /// </summary>
+        /// <remarks>
+        /// The tools that the MCP server reported, each with its state: &#x60;approved&#x60;, &#x60;new&#x60; (never approved) or &#x60;changed&#x60; (a definition that differs from the approved one waits). A tool whose name cannot be granted (&#x60;grantable: false&#x60;) stays &#x60;new&#x60;, has no &#x60;waiting_hash&#x60; and cannot be approved. &#x60;include&#x3D;definitions&#x60; adds the approved and the waiting definition of each tool.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="include"> (optional)</param>
+        /// <param name="state">Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpServersToolsListResponse</returns>
+        System.Threading.Tasks.Task<AdminMcpServersToolsListResponse> AdminMcpServersToolsListAsync(string orgId, string serverId, string? include = default, string? state = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List the tools of an MCP server (tool inventory)
+        /// </summary>
+        /// <remarks>
+        /// The tools that the MCP server reported, each with its state: &#x60;approved&#x60;, &#x60;new&#x60; (never approved) or &#x60;changed&#x60; (a definition that differs from the approved one waits). A tool whose name cannot be granted (&#x60;grantable: false&#x60;) stays &#x60;new&#x60;, has no &#x60;waiting_hash&#x60; and cannot be approved. &#x60;include&#x3D;definitions&#x60; adds the approved and the waiting definition of each tool.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="include"> (optional)</param>
+        /// <param name="state">Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpServersToolsListResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AdminMcpServersToolsListResponse>> AdminMcpServersToolsListWithHttpInfoAsync(string orgId, string serverId, string? include = default, string? state = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List the people allowed to call tools of an MCP server
         /// </summary>
@@ -1977,6 +2237,825 @@ namespace LumoAuth.ApiClient.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AdminMcpServersList", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or replace the server key of an MCP server The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (&#x60;server_key&#x60;, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With &#x60;public_key&#x60; it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersServerKeyCreateRequest"> (optional)</param>
+        /// <returns>AdminMcpServersServerKeyCreateResponse</returns>
+        public AdminMcpServersServerKeyCreateResponse AdminMcpServersServerKeyCreate(string orgId, string serverId, AdminMcpServersServerKeyCreateRequest? adminMcpServersServerKeyCreateRequest = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersServerKeyCreateResponse> localVarResponse = AdminMcpServersServerKeyCreateWithHttpInfo(orgId, serverId, adminMcpServersServerKeyCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or replace the server key of an MCP server The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (&#x60;server_key&#x60;, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With &#x60;public_key&#x60; it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersServerKeyCreateRequest"> (optional)</param>
+        /// <returns>ApiResponse of AdminMcpServersServerKeyCreateResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersServerKeyCreateResponse> AdminMcpServersServerKeyCreateWithHttpInfo(string orgId, string serverId, AdminMcpServersServerKeyCreateRequest? adminMcpServersServerKeyCreateRequest = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersServerKeyCreate");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersServerKeyCreate");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.Data = adminMcpServersServerKeyCreateRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<AdminMcpServersServerKeyCreateResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersServerKeyCreate", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create or replace the server key of an MCP server The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (&#x60;server_key&#x60;, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With &#x60;public_key&#x60; it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersServerKeyCreateRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpServersServerKeyCreateResponse</returns>
+        public async System.Threading.Tasks.Task<AdminMcpServersServerKeyCreateResponse> AdminMcpServersServerKeyCreateAsync(string orgId, string serverId, AdminMcpServersServerKeyCreateRequest? adminMcpServersServerKeyCreateRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersServerKeyCreateResponse> localVarResponse = await AdminMcpServersServerKeyCreateWithHttpInfoAsync(orgId, serverId, adminMcpServersServerKeyCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create or replace the server key of an MCP server The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (&#x60;server_key&#x60;, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With &#x60;public_key&#x60; it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersServerKeyCreateRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpServersServerKeyCreateResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersServerKeyCreateResponse>> AdminMcpServersServerKeyCreateWithHttpInfoAsync(string orgId, string serverId, AdminMcpServersServerKeyCreateRequest? adminMcpServersServerKeyCreateRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersServerKeyCreate");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersServerKeyCreate");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.Data = adminMcpServersServerKeyCreateRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AdminMcpServersServerKeyCreateResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersServerKeyCreate", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Remove every server key of an MCP server After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <returns>MessageResponse</returns>
+        public MessageResponse AdminMcpServersServerKeyRevoke(string orgId, string serverId)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> localVarResponse = AdminMcpServersServerKeyRevokeWithHttpInfo(orgId, serverId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove every server key of an MCP server After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <returns>ApiResponse of MessageResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> AdminMcpServersServerKeyRevokeWithHttpInfo(string orgId, string serverId)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersServerKeyRevoke");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersServerKeyRevoke");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Delete<MessageResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersServerKeyRevoke", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Remove every server key of an MCP server After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MessageResponse</returns>
+        public async System.Threading.Tasks.Task<MessageResponse> AdminMcpServersServerKeyRevokeAsync(string orgId, string serverId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> localVarResponse = await AdminMcpServersServerKeyRevokeWithHttpInfoAsync(orgId, serverId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove every server key of an MCP server After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MessageResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<MessageResponse>> AdminMcpServersServerKeyRevokeWithHttpInfoAsync(string orgId, string serverId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersServerKeyRevoke");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersServerKeyRevoke");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.DeleteAsync<MessageResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersServerKeyRevoke", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Approve tool definitions of an MCP server Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (&#x60;waiting_hash&#x60; from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send &#x60;\&quot;all\&quot;: true&#x60; with &#x60;waiting_version&#x60; from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; (name and hash of each waiting definition) as they are now.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsApproveRequest"></param>
+        /// <returns>AdminMcpServersToolsApproveResponse</returns>
+        public AdminMcpServersToolsApproveResponse AdminMcpServersToolsApprove(string orgId, string serverId, AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersToolsApproveResponse> localVarResponse = AdminMcpServersToolsApproveWithHttpInfo(orgId, serverId, adminMcpServersToolsApproveRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Approve tool definitions of an MCP server Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (&#x60;waiting_hash&#x60; from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send &#x60;\&quot;all\&quot;: true&#x60; with &#x60;waiting_version&#x60; from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; (name and hash of each waiting definition) as they are now.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsApproveRequest"></param>
+        /// <returns>ApiResponse of AdminMcpServersToolsApproveResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersToolsApproveResponse> AdminMcpServersToolsApproveWithHttpInfo(string orgId, string serverId, AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersToolsApprove");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersToolsApprove");
+
+            // verify the required parameter 'adminMcpServersToolsApproveRequest' is set
+            if (adminMcpServersToolsApproveRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminMcpServersToolsApproveRequest' when calling AdminMcpApi->AdminMcpServersToolsApprove");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.Data = adminMcpServersToolsApproveRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<AdminMcpServersToolsApproveResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersToolsApprove", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Approve tool definitions of an MCP server Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (&#x60;waiting_hash&#x60; from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send &#x60;\&quot;all\&quot;: true&#x60; with &#x60;waiting_version&#x60; from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; (name and hash of each waiting definition) as they are now.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsApproveRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpServersToolsApproveResponse</returns>
+        public async System.Threading.Tasks.Task<AdminMcpServersToolsApproveResponse> AdminMcpServersToolsApproveAsync(string orgId, string serverId, AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersToolsApproveResponse> localVarResponse = await AdminMcpServersToolsApproveWithHttpInfoAsync(orgId, serverId, adminMcpServersToolsApproveRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Approve tool definitions of an MCP server Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (&#x60;waiting_hash&#x60; from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send &#x60;\&quot;all\&quot;: true&#x60; with &#x60;waiting_version&#x60; from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; (name and hash of each waiting definition) as they are now.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsApproveRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpServersToolsApproveResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersToolsApproveResponse>> AdminMcpServersToolsApproveWithHttpInfoAsync(string orgId, string serverId, AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersToolsApprove");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersToolsApprove");
+
+            // verify the required parameter 'adminMcpServersToolsApproveRequest' is set
+            if (adminMcpServersToolsApproveRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminMcpServersToolsApproveRequest' when calling AdminMcpApi->AdminMcpServersToolsApprove");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.Data = adminMcpServersToolsApproveRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AdminMcpServersToolsApproveResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersToolsApprove", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set the kind of a tool of an MCP server The kind (&#x60;read&#x60;, &#x60;write&#x60;, &#x60;execute&#x60;, &#x60;external&#x60;, &#x60;destructive&#x60; or &#x60;admin&#x60;) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. &#x60;kind: null&#x60; returns to that default. The list of tools shows the kind that they suggest now as &#x60;suggested_kind&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsKindRequest"></param>
+        /// <returns>MessageResponse</returns>
+        public MessageResponse AdminMcpServersToolsKind(string orgId, string serverId, AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> localVarResponse = AdminMcpServersToolsKindWithHttpInfo(orgId, serverId, adminMcpServersToolsKindRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set the kind of a tool of an MCP server The kind (&#x60;read&#x60;, &#x60;write&#x60;, &#x60;execute&#x60;, &#x60;external&#x60;, &#x60;destructive&#x60; or &#x60;admin&#x60;) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. &#x60;kind: null&#x60; returns to that default. The list of tools shows the kind that they suggest now as &#x60;suggested_kind&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsKindRequest"></param>
+        /// <returns>ApiResponse of MessageResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> AdminMcpServersToolsKindWithHttpInfo(string orgId, string serverId, AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersToolsKind");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersToolsKind");
+
+            // verify the required parameter 'adminMcpServersToolsKindRequest' is set
+            if (adminMcpServersToolsKindRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminMcpServersToolsKindRequest' when calling AdminMcpApi->AdminMcpServersToolsKind");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.Data = adminMcpServersToolsKindRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<MessageResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersToolsKind", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set the kind of a tool of an MCP server The kind (&#x60;read&#x60;, &#x60;write&#x60;, &#x60;execute&#x60;, &#x60;external&#x60;, &#x60;destructive&#x60; or &#x60;admin&#x60;) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. &#x60;kind: null&#x60; returns to that default. The list of tools shows the kind that they suggest now as &#x60;suggested_kind&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsKindRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MessageResponse</returns>
+        public async System.Threading.Tasks.Task<MessageResponse> AdminMcpServersToolsKindAsync(string orgId, string serverId, AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> localVarResponse = await AdminMcpServersToolsKindWithHttpInfoAsync(orgId, serverId, adminMcpServersToolsKindRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set the kind of a tool of an MCP server The kind (&#x60;read&#x60;, &#x60;write&#x60;, &#x60;execute&#x60;, &#x60;external&#x60;, &#x60;destructive&#x60; or &#x60;admin&#x60;) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. &#x60;kind: null&#x60; returns to that default. The list of tools shows the kind that they suggest now as &#x60;suggested_kind&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="adminMcpServersToolsKindRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MessageResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<MessageResponse>> AdminMcpServersToolsKindWithHttpInfoAsync(string orgId, string serverId, AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersToolsKind");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersToolsKind");
+
+            // verify the required parameter 'adminMcpServersToolsKindRequest' is set
+            if (adminMcpServersToolsKindRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminMcpServersToolsKindRequest' when calling AdminMcpApi->AdminMcpServersToolsKind");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.Data = adminMcpServersToolsKindRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<MessageResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersToolsKind", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the tools of an MCP server (tool inventory) The tools that the MCP server reported, each with its state: &#x60;approved&#x60;, &#x60;new&#x60; (never approved) or &#x60;changed&#x60; (a definition that differs from the approved one waits). A tool whose name cannot be granted (&#x60;grantable: false&#x60;) stays &#x60;new&#x60;, has no &#x60;waiting_hash&#x60; and cannot be approved. &#x60;include&#x3D;definitions&#x60; adds the approved and the waiting definition of each tool.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="include"> (optional)</param>
+        /// <param name="state">Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)</param>
+        /// <returns>AdminMcpServersToolsListResponse</returns>
+        public AdminMcpServersToolsListResponse AdminMcpServersToolsList(string orgId, string serverId, string? include = default, string? state = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersToolsListResponse> localVarResponse = AdminMcpServersToolsListWithHttpInfo(orgId, serverId, include, state);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the tools of an MCP server (tool inventory) The tools that the MCP server reported, each with its state: &#x60;approved&#x60;, &#x60;new&#x60; (never approved) or &#x60;changed&#x60; (a definition that differs from the approved one waits). A tool whose name cannot be granted (&#x60;grantable: false&#x60;) stays &#x60;new&#x60;, has no &#x60;waiting_hash&#x60; and cannot be approved. &#x60;include&#x3D;definitions&#x60; adds the approved and the waiting definition of each tool.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="include"> (optional)</param>
+        /// <param name="state">Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)</param>
+        /// <returns>ApiResponse of AdminMcpServersToolsListResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersToolsListResponse> AdminMcpServersToolsListWithHttpInfo(string orgId, string serverId, string? include = default, string? state = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersToolsList");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersToolsList");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            if (include != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "include", include));
+            }
+            if (state != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "state", state));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<AdminMcpServersToolsListResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersToolsList", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the tools of an MCP server (tool inventory) The tools that the MCP server reported, each with its state: &#x60;approved&#x60;, &#x60;new&#x60; (never approved) or &#x60;changed&#x60; (a definition that differs from the approved one waits). A tool whose name cannot be granted (&#x60;grantable: false&#x60;) stays &#x60;new&#x60;, has no &#x60;waiting_hash&#x60; and cannot be approved. &#x60;include&#x3D;definitions&#x60; adds the approved and the waiting definition of each tool.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="include"> (optional)</param>
+        /// <param name="state">Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpServersToolsListResponse</returns>
+        public async System.Threading.Tasks.Task<AdminMcpServersToolsListResponse> AdminMcpServersToolsListAsync(string orgId, string serverId, string? include = default, string? state = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersToolsListResponse> localVarResponse = await AdminMcpServersToolsListWithHttpInfoAsync(orgId, serverId, include, state, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the tools of an MCP server (tool inventory) The tools that the MCP server reported, each with its state: &#x60;approved&#x60;, &#x60;new&#x60; (never approved) or &#x60;changed&#x60; (a definition that differs from the approved one waits). A tool whose name cannot be granted (&#x60;grantable: false&#x60;) stays &#x60;new&#x60;, has no &#x60;waiting_hash&#x60; and cannot be approved. &#x60;include&#x3D;definitions&#x60; adds the approved and the waiting definition of each tool.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="include"> (optional)</param>
+        /// <param name="state">Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpServersToolsListResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminMcpServersToolsListResponse>> AdminMcpServersToolsListWithHttpInfoAsync(string orgId, string serverId, string? include = default, string? state = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpServersToolsList");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling AdminMcpApi->AdminMcpServersToolsList");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            if (include != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "include", include));
+            }
+            if (state != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "state", state));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<AdminMcpServersToolsListResponse>("/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpServersToolsList", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

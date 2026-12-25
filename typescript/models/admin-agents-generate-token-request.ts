@@ -33,10 +33,16 @@ export interface AdminAgentsGenerateTokenRequest {
      */
     'scopes'?: Array<string>;
     /**
-     * Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server\'s token lifetime. Servers that require DPoP are refused with 400.
+     * Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server\'s token lifetime. A server that requires DPoP needs `dpopJkt` too.
      * @type {string}
      * @memberof AdminAgentsGenerateTokenRequest
      */
     'resource'?: string;
+    /**
+     * Optional. The RFC 7638 SHA-256 thumbprint of the public JWK of the key that will present the token. The token then carries it as `cnf.jkt` (RFC 9449), `tokenType` is `DPoP`, and every request with the token needs a DPoP proof signed with that key. Required for an agent that only takes DPoP-bound tokens and for an MCP server that requires DPoP. The spelling `dpop_jkt` is accepted too.
+     * @type {string}
+     * @memberof AdminAgentsGenerateTokenRequest
+     */
+    'dpopJkt'?: string;
 }
 

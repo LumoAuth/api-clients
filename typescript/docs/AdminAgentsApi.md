@@ -4,6 +4,11 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**adminAgentLimitsCreate**](#adminagentlimitscreate) | **POST** /orgs/{orgId}/api/v1/admin/agent-limits | Create a limit rule|
+|[**adminAgentLimitsDelete**](#adminagentlimitsdelete) | **DELETE** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Delete a limit rule|
+|[**adminAgentLimitsGet**](#adminagentlimitsget) | **GET** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Get a limit rule|
+|[**adminAgentLimitsList**](#adminagentlimitslist) | **GET** /orgs/{orgId}/api/v1/admin/agent-limits | List limit rules|
+|[**adminAgentLimitsUpdate**](#adminagentlimitsupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Change a limit rule|
 |[**adminAgentsActivate**](#adminagentsactivate) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/activate | Activate an agent|
 |[**adminAgentsAgentsDisable**](#adminagentsagentsdisable) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/disable | Disable agent|
 |[**adminAgentsAgentsEnable**](#adminagentsagentsenable) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/enable | Enable agent|
@@ -21,6 +26,288 @@ All URIs are relative to *https://app.lumoauth.dev*
 |[**adminAgentsSetScopes**](#adminagentssetscopes) | **PUT** /orgs/{orgId}/api/v1/admin/agents/{agentId}/scopes | Update agent scopes/capabilities|
 |[**patchAdminAgentsUpdate**](#patchadminagentsupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/agents/{agentId} | Update an existing agent|
 |[**putAdminAgentsUpdate**](#putadminagentsupdate) | **PUT** /orgs/{orgId}/api/v1/admin/agents/{agentId} | Update an existing agent|
+
+# **adminAgentLimitsCreate**
+> AdminAgentLimitsCreateResponse adminAgentLimitsCreate(adminAgentLimitsCreateRequest)
+
+Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+
+### Example
+
+```typescript
+import {
+    AdminAgentsApi,
+    Configuration,
+    AdminAgentLimitsCreateRequest
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminAgentsApi(configuration);
+
+let orgId: string; // (default to undefined)
+let adminAgentLimitsCreateRequest: AdminAgentLimitsCreateRequest; //
+
+const { status, data } = await apiInstance.adminAgentLimitsCreate(
+    orgId,
+    adminAgentLimitsCreateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **adminAgentLimitsCreateRequest** | **AdminAgentLimitsCreateRequest**|  | |
+| **orgId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**AdminAgentLimitsCreateResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**201** | The rule |  -  |
+|**400** | invalid_request: a field is missing or malformed; details.field names it |  -  |
+|**403** | plan_limit_reached: the plan allows no further rule |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminAgentLimitsDelete**
+> MessageResponse adminAgentLimitsDelete()
+
+Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+
+### Example
+
+```typescript
+import {
+    AdminAgentsApi,
+    Configuration
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminAgentsApi(configuration);
+
+let orgId: string; // (default to undefined)
+let limitId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.adminAgentLimitsDelete(
+    orgId,
+    limitId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | [**string**] |  | defaults to undefined|
+| **limitId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**MessageResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Deleted |  -  |
+|**404** | Limit rule not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminAgentLimitsGet**
+> AdminAgentLimitsCreateResponse adminAgentLimitsGet()
+
+One rule, with what it has counted in the window that is running now.
+
+### Example
+
+```typescript
+import {
+    AdminAgentsApi,
+    Configuration
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminAgentsApi(configuration);
+
+let orgId: string; // (default to undefined)
+let limitId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.adminAgentLimitsGet(
+    orgId,
+    limitId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | [**string**] |  | defaults to undefined|
+| **limitId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**AdminAgentLimitsCreateResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | The rule |  -  |
+|**404** | Limit rule not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminAgentLimitsList**
+> AdminAgentLimitsListResponse adminAgentLimitsList()
+
+Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+
+### Example
+
+```typescript
+import {
+    AdminAgentsApi,
+    Configuration
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminAgentsApi(configuration);
+
+let orgId: string; // (default to undefined)
+let agentId: string; //Only the rules written for this agent. (optional) (default to undefined)
+
+const { status, data } = await apiInstance.adminAgentLimitsList(
+    orgId,
+    agentId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | [**string**] |  | defaults to undefined|
+| **agentId** | [**string**] | Only the rules written for this agent. | (optional) defaults to undefined|
+
+
+### Return type
+
+**AdminAgentLimitsListResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | The rules |  -  |
+|**404** | agent_id names no agent of this organization |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminAgentLimitsUpdate**
+> AdminAgentLimitsCreateResponse adminAgentLimitsUpdate(adminAgentLimitsUpdateRequest)
+
+Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \"max_amount\": null or \"max_count\": null to remove one ceiling; a rule keeps at least one.
+
+### Example
+
+```typescript
+import {
+    AdminAgentsApi,
+    Configuration,
+    AdminAgentLimitsUpdateRequest
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminAgentsApi(configuration);
+
+let orgId: string; // (default to undefined)
+let limitId: string; // (default to undefined)
+let adminAgentLimitsUpdateRequest: AdminAgentLimitsUpdateRequest; //
+
+const { status, data } = await apiInstance.adminAgentLimitsUpdate(
+    orgId,
+    limitId,
+    adminAgentLimitsUpdateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **adminAgentLimitsUpdateRequest** | **AdminAgentLimitsUpdateRequest**|  | |
+| **orgId** | [**string**] |  | defaults to undefined|
+| **limitId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**AdminAgentLimitsCreateResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | The rule |  -  |
+|**400** | invalid_request: a field is malformed; details.field names it |  -  |
+|**404** | Limit rule not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **adminAgentsActivate**
 > AdminAgentsActivateResponse adminAgentsActivate()
@@ -478,7 +765,7 @@ const { status, data } = await apiInstance.adminAgentsGenerateToken(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | A generated agent token. The token value is returned ONCE. |  -  |
-|**400** | Inactive agent, an agent that only takes DPoP-bound tokens (a minted token cannot be bound to its key), requested scopes outside the agent\&#39;s capabilities, a resource that is not an active MCP server of this organization, or expiresIn above 3600 without a resource. |  -  |
+|**400** | Inactive agent, an agent or MCP server that only takes DPoP-bound tokens when no &#x60;dpopJkt&#x60; was sent (the message names the field), a &#x60;dpopJkt&#x60; that is not a SHA-256 JWK thumbprint, requested scopes outside the agent\&#39;s capabilities, a resource that is not an active MCP server of this organization, or expiresIn above 3600 without a resource. |  -  |
 |**401** | Authentication required. |  -  |
 |**403** | Admin privileges required. |  -  |
 |**404** | Organization or agent not found. |  -  |

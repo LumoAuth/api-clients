@@ -60,6 +60,7 @@ class GetCurrentAgentResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPITypes = [
         'identity' => '\LumoAuth\ApiClient\Model\GetCurrentAgentResponseIdentity',
         'capabilities' => 'string[]',
+        'owner' => '\LumoAuth\ApiClient\Model\GetCurrentAgentResponseOwner',
         'workspace' => '\LumoAuth\ApiClient\Model\GetCurrentAgentResponseWorkspace'
     ];
 
@@ -73,6 +74,7 @@ class GetCurrentAgentResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPIFormats = [
         'identity' => null,
         'capabilities' => null,
+        'owner' => null,
         'workspace' => null
     ];
 
@@ -84,6 +86,7 @@ class GetCurrentAgentResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static array $openAPINullables = [
         'identity' => false,
         'capabilities' => false,
+        'owner' => true,
         'workspace' => false
     ];
 
@@ -175,6 +178,7 @@ class GetCurrentAgentResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $attributeMap = [
         'identity' => 'identity',
         'capabilities' => 'capabilities',
+        'owner' => 'owner',
         'workspace' => 'workspace'
     ];
 
@@ -186,6 +190,7 @@ class GetCurrentAgentResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $setters = [
         'identity' => 'setIdentity',
         'capabilities' => 'setCapabilities',
+        'owner' => 'setOwner',
         'workspace' => 'setWorkspace'
     ];
 
@@ -197,6 +202,7 @@ class GetCurrentAgentResponse implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $getters = [
         'identity' => 'getIdentity',
         'capabilities' => 'getCapabilities',
+        'owner' => 'getOwner',
         'workspace' => 'getWorkspace'
     ];
 
@@ -259,6 +265,7 @@ class GetCurrentAgentResponse implements ModelInterface, ArrayAccess, \JsonSeria
     {
         $this->setIfExists('identity', $data ?? [], null);
         $this->setIfExists('capabilities', $data ?? [], null);
+        $this->setIfExists('owner', $data ?? [], null);
         $this->setIfExists('workspace', $data ?? [], null);
     }
 
@@ -354,6 +361,40 @@ class GetCurrentAgentResponse implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable capabilities cannot be null');
         }
         $this->container['capabilities'] = $capabilities;
+
+        return $this;
+    }
+
+    /**
+     * Gets owner
+     *
+     * @return \LumoAuth\ApiClient\Model\GetCurrentAgentResponseOwner|null
+     */
+    public function getOwner()
+    {
+        return $this->container['owner'];
+    }
+
+    /**
+     * Sets owner
+     *
+     * @param \LumoAuth\ApiClient\Model\GetCurrentAgentResponseOwner|null $owner owner
+     *
+     * @return self
+     */
+    public function setOwner($owner)
+    {
+        if (is_null($owner)) {
+            array_push($this->openAPINullablesSetToNull, 'owner');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('owner', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['owner'] = $owner;
 
         return $this;
     }

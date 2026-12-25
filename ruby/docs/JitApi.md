@@ -11,6 +11,8 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**evaluate_task**](JitApi.md#evaluate_task) | **POST** /orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate | CAEP: Trigger continuous access evaluation for a task. |
 | [**get_request_status**](JitApi.md#get_request_status) | **GET** /orgs/{orgId}/api/v1/jit/request/{requestId}/status | Get the status of a JIT permission request. |
 | [**get_request_token**](JitApi.md#get_request_token) | **POST** /orgs/{orgId}/api/v1/jit/request/{requestId}/token | Exchange an approved JIT request for a downscoped token. |
+| [**jit_pending_request**](JitApi.md#jit_pending_request) | **GET** /orgs/{orgId}/api/v1/jit/pending/{requestId} | One pending request of the review inbox |
+| [**jit_redeem**](JitApi.md#jit_redeem) | **POST** /orgs/{orgId}/api/v1/jit/redeem | Spend one use of a just-in-time grant, for one exact call. |
 | [**list_pending_requests**](JitApi.md#list_pending_requests) | **GET** /orgs/{orgId}/api/v1/jit/pending | Get pending HITL requests for the tenant. |
 | [**request_permission**](JitApi.md#request_permission) | **POST** /orgs/{orgId}/api/v1/jit/request | Request a JIT permission using RFC 9396 authorization_details. |
 
@@ -511,6 +513,150 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## jit_pending_request
+
+> <JitPendingRequestResponse> jit_pending_request(org_id, request_id)
+
+One pending request of the review inbox
+
+Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (`jit.approve`), and for the user whose own consent the request waits for. `can_decide` says whether the caller's approve or deny would be accepted, and `reason` why not.
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+# setup authorization
+LumoAuthApiClient.configure do |config|
+  # Configure Bearer authorization (JWT): BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LumoAuthApiClient::JitApi.new
+org_id = 'org_id_example' # String | 
+request_id = 'request_id_example' # String | 
+
+begin
+  # One pending request of the review inbox
+  result = api_instance.jit_pending_request(org_id, request_id)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling JitApi->jit_pending_request: #{e}"
+end
+```
+
+#### Using the jit_pending_request_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<JitPendingRequestResponse>, Integer, Hash)> jit_pending_request_with_http_info(org_id, request_id)
+
+```ruby
+begin
+  # One pending request of the review inbox
+  data, status_code, headers = api_instance.jit_pending_request_with_http_info(org_id, request_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <JitPendingRequestResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling JitApi->jit_pending_request_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+| **request_id** | **String** |  |  |
+
+### Return type
+
+[**JitPendingRequestResponse**](JitPendingRequestResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## jit_redeem
+
+> <JitRedeemResponse> jit_redeem(org_id, opts)
+
+Spend one use of a just-in-time grant, for one exact call.
+
+The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with `redeemed: true`.
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+# setup authorization
+LumoAuthApiClient.configure do |config|
+  # Configure Bearer authorization (JWT): BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LumoAuthApiClient::JitApi.new
+org_id = 'org_id_example' # String | 
+opts = {
+  jit_redeem_request: LumoAuthApiClient::JitRedeemRequest.new # JitRedeemRequest | 
+}
+
+begin
+  # Spend one use of a just-in-time grant, for one exact call.
+  result = api_instance.jit_redeem(org_id, opts)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling JitApi->jit_redeem: #{e}"
+end
+```
+
+#### Using the jit_redeem_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<JitRedeemResponse>, Integer, Hash)> jit_redeem_with_http_info(org_id, opts)
+
+```ruby
+begin
+  # Spend one use of a just-in-time grant, for one exact call.
+  data, status_code, headers = api_instance.jit_redeem_with_http_info(org_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <JitRedeemResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling JitApi->jit_redeem_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+| **jit_redeem_request** | [**JitRedeemRequest**](JitRedeemRequest.md) |  | [optional] |
+
+### Return type
+
+[**JitRedeemResponse**](JitRedeemResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 

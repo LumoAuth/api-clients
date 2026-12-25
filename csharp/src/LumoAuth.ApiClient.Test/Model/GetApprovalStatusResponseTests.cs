@@ -117,5 +117,32 @@ namespace LumoAuth.ApiClient.Test.Model
         {
             // TODO unit test for the property 'ApprovedBy'
         }
+
+        /// <summary>
+        /// Test the property 'MaxUses'
+        /// </summary>
+        [Fact]
+        public void MaxUsesTest()
+        {
+            // TODO unit test for the property 'MaxUses'
+        }
+
+        /// <summary>
+        /// Test the property 'UsesRemaining'
+        /// </summary>
+        [Fact]
+        public void UsesRemainingTest()
+        {
+            // TODO unit test for the property 'UsesRemaining'
+        }
+
+        /// <summary>
+        /// Test the property 'RedeemableUntil'
+        /// </summary>
+        [Fact]
+        public void RedeemableUntilTest()
+        {
+            // TODO unit test for the property 'RedeemableUntil'
+        }
     }
 }

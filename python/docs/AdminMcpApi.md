@@ -11,6 +11,11 @@ Method | HTTP request | Description
 [**admin_mcp_servers_grants_remove**](AdminMcpApi.md#admin_mcp_servers_grants_remove) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Remove every grant of an agent on an MCP server
 [**admin_mcp_servers_grants_set**](AdminMcpApi.md#admin_mcp_servers_grants_set) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Set the tools of an MCP server that an agent may call
 [**admin_mcp_servers_list**](AdminMcpApi.md#admin_mcp_servers_list) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers | List MCP servers
+[**admin_mcp_servers_server_key_create**](AdminMcpApi.md#admin_mcp_servers_server_key_create) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key | Create or replace the server key of an MCP server
+[**admin_mcp_servers_server_key_revoke**](AdminMcpApi.md#admin_mcp_servers_server_key_revoke) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key | Remove every server key of an MCP server
+[**admin_mcp_servers_tools_approve**](AdminMcpApi.md#admin_mcp_servers_tools_approve) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve | Approve tool definitions of an MCP server
+[**admin_mcp_servers_tools_kind**](AdminMcpApi.md#admin_mcp_servers_tools_kind) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind | Set the kind of a tool of an MCP server
+[**admin_mcp_servers_tools_list**](AdminMcpApi.md#admin_mcp_servers_tools_list) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools | List the tools of an MCP server (tool inventory)
 [**admin_mcp_servers_user_grants_list**](AdminMcpApi.md#admin_mcp_servers_user_grants_list) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users | List the people allowed to call tools of an MCP server
 [**admin_mcp_servers_user_grants_remove**](AdminMcpApi.md#admin_mcp_servers_user_grants_remove) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Remove every grant of a user on an MCP server
 [**admin_mcp_servers_user_grants_set**](AdminMcpApi.md#admin_mcp_servers_user_grants_set) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Set the tools of an MCP server that a user may call
@@ -545,7 +550,6 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | The agent&#39;s grants on the server after the change. |  -  |
 **400** | Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names |  -  |
-**403** | plan: granting needs the Fine-grained authorization feature |  -  |
 **404** | MCP server or agent not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -636,6 +640,464 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | MCP servers |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **admin_mcp_servers_server_key_create**
+> AdminMcpServersServerKeyCreateResponse admin_mcp_servers_server_key_create(org_id, server_id, admin_mcp_servers_server_key_create_request=admin_mcp_servers_server_key_create_request)
+
+Create or replace the server key of an MCP server
+
+The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (`server_key`, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With `public_key` it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import lumoauth_api_client
+from lumoauth_api_client.models.admin_mcp_servers_server_key_create_request import AdminMcpServersServerKeyCreateRequest
+from lumoauth_api_client.models.admin_mcp_servers_server_key_create_response import AdminMcpServersServerKeyCreateResponse
+from lumoauth_api_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://app.lumoauth.dev
+# See configuration.py for a list of all supported configuration parameters.
+configuration = lumoauth_api_client.Configuration(
+    host = "https://app.lumoauth.dev"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = lumoauth_api_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with lumoauth_api_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = lumoauth_api_client.AdminMcpApi(api_client)
+    org_id = 'org_id_example' # str | 
+    server_id = 'server_id_example' # str | 
+    admin_mcp_servers_server_key_create_request = lumoauth_api_client.AdminMcpServersServerKeyCreateRequest() # AdminMcpServersServerKeyCreateRequest |  (optional)
+
+    try:
+        # Create or replace the server key of an MCP server
+        api_response = api_instance.admin_mcp_servers_server_key_create(org_id, server_id, admin_mcp_servers_server_key_create_request=admin_mcp_servers_server_key_create_request)
+        print("The response of AdminMcpApi->admin_mcp_servers_server_key_create:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AdminMcpApi->admin_mcp_servers_server_key_create: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org_id** | **str**|  | 
+ **server_id** | **str**|  | 
+ **admin_mcp_servers_server_key_create_request** | [**AdminMcpServersServerKeyCreateRequest**](AdminMcpServersServerKeyCreateRequest.md)|  | [optional] 
+
+### Return type
+
+[**AdminMcpServersServerKeyCreateResponse**](AdminMcpServersServerKeyCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | The key. &#x60;server_key&#x60; is returned only here. |  -  |
+**400** | public_key is not an Ed25519 public key, or the server checks no token |  -  |
+**401** | insufficient_user_authentication: the access token needs a recent sign-in |  -  |
+**404** | MCP server not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **admin_mcp_servers_server_key_revoke**
+> MessageResponse admin_mcp_servers_server_key_revoke(org_id, server_id)
+
+Remove every server key of an MCP server
+
+After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import lumoauth_api_client
+from lumoauth_api_client.models.message_response import MessageResponse
+from lumoauth_api_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://app.lumoauth.dev
+# See configuration.py for a list of all supported configuration parameters.
+configuration = lumoauth_api_client.Configuration(
+    host = "https://app.lumoauth.dev"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = lumoauth_api_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with lumoauth_api_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = lumoauth_api_client.AdminMcpApi(api_client)
+    org_id = 'org_id_example' # str | 
+    server_id = 'server_id_example' # str | 
+
+    try:
+        # Remove every server key of an MCP server
+        api_response = api_instance.admin_mcp_servers_server_key_revoke(org_id, server_id)
+        print("The response of AdminMcpApi->admin_mcp_servers_server_key_revoke:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AdminMcpApi->admin_mcp_servers_server_key_revoke: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org_id** | **str**|  | 
+ **server_id** | **str**|  | 
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Removed |  -  |
+**404** | MCP server not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **admin_mcp_servers_tools_approve**
+> AdminMcpServersToolsApproveResponse admin_mcp_servers_tools_approve(org_id, server_id, admin_mcp_servers_tools_approve_request)
+
+Approve tool definitions of an MCP server
+
+Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (`waiting_hash` from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send `"all": true` with `waiting_version` from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries `waiting_version` and `waiting` (name and hash of each waiting definition) as they are now.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import lumoauth_api_client
+from lumoauth_api_client.models.admin_mcp_servers_tools_approve_request import AdminMcpServersToolsApproveRequest
+from lumoauth_api_client.models.admin_mcp_servers_tools_approve_response import AdminMcpServersToolsApproveResponse
+from lumoauth_api_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://app.lumoauth.dev
+# See configuration.py for a list of all supported configuration parameters.
+configuration = lumoauth_api_client.Configuration(
+    host = "https://app.lumoauth.dev"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = lumoauth_api_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with lumoauth_api_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = lumoauth_api_client.AdminMcpApi(api_client)
+    org_id = 'org_id_example' # str | 
+    server_id = 'server_id_example' # str | 
+    admin_mcp_servers_tools_approve_request = lumoauth_api_client.AdminMcpServersToolsApproveRequest() # AdminMcpServersToolsApproveRequest | 
+
+    try:
+        # Approve tool definitions of an MCP server
+        api_response = api_instance.admin_mcp_servers_tools_approve(org_id, server_id, admin_mcp_servers_tools_approve_request)
+        print("The response of AdminMcpApi->admin_mcp_servers_tools_approve:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AdminMcpApi->admin_mcp_servers_tools_approve: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org_id** | **str**|  | 
+ **server_id** | **str**|  | 
+ **admin_mcp_servers_tools_approve_request** | [**AdminMcpServersToolsApproveRequest**](AdminMcpServersToolsApproveRequest.md)|  | 
+
+### Return type
+
+[**AdminMcpServersToolsApproveResponse**](AdminMcpServersToolsApproveResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Approved. |  -  |
+**400** | Neither tools nor all, all without waiting_version, or a malformed entry |  -  |
+**404** | MCP server not found |  -  |
+**409** | A named tool is unknown (&#x60;reason: unknown_tool&#x60;), its name can never be granted (&#x60;not_grantable&#x60;), its waiting definition has another hash now (&#x60;definition_changed&#x60;), or the waiting list is not the reviewed one (&#x60;inventory_changed&#x60;). Nothing was approved. The answer carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; as they are now. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **admin_mcp_servers_tools_kind**
+> MessageResponse admin_mcp_servers_tools_kind(org_id, server_id, admin_mcp_servers_tools_kind_request)
+
+Set the kind of a tool of an MCP server
+
+The kind (`read`, `write`, `execute`, `external`, `destructive` or `admin`) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. `kind: null` returns to that default. The list of tools shows the kind that they suggest now as `suggested_kind`.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import lumoauth_api_client
+from lumoauth_api_client.models.admin_mcp_servers_tools_kind_request import AdminMcpServersToolsKindRequest
+from lumoauth_api_client.models.message_response import MessageResponse
+from lumoauth_api_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://app.lumoauth.dev
+# See configuration.py for a list of all supported configuration parameters.
+configuration = lumoauth_api_client.Configuration(
+    host = "https://app.lumoauth.dev"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = lumoauth_api_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with lumoauth_api_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = lumoauth_api_client.AdminMcpApi(api_client)
+    org_id = 'org_id_example' # str | 
+    server_id = 'server_id_example' # str | 
+    admin_mcp_servers_tools_kind_request = lumoauth_api_client.AdminMcpServersToolsKindRequest() # AdminMcpServersToolsKindRequest | 
+
+    try:
+        # Set the kind of a tool of an MCP server
+        api_response = api_instance.admin_mcp_servers_tools_kind(org_id, server_id, admin_mcp_servers_tools_kind_request)
+        print("The response of AdminMcpApi->admin_mcp_servers_tools_kind:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AdminMcpApi->admin_mcp_servers_tools_kind: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org_id** | **str**|  | 
+ **server_id** | **str**|  | 
+ **admin_mcp_servers_tools_kind_request** | [**AdminMcpServersToolsKindRequest**](AdminMcpServersToolsKindRequest.md)|  | 
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Set |  -  |
+**400** | Unknown kind |  -  |
+**404** | MCP server or tool not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **admin_mcp_servers_tools_list**
+> AdminMcpServersToolsListResponse admin_mcp_servers_tools_list(org_id, server_id, include=include, state=state)
+
+List the tools of an MCP server (tool inventory)
+
+The tools that the MCP server reported, each with its state: `approved`, `new` (never approved) or `changed` (a definition that differs from the approved one waits). A tool whose name cannot be granted (`grantable: false`) stays `new`, has no `waiting_hash` and cannot be approved. `include=definitions` adds the approved and the waiting definition of each tool.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import lumoauth_api_client
+from lumoauth_api_client.models.admin_mcp_servers_tools_list_response import AdminMcpServersToolsListResponse
+from lumoauth_api_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://app.lumoauth.dev
+# See configuration.py for a list of all supported configuration parameters.
+configuration = lumoauth_api_client.Configuration(
+    host = "https://app.lumoauth.dev"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = lumoauth_api_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with lumoauth_api_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = lumoauth_api_client.AdminMcpApi(api_client)
+    org_id = 'org_id_example' # str | 
+    server_id = 'server_id_example' # str | 
+    include = 'include_example' # str |  (optional)
+    state = 'state_example' # str | Only tools in this state. `waiting` = new or changed. (optional)
+
+    try:
+        # List the tools of an MCP server (tool inventory)
+        api_response = api_instance.admin_mcp_servers_tools_list(org_id, server_id, include=include, state=state)
+        print("The response of AdminMcpApi->admin_mcp_servers_tools_list:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AdminMcpApi->admin_mcp_servers_tools_list: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org_id** | **str**|  | 
+ **server_id** | **str**|  | 
+ **include** | **str**|  | [optional] 
+ **state** | **str**| Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. | [optional] 
+
+### Return type
+
+[**AdminMcpServersToolsListResponse**](AdminMcpServersToolsListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The inventory. |  -  |
+**404** | MCP server not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -905,7 +1367,6 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | The user&#39;s grants on the server after the change. |  -  |
 **400** | Neither tools nor all_tools sent, tools is not a list of names, a name contains / : # or *, is empty or too long, or more than 200 names |  -  |
-**403** | plan: granting needs the Fine-grained authorization feature |  -  |
 **404** | MCP server or user not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

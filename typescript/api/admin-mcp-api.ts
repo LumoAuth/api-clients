@@ -36,6 +36,18 @@ import type { AdminMcpServersGrantsSetResponse } from '../models';
 // @ts-ignore
 import type { AdminMcpServersListResponse } from '../models';
 // @ts-ignore
+import type { AdminMcpServersServerKeyCreateRequest } from '../models';
+// @ts-ignore
+import type { AdminMcpServersServerKeyCreateResponse } from '../models';
+// @ts-ignore
+import type { AdminMcpServersToolsApproveRequest } from '../models';
+// @ts-ignore
+import type { AdminMcpServersToolsApproveResponse } from '../models';
+// @ts-ignore
+import type { AdminMcpServersToolsKindRequest } from '../models';
+// @ts-ignore
+import type { AdminMcpServersToolsListResponse } from '../models';
+// @ts-ignore
 import type { AdminMcpServersUserGrantsListResponse } from '../models';
 // @ts-ignore
 import type { AdminMcpServersUserGrantsRemoveResponse } from '../models';
@@ -385,6 +397,257 @@ export const AdminMcpApiAxiosParamCreator = function (configuration?: Configurat
 
             if (search !== undefined) {
                 localVarQueryParameter['search'] = search;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (`server_key`, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With `public_key` it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+         * @summary Create or replace the server key of an MCP server
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {AdminMcpServersServerKeyCreateRequest} [adminMcpServersServerKeyCreateRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersServerKeyCreate: async (orgId: string, serverId: string, adminMcpServersServerKeyCreateRequest?: AdminMcpServersServerKeyCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminMcpServersServerKeyCreate', 'orgId', orgId)
+            // verify required parameter 'serverId' is not null or undefined
+            assertParamExists('adminMcpServersServerKeyCreate', 'serverId', serverId)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(adminMcpServersServerKeyCreateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+         * @summary Remove every server key of an MCP server
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersServerKeyRevoke: async (orgId: string, serverId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminMcpServersServerKeyRevoke', 'orgId', orgId)
+            // verify required parameter 'serverId' is not null or undefined
+            assertParamExists('adminMcpServersServerKeyRevoke', 'serverId', serverId)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (`waiting_hash` from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send `\"all\": true` with `waiting_version` from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries `waiting_version` and `waiting` (name and hash of each waiting definition) as they are now.
+         * @summary Approve tool definitions of an MCP server
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {AdminMcpServersToolsApproveRequest} adminMcpServersToolsApproveRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersToolsApprove: async (orgId: string, serverId: string, adminMcpServersToolsApproveRequest: AdminMcpServersToolsApproveRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminMcpServersToolsApprove', 'orgId', orgId)
+            // verify required parameter 'serverId' is not null or undefined
+            assertParamExists('adminMcpServersToolsApprove', 'serverId', serverId)
+            // verify required parameter 'adminMcpServersToolsApproveRequest' is not null or undefined
+            assertParamExists('adminMcpServersToolsApprove', 'adminMcpServersToolsApproveRequest', adminMcpServersToolsApproveRequest)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(adminMcpServersToolsApproveRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * The kind (`read`, `write`, `execute`, `external`, `destructive` or `admin`) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. `kind: null` returns to that default. The list of tools shows the kind that they suggest now as `suggested_kind`.
+         * @summary Set the kind of a tool of an MCP server
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {AdminMcpServersToolsKindRequest} adminMcpServersToolsKindRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersToolsKind: async (orgId: string, serverId: string, adminMcpServersToolsKindRequest: AdminMcpServersToolsKindRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminMcpServersToolsKind', 'orgId', orgId)
+            // verify required parameter 'serverId' is not null or undefined
+            assertParamExists('adminMcpServersToolsKind', 'serverId', serverId)
+            // verify required parameter 'adminMcpServersToolsKindRequest' is not null or undefined
+            assertParamExists('adminMcpServersToolsKind', 'adminMcpServersToolsKindRequest', adminMcpServersToolsKindRequest)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(adminMcpServersToolsKindRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * The tools that the MCP server reported, each with its state: `approved`, `new` (never approved) or `changed` (a definition that differs from the approved one waits). A tool whose name cannot be granted (`grantable: false`) stays `new`, has no `waiting_hash` and cannot be approved. `include=definitions` adds the approved and the waiting definition of each tool.
+         * @summary List the tools of an MCP server (tool inventory)
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {AdminMcpServersToolsListInclude} [include] 
+         * @param {AdminMcpServersToolsListState} [state] Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersToolsList: async (orgId: string, serverId: string, include?: AdminMcpServersToolsListInclude, state?: AdminMcpServersToolsListState, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminMcpServersToolsList', 'orgId', orgId)
+            // verify required parameter 'serverId' is not null or undefined
+            assertParamExists('adminMcpServersToolsList', 'serverId', serverId)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (include !== undefined) {
+                localVarQueryParameter['include'] = include;
+            }
+
+            if (state !== undefined) {
+                localVarQueryParameter['state'] = state;
             }
 
 
@@ -764,6 +1027,81 @@ export const AdminMcpApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (`server_key`, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With `public_key` it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+         * @summary Create or replace the server key of an MCP server
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {AdminMcpServersServerKeyCreateRequest} [adminMcpServersServerKeyCreateRequest] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminMcpServersServerKeyCreate(orgId: string, serverId: string, adminMcpServersServerKeyCreateRequest?: AdminMcpServersServerKeyCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminMcpServersServerKeyCreateResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminMcpServersServerKeyCreate(orgId, serverId, adminMcpServersServerKeyCreateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminMcpApi.adminMcpServersServerKeyCreate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+         * @summary Remove every server key of an MCP server
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminMcpServersServerKeyRevoke(orgId: string, serverId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MessageResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminMcpServersServerKeyRevoke(orgId, serverId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminMcpApi.adminMcpServersServerKeyRevoke']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (`waiting_hash` from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send `\"all\": true` with `waiting_version` from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries `waiting_version` and `waiting` (name and hash of each waiting definition) as they are now.
+         * @summary Approve tool definitions of an MCP server
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {AdminMcpServersToolsApproveRequest} adminMcpServersToolsApproveRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminMcpServersToolsApprove(orgId: string, serverId: string, adminMcpServersToolsApproveRequest: AdminMcpServersToolsApproveRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminMcpServersToolsApproveResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminMcpServersToolsApprove(orgId, serverId, adminMcpServersToolsApproveRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminMcpApi.adminMcpServersToolsApprove']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * The kind (`read`, `write`, `execute`, `external`, `destructive` or `admin`) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. `kind: null` returns to that default. The list of tools shows the kind that they suggest now as `suggested_kind`.
+         * @summary Set the kind of a tool of an MCP server
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {AdminMcpServersToolsKindRequest} adminMcpServersToolsKindRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminMcpServersToolsKind(orgId: string, serverId: string, adminMcpServersToolsKindRequest: AdminMcpServersToolsKindRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MessageResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminMcpServersToolsKind(orgId, serverId, adminMcpServersToolsKindRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminMcpApi.adminMcpServersToolsKind']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * The tools that the MCP server reported, each with its state: `approved`, `new` (never approved) or `changed` (a definition that differs from the approved one waits). A tool whose name cannot be granted (`grantable: false`) stays `new`, has no `waiting_hash` and cannot be approved. `include=definitions` adds the approved and the waiting definition of each tool.
+         * @summary List the tools of an MCP server (tool inventory)
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {AdminMcpServersToolsListInclude} [include] 
+         * @param {AdminMcpServersToolsListState} [state] Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminMcpServersToolsList(orgId: string, serverId: string, include?: AdminMcpServersToolsListInclude, state?: AdminMcpServersToolsListState, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminMcpServersToolsListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminMcpServersToolsList(orgId, serverId, include, state, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminMcpApi.adminMcpServersToolsList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
          * @summary List the people allowed to call tools of an MCP server
          * @param {string} orgId 
@@ -919,6 +1257,56 @@ export const AdminMcpApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.adminMcpServersList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.search, options).then((request) => request(axios, basePath));
         },
         /**
+         * The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (`server_key`, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With `public_key` it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+         * @summary Create or replace the server key of an MCP server
+         * @param {AdminMcpApiAdminMcpServersServerKeyCreateRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersServerKeyCreate(requestParameters: AdminMcpApiAdminMcpServersServerKeyCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersServerKeyCreateResponse> {
+            return localVarFp.adminMcpServersServerKeyCreate(requestParameters.orgId, requestParameters.serverId, requestParameters.adminMcpServersServerKeyCreateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+         * @summary Remove every server key of an MCP server
+         * @param {AdminMcpApiAdminMcpServersServerKeyRevokeRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersServerKeyRevoke(requestParameters: AdminMcpApiAdminMcpServersServerKeyRevokeRequest, options?: RawAxiosRequestConfig): AxiosPromise<MessageResponse> {
+            return localVarFp.adminMcpServersServerKeyRevoke(requestParameters.orgId, requestParameters.serverId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (`waiting_hash` from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send `\"all\": true` with `waiting_version` from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries `waiting_version` and `waiting` (name and hash of each waiting definition) as they are now.
+         * @summary Approve tool definitions of an MCP server
+         * @param {AdminMcpApiAdminMcpServersToolsApproveRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersToolsApprove(requestParameters: AdminMcpApiAdminMcpServersToolsApproveRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersToolsApproveResponse> {
+            return localVarFp.adminMcpServersToolsApprove(requestParameters.orgId, requestParameters.serverId, requestParameters.adminMcpServersToolsApproveRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * The kind (`read`, `write`, `execute`, `external`, `destructive` or `admin`) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. `kind: null` returns to that default. The list of tools shows the kind that they suggest now as `suggested_kind`.
+         * @summary Set the kind of a tool of an MCP server
+         * @param {AdminMcpApiAdminMcpServersToolsKindRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersToolsKind(requestParameters: AdminMcpApiAdminMcpServersToolsKindRequest, options?: RawAxiosRequestConfig): AxiosPromise<MessageResponse> {
+            return localVarFp.adminMcpServersToolsKind(requestParameters.orgId, requestParameters.serverId, requestParameters.adminMcpServersToolsKindRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * The tools that the MCP server reported, each with its state: `approved`, `new` (never approved) or `changed` (a definition that differs from the approved one waits). A tool whose name cannot be granted (`grantable: false`) stays `new`, has no `waiting_hash` and cannot be approved. `include=definitions` adds the approved and the waiting definition of each tool.
+         * @summary List the tools of an MCP server (tool inventory)
+         * @param {AdminMcpApiAdminMcpServersToolsListRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminMcpServersToolsList(requestParameters: AdminMcpApiAdminMcpServersToolsListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersToolsListResponse> {
+            return localVarFp.adminMcpServersToolsList(requestParameters.orgId, requestParameters.serverId, requestParameters.include, requestParameters.state, options).then((request) => request(axios, basePath));
+        },
+        /**
          * One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
          * @summary List the people allowed to call tools of an MCP server
          * @param {AdminMcpApiAdminMcpServersUserGrantsListRequest} requestParameters Request parameters.
@@ -1046,6 +1434,56 @@ export interface AdminMcpApiInterface {
      * @memberof AdminMcpApiInterface
      */
     adminMcpServersList(requestParameters: AdminMcpApiAdminMcpServersListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersListResponse>;
+
+    /**
+     * The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (`server_key`, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With `public_key` it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+     * @summary Create or replace the server key of an MCP server
+     * @param {AdminMcpApiAdminMcpServersServerKeyCreateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApiInterface
+     */
+    adminMcpServersServerKeyCreate(requestParameters: AdminMcpApiAdminMcpServersServerKeyCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersServerKeyCreateResponse>;
+
+    /**
+     * After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+     * @summary Remove every server key of an MCP server
+     * @param {AdminMcpApiAdminMcpServersServerKeyRevokeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApiInterface
+     */
+    adminMcpServersServerKeyRevoke(requestParameters: AdminMcpApiAdminMcpServersServerKeyRevokeRequest, options?: RawAxiosRequestConfig): AxiosPromise<MessageResponse>;
+
+    /**
+     * Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (`waiting_hash` from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send `\"all\": true` with `waiting_version` from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries `waiting_version` and `waiting` (name and hash of each waiting definition) as they are now.
+     * @summary Approve tool definitions of an MCP server
+     * @param {AdminMcpApiAdminMcpServersToolsApproveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApiInterface
+     */
+    adminMcpServersToolsApprove(requestParameters: AdminMcpApiAdminMcpServersToolsApproveRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersToolsApproveResponse>;
+
+    /**
+     * The kind (`read`, `write`, `execute`, `external`, `destructive` or `admin`) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. `kind: null` returns to that default. The list of tools shows the kind that they suggest now as `suggested_kind`.
+     * @summary Set the kind of a tool of an MCP server
+     * @param {AdminMcpApiAdminMcpServersToolsKindRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApiInterface
+     */
+    adminMcpServersToolsKind(requestParameters: AdminMcpApiAdminMcpServersToolsKindRequest, options?: RawAxiosRequestConfig): AxiosPromise<MessageResponse>;
+
+    /**
+     * The tools that the MCP server reported, each with its state: `approved`, `new` (never approved) or `changed` (a definition that differs from the approved one waits). A tool whose name cannot be granted (`grantable: false`) stays `new`, has no `waiting_hash` and cannot be approved. `include=definitions` adds the approved and the waiting definition of each tool.
+     * @summary List the tools of an MCP server (tool inventory)
+     * @param {AdminMcpApiAdminMcpServersToolsListRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApiInterface
+     */
+    adminMcpServersToolsList(requestParameters: AdminMcpApiAdminMcpServersToolsListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminMcpServersToolsListResponse>;
 
     /**
      * One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
@@ -1289,6 +1727,146 @@ export interface AdminMcpApiAdminMcpServersListRequest {
 }
 
 /**
+ * Request parameters for adminMcpServersServerKeyCreate operation in AdminMcpApi.
+ * @export
+ * @interface AdminMcpApiAdminMcpServersServerKeyCreateRequest
+ */
+export interface AdminMcpApiAdminMcpServersServerKeyCreateRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersServerKeyCreate
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersServerKeyCreate
+     */
+    readonly serverId: string
+
+    /**
+     * 
+     * @type {AdminMcpServersServerKeyCreateRequest}
+     * @memberof AdminMcpApiAdminMcpServersServerKeyCreate
+     */
+    readonly adminMcpServersServerKeyCreateRequest?: AdminMcpServersServerKeyCreateRequest
+}
+
+/**
+ * Request parameters for adminMcpServersServerKeyRevoke operation in AdminMcpApi.
+ * @export
+ * @interface AdminMcpApiAdminMcpServersServerKeyRevokeRequest
+ */
+export interface AdminMcpApiAdminMcpServersServerKeyRevokeRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersServerKeyRevoke
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersServerKeyRevoke
+     */
+    readonly serverId: string
+}
+
+/**
+ * Request parameters for adminMcpServersToolsApprove operation in AdminMcpApi.
+ * @export
+ * @interface AdminMcpApiAdminMcpServersToolsApproveRequest
+ */
+export interface AdminMcpApiAdminMcpServersToolsApproveRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersToolsApprove
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersToolsApprove
+     */
+    readonly serverId: string
+
+    /**
+     * 
+     * @type {AdminMcpServersToolsApproveRequest}
+     * @memberof AdminMcpApiAdminMcpServersToolsApprove
+     */
+    readonly adminMcpServersToolsApproveRequest: AdminMcpServersToolsApproveRequest
+}
+
+/**
+ * Request parameters for adminMcpServersToolsKind operation in AdminMcpApi.
+ * @export
+ * @interface AdminMcpApiAdminMcpServersToolsKindRequest
+ */
+export interface AdminMcpApiAdminMcpServersToolsKindRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersToolsKind
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersToolsKind
+     */
+    readonly serverId: string
+
+    /**
+     * 
+     * @type {AdminMcpServersToolsKindRequest}
+     * @memberof AdminMcpApiAdminMcpServersToolsKind
+     */
+    readonly adminMcpServersToolsKindRequest: AdminMcpServersToolsKindRequest
+}
+
+/**
+ * Request parameters for adminMcpServersToolsList operation in AdminMcpApi.
+ * @export
+ * @interface AdminMcpApiAdminMcpServersToolsListRequest
+ */
+export interface AdminMcpApiAdminMcpServersToolsListRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersToolsList
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminMcpApiAdminMcpServersToolsList
+     */
+    readonly serverId: string
+
+    /**
+     * 
+     * @type {'definitions'}
+     * @memberof AdminMcpApiAdminMcpServersToolsList
+     */
+    readonly include?: AdminMcpServersToolsListInclude
+
+    /**
+     * Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed.
+     * @type {'approved' | 'new' | 'changed' | 'waiting'}
+     * @memberof AdminMcpApiAdminMcpServersToolsList
+     */
+    readonly state?: AdminMcpServersToolsListState
+}
+
+/**
  * Request parameters for adminMcpServersUserGrantsList operation in AdminMcpApi.
  * @export
  * @interface AdminMcpApiAdminMcpServersUserGrantsListRequest
@@ -1520,6 +2098,66 @@ export class AdminMcpApi extends BaseAPI implements AdminMcpApiInterface {
     }
 
     /**
+     * The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (`server_key`, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With `public_key` it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+     * @summary Create or replace the server key of an MCP server
+     * @param {AdminMcpApiAdminMcpServersServerKeyCreateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApi
+     */
+    public adminMcpServersServerKeyCreate(requestParameters: AdminMcpApiAdminMcpServersServerKeyCreateRequest, options?: RawAxiosRequestConfig) {
+        return AdminMcpApiFp(this.configuration).adminMcpServersServerKeyCreate(requestParameters.orgId, requestParameters.serverId, requestParameters.adminMcpServersServerKeyCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+     * @summary Remove every server key of an MCP server
+     * @param {AdminMcpApiAdminMcpServersServerKeyRevokeRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApi
+     */
+    public adminMcpServersServerKeyRevoke(requestParameters: AdminMcpApiAdminMcpServersServerKeyRevokeRequest, options?: RawAxiosRequestConfig) {
+        return AdminMcpApiFp(this.configuration).adminMcpServersServerKeyRevoke(requestParameters.orgId, requestParameters.serverId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (`waiting_hash` from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send `\"all\": true` with `waiting_version` from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries `waiting_version` and `waiting` (name and hash of each waiting definition) as they are now.
+     * @summary Approve tool definitions of an MCP server
+     * @param {AdminMcpApiAdminMcpServersToolsApproveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApi
+     */
+    public adminMcpServersToolsApprove(requestParameters: AdminMcpApiAdminMcpServersToolsApproveRequest, options?: RawAxiosRequestConfig) {
+        return AdminMcpApiFp(this.configuration).adminMcpServersToolsApprove(requestParameters.orgId, requestParameters.serverId, requestParameters.adminMcpServersToolsApproveRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * The kind (`read`, `write`, `execute`, `external`, `destructive` or `admin`) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. `kind: null` returns to that default. The list of tools shows the kind that they suggest now as `suggested_kind`.
+     * @summary Set the kind of a tool of an MCP server
+     * @param {AdminMcpApiAdminMcpServersToolsKindRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApi
+     */
+    public adminMcpServersToolsKind(requestParameters: AdminMcpApiAdminMcpServersToolsKindRequest, options?: RawAxiosRequestConfig) {
+        return AdminMcpApiFp(this.configuration).adminMcpServersToolsKind(requestParameters.orgId, requestParameters.serverId, requestParameters.adminMcpServersToolsKindRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * The tools that the MCP server reported, each with its state: `approved`, `new` (never approved) or `changed` (a definition that differs from the approved one waits). A tool whose name cannot be granted (`grantable: false`) stays `new`, has no `waiting_hash` and cannot be approved. `include=definitions` adds the approved and the waiting definition of each tool.
+     * @summary List the tools of an MCP server (tool inventory)
+     * @param {AdminMcpApiAdminMcpServersToolsListRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminMcpApi
+     */
+    public adminMcpServersToolsList(requestParameters: AdminMcpApiAdminMcpServersToolsListRequest, options?: RawAxiosRequestConfig) {
+        return AdminMcpApiFp(this.configuration).adminMcpServersToolsList(requestParameters.orgId, requestParameters.serverId, requestParameters.include, requestParameters.state, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
      * @summary List the people allowed to call tools of an MCP server
      * @param {AdminMcpApiAdminMcpServersUserGrantsListRequest} requestParameters Request parameters.
@@ -1580,3 +2218,20 @@ export class AdminMcpApi extends BaseAPI implements AdminMcpApiInterface {
     }
 }
 
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminMcpServersToolsListInclude {
+    DEFINITIONS = 'definitions'
+}
+/**
+  * @export
+  * @enum {string}
+  */
+export enum AdminMcpServersToolsListState {
+    APPROVED = 'approved',
+    NEW = 'new',
+    CHANGED = 'changed',
+    WAITING = 'waiting'
+}

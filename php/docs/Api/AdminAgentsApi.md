@@ -4,6 +4,11 @@ All URIs are relative to https://app.lumoauth.dev, except if the operation defin
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**adminAgentLimitsCreate()**](AdminAgentsApi.md#adminAgentLimitsCreate) | **POST** /orgs/{orgId}/api/v1/admin/agent-limits | Create a limit rule |
+| [**adminAgentLimitsDelete()**](AdminAgentsApi.md#adminAgentLimitsDelete) | **DELETE** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Delete a limit rule |
+| [**adminAgentLimitsGet()**](AdminAgentsApi.md#adminAgentLimitsGet) | **GET** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Get a limit rule |
+| [**adminAgentLimitsList()**](AdminAgentsApi.md#adminAgentLimitsList) | **GET** /orgs/{orgId}/api/v1/admin/agent-limits | List limit rules |
+| [**adminAgentLimitsUpdate()**](AdminAgentsApi.md#adminAgentLimitsUpdate) | **PATCH** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Change a limit rule |
 | [**adminAgentsActivate()**](AdminAgentsApi.md#adminAgentsActivate) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/activate | Activate an agent |
 | [**adminAgentsAgentsDisable()**](AdminAgentsApi.md#adminAgentsAgentsDisable) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/disable | Disable agent |
 | [**adminAgentsAgentsEnable()**](AdminAgentsApi.md#adminAgentsAgentsEnable) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/enable | Enable agent |
@@ -22,6 +27,343 @@ All URIs are relative to https://app.lumoauth.dev, except if the operation defin
 | [**patchAdminAgentsUpdate()**](AdminAgentsApi.md#patchAdminAgentsUpdate) | **PATCH** /orgs/{orgId}/api/v1/admin/agents/{agentId} | Update an existing agent |
 | [**putAdminAgentsUpdate()**](AdminAgentsApi.md#putAdminAgentsUpdate) | **PUT** /orgs/{orgId}/api/v1/admin/agents/{agentId} | Update an existing agent |
 
+
+## `adminAgentLimitsCreate()`
+
+```php
+adminAgentLimitsCreate($orgId, $adminAgentLimitsCreateRequest): \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse
+```
+
+Create a limit rule
+
+Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminAgentsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$adminAgentLimitsCreateRequest = new \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateRequest(); // \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateRequest
+
+try {
+    $result = $apiInstance->adminAgentLimitsCreate($orgId, $adminAgentLimitsCreateRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminAgentsApi->adminAgentLimitsCreate: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **adminAgentLimitsCreateRequest** | [**\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateRequest**](../Model/AdminAgentLimitsCreateRequest.md)|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse**](../Model/AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `adminAgentLimitsDelete()`
+
+```php
+adminAgentLimitsDelete($orgId, $limitId): \LumoAuth\ApiClient\Model\MessageResponse
+```
+
+Delete a limit rule
+
+Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminAgentsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$limitId = 'limitId_example'; // string
+
+try {
+    $result = $apiInstance->adminAgentLimitsDelete($orgId, $limitId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminAgentsApi->adminAgentLimitsDelete: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **limitId** | **string**|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\MessageResponse**](../Model/MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `adminAgentLimitsGet()`
+
+```php
+adminAgentLimitsGet($orgId, $limitId): \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse
+```
+
+Get a limit rule
+
+One rule, with what it has counted in the window that is running now.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminAgentsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$limitId = 'limitId_example'; // string
+
+try {
+    $result = $apiInstance->adminAgentLimitsGet($orgId, $limitId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminAgentsApi->adminAgentLimitsGet: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **limitId** | **string**|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse**](../Model/AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `adminAgentLimitsList()`
+
+```php
+adminAgentLimitsList($orgId, $agentId): \LumoAuth\ApiClient\Model\AdminAgentLimitsListResponse
+```
+
+List limit rules
+
+Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminAgentsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$agentId = 'agentId_example'; // string | Only the rules written for this agent.
+
+try {
+    $result = $apiInstance->adminAgentLimitsList($orgId, $agentId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminAgentsApi->adminAgentLimitsList: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **agentId** | **string**| Only the rules written for this agent. | [optional] |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\AdminAgentLimitsListResponse**](../Model/AdminAgentLimitsListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `adminAgentLimitsUpdate()`
+
+```php
+adminAgentLimitsUpdate($orgId, $limitId, $adminAgentLimitsUpdateRequest): \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse
+```
+
+Change a limit rule
+
+Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \"max_amount\": null or \"max_count\": null to remove one ceiling; a rule keeps at least one.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminAgentsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$limitId = 'limitId_example'; // string
+$adminAgentLimitsUpdateRequest = new \LumoAuth\ApiClient\Model\AdminAgentLimitsUpdateRequest(); // \LumoAuth\ApiClient\Model\AdminAgentLimitsUpdateRequest
+
+try {
+    $result = $apiInstance->adminAgentLimitsUpdate($orgId, $limitId, $adminAgentLimitsUpdateRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminAgentsApi->adminAgentLimitsUpdate: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **limitId** | **string**|  | |
+| **adminAgentLimitsUpdateRequest** | [**\LumoAuth\ApiClient\Model\AdminAgentLimitsUpdateRequest**](../Model/AdminAgentLimitsUpdateRequest.md)|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse**](../Model/AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `adminAgentsActivate()`
 

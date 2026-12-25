@@ -51,11 +51,17 @@ export interface CreateApprovalResponse {
      */
     'impact'?: string;
     /**
-     * Where the request went: `push` (the LumoAuth app), `slack`, `discord`.
+     * Where the request went: `push` (the LumoAuth app), `slack`, `discord`, `inbox` (the owner\'s approvals inbox in the portal; only for a request without on_behalf_of).
      * @type {Array<string>}
      * @memberof CreateApprovalResponse
      */
     'delivery'?: Array<CreateApprovalResponseDelivery>;
+    /**
+     * Only for a request without on_behalf_of: the page where the owner answers after signing in. The address carries no credential; show it to the person who runs the agent.
+     * @type {string}
+     * @memberof CreateApprovalResponse
+     */
+    'approval_url'?: string;
 }
 
 /**
@@ -65,7 +71,8 @@ export interface CreateApprovalResponse {
 export enum CreateApprovalResponseDelivery {
     PUSH = 'push',
     SLACK = 'slack',
-    DISCORD = 'discord'
+    DISCORD = 'discord',
+    INBOX = 'inbox'
 }
 
 

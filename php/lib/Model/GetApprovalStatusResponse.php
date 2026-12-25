@@ -64,7 +64,10 @@ class GetApprovalStatusResponse implements ModelInterface, ArrayAccess, \JsonSer
         'impact' => 'string',
         'reason' => 'string',
         'respondedAt' => '\DateTime',
-        'approvedBy' => '\LumoAuth\ApiClient\Model\GetApprovalStatusResponseApprovedBy'
+        'approvedBy' => '\LumoAuth\ApiClient\Model\GetApprovalStatusResponseApprovedBy',
+        'maxUses' => 'int',
+        'usesRemaining' => 'int',
+        'redeemableUntil' => '\DateTime'
     ];
 
     /**
@@ -81,7 +84,10 @@ class GetApprovalStatusResponse implements ModelInterface, ArrayAccess, \JsonSer
         'impact' => null,
         'reason' => null,
         'respondedAt' => 'date-time',
-        'approvedBy' => null
+        'approvedBy' => null,
+        'maxUses' => null,
+        'usesRemaining' => null,
+        'redeemableUntil' => 'date-time'
     ];
 
     /**
@@ -96,7 +102,10 @@ class GetApprovalStatusResponse implements ModelInterface, ArrayAccess, \JsonSer
         'impact' => false,
         'reason' => false,
         'respondedAt' => false,
-        'approvedBy' => false
+        'approvedBy' => false,
+        'maxUses' => false,
+        'usesRemaining' => false,
+        'redeemableUntil' => true
     ];
 
     /**
@@ -191,7 +200,10 @@ class GetApprovalStatusResponse implements ModelInterface, ArrayAccess, \JsonSer
         'impact' => 'impact',
         'reason' => 'reason',
         'respondedAt' => 'responded_at',
-        'approvedBy' => 'approved_by'
+        'approvedBy' => 'approved_by',
+        'maxUses' => 'max_uses',
+        'usesRemaining' => 'uses_remaining',
+        'redeemableUntil' => 'redeemable_until'
     ];
 
     /**
@@ -206,7 +218,10 @@ class GetApprovalStatusResponse implements ModelInterface, ArrayAccess, \JsonSer
         'impact' => 'setImpact',
         'reason' => 'setReason',
         'respondedAt' => 'setRespondedAt',
-        'approvedBy' => 'setApprovedBy'
+        'approvedBy' => 'setApprovedBy',
+        'maxUses' => 'setMaxUses',
+        'usesRemaining' => 'setUsesRemaining',
+        'redeemableUntil' => 'setRedeemableUntil'
     ];
 
     /**
@@ -221,7 +236,10 @@ class GetApprovalStatusResponse implements ModelInterface, ArrayAccess, \JsonSer
         'impact' => 'getImpact',
         'reason' => 'getReason',
         'respondedAt' => 'getRespondedAt',
-        'approvedBy' => 'getApprovedBy'
+        'approvedBy' => 'getApprovedBy',
+        'maxUses' => 'getMaxUses',
+        'usesRemaining' => 'getUsesRemaining',
+        'redeemableUntil' => 'getRedeemableUntil'
     ];
 
     /**
@@ -288,6 +306,9 @@ class GetApprovalStatusResponse implements ModelInterface, ArrayAccess, \JsonSer
         $this->setIfExists('reason', $data ?? [], null);
         $this->setIfExists('respondedAt', $data ?? [], null);
         $this->setIfExists('approvedBy', $data ?? [], null);
+        $this->setIfExists('maxUses', $data ?? [], null);
+        $this->setIfExists('usesRemaining', $data ?? [], null);
+        $this->setIfExists('redeemableUntil', $data ?? [], null);
     }
 
     /**
@@ -517,6 +538,94 @@ class GetApprovalStatusResponse implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable approvedBy cannot be null');
         }
         $this->container['approvedBy'] = $approvedBy;
+
+        return $this;
+    }
+
+    /**
+     * Gets maxUses
+     *
+     * @return int|null
+     */
+    public function getMaxUses()
+    {
+        return $this->container['maxUses'];
+    }
+
+    /**
+     * Sets maxUses
+     *
+     * @param int|null $maxUses How often the approval may be redeemed.
+     *
+     * @return self
+     */
+    public function setMaxUses($maxUses)
+    {
+        if (is_null($maxUses)) {
+            throw new \InvalidArgumentException('non-nullable maxUses cannot be null');
+        }
+        $this->container['maxUses'] = $maxUses;
+
+        return $this;
+    }
+
+    /**
+     * Gets usesRemaining
+     *
+     * @return int|null
+     */
+    public function getUsesRemaining()
+    {
+        return $this->container['usesRemaining'];
+    }
+
+    /**
+     * Sets usesRemaining
+     *
+     * @param int|null $usesRemaining usesRemaining
+     *
+     * @return self
+     */
+    public function setUsesRemaining($usesRemaining)
+    {
+        if (is_null($usesRemaining)) {
+            throw new \InvalidArgumentException('non-nullable usesRemaining cannot be null');
+        }
+        $this->container['usesRemaining'] = $usesRemaining;
+
+        return $this;
+    }
+
+    /**
+     * Gets redeemableUntil
+     *
+     * @return \DateTime|null
+     */
+    public function getRedeemableUntil()
+    {
+        return $this->container['redeemableUntil'];
+    }
+
+    /**
+     * Sets redeemableUntil
+     *
+     * @param \DateTime|null $redeemableUntil Set once approved: until when the approval can be redeemed.
+     *
+     * @return self
+     */
+    public function setRedeemableUntil($redeemableUntil)
+    {
+        if (is_null($redeemableUntil)) {
+            array_push($this->openAPINullablesSetToNull, 'redeemableUntil');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('redeemableUntil', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['redeemableUntil'] = $redeemableUntil;
 
         return $this;
     }

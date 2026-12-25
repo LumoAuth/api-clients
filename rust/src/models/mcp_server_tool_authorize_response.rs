@@ -15,19 +15,130 @@ use serde::{Deserialize, Serialize};
 pub struct McpServerToolAuthorizeResponse {
     #[serde(rename = "allowed", skip_serializing_if = "Option::is_none")]
     pub allowed: Option<bool>,
+    #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
+    pub reason: Option<Reason>,
+    /// Single form, allowed answers: seconds for which the MCP server may reuse this answer. 0 when a limit rule counted the call: ask again for every call.
+    #[serde(rename = "max_age", skip_serializing_if = "Option::is_none")]
+    pub max_age: Option<i32>,
+    /// With reason limit_exceeded: the rule that refused the call (limit_id, rule, reason, action, scope, window, …).
+    #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<serde_json::Value>,
+    /// With reason limit_exceeded: seconds until the window of the rule ends.
+    #[serde(rename = "retry_after", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub retry_after: Option<Option<i32>>,
+    /// With reason limit_exceeded: one sentence for the caller.
+    #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    /// With reason limit_exceeded: the rule sends a call above the ceiling to a person.
+    #[serde(rename = "needs_approval", skip_serializing_if = "Option::is_none")]
+    pub needs_approval: Option<bool>,
+    /// The kind of the tool: one of the six kinds of the LumoAuth Guard.
+    #[serde(rename = "tier", skip_serializing_if = "Option::is_none")]
+    pub tier: Option<Tier>,
+    #[serde(rename = "effect", skip_serializing_if = "Option::is_none")]
+    pub effect: Option<Effect>,
     #[serde(rename = "subject", skip_serializing_if = "Option::is_none")]
     pub subject: Option<serde_json::Value>,
     #[serde(rename = "resource", skip_serializing_if = "Option::is_none")]
     pub resource: Option<serde_json::Value>,
+    /// List form only: tool name to {allowed, reason, tier, effect}.
+    #[serde(rename = "decisions", skip_serializing_if = "Option::is_none")]
+    pub decisions: Option<serde_json::Value>,
 }
 
 impl McpServerToolAuthorizeResponse {
     pub fn new() -> McpServerToolAuthorizeResponse {
         McpServerToolAuthorizeResponse {
             allowed: None,
+            reason: None,
+            max_age: None,
+            limit: None,
+            retry_after: None,
+            message: None,
+            needs_approval: None,
+            tier: None,
+            effect: None,
             subject: None,
             resource: None,
+            decisions: None,
         }
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Reason {
+    #[serde(rename = "granted")]
+    Granted,
+    #[serde(rename = "everyone")]
+    Everyone,
+    #[serde(rename = "approved")]
+    Approved,
+    #[serde(rename = "no_matching_grant")]
+    NoMatchingGrant,
+    #[serde(rename = "blocked_by_policy")]
+    BlockedByPolicy,
+    #[serde(rename = "approval_required")]
+    ApprovalRequired,
+    #[serde(rename = "tool_not_approved")]
+    ToolNotApproved,
+    #[serde(rename = "tool_not_grantable")]
+    ToolNotGrantable,
+    #[serde(rename = "limit_exceeded")]
+    LimitExceeded,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
+}
+
+impl Default for Reason {
+    fn default() -> Reason {
+        Self::Granted
+    }
+}
+/// The kind of the tool: one of the six kinds of the LumoAuth Guard.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Tier {
+    #[serde(rename = "read")]
+    Read,
+    #[serde(rename = "write")]
+    Write,
+    #[serde(rename = "execute")]
+    Execute,
+    #[serde(rename = "external")]
+    External,
+    #[serde(rename = "destructive")]
+    Destructive,
+    #[serde(rename = "admin")]
+    Admin,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
+}
+
+impl Default for Tier {
+    fn default() -> Tier {
+        Self::Read
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Effect {
+    #[serde(rename = "grant")]
+    Grant,
+    #[serde(rename = "everyone")]
+    Everyone,
+    #[serde(rename = "ask")]
+    Ask,
+    #[serde(rename = "block")]
+    Block,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
+}
+
+impl Default for Effect {
+    fn default() -> Effect {
+        Self::Grant
     }
 }
 

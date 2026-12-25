@@ -11,6 +11,8 @@ Method | HTTP request | Description
 [**evaluate_task**](JitApi.md#evaluate_task) | **POST** /orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate | CAEP: Trigger continuous access evaluation for a task.
 [**get_request_status**](JitApi.md#get_request_status) | **GET** /orgs/{orgId}/api/v1/jit/request/{requestId}/status | Get the status of a JIT permission request.
 [**get_request_token**](JitApi.md#get_request_token) | **POST** /orgs/{orgId}/api/v1/jit/request/{requestId}/token | Exchange an approved JIT request for a downscoped token.
+[**jit_pending_request**](JitApi.md#jit_pending_request) | **GET** /orgs/{orgId}/api/v1/jit/pending/{requestId} | One pending request of the review inbox
+[**jit_redeem**](JitApi.md#jit_redeem) | **POST** /orgs/{orgId}/api/v1/jit/redeem | Spend one use of a just-in-time grant, for one exact call.
 [**list_pending_requests**](JitApi.md#list_pending_requests) | **GET** /orgs/{orgId}/api/v1/jit/pending | Get pending HITL requests for the tenant.
 [**request_permission**](JitApi.md#request_permission) | **POST** /orgs/{orgId}/api/v1/jit/request | Request a JIT permission using RFC 9396 authorization_details.
 
@@ -611,6 +613,180 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **jit_pending_request**
+> JitPendingRequestResponse jit_pending_request(org_id, request_id)
+
+One pending request of the review inbox
+
+Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (`jit.approve`), and for the user whose own consent the request waits for. `can_decide` says whether the caller's approve or deny would be accepted, and `reason` why not.
+
+### Example
+
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import lumoauth_api_client
+from lumoauth_api_client.models.jit_pending_request_response import JitPendingRequestResponse
+from lumoauth_api_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://app.lumoauth.dev
+# See configuration.py for a list of all supported configuration parameters.
+configuration = lumoauth_api_client.Configuration(
+    host = "https://app.lumoauth.dev"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = lumoauth_api_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with lumoauth_api_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = lumoauth_api_client.JitApi(api_client)
+    org_id = 'org_id_example' # str | 
+    request_id = 'request_id_example' # str | 
+
+    try:
+        # One pending request of the review inbox
+        api_response = api_instance.jit_pending_request(org_id, request_id)
+        print("The response of JitApi->jit_pending_request:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling JitApi->jit_pending_request: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org_id** | **str**|  | 
+ **request_id** | **str**|  | 
+
+### Return type
+
+[**JitPendingRequestResponse**](JitPendingRequestResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The pending request. |  -  |
+**401** | Authentication required. |  -  |
+**403** | The caller belongs to another organization, lacks jit.approve (and the request does not wait for their consent), or is outside the audience of the agent. |  -  |
+**404** | Organization or request not found. |  -  |
+**410** | request_not_pending: the request was decided, cancelled or has expired. &#x60;status&#x60; names its state. |  -  |
+**429** | Too many review calls. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **jit_redeem**
+> JitRedeemResponse jit_redeem(org_id, jit_redeem_request=jit_redeem_request)
+
+Spend one use of a just-in-time grant, for one exact call.
+
+The enforcement point (an MCP server, a proxy, an SDK adapter, your
+API) calls this BEFORE it runs the call, and runs the call only when
+the answer is 200 with `redeemed: true`.
+
+### Example
+
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import lumoauth_api_client
+from lumoauth_api_client.models.jit_redeem_request import JitRedeemRequest
+from lumoauth_api_client.models.jit_redeem_response import JitRedeemResponse
+from lumoauth_api_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://app.lumoauth.dev
+# See configuration.py for a list of all supported configuration parameters.
+configuration = lumoauth_api_client.Configuration(
+    host = "https://app.lumoauth.dev"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = lumoauth_api_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with lumoauth_api_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = lumoauth_api_client.JitApi(api_client)
+    org_id = 'org_id_example' # str | 
+    jit_redeem_request = lumoauth_api_client.JitRedeemRequest() # JitRedeemRequest |  (optional)
+
+    try:
+        # Spend one use of a just-in-time grant, for one exact call.
+        api_response = api_instance.jit_redeem(org_id, jit_redeem_request=jit_redeem_request)
+        print("The response of JitApi->jit_redeem:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling JitApi->jit_redeem: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org_id** | **str**|  | 
+ **jit_redeem_request** | [**JitRedeemRequest**](JitRedeemRequest.md)|  | [optional] 
+
+### Return type
+
+[**JitRedeemResponse**](JitRedeemResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The use is spent. Run the call. |  -  |
+**400** | Do not run the call. &#x60;invalid_request&#x60; (malformed JSON or member, see &#x60;field&#x60;), &#x60;call_required&#x60; (the grant is bound to a call and no digest was sent) or &#x60;amount_required&#x60;. The body carries &#x60;redeemed: false&#x60;. |  -  |
+**401** | Invalid or missing token. |  -  |
+**409** | Do not run the call. &#x60;call_mismatch&#x60; (the digest is not the approved one), &#x60;amount_mismatch&#x60; (above the approved amount or another currency) or &#x60;grant_used&#x60; (every use is spent). The body carries &#x60;redeemed: false&#x60;. |  -  |
+**410** | Do not run the call. &#x60;grant_not_active&#x60;: the grant expired, was revoked, or its task has ended. |  -  |
+**429** | Do not run the call. &#x60;limit_exceeded&#x60; (a limit rule of the organization, with &#x60;limit&#x60; and &#x60;Retry-After&#x60;) or &#x60;rate_limit_exceeded&#x60;. |  -  |
+**503** | Do not run the call. The redemption could not be recorded. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **list_pending_requests**
 > ListPendingRequestsResponse list_pending_requests(org_id)
 
@@ -683,7 +859,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Pending HITL requests the caller may act on. |  -  |
+**200** | Pending HITL requests the caller may see. Each row carries &#x60;can_decide&#x60; (whether the caller&#39;s approve or deny would be accepted now) and &#x60;reason&#x60; (why not: &#x60;agent_owner&#x60;, &#x60;on_own_behalf&#x60;, &#x60;outside_agent_audience&#x60;, &#x60;account_inactive&#x60;, &#x60;missing_permission&#x60;; null when &#x60;can_decide&#x60; is true) with &#x60;reason_description&#x60;. |  -  |
 **401** | Authentication required. |  -  |
 **403** | The caller belongs to another organization or lacks jit.approve. |  -  |
 **404** | Organization not found. |  -  |

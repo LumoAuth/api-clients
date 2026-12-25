@@ -75,6 +75,12 @@ class AgentsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'actionRecordKeys' => [
+            'application/json',
+        ],
+        'agentApprovalRedeem' => [
+            'application/json',
+        ],
         'agentsMeToolCalls' => [
             'application/json',
         ],
@@ -160,6 +166,584 @@ class AgentsApi
     public function getConfig()
     {
         return $this->config;
+    }
+
+    /**
+     * Operation actionRecordKeys
+     *
+     * Public keys of the signed action records
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['actionRecordKeys'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\ActionRecordKeysResponse
+     */
+    public function actionRecordKeys($orgId, string $contentType = self::contentTypes['actionRecordKeys'][0])
+    {
+        list($response) = $this->actionRecordKeysWithHttpInfo($orgId, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation actionRecordKeysWithHttpInfo
+     *
+     * Public keys of the signed action records
+     *
+     * @param  string $orgId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['actionRecordKeys'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\ActionRecordKeysResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function actionRecordKeysWithHttpInfo($orgId, string $contentType = self::contentTypes['actionRecordKeys'][0])
+    {
+        $request = $this->actionRecordKeysRequest($orgId, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\ActionRecordKeysResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\ActionRecordKeysResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\ActionRecordKeysResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation actionRecordKeysAsync
+     *
+     * Public keys of the signed action records
+     *
+     * @param  string $orgId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['actionRecordKeys'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function actionRecordKeysAsync($orgId, string $contentType = self::contentTypes['actionRecordKeys'][0])
+    {
+        return $this->actionRecordKeysAsyncWithHttpInfo($orgId, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation actionRecordKeysAsyncWithHttpInfo
+     *
+     * Public keys of the signed action records
+     *
+     * @param  string $orgId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['actionRecordKeys'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function actionRecordKeysAsyncWithHttpInfo($orgId, string $contentType = self::contentTypes['actionRecordKeys'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\ActionRecordKeysResponse';
+        $request = $this->actionRecordKeysRequest($orgId, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'actionRecordKeys'
+     *
+     * @param  string $orgId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['actionRecordKeys'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function actionRecordKeysRequest($orgId, string $contentType = self::contentTypes['actionRecordKeys'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling actionRecordKeys'
+            );
+        }
+
+
+        $resourcePath = '/orgs/{orgId}/api/v1/.well-known/action-record-keys.json';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation agentApprovalRedeem
+     *
+     * Spend one use of an approved action, for one exact call.
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $token token (required)
+     * @param  \LumoAuth\ApiClient\Model\AgentApprovalRedeemRequest|null $agentApprovalRedeemRequest agentApprovalRedeemRequest (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['agentApprovalRedeem'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\AgentApprovalRedeemResponse
+     */
+    public function agentApprovalRedeem($orgId, $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
+    {
+        list($response) = $this->agentApprovalRedeemWithHttpInfo($orgId, $token, $agentApprovalRedeemRequest, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation agentApprovalRedeemWithHttpInfo
+     *
+     * Spend one use of an approved action, for one exact call.
+     *
+     * @param  string $orgId (required)
+     * @param  string $token (required)
+     * @param  \LumoAuth\ApiClient\Model\AgentApprovalRedeemRequest|null $agentApprovalRedeemRequest (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['agentApprovalRedeem'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\AgentApprovalRedeemResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function agentApprovalRedeemWithHttpInfo($orgId, $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
+    {
+        $request = $this->agentApprovalRedeemRequest($orgId, $token, $agentApprovalRedeemRequest, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\AgentApprovalRedeemResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\AgentApprovalRedeemResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\AgentApprovalRedeemResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation agentApprovalRedeemAsync
+     *
+     * Spend one use of an approved action, for one exact call.
+     *
+     * @param  string $orgId (required)
+     * @param  string $token (required)
+     * @param  \LumoAuth\ApiClient\Model\AgentApprovalRedeemRequest|null $agentApprovalRedeemRequest (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['agentApprovalRedeem'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function agentApprovalRedeemAsync($orgId, $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
+    {
+        return $this->agentApprovalRedeemAsyncWithHttpInfo($orgId, $token, $agentApprovalRedeemRequest, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation agentApprovalRedeemAsyncWithHttpInfo
+     *
+     * Spend one use of an approved action, for one exact call.
+     *
+     * @param  string $orgId (required)
+     * @param  string $token (required)
+     * @param  \LumoAuth\ApiClient\Model\AgentApprovalRedeemRequest|null $agentApprovalRedeemRequest (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['agentApprovalRedeem'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function agentApprovalRedeemAsyncWithHttpInfo($orgId, $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\AgentApprovalRedeemResponse';
+        $request = $this->agentApprovalRedeemRequest($orgId, $token, $agentApprovalRedeemRequest, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'agentApprovalRedeem'
+     *
+     * @param  string $orgId (required)
+     * @param  string $token (required)
+     * @param  \LumoAuth\ApiClient\Model\AgentApprovalRedeemRequest|null $agentApprovalRedeemRequest (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['agentApprovalRedeem'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function agentApprovalRedeemRequest($orgId, $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling agentApprovalRedeem'
+            );
+        }
+
+        // verify the required parameter 'token' is set
+        if ($token === null || (is_array($token) && count($token) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $token when calling agentApprovalRedeem'
+            );
+        }
+
+
+
+        $resourcePath = '/orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($token !== null) {
+            $resourcePath = str_replace(
+                '{' . 'token' . '}',
+                ObjectSerializer::toPathValue($token),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($agentApprovalRedeemRequest)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($agentApprovalRedeemRequest));
+            } else {
+                $httpBody = $agentApprovalRedeemRequest;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
     }
 
     /**

@@ -39,16 +39,18 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="taskId">Agent task identifier (&lt;&#x3D;128 chars)..</param>
         /// <param name="reason">Human-readable action description (&lt;&#x3D;480 chars)..</param>
         /// <param name="impact">One of low, medium, high, critical..</param>
-        /// <param name="onBehalfOf">User id or email the agent acts for (delegation required). When it is the agent&#39;s owner, the request also goes to the organization&#39;s Slack and Discord approval channels that have agent approvals switched on..</param>
+        /// <param name="onBehalfOf">Leave it out (or send null) to ask the agent&#39;s own owner: that form is on every plan, needs no delegation switch, always waits in the owner&#39;s approvals inbox in the portal, and counts against the plan&#39;s monthly agent approvals. A user id or email asks that user instead and needs \&quot;May act on behalf of users\&quot; on the agent, also when it names the owner. A request for the owner also goes to the owner&#39;s LumoAuth app and to the organization&#39;s Slack and Discord approval channels that have agent approvals switched on..</param>
         /// <param name="expiresIn">Seconds the person has to answer (60-600, default 120). An integer outside the range is clamped. (default to 120).</param>
+        /// <param name="authorizationDetails">authorizationDetails.</param>
         /// <param name="meta">meta.</param>
-        public CreateApprovalRequest(string taskId = default, string reason = default, string impact = default, string onBehalfOf = default, int expiresIn = 120, CreateApprovalRequestMeta meta = default)
+        public CreateApprovalRequest(string taskId = default, string reason = default, string impact = default, string onBehalfOf = default, int expiresIn = 120, CreateApprovalRequestAuthorizationDetails authorizationDetails = default, CreateApprovalRequestMeta meta = default)
         {
             this.TaskId = taskId;
             this.Reason = reason;
             this.Impact = impact;
             this.OnBehalfOf = onBehalfOf;
             this.ExpiresIn = expiresIn;
+            this.AuthorizationDetails = authorizationDetails;
             this.Meta = meta;
         }
 
@@ -80,10 +82,10 @@ namespace LumoAuth.ApiClient.Model
         public string Impact { get; set; }
 
         /// <summary>
-        /// User id or email the agent acts for (delegation required). When it is the agent&#39;s owner, the request also goes to the organization&#39;s Slack and Discord approval channels that have agent approvals switched on.
+        /// Leave it out (or send null) to ask the agent&#39;s own owner: that form is on every plan, needs no delegation switch, always waits in the owner&#39;s approvals inbox in the portal, and counts against the plan&#39;s monthly agent approvals. A user id or email asks that user instead and needs \&quot;May act on behalf of users\&quot; on the agent, also when it names the owner. A request for the owner also goes to the owner&#39;s LumoAuth app and to the organization&#39;s Slack and Discord approval channels that have agent approvals switched on.
         /// </summary>
-        /// <value>User id or email the agent acts for (delegation required). When it is the agent&#39;s owner, the request also goes to the organization&#39;s Slack and Discord approval channels that have agent approvals switched on.</value>
-        [DataMember(Name = "on_behalf_of", EmitDefaultValue = false)]
+        /// <value>Leave it out (or send null) to ask the agent&#39;s own owner: that form is on every plan, needs no delegation switch, always waits in the owner&#39;s approvals inbox in the portal, and counts against the plan&#39;s monthly agent approvals. A user id or email asks that user instead and needs \&quot;May act on behalf of users\&quot; on the agent, also when it names the owner. A request for the owner also goes to the owner&#39;s LumoAuth app and to the organization&#39;s Slack and Discord approval channels that have agent approvals switched on.</value>
+        [DataMember(Name = "on_behalf_of", EmitDefaultValue = true)]
         public string OnBehalfOf { get; set; }
 
         /// <summary>
@@ -92,6 +94,12 @@ namespace LumoAuth.ApiClient.Model
         /// <value>Seconds the person has to answer (60-600, default 120). An integer outside the range is clamped.</value>
         [DataMember(Name = "expires_in", EmitDefaultValue = false)]
         public int ExpiresIn { get; set; }
+
+        /// <summary>
+        /// Gets or Sets AuthorizationDetails
+        /// </summary>
+        [DataMember(Name = "authorization_details", EmitDefaultValue = false)]
+        public CreateApprovalRequestAuthorizationDetails AuthorizationDetails { get; set; }
 
         /// <summary>
         /// Gets or Sets Meta
@@ -112,6 +120,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  Impact: ").Append(Impact).Append("\n");
             sb.Append("  OnBehalfOf: ").Append(OnBehalfOf).Append("\n");
             sb.Append("  ExpiresIn: ").Append(ExpiresIn).Append("\n");
+            sb.Append("  AuthorizationDetails: ").Append(AuthorizationDetails).Append("\n");
             sb.Append("  Meta: ").Append(Meta).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

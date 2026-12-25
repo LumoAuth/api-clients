@@ -55,6 +55,72 @@ namespace LumoAuth.ApiClient.Test.Api
         }
 
         /// <summary>
+        /// Test AdminAgentLimitsCreate
+        /// </summary>
+        [Fact]
+        public void AdminAgentLimitsCreateTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest = null;
+            //var response = instance.AdminAgentLimitsCreate(orgId, adminAgentLimitsCreateRequest);
+            //Assert.IsType<AdminAgentLimitsCreateResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AdminAgentLimitsDelete
+        /// </summary>
+        [Fact]
+        public void AdminAgentLimitsDeleteTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string limitId = null;
+            //var response = instance.AdminAgentLimitsDelete(orgId, limitId);
+            //Assert.IsType<MessageResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AdminAgentLimitsGet
+        /// </summary>
+        [Fact]
+        public void AdminAgentLimitsGetTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string limitId = null;
+            //var response = instance.AdminAgentLimitsGet(orgId, limitId);
+            //Assert.IsType<AdminAgentLimitsCreateResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AdminAgentLimitsList
+        /// </summary>
+        [Fact]
+        public void AdminAgentLimitsListTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string? agentId = null;
+            //var response = instance.AdminAgentLimitsList(orgId, agentId);
+            //Assert.IsType<AdminAgentLimitsListResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AdminAgentLimitsUpdate
+        /// </summary>
+        [Fact]
+        public void AdminAgentLimitsUpdateTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string limitId = null;
+            //AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest = null;
+            //var response = instance.AdminAgentLimitsUpdate(orgId, limitId, adminAgentLimitsUpdateRequest);
+            //Assert.IsType<AdminAgentLimitsCreateResponse>(response);
+        }
+
+        /// <summary>
         /// Test AdminAgentsActivate
         /// </summary>
         [Fact]

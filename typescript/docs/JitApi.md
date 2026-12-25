@@ -11,6 +11,8 @@ All URIs are relative to *https://app.lumoauth.dev*
 |[**evaluateTask**](#evaluatetask) | **POST** /orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate | CAEP: Trigger continuous access evaluation for a task.|
 |[**getRequestStatus**](#getrequeststatus) | **GET** /orgs/{orgId}/api/v1/jit/request/{requestId}/status | Get the status of a JIT permission request.|
 |[**getRequestToken**](#getrequesttoken) | **POST** /orgs/{orgId}/api/v1/jit/request/{requestId}/token | Exchange an approved JIT request for a downscoped token.|
+|[**jitPendingRequest**](#jitpendingrequest) | **GET** /orgs/{orgId}/api/v1/jit/pending/{requestId} | One pending request of the review inbox|
+|[**jitRedeem**](#jitredeem) | **POST** /orgs/{orgId}/api/v1/jit/redeem | Spend one use of a just-in-time grant, for one exact call.|
 |[**listPendingRequests**](#listpendingrequests) | **GET** /orgs/{orgId}/api/v1/jit/pending | Get pending HITL requests for the tenant.|
 |[**requestPermission**](#requestpermission) | **POST** /orgs/{orgId}/api/v1/jit/request | Request a JIT permission using RFC 9396 authorization_details.|
 
@@ -426,6 +428,126 @@ const { status, data } = await apiInstance.getRequestToken(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **jitPendingRequest**
+> JitPendingRequestResponse jitPendingRequest()
+
+Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (`jit.approve`), and for the user whose own consent the request waits for. `can_decide` says whether the caller\'s approve or deny would be accepted, and `reason` why not.
+
+### Example
+
+```typescript
+import {
+    JitApi,
+    Configuration
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new JitApi(configuration);
+
+let orgId: string; // (default to undefined)
+let requestId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.jitPendingRequest(
+    orgId,
+    requestId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | [**string**] |  | defaults to undefined|
+| **requestId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**JitPendingRequestResponse**
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | The pending request. |  -  |
+|**401** | Authentication required. |  -  |
+|**403** | The caller belongs to another organization, lacks jit.approve (and the request does not wait for their consent), or is outside the audience of the agent. |  -  |
+|**404** | Organization or request not found. |  -  |
+|**410** | request_not_pending: the request was decided, cancelled or has expired. &#x60;status&#x60; names its state. |  -  |
+|**429** | Too many review calls. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **jitRedeem**
+> JitRedeemResponse jitRedeem()
+
+The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with `redeemed: true`.
+
+### Example
+
+```typescript
+import {
+    JitApi,
+    Configuration,
+    JitRedeemRequest
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new JitApi(configuration);
+
+let orgId: string; // (default to undefined)
+let jitRedeemRequest: JitRedeemRequest; // (optional)
+
+const { status, data } = await apiInstance.jitRedeem(
+    orgId,
+    jitRedeemRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **jitRedeemRequest** | **JitRedeemRequest**|  | |
+| **orgId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**JitRedeemResponse**
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | The use is spent. Run the call. |  -  |
+|**400** | Do not run the call. &#x60;invalid_request&#x60; (malformed JSON or member, see &#x60;field&#x60;), &#x60;call_required&#x60; (the grant is bound to a call and no digest was sent) or &#x60;amount_required&#x60;. The body carries &#x60;redeemed: false&#x60;. |  -  |
+|**401** | Invalid or missing token. |  -  |
+|**409** | Do not run the call. &#x60;call_mismatch&#x60; (the digest is not the approved one), &#x60;amount_mismatch&#x60; (above the approved amount or another currency) or &#x60;grant_used&#x60; (every use is spent). The body carries &#x60;redeemed: false&#x60;. |  -  |
+|**410** | Do not run the call. &#x60;grant_not_active&#x60;: the grant expired, was revoked, or its task has ended. |  -  |
+|**429** | Do not run the call. &#x60;limit_exceeded&#x60; (a limit rule of the organization, with &#x60;limit&#x60; and &#x60;Retry-After&#x60;) or &#x60;rate_limit_exceeded&#x60;. |  -  |
+|**503** | Do not run the call. The redemption could not be recorded. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **listPendingRequests**
 > ListPendingRequestsResponse listPendingRequests()
 
@@ -472,7 +594,7 @@ const { status, data } = await apiInstance.listPendingRequests(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Pending HITL requests the caller may act on. |  -  |
+|**200** | Pending HITL requests the caller may see. Each row carries &#x60;can_decide&#x60; (whether the caller\&#39;s approve or deny would be accepted now) and &#x60;reason&#x60; (why not: &#x60;agent_owner&#x60;, &#x60;on_own_behalf&#x60;, &#x60;outside_agent_audience&#x60;, &#x60;account_inactive&#x60;, &#x60;missing_permission&#x60;; null when &#x60;can_decide&#x60; is true) with &#x60;reason_description&#x60;. |  -  |
 |**401** | Authentication required. |  -  |
 |**403** | The caller belongs to another organization or lacks jit.approve. |  -  |
 |**404** | Organization not found. |  -  |

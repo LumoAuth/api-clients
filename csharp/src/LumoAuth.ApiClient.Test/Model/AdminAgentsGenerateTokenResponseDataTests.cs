@@ -83,6 +83,15 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'DpopJkt'
+        /// </summary>
+        [Fact]
+        public void DpopJktTest()
+        {
+            // TODO unit test for the property 'DpopJkt'
+        }
+
+        /// <summary>
         /// Test the property 'Jti'
         /// </summary>
         [Fact]

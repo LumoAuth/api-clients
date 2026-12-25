@@ -27,7 +27,7 @@ open class McpAPI {
     /**
      MCP server protected resource metadata (RFC 9728)
      - GET /orgs/{orgId}/api/v1/.well-known/oauth-protected-resource/mcp/{serverId}
-     - Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age=3600).
+     - Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age=60).
      - parameter orgId: (path)  
      - parameter serverId: (path)  
      - returns: RequestBuilder<ProtectedResourceMetadata> 
@@ -70,7 +70,7 @@ open class McpAPI {
     /**
      Organization-level protected resource metadata (RFC 9728)
      - GET /orgs/{orgId}/api/v1/.well-known/oauth-protected-resource
-     - Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age=3600).
+     - Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age=60; a list: max-age=3600).
      - parameter orgId: (path)  
      - returns: RequestBuilder<GetProtectedResourceMetadataRoot200Response> 
      */
@@ -238,6 +238,212 @@ open class McpAPI {
     }
 
     /**
+     Runtime configuration of an MCP server (server key)
+     
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - returns: McpServerRuntimeConfigResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func mcpServerRuntimeConfig(orgId: String, serverId: String) async throws -> McpServerRuntimeConfigResponse {
+        return try await mcpServerRuntimeConfigWithRequestBuilder(orgId: orgId, serverId: serverId).execute().body
+    }
+
+    /**
+     Runtime configuration of an MCP server (server key)
+     - GET /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config
+     - Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - returns: RequestBuilder<McpServerRuntimeConfigResponse> 
+     */
+    open class func mcpServerRuntimeConfigWithRequestBuilder(orgId: String, serverId: String) -> RequestBuilder<McpServerRuntimeConfigResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
+        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<McpServerRuntimeConfigResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Report refused requests and the outcomes of tool calls (server key)
+     
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter mcpServerRuntimeEventsRequest: (body)  
+     - returns: McpServerRuntimeEventsResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func mcpServerRuntimeEvents(orgId: String, serverId: String, mcpServerRuntimeEventsRequest: McpServerRuntimeEventsRequest) async throws -> McpServerRuntimeEventsResponse {
+        return try await mcpServerRuntimeEventsWithRequestBuilder(orgId: orgId, serverId: serverId, mcpServerRuntimeEventsRequest: mcpServerRuntimeEventsRequest).execute().body
+    }
+
+    /**
+     Report refused requests and the outcomes of tool calls (server key)
+     - POST /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events
+     - Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. `request_refused` is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. `tool_outcome` says what happened to a tool call that LumoAuth allowed: it names the `action_id` from the response header `Lumo-Action-Id` of the decision and is stored as an action record with `reported.by = mcp_server`. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 `request_refused`.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter mcpServerRuntimeEventsRequest: (body)  
+     - returns: RequestBuilder<McpServerRuntimeEventsResponse> 
+     */
+    open class func mcpServerRuntimeEventsWithRequestBuilder(orgId: String, serverId: String, mcpServerRuntimeEventsRequest: McpServerRuntimeEventsRequest) -> RequestBuilder<McpServerRuntimeEventsResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
+        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: mcpServerRuntimeEventsRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<McpServerRuntimeEventsResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Whether an access token may still be used at an MCP server (server key)
+     
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter mcpServerRuntimeTokenStatusRequest: (body)  
+     - returns: McpServerRuntimeTokenStatusResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func mcpServerRuntimeTokenStatus(orgId: String, serverId: String, mcpServerRuntimeTokenStatusRequest: McpServerRuntimeTokenStatusRequest) async throws -> McpServerRuntimeTokenStatusResponse {
+        return try await mcpServerRuntimeTokenStatusWithRequestBuilder(orgId: orgId, serverId: serverId, mcpServerRuntimeTokenStatusRequest: mcpServerRuntimeTokenStatusRequest).execute().body
+    }
+
+    /**
+     Whether an access token may still be used at an MCP server (server key)
+     - POST /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status
+     - The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter mcpServerRuntimeTokenStatusRequest: (body)  
+     - returns: RequestBuilder<McpServerRuntimeTokenStatusResponse> 
+     */
+    open class func mcpServerRuntimeTokenStatusWithRequestBuilder(orgId: String, serverId: String, mcpServerRuntimeTokenStatusRequest: McpServerRuntimeTokenStatusRequest) -> RequestBuilder<McpServerRuntimeTokenStatusResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
+        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: mcpServerRuntimeTokenStatusRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<McpServerRuntimeTokenStatusResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Report the tools that an MCP server serves (server key)
+     
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter mcpServerRuntimeToolsRequest: (body)  
+     - returns: McpServerRuntimeToolsResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func mcpServerRuntimeTools(orgId: String, serverId: String, mcpServerRuntimeToolsRequest: McpServerRuntimeToolsRequest) async throws -> McpServerRuntimeToolsResponse {
+        return try await mcpServerRuntimeToolsWithRequestBuilder(orgId: orgId, serverId: serverId, mcpServerRuntimeToolsRequest: mcpServerRuntimeToolsRequest).execute().body
+    }
+
+    /**
+     Report the tools that an MCP server serves (server key)
+     - POST /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools
+     - Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter mcpServerRuntimeToolsRequest: (body)  
+     - returns: RequestBuilder<McpServerRuntimeToolsResponse> 
+     */
+    open class func mcpServerRuntimeToolsWithRequestBuilder(orgId: String, serverId: String, mcpServerRuntimeToolsRequest: McpServerRuntimeToolsRequest) -> RequestBuilder<McpServerRuntimeToolsResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
+        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: mcpServerRuntimeToolsRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<McpServerRuntimeToolsResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Per-tool authorization for an MCP server (server credential)
      
      - parameter orgId: (path)  
@@ -253,7 +459,7 @@ open class McpAPI {
     /**
      Per-tool authorization for an MCP server (server credential)
      - POST /orgs/{orgId}/api/v1/mcp/servers/{serverId}/tools/authorize
-     - Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server's tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller's token.
+     - Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server's tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller's token. With `tool` the call decides one tool, writes an audit entry and counts the call against the limit rules for the action `mcp:<server id>:<tool>` when an agent makes it; the response header `Lumo-Action-Id` names the decision. An assertion of the server key is accepted once on this form. With `tools` (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth

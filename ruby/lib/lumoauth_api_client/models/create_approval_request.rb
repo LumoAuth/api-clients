@@ -24,11 +24,13 @@ module LumoAuthApiClient
     # One of low, medium, high, critical.
     attr_accessor :impact
 
-    # User id or email the agent acts for (delegation required). When it is the agent's owner, the request also goes to the organization's Slack and Discord approval channels that have agent approvals switched on.
+    # Leave it out (or send null) to ask the agent's own owner: that form is on every plan, needs no delegation switch, always waits in the owner's approvals inbox in the portal, and counts against the plan's monthly agent approvals. A user id or email asks that user instead and needs \"May act on behalf of users\" on the agent, also when it names the owner. A request for the owner also goes to the owner's LumoAuth app and to the organization's Slack and Discord approval channels that have agent approvals switched on.
     attr_accessor :on_behalf_of
 
     # Seconds the person has to answer (60-600, default 120). An integer outside the range is clamped.
     attr_accessor :expires_in
+
+    attr_accessor :authorization_details
 
     attr_accessor :meta
 
@@ -40,6 +42,7 @@ module LumoAuthApiClient
         :'impact' => :'impact',
         :'on_behalf_of' => :'on_behalf_of',
         :'expires_in' => :'expires_in',
+        :'authorization_details' => :'authorization_details',
         :'meta' => :'meta'
       }
     end
@@ -62,6 +65,7 @@ module LumoAuthApiClient
         :'impact' => :'String',
         :'on_behalf_of' => :'String',
         :'expires_in' => :'Integer',
+        :'authorization_details' => :'CreateApprovalRequestAuthorizationDetails',
         :'meta' => :'CreateApprovalRequestMeta'
       }
     end
@@ -69,6 +73,7 @@ module LumoAuthApiClient
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'on_behalf_of',
       ])
     end
 
@@ -108,6 +113,10 @@ module LumoAuthApiClient
         self.expires_in = attributes[:'expires_in']
       else
         self.expires_in = 120
+      end
+
+      if attributes.key?(:'authorization_details')
+        self.authorization_details = attributes[:'authorization_details']
       end
 
       if attributes.key?(:'meta')
@@ -168,6 +177,7 @@ module LumoAuthApiClient
           impact == o.impact &&
           on_behalf_of == o.on_behalf_of &&
           expires_in == o.expires_in &&
+          authorization_details == o.authorization_details &&
           meta == o.meta
     end
 
@@ -180,7 +190,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [task_id, reason, impact, on_behalf_of, expires_in, meta].hash
+      [task_id, reason, impact, on_behalf_of, expires_in, authorization_details, meta].hash
     end
 
     # Builds the object from hash

@@ -5,8 +5,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | [optional] 
 **name** | **String** |  | 
-**effect** | **String** |  | 
+**effect** | **String** | ask: the action waits until a person answers; without an answer in time it is blocked. | 
 **enabled** | **Bool** |  | [optional] [default to true]
+**severity** | **String** | How serious a match is, for alerts. | [optional] [default to .medium]
+**mode** | **String** | Deny and Ask rules only. monitor: this rule records what it would have done. | [optional] [default to .enforce]
+**monitorUntil** | **Date** | Deny and Ask rules with mode monitor: the day (UTC) from which the rule enforces by itself. | [optional] 
+**approver** | **[String: AnyCodable]** | Ask rules only: who answers. &#x60;{\&quot;type\&quot;:\&quot;admins\&quot;}&#x60; (default), &#x60;{\&quot;type\&quot;:\&quot;user\&quot;,\&quot;user_id\&quot;:\&quot;&lt;id of a user of this organization&gt;\&quot;}&#x60; or &#x60;{\&quot;type\&quot;:\&quot;self\&quot;}&#x60; (the developer confirms in the coding tool). | [optional] 
 **match** | [String: [String]] | tools, capabilities, risks, commands, paths, mcp_servers, repos: lists of text. Every list that is sent must match. | 
 **message** | **String** |  | [optional] 
 

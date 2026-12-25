@@ -92,6 +92,42 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Severity'
+        /// </summary>
+        [Fact]
+        public void SeverityTest()
+        {
+            // TODO unit test for the property 'Severity'
+        }
+
+        /// <summary>
+        /// Test the property 'Mode'
+        /// </summary>
+        [Fact]
+        public void ModeTest()
+        {
+            // TODO unit test for the property 'Mode'
+        }
+
+        /// <summary>
+        /// Test the property 'MonitorUntil'
+        /// </summary>
+        [Fact]
+        public void MonitorUntilTest()
+        {
+            // TODO unit test for the property 'MonitorUntil'
+        }
+
+        /// <summary>
+        /// Test the property 'Approver'
+        /// </summary>
+        [Fact]
+        public void ApproverTest()
+        {
+            // TODO unit test for the property 'Approver'
+        }
+
+        /// <summary>
         /// Test the property 'Match'
         /// </summary>
         [Fact]

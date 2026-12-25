@@ -34,6 +34,33 @@ namespace LumoAuth.ApiClient.Model
     public partial class McpServerToolAuthorizeRequest : IValidatableObject
     {
         /// <summary>
+        /// The MCP server found a person&#39;s approval for this call in the caller&#39;s token (for a tool whose rule is &#x60;ask&#x60;).
+        /// </summary>
+        /// <value>The MCP server found a person&#39;s approval for this call in the caller&#39;s token (for a tool whose rule is &#x60;ask&#x60;).</value>
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
+        public enum ApprovalEnum
+        {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
+            /// <summary>
+            /// Enum Verified for value: verified
+            /// </summary>
+            [EnumMember(Value = "verified")]
+            Verified = 1
+        }
+
+
+        /// <summary>
+        /// The MCP server found a person&#39;s approval for this call in the caller&#39;s token (for a tool whose rule is &#x60;ask&#x60;).
+        /// </summary>
+        /// <value>The MCP server found a person&#39;s approval for this call in the caller&#39;s token (for a tool whose rule is &#x60;ask&#x60;).</value>
+        [DataMember(Name = "approval", EmitDefaultValue = false)]
+        public ApprovalEnum? Approval { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="McpServerToolAuthorizeRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -42,8 +69,15 @@ namespace LumoAuth.ApiClient.Model
         /// Initializes a new instance of the <see cref="McpServerToolAuthorizeRequest" /> class.
         /// </summary>
         /// <param name="subject">subject (required).</param>
-        /// <param name="tool">tool (required).</param>
-        public McpServerToolAuthorizeRequest(McpServerToolAuthorizeRequestSubject subject = default, string tool = default)
+        /// <param name="tool">tool.</param>
+        /// <param name="tools">Several tools at once, for filtering a tool list. Use &#x60;tool&#x60; or &#x60;tools&#x60;, not both..</param>
+        /// <param name="approval">The MCP server found a person&#39;s approval for this call in the caller&#39;s token (for a tool whose rule is &#x60;ask&#x60;)..</param>
+        /// <param name="onBehalfOf">Single form, agent subject: the user whom the agent acts for (the &#x60;sub&#x60; of a delegated token). Limit rules with the scope &#x60;user&#x60; count per this user..</param>
+        /// <param name="actor">actor.</param>
+        /// <param name="amount">Single form: the amount of the call, for limit rules that sum amounts. With &#x60;currency&#x60;..</param>
+        /// <param name="currency">currency.</param>
+        /// <param name="taskId">Single form: the task of the call, for limit rules per task..</param>
+        public McpServerToolAuthorizeRequest(McpServerToolAuthorizeRequestSubject subject = default, string tool = default, List<string> tools = default, ApprovalEnum? approval = default, string onBehalfOf = default, McpServerToolAuthorizeRequestActor actor = default, string amount = default, string currency = default, string taskId = default)
         {
             // to ensure "subject" is required (not null)
             if (subject == null)
@@ -51,12 +85,14 @@ namespace LumoAuth.ApiClient.Model
                 throw new ArgumentNullException("subject is a required property for McpServerToolAuthorizeRequest and cannot be null");
             }
             this.Subject = subject;
-            // to ensure "tool" is required (not null)
-            if (tool == null)
-            {
-                throw new ArgumentNullException("tool is a required property for McpServerToolAuthorizeRequest and cannot be null");
-            }
             this.Tool = tool;
+            this.Tools = tools;
+            this.Approval = approval;
+            this.OnBehalfOf = onBehalfOf;
+            this.Actor = actor;
+            this.Amount = amount;
+            this.Currency = currency;
+            this.TaskId = taskId;
         }
 
         /// <summary>
@@ -71,8 +107,54 @@ namespace LumoAuth.ApiClient.Model
         /*
         <example>send_payment_reminder</example>
         */
-        [DataMember(Name = "tool", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "tool", EmitDefaultValue = false)]
         public string Tool { get; set; }
+
+        /// <summary>
+        /// Several tools at once, for filtering a tool list. Use &#x60;tool&#x60; or &#x60;tools&#x60;, not both.
+        /// </summary>
+        /// <value>Several tools at once, for filtering a tool list. Use &#x60;tool&#x60; or &#x60;tools&#x60;, not both.</value>
+        [DataMember(Name = "tools", EmitDefaultValue = false)]
+        public List<string> Tools { get; set; }
+
+        /// <summary>
+        /// Single form, agent subject: the user whom the agent acts for (the &#x60;sub&#x60; of a delegated token). Limit rules with the scope &#x60;user&#x60; count per this user.
+        /// </summary>
+        /// <value>Single form, agent subject: the user whom the agent acts for (the &#x60;sub&#x60; of a delegated token). Limit rules with the scope &#x60;user&#x60; count per this user.</value>
+        [DataMember(Name = "on_behalf_of", EmitDefaultValue = false)]
+        public string OnBehalfOf { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Actor
+        /// </summary>
+        [DataMember(Name = "actor", EmitDefaultValue = false)]
+        public McpServerToolAuthorizeRequestActor Actor { get; set; }
+
+        /// <summary>
+        /// Single form: the amount of the call, for limit rules that sum amounts. With &#x60;currency&#x60;.
+        /// </summary>
+        /// <value>Single form: the amount of the call, for limit rules that sum amounts. With &#x60;currency&#x60;.</value>
+        /*
+        <example>50.00</example>
+        */
+        [DataMember(Name = "amount", EmitDefaultValue = false)]
+        public string Amount { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Currency
+        /// </summary>
+        /*
+        <example>USD</example>
+        */
+        [DataMember(Name = "currency", EmitDefaultValue = false)]
+        public string Currency { get; set; }
+
+        /// <summary>
+        /// Single form: the task of the call, for limit rules per task.
+        /// </summary>
+        /// <value>Single form: the task of the call, for limit rules per task.</value>
+        [DataMember(Name = "task_id", EmitDefaultValue = false)]
+        public string TaskId { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -84,6 +166,13 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("class McpServerToolAuthorizeRequest {\n");
             sb.Append("  Subject: ").Append(Subject).Append("\n");
             sb.Append("  Tool: ").Append(Tool).Append("\n");
+            sb.Append("  Tools: ").Append(Tools).Append("\n");
+            sb.Append("  Approval: ").Append(Approval).Append("\n");
+            sb.Append("  OnBehalfOf: ").Append(OnBehalfOf).Append("\n");
+            sb.Append("  Actor: ").Append(Actor).Append("\n");
+            sb.Append("  Amount: ").Append(Amount).Append("\n");
+            sb.Append("  Currency: ").Append(Currency).Append("\n");
+            sb.Append("  TaskId: ").Append(TaskId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

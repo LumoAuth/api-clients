@@ -43,7 +43,10 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="reason">reason.</param>
         /// <param name="respondedAt">respondedAt.</param>
         /// <param name="approvedBy">approvedBy.</param>
-        public GetApprovalStatusResponse(string approvalToken = default, string status = default, string taskId = default, string impact = default, string reason = default, DateTime respondedAt = default, GetApprovalStatusResponseApprovedBy approvedBy = default)
+        /// <param name="maxUses">How often the approval may be redeemed..</param>
+        /// <param name="usesRemaining">usesRemaining.</param>
+        /// <param name="redeemableUntil">Set once approved: until when the approval can be redeemed..</param>
+        public GetApprovalStatusResponse(string approvalToken = default, string status = default, string taskId = default, string impact = default, string reason = default, DateTime respondedAt = default, GetApprovalStatusResponseApprovedBy approvedBy = default, int maxUses = default, int usesRemaining = default, DateTime? redeemableUntil = default)
         {
             this.ApprovalToken = approvalToken;
             this.Status = status;
@@ -52,6 +55,9 @@ namespace LumoAuth.ApiClient.Model
             this.Reason = reason;
             this.RespondedAt = respondedAt;
             this.ApprovedBy = approvedBy;
+            this.MaxUses = maxUses;
+            this.UsesRemaining = usesRemaining;
+            this.RedeemableUntil = redeemableUntil;
         }
 
         /// <summary>
@@ -100,6 +106,26 @@ namespace LumoAuth.ApiClient.Model
         public GetApprovalStatusResponseApprovedBy ApprovedBy { get; set; }
 
         /// <summary>
+        /// How often the approval may be redeemed.
+        /// </summary>
+        /// <value>How often the approval may be redeemed.</value>
+        [DataMember(Name = "max_uses", EmitDefaultValue = false)]
+        public int MaxUses { get; set; }
+
+        /// <summary>
+        /// Gets or Sets UsesRemaining
+        /// </summary>
+        [DataMember(Name = "uses_remaining", EmitDefaultValue = false)]
+        public int UsesRemaining { get; set; }
+
+        /// <summary>
+        /// Set once approved: until when the approval can be redeemed.
+        /// </summary>
+        /// <value>Set once approved: until when the approval can be redeemed.</value>
+        [DataMember(Name = "redeemable_until", EmitDefaultValue = true)]
+        public DateTime? RedeemableUntil { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -114,6 +140,9 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  Reason: ").Append(Reason).Append("\n");
             sb.Append("  RespondedAt: ").Append(RespondedAt).Append("\n");
             sb.Append("  ApprovedBy: ").Append(ApprovedBy).Append("\n");
+            sb.Append("  MaxUses: ").Append(MaxUses).Append("\n");
+            sb.Append("  UsesRemaining: ").Append(UsesRemaining).Append("\n");
+            sb.Append("  RedeemableUntil: ").Append(RedeemableUntil).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

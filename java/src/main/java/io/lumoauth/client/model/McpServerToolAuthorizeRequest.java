@@ -19,9 +19,12 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import io.lumoauth.client.model.McpServerToolAuthorizeRequestActor;
 import io.lumoauth.client.model.McpServerToolAuthorizeRequestSubject;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -49,7 +52,7 @@ import io.lumoauth.client.JSON;
 /**
  * McpServerToolAuthorizeRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class McpServerToolAuthorizeRequest {
   public static final String SERIALIZED_NAME_SUBJECT = "subject";
   @SerializedName(SERIALIZED_NAME_SUBJECT)
@@ -58,8 +61,95 @@ public class McpServerToolAuthorizeRequest {
 
   public static final String SERIALIZED_NAME_TOOL = "tool";
   @SerializedName(SERIALIZED_NAME_TOOL)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String tool;
+
+  public static final String SERIALIZED_NAME_TOOLS = "tools";
+  @SerializedName(SERIALIZED_NAME_TOOLS)
+  @javax.annotation.Nullable
+  private List<String> tools = new ArrayList<>();
+
+  /**
+   * The MCP server found a person&#39;s approval for this call in the caller&#39;s token (for a tool whose rule is &#x60;ask&#x60;).
+   */
+  @JsonAdapter(ApprovalEnum.Adapter.class)
+  public enum ApprovalEnum {
+    VERIFIED("verified"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    ApprovalEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ApprovalEnum fromValue(String value) {
+      for (ApprovalEnum b : ApprovalEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<ApprovalEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ApprovalEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ApprovalEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ApprovalEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ApprovalEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_APPROVAL = "approval";
+  @SerializedName(SERIALIZED_NAME_APPROVAL)
+  @javax.annotation.Nullable
+  private ApprovalEnum approval;
+
+  public static final String SERIALIZED_NAME_ON_BEHALF_OF = "on_behalf_of";
+  @SerializedName(SERIALIZED_NAME_ON_BEHALF_OF)
+  @javax.annotation.Nullable
+  private String onBehalfOf;
+
+  public static final String SERIALIZED_NAME_ACTOR = "actor";
+  @SerializedName(SERIALIZED_NAME_ACTOR)
+  @javax.annotation.Nullable
+  private McpServerToolAuthorizeRequestActor actor;
+
+  public static final String SERIALIZED_NAME_AMOUNT = "amount";
+  @SerializedName(SERIALIZED_NAME_AMOUNT)
+  @javax.annotation.Nullable
+  private String amount;
+
+  public static final String SERIALIZED_NAME_CURRENCY = "currency";
+  @SerializedName(SERIALIZED_NAME_CURRENCY)
+  @javax.annotation.Nullable
+  private String currency;
+
+  public static final String SERIALIZED_NAME_TASK_ID = "task_id";
+  @SerializedName(SERIALIZED_NAME_TASK_ID)
+  @javax.annotation.Nullable
+  private String taskId;
 
   public McpServerToolAuthorizeRequest() {
   }
@@ -83,7 +173,7 @@ public class McpServerToolAuthorizeRequest {
   }
 
 
-  public McpServerToolAuthorizeRequest tool(@javax.annotation.Nonnull String tool) {
+  public McpServerToolAuthorizeRequest tool(@javax.annotation.Nullable String tool) {
     this.tool = tool;
     return this;
   }
@@ -92,13 +182,154 @@ public class McpServerToolAuthorizeRequest {
    * Get tool
    * @return tool
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getTool() {
     return tool;
   }
 
-  public void setTool(@javax.annotation.Nonnull String tool) {
+  public void setTool(@javax.annotation.Nullable String tool) {
     this.tool = tool;
+  }
+
+
+  public McpServerToolAuthorizeRequest tools(@javax.annotation.Nullable List<String> tools) {
+    this.tools = tools;
+    return this;
+  }
+
+  public McpServerToolAuthorizeRequest addToolsItem(String toolsItem) {
+    if (this.tools == null) {
+      this.tools = new ArrayList<>();
+    }
+    this.tools.add(toolsItem);
+    return this;
+  }
+
+  /**
+   * Several tools at once, for filtering a tool list. Use &#x60;tool&#x60; or &#x60;tools&#x60;, not both.
+   * @return tools
+   */
+  @javax.annotation.Nullable
+  public List<String> getTools() {
+    return tools;
+  }
+
+  public void setTools(@javax.annotation.Nullable List<String> tools) {
+    this.tools = tools;
+  }
+
+
+  public McpServerToolAuthorizeRequest approval(@javax.annotation.Nullable ApprovalEnum approval) {
+    this.approval = approval;
+    return this;
+  }
+
+  /**
+   * The MCP server found a person&#39;s approval for this call in the caller&#39;s token (for a tool whose rule is &#x60;ask&#x60;).
+   * @return approval
+   */
+  @javax.annotation.Nullable
+  public ApprovalEnum getApproval() {
+    return approval;
+  }
+
+  public void setApproval(@javax.annotation.Nullable ApprovalEnum approval) {
+    this.approval = approval;
+  }
+
+
+  public McpServerToolAuthorizeRequest onBehalfOf(@javax.annotation.Nullable String onBehalfOf) {
+    this.onBehalfOf = onBehalfOf;
+    return this;
+  }
+
+  /**
+   * Single form, agent subject: the user whom the agent acts for (the &#x60;sub&#x60; of a delegated token). Limit rules with the scope &#x60;user&#x60; count per this user.
+   * @return onBehalfOf
+   */
+  @javax.annotation.Nullable
+  public String getOnBehalfOf() {
+    return onBehalfOf;
+  }
+
+  public void setOnBehalfOf(@javax.annotation.Nullable String onBehalfOf) {
+    this.onBehalfOf = onBehalfOf;
+  }
+
+
+  public McpServerToolAuthorizeRequest actor(@javax.annotation.Nullable McpServerToolAuthorizeRequestActor actor) {
+    this.actor = actor;
+    return this;
+  }
+
+  /**
+   * Get actor
+   * @return actor
+   */
+  @javax.annotation.Nullable
+  public McpServerToolAuthorizeRequestActor getActor() {
+    return actor;
+  }
+
+  public void setActor(@javax.annotation.Nullable McpServerToolAuthorizeRequestActor actor) {
+    this.actor = actor;
+  }
+
+
+  public McpServerToolAuthorizeRequest amount(@javax.annotation.Nullable String amount) {
+    this.amount = amount;
+    return this;
+  }
+
+  /**
+   * Single form: the amount of the call, for limit rules that sum amounts. With &#x60;currency&#x60;.
+   * @return amount
+   */
+  @javax.annotation.Nullable
+  public String getAmount() {
+    return amount;
+  }
+
+  public void setAmount(@javax.annotation.Nullable String amount) {
+    this.amount = amount;
+  }
+
+
+  public McpServerToolAuthorizeRequest currency(@javax.annotation.Nullable String currency) {
+    this.currency = currency;
+    return this;
+  }
+
+  /**
+   * Get currency
+   * @return currency
+   */
+  @javax.annotation.Nullable
+  public String getCurrency() {
+    return currency;
+  }
+
+  public void setCurrency(@javax.annotation.Nullable String currency) {
+    this.currency = currency;
+  }
+
+
+  public McpServerToolAuthorizeRequest taskId(@javax.annotation.Nullable String taskId) {
+    this.taskId = taskId;
+    return this;
+  }
+
+  /**
+   * Single form: the task of the call, for limit rules per task.
+   * @return taskId
+   */
+  @javax.annotation.Nullable
+  public String getTaskId() {
+    return taskId;
+  }
+
+  public void setTaskId(@javax.annotation.Nullable String taskId) {
+    this.taskId = taskId;
   }
 
 
@@ -113,12 +344,19 @@ public class McpServerToolAuthorizeRequest {
     }
     McpServerToolAuthorizeRequest mcpServerToolAuthorizeRequest = (McpServerToolAuthorizeRequest) o;
     return Objects.equals(this.subject, mcpServerToolAuthorizeRequest.subject) &&
-        Objects.equals(this.tool, mcpServerToolAuthorizeRequest.tool);
+        Objects.equals(this.tool, mcpServerToolAuthorizeRequest.tool) &&
+        Objects.equals(this.tools, mcpServerToolAuthorizeRequest.tools) &&
+        Objects.equals(this.approval, mcpServerToolAuthorizeRequest.approval) &&
+        Objects.equals(this.onBehalfOf, mcpServerToolAuthorizeRequest.onBehalfOf) &&
+        Objects.equals(this.actor, mcpServerToolAuthorizeRequest.actor) &&
+        Objects.equals(this.amount, mcpServerToolAuthorizeRequest.amount) &&
+        Objects.equals(this.currency, mcpServerToolAuthorizeRequest.currency) &&
+        Objects.equals(this.taskId, mcpServerToolAuthorizeRequest.taskId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(subject, tool);
+    return Objects.hash(subject, tool, tools, approval, onBehalfOf, actor, amount, currency, taskId);
   }
 
   @Override
@@ -127,6 +365,13 @@ public class McpServerToolAuthorizeRequest {
     sb.append("class McpServerToolAuthorizeRequest {\n");
     sb.append("    subject: ").append(toIndentedString(subject)).append("\n");
     sb.append("    tool: ").append(toIndentedString(tool)).append("\n");
+    sb.append("    tools: ").append(toIndentedString(tools)).append("\n");
+    sb.append("    approval: ").append(toIndentedString(approval)).append("\n");
+    sb.append("    onBehalfOf: ").append(toIndentedString(onBehalfOf)).append("\n");
+    sb.append("    actor: ").append(toIndentedString(actor)).append("\n");
+    sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append("    taskId: ").append(toIndentedString(taskId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -148,10 +393,10 @@ public class McpServerToolAuthorizeRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("subject", "tool"));
+    openapiFields = new HashSet<String>(Arrays.asList("subject", "tool", "tools", "approval", "on_behalf_of", "actor", "amount", "currency", "task_id"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("subject", "tool"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("subject"));
   }
 
   /**
@@ -179,8 +424,35 @@ public class McpServerToolAuthorizeRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `subject`
       McpServerToolAuthorizeRequestSubject.validateJsonElement(jsonObj.get("subject"));
-      if (!jsonObj.get("tool").isJsonPrimitive()) {
+      if ((jsonObj.get("tool") != null && !jsonObj.get("tool").isJsonNull()) && !jsonObj.get("tool").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `tool` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tool").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("tools") != null && !jsonObj.get("tools").isJsonNull() && !jsonObj.get("tools").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `tools` to be an array in the JSON string but got `%s`", jsonObj.get("tools").toString()));
+      }
+      if ((jsonObj.get("approval") != null && !jsonObj.get("approval").isJsonNull()) && !jsonObj.get("approval").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `approval` to be a primitive type in the JSON string but got `%s`", jsonObj.get("approval").toString()));
+      }
+      // validate the optional field `approval`
+      if (jsonObj.get("approval") != null && !jsonObj.get("approval").isJsonNull()) {
+        ApprovalEnum.validateJsonElement(jsonObj.get("approval"));
+      }
+      if ((jsonObj.get("on_behalf_of") != null && !jsonObj.get("on_behalf_of").isJsonNull()) && !jsonObj.get("on_behalf_of").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `on_behalf_of` to be a primitive type in the JSON string but got `%s`", jsonObj.get("on_behalf_of").toString()));
+      }
+      // validate the optional field `actor`
+      if (jsonObj.get("actor") != null && !jsonObj.get("actor").isJsonNull()) {
+        McpServerToolAuthorizeRequestActor.validateJsonElement(jsonObj.get("actor"));
+      }
+      if ((jsonObj.get("amount") != null && !jsonObj.get("amount").isJsonNull()) && !jsonObj.get("amount").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `amount` to be a primitive type in the JSON string but got `%s`", jsonObj.get("amount").toString()));
+      }
+      if ((jsonObj.get("currency") != null && !jsonObj.get("currency").isJsonNull()) && !jsonObj.get("currency").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `currency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currency").toString()));
+      }
+      if ((jsonObj.get("task_id") != null && !jsonObj.get("task_id").isJsonNull()) && !jsonObj.get("task_id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `task_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("task_id").toString()));
       }
   }
 

@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from lumoauth_api_client.models.get_current_agent_response_identity import GetCurrentAgentResponseIdentity
+from lumoauth_api_client.models.get_current_agent_response_owner import GetCurrentAgentResponseOwner
 from lumoauth_api_client.models.get_current_agent_response_workspace import GetCurrentAgentResponseWorkspace
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,8 +32,9 @@ class GetCurrentAgentResponse(BaseModel):
     """ # noqa: E501
     identity: Optional[GetCurrentAgentResponseIdentity] = None
     capabilities: Optional[List[StrictStr]] = None
+    owner: Optional[GetCurrentAgentResponseOwner] = None
     workspace: Optional[GetCurrentAgentResponseWorkspace] = None
-    __properties: ClassVar[List[str]] = ["identity", "capabilities", "workspace"]
+    __properties: ClassVar[List[str]] = ["identity", "capabilities", "owner", "workspace"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -76,9 +78,17 @@ class GetCurrentAgentResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of identity
         if self.identity:
             _dict['identity'] = self.identity.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of owner
+        if self.owner:
+            _dict['owner'] = self.owner.to_dict()
         # override the default output from pydantic by calling `to_dict()` of workspace
         if self.workspace:
             _dict['workspace'] = self.workspace.to_dict()
+        # set to None if owner (nullable) is None
+        # and model_fields_set contains the field
+        if self.owner is None and "owner" in self.model_fields_set:
+            _dict['owner'] = None
+
         return _dict
 
     @classmethod
@@ -93,6 +103,7 @@ class GetCurrentAgentResponse(BaseModel):
         _obj = cls.model_validate({
             "identity": GetCurrentAgentResponseIdentity.from_dict(obj["identity"]) if obj.get("identity") is not None else None,
             "capabilities": obj.get("capabilities"),
+            "owner": GetCurrentAgentResponseOwner.from_dict(obj["owner"]) if obj.get("owner") is not None else None,
             "workspace": GetCurrentAgentResponseWorkspace.from_dict(obj["workspace"]) if obj.get("workspace") is not None else None
         })
         return _obj

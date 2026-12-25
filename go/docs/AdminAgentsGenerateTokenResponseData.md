@@ -5,8 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AccessToken** | Pointer to **string** |  | [optional] 
-**TokenType** | Pointer to **string** |  | [optional] 
+**TokenType** | Pointer to **string** | &#x60;DPoP&#x60; when the token is bound to a key (&#x60;dpopJkt&#x60; was sent): send it as &#x60;Authorization: DPoP &lt;token&gt;&#x60; with a proof. | [optional] 
 **ExpiresIn** | Pointer to **int32** |  | [optional] 
+**DpopJkt** | Pointer to **NullableString** | The key thumbprint the token is bound to (&#x60;cnf.jkt&#x60;), or null for a bearer token. | [optional] 
 **Jti** | Pointer to **string** | The token id. Written to the agent.token_issued audit event; the kill switch and a capability reduction deny-list it. | [optional] 
 **Scopes** | Pointer to **[]string** |  | [optional] 
 **Resource** | Pointer to **NullableString** | The MCP server the token is bound to, when &#x60;resource&#x60; was sent. | [optional] 
@@ -105,6 +106,41 @@ SetExpiresIn sets ExpiresIn field to given value.
 
 HasExpiresIn returns a boolean if a field has been set.
 
+### GetDpopJkt
+
+`func (o *AdminAgentsGenerateTokenResponseData) GetDpopJkt() string`
+
+GetDpopJkt returns the DpopJkt field if non-nil, zero value otherwise.
+
+### GetDpopJktOk
+
+`func (o *AdminAgentsGenerateTokenResponseData) GetDpopJktOk() (*string, bool)`
+
+GetDpopJktOk returns a tuple with the DpopJkt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDpopJkt
+
+`func (o *AdminAgentsGenerateTokenResponseData) SetDpopJkt(v string)`
+
+SetDpopJkt sets DpopJkt field to given value.
+
+### HasDpopJkt
+
+`func (o *AdminAgentsGenerateTokenResponseData) HasDpopJkt() bool`
+
+HasDpopJkt returns a boolean if a field has been set.
+
+### SetDpopJktNil
+
+`func (o *AdminAgentsGenerateTokenResponseData) SetDpopJktNil(b bool)`
+
+ SetDpopJktNil sets the value for DpopJkt to be an explicit nil
+
+### UnsetDpopJkt
+`func (o *AdminAgentsGenerateTokenResponseData) UnsetDpopJkt()`
+
+UnsetDpopJkt ensures that no value is present for DpopJkt, not even an explicit nil
 ### GetJti
 
 `func (o *AdminAgentsGenerateTokenResponseData) GetJti() string`

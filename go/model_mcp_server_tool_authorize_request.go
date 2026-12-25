@@ -23,7 +23,19 @@ var _ MappedNullable = &McpServerToolAuthorizeRequest{}
 // McpServerToolAuthorizeRequest struct for McpServerToolAuthorizeRequest
 type McpServerToolAuthorizeRequest struct {
 	Subject McpServerToolAuthorizeRequestSubject `json:"subject"`
-	Tool string `json:"tool"`
+	Tool *string `json:"tool,omitempty"`
+	// Several tools at once, for filtering a tool list. Use `tool` or `tools`, not both.
+	Tools []string `json:"tools,omitempty"`
+	// The MCP server found a person's approval for this call in the caller's token (for a tool whose rule is `ask`).
+	Approval *string `json:"approval,omitempty"`
+	// Single form, agent subject: the user whom the agent acts for (the `sub` of a delegated token). Limit rules with the scope `user` count per this user.
+	OnBehalfOf *string `json:"on_behalf_of,omitempty"`
+	Actor *McpServerToolAuthorizeRequestActor `json:"actor,omitempty"`
+	// Single form: the amount of the call, for limit rules that sum amounts. With `currency`.
+	Amount *string `json:"amount,omitempty"`
+	Currency *string `json:"currency,omitempty"`
+	// Single form: the task of the call, for limit rules per task.
+	TaskId *string `json:"task_id,omitempty"`
 }
 
 type _McpServerToolAuthorizeRequest McpServerToolAuthorizeRequest
@@ -32,10 +44,9 @@ type _McpServerToolAuthorizeRequest McpServerToolAuthorizeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMcpServerToolAuthorizeRequest(subject McpServerToolAuthorizeRequestSubject, tool string) *McpServerToolAuthorizeRequest {
+func NewMcpServerToolAuthorizeRequest(subject McpServerToolAuthorizeRequestSubject) *McpServerToolAuthorizeRequest {
 	this := McpServerToolAuthorizeRequest{}
 	this.Subject = subject
-	this.Tool = tool
 	return &this
 }
 
@@ -71,28 +82,260 @@ func (o *McpServerToolAuthorizeRequest) SetSubject(v McpServerToolAuthorizeReque
 	o.Subject = v
 }
 
-// GetTool returns the Tool field value
+// GetTool returns the Tool field value if set, zero value otherwise.
 func (o *McpServerToolAuthorizeRequest) GetTool() string {
-	if o == nil {
+	if o == nil || IsNil(o.Tool) {
 		var ret string
 		return ret
 	}
-
-	return o.Tool
+	return *o.Tool
 }
 
-// GetToolOk returns a tuple with the Tool field value
+// GetToolOk returns a tuple with the Tool field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *McpServerToolAuthorizeRequest) GetToolOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Tool) {
 		return nil, false
 	}
-	return &o.Tool, true
+	return o.Tool, true
 }
 
-// SetTool sets field value
+// HasTool returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeRequest) HasTool() bool {
+	if o != nil && !IsNil(o.Tool) {
+		return true
+	}
+
+	return false
+}
+
+// SetTool gets a reference to the given string and assigns it to the Tool field.
 func (o *McpServerToolAuthorizeRequest) SetTool(v string) {
-	o.Tool = v
+	o.Tool = &v
+}
+
+// GetTools returns the Tools field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeRequest) GetTools() []string {
+	if o == nil || IsNil(o.Tools) {
+		var ret []string
+		return ret
+	}
+	return o.Tools
+}
+
+// GetToolsOk returns a tuple with the Tools field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeRequest) GetToolsOk() ([]string, bool) {
+	if o == nil || IsNil(o.Tools) {
+		return nil, false
+	}
+	return o.Tools, true
+}
+
+// HasTools returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeRequest) HasTools() bool {
+	if o != nil && !IsNil(o.Tools) {
+		return true
+	}
+
+	return false
+}
+
+// SetTools gets a reference to the given []string and assigns it to the Tools field.
+func (o *McpServerToolAuthorizeRequest) SetTools(v []string) {
+	o.Tools = v
+}
+
+// GetApproval returns the Approval field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeRequest) GetApproval() string {
+	if o == nil || IsNil(o.Approval) {
+		var ret string
+		return ret
+	}
+	return *o.Approval
+}
+
+// GetApprovalOk returns a tuple with the Approval field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeRequest) GetApprovalOk() (*string, bool) {
+	if o == nil || IsNil(o.Approval) {
+		return nil, false
+	}
+	return o.Approval, true
+}
+
+// HasApproval returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeRequest) HasApproval() bool {
+	if o != nil && !IsNil(o.Approval) {
+		return true
+	}
+
+	return false
+}
+
+// SetApproval gets a reference to the given string and assigns it to the Approval field.
+func (o *McpServerToolAuthorizeRequest) SetApproval(v string) {
+	o.Approval = &v
+}
+
+// GetOnBehalfOf returns the OnBehalfOf field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeRequest) GetOnBehalfOf() string {
+	if o == nil || IsNil(o.OnBehalfOf) {
+		var ret string
+		return ret
+	}
+	return *o.OnBehalfOf
+}
+
+// GetOnBehalfOfOk returns a tuple with the OnBehalfOf field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeRequest) GetOnBehalfOfOk() (*string, bool) {
+	if o == nil || IsNil(o.OnBehalfOf) {
+		return nil, false
+	}
+	return o.OnBehalfOf, true
+}
+
+// HasOnBehalfOf returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeRequest) HasOnBehalfOf() bool {
+	if o != nil && !IsNil(o.OnBehalfOf) {
+		return true
+	}
+
+	return false
+}
+
+// SetOnBehalfOf gets a reference to the given string and assigns it to the OnBehalfOf field.
+func (o *McpServerToolAuthorizeRequest) SetOnBehalfOf(v string) {
+	o.OnBehalfOf = &v
+}
+
+// GetActor returns the Actor field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeRequest) GetActor() McpServerToolAuthorizeRequestActor {
+	if o == nil || IsNil(o.Actor) {
+		var ret McpServerToolAuthorizeRequestActor
+		return ret
+	}
+	return *o.Actor
+}
+
+// GetActorOk returns a tuple with the Actor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeRequest) GetActorOk() (*McpServerToolAuthorizeRequestActor, bool) {
+	if o == nil || IsNil(o.Actor) {
+		return nil, false
+	}
+	return o.Actor, true
+}
+
+// HasActor returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeRequest) HasActor() bool {
+	if o != nil && !IsNil(o.Actor) {
+		return true
+	}
+
+	return false
+}
+
+// SetActor gets a reference to the given McpServerToolAuthorizeRequestActor and assigns it to the Actor field.
+func (o *McpServerToolAuthorizeRequest) SetActor(v McpServerToolAuthorizeRequestActor) {
+	o.Actor = &v
+}
+
+// GetAmount returns the Amount field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeRequest) GetAmount() string {
+	if o == nil || IsNil(o.Amount) {
+		var ret string
+		return ret
+	}
+	return *o.Amount
+}
+
+// GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeRequest) GetAmountOk() (*string, bool) {
+	if o == nil || IsNil(o.Amount) {
+		return nil, false
+	}
+	return o.Amount, true
+}
+
+// HasAmount returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeRequest) HasAmount() bool {
+	if o != nil && !IsNil(o.Amount) {
+		return true
+	}
+
+	return false
+}
+
+// SetAmount gets a reference to the given string and assigns it to the Amount field.
+func (o *McpServerToolAuthorizeRequest) SetAmount(v string) {
+	o.Amount = &v
+}
+
+// GetCurrency returns the Currency field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeRequest) GetCurrency() string {
+	if o == nil || IsNil(o.Currency) {
+		var ret string
+		return ret
+	}
+	return *o.Currency
+}
+
+// GetCurrencyOk returns a tuple with the Currency field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeRequest) GetCurrencyOk() (*string, bool) {
+	if o == nil || IsNil(o.Currency) {
+		return nil, false
+	}
+	return o.Currency, true
+}
+
+// HasCurrency returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeRequest) HasCurrency() bool {
+	if o != nil && !IsNil(o.Currency) {
+		return true
+	}
+
+	return false
+}
+
+// SetCurrency gets a reference to the given string and assigns it to the Currency field.
+func (o *McpServerToolAuthorizeRequest) SetCurrency(v string) {
+	o.Currency = &v
+}
+
+// GetTaskId returns the TaskId field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeRequest) GetTaskId() string {
+	if o == nil || IsNil(o.TaskId) {
+		var ret string
+		return ret
+	}
+	return *o.TaskId
+}
+
+// GetTaskIdOk returns a tuple with the TaskId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeRequest) GetTaskIdOk() (*string, bool) {
+	if o == nil || IsNil(o.TaskId) {
+		return nil, false
+	}
+	return o.TaskId, true
+}
+
+// HasTaskId returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeRequest) HasTaskId() bool {
+	if o != nil && !IsNil(o.TaskId) {
+		return true
+	}
+
+	return false
+}
+
+// SetTaskId gets a reference to the given string and assigns it to the TaskId field.
+func (o *McpServerToolAuthorizeRequest) SetTaskId(v string) {
+	o.TaskId = &v
 }
 
 func (o McpServerToolAuthorizeRequest) MarshalJSON() ([]byte, error) {
@@ -106,7 +349,30 @@ func (o McpServerToolAuthorizeRequest) MarshalJSON() ([]byte, error) {
 func (o McpServerToolAuthorizeRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["subject"] = o.Subject
-	toSerialize["tool"] = o.Tool
+	if !IsNil(o.Tool) {
+		toSerialize["tool"] = o.Tool
+	}
+	if !IsNil(o.Tools) {
+		toSerialize["tools"] = o.Tools
+	}
+	if !IsNil(o.Approval) {
+		toSerialize["approval"] = o.Approval
+	}
+	if !IsNil(o.OnBehalfOf) {
+		toSerialize["on_behalf_of"] = o.OnBehalfOf
+	}
+	if !IsNil(o.Actor) {
+		toSerialize["actor"] = o.Actor
+	}
+	if !IsNil(o.Amount) {
+		toSerialize["amount"] = o.Amount
+	}
+	if !IsNil(o.Currency) {
+		toSerialize["currency"] = o.Currency
+	}
+	if !IsNil(o.TaskId) {
+		toSerialize["task_id"] = o.TaskId
+	}
 	return toSerialize, nil
 }
 
@@ -116,7 +382,6 @@ func (o *McpServerToolAuthorizeRequest) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"subject",
-		"tool",
 	}
 
 	allProperties := make(map[string]interface{})

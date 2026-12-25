@@ -65,6 +65,78 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Reason'
+        /// </summary>
+        [Fact]
+        public void ReasonTest()
+        {
+            // TODO unit test for the property 'Reason'
+        }
+
+        /// <summary>
+        /// Test the property 'MaxAge'
+        /// </summary>
+        [Fact]
+        public void MaxAgeTest()
+        {
+            // TODO unit test for the property 'MaxAge'
+        }
+
+        /// <summary>
+        /// Test the property 'Limit'
+        /// </summary>
+        [Fact]
+        public void LimitTest()
+        {
+            // TODO unit test for the property 'Limit'
+        }
+
+        /// <summary>
+        /// Test the property 'RetryAfter'
+        /// </summary>
+        [Fact]
+        public void RetryAfterTest()
+        {
+            // TODO unit test for the property 'RetryAfter'
+        }
+
+        /// <summary>
+        /// Test the property 'Message'
+        /// </summary>
+        [Fact]
+        public void MessageTest()
+        {
+            // TODO unit test for the property 'Message'
+        }
+
+        /// <summary>
+        /// Test the property 'NeedsApproval'
+        /// </summary>
+        [Fact]
+        public void NeedsApprovalTest()
+        {
+            // TODO unit test for the property 'NeedsApproval'
+        }
+
+        /// <summary>
+        /// Test the property 'Tier'
+        /// </summary>
+        [Fact]
+        public void TierTest()
+        {
+            // TODO unit test for the property 'Tier'
+        }
+
+        /// <summary>
+        /// Test the property 'Effect'
+        /// </summary>
+        [Fact]
+        public void EffectTest()
+        {
+            // TODO unit test for the property 'Effect'
+        }
+
+        /// <summary>
         /// Test the property 'Subject'
         /// </summary>
         [Fact]
@@ -80,6 +152,15 @@ namespace LumoAuth.ApiClient.Test.Model
         public void ResourceTest()
         {
             // TODO unit test for the property 'Resource'
+        }
+
+        /// <summary>
+        /// Test the property 'Decisions'
+        /// </summary>
+        [Fact]
+        public void DecisionsTest()
+        {
+            // TODO unit test for the property 'Decisions'
         }
     }
 }

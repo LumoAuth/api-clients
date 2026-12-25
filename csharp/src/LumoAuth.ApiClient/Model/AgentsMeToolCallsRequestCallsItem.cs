@@ -144,7 +144,10 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="auditId">audit_id of the Ask API answer that allowed or denied the call..</param>
         /// <param name="occurredAt">When the call ran; within the last 24 hours..</param>
         /// <param name="errorCode">A short code for a failed call, never a message..</param>
-        public AgentsMeToolCallsRequestCallsItem(string tool = default, string serverId = default, DecisionEnum decision = default, OutcomeEnum? outcome = default, int durationMs = default, string argumentsSha256 = default, string auditId = default, DateTime occurredAt = default, string errorCode = default)
+        /// <param name="actionId">The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent..</param>
+        /// <param name="taskId">The task that the call belongs to..</param>
+        /// <param name="traceparent">W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used..</param>
+        public AgentsMeToolCallsRequestCallsItem(string tool = default, string serverId = default, DecisionEnum decision = default, OutcomeEnum? outcome = default, int durationMs = default, string argumentsSha256 = default, string auditId = default, DateTime occurredAt = default, string errorCode = default, string actionId = default, string taskId = default, string traceparent = default)
         {
             // to ensure "tool" is required (not null)
             if (tool == null)
@@ -160,6 +163,9 @@ namespace LumoAuth.ApiClient.Model
             this.AuditId = auditId;
             this.OccurredAt = occurredAt;
             this.ErrorCode = errorCode;
+            this.ActionId = actionId;
+            this.TaskId = taskId;
+            this.Traceparent = traceparent;
         }
 
         /// <summary>
@@ -216,6 +222,30 @@ namespace LumoAuth.ApiClient.Model
         public string ErrorCode { get; set; }
 
         /// <summary>
+        /// The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent.
+        /// </summary>
+        /// <value>The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent.</value>
+        [DataMember(Name = "action_id", EmitDefaultValue = false)]
+        public string ActionId { get; set; }
+
+        /// <summary>
+        /// The task that the call belongs to.
+        /// </summary>
+        /// <value>The task that the call belongs to.</value>
+        [DataMember(Name = "task_id", EmitDefaultValue = false)]
+        public string TaskId { get; set; }
+
+        /// <summary>
+        /// W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used.
+        /// </summary>
+        /// <value>W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used.</value>
+        /*
+        <example>00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01</example>
+        */
+        [DataMember(Name = "traceparent", EmitDefaultValue = false)]
+        public string Traceparent { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -232,6 +262,9 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  AuditId: ").Append(AuditId).Append("\n");
             sb.Append("  OccurredAt: ").Append(OccurredAt).Append("\n");
             sb.Append("  ErrorCode: ").Append(ErrorCode).Append("\n");
+            sb.Append("  ActionId: ").Append(ActionId).Append("\n");
+            sb.Append("  TaskId: ").Append(TaskId).Append("\n");
+            sb.Append("  Traceparent: ").Append(Traceparent).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -295,6 +328,21 @@ namespace LumoAuth.ApiClient.Model
                 {
                     yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ErrorCode, must match a pattern of " + regexErrorCode, new [] { "ErrorCode" });
                 }
+            }
+
+            if (this.ActionId != null) {
+                // ActionId (string) pattern
+                Regex regexActionId = new Regex(@"^act_[0-9a-f]{24}$", RegexOptions.CultureInvariant);
+                if (!regexActionId.Match(this.ActionId).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ActionId, must match a pattern of " + regexActionId, new [] { "ActionId" });
+                }
+            }
+
+            // TaskId (string) maxLength
+            if (this.TaskId != null && this.TaskId.Length > 100)
+            {
+                yield return new ValidationResult("Invalid value for TaskId, length must be less than 100.", new [] { "TaskId" });
             }
 
             yield break;

@@ -28,6 +28,12 @@ type AdminTetherRulesReplaceRequest struct {
 	Fail *string `json:"fail,omitempty"`
 	// What the coding agent is told when a rule blocks it. Not sent: no change.
 	Message *string `json:"message,omitempty"`
+	// monitor: every rule records what it would have done and blocks nothing. enforce: Deny and Ask rules apply, except the rules that are in monitor mode themselves. A new organization starts with monitor. Not sent: no change.
+	Mode *string `json:"mode,omitempty"`
+	// With mode monitor: the day (UTC) from which the rules enforce by themselves. null: until mode is set to enforce. Not sent: no change, and null when mode is sent as enforce.
+	MonitorUntil NullableString `json:"monitor_until,omitempty"`
+	// How long an Ask rule waits for a person before the action is blocked. Not sent: no change.
+	AskSeconds *int32 `json:"ask_seconds,omitempty"`
 	List []AdminTetherRulesReplaceRequestListItem `json:"list"`
 }
 
@@ -147,6 +153,112 @@ func (o *AdminTetherRulesReplaceRequest) SetMessage(v string) {
 	o.Message = &v
 }
 
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *AdminTetherRulesReplaceRequest) GetMode() string {
+	if o == nil || IsNil(o.Mode) {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminTetherRulesReplaceRequest) GetModeOk() (*string, bool) {
+	if o == nil || IsNil(o.Mode) {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *AdminTetherRulesReplaceRequest) HasMode() bool {
+	if o != nil && !IsNil(o.Mode) {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *AdminTetherRulesReplaceRequest) SetMode(v string) {
+	o.Mode = &v
+}
+
+// GetMonitorUntil returns the MonitorUntil field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AdminTetherRulesReplaceRequest) GetMonitorUntil() string {
+	if o == nil || IsNil(o.MonitorUntil.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.MonitorUntil.Get()
+}
+
+// GetMonitorUntilOk returns a tuple with the MonitorUntil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AdminTetherRulesReplaceRequest) GetMonitorUntilOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MonitorUntil.Get(), o.MonitorUntil.IsSet()
+}
+
+// HasMonitorUntil returns a boolean if a field has been set.
+func (o *AdminTetherRulesReplaceRequest) HasMonitorUntil() bool {
+	if o != nil && o.MonitorUntil.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMonitorUntil gets a reference to the given NullableString and assigns it to the MonitorUntil field.
+func (o *AdminTetherRulesReplaceRequest) SetMonitorUntil(v string) {
+	o.MonitorUntil.Set(&v)
+}
+// SetMonitorUntilNil sets the value for MonitorUntil to be an explicit nil
+func (o *AdminTetherRulesReplaceRequest) SetMonitorUntilNil() {
+	o.MonitorUntil.Set(nil)
+}
+
+// UnsetMonitorUntil ensures that no value is present for MonitorUntil, not even an explicit nil
+func (o *AdminTetherRulesReplaceRequest) UnsetMonitorUntil() {
+	o.MonitorUntil.Unset()
+}
+
+// GetAskSeconds returns the AskSeconds field value if set, zero value otherwise.
+func (o *AdminTetherRulesReplaceRequest) GetAskSeconds() int32 {
+	if o == nil || IsNil(o.AskSeconds) {
+		var ret int32
+		return ret
+	}
+	return *o.AskSeconds
+}
+
+// GetAskSecondsOk returns a tuple with the AskSeconds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminTetherRulesReplaceRequest) GetAskSecondsOk() (*int32, bool) {
+	if o == nil || IsNil(o.AskSeconds) {
+		return nil, false
+	}
+	return o.AskSeconds, true
+}
+
+// HasAskSeconds returns a boolean if a field has been set.
+func (o *AdminTetherRulesReplaceRequest) HasAskSeconds() bool {
+	if o != nil && !IsNil(o.AskSeconds) {
+		return true
+	}
+
+	return false
+}
+
+// SetAskSeconds gets a reference to the given int32 and assigns it to the AskSeconds field.
+func (o *AdminTetherRulesReplaceRequest) SetAskSeconds(v int32) {
+	o.AskSeconds = &v
+}
+
 // GetList returns the List field value
 func (o *AdminTetherRulesReplaceRequest) GetList() []AdminTetherRulesReplaceRequestListItem {
 	if o == nil {
@@ -189,6 +301,15 @@ func (o AdminTetherRulesReplaceRequest) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.Message) {
 		toSerialize["message"] = o.Message
+	}
+	if !IsNil(o.Mode) {
+		toSerialize["mode"] = o.Mode
+	}
+	if o.MonitorUntil.IsSet() {
+		toSerialize["monitor_until"] = o.MonitorUntil.Get()
+	}
+	if !IsNil(o.AskSeconds) {
+		toSerialize["ask_seconds"] = o.AskSeconds
 	}
 	toSerialize["list"] = o.List
 	return toSerialize, nil

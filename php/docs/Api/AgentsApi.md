@@ -4,6 +4,8 @@ All URIs are relative to https://app.lumoauth.dev, except if the operation defin
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**actionRecordKeys()**](AgentsApi.md#actionRecordKeys) | **GET** /orgs/{orgId}/api/v1/.well-known/action-record-keys.json | Public keys of the signed action records |
+| [**agentApprovalRedeem()**](AgentsApi.md#agentApprovalRedeem) | **POST** /orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem | Spend one use of an approved action, for one exact call. |
 | [**agentsMeToolCalls()**](AgentsApi.md#agentsMeToolCalls) | **POST** /orgs/{orgId}/api/v1/agents/me/tool-calls | Report the tool calls that the agent&#39;s host gated |
 | [**ask()**](AgentsApi.md#ask) | **POST** /orgs/{orgId}/api/v1/agents/ask | Agent-friendly permission check (Natural Language style) |
 | [**attest()**](AgentsApi.md#attest) | **POST** /orgs/{orgId}/api/v1/agents/{agentId}/attest | Workload attestation: exchange a cloud OIDC token for an agent access token |
@@ -19,6 +21,131 @@ All URIs are relative to https://app.lumoauth.dev, except if the operation defin
 | [**verifyAgentCard()**](AgentsApi.md#verifyAgentCard) | **POST** /orgs/{orgId}/api/v1/agents/agent-card/verify | Verify a signed A2A agent card |
 
 
+## `actionRecordKeys()`
+
+```php
+actionRecordKeys($orgId): \LumoAuth\ApiClient\Model\ActionRecordKeysResponse
+```
+
+Public keys of the signed action records
+
+Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; `lumo_key_status` gives its state. Public and cacheable (Cache-Control: public, max-age=3600). Do not use this document to verify tokens.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AgentsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client()
+);
+$orgId = 'orgId_example'; // string
+
+try {
+    $result = $apiInstance->actionRecordKeys($orgId);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AgentsApi->actionRecordKeys: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\ActionRecordKeysResponse**](../Model/ActionRecordKeysResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `agentApprovalRedeem()`
+
+```php
+agentApprovalRedeem($orgId, $token, $agentApprovalRedeemRequest): \LumoAuth\ApiClient\Model\AgentApprovalRedeemResponse
+```
+
+Spend one use of an approved action, for one exact call.
+
+The agent's enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with `redeemed: true`. An approval says yes once (or `max_uses` times), within ten minutes of the decision.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AgentsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$token = 'token_example'; // string
+$agentApprovalRedeemRequest = new \LumoAuth\ApiClient\Model\AgentApprovalRedeemRequest(); // \LumoAuth\ApiClient\Model\AgentApprovalRedeemRequest
+
+try {
+    $result = $apiInstance->agentApprovalRedeem($orgId, $token, $agentApprovalRedeemRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AgentsApi->agentApprovalRedeem: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **token** | **string**|  | |
+| **agentApprovalRedeemRequest** | [**\LumoAuth\ApiClient\Model\AgentApprovalRedeemRequest**](../Model/AgentApprovalRedeemRequest.md)|  | [optional] |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\AgentApprovalRedeemResponse**](../Model/AgentApprovalRedeemResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `agentsMeToolCalls()`
 
 ```php
@@ -27,7 +154,7 @@ agentsMeToolCalls($orgId, $agentsMeToolCallsRequest): \LumoAuth\ApiClient\Model\
 
 Report the tool calls that the agent's host gated
 
-Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
 
 ### Example
 

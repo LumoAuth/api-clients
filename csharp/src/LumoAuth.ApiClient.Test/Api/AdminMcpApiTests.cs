@@ -152,6 +152,76 @@ namespace LumoAuth.ApiClient.Test.Api
         }
 
         /// <summary>
+        /// Test AdminMcpServersServerKeyCreate
+        /// </summary>
+        [Fact]
+        public void AdminMcpServersServerKeyCreateTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string serverId = null;
+            //AdminMcpServersServerKeyCreateRequest? adminMcpServersServerKeyCreateRequest = null;
+            //var response = instance.AdminMcpServersServerKeyCreate(orgId, serverId, adminMcpServersServerKeyCreateRequest);
+            //Assert.IsType<AdminMcpServersServerKeyCreateResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AdminMcpServersServerKeyRevoke
+        /// </summary>
+        [Fact]
+        public void AdminMcpServersServerKeyRevokeTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string serverId = null;
+            //var response = instance.AdminMcpServersServerKeyRevoke(orgId, serverId);
+            //Assert.IsType<MessageResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AdminMcpServersToolsApprove
+        /// </summary>
+        [Fact]
+        public void AdminMcpServersToolsApproveTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string serverId = null;
+            //AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest = null;
+            //var response = instance.AdminMcpServersToolsApprove(orgId, serverId, adminMcpServersToolsApproveRequest);
+            //Assert.IsType<AdminMcpServersToolsApproveResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AdminMcpServersToolsKind
+        /// </summary>
+        [Fact]
+        public void AdminMcpServersToolsKindTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string serverId = null;
+            //AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest = null;
+            //var response = instance.AdminMcpServersToolsKind(orgId, serverId, adminMcpServersToolsKindRequest);
+            //Assert.IsType<MessageResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AdminMcpServersToolsList
+        /// </summary>
+        [Fact]
+        public void AdminMcpServersToolsListTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string serverId = null;
+            //string? include = null;
+            //string? state = null;
+            //var response = instance.AdminMcpServersToolsList(orgId, serverId, include, state);
+            //Assert.IsType<AdminMcpServersToolsListResponse>(response);
+        }
+
+        /// <summary>
         /// Test AdminMcpServersUserGrantsList
         /// </summary>
         [Fact]

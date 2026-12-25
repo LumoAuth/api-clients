@@ -24,9 +24,17 @@ type AskResponse struct {
 	Action *string `json:"action,omitempty"`
 	Context map[string]interface{} `json:"context,omitempty"`
 	Reason *string `json:"reason,omitempty"`
-	// Which check produced the answer. Always pdp for a user caller.
+	// Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed.
 	DecidedBy *string `json:"decided_by,omitempty"`
+	// Only with decided_by limit: the rule (limit_id, rule, reason, action, scope, window, on_exceed, max_count, used_count, max_amount, used_amount, currency, window_ends_at).
+	Limit map[string]interface{} `json:"limit,omitempty"`
+	// Only with decided_by limit: seconds until the window ends (also in the Retry-After header); null for a limit per task.
+	RetryAfter NullableInt32 `json:"retry_after,omitempty"`
+	// Only with decided_by limit: the rule sends a use above the ceiling to a person. Ask for an approval.
+	NeedsApproval *bool `json:"needs_approval,omitempty"`
 	AuditId *string `json:"audit_id,omitempty"`
+	// Agent callers: the id of the signed action record of this decision. Also sent as the Lumo-Action-Id response header. Send it back as action_id in the tool-call report.
+	ActionId *string `json:"action_id,omitempty"`
 }
 
 // NewAskResponse instantiates a new AskResponse object
@@ -206,6 +214,112 @@ func (o *AskResponse) SetDecidedBy(v string) {
 	o.DecidedBy = &v
 }
 
+// GetLimit returns the Limit field value if set, zero value otherwise.
+func (o *AskResponse) GetLimit() map[string]interface{} {
+	if o == nil || IsNil(o.Limit) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Limit
+}
+
+// GetLimitOk returns a tuple with the Limit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AskResponse) GetLimitOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Limit) {
+		return map[string]interface{}{}, false
+	}
+	return o.Limit, true
+}
+
+// HasLimit returns a boolean if a field has been set.
+func (o *AskResponse) HasLimit() bool {
+	if o != nil && !IsNil(o.Limit) {
+		return true
+	}
+
+	return false
+}
+
+// SetLimit gets a reference to the given map[string]interface{} and assigns it to the Limit field.
+func (o *AskResponse) SetLimit(v map[string]interface{}) {
+	o.Limit = v
+}
+
+// GetRetryAfter returns the RetryAfter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AskResponse) GetRetryAfter() int32 {
+	if o == nil || IsNil(o.RetryAfter.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.RetryAfter.Get()
+}
+
+// GetRetryAfterOk returns a tuple with the RetryAfter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AskResponse) GetRetryAfterOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RetryAfter.Get(), o.RetryAfter.IsSet()
+}
+
+// HasRetryAfter returns a boolean if a field has been set.
+func (o *AskResponse) HasRetryAfter() bool {
+	if o != nil && o.RetryAfter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRetryAfter gets a reference to the given NullableInt32 and assigns it to the RetryAfter field.
+func (o *AskResponse) SetRetryAfter(v int32) {
+	o.RetryAfter.Set(&v)
+}
+// SetRetryAfterNil sets the value for RetryAfter to be an explicit nil
+func (o *AskResponse) SetRetryAfterNil() {
+	o.RetryAfter.Set(nil)
+}
+
+// UnsetRetryAfter ensures that no value is present for RetryAfter, not even an explicit nil
+func (o *AskResponse) UnsetRetryAfter() {
+	o.RetryAfter.Unset()
+}
+
+// GetNeedsApproval returns the NeedsApproval field value if set, zero value otherwise.
+func (o *AskResponse) GetNeedsApproval() bool {
+	if o == nil || IsNil(o.NeedsApproval) {
+		var ret bool
+		return ret
+	}
+	return *o.NeedsApproval
+}
+
+// GetNeedsApprovalOk returns a tuple with the NeedsApproval field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AskResponse) GetNeedsApprovalOk() (*bool, bool) {
+	if o == nil || IsNil(o.NeedsApproval) {
+		return nil, false
+	}
+	return o.NeedsApproval, true
+}
+
+// HasNeedsApproval returns a boolean if a field has been set.
+func (o *AskResponse) HasNeedsApproval() bool {
+	if o != nil && !IsNil(o.NeedsApproval) {
+		return true
+	}
+
+	return false
+}
+
+// SetNeedsApproval gets a reference to the given bool and assigns it to the NeedsApproval field.
+func (o *AskResponse) SetNeedsApproval(v bool) {
+	o.NeedsApproval = &v
+}
+
 // GetAuditId returns the AuditId field value if set, zero value otherwise.
 func (o *AskResponse) GetAuditId() string {
 	if o == nil || IsNil(o.AuditId) {
@@ -238,6 +352,38 @@ func (o *AskResponse) SetAuditId(v string) {
 	o.AuditId = &v
 }
 
+// GetActionId returns the ActionId field value if set, zero value otherwise.
+func (o *AskResponse) GetActionId() string {
+	if o == nil || IsNil(o.ActionId) {
+		var ret string
+		return ret
+	}
+	return *o.ActionId
+}
+
+// GetActionIdOk returns a tuple with the ActionId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AskResponse) GetActionIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ActionId) {
+		return nil, false
+	}
+	return o.ActionId, true
+}
+
+// HasActionId returns a boolean if a field has been set.
+func (o *AskResponse) HasActionId() bool {
+	if o != nil && !IsNil(o.ActionId) {
+		return true
+	}
+
+	return false
+}
+
+// SetActionId gets a reference to the given string and assigns it to the ActionId field.
+func (o *AskResponse) SetActionId(v string) {
+	o.ActionId = &v
+}
+
 func (o AskResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -263,8 +409,20 @@ func (o AskResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DecidedBy) {
 		toSerialize["decided_by"] = o.DecidedBy
 	}
+	if !IsNil(o.Limit) {
+		toSerialize["limit"] = o.Limit
+	}
+	if o.RetryAfter.IsSet() {
+		toSerialize["retry_after"] = o.RetryAfter.Get()
+	}
+	if !IsNil(o.NeedsApproval) {
+		toSerialize["needs_approval"] = o.NeedsApproval
+	}
 	if !IsNil(o.AuditId) {
 		toSerialize["audit_id"] = o.AuditId
+	}
+	if !IsNil(o.ActionId) {
+		toSerialize["action_id"] = o.ActionId
 	}
 	return toSerialize, nil
 }

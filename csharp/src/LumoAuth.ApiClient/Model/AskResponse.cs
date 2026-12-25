@@ -34,9 +34,9 @@ namespace LumoAuth.ApiClient.Model
     public partial class AskResponse : IValidatableObject
     {
         /// <summary>
-        /// Which check produced the answer. Always pdp for a user caller.
+        /// Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed.
         /// </summary>
-        /// <value>Which check produced the answer. Always pdp for a user caller.</value>
+        /// <value>Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed.</value>
         [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum DecidedByEnum
         {
@@ -62,14 +62,20 @@ namespace LumoAuth.ApiClient.Model
             /// Enum DenyOverride for value: deny_override
             /// </summary>
             [EnumMember(Value = "deny_override")]
-            DenyOverride = 3
+            DenyOverride = 3,
+
+            /// <summary>
+            /// Enum Limit for value: limit
+            /// </summary>
+            [EnumMember(Value = "limit")]
+            Limit = 4
         }
 
 
         /// <summary>
-        /// Which check produced the answer. Always pdp for a user caller.
+        /// Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed.
         /// </summary>
-        /// <value>Which check produced the answer. Always pdp for a user caller.</value>
+        /// <value>Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed.</value>
         [DataMember(Name = "decided_by", EmitDefaultValue = false)]
         public DecidedByEnum? DecidedBy { get; set; }
         /// <summary>
@@ -79,16 +85,24 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="action">action.</param>
         /// <param name="context">context.</param>
         /// <param name="reason">reason.</param>
-        /// <param name="decidedBy">Which check produced the answer. Always pdp for a user caller..</param>
+        /// <param name="decidedBy">Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed..</param>
+        /// <param name="limit">Only with decided_by limit: the rule (limit_id, rule, reason, action, scope, window, on_exceed, max_count, used_count, max_amount, used_amount, currency, window_ends_at)..</param>
+        /// <param name="retryAfter">Only with decided_by limit: seconds until the window ends (also in the Retry-After header); null for a limit per task..</param>
+        /// <param name="needsApproval">Only with decided_by limit: the rule sends a use above the ceiling to a person. Ask for an approval..</param>
         /// <param name="auditId">auditId.</param>
-        public AskResponse(bool allowed = default, string action = default, Object context = default, string reason = default, DecidedByEnum? decidedBy = default, string auditId = default)
+        /// <param name="actionId">Agent callers: the id of the signed action record of this decision. Also sent as the Lumo-Action-Id response header. Send it back as action_id in the tool-call report..</param>
+        public AskResponse(bool allowed = default, string action = default, Object context = default, string reason = default, DecidedByEnum? decidedBy = default, Object limit = default, int? retryAfter = default, bool needsApproval = default, string auditId = default, string actionId = default)
         {
             this.Allowed = allowed;
             this.Action = action;
             this.Context = context;
             this.Reason = reason;
             this.DecidedBy = decidedBy;
+            this.Limit = limit;
+            this.RetryAfter = retryAfter;
+            this.NeedsApproval = needsApproval;
             this.AuditId = auditId;
+            this.ActionId = actionId;
         }
 
         /// <summary>
@@ -122,10 +136,41 @@ namespace LumoAuth.ApiClient.Model
         public string Reason { get; set; }
 
         /// <summary>
+        /// Only with decided_by limit: the rule (limit_id, rule, reason, action, scope, window, on_exceed, max_count, used_count, max_amount, used_amount, currency, window_ends_at).
+        /// </summary>
+        /// <value>Only with decided_by limit: the rule (limit_id, rule, reason, action, scope, window, on_exceed, max_count, used_count, max_amount, used_amount, currency, window_ends_at).</value>
+        [DataMember(Name = "limit", EmitDefaultValue = false)]
+        public Object Limit { get; set; }
+
+        /// <summary>
+        /// Only with decided_by limit: seconds until the window ends (also in the Retry-After header); null for a limit per task.
+        /// </summary>
+        /// <value>Only with decided_by limit: seconds until the window ends (also in the Retry-After header); null for a limit per task.</value>
+        [DataMember(Name = "retry_after", EmitDefaultValue = true)]
+        public int? RetryAfter { get; set; }
+
+        /// <summary>
+        /// Only with decided_by limit: the rule sends a use above the ceiling to a person. Ask for an approval.
+        /// </summary>
+        /// <value>Only with decided_by limit: the rule sends a use above the ceiling to a person. Ask for an approval.</value>
+        [DataMember(Name = "needs_approval", EmitDefaultValue = true)]
+        public bool NeedsApproval { get; set; }
+
+        /// <summary>
         /// Gets or Sets AuditId
         /// </summary>
         [DataMember(Name = "audit_id", EmitDefaultValue = false)]
         public string AuditId { get; set; }
+
+        /// <summary>
+        /// Agent callers: the id of the signed action record of this decision. Also sent as the Lumo-Action-Id response header. Send it back as action_id in the tool-call report.
+        /// </summary>
+        /// <value>Agent callers: the id of the signed action record of this decision. Also sent as the Lumo-Action-Id response header. Send it back as action_id in the tool-call report.</value>
+        /*
+        <example>act_5f2c0e9a7b3d4c1e8f6a2b1c</example>
+        */
+        [DataMember(Name = "action_id", EmitDefaultValue = false)]
+        public string ActionId { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -140,7 +185,11 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  Context: ").Append(Context).Append("\n");
             sb.Append("  Reason: ").Append(Reason).Append("\n");
             sb.Append("  DecidedBy: ").Append(DecidedBy).Append("\n");
+            sb.Append("  Limit: ").Append(Limit).Append("\n");
+            sb.Append("  RetryAfter: ").Append(RetryAfter).Append("\n");
+            sb.Append("  NeedsApproval: ").Append(NeedsApproval).Append("\n");
             sb.Append("  AuditId: ").Append(AuditId).Append("\n");
+            sb.Append("  ActionId: ").Append(ActionId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

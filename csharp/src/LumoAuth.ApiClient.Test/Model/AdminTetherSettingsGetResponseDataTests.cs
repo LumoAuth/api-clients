@@ -81,5 +81,59 @@ namespace LumoAuth.ApiClient.Test.Model
         {
             // TODO unit test for the property 'EffectiveRetentionDays'
         }
+
+        /// <summary>
+        /// Test the property 'Mode'
+        /// </summary>
+        [Fact]
+        public void ModeTest()
+        {
+            // TODO unit test for the property 'Mode'
+        }
+
+        /// <summary>
+        /// Test the property 'ModeReason'
+        /// </summary>
+        [Fact]
+        public void ModeReasonTest()
+        {
+            // TODO unit test for the property 'ModeReason'
+        }
+
+        /// <summary>
+        /// Test the property 'DeviceSeats'
+        /// </summary>
+        [Fact]
+        public void DeviceSeatsTest()
+        {
+            // TODO unit test for the property 'DeviceSeats'
+        }
+
+        /// <summary>
+        /// Test the property 'Devices'
+        /// </summary>
+        [Fact]
+        public void DevicesTest()
+        {
+            // TODO unit test for the property 'Devices'
+        }
+
+        /// <summary>
+        /// Test the property 'DeviceAllowance'
+        /// </summary>
+        [Fact]
+        public void DeviceAllowanceTest()
+        {
+            // TODO unit test for the property 'DeviceAllowance'
+        }
+
+        /// <summary>
+        /// Test the property 'FreeDevices'
+        /// </summary>
+        [Fact]
+        public void FreeDevicesTest()
+        {
+            // TODO unit test for the property 'FreeDevices'
+        }
     }
 }

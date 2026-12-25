@@ -658,7 +658,7 @@ const { status, data } = await apiInstance.expandRelation(
 |-------------|-------------|------------------|
 |**200** | The userset tree for object#relation. |  -  |
 |**400** | Missing object/relation or malformed object identifier. |  -  |
-|**403** | insufficient_permissions — expand requires the authz.check permission or the authz:check scope. |  -  |
+|**403** | insufficient_permissions — expand requires the authz:check scope on the access token or API key. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -715,7 +715,7 @@ const { status, data } = await apiInstance.expandRelationScoped(
 |-------------|-------------|------------------|
 |**200** | The userset tree for object#relation. |  -  |
 |**400** | Missing object/relation or malformed object identifier. |  -  |
-|**403** | insufficient_permissions — expand requires the authz.check permission or the authz:check scope; or the token is for another organization. |  -  |
+|**403** | insufficient_permissions — expand requires the authz:check scope on the access token or API key; or the token is for another organization. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -21,8 +21,24 @@ var _ MappedNullable = &McpServerToolAuthorizeResponse{}
 // McpServerToolAuthorizeResponse struct for McpServerToolAuthorizeResponse
 type McpServerToolAuthorizeResponse struct {
 	Allowed *bool `json:"allowed,omitempty"`
+	Reason *string `json:"reason,omitempty"`
+	// Single form, allowed answers: seconds for which the MCP server may reuse this answer. 0 when a limit rule counted the call: ask again for every call.
+	MaxAge *int32 `json:"max_age,omitempty"`
+	// With reason limit_exceeded: the rule that refused the call (limit_id, rule, reason, action, scope, window, …).
+	Limit map[string]interface{} `json:"limit,omitempty"`
+	// With reason limit_exceeded: seconds until the window of the rule ends.
+	RetryAfter NullableInt32 `json:"retry_after,omitempty"`
+	// With reason limit_exceeded: one sentence for the caller.
+	Message *string `json:"message,omitempty"`
+	// With reason limit_exceeded: the rule sends a call above the ceiling to a person.
+	NeedsApproval *bool `json:"needs_approval,omitempty"`
+	// The kind of the tool: one of the six kinds of the LumoAuth Guard.
+	Tier *string `json:"tier,omitempty"`
+	Effect *string `json:"effect,omitempty"`
 	Subject map[string]interface{} `json:"subject,omitempty"`
 	Resource map[string]interface{} `json:"resource,omitempty"`
+	// List form only: tool name to {allowed, reason, tier, effect}.
+	Decisions map[string]interface{} `json:"decisions,omitempty"`
 }
 
 // NewMcpServerToolAuthorizeResponse instantiates a new McpServerToolAuthorizeResponse object
@@ -72,6 +88,272 @@ func (o *McpServerToolAuthorizeResponse) HasAllowed() bool {
 // SetAllowed gets a reference to the given bool and assigns it to the Allowed field.
 func (o *McpServerToolAuthorizeResponse) SetAllowed(v bool) {
 	o.Allowed = &v
+}
+
+// GetReason returns the Reason field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeResponse) GetReason() string {
+	if o == nil || IsNil(o.Reason) {
+		var ret string
+		return ret
+	}
+	return *o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeResponse) GetReasonOk() (*string, bool) {
+	if o == nil || IsNil(o.Reason) {
+		return nil, false
+	}
+	return o.Reason, true
+}
+
+// HasReason returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeResponse) HasReason() bool {
+	if o != nil && !IsNil(o.Reason) {
+		return true
+	}
+
+	return false
+}
+
+// SetReason gets a reference to the given string and assigns it to the Reason field.
+func (o *McpServerToolAuthorizeResponse) SetReason(v string) {
+	o.Reason = &v
+}
+
+// GetMaxAge returns the MaxAge field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeResponse) GetMaxAge() int32 {
+	if o == nil || IsNil(o.MaxAge) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxAge
+}
+
+// GetMaxAgeOk returns a tuple with the MaxAge field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeResponse) GetMaxAgeOk() (*int32, bool) {
+	if o == nil || IsNil(o.MaxAge) {
+		return nil, false
+	}
+	return o.MaxAge, true
+}
+
+// HasMaxAge returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeResponse) HasMaxAge() bool {
+	if o != nil && !IsNil(o.MaxAge) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxAge gets a reference to the given int32 and assigns it to the MaxAge field.
+func (o *McpServerToolAuthorizeResponse) SetMaxAge(v int32) {
+	o.MaxAge = &v
+}
+
+// GetLimit returns the Limit field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeResponse) GetLimit() map[string]interface{} {
+	if o == nil || IsNil(o.Limit) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Limit
+}
+
+// GetLimitOk returns a tuple with the Limit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeResponse) GetLimitOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Limit) {
+		return map[string]interface{}{}, false
+	}
+	return o.Limit, true
+}
+
+// HasLimit returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeResponse) HasLimit() bool {
+	if o != nil && !IsNil(o.Limit) {
+		return true
+	}
+
+	return false
+}
+
+// SetLimit gets a reference to the given map[string]interface{} and assigns it to the Limit field.
+func (o *McpServerToolAuthorizeResponse) SetLimit(v map[string]interface{}) {
+	o.Limit = v
+}
+
+// GetRetryAfter returns the RetryAfter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *McpServerToolAuthorizeResponse) GetRetryAfter() int32 {
+	if o == nil || IsNil(o.RetryAfter.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.RetryAfter.Get()
+}
+
+// GetRetryAfterOk returns a tuple with the RetryAfter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *McpServerToolAuthorizeResponse) GetRetryAfterOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RetryAfter.Get(), o.RetryAfter.IsSet()
+}
+
+// HasRetryAfter returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeResponse) HasRetryAfter() bool {
+	if o != nil && o.RetryAfter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRetryAfter gets a reference to the given NullableInt32 and assigns it to the RetryAfter field.
+func (o *McpServerToolAuthorizeResponse) SetRetryAfter(v int32) {
+	o.RetryAfter.Set(&v)
+}
+// SetRetryAfterNil sets the value for RetryAfter to be an explicit nil
+func (o *McpServerToolAuthorizeResponse) SetRetryAfterNil() {
+	o.RetryAfter.Set(nil)
+}
+
+// UnsetRetryAfter ensures that no value is present for RetryAfter, not even an explicit nil
+func (o *McpServerToolAuthorizeResponse) UnsetRetryAfter() {
+	o.RetryAfter.Unset()
+}
+
+// GetMessage returns the Message field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeResponse) GetMessage() string {
+	if o == nil || IsNil(o.Message) {
+		var ret string
+		return ret
+	}
+	return *o.Message
+}
+
+// GetMessageOk returns a tuple with the Message field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeResponse) GetMessageOk() (*string, bool) {
+	if o == nil || IsNil(o.Message) {
+		return nil, false
+	}
+	return o.Message, true
+}
+
+// HasMessage returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeResponse) HasMessage() bool {
+	if o != nil && !IsNil(o.Message) {
+		return true
+	}
+
+	return false
+}
+
+// SetMessage gets a reference to the given string and assigns it to the Message field.
+func (o *McpServerToolAuthorizeResponse) SetMessage(v string) {
+	o.Message = &v
+}
+
+// GetNeedsApproval returns the NeedsApproval field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeResponse) GetNeedsApproval() bool {
+	if o == nil || IsNil(o.NeedsApproval) {
+		var ret bool
+		return ret
+	}
+	return *o.NeedsApproval
+}
+
+// GetNeedsApprovalOk returns a tuple with the NeedsApproval field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeResponse) GetNeedsApprovalOk() (*bool, bool) {
+	if o == nil || IsNil(o.NeedsApproval) {
+		return nil, false
+	}
+	return o.NeedsApproval, true
+}
+
+// HasNeedsApproval returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeResponse) HasNeedsApproval() bool {
+	if o != nil && !IsNil(o.NeedsApproval) {
+		return true
+	}
+
+	return false
+}
+
+// SetNeedsApproval gets a reference to the given bool and assigns it to the NeedsApproval field.
+func (o *McpServerToolAuthorizeResponse) SetNeedsApproval(v bool) {
+	o.NeedsApproval = &v
+}
+
+// GetTier returns the Tier field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeResponse) GetTier() string {
+	if o == nil || IsNil(o.Tier) {
+		var ret string
+		return ret
+	}
+	return *o.Tier
+}
+
+// GetTierOk returns a tuple with the Tier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeResponse) GetTierOk() (*string, bool) {
+	if o == nil || IsNil(o.Tier) {
+		return nil, false
+	}
+	return o.Tier, true
+}
+
+// HasTier returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeResponse) HasTier() bool {
+	if o != nil && !IsNil(o.Tier) {
+		return true
+	}
+
+	return false
+}
+
+// SetTier gets a reference to the given string and assigns it to the Tier field.
+func (o *McpServerToolAuthorizeResponse) SetTier(v string) {
+	o.Tier = &v
+}
+
+// GetEffect returns the Effect field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeResponse) GetEffect() string {
+	if o == nil || IsNil(o.Effect) {
+		var ret string
+		return ret
+	}
+	return *o.Effect
+}
+
+// GetEffectOk returns a tuple with the Effect field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeResponse) GetEffectOk() (*string, bool) {
+	if o == nil || IsNil(o.Effect) {
+		return nil, false
+	}
+	return o.Effect, true
+}
+
+// HasEffect returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeResponse) HasEffect() bool {
+	if o != nil && !IsNil(o.Effect) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffect gets a reference to the given string and assigns it to the Effect field.
+func (o *McpServerToolAuthorizeResponse) SetEffect(v string) {
+	o.Effect = &v
 }
 
 // GetSubject returns the Subject field value if set, zero value otherwise.
@@ -138,6 +420,38 @@ func (o *McpServerToolAuthorizeResponse) SetResource(v map[string]interface{}) {
 	o.Resource = v
 }
 
+// GetDecisions returns the Decisions field value if set, zero value otherwise.
+func (o *McpServerToolAuthorizeResponse) GetDecisions() map[string]interface{} {
+	if o == nil || IsNil(o.Decisions) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Decisions
+}
+
+// GetDecisionsOk returns a tuple with the Decisions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *McpServerToolAuthorizeResponse) GetDecisionsOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Decisions) {
+		return map[string]interface{}{}, false
+	}
+	return o.Decisions, true
+}
+
+// HasDecisions returns a boolean if a field has been set.
+func (o *McpServerToolAuthorizeResponse) HasDecisions() bool {
+	if o != nil && !IsNil(o.Decisions) {
+		return true
+	}
+
+	return false
+}
+
+// SetDecisions gets a reference to the given map[string]interface{} and assigns it to the Decisions field.
+func (o *McpServerToolAuthorizeResponse) SetDecisions(v map[string]interface{}) {
+	o.Decisions = v
+}
+
 func (o McpServerToolAuthorizeResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -151,11 +465,38 @@ func (o McpServerToolAuthorizeResponse) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.Allowed) {
 		toSerialize["allowed"] = o.Allowed
 	}
+	if !IsNil(o.Reason) {
+		toSerialize["reason"] = o.Reason
+	}
+	if !IsNil(o.MaxAge) {
+		toSerialize["max_age"] = o.MaxAge
+	}
+	if !IsNil(o.Limit) {
+		toSerialize["limit"] = o.Limit
+	}
+	if o.RetryAfter.IsSet() {
+		toSerialize["retry_after"] = o.RetryAfter.Get()
+	}
+	if !IsNil(o.Message) {
+		toSerialize["message"] = o.Message
+	}
+	if !IsNil(o.NeedsApproval) {
+		toSerialize["needs_approval"] = o.NeedsApproval
+	}
+	if !IsNil(o.Tier) {
+		toSerialize["tier"] = o.Tier
+	}
+	if !IsNil(o.Effect) {
+		toSerialize["effect"] = o.Effect
+	}
 	if !IsNil(o.Subject) {
 		toSerialize["subject"] = o.Subject
 	}
 	if !IsNil(o.Resource) {
 		toSerialize["resource"] = o.Resource
+	}
+	if !IsNil(o.Decisions) {
+		toSerialize["decisions"] = o.Decisions
 	}
 	return toSerialize, nil
 }

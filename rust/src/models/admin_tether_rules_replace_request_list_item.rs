@@ -17,10 +17,23 @@ pub struct AdminTetherRulesReplaceRequestListItem {
     pub id: Option<String>,
     #[serde(rename = "name")]
     pub name: String,
+    /// ask: the action waits until a person answers; without an answer in time it is blocked.
     #[serde(rename = "effect")]
     pub effect: Effect,
     #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
+    /// How serious a match is, for alerts.
+    #[serde(rename = "severity", skip_serializing_if = "Option::is_none")]
+    pub severity: Option<Severity>,
+    /// Deny and Ask rules only. monitor: this rule records what it would have done.
+    #[serde(rename = "mode", skip_serializing_if = "Option::is_none")]
+    pub mode: Option<Mode>,
+    /// Deny and Ask rules with mode monitor: the day (UTC) from which the rule enforces by itself.
+    #[serde(rename = "monitor_until", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub monitor_until: Option<Option<String>>,
+    /// Ask rules only: who answers. `{\"type\":\"admins\"}` (default), `{\"type\":\"user\",\"user_id\":\"<id of a user of this organization>\"}` or `{\"type\":\"self\"}` (the developer confirms in the coding tool).
+    #[serde(rename = "approver", skip_serializing_if = "Option::is_none")]
+    pub approver: Option<std::collections::HashMap<String, serde_json::Value>>,
     /// tools, capabilities, risks, commands, paths, mcp_servers, repos: lists of text. Every list that is sent must match.
     #[serde(rename = "match")]
     pub r#match: std::collections::HashMap<String, Vec<String>>,
@@ -35,18 +48,24 @@ impl AdminTetherRulesReplaceRequestListItem {
             name,
             effect,
             enabled: None,
+            severity: None,
+            mode: None,
+            monitor_until: None,
+            approver: None,
             r#match,
             message: None,
         }
     }
 }
-/// 
+/// ask: the action waits until a person answers; without an answer in time it is blocked.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Effect {
     #[serde(rename = "allow")]
     Allow,
     #[serde(rename = "deny")]
     Deny,
+    #[serde(rename = "ask")]
+    Ask,
     /// A value that this version of the client does not know: a newer server sent it.
     #[serde(rename = "unknown_default_open_api", other)]
     UnknownDefaultOpenApi,
@@ -55,6 +74,42 @@ pub enum Effect {
 impl Default for Effect {
     fn default() -> Effect {
         Self::Allow
+    }
+}
+/// How serious a match is, for alerts.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Severity {
+    #[serde(rename = "low")]
+    Low,
+    #[serde(rename = "medium")]
+    Medium,
+    #[serde(rename = "high")]
+    High,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
+}
+
+impl Default for Severity {
+    fn default() -> Severity {
+        Self::Low
+    }
+}
+/// Deny and Ask rules only. monitor: this rule records what it would have done.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Mode {
+    #[serde(rename = "enforce")]
+    Enforce,
+    #[serde(rename = "monitor")]
+    Monitor,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
+}
+
+impl Default for Mode {
+    fn default() -> Mode {
+        Self::Enforce
     }
 }
 

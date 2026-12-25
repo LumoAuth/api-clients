@@ -29,6 +29,123 @@ namespace LumoAuth.ApiClient.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Create a limit rule
+        /// </summary>
+        /// <remarks>
+        /// Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminAgentLimitsCreateRequest"></param>
+        /// <returns>AdminAgentLimitsCreateResponse</returns>
+        AdminAgentLimitsCreateResponse AdminAgentLimitsCreate(string orgId, AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest);
+
+        /// <summary>
+        /// Create a limit rule
+        /// </summary>
+        /// <remarks>
+        /// Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminAgentLimitsCreateRequest"></param>
+        /// <returns>ApiResponse of AdminAgentLimitsCreateResponse</returns>
+        ApiResponse<AdminAgentLimitsCreateResponse> AdminAgentLimitsCreateWithHttpInfo(string orgId, AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest);
+        /// <summary>
+        /// Delete a limit rule
+        /// </summary>
+        /// <remarks>
+        /// Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <returns>MessageResponse</returns>
+        MessageResponse AdminAgentLimitsDelete(string orgId, string limitId);
+
+        /// <summary>
+        /// Delete a limit rule
+        /// </summary>
+        /// <remarks>
+        /// Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <returns>ApiResponse of MessageResponse</returns>
+        ApiResponse<MessageResponse> AdminAgentLimitsDeleteWithHttpInfo(string orgId, string limitId);
+        /// <summary>
+        /// Get a limit rule
+        /// </summary>
+        /// <remarks>
+        /// One rule, with what it has counted in the window that is running now.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <returns>AdminAgentLimitsCreateResponse</returns>
+        AdminAgentLimitsCreateResponse AdminAgentLimitsGet(string orgId, string limitId);
+
+        /// <summary>
+        /// Get a limit rule
+        /// </summary>
+        /// <remarks>
+        /// One rule, with what it has counted in the window that is running now.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <returns>ApiResponse of AdminAgentLimitsCreateResponse</returns>
+        ApiResponse<AdminAgentLimitsCreateResponse> AdminAgentLimitsGetWithHttpInfo(string orgId, string limitId);
+        /// <summary>
+        /// List limit rules
+        /// </summary>
+        /// <remarks>
+        /// Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="agentId">Only the rules written for this agent. (optional)</param>
+        /// <returns>AdminAgentLimitsListResponse</returns>
+        AdminAgentLimitsListResponse AdminAgentLimitsList(string orgId, string? agentId = default);
+
+        /// <summary>
+        /// List limit rules
+        /// </summary>
+        /// <remarks>
+        /// Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="agentId">Only the rules written for this agent. (optional)</param>
+        /// <returns>ApiResponse of AdminAgentLimitsListResponse</returns>
+        ApiResponse<AdminAgentLimitsListResponse> AdminAgentLimitsListWithHttpInfo(string orgId, string? agentId = default);
+        /// <summary>
+        /// Change a limit rule
+        /// </summary>
+        /// <remarks>
+        /// Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \&quot;max_amount\&quot;: null or \&quot;max_count\&quot;: null to remove one ceiling; a rule keeps at least one.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="adminAgentLimitsUpdateRequest"></param>
+        /// <returns>AdminAgentLimitsCreateResponse</returns>
+        AdminAgentLimitsCreateResponse AdminAgentLimitsUpdate(string orgId, string limitId, AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest);
+
+        /// <summary>
+        /// Change a limit rule
+        /// </summary>
+        /// <remarks>
+        /// Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \&quot;max_amount\&quot;: null or \&quot;max_count\&quot;: null to remove one ceiling; a rule keeps at least one.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="adminAgentLimitsUpdateRequest"></param>
+        /// <returns>ApiResponse of AdminAgentLimitsCreateResponse</returns>
+        ApiResponse<AdminAgentLimitsCreateResponse> AdminAgentLimitsUpdateWithHttpInfo(string orgId, string limitId, AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest);
+        /// <summary>
         /// Activate an agent
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
@@ -396,6 +513,133 @@ namespace LumoAuth.ApiClient.Api
     public interface IAdminAgentsApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Create a limit rule
+        /// </summary>
+        /// <remarks>
+        /// Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminAgentLimitsCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminAgentLimitsCreateResponse</returns>
+        System.Threading.Tasks.Task<AdminAgentLimitsCreateResponse> AdminAgentLimitsCreateAsync(string orgId, AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a limit rule
+        /// </summary>
+        /// <remarks>
+        /// Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminAgentLimitsCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminAgentLimitsCreateResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AdminAgentLimitsCreateResponse>> AdminAgentLimitsCreateWithHttpInfoAsync(string orgId, AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Delete a limit rule
+        /// </summary>
+        /// <remarks>
+        /// Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MessageResponse</returns>
+        System.Threading.Tasks.Task<MessageResponse> AdminAgentLimitsDeleteAsync(string orgId, string limitId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete a limit rule
+        /// </summary>
+        /// <remarks>
+        /// Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MessageResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<MessageResponse>> AdminAgentLimitsDeleteWithHttpInfoAsync(string orgId, string limitId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get a limit rule
+        /// </summary>
+        /// <remarks>
+        /// One rule, with what it has counted in the window that is running now.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminAgentLimitsCreateResponse</returns>
+        System.Threading.Tasks.Task<AdminAgentLimitsCreateResponse> AdminAgentLimitsGetAsync(string orgId, string limitId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get a limit rule
+        /// </summary>
+        /// <remarks>
+        /// One rule, with what it has counted in the window that is running now.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminAgentLimitsCreateResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AdminAgentLimitsCreateResponse>> AdminAgentLimitsGetWithHttpInfoAsync(string orgId, string limitId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List limit rules
+        /// </summary>
+        /// <remarks>
+        /// Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="agentId">Only the rules written for this agent. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminAgentLimitsListResponse</returns>
+        System.Threading.Tasks.Task<AdminAgentLimitsListResponse> AdminAgentLimitsListAsync(string orgId, string? agentId = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List limit rules
+        /// </summary>
+        /// <remarks>
+        /// Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="agentId">Only the rules written for this agent. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminAgentLimitsListResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AdminAgentLimitsListResponse>> AdminAgentLimitsListWithHttpInfoAsync(string orgId, string? agentId = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Change a limit rule
+        /// </summary>
+        /// <remarks>
+        /// Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \&quot;max_amount\&quot;: null or \&quot;max_count\&quot;: null to remove one ceiling; a rule keeps at least one.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="adminAgentLimitsUpdateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminAgentLimitsCreateResponse</returns>
+        System.Threading.Tasks.Task<AdminAgentLimitsCreateResponse> AdminAgentLimitsUpdateAsync(string orgId, string limitId, AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Change a limit rule
+        /// </summary>
+        /// <remarks>
+        /// Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \&quot;max_amount\&quot;: null or \&quot;max_count\&quot;: null to remove one ceiling; a rule keeps at least one.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="adminAgentLimitsUpdateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminAgentLimitsCreateResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AdminAgentLimitsCreateResponse>> AdminAgentLimitsUpdateWithHttpInfoAsync(string orgId, string limitId, AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Activate an agent
         /// </summary>
@@ -1048,6 +1292,777 @@ namespace LumoAuth.ApiClient.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// Create a limit rule Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminAgentLimitsCreateRequest"></param>
+        /// <returns>AdminAgentLimitsCreateResponse</returns>
+        public AdminAgentLimitsCreateResponse AdminAgentLimitsCreate(string orgId, AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsCreateResponse> localVarResponse = AdminAgentLimitsCreateWithHttpInfo(orgId, adminAgentLimitsCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a limit rule Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminAgentLimitsCreateRequest"></param>
+        /// <returns>ApiResponse of AdminAgentLimitsCreateResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsCreateResponse> AdminAgentLimitsCreateWithHttpInfo(string orgId, AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminAgentsApi->AdminAgentLimitsCreate");
+
+            // verify the required parameter 'adminAgentLimitsCreateRequest' is set
+            if (adminAgentLimitsCreateRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminAgentLimitsCreateRequest' when calling AdminAgentsApi->AdminAgentLimitsCreate");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.Data = adminAgentLimitsCreateRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<AdminAgentLimitsCreateResponse>("/orgs/{orgId}/api/v1/admin/agent-limits", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminAgentLimitsCreate", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a limit rule Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminAgentLimitsCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminAgentLimitsCreateResponse</returns>
+        public async System.Threading.Tasks.Task<AdminAgentLimitsCreateResponse> AdminAgentLimitsCreateAsync(string orgId, AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsCreateResponse> localVarResponse = await AdminAgentLimitsCreateWithHttpInfoAsync(orgId, adminAgentLimitsCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a limit rule Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminAgentLimitsCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminAgentLimitsCreateResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsCreateResponse>> AdminAgentLimitsCreateWithHttpInfoAsync(string orgId, AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminAgentsApi->AdminAgentLimitsCreate");
+
+            // verify the required parameter 'adminAgentLimitsCreateRequest' is set
+            if (adminAgentLimitsCreateRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminAgentLimitsCreateRequest' when calling AdminAgentsApi->AdminAgentLimitsCreate");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.Data = adminAgentLimitsCreateRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AdminAgentLimitsCreateResponse>("/orgs/{orgId}/api/v1/admin/agent-limits", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminAgentLimitsCreate", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete a limit rule Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <returns>MessageResponse</returns>
+        public MessageResponse AdminAgentLimitsDelete(string orgId, string limitId)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> localVarResponse = AdminAgentLimitsDeleteWithHttpInfo(orgId, limitId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a limit rule Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <returns>ApiResponse of MessageResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> AdminAgentLimitsDeleteWithHttpInfo(string orgId, string limitId)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminAgentsApi->AdminAgentLimitsDelete");
+
+            // verify the required parameter 'limitId' is set
+            if (limitId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'limitId' when calling AdminAgentsApi->AdminAgentLimitsDelete");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("limitId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(limitId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Delete<MessageResponse>("/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminAgentLimitsDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete a limit rule Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MessageResponse</returns>
+        public async System.Threading.Tasks.Task<MessageResponse> AdminAgentLimitsDeleteAsync(string orgId, string limitId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> localVarResponse = await AdminAgentLimitsDeleteWithHttpInfoAsync(orgId, limitId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a limit rule Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MessageResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<MessageResponse>> AdminAgentLimitsDeleteWithHttpInfoAsync(string orgId, string limitId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminAgentsApi->AdminAgentLimitsDelete");
+
+            // verify the required parameter 'limitId' is set
+            if (limitId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'limitId' when calling AdminAgentsApi->AdminAgentLimitsDelete");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("limitId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(limitId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.DeleteAsync<MessageResponse>("/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminAgentLimitsDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get a limit rule One rule, with what it has counted in the window that is running now.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <returns>AdminAgentLimitsCreateResponse</returns>
+        public AdminAgentLimitsCreateResponse AdminAgentLimitsGet(string orgId, string limitId)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsCreateResponse> localVarResponse = AdminAgentLimitsGetWithHttpInfo(orgId, limitId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get a limit rule One rule, with what it has counted in the window that is running now.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <returns>ApiResponse of AdminAgentLimitsCreateResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsCreateResponse> AdminAgentLimitsGetWithHttpInfo(string orgId, string limitId)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminAgentsApi->AdminAgentLimitsGet");
+
+            // verify the required parameter 'limitId' is set
+            if (limitId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'limitId' when calling AdminAgentsApi->AdminAgentLimitsGet");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("limitId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(limitId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<AdminAgentLimitsCreateResponse>("/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminAgentLimitsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get a limit rule One rule, with what it has counted in the window that is running now.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminAgentLimitsCreateResponse</returns>
+        public async System.Threading.Tasks.Task<AdminAgentLimitsCreateResponse> AdminAgentLimitsGetAsync(string orgId, string limitId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsCreateResponse> localVarResponse = await AdminAgentLimitsGetWithHttpInfoAsync(orgId, limitId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get a limit rule One rule, with what it has counted in the window that is running now.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminAgentLimitsCreateResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsCreateResponse>> AdminAgentLimitsGetWithHttpInfoAsync(string orgId, string limitId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminAgentsApi->AdminAgentLimitsGet");
+
+            // verify the required parameter 'limitId' is set
+            if (limitId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'limitId' when calling AdminAgentsApi->AdminAgentLimitsGet");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("limitId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(limitId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<AdminAgentLimitsCreateResponse>("/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminAgentLimitsGet", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List limit rules Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="agentId">Only the rules written for this agent. (optional)</param>
+        /// <returns>AdminAgentLimitsListResponse</returns>
+        public AdminAgentLimitsListResponse AdminAgentLimitsList(string orgId, string? agentId = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsListResponse> localVarResponse = AdminAgentLimitsListWithHttpInfo(orgId, agentId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List limit rules Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="agentId">Only the rules written for this agent. (optional)</param>
+        /// <returns>ApiResponse of AdminAgentLimitsListResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsListResponse> AdminAgentLimitsListWithHttpInfo(string orgId, string? agentId = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminAgentsApi->AdminAgentLimitsList");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (agentId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "agent_id", agentId));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<AdminAgentLimitsListResponse>("/orgs/{orgId}/api/v1/admin/agent-limits", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminAgentLimitsList", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List limit rules Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="agentId">Only the rules written for this agent. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminAgentLimitsListResponse</returns>
+        public async System.Threading.Tasks.Task<AdminAgentLimitsListResponse> AdminAgentLimitsListAsync(string orgId, string? agentId = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsListResponse> localVarResponse = await AdminAgentLimitsListWithHttpInfoAsync(orgId, agentId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List limit rules Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="agentId">Only the rules written for this agent. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminAgentLimitsListResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsListResponse>> AdminAgentLimitsListWithHttpInfoAsync(string orgId, string? agentId = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminAgentsApi->AdminAgentLimitsList");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            if (agentId != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "agent_id", agentId));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<AdminAgentLimitsListResponse>("/orgs/{orgId}/api/v1/admin/agent-limits", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminAgentLimitsList", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Change a limit rule Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \&quot;max_amount\&quot;: null or \&quot;max_count\&quot;: null to remove one ceiling; a rule keeps at least one.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="adminAgentLimitsUpdateRequest"></param>
+        /// <returns>AdminAgentLimitsCreateResponse</returns>
+        public AdminAgentLimitsCreateResponse AdminAgentLimitsUpdate(string orgId, string limitId, AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsCreateResponse> localVarResponse = AdminAgentLimitsUpdateWithHttpInfo(orgId, limitId, adminAgentLimitsUpdateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Change a limit rule Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \&quot;max_amount\&quot;: null or \&quot;max_count\&quot;: null to remove one ceiling; a rule keeps at least one.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="adminAgentLimitsUpdateRequest"></param>
+        /// <returns>ApiResponse of AdminAgentLimitsCreateResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsCreateResponse> AdminAgentLimitsUpdateWithHttpInfo(string orgId, string limitId, AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminAgentsApi->AdminAgentLimitsUpdate");
+
+            // verify the required parameter 'limitId' is set
+            if (limitId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'limitId' when calling AdminAgentsApi->AdminAgentLimitsUpdate");
+
+            // verify the required parameter 'adminAgentLimitsUpdateRequest' is set
+            if (adminAgentLimitsUpdateRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminAgentLimitsUpdateRequest' when calling AdminAgentsApi->AdminAgentLimitsUpdate");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("limitId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(limitId)); // path parameter
+            localVarRequestOptions.Data = adminAgentLimitsUpdateRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Patch<AdminAgentLimitsCreateResponse>("/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminAgentLimitsUpdate", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Change a limit rule Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \&quot;max_amount\&quot;: null or \&quot;max_count\&quot;: null to remove one ceiling; a rule keeps at least one.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="adminAgentLimitsUpdateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminAgentLimitsCreateResponse</returns>
+        public async System.Threading.Tasks.Task<AdminAgentLimitsCreateResponse> AdminAgentLimitsUpdateAsync(string orgId, string limitId, AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsCreateResponse> localVarResponse = await AdminAgentLimitsUpdateWithHttpInfoAsync(orgId, limitId, adminAgentLimitsUpdateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Change a limit rule Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \&quot;max_amount\&quot;: null or \&quot;max_count\&quot;: null to remove one ceiling; a rule keeps at least one.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="limitId"></param>
+        /// <param name="adminAgentLimitsUpdateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminAgentLimitsCreateResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminAgentLimitsCreateResponse>> AdminAgentLimitsUpdateWithHttpInfoAsync(string orgId, string limitId, AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminAgentsApi->AdminAgentLimitsUpdate");
+
+            // verify the required parameter 'limitId' is set
+            if (limitId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'limitId' when calling AdminAgentsApi->AdminAgentLimitsUpdate");
+
+            // verify the required parameter 'adminAgentLimitsUpdateRequest' is set
+            if (adminAgentLimitsUpdateRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminAgentLimitsUpdateRequest' when calling AdminAgentsApi->AdminAgentLimitsUpdate");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("limitId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(limitId)); // path parameter
+            localVarRequestOptions.Data = adminAgentLimitsUpdateRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PatchAsync<AdminAgentLimitsCreateResponse>("/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminAgentLimitsUpdate", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

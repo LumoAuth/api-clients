@@ -28,6 +28,11 @@ type GetApprovalStatusResponse struct {
 	Reason *string `json:"reason,omitempty"`
 	RespondedAt *time.Time `json:"responded_at,omitempty"`
 	ApprovedBy *GetApprovalStatusResponseApprovedBy `json:"approved_by,omitempty"`
+	// How often the approval may be redeemed.
+	MaxUses *int32 `json:"max_uses,omitempty"`
+	UsesRemaining *int32 `json:"uses_remaining,omitempty"`
+	// Set once approved: until when the approval can be redeemed.
+	RedeemableUntil NullableTime `json:"redeemable_until,omitempty"`
 }
 
 // NewGetApprovalStatusResponse instantiates a new GetApprovalStatusResponse object
@@ -271,6 +276,112 @@ func (o *GetApprovalStatusResponse) SetApprovedBy(v GetApprovalStatusResponseApp
 	o.ApprovedBy = &v
 }
 
+// GetMaxUses returns the MaxUses field value if set, zero value otherwise.
+func (o *GetApprovalStatusResponse) GetMaxUses() int32 {
+	if o == nil || IsNil(o.MaxUses) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxUses
+}
+
+// GetMaxUsesOk returns a tuple with the MaxUses field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetApprovalStatusResponse) GetMaxUsesOk() (*int32, bool) {
+	if o == nil || IsNil(o.MaxUses) {
+		return nil, false
+	}
+	return o.MaxUses, true
+}
+
+// HasMaxUses returns a boolean if a field has been set.
+func (o *GetApprovalStatusResponse) HasMaxUses() bool {
+	if o != nil && !IsNil(o.MaxUses) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxUses gets a reference to the given int32 and assigns it to the MaxUses field.
+func (o *GetApprovalStatusResponse) SetMaxUses(v int32) {
+	o.MaxUses = &v
+}
+
+// GetUsesRemaining returns the UsesRemaining field value if set, zero value otherwise.
+func (o *GetApprovalStatusResponse) GetUsesRemaining() int32 {
+	if o == nil || IsNil(o.UsesRemaining) {
+		var ret int32
+		return ret
+	}
+	return *o.UsesRemaining
+}
+
+// GetUsesRemainingOk returns a tuple with the UsesRemaining field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetApprovalStatusResponse) GetUsesRemainingOk() (*int32, bool) {
+	if o == nil || IsNil(o.UsesRemaining) {
+		return nil, false
+	}
+	return o.UsesRemaining, true
+}
+
+// HasUsesRemaining returns a boolean if a field has been set.
+func (o *GetApprovalStatusResponse) HasUsesRemaining() bool {
+	if o != nil && !IsNil(o.UsesRemaining) {
+		return true
+	}
+
+	return false
+}
+
+// SetUsesRemaining gets a reference to the given int32 and assigns it to the UsesRemaining field.
+func (o *GetApprovalStatusResponse) SetUsesRemaining(v int32) {
+	o.UsesRemaining = &v
+}
+
+// GetRedeemableUntil returns the RedeemableUntil field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetApprovalStatusResponse) GetRedeemableUntil() time.Time {
+	if o == nil || IsNil(o.RedeemableUntil.Get()) {
+		var ret time.Time
+		return ret
+	}
+	return *o.RedeemableUntil.Get()
+}
+
+// GetRedeemableUntilOk returns a tuple with the RedeemableUntil field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetApprovalStatusResponse) GetRedeemableUntilOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RedeemableUntil.Get(), o.RedeemableUntil.IsSet()
+}
+
+// HasRedeemableUntil returns a boolean if a field has been set.
+func (o *GetApprovalStatusResponse) HasRedeemableUntil() bool {
+	if o != nil && o.RedeemableUntil.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRedeemableUntil gets a reference to the given NullableTime and assigns it to the RedeemableUntil field.
+func (o *GetApprovalStatusResponse) SetRedeemableUntil(v time.Time) {
+	o.RedeemableUntil.Set(&v)
+}
+// SetRedeemableUntilNil sets the value for RedeemableUntil to be an explicit nil
+func (o *GetApprovalStatusResponse) SetRedeemableUntilNil() {
+	o.RedeemableUntil.Set(nil)
+}
+
+// UnsetRedeemableUntil ensures that no value is present for RedeemableUntil, not even an explicit nil
+func (o *GetApprovalStatusResponse) UnsetRedeemableUntil() {
+	o.RedeemableUntil.Unset()
+}
+
 func (o GetApprovalStatusResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -301,6 +412,15 @@ func (o GetApprovalStatusResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ApprovedBy) {
 		toSerialize["approved_by"] = o.ApprovedBy
+	}
+	if !IsNil(o.MaxUses) {
+		toSerialize["max_uses"] = o.MaxUses
+	}
+	if !IsNil(o.UsesRemaining) {
+		toSerialize["uses_remaining"] = o.UsesRemaining
+	}
+	if o.RedeemableUntil.IsSet() {
+		toSerialize["redeemable_until"] = o.RedeemableUntil.Get()
 	}
 	return toSerialize, nil
 }

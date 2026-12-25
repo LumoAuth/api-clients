@@ -123,7 +123,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | The agent JWKS. |  -  |
-|**404** | Agent not found. |  -  |
+|**404** | No active agent with this id. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -381,7 +381,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | The resource JWKS. |  -  |
-|**404** | Resource not found. |  -  |
+|**404** | No active resource with this id. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -656,10 +656,10 @@ const { status, data } = await apiInstance.issuePlatformToken(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | A short-lived, DPoP-bound core-agent access token accepted by JIT, the token vault, and the authz PDP. It carries cnf.jkt (thumbprint of the agent key) and must be presented with a DPoP proof from that key. |  -  |
-|**400** | Invalid exchange request (grant_type / subject_token). |  -  |
+|**400** | Invalid exchange request (&#x60;unsupported_grant_type&#x60;, &#x60;invalid_request&#x60;), a refused &#x60;scope&#x60; (&#x60;invalid_scope&#x60;), or a verified AAuth token whose agent is not registered or not active in the organization (&#x60;invalid_grant&#x60;). |  -  |
 |**401** | The AAuth token is invalid, expired, or revoked, or the RFC 9421 request signature is missing/invalid/replayed. |  -  |
-|**403** | Denied by a conditional access policy. |  -  |
-|**429** | Rate limit exceeded (per IP or per agent), or the agent budget is spent (access_denied). |  -  |
+|**403** | Denied by a conditional access policy (&#x60;access_policy_denied&#x60;), or a monthly plan limit is reached (&#x60;plan_limit_reached&#x60;). |  -  |
+|**429** | Rate limit exceeded per IP or per agent (&#x60;rate_limit_exceeded&#x60;), or the agent budget is spent (&#x60;budget_exceeded&#x60;, with a &#x60;Retry-After&#x60; header). |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

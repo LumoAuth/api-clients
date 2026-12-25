@@ -19,9 +19,11 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import io.lumoauth.client.model.CreateApprovalRequestAuthorizationDetails;
 import io.lumoauth.client.model.CreateApprovalRequestMeta;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -49,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * CreateApprovalRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class CreateApprovalRequest {
   public static final String SERIALIZED_NAME_TASK_ID = "task_id";
   @SerializedName(SERIALIZED_NAME_TASK_ID)
@@ -75,6 +77,11 @@ public class CreateApprovalRequest {
   @SerializedName(SERIALIZED_NAME_EXPIRES_IN)
   @javax.annotation.Nullable
   private Integer expiresIn = 120;
+
+  public static final String SERIALIZED_NAME_AUTHORIZATION_DETAILS = "authorization_details";
+  @SerializedName(SERIALIZED_NAME_AUTHORIZATION_DETAILS)
+  @javax.annotation.Nullable
+  private CreateApprovalRequestAuthorizationDetails authorizationDetails;
 
   public static final String SERIALIZED_NAME_META = "meta";
   @SerializedName(SERIALIZED_NAME_META)
@@ -147,7 +154,7 @@ public class CreateApprovalRequest {
   }
 
   /**
-   * User id or email the agent acts for (delegation required). When it is the agent&#39;s owner, the request also goes to the organization&#39;s Slack and Discord approval channels that have agent approvals switched on.
+   * Leave it out (or send null) to ask the agent&#39;s own owner: that form is on every plan, needs no delegation switch, always waits in the owner&#39;s approvals inbox in the portal, and counts against the plan&#39;s monthly agent approvals. A user id or email asks that user instead and needs \&quot;May act on behalf of users\&quot; on the agent, also when it names the owner. A request for the owner also goes to the owner&#39;s LumoAuth app and to the organization&#39;s Slack and Discord approval channels that have agent approvals switched on.
    * @return onBehalfOf
    */
   @javax.annotation.Nullable
@@ -178,6 +185,25 @@ public class CreateApprovalRequest {
 
   public void setExpiresIn(@javax.annotation.Nullable Integer expiresIn) {
     this.expiresIn = expiresIn;
+  }
+
+
+  public CreateApprovalRequest authorizationDetails(@javax.annotation.Nullable CreateApprovalRequestAuthorizationDetails authorizationDetails) {
+    this.authorizationDetails = authorizationDetails;
+    return this;
+  }
+
+  /**
+   * Get authorizationDetails
+   * @return authorizationDetails
+   */
+  @javax.annotation.Nullable
+  public CreateApprovalRequestAuthorizationDetails getAuthorizationDetails() {
+    return authorizationDetails;
+  }
+
+  public void setAuthorizationDetails(@javax.annotation.Nullable CreateApprovalRequestAuthorizationDetails authorizationDetails) {
+    this.authorizationDetails = authorizationDetails;
   }
 
 
@@ -215,12 +241,24 @@ public class CreateApprovalRequest {
         Objects.equals(this.impact, createApprovalRequest.impact) &&
         Objects.equals(this.onBehalfOf, createApprovalRequest.onBehalfOf) &&
         Objects.equals(this.expiresIn, createApprovalRequest.expiresIn) &&
+        Objects.equals(this.authorizationDetails, createApprovalRequest.authorizationDetails) &&
         Objects.equals(this.meta, createApprovalRequest.meta);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(taskId, reason, impact, onBehalfOf, expiresIn, meta);
+    return Objects.hash(taskId, reason, impact, onBehalfOf, expiresIn, authorizationDetails, meta);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -232,6 +270,7 @@ public class CreateApprovalRequest {
     sb.append("    impact: ").append(toIndentedString(impact)).append("\n");
     sb.append("    onBehalfOf: ").append(toIndentedString(onBehalfOf)).append("\n");
     sb.append("    expiresIn: ").append(toIndentedString(expiresIn)).append("\n");
+    sb.append("    authorizationDetails: ").append(toIndentedString(authorizationDetails)).append("\n");
     sb.append("    meta: ").append(toIndentedString(meta)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -254,7 +293,7 @@ public class CreateApprovalRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("task_id", "reason", "impact", "on_behalf_of", "expires_in", "meta"));
+    openapiFields = new HashSet<String>(Arrays.asList("task_id", "reason", "impact", "on_behalf_of", "expires_in", "authorization_details", "meta"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -287,6 +326,10 @@ public class CreateApprovalRequest {
       }
       if ((jsonObj.get("on_behalf_of") != null && !jsonObj.get("on_behalf_of").isJsonNull()) && !jsonObj.get("on_behalf_of").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `on_behalf_of` to be a primitive type in the JSON string but got `%s`", jsonObj.get("on_behalf_of").toString()));
+      }
+      // validate the optional field `authorization_details`
+      if (jsonObj.get("authorization_details") != null && !jsonObj.get("authorization_details").isJsonNull()) {
+        CreateApprovalRequestAuthorizationDetails.validateJsonElement(jsonObj.get("authorization_details"));
       }
       // validate the optional field `meta`
       if (jsonObj.get("meta") != null && !jsonObj.get("meta").isJsonNull()) {

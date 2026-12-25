@@ -19,11 +19,59 @@ module LumoAuthApiClient
 
     attr_accessor :tool
 
+    # Several tools at once, for filtering a tool list. Use `tool` or `tools`, not both.
+    attr_accessor :tools
+
+    # The MCP server found a person's approval for this call in the caller's token (for a tool whose rule is `ask`).
+    attr_accessor :approval
+
+    # Single form, agent subject: the user whom the agent acts for (the `sub` of a delegated token). Limit rules with the scope `user` count per this user.
+    attr_accessor :on_behalf_of
+
+    attr_accessor :actor
+
+    # Single form: the amount of the call, for limit rules that sum amounts. With `currency`.
+    attr_accessor :amount
+
+    attr_accessor :currency
+
+    # Single form: the task of the call, for limit rules per task.
+    attr_accessor :task_id
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'subject' => :'subject',
-        :'tool' => :'tool'
+        :'tool' => :'tool',
+        :'tools' => :'tools',
+        :'approval' => :'approval',
+        :'on_behalf_of' => :'on_behalf_of',
+        :'actor' => :'actor',
+        :'amount' => :'amount',
+        :'currency' => :'currency',
+        :'task_id' => :'task_id'
       }
     end
 
@@ -41,7 +89,14 @@ module LumoAuthApiClient
     def self.openapi_types
       {
         :'subject' => :'McpServerToolAuthorizeRequestSubject',
-        :'tool' => :'String'
+        :'tool' => :'String',
+        :'tools' => :'Array<String>',
+        :'approval' => :'String',
+        :'on_behalf_of' => :'String',
+        :'actor' => :'McpServerToolAuthorizeRequestActor',
+        :'amount' => :'String',
+        :'currency' => :'String',
+        :'task_id' => :'String'
       }
     end
 
@@ -75,8 +130,36 @@ module LumoAuthApiClient
 
       if attributes.key?(:'tool')
         self.tool = attributes[:'tool']
-      else
-        self.tool = nil
+      end
+
+      if attributes.key?(:'tools')
+        if (value = attributes[:'tools']).is_a?(Array)
+          self.tools = value
+        end
+      end
+
+      if attributes.key?(:'approval')
+        self.approval = attributes[:'approval']
+      end
+
+      if attributes.key?(:'on_behalf_of')
+        self.on_behalf_of = attributes[:'on_behalf_of']
+      end
+
+      if attributes.key?(:'actor')
+        self.actor = attributes[:'actor']
+      end
+
+      if attributes.key?(:'amount')
+        self.amount = attributes[:'amount']
+      end
+
+      if attributes.key?(:'currency')
+        self.currency = attributes[:'currency']
+      end
+
+      if attributes.key?(:'task_id')
+        self.task_id = attributes[:'task_id']
       end
     end
 
@@ -89,10 +172,6 @@ module LumoAuthApiClient
         invalid_properties.push('invalid value for "subject", subject cannot be nil.')
       end
 
-      if @tool.nil?
-        invalid_properties.push('invalid value for "tool", tool cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -101,7 +180,8 @@ module LumoAuthApiClient
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @subject.nil?
-      return false if @tool.nil?
+      approval_validator = EnumAttributeValidator.new('String', ["verified"])
+      return false unless approval_validator.valid?(@approval)
       true
     end
 
@@ -115,14 +195,11 @@ module LumoAuthApiClient
       @subject = subject
     end
 
-    # Custom attribute writer method with validation
-    # @param [Object] tool Value to be assigned
-    def tool=(tool)
-      if tool.nil?
-        fail ArgumentError, 'tool cannot be nil'
-      end
-
-      @tool = tool
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
+    # @param [Object] approval Object to be assigned
+    def approval=(approval)
+      @approval = approval
     end
 
     # Checks equality by comparing each attribute.
@@ -131,7 +208,14 @@ module LumoAuthApiClient
       return true if self.equal?(o)
       self.class == o.class &&
           subject == o.subject &&
-          tool == o.tool
+          tool == o.tool &&
+          tools == o.tools &&
+          approval == o.approval &&
+          on_behalf_of == o.on_behalf_of &&
+          actor == o.actor &&
+          amount == o.amount &&
+          currency == o.currency &&
+          task_id == o.task_id
     end
 
     # @see the `==` method
@@ -143,7 +227,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [subject, tool].hash
+      [subject, tool, tools, approval, on_behalf_of, actor, amount, currency, task_id].hash
     end
 
     # Builds the object from hash

@@ -22,6 +22,15 @@ pub struct AdminTetherRulesReplaceRequest {
     /// What the coding agent is told when a rule blocks it. Not sent: no change.
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
+    /// monitor: every rule records what it would have done and blocks nothing. enforce: Deny and Ask rules apply, except the rules that are in monitor mode themselves. A new organization starts with monitor. Not sent: no change.
+    #[serde(rename = "mode", skip_serializing_if = "Option::is_none")]
+    pub mode: Option<Mode>,
+    /// With mode monitor: the day (UTC) from which the rules enforce by themselves. null: until mode is set to enforce. Not sent: no change, and null when mode is sent as enforce.
+    #[serde(rename = "monitor_until", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub monitor_until: Option<Option<String>>,
+    /// How long an Ask rule waits for a person before the action is blocked. Not sent: no change.
+    #[serde(rename = "ask_seconds", skip_serializing_if = "Option::is_none")]
+    pub ask_seconds: Option<i32>,
     #[serde(rename = "list")]
     pub list: Vec<models::AdminTetherRulesReplaceRequestListItem>,
 }
@@ -32,6 +41,9 @@ impl AdminTetherRulesReplaceRequest {
             version: None,
             fail: None,
             message: None,
+            mode: None,
+            monitor_until: None,
+            ask_seconds: None,
             list,
         }
     }
@@ -51,6 +63,23 @@ pub enum Fail {
 impl Default for Fail {
     fn default() -> Fail {
         Self::Open
+    }
+}
+/// monitor: every rule records what it would have done and blocks nothing. enforce: Deny and Ask rules apply, except the rules that are in monitor mode themselves. A new organization starts with monitor. Not sent: no change.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Mode {
+    #[serde(rename = "enforce")]
+    Enforce,
+    #[serde(rename = "monitor")]
+    Monitor,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
+}
+
+impl Default for Mode {
+    fn default() -> Mode {
+        Self::Enforce
     }
 }
 

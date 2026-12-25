@@ -128,6 +128,20 @@ Class | Method | HTTP request | Description
 *LumoAuthApiClient::AdminAbacApi* | [**patch_abac_policies_update**](docs/AdminAbacApi.md#patch_abac_policies_update) | **PATCH** /orgs/{orgId}/api/v1/abac/policies/{id} | Partially update an ABAC policy
 *LumoAuthApiClient::AdminAbacApi* | [**put_abac_attributes_update**](docs/AdminAbacApi.md#put_abac_attributes_update) | **PUT** /orgs/{orgId}/api/v1/abac/attributes/{id} | Update an attribute definition
 *LumoAuthApiClient::AdminAbacApi* | [**put_abac_policies_update**](docs/AdminAbacApi.md#put_abac_policies_update) | **PUT** /orgs/{orgId}/api/v1/abac/policies/{id} | Update an ABAC policy
+*LumoAuthApiClient::AdminActionRecordsApi* | [**admin_action_records_export**](docs/AdminActionRecordsApi.md#admin_action_records_export) | **GET** /orgs/{orgId}/api/v1/admin/action-records/export | Export the action records of one task or one trace as a signed file
+*LumoAuthApiClient::AdminActionRecordsApi* | [**admin_action_records_get**](docs/AdminActionRecordsApi.md#admin_action_records_get) | **GET** /orgs/{orgId}/api/v1/admin/action-records/{recordId} | Get one action with the records that continue it
+*LumoAuthApiClient::AdminActionRecordsApi* | [**admin_action_records_list**](docs/AdminActionRecordsApi.md#admin_action_records_list) | **GET** /orgs/{orgId}/api/v1/admin/action-records | List action records
+*LumoAuthApiClient::AdminAgentStopsApi* | [**admin_agent_stops_kill_switch_test_last**](docs/AdminAgentStopsApi.md#admin_agent_stops_kill_switch_test_last) | **GET** /orgs/{orgId}/api/v1/admin/agent-stops/kill-switch-test | Get the result of the last kill switch test
+*LumoAuthApiClient::AdminAgentStopsApi* | [**admin_agent_stops_kill_switch_test_run**](docs/AdminAgentStopsApi.md#admin_agent_stops_kill_switch_test_run) | **POST** /orgs/{orgId}/api/v1/admin/agent-stops/kill-switch-test | Test the kill switch on a disposable agent
+*LumoAuthApiClient::AdminAgentStopsApi* | [**admin_agent_stops_list**](docs/AdminAgentStopsApi.md#admin_agent_stops_list) | **GET** /orgs/{orgId}/api/v1/admin/agent-stops | List the stops of agents
+*LumoAuthApiClient::AdminAgentStopsApi* | [**admin_agent_stops_report**](docs/AdminAgentStopsApi.md#admin_agent_stops_report) | **GET** /orgs/{orgId}/api/v1/admin/agent-stops/{stopId} | Get the containment report of one stop
+*LumoAuthApiClient::AdminAgentStopsApi* | [**admin_agent_stops_rules**](docs/AdminAgentStopsApi.md#admin_agent_stops_rules) | **GET** /orgs/{orgId}/api/v1/admin/agent-stops/rules | List the automatic stop rules
+*LumoAuthApiClient::AdminAgentStopsApi* | [**admin_agent_stops_rules_update**](docs/AdminAgentStopsApi.md#admin_agent_stops_rules_update) | **PUT** /orgs/{orgId}/api/v1/admin/agent-stops/rules | Change automatic stop rules
+*LumoAuthApiClient::AdminAgentsApi* | [**admin_agent_limits_create**](docs/AdminAgentsApi.md#admin_agent_limits_create) | **POST** /orgs/{orgId}/api/v1/admin/agent-limits | Create a limit rule
+*LumoAuthApiClient::AdminAgentsApi* | [**admin_agent_limits_delete**](docs/AdminAgentsApi.md#admin_agent_limits_delete) | **DELETE** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Delete a limit rule
+*LumoAuthApiClient::AdminAgentsApi* | [**admin_agent_limits_get**](docs/AdminAgentsApi.md#admin_agent_limits_get) | **GET** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Get a limit rule
+*LumoAuthApiClient::AdminAgentsApi* | [**admin_agent_limits_list**](docs/AdminAgentsApi.md#admin_agent_limits_list) | **GET** /orgs/{orgId}/api/v1/admin/agent-limits | List limit rules
+*LumoAuthApiClient::AdminAgentsApi* | [**admin_agent_limits_update**](docs/AdminAgentsApi.md#admin_agent_limits_update) | **PATCH** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Change a limit rule
 *LumoAuthApiClient::AdminAgentsApi* | [**admin_agents_activate**](docs/AdminAgentsApi.md#admin_agents_activate) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/activate | Activate an agent
 *LumoAuthApiClient::AdminAgentsApi* | [**admin_agents_agents_disable**](docs/AdminAgentsApi.md#admin_agents_agents_disable) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/disable | Disable agent
 *LumoAuthApiClient::AdminAgentsApi* | [**admin_agents_agents_enable**](docs/AdminAgentsApi.md#admin_agents_agents_enable) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/enable | Enable agent
@@ -197,6 +211,8 @@ Class | Method | HTTP request | Description
 *LumoAuthApiClient::AdminIdentityProvidersApi* | [**put_admin_social_providers_update**](docs/AdminIdentityProvidersApi.md#put_admin_social_providers_update) | **PUT** /orgs/{orgId}/api/v1/admin/social-providers/{providerId} | Create or replace a social login provider
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_devices_approve**](docs/AdminLumoTetherApi.md#admin_tether_devices_approve) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve | Approve a Lumo Tether device
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_devices_get**](docs/AdminLumoTetherApi.md#admin_tether_devices_get) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId} | Get a Lumo Tether device
+*LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_devices_inventory**](docs/AdminLumoTetherApi.md#admin_tether_devices_inventory) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory | List the inventory files of a Lumo Tether device
+*LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_devices_inventory_changes**](docs/AdminLumoTetherApi.md#admin_tether_devices_inventory_changes) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes | List the inventory changes of a Lumo Tether device
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_devices_list**](docs/AdminLumoTetherApi.md#admin_tether_devices_list) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices | List Lumo Tether devices
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_devices_revoke**](docs/AdminLumoTetherApi.md#admin_tether_devices_revoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke | Revoke a Lumo Tether device
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_events_list**](docs/AdminLumoTetherApi.md#admin_tether_events_list) | **GET** /orgs/{orgId}/api/v1/admin/tether/events | List coding agent events
@@ -212,6 +228,7 @@ Class | Method | HTTP request | Description
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_settings_get**](docs/AdminLumoTetherApi.md#admin_tether_settings_get) | **GET** /orgs/{orgId}/api/v1/admin/tether/settings | Get the Lumo Tether settings
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_settings_update**](docs/AdminLumoTetherApi.md#admin_tether_settings_update) | **PATCH** /orgs/{orgId}/api/v1/admin/tether/settings | Update the Lumo Tether settings
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_tokens_create**](docs/AdminLumoTetherApi.md#admin_tether_tokens_create) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | Create a Lumo Tether enrollment token
+*LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_tokens_delete**](docs/AdminLumoTetherApi.md#admin_tether_tokens_delete) | **DELETE** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_tokens_list**](docs/AdminLumoTetherApi.md#admin_tether_tokens_list) | **GET** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_tokens_revoke**](docs/AdminLumoTetherApi.md#admin_tether_tokens_revoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token
 *LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_create**](docs/AdminMcpApi.md#admin_mcp_servers_create) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server
@@ -221,6 +238,11 @@ Class | Method | HTTP request | Description
 *LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_grants_remove**](docs/AdminMcpApi.md#admin_mcp_servers_grants_remove) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Remove every grant of an agent on an MCP server
 *LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_grants_set**](docs/AdminMcpApi.md#admin_mcp_servers_grants_set) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Set the tools of an MCP server that an agent may call
 *LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_list**](docs/AdminMcpApi.md#admin_mcp_servers_list) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers | List MCP servers
+*LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_server_key_create**](docs/AdminMcpApi.md#admin_mcp_servers_server_key_create) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key | Create or replace the server key of an MCP server
+*LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_server_key_revoke**](docs/AdminMcpApi.md#admin_mcp_servers_server_key_revoke) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key | Remove every server key of an MCP server
+*LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_tools_approve**](docs/AdminMcpApi.md#admin_mcp_servers_tools_approve) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve | Approve tool definitions of an MCP server
+*LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_tools_kind**](docs/AdminMcpApi.md#admin_mcp_servers_tools_kind) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind | Set the kind of a tool of an MCP server
+*LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_tools_list**](docs/AdminMcpApi.md#admin_mcp_servers_tools_list) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools | List the tools of an MCP server (tool inventory)
 *LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_user_grants_list**](docs/AdminMcpApi.md#admin_mcp_servers_user_grants_list) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users | List the people allowed to call tools of an MCP server
 *LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_user_grants_remove**](docs/AdminMcpApi.md#admin_mcp_servers_user_grants_remove) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Remove every grant of a user on an MCP server
 *LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_user_grants_set**](docs/AdminMcpApi.md#admin_mcp_servers_user_grants_set) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Set the tools of an MCP server that a user may call
@@ -399,6 +421,8 @@ Class | Method | HTTP request | Description
 *LumoAuthApiClient::AdminWebhooksApi* | [**admin_webhooks_webhooks_enable**](docs/AdminWebhooksApi.md#admin_webhooks_webhooks_enable) | **POST** /orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/enable | Enable a webhook
 *LumoAuthApiClient::AdminWebhooksApi* | [**patch_admin_webhooks_update**](docs/AdminWebhooksApi.md#patch_admin_webhooks_update) | **PATCH** /orgs/{orgId}/api/v1/admin/webhooks/{webhookId} | Partially update a webhook
 *LumoAuthApiClient::AdminWebhooksApi* | [**put_admin_webhooks_update**](docs/AdminWebhooksApi.md#put_admin_webhooks_update) | **PUT** /orgs/{orgId}/api/v1/admin/webhooks/{webhookId} | Update a webhook
+*LumoAuthApiClient::AgentsApi* | [**action_record_keys**](docs/AgentsApi.md#action_record_keys) | **GET** /orgs/{orgId}/api/v1/.well-known/action-record-keys.json | Public keys of the signed action records
+*LumoAuthApiClient::AgentsApi* | [**agent_approval_redeem**](docs/AgentsApi.md#agent_approval_redeem) | **POST** /orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem | Spend one use of an approved action, for one exact call.
 *LumoAuthApiClient::AgentsApi* | [**agents_me_tool_calls**](docs/AgentsApi.md#agents_me_tool_calls) | **POST** /orgs/{orgId}/api/v1/agents/me/tool-calls | Report the tool calls that the agent's host gated
 *LumoAuthApiClient::AgentsApi* | [**ask**](docs/AgentsApi.md#ask) | **POST** /orgs/{orgId}/api/v1/agents/ask | Agent-friendly permission check (Natural Language style)
 *LumoAuthApiClient::AgentsApi* | [**attest**](docs/AgentsApi.md#attest) | **POST** /orgs/{orgId}/api/v1/agents/{agentId}/attest | Workload attestation: exchange a cloud OIDC token for an agent access token
@@ -439,6 +463,8 @@ Class | Method | HTTP request | Description
 *LumoAuthApiClient::JitApi* | [**evaluate_task**](docs/JitApi.md#evaluate_task) | **POST** /orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate | CAEP: Trigger continuous access evaluation for a task.
 *LumoAuthApiClient::JitApi* | [**get_request_status**](docs/JitApi.md#get_request_status) | **GET** /orgs/{orgId}/api/v1/jit/request/{requestId}/status | Get the status of a JIT permission request.
 *LumoAuthApiClient::JitApi* | [**get_request_token**](docs/JitApi.md#get_request_token) | **POST** /orgs/{orgId}/api/v1/jit/request/{requestId}/token | Exchange an approved JIT request for a downscoped token.
+*LumoAuthApiClient::JitApi* | [**jit_pending_request**](docs/JitApi.md#jit_pending_request) | **GET** /orgs/{orgId}/api/v1/jit/pending/{requestId} | One pending request of the review inbox
+*LumoAuthApiClient::JitApi* | [**jit_redeem**](docs/JitApi.md#jit_redeem) | **POST** /orgs/{orgId}/api/v1/jit/redeem | Spend one use of a just-in-time grant, for one exact call.
 *LumoAuthApiClient::JitApi* | [**list_pending_requests**](docs/JitApi.md#list_pending_requests) | **GET** /orgs/{orgId}/api/v1/jit/pending | Get pending HITL requests for the tenant.
 *LumoAuthApiClient::JitApi* | [**request_permission**](docs/JitApi.md#request_permission) | **POST** /orgs/{orgId}/api/v1/jit/request | Request a JIT permission using RFC 9396 authorization_details.
 *LumoAuthApiClient::McpApi* | [**get_protected_resource_metadata**](docs/McpApi.md#get_protected_resource_metadata) | **GET** /orgs/{orgId}/api/v1/.well-known/oauth-protected-resource/mcp/{serverId} | MCP server protected resource metadata (RFC 9728)
@@ -446,6 +472,10 @@ Class | Method | HTTP request | Description
 *LumoAuthApiClient::McpApi* | [**get_server**](docs/McpApi.md#get_server) | **GET** /orgs/{orgId}/api/v1/mcp/servers/{serverId} | REST API: Get a specific MCP server.
 *LumoAuthApiClient::McpApi* | [**get_server_challenge**](docs/McpApi.md#get_server_challenge) | **GET** /orgs/{orgId}/api/v1/mcp/{serverId}/challenge | Simulated MCP server authorization challenge
 *LumoAuthApiClient::McpApi* | [**list_servers**](docs/McpApi.md#list_servers) | **GET** /orgs/{orgId}/api/v1/mcp/servers | REST API: List MCP servers for a tenant.
+*LumoAuthApiClient::McpApi* | [**mcp_server_runtime_config**](docs/McpApi.md#mcp_server_runtime_config) | **GET** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config | Runtime configuration of an MCP server (server key)
+*LumoAuthApiClient::McpApi* | [**mcp_server_runtime_events**](docs/McpApi.md#mcp_server_runtime_events) | **POST** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events | Report refused requests and the outcomes of tool calls (server key)
+*LumoAuthApiClient::McpApi* | [**mcp_server_runtime_token_status**](docs/McpApi.md#mcp_server_runtime_token_status) | **POST** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status | Whether an access token may still be used at an MCP server (server key)
+*LumoAuthApiClient::McpApi* | [**mcp_server_runtime_tools**](docs/McpApi.md#mcp_server_runtime_tools) | **POST** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools | Report the tools that an MCP server serves (server key)
 *LumoAuthApiClient::McpApi* | [**mcp_server_tool_authorize**](docs/McpApi.md#mcp_server_tool_authorize) | **POST** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/tools/authorize | Per-tool authorization for an MCP server (server credential)
 *LumoAuthApiClient::McpApi* | [**post_server_challenge**](docs/McpApi.md#post_server_challenge) | **POST** /orgs/{orgId}/api/v1/mcp/{serverId}/challenge | Simulated MCP server authorization challenge (POST)
 *LumoAuthApiClient::MfaApi* | [**create_mfa_challenge**](docs/MfaApi.md#create_mfa_challenge) | **POST** /orgs/{orgId}/api/v1/mfa/challenges | Start an MFA challenge
@@ -502,6 +532,7 @@ Class | Method | HTTP request | Description
 *LumoAuthApiClient::WellKnownApi* | [**get_jwks**](docs/WellKnownApi.md#get_jwks) | **GET** /orgs/{orgId}/api/v1/.well-known/jwks.json | JSON Web Key Set (RFC 7517)
 *LumoAuthApiClient::WellKnownApi* | [**get_openid_configuration**](docs/WellKnownApi.md#get_openid_configuration) | **GET** /orgs/{orgId}/api/v1/.well-known/openid-configuration | OpenID Provider configuration (OIDC Discovery 1.0)
 *LumoAuthApiClient::WellKnownApi* | [**get_ssf_configuration**](docs/WellKnownApi.md#get_ssf_configuration) | **GET** /orgs/{orgId}/api/v1/.well-known/ssf-configuration | SSF transmitter configuration metadata
+*LumoAuthApiClient::WellKnownApi* | [**oauth_cli_client_metadata**](docs/WellKnownApi.md#oauth_cli_client_metadata) | **GET** /orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json | Client ID Metadata Document of the LumoAuth CLI
 
 
 ## Documentation for Models
@@ -519,12 +550,42 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::AbacPolicy](docs/AbacPolicy.md)
  - [LumoAuthApiClient::AbacResourceAttribute](docs/AbacResourceAttribute.md)
  - [LumoAuthApiClient::AbacUserAttributesResponse](docs/AbacUserAttributesResponse.md)
+ - [LumoAuthApiClient::ActionRecord](docs/ActionRecord.md)
+ - [LumoAuthApiClient::ActionRecordKeysResponse](docs/ActionRecordKeysResponse.md)
+ - [LumoAuthApiClient::ActionRecordKeysResponseKeysItem](docs/ActionRecordKeysResponseKeysItem.md)
+ - [LumoAuthApiClient::ActionRecordOutcome](docs/ActionRecordOutcome.md)
  - [LumoAuthApiClient::AddUserGroupRequest](docs/AddUserGroupRequest.md)
  - [LumoAuthApiClient::AddUserGroupResponse](docs/AddUserGroupResponse.md)
  - [LumoAuthApiClient::AddUserPermissionRequest](docs/AddUserPermissionRequest.md)
  - [LumoAuthApiClient::AddUserPermissionResponse](docs/AddUserPermissionResponse.md)
  - [LumoAuthApiClient::AddUserRoleRequest](docs/AddUserRoleRequest.md)
  - [LumoAuthApiClient::AddUserRoleResponse](docs/AddUserRoleResponse.md)
+ - [LumoAuthApiClient::AdminActionRecordsExportResponse](docs/AdminActionRecordsExportResponse.md)
+ - [LumoAuthApiClient::AdminActionRecordsExportResponseRecordsItem](docs/AdminActionRecordsExportResponseRecordsItem.md)
+ - [LumoAuthApiClient::AdminActionRecordsGetResponse](docs/AdminActionRecordsGetResponse.md)
+ - [LumoAuthApiClient::AdminActionRecordsListResponse](docs/AdminActionRecordsListResponse.md)
+ - [LumoAuthApiClient::AdminAgentLimitsCreateRequest](docs/AdminAgentLimitsCreateRequest.md)
+ - [LumoAuthApiClient::AdminAgentLimitsCreateResponse](docs/AdminAgentLimitsCreateResponse.md)
+ - [LumoAuthApiClient::AdminAgentLimitsListResponse](docs/AdminAgentLimitsListResponse.md)
+ - [LumoAuthApiClient::AdminAgentLimitsUpdateRequest](docs/AdminAgentLimitsUpdateRequest.md)
+ - [LumoAuthApiClient::AdminAgentStopsKillSwitchTestLastResponse](docs/AdminAgentStopsKillSwitchTestLastResponse.md)
+ - [LumoAuthApiClient::AdminAgentStopsKillSwitchTestLastResponseData](docs/AdminAgentStopsKillSwitchTestLastResponseData.md)
+ - [LumoAuthApiClient::AdminAgentStopsKillSwitchTestRunResponse](docs/AdminAgentStopsKillSwitchTestRunResponse.md)
+ - [LumoAuthApiClient::AdminAgentStopsKillSwitchTestRunResponseData](docs/AdminAgentStopsKillSwitchTestRunResponseData.md)
+ - [LumoAuthApiClient::AdminAgentStopsKillSwitchTestRunResponseDataStepsItem](docs/AdminAgentStopsKillSwitchTestRunResponseDataStepsItem.md)
+ - [LumoAuthApiClient::AdminAgentStopsListResponse](docs/AdminAgentStopsListResponse.md)
+ - [LumoAuthApiClient::AdminAgentStopsListResponseDataItem](docs/AdminAgentStopsListResponseDataItem.md)
+ - [LumoAuthApiClient::AdminAgentStopsReportResponse](docs/AdminAgentStopsReportResponse.md)
+ - [LumoAuthApiClient::AdminAgentStopsReportResponseData](docs/AdminAgentStopsReportResponseData.md)
+ - [LumoAuthApiClient::AdminAgentStopsReportResponseDataEnforcementPointsItem](docs/AdminAgentStopsReportResponseDataEnforcementPointsItem.md)
+ - [LumoAuthApiClient::AdminAgentStopsReportResponseDataRefusedAfterStopItem](docs/AdminAgentStopsReportResponseDataRefusedAfterStopItem.md)
+ - [LumoAuthApiClient::AdminAgentStopsReportResponseDataWorstCase](docs/AdminAgentStopsReportResponseDataWorstCase.md)
+ - [LumoAuthApiClient::AdminAgentStopsRulesResponse](docs/AdminAgentStopsRulesResponse.md)
+ - [LumoAuthApiClient::AdminAgentStopsRulesResponseDataItem](docs/AdminAgentStopsRulesResponseDataItem.md)
+ - [LumoAuthApiClient::AdminAgentStopsRulesResponseDataItemBounds](docs/AdminAgentStopsRulesResponseDataItemBounds.md)
+ - [LumoAuthApiClient::AdminAgentStopsRulesResponseDataItemDefault](docs/AdminAgentStopsRulesResponseDataItemDefault.md)
+ - [LumoAuthApiClient::AdminAgentStopsRulesUpdateRequest](docs/AdminAgentStopsRulesUpdateRequest.md)
+ - [LumoAuthApiClient::AdminAgentStopsRulesUpdateRequestRulesValue](docs/AdminAgentStopsRulesUpdateRequestRulesValue.md)
  - [LumoAuthApiClient::AdminAgentsActivateResponse](docs/AdminAgentsActivateResponse.md)
  - [LumoAuthApiClient::AdminAgentsAgentsDisableResponse](docs/AdminAgentsAgentsDisableResponse.md)
  - [LumoAuthApiClient::AdminAgentsAgentsEnableResponse](docs/AdminAgentsAgentsEnableResponse.md)
@@ -625,6 +686,17 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::AdminMcpServersGrantsSetResponse](docs/AdminMcpServersGrantsSetResponse.md)
  - [LumoAuthApiClient::AdminMcpServersGrantsSetResponseData](docs/AdminMcpServersGrantsSetResponseData.md)
  - [LumoAuthApiClient::AdminMcpServersListResponse](docs/AdminMcpServersListResponse.md)
+ - [LumoAuthApiClient::AdminMcpServersServerKeyCreateRequest](docs/AdminMcpServersServerKeyCreateRequest.md)
+ - [LumoAuthApiClient::AdminMcpServersServerKeyCreateResponse](docs/AdminMcpServersServerKeyCreateResponse.md)
+ - [LumoAuthApiClient::AdminMcpServersServerKeyCreateResponseData](docs/AdminMcpServersServerKeyCreateResponseData.md)
+ - [LumoAuthApiClient::AdminMcpServersToolsApproveRequest](docs/AdminMcpServersToolsApproveRequest.md)
+ - [LumoAuthApiClient::AdminMcpServersToolsApproveRequestToolsItem](docs/AdminMcpServersToolsApproveRequestToolsItem.md)
+ - [LumoAuthApiClient::AdminMcpServersToolsApproveResponse](docs/AdminMcpServersToolsApproveResponse.md)
+ - [LumoAuthApiClient::AdminMcpServersToolsApproveResponseData](docs/AdminMcpServersToolsApproveResponseData.md)
+ - [LumoAuthApiClient::AdminMcpServersToolsKindRequest](docs/AdminMcpServersToolsKindRequest.md)
+ - [LumoAuthApiClient::AdminMcpServersToolsListResponse](docs/AdminMcpServersToolsListResponse.md)
+ - [LumoAuthApiClient::AdminMcpServersToolsListResponseDataItem](docs/AdminMcpServersToolsListResponseDataItem.md)
+ - [LumoAuthApiClient::AdminMcpServersToolsListResponseKindsItem](docs/AdminMcpServersToolsListResponseKindsItem.md)
  - [LumoAuthApiClient::AdminMcpServersUserGrantsListResponse](docs/AdminMcpServersUserGrantsListResponse.md)
  - [LumoAuthApiClient::AdminMcpServersUserGrantsListResponseDataItem](docs/AdminMcpServersUserGrantsListResponseDataItem.md)
  - [LumoAuthApiClient::AdminMcpServersUserGrantsRemoveResponse](docs/AdminMcpServersUserGrantsRemoveResponse.md)
@@ -763,6 +835,8 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::AdminWebhooksTunnelStartResponseData](docs/AdminWebhooksTunnelStartResponseData.md)
  - [LumoAuthApiClient::AdminWebhooksWebhooksDisableResponse](docs/AdminWebhooksWebhooksDisableResponse.md)
  - [LumoAuthApiClient::AdminWebhooksWebhooksEnableResponse](docs/AdminWebhooksWebhooksEnableResponse.md)
+ - [LumoAuthApiClient::AgentApprovalRedeemRequest](docs/AgentApprovalRedeemRequest.md)
+ - [LumoAuthApiClient::AgentApprovalRedeemResponse](docs/AgentApprovalRedeemResponse.md)
  - [LumoAuthApiClient::AgentOutboundConnection](docs/AgentOutboundConnection.md)
  - [LumoAuthApiClient::AgentsMeToolCallsRequest](docs/AgentsMeToolCallsRequest.md)
  - [LumoAuthApiClient::AgentsMeToolCallsRequestCallsItem](docs/AgentsMeToolCallsRequestCallsItem.md)
@@ -813,6 +887,7 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::CimdCheckResultShadowClient](docs/CimdCheckResultShadowClient.md)
  - [LumoAuthApiClient::CompleteTaskResponse](docs/CompleteTaskResponse.md)
  - [LumoAuthApiClient::CreateApprovalRequest](docs/CreateApprovalRequest.md)
+ - [LumoAuthApiClient::CreateApprovalRequestAuthorizationDetails](docs/CreateApprovalRequestAuthorizationDetails.md)
  - [LumoAuthApiClient::CreateApprovalRequestMeta](docs/CreateApprovalRequestMeta.md)
  - [LumoAuthApiClient::CreateApprovalResponse](docs/CreateApprovalResponse.md)
  - [LumoAuthApiClient::CreateApprovalResponse202](docs/CreateApprovalResponse202.md)
@@ -865,6 +940,7 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::GetConnectionTokenResponse](docs/GetConnectionTokenResponse.md)
  - [LumoAuthApiClient::GetCurrentAgentResponse](docs/GetCurrentAgentResponse.md)
  - [LumoAuthApiClient::GetCurrentAgentResponseIdentity](docs/GetCurrentAgentResponseIdentity.md)
+ - [LumoAuthApiClient::GetCurrentAgentResponseOwner](docs/GetCurrentAgentResponseOwner.md)
  - [LumoAuthApiClient::GetCurrentAgentResponseWorkspace](docs/GetCurrentAgentResponseWorkspace.md)
  - [LumoAuthApiClient::GetIssuerMetadataResponse](docs/GetIssuerMetadataResponse.md)
  - [LumoAuthApiClient::GetJwksResponseKeysItem](docs/GetJwksResponseKeysItem.md)
@@ -903,6 +979,9 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::IssueTemporaryAccessCodeRequest](docs/IssueTemporaryAccessCodeRequest.md)
  - [LumoAuthApiClient::IssueTemporaryAccessCodeResponse](docs/IssueTemporaryAccessCodeResponse.md)
  - [LumoAuthApiClient::IssueTemporaryAccessCodeResponseData](docs/IssueTemporaryAccessCodeResponseData.md)
+ - [LumoAuthApiClient::JitPendingRequestResponse](docs/JitPendingRequestResponse.md)
+ - [LumoAuthApiClient::JitRedeemRequest](docs/JitRedeemRequest.md)
+ - [LumoAuthApiClient::JitRedeemResponse](docs/JitRedeemResponse.md)
  - [LumoAuthApiClient::JsonWebKeySet](docs/JsonWebKeySet.md)
  - [LumoAuthApiClient::JwksResponse](docs/JwksResponse.md)
  - [LumoAuthApiClient::ListAttributeDefinitionsResponse](docs/ListAttributeDefinitionsResponse.md)
@@ -928,7 +1007,22 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::McpServer](docs/McpServer.md)
  - [LumoAuthApiClient::McpServerPosture](docs/McpServerPosture.md)
  - [LumoAuthApiClient::McpServerPostureChecksInner](docs/McpServerPostureChecksInner.md)
+ - [LumoAuthApiClient::McpServerRuntimeConfigResponse](docs/McpServerRuntimeConfigResponse.md)
+ - [LumoAuthApiClient::McpServerRuntimeConfigResponseChecks](docs/McpServerRuntimeConfigResponseChecks.md)
+ - [LumoAuthApiClient::McpServerRuntimeConfigResponseToolPinning](docs/McpServerRuntimeConfigResponseToolPinning.md)
+ - [LumoAuthApiClient::McpServerRuntimeConfigResponseToolPolicy](docs/McpServerRuntimeConfigResponseToolPolicy.md)
+ - [LumoAuthApiClient::McpServerRuntimeEventsRequest](docs/McpServerRuntimeEventsRequest.md)
+ - [LumoAuthApiClient::McpServerRuntimeEventsRequestEventsItem](docs/McpServerRuntimeEventsRequestEventsItem.md)
+ - [LumoAuthApiClient::McpServerRuntimeEventsResponse](docs/McpServerRuntimeEventsResponse.md)
+ - [LumoAuthApiClient::McpServerRuntimeTokenStatusRequest](docs/McpServerRuntimeTokenStatusRequest.md)
+ - [LumoAuthApiClient::McpServerRuntimeTokenStatusResponse](docs/McpServerRuntimeTokenStatusResponse.md)
+ - [LumoAuthApiClient::McpServerRuntimeToolsRequest](docs/McpServerRuntimeToolsRequest.md)
+ - [LumoAuthApiClient::McpServerRuntimeToolsRequestClient](docs/McpServerRuntimeToolsRequestClient.md)
+ - [LumoAuthApiClient::McpServerRuntimeToolsRequestToolsItem](docs/McpServerRuntimeToolsRequestToolsItem.md)
+ - [LumoAuthApiClient::McpServerRuntimeToolsResponse](docs/McpServerRuntimeToolsResponse.md)
+ - [LumoAuthApiClient::McpServerRuntimeToolsResponseToolsItem](docs/McpServerRuntimeToolsResponseToolsItem.md)
  - [LumoAuthApiClient::McpServerToolAuthorizeRequest](docs/McpServerToolAuthorizeRequest.md)
+ - [LumoAuthApiClient::McpServerToolAuthorizeRequestActor](docs/McpServerToolAuthorizeRequestActor.md)
  - [LumoAuthApiClient::McpServerToolAuthorizeRequestSubject](docs/McpServerToolAuthorizeRequestSubject.md)
  - [LumoAuthApiClient::McpServerToolAuthorizeResponse](docs/McpServerToolAuthorizeResponse.md)
  - [LumoAuthApiClient::McpServerWrite](docs/McpServerWrite.md)
@@ -947,6 +1041,7 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::OAuthClientSecretIssued](docs/OAuthClientSecretIssued.md)
  - [LumoAuthApiClient::OAuthClientWrite](docs/OAuthClientWrite.md)
  - [LumoAuthApiClient::OAuthScope](docs/OAuthScope.md)
+ - [LumoAuthApiClient::OauthCliClientMetadataResponse](docs/OauthCliClientMetadataResponse.md)
  - [LumoAuthApiClient::OpenIdConfiguration](docs/OpenIdConfiguration.md)
  - [LumoAuthApiClient::Organization](docs/Organization.md)
  - [LumoAuthApiClient::OrganizationInvitation](docs/OrganizationInvitation.md)

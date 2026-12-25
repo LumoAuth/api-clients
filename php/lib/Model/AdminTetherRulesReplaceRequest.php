@@ -61,6 +61,9 @@ class AdminTetherRulesReplaceRequest implements ModelInterface, ArrayAccess, \Js
         'version' => 'int',
         'fail' => 'string',
         'message' => 'string',
+        'mode' => 'string',
+        'monitorUntil' => '\DateTime',
+        'askSeconds' => 'int',
         'list' => '\LumoAuth\ApiClient\Model\AdminTetherRulesReplaceRequestListItem[]'
     ];
 
@@ -75,6 +78,9 @@ class AdminTetherRulesReplaceRequest implements ModelInterface, ArrayAccess, \Js
         'version' => null,
         'fail' => null,
         'message' => null,
+        'mode' => null,
+        'monitorUntil' => 'date',
+        'askSeconds' => null,
         'list' => null
     ];
 
@@ -87,6 +93,9 @@ class AdminTetherRulesReplaceRequest implements ModelInterface, ArrayAccess, \Js
         'version' => false,
         'fail' => false,
         'message' => false,
+        'mode' => false,
+        'monitorUntil' => true,
+        'askSeconds' => false,
         'list' => false
     ];
 
@@ -179,6 +188,9 @@ class AdminTetherRulesReplaceRequest implements ModelInterface, ArrayAccess, \Js
         'version' => 'version',
         'fail' => 'fail',
         'message' => 'message',
+        'mode' => 'mode',
+        'monitorUntil' => 'monitor_until',
+        'askSeconds' => 'ask_seconds',
         'list' => 'list'
     ];
 
@@ -191,6 +203,9 @@ class AdminTetherRulesReplaceRequest implements ModelInterface, ArrayAccess, \Js
         'version' => 'setVersion',
         'fail' => 'setFail',
         'message' => 'setMessage',
+        'mode' => 'setMode',
+        'monitorUntil' => 'setMonitorUntil',
+        'askSeconds' => 'setAskSeconds',
         'list' => 'setList'
     ];
 
@@ -203,6 +218,9 @@ class AdminTetherRulesReplaceRequest implements ModelInterface, ArrayAccess, \Js
         'version' => 'getVersion',
         'fail' => 'getFail',
         'message' => 'getMessage',
+        'mode' => 'getMode',
+        'monitorUntil' => 'getMonitorUntil',
+        'askSeconds' => 'getAskSeconds',
         'list' => 'getList'
     ];
 
@@ -249,6 +267,8 @@ class AdminTetherRulesReplaceRequest implements ModelInterface, ArrayAccess, \Js
 
     public const FAIL_OPEN = 'open';
     public const FAIL_CLOSED = 'closed';
+    public const MODE_ENFORCE = 'enforce';
+    public const MODE_MONITOR = 'monitor';
 
     /**
      * Gets allowable values of the enum
@@ -260,6 +280,19 @@ class AdminTetherRulesReplaceRequest implements ModelInterface, ArrayAccess, \Js
         return [
             self::FAIL_OPEN,
             self::FAIL_CLOSED,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getModeAllowableValues()
+    {
+        return [
+            self::MODE_ENFORCE,
+            self::MODE_MONITOR,
         ];
     }
 
@@ -281,6 +314,9 @@ class AdminTetherRulesReplaceRequest implements ModelInterface, ArrayAccess, \Js
         $this->setIfExists('version', $data ?? [], null);
         $this->setIfExists('fail', $data ?? [], null);
         $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('mode', $data ?? [], null);
+        $this->setIfExists('monitorUntil', $data ?? [], null);
+        $this->setIfExists('askSeconds', $data ?? [], null);
         $this->setIfExists('list', $data ?? [], null);
     }
 
@@ -322,6 +358,23 @@ class AdminTetherRulesReplaceRequest implements ModelInterface, ArrayAccess, \Js
 
         if (!is_null($this->container['message']) && (mb_strlen($this->container['message']) > 300)) {
             $invalidProperties[] = "invalid value for 'message', the character length must be smaller than or equal to 300.";
+        }
+
+        $allowedValues = $this->getModeAllowableValues();
+        if (!is_null($this->container['mode']) && !in_array($this->container['mode'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'mode', must be one of '%s'",
+                $this->container['mode'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['askSeconds']) && ($this->container['askSeconds'] > 300)) {
+            $invalidProperties[] = "invalid value for 'askSeconds', must be smaller than or equal to 300.";
+        }
+
+        if (!is_null($this->container['askSeconds']) && ($this->container['askSeconds'] < 30)) {
+            $invalidProperties[] = "invalid value for 'askSeconds', must be bigger than or equal to 30.";
         }
 
         if ($this->container['list'] === null) {
@@ -428,6 +481,103 @@ class AdminTetherRulesReplaceRequest implements ModelInterface, ArrayAccess, \Js
         }
 
         $this->container['message'] = $message;
+
+        return $this;
+    }
+
+    /**
+     * Gets mode
+     *
+     * @return string|null
+     */
+    public function getMode()
+    {
+        return $this->container['mode'];
+    }
+
+    /**
+     * Sets mode
+     *
+     * @param string|null $mode monitor: every rule records what it would have done and blocks nothing. enforce: Deny and Ask rules apply, except the rules that are in monitor mode themselves. A new organization starts with monitor. Not sent: no change.
+     *
+     * @return self
+     */
+    public function setMode($mode)
+    {
+        if (is_null($mode)) {
+            throw new \InvalidArgumentException('non-nullable mode cannot be null');
+        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
+        $this->container['mode'] = $mode;
+
+        return $this;
+    }
+
+    /**
+     * Gets monitorUntil
+     *
+     * @return \DateTime|null
+     */
+    public function getMonitorUntil()
+    {
+        return $this->container['monitorUntil'];
+    }
+
+    /**
+     * Sets monitorUntil
+     *
+     * @param \DateTime|null $monitorUntil With mode monitor: the day (UTC) from which the rules enforce by themselves. null: until mode is set to enforce. Not sent: no change, and null when mode is sent as enforce.
+     *
+     * @return self
+     */
+    public function setMonitorUntil($monitorUntil)
+    {
+        if (is_null($monitorUntil)) {
+            array_push($this->openAPINullablesSetToNull, 'monitorUntil');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('monitorUntil', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['monitorUntil'] = $monitorUntil;
+
+        return $this;
+    }
+
+    /**
+     * Gets askSeconds
+     *
+     * @return int|null
+     */
+    public function getAskSeconds()
+    {
+        return $this->container['askSeconds'];
+    }
+
+    /**
+     * Sets askSeconds
+     *
+     * @param int|null $askSeconds How long an Ask rule waits for a person before the action is blocked. Not sent: no change.
+     *
+     * @return self
+     */
+    public function setAskSeconds($askSeconds)
+    {
+        if (is_null($askSeconds)) {
+            throw new \InvalidArgumentException('non-nullable askSeconds cannot be null');
+        }
+
+        if (($askSeconds > 300)) {
+            throw new \InvalidArgumentException('invalid value for $askSeconds when calling AdminTetherRulesReplaceRequest., must be smaller than or equal to 300.');
+        }
+        if (($askSeconds < 30)) {
+            throw new \InvalidArgumentException('invalid value for $askSeconds when calling AdminTetherRulesReplaceRequest., must be bigger than or equal to 30.');
+        }
+
+        $this->container['askSeconds'] = $askSeconds;
 
         return $this;
     }

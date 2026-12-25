@@ -30,6 +30,20 @@ import type { GetServerResponse } from '../models';
 // @ts-ignore
 import type { ListServersResponse } from '../models';
 // @ts-ignore
+import type { McpServerRuntimeConfigResponse } from '../models';
+// @ts-ignore
+import type { McpServerRuntimeEventsRequest } from '../models';
+// @ts-ignore
+import type { McpServerRuntimeEventsResponse } from '../models';
+// @ts-ignore
+import type { McpServerRuntimeTokenStatusRequest } from '../models';
+// @ts-ignore
+import type { McpServerRuntimeTokenStatusResponse } from '../models';
+// @ts-ignore
+import type { McpServerRuntimeToolsRequest } from '../models';
+// @ts-ignore
+import type { McpServerRuntimeToolsResponse } from '../models';
+// @ts-ignore
 import type { McpServerToolAuthorizeRequest } from '../models';
 // @ts-ignore
 import type { McpServerToolAuthorizeResponse } from '../models';
@@ -42,7 +56,7 @@ import type { ProtectedResourceMetadata } from '../models';
 export const McpApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age=3600).
+         * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age=60).
          * @summary MCP server protected resource metadata (RFC 9728)
          * @param {string} orgId 
          * @param {string} serverId 
@@ -80,7 +94,7 @@ export const McpApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age=3600).
+         * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age=60; a list: max-age=3600).
          * @summary Organization-level protected resource metadata (RFC 9728)
          * @param {string} orgId 
          * @param {*} [options] Override http request option.
@@ -242,7 +256,205 @@ export const McpApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server\'s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller\'s token.
+         * Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+         * @summary Runtime configuration of an MCP server (server key)
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        mcpServerRuntimeConfig: async (orgId: string, serverId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('mcpServerRuntimeConfig', 'orgId', orgId)
+            // verify required parameter 'serverId' is not null or undefined
+            assertParamExists('mcpServerRuntimeConfig', 'serverId', serverId)
+            const localVarPath = `/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. `request_refused` is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. `tool_outcome` says what happened to a tool call that LumoAuth allowed: it names the `action_id` from the response header `Lumo-Action-Id` of the decision and is stored as an action record with `reported.by = mcp_server`. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 `request_refused`.
+         * @summary Report refused requests and the outcomes of tool calls (server key)
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {McpServerRuntimeEventsRequest} mcpServerRuntimeEventsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        mcpServerRuntimeEvents: async (orgId: string, serverId: string, mcpServerRuntimeEventsRequest: McpServerRuntimeEventsRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('mcpServerRuntimeEvents', 'orgId', orgId)
+            // verify required parameter 'serverId' is not null or undefined
+            assertParamExists('mcpServerRuntimeEvents', 'serverId', serverId)
+            // verify required parameter 'mcpServerRuntimeEventsRequest' is not null or undefined
+            assertParamExists('mcpServerRuntimeEvents', 'mcpServerRuntimeEventsRequest', mcpServerRuntimeEventsRequest)
+            const localVarPath = `/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(mcpServerRuntimeEventsRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+         * @summary Whether an access token may still be used at an MCP server (server key)
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {McpServerRuntimeTokenStatusRequest} mcpServerRuntimeTokenStatusRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        mcpServerRuntimeTokenStatus: async (orgId: string, serverId: string, mcpServerRuntimeTokenStatusRequest: McpServerRuntimeTokenStatusRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('mcpServerRuntimeTokenStatus', 'orgId', orgId)
+            // verify required parameter 'serverId' is not null or undefined
+            assertParamExists('mcpServerRuntimeTokenStatus', 'serverId', serverId)
+            // verify required parameter 'mcpServerRuntimeTokenStatusRequest' is not null or undefined
+            assertParamExists('mcpServerRuntimeTokenStatus', 'mcpServerRuntimeTokenStatusRequest', mcpServerRuntimeTokenStatusRequest)
+            const localVarPath = `/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(mcpServerRuntimeTokenStatusRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+         * @summary Report the tools that an MCP server serves (server key)
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {McpServerRuntimeToolsRequest} mcpServerRuntimeToolsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        mcpServerRuntimeTools: async (orgId: string, serverId: string, mcpServerRuntimeToolsRequest: McpServerRuntimeToolsRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('mcpServerRuntimeTools', 'orgId', orgId)
+            // verify required parameter 'serverId' is not null or undefined
+            assertParamExists('mcpServerRuntimeTools', 'serverId', serverId)
+            // verify required parameter 'mcpServerRuntimeToolsRequest' is not null or undefined
+            assertParamExists('mcpServerRuntimeTools', 'mcpServerRuntimeToolsRequest', mcpServerRuntimeToolsRequest)
+            const localVarPath = `/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(mcpServerRuntimeToolsRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server\'s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller\'s token. With `tool` the call decides one tool, writes an audit entry and counts the call against the limit rules for the action `mcp:<server id>:<tool>` when an agent makes it; the response header `Lumo-Action-Id` names the decision. An assertion of the server key is accepted once on this form. With `tools` (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
          * @summary Per-tool authorization for an MCP server (server credential)
          * @param {string} orgId 
          * @param {string} serverId 
@@ -345,7 +557,7 @@ export const McpApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = McpApiAxiosParamCreator(configuration)
     return {
         /**
-         * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age=3600).
+         * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age=60).
          * @summary MCP server protected resource metadata (RFC 9728)
          * @param {string} orgId 
          * @param {string} serverId 
@@ -359,7 +571,7 @@ export const McpApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age=3600).
+         * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age=60; a list: max-age=3600).
          * @summary Organization-level protected resource metadata (RFC 9728)
          * @param {string} orgId 
          * @param {*} [options] Override http request option.
@@ -413,7 +625,66 @@ export const McpApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server\'s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller\'s token.
+         * Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+         * @summary Runtime configuration of an MCP server (server key)
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async mcpServerRuntimeConfig(orgId: string, serverId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<McpServerRuntimeConfigResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.mcpServerRuntimeConfig(orgId, serverId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['McpApi.mcpServerRuntimeConfig']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. `request_refused` is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. `tool_outcome` says what happened to a tool call that LumoAuth allowed: it names the `action_id` from the response header `Lumo-Action-Id` of the decision and is stored as an action record with `reported.by = mcp_server`. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 `request_refused`.
+         * @summary Report refused requests and the outcomes of tool calls (server key)
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {McpServerRuntimeEventsRequest} mcpServerRuntimeEventsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async mcpServerRuntimeEvents(orgId: string, serverId: string, mcpServerRuntimeEventsRequest: McpServerRuntimeEventsRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<McpServerRuntimeEventsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.mcpServerRuntimeEvents(orgId, serverId, mcpServerRuntimeEventsRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['McpApi.mcpServerRuntimeEvents']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+         * @summary Whether an access token may still be used at an MCP server (server key)
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {McpServerRuntimeTokenStatusRequest} mcpServerRuntimeTokenStatusRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async mcpServerRuntimeTokenStatus(orgId: string, serverId: string, mcpServerRuntimeTokenStatusRequest: McpServerRuntimeTokenStatusRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<McpServerRuntimeTokenStatusResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.mcpServerRuntimeTokenStatus(orgId, serverId, mcpServerRuntimeTokenStatusRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['McpApi.mcpServerRuntimeTokenStatus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+         * @summary Report the tools that an MCP server serves (server key)
+         * @param {string} orgId 
+         * @param {string} serverId 
+         * @param {McpServerRuntimeToolsRequest} mcpServerRuntimeToolsRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async mcpServerRuntimeTools(orgId: string, serverId: string, mcpServerRuntimeToolsRequest: McpServerRuntimeToolsRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<McpServerRuntimeToolsResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.mcpServerRuntimeTools(orgId, serverId, mcpServerRuntimeToolsRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['McpApi.mcpServerRuntimeTools']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server\'s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller\'s token. With `tool` the call decides one tool, writes an audit entry and counts the call against the limit rules for the action `mcp:<server id>:<tool>` when an agent makes it; the response header `Lumo-Action-Id` names the decision. An assertion of the server key is accepted once on this form. With `tools` (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
          * @summary Per-tool authorization for an MCP server (server credential)
          * @param {string} orgId 
          * @param {string} serverId 
@@ -452,7 +723,7 @@ export const McpApiFactory = function (configuration?: Configuration, basePath?:
     const localVarFp = McpApiFp(configuration)
     return {
         /**
-         * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age=3600).
+         * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age=60).
          * @summary MCP server protected resource metadata (RFC 9728)
          * @param {McpApiGetProtectedResourceMetadataRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -462,7 +733,7 @@ export const McpApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.getProtectedResourceMetadata(requestParameters.orgId, requestParameters.serverId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age=3600).
+         * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age=60; a list: max-age=3600).
          * @summary Organization-level protected resource metadata (RFC 9728)
          * @param {McpApiGetProtectedResourceMetadataRootRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -502,7 +773,47 @@ export const McpApiFactory = function (configuration?: Configuration, basePath?:
             return localVarFp.listServers(requestParameters.orgId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server\'s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller\'s token.
+         * Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+         * @summary Runtime configuration of an MCP server (server key)
+         * @param {McpApiMcpServerRuntimeConfigRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        mcpServerRuntimeConfig(requestParameters: McpApiMcpServerRuntimeConfigRequest, options?: RawAxiosRequestConfig): AxiosPromise<McpServerRuntimeConfigResponse> {
+            return localVarFp.mcpServerRuntimeConfig(requestParameters.orgId, requestParameters.serverId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. `request_refused` is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. `tool_outcome` says what happened to a tool call that LumoAuth allowed: it names the `action_id` from the response header `Lumo-Action-Id` of the decision and is stored as an action record with `reported.by = mcp_server`. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 `request_refused`.
+         * @summary Report refused requests and the outcomes of tool calls (server key)
+         * @param {McpApiMcpServerRuntimeEventsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        mcpServerRuntimeEvents(requestParameters: McpApiMcpServerRuntimeEventsRequest, options?: RawAxiosRequestConfig): AxiosPromise<McpServerRuntimeEventsResponse> {
+            return localVarFp.mcpServerRuntimeEvents(requestParameters.orgId, requestParameters.serverId, requestParameters.mcpServerRuntimeEventsRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+         * @summary Whether an access token may still be used at an MCP server (server key)
+         * @param {McpApiMcpServerRuntimeTokenStatusRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        mcpServerRuntimeTokenStatus(requestParameters: McpApiMcpServerRuntimeTokenStatusRequest, options?: RawAxiosRequestConfig): AxiosPromise<McpServerRuntimeTokenStatusResponse> {
+            return localVarFp.mcpServerRuntimeTokenStatus(requestParameters.orgId, requestParameters.serverId, requestParameters.mcpServerRuntimeTokenStatusRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+         * @summary Report the tools that an MCP server serves (server key)
+         * @param {McpApiMcpServerRuntimeToolsRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        mcpServerRuntimeTools(requestParameters: McpApiMcpServerRuntimeToolsRequest, options?: RawAxiosRequestConfig): AxiosPromise<McpServerRuntimeToolsResponse> {
+            return localVarFp.mcpServerRuntimeTools(requestParameters.orgId, requestParameters.serverId, requestParameters.mcpServerRuntimeToolsRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server\'s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller\'s token. With `tool` the call decides one tool, writes an audit entry and counts the call against the limit rules for the action `mcp:<server id>:<tool>` when an agent makes it; the response header `Lumo-Action-Id` names the decision. An assertion of the server key is accepted once on this form. With `tools` (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
          * @summary Per-tool authorization for an MCP server (server credential)
          * @param {McpApiMcpServerToolAuthorizeRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -531,7 +842,7 @@ export const McpApiFactory = function (configuration?: Configuration, basePath?:
  */
 export interface McpApiInterface {
     /**
-     * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age=3600).
+     * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age=60).
      * @summary MCP server protected resource metadata (RFC 9728)
      * @param {McpApiGetProtectedResourceMetadataRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -541,7 +852,7 @@ export interface McpApiInterface {
     getProtectedResourceMetadata(requestParameters: McpApiGetProtectedResourceMetadataRequest, options?: RawAxiosRequestConfig): AxiosPromise<ProtectedResourceMetadata>;
 
     /**
-     * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age=3600).
+     * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age=60; a list: max-age=3600).
      * @summary Organization-level protected resource metadata (RFC 9728)
      * @param {McpApiGetProtectedResourceMetadataRootRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -581,7 +892,47 @@ export interface McpApiInterface {
     listServers(requestParameters: McpApiListServersRequest, options?: RawAxiosRequestConfig): AxiosPromise<ListServersResponse>;
 
     /**
-     * Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server\'s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller\'s token.
+     * Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+     * @summary Runtime configuration of an MCP server (server key)
+     * @param {McpApiMcpServerRuntimeConfigRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof McpApiInterface
+     */
+    mcpServerRuntimeConfig(requestParameters: McpApiMcpServerRuntimeConfigRequest, options?: RawAxiosRequestConfig): AxiosPromise<McpServerRuntimeConfigResponse>;
+
+    /**
+     * Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. `request_refused` is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. `tool_outcome` says what happened to a tool call that LumoAuth allowed: it names the `action_id` from the response header `Lumo-Action-Id` of the decision and is stored as an action record with `reported.by = mcp_server`. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 `request_refused`.
+     * @summary Report refused requests and the outcomes of tool calls (server key)
+     * @param {McpApiMcpServerRuntimeEventsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof McpApiInterface
+     */
+    mcpServerRuntimeEvents(requestParameters: McpApiMcpServerRuntimeEventsRequest, options?: RawAxiosRequestConfig): AxiosPromise<McpServerRuntimeEventsResponse>;
+
+    /**
+     * The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+     * @summary Whether an access token may still be used at an MCP server (server key)
+     * @param {McpApiMcpServerRuntimeTokenStatusRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof McpApiInterface
+     */
+    mcpServerRuntimeTokenStatus(requestParameters: McpApiMcpServerRuntimeTokenStatusRequest, options?: RawAxiosRequestConfig): AxiosPromise<McpServerRuntimeTokenStatusResponse>;
+
+    /**
+     * Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+     * @summary Report the tools that an MCP server serves (server key)
+     * @param {McpApiMcpServerRuntimeToolsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof McpApiInterface
+     */
+    mcpServerRuntimeTools(requestParameters: McpApiMcpServerRuntimeToolsRequest, options?: RawAxiosRequestConfig): AxiosPromise<McpServerRuntimeToolsResponse>;
+
+    /**
+     * Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server\'s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller\'s token. With `tool` the call decides one tool, writes an audit entry and counts the call against the limit rules for the action `mcp:<server id>:<tool>` when an agent makes it; the response header `Lumo-Action-Id` names the decision. An assertion of the server key is accepted once on this form. With `tools` (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
      * @summary Per-tool authorization for an MCP server (server credential)
      * @param {McpApiMcpServerToolAuthorizeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -694,6 +1045,111 @@ export interface McpApiListServersRequest {
 }
 
 /**
+ * Request parameters for mcpServerRuntimeConfig operation in McpApi.
+ * @export
+ * @interface McpApiMcpServerRuntimeConfigRequest
+ */
+export interface McpApiMcpServerRuntimeConfigRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof McpApiMcpServerRuntimeConfig
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof McpApiMcpServerRuntimeConfig
+     */
+    readonly serverId: string
+}
+
+/**
+ * Request parameters for mcpServerRuntimeEvents operation in McpApi.
+ * @export
+ * @interface McpApiMcpServerRuntimeEventsRequest
+ */
+export interface McpApiMcpServerRuntimeEventsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof McpApiMcpServerRuntimeEvents
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof McpApiMcpServerRuntimeEvents
+     */
+    readonly serverId: string
+
+    /**
+     * 
+     * @type {McpServerRuntimeEventsRequest}
+     * @memberof McpApiMcpServerRuntimeEvents
+     */
+    readonly mcpServerRuntimeEventsRequest: McpServerRuntimeEventsRequest
+}
+
+/**
+ * Request parameters for mcpServerRuntimeTokenStatus operation in McpApi.
+ * @export
+ * @interface McpApiMcpServerRuntimeTokenStatusRequest
+ */
+export interface McpApiMcpServerRuntimeTokenStatusRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof McpApiMcpServerRuntimeTokenStatus
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof McpApiMcpServerRuntimeTokenStatus
+     */
+    readonly serverId: string
+
+    /**
+     * 
+     * @type {McpServerRuntimeTokenStatusRequest}
+     * @memberof McpApiMcpServerRuntimeTokenStatus
+     */
+    readonly mcpServerRuntimeTokenStatusRequest: McpServerRuntimeTokenStatusRequest
+}
+
+/**
+ * Request parameters for mcpServerRuntimeTools operation in McpApi.
+ * @export
+ * @interface McpApiMcpServerRuntimeToolsRequest
+ */
+export interface McpApiMcpServerRuntimeToolsRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof McpApiMcpServerRuntimeTools
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof McpApiMcpServerRuntimeTools
+     */
+    readonly serverId: string
+
+    /**
+     * 
+     * @type {McpServerRuntimeToolsRequest}
+     * @memberof McpApiMcpServerRuntimeTools
+     */
+    readonly mcpServerRuntimeToolsRequest: McpServerRuntimeToolsRequest
+}
+
+/**
  * Request parameters for mcpServerToolAuthorize operation in McpApi.
  * @export
  * @interface McpApiMcpServerToolAuthorizeRequest
@@ -750,7 +1206,7 @@ export interface McpApiPostServerChallengeRequest {
  */
 export class McpApi extends BaseAPI implements McpApiInterface {
     /**
-     * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age=3600).
+     * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age=60).
      * @summary MCP server protected resource metadata (RFC 9728)
      * @param {McpApiGetProtectedResourceMetadataRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -762,7 +1218,7 @@ export class McpApi extends BaseAPI implements McpApiInterface {
     }
 
     /**
-     * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age=3600).
+     * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age=60; a list: max-age=3600).
      * @summary Organization-level protected resource metadata (RFC 9728)
      * @param {McpApiGetProtectedResourceMetadataRootRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -810,7 +1266,55 @@ export class McpApi extends BaseAPI implements McpApiInterface {
     }
 
     /**
-     * Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server\'s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller\'s token.
+     * Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+     * @summary Runtime configuration of an MCP server (server key)
+     * @param {McpApiMcpServerRuntimeConfigRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof McpApi
+     */
+    public mcpServerRuntimeConfig(requestParameters: McpApiMcpServerRuntimeConfigRequest, options?: RawAxiosRequestConfig) {
+        return McpApiFp(this.configuration).mcpServerRuntimeConfig(requestParameters.orgId, requestParameters.serverId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. `request_refused` is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. `tool_outcome` says what happened to a tool call that LumoAuth allowed: it names the `action_id` from the response header `Lumo-Action-Id` of the decision and is stored as an action record with `reported.by = mcp_server`. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 `request_refused`.
+     * @summary Report refused requests and the outcomes of tool calls (server key)
+     * @param {McpApiMcpServerRuntimeEventsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof McpApi
+     */
+    public mcpServerRuntimeEvents(requestParameters: McpApiMcpServerRuntimeEventsRequest, options?: RawAxiosRequestConfig) {
+        return McpApiFp(this.configuration).mcpServerRuntimeEvents(requestParameters.orgId, requestParameters.serverId, requestParameters.mcpServerRuntimeEventsRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+     * @summary Whether an access token may still be used at an MCP server (server key)
+     * @param {McpApiMcpServerRuntimeTokenStatusRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof McpApi
+     */
+    public mcpServerRuntimeTokenStatus(requestParameters: McpApiMcpServerRuntimeTokenStatusRequest, options?: RawAxiosRequestConfig) {
+        return McpApiFp(this.configuration).mcpServerRuntimeTokenStatus(requestParameters.orgId, requestParameters.serverId, requestParameters.mcpServerRuntimeTokenStatusRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+     * @summary Report the tools that an MCP server serves (server key)
+     * @param {McpApiMcpServerRuntimeToolsRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof McpApi
+     */
+    public mcpServerRuntimeTools(requestParameters: McpApiMcpServerRuntimeToolsRequest, options?: RawAxiosRequestConfig) {
+        return McpApiFp(this.configuration).mcpServerRuntimeTools(requestParameters.orgId, requestParameters.serverId, requestParameters.mcpServerRuntimeToolsRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server\'s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller\'s token. With `tool` the call decides one tool, writes an audit entry and counts the call against the limit rules for the action `mcp:<server id>:<tool>` when an agent makes it; the response header `Lumo-Action-Id` names the decision. An assertion of the server key is accepted once on this form. With `tools` (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
      * @summary Per-tool authorization for an MCP server (server credential)
      * @param {McpApiMcpServerToolAuthorizeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

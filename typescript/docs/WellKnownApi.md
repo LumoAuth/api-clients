@@ -8,6 +8,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 |[**getJwks**](#getjwks) | **GET** /orgs/{orgId}/api/v1/.well-known/jwks.json | JSON Web Key Set (RFC 7517)|
 |[**getOpenidConfiguration**](#getopenidconfiguration) | **GET** /orgs/{orgId}/api/v1/.well-known/openid-configuration | OpenID Provider configuration (OIDC Discovery 1.0)|
 |[**getSsfConfiguration**](#getssfconfiguration) | **GET** /orgs/{orgId}/api/v1/.well-known/ssf-configuration | SSF transmitter configuration metadata|
+|[**oauthCliClientMetadata**](#oauthcliclientmetadata) | **GET** /orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json | Client ID Metadata Document of the LumoAuth CLI|
 
 # **getAuthorizationServerMetadata**
 > AuthorizationServerMetadata getAuthorizationServerMetadata()
@@ -213,6 +214,58 @@ No authorization required
 |-------------|-------------|------------------|
 |**200** | Transmitter configuration |  -  |
 |**404** | Organization not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **oauthCliClientMetadata**
+> OauthCliClientMetadataResponse oauthCliClientMetadata()
+
+Public and cacheable. The document that the LumoAuth command line tool names as its `client_id` when it signs a developer in with the authorization code flow on a loopback address (`lumo mcp doctor --interactive`). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as `lumoauth_cli_client_id`.
+
+### Example
+
+```typescript
+import {
+    WellKnownApi,
+    Configuration
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new WellKnownApi(configuration);
+
+let orgId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.oauthCliClientMetadata(
+    orgId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**OauthCliClientMetadataResponse**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | The metadata document. |  -  |
+|**404** | Organization not found, or the address is not one that this organization goes by. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

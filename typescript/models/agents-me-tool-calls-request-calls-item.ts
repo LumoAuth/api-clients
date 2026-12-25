@@ -74,6 +74,24 @@ export interface AgentsMeToolCallsRequestCallsItem {
      * @memberof AgentsMeToolCallsRequestCallsItem
      */
     'error_code'?: string;
+    /**
+     * The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent.
+     * @type {string}
+     * @memberof AgentsMeToolCallsRequestCallsItem
+     */
+    'action_id'?: string;
+    /**
+     * The task that the call belongs to.
+     * @type {string}
+     * @memberof AgentsMeToolCallsRequestCallsItem
+     */
+    'task_id'?: string;
+    /**
+     * W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used.
+     * @type {string}
+     * @memberof AgentsMeToolCallsRequestCallsItem
+     */
+    'traceparent'?: string;
 }
 
 /**

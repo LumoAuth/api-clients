@@ -11,6 +11,9 @@
 | **reason** | **String** |  | [optional] |
 | **responded_at** | **Time** |  | [optional] |
 | **approved_by** | [**GetApprovalStatusResponseApprovedBy**](GetApprovalStatusResponseApprovedBy.md) |  | [optional] |
+| **max_uses** | **Integer** | How often the approval may be redeemed. | [optional] |
+| **uses_remaining** | **Integer** |  | [optional] |
+| **redeemable_until** | **Time** | Set once approved: until when the approval can be redeemed. | [optional] |
 
 ## Example
 
@@ -24,7 +27,10 @@ instance = LumoAuthApiClient::GetApprovalStatusResponse.new(
   impact: null,
   reason: null,
   responded_at: null,
-  approved_by: null
+  approved_by: null,
+  max_uses: null,
+  uses_remaining: null,
+  redeemable_until: null
 )
 ```
 

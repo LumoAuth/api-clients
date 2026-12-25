@@ -16,6 +16,7 @@ public struct CreateApprovalResponse: Codable, JSONEncodable, Hashable {
         case push = "push"
         case slack = "slack"
         case discord = "discord"
+        case inbox = "inbox"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var approvalToken: String?
@@ -23,16 +24,19 @@ public struct CreateApprovalResponse: Codable, JSONEncodable, Hashable {
     public var expiresAt: Date?
     public var taskId: String?
     public var impact: String?
-    /** Where the request went: `push` (the LumoAuth app), `slack`, `discord`. */
+    /** Where the request went: `push` (the LumoAuth app), `slack`, `discord`, `inbox` (the owner's approvals inbox in the portal; only for a request without on_behalf_of). */
     public var delivery: [Delivery]?
+    /** Only for a request without on_behalf_of: the page where the owner answers after signing in. The address carries no credential; show it to the person who runs the agent. */
+    public var approvalUrl: String?
 
-    public init(approvalToken: String? = nil, status: String? = nil, expiresAt: Date? = nil, taskId: String? = nil, impact: String? = nil, delivery: [Delivery]? = nil) {
+    public init(approvalToken: String? = nil, status: String? = nil, expiresAt: Date? = nil, taskId: String? = nil, impact: String? = nil, delivery: [Delivery]? = nil, approvalUrl: String? = nil) {
         self.approvalToken = approvalToken
         self.status = status
         self.expiresAt = expiresAt
         self.taskId = taskId
         self.impact = impact
         self.delivery = delivery
+        self.approvalUrl = approvalUrl
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -42,6 +46,7 @@ public struct CreateApprovalResponse: Codable, JSONEncodable, Hashable {
         case taskId = "task_id"
         case impact
         case delivery
+        case approvalUrl = "approval_url"
     }
 
     // Encodable protocol methods
@@ -54,6 +59,7 @@ public struct CreateApprovalResponse: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(taskId, forKey: .taskId)
         try container.encodeIfPresent(impact, forKey: .impact)
         try container.encodeIfPresent(delivery, forKey: .delivery)
+        try container.encodeIfPresent(approvalUrl, forKey: .approvalUrl)
     }
 }
 

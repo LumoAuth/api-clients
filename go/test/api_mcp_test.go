@@ -95,6 +95,66 @@ func Test_lumoauthclient_McpAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test McpAPIService McpServerRuntimeConfig", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var serverId string
+
+		resp, httpRes, err := apiClient.McpAPI.McpServerRuntimeConfig(context.Background(), orgId, serverId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test McpAPIService McpServerRuntimeEvents", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var serverId string
+
+		resp, httpRes, err := apiClient.McpAPI.McpServerRuntimeEvents(context.Background(), orgId, serverId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test McpAPIService McpServerRuntimeTokenStatus", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var serverId string
+
+		resp, httpRes, err := apiClient.McpAPI.McpServerRuntimeTokenStatus(context.Background(), orgId, serverId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test McpAPIService McpServerRuntimeTools", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var serverId string
+
+		resp, httpRes, err := apiClient.McpAPI.McpServerRuntimeTools(context.Background(), orgId, serverId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test McpAPIService McpServerToolAuthorize", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

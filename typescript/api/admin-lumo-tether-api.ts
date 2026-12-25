@@ -37,6 +37,8 @@ import type { AdminTetherSettingsGetResponse } from '../models';
 import type { AdminTetherSettingsUpdateRequest } from '../models';
 // @ts-ignore
 import type { AdminTetherTokensCreateRequest } from '../models';
+// @ts-ignore
+import type { MessageResponse } from '../models';
 /**
  * AdminLumoTetherApi - axios parameter creator
  * @export
@@ -134,6 +136,116 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             };
         },
         /**
+         * The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization\'s retention period are not returned.
+         * @summary List the inventory files of a Lumo Tether device
+         * @param {string} orgId 
+         * @param {string} deviceId 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminTetherDevicesInventory: async (orgId: string, deviceId: string, page?: number, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminTetherDevicesInventory', 'orgId', orgId)
+            // verify required parameter 'deviceId' is not null or undefined
+            assertParamExists('adminTetherDevicesInventory', 'deviceId', deviceId)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"deviceId"}}`, encodeURIComponent(String(deviceId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization\'s retention period are not returned.
+         * @summary List the inventory changes of a Lumo Tether device
+         * @param {string} orgId 
+         * @param {string} deviceId 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminTetherDevicesInventoryChanges: async (orgId: string, deviceId: string, page?: number, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminTetherDevicesInventoryChanges', 'orgId', orgId)
+            // verify required parameter 'deviceId' is not null or undefined
+            assertParamExists('adminTetherDevicesInventoryChanges', 'deviceId', deviceId)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"deviceId"}}`, encodeURIComponent(String(deviceId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * The computers that are enrolled in Lumo Tether, newest enrollment first.
          * @summary List Lumo Tether devices
          * @param {string} orgId 
@@ -195,7 +307,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             };
         },
         /**
-         * Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+         * Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
          * @summary Revoke a Lumo Tether device
          * @param {string} orgId 
          * @param {string} deviceId 
@@ -250,7 +362,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
          * @param {AdminTetherEventsListKind} [kind] 
          * @param {AdminTetherEventsListCategory} [category] 
          * @param {AdminTetherEventsListRisk} [risk] 
-         * @param {AdminTetherEventsListOutcome} [outcome] &#x60;blocked&#x60;: a rule stopped the action.
+         * @param {AdminTetherEventsListOutcome} [outcome] &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;).
          * @param {string} [from] 
          * @param {string} [to] 
          * @param {string} [cursor] &#x60;next_cursor&#x60; of the previous answer.
@@ -355,7 +467,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
          * @param {AdminTetherEventsListContentKind} [kind] 
          * @param {AdminTetherEventsListContentCategory} [category] 
          * @param {AdminTetherEventsListContentRisk} [risk] 
-         * @param {AdminTetherEventsListContentOutcome} [outcome] 
+         * @param {AdminTetherEventsListContentOutcome} [outcome] As on the list of events.
          * @param {string} [from] 
          * @param {string} [to] 
          * @param {string} [cursor] 
@@ -579,7 +691,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             };
         },
         /**
-         * Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+         * Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
          * @summary Replace the Lumo Tether rules
          * @param {string} orgId 
          * @param {AdminTetherRulesReplaceRequest} adminTetherRulesReplaceRequest 
@@ -856,7 +968,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             };
         },
         /**
-         * Whether a new device waits for approval, and how long records are kept.
+         * Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
          * @summary Get the Lumo Tether settings
          * @param {string} orgId 
          * @param {*} [options] Override http request option.
@@ -984,6 +1096,51 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(adminTetherTokensCreateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+         * @summary Delete a Lumo Tether enrollment token
+         * @param {string} orgId 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminTetherTokensDelete: async (orgId: string, id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminTetherTokensDelete', 'orgId', orgId)
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('adminTetherTokensDelete', 'id', id)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -1125,6 +1282,38 @@ export const AdminLumoTetherApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization\'s retention period are not returned.
+         * @summary List the inventory files of a Lumo Tether device
+         * @param {string} orgId 
+         * @param {string} deviceId 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminTetherDevicesInventory(orgId: string, deviceId: string, page?: number, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminTetherDevicesListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminTetherDevicesInventory(orgId, deviceId, page, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminLumoTetherApi.adminTetherDevicesInventory']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization\'s retention period are not returned.
+         * @summary List the inventory changes of a Lumo Tether device
+         * @param {string} orgId 
+         * @param {string} deviceId 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminTetherDevicesInventoryChanges(orgId: string, deviceId: string, page?: number, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminTetherDevicesListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminTetherDevicesInventoryChanges(orgId, deviceId, page, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminLumoTetherApi.adminTetherDevicesInventoryChanges']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * The computers that are enrolled in Lumo Tether, newest enrollment first.
          * @summary List Lumo Tether devices
          * @param {string} orgId 
@@ -1142,7 +1331,7 @@ export const AdminLumoTetherApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+         * Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
          * @summary Revoke a Lumo Tether device
          * @param {string} orgId 
          * @param {string} deviceId 
@@ -1166,7 +1355,7 @@ export const AdminLumoTetherApiFp = function(configuration?: Configuration) {
          * @param {AdminTetherEventsListKind} [kind] 
          * @param {AdminTetherEventsListCategory} [category] 
          * @param {AdminTetherEventsListRisk} [risk] 
-         * @param {AdminTetherEventsListOutcome} [outcome] &#x60;blocked&#x60;: a rule stopped the action.
+         * @param {AdminTetherEventsListOutcome} [outcome] &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;).
          * @param {string} [from] 
          * @param {string} [to] 
          * @param {string} [cursor] &#x60;next_cursor&#x60; of the previous answer.
@@ -1191,7 +1380,7 @@ export const AdminLumoTetherApiFp = function(configuration?: Configuration) {
          * @param {AdminTetherEventsListContentKind} [kind] 
          * @param {AdminTetherEventsListContentCategory} [category] 
          * @param {AdminTetherEventsListContentRisk} [risk] 
-         * @param {AdminTetherEventsListContentOutcome} [outcome] 
+         * @param {AdminTetherEventsListContentOutcome} [outcome] As on the list of events.
          * @param {string} [from] 
          * @param {string} [to] 
          * @param {string} [cursor] 
@@ -1246,7 +1435,7 @@ export const AdminLumoTetherApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+         * Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
          * @summary Replace the Lumo Tether rules
          * @param {string} orgId 
          * @param {AdminTetherRulesReplaceRequest} adminTetherRulesReplaceRequest 
@@ -1325,7 +1514,7 @@ export const AdminLumoTetherApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Whether a new device waits for approval, and how long records are kept.
+         * Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
          * @summary Get the Lumo Tether settings
          * @param {string} orgId 
          * @param {*} [options] Override http request option.
@@ -1363,6 +1552,20 @@ export const AdminLumoTetherApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.adminTetherTokensCreate(orgId, adminTetherTokensCreateRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminLumoTetherApi.adminTetherTokensCreate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+         * @summary Delete a Lumo Tether enrollment token
+         * @param {string} orgId 
+         * @param {string} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminTetherTokensDelete(orgId: string, id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MessageResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminTetherTokensDelete(orgId, id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminLumoTetherApi.adminTetherTokensDelete']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -1425,6 +1628,26 @@ export const AdminLumoTetherApiFactory = function (configuration?: Configuration
             return localVarFp.adminTetherDevicesGet(requestParameters.orgId, requestParameters.deviceId, options).then((request) => request(axios, basePath));
         },
         /**
+         * The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization\'s retention period are not returned.
+         * @summary List the inventory files of a Lumo Tether device
+         * @param {AdminLumoTetherApiAdminTetherDevicesInventoryRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminTetherDevicesInventory(requestParameters: AdminLumoTetherApiAdminTetherDevicesInventoryRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminTetherDevicesListResponse> {
+            return localVarFp.adminTetherDevicesInventory(requestParameters.orgId, requestParameters.deviceId, requestParameters.page, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization\'s retention period are not returned.
+         * @summary List the inventory changes of a Lumo Tether device
+         * @param {AdminLumoTetherApiAdminTetherDevicesInventoryChangesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminTetherDevicesInventoryChanges(requestParameters: AdminLumoTetherApiAdminTetherDevicesInventoryChangesRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminTetherDevicesListResponse> {
+            return localVarFp.adminTetherDevicesInventoryChanges(requestParameters.orgId, requestParameters.deviceId, requestParameters.page, requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
          * The computers that are enrolled in Lumo Tether, newest enrollment first.
          * @summary List Lumo Tether devices
          * @param {AdminLumoTetherApiAdminTetherDevicesListRequest} requestParameters Request parameters.
@@ -1435,7 +1658,7 @@ export const AdminLumoTetherApiFactory = function (configuration?: Configuration
             return localVarFp.adminTetherDevicesList(requestParameters.orgId, requestParameters.status, requestParameters.search, requestParameters.page, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
-         * Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+         * Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
          * @summary Revoke a Lumo Tether device
          * @param {AdminLumoTetherApiAdminTetherDevicesRevokeRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1495,7 +1718,7 @@ export const AdminLumoTetherApiFactory = function (configuration?: Configuration
             return localVarFp.adminTetherRulesGet(requestParameters.orgId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+         * Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
          * @summary Replace the Lumo Tether rules
          * @param {AdminLumoTetherApiAdminTetherRulesReplaceRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1545,7 +1768,7 @@ export const AdminLumoTetherApiFactory = function (configuration?: Configuration
             return localVarFp.adminTetherSessionsList(requestParameters.orgId, requestParameters.person, requestParameters.computer, requestParameters.repo, requestParameters.tool, requestParameters.from, requestParameters.to, requestParameters.page, requestParameters.limit, options).then((request) => request(axios, basePath));
         },
         /**
-         * Whether a new device waits for approval, and how long records are kept.
+         * Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
          * @summary Get the Lumo Tether settings
          * @param {AdminLumoTetherApiAdminTetherSettingsGetRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1573,6 +1796,16 @@ export const AdminLumoTetherApiFactory = function (configuration?: Configuration
          */
         adminTetherTokensCreate(requestParameters: AdminLumoTetherApiAdminTetherTokensCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminPoppyUpdateResponse> {
             return localVarFp.adminTetherTokensCreate(requestParameters.orgId, requestParameters.adminTetherTokensCreateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+         * @summary Delete a Lumo Tether enrollment token
+         * @param {AdminLumoTetherApiAdminTetherTokensDeleteRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminTetherTokensDelete(requestParameters: AdminLumoTetherApiAdminTetherTokensDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<MessageResponse> {
+            return localVarFp.adminTetherTokensDelete(requestParameters.orgId, requestParameters.id, options).then((request) => request(axios, basePath));
         },
         /**
          * The enrollment tokens, newest first. The token itself is never returned here, only its first characters.
@@ -1624,6 +1857,26 @@ export interface AdminLumoTetherApiInterface {
     adminTetherDevicesGet(requestParameters: AdminLumoTetherApiAdminTetherDevicesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminPoppyUpdateResponse>;
 
     /**
+     * The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization\'s retention period are not returned.
+     * @summary List the inventory files of a Lumo Tether device
+     * @param {AdminLumoTetherApiAdminTetherDevicesInventoryRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminLumoTetherApiInterface
+     */
+    adminTetherDevicesInventory(requestParameters: AdminLumoTetherApiAdminTetherDevicesInventoryRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminTetherDevicesListResponse>;
+
+    /**
+     * What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization\'s retention period are not returned.
+     * @summary List the inventory changes of a Lumo Tether device
+     * @param {AdminLumoTetherApiAdminTetherDevicesInventoryChangesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminLumoTetherApiInterface
+     */
+    adminTetherDevicesInventoryChanges(requestParameters: AdminLumoTetherApiAdminTetherDevicesInventoryChangesRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminTetherDevicesListResponse>;
+
+    /**
      * The computers that are enrolled in Lumo Tether, newest enrollment first.
      * @summary List Lumo Tether devices
      * @param {AdminLumoTetherApiAdminTetherDevicesListRequest} requestParameters Request parameters.
@@ -1634,7 +1887,7 @@ export interface AdminLumoTetherApiInterface {
     adminTetherDevicesList(requestParameters: AdminLumoTetherApiAdminTetherDevicesListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminTetherDevicesListResponse>;
 
     /**
-     * Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+     * Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
      * @summary Revoke a Lumo Tether device
      * @param {AdminLumoTetherApiAdminTetherDevicesRevokeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1694,7 +1947,7 @@ export interface AdminLumoTetherApiInterface {
     adminTetherRulesGet(requestParameters: AdminLumoTetherApiAdminTetherRulesGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminPoppyUpdateResponse>;
 
     /**
-     * Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+     * Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
      * @summary Replace the Lumo Tether rules
      * @param {AdminLumoTetherApiAdminTetherRulesReplaceRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1744,7 +1997,7 @@ export interface AdminLumoTetherApiInterface {
     adminTetherSessionsList(requestParameters: AdminLumoTetherApiAdminTetherSessionsListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminTetherDevicesListResponse>;
 
     /**
-     * Whether a new device waits for approval, and how long records are kept.
+     * Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
      * @summary Get the Lumo Tether settings
      * @param {AdminLumoTetherApiAdminTetherSettingsGetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1772,6 +2025,16 @@ export interface AdminLumoTetherApiInterface {
      * @memberof AdminLumoTetherApiInterface
      */
     adminTetherTokensCreate(requestParameters: AdminLumoTetherApiAdminTetherTokensCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminPoppyUpdateResponse>;
+
+    /**
+     * Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+     * @summary Delete a Lumo Tether enrollment token
+     * @param {AdminLumoTetherApiAdminTetherTokensDeleteRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminLumoTetherApiInterface
+     */
+    adminTetherTokensDelete(requestParameters: AdminLumoTetherApiAdminTetherTokensDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<MessageResponse>;
 
     /**
      * The enrollment tokens, newest first. The token itself is never returned here, only its first characters.
@@ -1835,6 +2098,76 @@ export interface AdminLumoTetherApiAdminTetherDevicesGetRequest {
      * @memberof AdminLumoTetherApiAdminTetherDevicesGet
      */
     readonly deviceId: string
+}
+
+/**
+ * Request parameters for adminTetherDevicesInventory operation in AdminLumoTetherApi.
+ * @export
+ * @interface AdminLumoTetherApiAdminTetherDevicesInventoryRequest
+ */
+export interface AdminLumoTetherApiAdminTetherDevicesInventoryRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminLumoTetherApiAdminTetherDevicesInventory
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminLumoTetherApiAdminTetherDevicesInventory
+     */
+    readonly deviceId: string
+
+    /**
+     * 
+     * @type {number}
+     * @memberof AdminLumoTetherApiAdminTetherDevicesInventory
+     */
+    readonly page?: number
+
+    /**
+     * 
+     * @type {number}
+     * @memberof AdminLumoTetherApiAdminTetherDevicesInventory
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for adminTetherDevicesInventoryChanges operation in AdminLumoTetherApi.
+ * @export
+ * @interface AdminLumoTetherApiAdminTetherDevicesInventoryChangesRequest
+ */
+export interface AdminLumoTetherApiAdminTetherDevicesInventoryChangesRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminLumoTetherApiAdminTetherDevicesInventoryChanges
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminLumoTetherApiAdminTetherDevicesInventoryChanges
+     */
+    readonly deviceId: string
+
+    /**
+     * 
+     * @type {number}
+     * @memberof AdminLumoTetherApiAdminTetherDevicesInventoryChanges
+     */
+    readonly page?: number
+
+    /**
+     * 
+     * @type {number}
+     * @memberof AdminLumoTetherApiAdminTetherDevicesInventoryChanges
+     */
+    readonly limit?: number
 }
 
 /**
@@ -1963,8 +2296,8 @@ export interface AdminLumoTetherApiAdminTetherEventsListRequest {
     readonly risk?: AdminTetherEventsListRisk
 
     /**
-     * &#x60;blocked&#x60;: a rule stopped the action.
-     * @type {'succeeded' | 'failed' | 'denied' | 'blocked'}
+     * &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;).
+     * @type {'succeeded' | 'failed' | 'denied' | 'blocked' | 'would_block' | 'would_ask' | 'asked'}
      * @memberof AdminLumoTetherApiAdminTetherEventsList
      */
     readonly outcome?: AdminTetherEventsListOutcome
@@ -2061,8 +2394,8 @@ export interface AdminLumoTetherApiAdminTetherEventsListContentRequest {
     readonly risk?: AdminTetherEventsListContentRisk
 
     /**
-     * 
-     * @type {'succeeded' | 'failed' | 'denied' | 'blocked'}
+     * As on the list of events.
+     * @type {'succeeded' | 'failed' | 'denied' | 'blocked' | 'would_block' | 'would_ask' | 'asked'}
      * @memberof AdminLumoTetherApiAdminTetherEventsListContent
      */
     readonly outcome?: AdminTetherEventsListContentOutcome
@@ -2370,6 +2703,27 @@ export interface AdminLumoTetherApiAdminTetherTokensCreateRequest {
 }
 
 /**
+ * Request parameters for adminTetherTokensDelete operation in AdminLumoTetherApi.
+ * @export
+ * @interface AdminLumoTetherApiAdminTetherTokensDeleteRequest
+ */
+export interface AdminLumoTetherApiAdminTetherTokensDeleteRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminLumoTetherApiAdminTetherTokensDelete
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminLumoTetherApiAdminTetherTokensDelete
+     */
+    readonly id: string
+}
+
+/**
  * Request parameters for adminTetherTokensList operation in AdminLumoTetherApi.
  * @export
  * @interface AdminLumoTetherApiAdminTetherTokensListRequest
@@ -2450,6 +2804,30 @@ export class AdminLumoTetherApi extends BaseAPI implements AdminLumoTetherApiInt
     }
 
     /**
+     * The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization\'s retention period are not returned.
+     * @summary List the inventory files of a Lumo Tether device
+     * @param {AdminLumoTetherApiAdminTetherDevicesInventoryRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminLumoTetherApi
+     */
+    public adminTetherDevicesInventory(requestParameters: AdminLumoTetherApiAdminTetherDevicesInventoryRequest, options?: RawAxiosRequestConfig) {
+        return AdminLumoTetherApiFp(this.configuration).adminTetherDevicesInventory(requestParameters.orgId, requestParameters.deviceId, requestParameters.page, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization\'s retention period are not returned.
+     * @summary List the inventory changes of a Lumo Tether device
+     * @param {AdminLumoTetherApiAdminTetherDevicesInventoryChangesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminLumoTetherApi
+     */
+    public adminTetherDevicesInventoryChanges(requestParameters: AdminLumoTetherApiAdminTetherDevicesInventoryChangesRequest, options?: RawAxiosRequestConfig) {
+        return AdminLumoTetherApiFp(this.configuration).adminTetherDevicesInventoryChanges(requestParameters.orgId, requestParameters.deviceId, requestParameters.page, requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * The computers that are enrolled in Lumo Tether, newest enrollment first.
      * @summary List Lumo Tether devices
      * @param {AdminLumoTetherApiAdminTetherDevicesListRequest} requestParameters Request parameters.
@@ -2462,7 +2840,7 @@ export class AdminLumoTetherApi extends BaseAPI implements AdminLumoTetherApiInt
     }
 
     /**
-     * Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+     * Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
      * @summary Revoke a Lumo Tether device
      * @param {AdminLumoTetherApiAdminTetherDevicesRevokeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2534,7 +2912,7 @@ export class AdminLumoTetherApi extends BaseAPI implements AdminLumoTetherApiInt
     }
 
     /**
-     * Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+     * Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
      * @summary Replace the Lumo Tether rules
      * @param {AdminLumoTetherApiAdminTetherRulesReplaceRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2594,7 +2972,7 @@ export class AdminLumoTetherApi extends BaseAPI implements AdminLumoTetherApiInt
     }
 
     /**
-     * Whether a new device waits for approval, and how long records are kept.
+     * Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
      * @summary Get the Lumo Tether settings
      * @param {AdminLumoTetherApiAdminTetherSettingsGetRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2627,6 +3005,18 @@ export class AdminLumoTetherApi extends BaseAPI implements AdminLumoTetherApiInt
      */
     public adminTetherTokensCreate(requestParameters: AdminLumoTetherApiAdminTetherTokensCreateRequest, options?: RawAxiosRequestConfig) {
         return AdminLumoTetherApiFp(this.configuration).adminTetherTokensCreate(requestParameters.orgId, requestParameters.adminTetherTokensCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+     * @summary Delete a Lumo Tether enrollment token
+     * @param {AdminLumoTetherApiAdminTetherTokensDeleteRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminLumoTetherApi
+     */
+    public adminTetherTokensDelete(requestParameters: AdminLumoTetherApiAdminTetherTokensDeleteRequest, options?: RawAxiosRequestConfig) {
+        return AdminLumoTetherApiFp(this.configuration).adminTetherTokensDelete(requestParameters.orgId, requestParameters.id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -2730,7 +3120,10 @@ export enum AdminTetherEventsListOutcome {
     SUCCEEDED = 'succeeded',
     FAILED = 'failed',
     DENIED = 'denied',
-    BLOCKED = 'blocked'
+    BLOCKED = 'blocked',
+    WOULD_BLOCK = 'would_block',
+    WOULD_ASK = 'would_ask',
+    ASKED = 'asked'
 }
 /**
   * @export
@@ -2798,7 +3191,10 @@ export enum AdminTetherEventsListContentOutcome {
     SUCCEEDED = 'succeeded',
     FAILED = 'failed',
     DENIED = 'denied',
-    BLOCKED = 'blocked'
+    BLOCKED = 'blocked',
+    WOULD_BLOCK = 'would_block',
+    WOULD_ASK = 'would_ask',
+    ASKED = 'asked'
 }
 /**
   * @export

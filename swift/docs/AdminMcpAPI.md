@@ -11,6 +11,11 @@ Method | HTTP request | Description
 [**adminMcpServersGrantsRemove**](AdminMcpAPI.md#adminmcpserversgrantsremove) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Remove every grant of an agent on an MCP server
 [**adminMcpServersGrantsSet**](AdminMcpAPI.md#adminmcpserversgrantsset) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Set the tools of an MCP server that an agent may call
 [**adminMcpServersList**](AdminMcpAPI.md#adminmcpserverslist) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers | List MCP servers
+[**adminMcpServersServerKeyCreate**](AdminMcpAPI.md#adminmcpserversserverkeycreate) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key | Create or replace the server key of an MCP server
+[**adminMcpServersServerKeyRevoke**](AdminMcpAPI.md#adminmcpserversserverkeyrevoke) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key | Remove every server key of an MCP server
+[**adminMcpServersToolsApprove**](AdminMcpAPI.md#adminmcpserverstoolsapprove) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve | Approve tool definitions of an MCP server
+[**adminMcpServersToolsKind**](AdminMcpAPI.md#adminmcpserverstoolskind) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind | Set the kind of a tool of an MCP server
+[**adminMcpServersToolsList**](AdminMcpAPI.md#adminmcpserverstoolslist) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools | List the tools of an MCP server (tool inventory)
 [**adminMcpServersUserGrantsList**](AdminMcpAPI.md#adminmcpserversusergrantslist) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users | List the people allowed to call tools of an MCP server
 [**adminMcpServersUserGrantsRemove**](AdminMcpAPI.md#adminmcpserversusergrantsremove) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Remove every grant of a user on an MCP server
 [**adminMcpServersUserGrantsSet**](AdminMcpAPI.md#adminmcpserversusergrantsset) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Set the tools of an MCP server that a user may call
@@ -370,6 +375,276 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**AdminMcpServersListResponse**](AdminMcpServersListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminMcpServersServerKeyCreate**
+```swift
+    open class func adminMcpServersServerKeyCreate(orgId: String, serverId: String, adminMcpServersServerKeyCreateRequest: AdminMcpServersServerKeyCreateRequest? = nil, completion: @escaping (_ data: AdminMcpServersServerKeyCreateResponse?, _ error: Error?) -> Void)
+```
+
+Create or replace the server key of an MCP server
+
+The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (`server_key`, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With `public_key` it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let serverId = "serverId_example" // String | 
+let adminMcpServersServerKeyCreateRequest = AdminMcpServersServerKeyCreateRequest(publicKey: "publicKey_example") // AdminMcpServersServerKeyCreateRequest |  (optional)
+
+// Create or replace the server key of an MCP server
+AdminMcpAPI.adminMcpServersServerKeyCreate(orgId: orgId, serverId: serverId, adminMcpServersServerKeyCreateRequest: adminMcpServersServerKeyCreateRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **serverId** | **String** |  | 
+ **adminMcpServersServerKeyCreateRequest** | [**AdminMcpServersServerKeyCreateRequest**](AdminMcpServersServerKeyCreateRequest.md) |  | [optional] 
+
+### Return type
+
+[**AdminMcpServersServerKeyCreateResponse**](AdminMcpServersServerKeyCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminMcpServersServerKeyRevoke**
+```swift
+    open class func adminMcpServersServerKeyRevoke(orgId: String, serverId: String, completion: @escaping (_ data: MessageResponse?, _ error: Error?) -> Void)
+```
+
+Remove every server key of an MCP server
+
+After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let serverId = "serverId_example" // String | 
+
+// Remove every server key of an MCP server
+AdminMcpAPI.adminMcpServersServerKeyRevoke(orgId: orgId, serverId: serverId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **serverId** | **String** |  | 
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminMcpServersToolsApprove**
+```swift
+    open class func adminMcpServersToolsApprove(orgId: String, serverId: String, adminMcpServersToolsApproveRequest: AdminMcpServersToolsApproveRequest, completion: @escaping (_ data: AdminMcpServersToolsApproveResponse?, _ error: Error?) -> Void)
+```
+
+Approve tool definitions of an MCP server
+
+Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (`waiting_hash` from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send `\"all\": true` with `waiting_version` from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries `waiting_version` and `waiting` (name and hash of each waiting definition) as they are now.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let serverId = "serverId_example" // String | 
+let adminMcpServersToolsApproveRequest = AdminMcpServersToolsApproveRequest(tools: [AdminMcpServersToolsApproveRequestToolsItem(name: "name_example", hash: "hash_example")], all: false, waitingVersion: "waitingVersion_example") // AdminMcpServersToolsApproveRequest | 
+
+// Approve tool definitions of an MCP server
+AdminMcpAPI.adminMcpServersToolsApprove(orgId: orgId, serverId: serverId, adminMcpServersToolsApproveRequest: adminMcpServersToolsApproveRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **serverId** | **String** |  | 
+ **adminMcpServersToolsApproveRequest** | [**AdminMcpServersToolsApproveRequest**](AdminMcpServersToolsApproveRequest.md) |  | 
+
+### Return type
+
+[**AdminMcpServersToolsApproveResponse**](AdminMcpServersToolsApproveResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminMcpServersToolsKind**
+```swift
+    open class func adminMcpServersToolsKind(orgId: String, serverId: String, adminMcpServersToolsKindRequest: AdminMcpServersToolsKindRequest, completion: @escaping (_ data: MessageResponse?, _ error: Error?) -> Void)
+```
+
+Set the kind of a tool of an MCP server
+
+The kind (`read`, `write`, `execute`, `external`, `destructive` or `admin`) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. `kind: null` returns to that default. The list of tools shows the kind that they suggest now as `suggested_kind`.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let serverId = "serverId_example" // String | 
+let adminMcpServersToolsKindRequest = AdminMcpServersToolsKindRequest(name: "name_example", kind: "kind_example") // AdminMcpServersToolsKindRequest | 
+
+// Set the kind of a tool of an MCP server
+AdminMcpAPI.adminMcpServersToolsKind(orgId: orgId, serverId: serverId, adminMcpServersToolsKindRequest: adminMcpServersToolsKindRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **serverId** | **String** |  | 
+ **adminMcpServersToolsKindRequest** | [**AdminMcpServersToolsKindRequest**](AdminMcpServersToolsKindRequest.md) |  | 
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminMcpServersToolsList**
+```swift
+    open class func adminMcpServersToolsList(orgId: String, serverId: String, include: Include_adminMcpServersToolsList? = nil, state: State_adminMcpServersToolsList? = nil, completion: @escaping (_ data: AdminMcpServersToolsListResponse?, _ error: Error?) -> Void)
+```
+
+List the tools of an MCP server (tool inventory)
+
+The tools that the MCP server reported, each with its state: `approved`, `new` (never approved) or `changed` (a definition that differs from the approved one waits). A tool whose name cannot be granted (`grantable: false`) stays `new`, has no `waiting_hash` and cannot be approved. `include=definitions` adds the approved and the waiting definition of each tool.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let serverId = "serverId_example" // String | 
+let include = "include_example" // String |  (optional)
+let state = "state_example" // String | Only tools in this state. `waiting` = new or changed. (optional)
+
+// List the tools of an MCP server (tool inventory)
+AdminMcpAPI.adminMcpServersToolsList(orgId: orgId, serverId: serverId, include: include, state: state) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **serverId** | **String** |  | 
+ **include** | **String** |  | [optional] 
+ **state** | **String** | Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. | [optional] 
+
+### Return type
+
+[**AdminMcpServersToolsListResponse**](AdminMcpServersToolsListResponse.md)
 
 ### Authorization
 

@@ -14,7 +14,10 @@
 package io.lumoauth.client.api;
 
 import io.lumoauth.client.ApiException;
+import io.lumoauth.client.model.ActionRecordKeysResponse;
 import io.lumoauth.client.model.AdminAgentsReportUsageRequest;
+import io.lumoauth.client.model.AgentApprovalRedeemRequest;
+import io.lumoauth.client.model.AgentApprovalRedeemResponse;
 import io.lumoauth.client.model.AgentsMeToolCallsRequest;
 import io.lumoauth.client.model.AgentsMeToolCallsResponse;
 import io.lumoauth.client.model.AskRequest;
@@ -54,9 +57,39 @@ public class AgentsApiTest {
     private final AgentsApi api = new AgentsApi();
 
     /**
+     * Public keys of the signed action records
+     *
+     * Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; &#x60;lumo_key_status&#x60; gives its state. Public and cacheable (Cache-Control: public, max-age&#x3D;3600). Do not use this document to verify tokens.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void actionRecordKeysTest() throws ApiException {
+        String orgId = null;
+        ActionRecordKeysResponse response = api.actionRecordKeys(orgId);
+        // TODO: test validations
+    }
+
+    /**
+     * Spend one use of an approved action, for one exact call.
+     *
+     * The agent&#39;s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;. An approval says yes once (or &#x60;max_uses&#x60; times), within ten minutes of the decision.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void agentApprovalRedeemTest() throws ApiException {
+        String orgId = null;
+        String token = null;
+        AgentApprovalRedeemRequest agentApprovalRedeemRequest = null;
+        AgentApprovalRedeemResponse response = api.agentApprovalRedeem(orgId, token, agentApprovalRedeemRequest);
+        // TODO: test validations
+    }
+
+    /**
      * Report the tool calls that the agent&#39;s host gated
      *
-     * Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+     * Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
      *
      * @throws ApiException if the Api call fails
      */

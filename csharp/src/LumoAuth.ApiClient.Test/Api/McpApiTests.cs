@@ -118,6 +118,61 @@ namespace LumoAuth.ApiClient.Test.Api
         }
 
         /// <summary>
+        /// Test McpServerRuntimeConfig
+        /// </summary>
+        [Fact]
+        public void McpServerRuntimeConfigTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string serverId = null;
+            //var response = instance.McpServerRuntimeConfig(orgId, serverId);
+            //Assert.IsType<McpServerRuntimeConfigResponse>(response);
+        }
+
+        /// <summary>
+        /// Test McpServerRuntimeEvents
+        /// </summary>
+        [Fact]
+        public void McpServerRuntimeEventsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string serverId = null;
+            //McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest = null;
+            //var response = instance.McpServerRuntimeEvents(orgId, serverId, mcpServerRuntimeEventsRequest);
+            //Assert.IsType<McpServerRuntimeEventsResponse>(response);
+        }
+
+        /// <summary>
+        /// Test McpServerRuntimeTokenStatus
+        /// </summary>
+        [Fact]
+        public void McpServerRuntimeTokenStatusTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string serverId = null;
+            //McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest = null;
+            //var response = instance.McpServerRuntimeTokenStatus(orgId, serverId, mcpServerRuntimeTokenStatusRequest);
+            //Assert.IsType<McpServerRuntimeTokenStatusResponse>(response);
+        }
+
+        /// <summary>
+        /// Test McpServerRuntimeTools
+        /// </summary>
+        [Fact]
+        public void McpServerRuntimeToolsTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string serverId = null;
+            //McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest = null;
+            //var response = instance.McpServerRuntimeTools(orgId, serverId, mcpServerRuntimeToolsRequest);
+            //Assert.IsType<McpServerRuntimeToolsResponse>(response);
+        }
+
+        /// <summary>
         /// Test McpServerToolAuthorize
         /// </summary>
         [Fact]

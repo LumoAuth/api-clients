@@ -25,7 +25,7 @@ type CheckAbacRequest struct {
 	ResourceType string `json:"resourceType"`
 	Action string `json:"action"`
 	ResourceId *string `json:"resourceId,omitempty"`
-	// Ask about this user instead of the caller. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+	// Ask about this user instead of the caller. Needs the `authz:check` scope. Required with an API key.
 	UserId *string `json:"userId,omitempty"`
 	// Values of defined environment attributes.
 	Environment map[string]interface{} `json:"environment,omitempty"`

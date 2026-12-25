@@ -509,6 +509,145 @@ module LumoAuthApiClient
       return data, status_code, headers
     end
 
+    # One pending request of the review inbox
+    # Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (`jit.approve`), and for the user whose own consent the request waits for. `can_decide` says whether the caller's approve or deny would be accepted, and `reason` why not.
+    # @param org_id [String] 
+    # @param request_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [JitPendingRequestResponse]
+    def jit_pending_request(org_id, request_id, opts = {})
+      data, _status_code, _headers = jit_pending_request_with_http_info(org_id, request_id, opts)
+      data
+    end
+
+    # One pending request of the review inbox
+    # Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+    # @param org_id [String] 
+    # @param request_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(JitPendingRequestResponse, Integer, Hash)>] JitPendingRequestResponse data, response status code and response headers
+    def jit_pending_request_with_http_info(org_id, request_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: JitApi.jit_pending_request ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling JitApi.jit_pending_request"
+      end
+      # verify the required parameter 'request_id' is set
+      if @api_client.config.client_side_validation && request_id.nil?
+        fail ArgumentError, "Missing the required parameter 'request_id' when calling JitApi.jit_pending_request"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/jit/pending/{requestId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'requestId' + '}', CGI.escape(request_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'JitPendingRequestResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"JitApi.jit_pending_request",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: JitApi#jit_pending_request\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Spend one use of a just-in-time grant, for one exact call.
+    # The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with `redeemed: true`.
+    # @param org_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [JitRedeemRequest] :jit_redeem_request 
+    # @return [JitRedeemResponse]
+    def jit_redeem(org_id, opts = {})
+      data, _status_code, _headers = jit_redeem_with_http_info(org_id, opts)
+      data
+    end
+
+    # Spend one use of a just-in-time grant, for one exact call.
+    # The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+    # @param org_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [JitRedeemRequest] :jit_redeem_request 
+    # @return [Array<(JitRedeemResponse, Integer, Hash)>] JitRedeemResponse data, response status code and response headers
+    def jit_redeem_with_http_info(org_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: JitApi.jit_redeem ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling JitApi.jit_redeem"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/jit/redeem'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'jit_redeem_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'JitRedeemResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"JitApi.jit_redeem",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: JitApi#jit_redeem\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Get pending HITL requests for the tenant.
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters

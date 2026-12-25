@@ -81,6 +81,12 @@ class AdminLumoTetherApi
         'adminTetherDevicesGet' => [
             'application/json',
         ],
+        'adminTetherDevicesInventory' => [
+            'application/json',
+        ],
+        'adminTetherDevicesInventoryChanges' => [
+            'application/json',
+        ],
         'adminTetherDevicesList' => [
             'application/json',
         ],
@@ -124,6 +130,9 @@ class AdminLumoTetherApi
             'application/json',
         ],
         'adminTetherTokensCreate' => [
+            'application/json',
+        ],
+        'adminTetherTokensDelete' => [
             'application/json',
         ],
         'adminTetherTokensList' => [
@@ -698,6 +707,684 @@ class AdminLumoTetherApi
         $httpBody = '';
         $multipart = false;
 
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($deviceId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'deviceId' . '}',
+                ObjectSerializer::toPathValue($deviceId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation adminTetherDevicesInventory
+     *
+     * List the inventory files of a Lumo Tether device
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $deviceId deviceId (required)
+     * @param  int|null $page page (optional, default to 1)
+     * @param  int|null $limit limit (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherDevicesInventory'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse
+     */
+    public function adminTetherDevicesInventory($orgId, $deviceId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminTetherDevicesInventory'][0])
+    {
+        list($response) = $this->adminTetherDevicesInventoryWithHttpInfo($orgId, $deviceId, $page, $limit, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation adminTetherDevicesInventoryWithHttpInfo
+     *
+     * List the inventory files of a Lumo Tether device
+     *
+     * @param  string $orgId (required)
+     * @param  string $deviceId (required)
+     * @param  int|null $page (optional, default to 1)
+     * @param  int|null $limit (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherDevicesInventory'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function adminTetherDevicesInventoryWithHttpInfo($orgId, $deviceId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminTetherDevicesInventory'][0])
+    {
+        $request = $this->adminTetherDevicesInventoryRequest($orgId, $deviceId, $page, $limit, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation adminTetherDevicesInventoryAsync
+     *
+     * List the inventory files of a Lumo Tether device
+     *
+     * @param  string $orgId (required)
+     * @param  string $deviceId (required)
+     * @param  int|null $page (optional, default to 1)
+     * @param  int|null $limit (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherDevicesInventory'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminTetherDevicesInventoryAsync($orgId, $deviceId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminTetherDevicesInventory'][0])
+    {
+        return $this->adminTetherDevicesInventoryAsyncWithHttpInfo($orgId, $deviceId, $page, $limit, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation adminTetherDevicesInventoryAsyncWithHttpInfo
+     *
+     * List the inventory files of a Lumo Tether device
+     *
+     * @param  string $orgId (required)
+     * @param  string $deviceId (required)
+     * @param  int|null $page (optional, default to 1)
+     * @param  int|null $limit (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherDevicesInventory'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminTetherDevicesInventoryAsyncWithHttpInfo($orgId, $deviceId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminTetherDevicesInventory'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse';
+        $request = $this->adminTetherDevicesInventoryRequest($orgId, $deviceId, $page, $limit, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'adminTetherDevicesInventory'
+     *
+     * @param  string $orgId (required)
+     * @param  string $deviceId (required)
+     * @param  int|null $page (optional, default to 1)
+     * @param  int|null $limit (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherDevicesInventory'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function adminTetherDevicesInventoryRequest($orgId, $deviceId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminTetherDevicesInventory'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling adminTetherDevicesInventory'
+            );
+        }
+
+        // verify the required parameter 'deviceId' is set
+        if ($deviceId === null || (is_array($deviceId) && count($deviceId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $deviceId when calling adminTetherDevicesInventory'
+            );
+        }
+        if (!preg_match("/tdv_[0-9a-f]{32}/", $deviceId)) {
+            throw new \InvalidArgumentException("invalid value for \"deviceId\" when calling AdminLumoTetherApi.adminTetherDevicesInventory, must conform to the pattern /tdv_[0-9a-f]{32}/.");
+        }
+        
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminLumoTetherApi.adminTetherDevicesInventory, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminLumoTetherApi.adminTetherDevicesInventory, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminLumoTetherApi.adminTetherDevicesInventory, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($deviceId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'deviceId' . '}',
+                ObjectSerializer::toPathValue($deviceId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation adminTetherDevicesInventoryChanges
+     *
+     * List the inventory changes of a Lumo Tether device
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $deviceId deviceId (required)
+     * @param  int|null $page page (optional, default to 1)
+     * @param  int|null $limit limit (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherDevicesInventoryChanges'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse
+     */
+    public function adminTetherDevicesInventoryChanges($orgId, $deviceId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminTetherDevicesInventoryChanges'][0])
+    {
+        list($response) = $this->adminTetherDevicesInventoryChangesWithHttpInfo($orgId, $deviceId, $page, $limit, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation adminTetherDevicesInventoryChangesWithHttpInfo
+     *
+     * List the inventory changes of a Lumo Tether device
+     *
+     * @param  string $orgId (required)
+     * @param  string $deviceId (required)
+     * @param  int|null $page (optional, default to 1)
+     * @param  int|null $limit (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherDevicesInventoryChanges'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function adminTetherDevicesInventoryChangesWithHttpInfo($orgId, $deviceId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminTetherDevicesInventoryChanges'][0])
+    {
+        $request = $this->adminTetherDevicesInventoryChangesRequest($orgId, $deviceId, $page, $limit, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation adminTetherDevicesInventoryChangesAsync
+     *
+     * List the inventory changes of a Lumo Tether device
+     *
+     * @param  string $orgId (required)
+     * @param  string $deviceId (required)
+     * @param  int|null $page (optional, default to 1)
+     * @param  int|null $limit (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherDevicesInventoryChanges'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminTetherDevicesInventoryChangesAsync($orgId, $deviceId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminTetherDevicesInventoryChanges'][0])
+    {
+        return $this->adminTetherDevicesInventoryChangesAsyncWithHttpInfo($orgId, $deviceId, $page, $limit, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation adminTetherDevicesInventoryChangesAsyncWithHttpInfo
+     *
+     * List the inventory changes of a Lumo Tether device
+     *
+     * @param  string $orgId (required)
+     * @param  string $deviceId (required)
+     * @param  int|null $page (optional, default to 1)
+     * @param  int|null $limit (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherDevicesInventoryChanges'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminTetherDevicesInventoryChangesAsyncWithHttpInfo($orgId, $deviceId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminTetherDevicesInventoryChanges'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse';
+        $request = $this->adminTetherDevicesInventoryChangesRequest($orgId, $deviceId, $page, $limit, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'adminTetherDevicesInventoryChanges'
+     *
+     * @param  string $orgId (required)
+     * @param  string $deviceId (required)
+     * @param  int|null $page (optional, default to 1)
+     * @param  int|null $limit (optional, default to 25)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherDevicesInventoryChanges'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function adminTetherDevicesInventoryChangesRequest($orgId, $deviceId, $page = 1, $limit = 25, string $contentType = self::contentTypes['adminTetherDevicesInventoryChanges'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling adminTetherDevicesInventoryChanges'
+            );
+        }
+
+        // verify the required parameter 'deviceId' is set
+        if ($deviceId === null || (is_array($deviceId) && count($deviceId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $deviceId when calling adminTetherDevicesInventoryChanges'
+            );
+        }
+        if (!preg_match("/tdv_[0-9a-f]{32}/", $deviceId)) {
+            throw new \InvalidArgumentException("invalid value for \"deviceId\" when calling AdminLumoTetherApi.adminTetherDevicesInventoryChanges, must conform to the pattern /tdv_[0-9a-f]{32}/.");
+        }
+        
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling AdminLumoTetherApi.adminTetherDevicesInventoryChanges, must be bigger than or equal to 1.');
+        }
+        
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminLumoTetherApi.adminTetherDevicesInventoryChanges, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminLumoTetherApi.adminTetherDevicesInventoryChanges, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params
@@ -1442,7 +2129,7 @@ class AdminLumoTetherApi
      * @param  string|null $kind kind (optional)
      * @param  string|null $category category (optional)
      * @param  string|null $risk risk (optional)
-     * @param  string|null $outcome &#x60;blocked&#x60;: a rule stopped the action. (optional)
+     * @param  string|null $outcome &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)
      * @param  \DateTime|null $from from (optional)
      * @param  \DateTime|null $to to (optional)
      * @param  string|null $cursor &#x60;next_cursor&#x60; of the previous answer. (optional)
@@ -1472,7 +2159,7 @@ class AdminLumoTetherApi
      * @param  string|null $kind (optional)
      * @param  string|null $category (optional)
      * @param  string|null $risk (optional)
-     * @param  string|null $outcome &#x60;blocked&#x60;: a rule stopped the action. (optional)
+     * @param  string|null $outcome &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)
      * @param  \DateTime|null $from (optional)
      * @param  \DateTime|null $to (optional)
      * @param  string|null $cursor &#x60;next_cursor&#x60; of the previous answer. (optional)
@@ -1569,7 +2256,7 @@ class AdminLumoTetherApi
      * @param  string|null $kind (optional)
      * @param  string|null $category (optional)
      * @param  string|null $risk (optional)
-     * @param  string|null $outcome &#x60;blocked&#x60;: a rule stopped the action. (optional)
+     * @param  string|null $outcome &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)
      * @param  \DateTime|null $from (optional)
      * @param  \DateTime|null $to (optional)
      * @param  string|null $cursor &#x60;next_cursor&#x60; of the previous answer. (optional)
@@ -1602,7 +2289,7 @@ class AdminLumoTetherApi
      * @param  string|null $kind (optional)
      * @param  string|null $category (optional)
      * @param  string|null $risk (optional)
-     * @param  string|null $outcome &#x60;blocked&#x60;: a rule stopped the action. (optional)
+     * @param  string|null $outcome &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)
      * @param  \DateTime|null $from (optional)
      * @param  \DateTime|null $to (optional)
      * @param  string|null $cursor &#x60;next_cursor&#x60; of the previous answer. (optional)
@@ -1664,7 +2351,7 @@ class AdminLumoTetherApi
      * @param  string|null $kind (optional)
      * @param  string|null $category (optional)
      * @param  string|null $risk (optional)
-     * @param  string|null $outcome &#x60;blocked&#x60;: a rule stopped the action. (optional)
+     * @param  string|null $outcome &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)
      * @param  \DateTime|null $from (optional)
      * @param  \DateTime|null $to (optional)
      * @param  string|null $cursor &#x60;next_cursor&#x60; of the previous answer. (optional)
@@ -1905,7 +2592,7 @@ class AdminLumoTetherApi
      * @param  string|null $kind kind (optional)
      * @param  string|null $category category (optional)
      * @param  string|null $risk risk (optional)
-     * @param  string|null $outcome outcome (optional)
+     * @param  string|null $outcome As on the list of events. (optional)
      * @param  \DateTime|null $from from (optional)
      * @param  \DateTime|null $to to (optional)
      * @param  string|null $cursor cursor (optional)
@@ -1935,7 +2622,7 @@ class AdminLumoTetherApi
      * @param  string|null $kind (optional)
      * @param  string|null $category (optional)
      * @param  string|null $risk (optional)
-     * @param  string|null $outcome (optional)
+     * @param  string|null $outcome As on the list of events. (optional)
      * @param  \DateTime|null $from (optional)
      * @param  \DateTime|null $to (optional)
      * @param  string|null $cursor (optional)
@@ -2032,7 +2719,7 @@ class AdminLumoTetherApi
      * @param  string|null $kind (optional)
      * @param  string|null $category (optional)
      * @param  string|null $risk (optional)
-     * @param  string|null $outcome (optional)
+     * @param  string|null $outcome As on the list of events. (optional)
      * @param  \DateTime|null $from (optional)
      * @param  \DateTime|null $to (optional)
      * @param  string|null $cursor (optional)
@@ -2065,7 +2752,7 @@ class AdminLumoTetherApi
      * @param  string|null $kind (optional)
      * @param  string|null $category (optional)
      * @param  string|null $risk (optional)
-     * @param  string|null $outcome (optional)
+     * @param  string|null $outcome As on the list of events. (optional)
      * @param  \DateTime|null $from (optional)
      * @param  \DateTime|null $to (optional)
      * @param  string|null $cursor (optional)
@@ -2127,7 +2814,7 @@ class AdminLumoTetherApi
      * @param  string|null $kind (optional)
      * @param  string|null $category (optional)
      * @param  string|null $risk (optional)
-     * @param  string|null $outcome (optional)
+     * @param  string|null $outcome As on the list of events. (optional)
      * @param  \DateTime|null $from (optional)
      * @param  \DateTime|null $to (optional)
      * @param  string|null $cursor (optional)
@@ -5700,6 +6387,306 @@ class AdminLumoTetherApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation adminTetherTokensDelete
+     *
+     * Delete a Lumo Tether enrollment token
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $id id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherTokensDelete'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\MessageResponse
+     */
+    public function adminTetherTokensDelete($orgId, $id, string $contentType = self::contentTypes['adminTetherTokensDelete'][0])
+    {
+        list($response) = $this->adminTetherTokensDeleteWithHttpInfo($orgId, $id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation adminTetherTokensDeleteWithHttpInfo
+     *
+     * Delete a Lumo Tether enrollment token
+     *
+     * @param  string $orgId (required)
+     * @param  string $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherTokensDelete'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\MessageResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function adminTetherTokensDeleteWithHttpInfo($orgId, $id, string $contentType = self::contentTypes['adminTetherTokensDelete'][0])
+    {
+        $request = $this->adminTetherTokensDeleteRequest($orgId, $id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\MessageResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\MessageResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\MessageResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation adminTetherTokensDeleteAsync
+     *
+     * Delete a Lumo Tether enrollment token
+     *
+     * @param  string $orgId (required)
+     * @param  string $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherTokensDelete'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminTetherTokensDeleteAsync($orgId, $id, string $contentType = self::contentTypes['adminTetherTokensDelete'][0])
+    {
+        return $this->adminTetherTokensDeleteAsyncWithHttpInfo($orgId, $id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation adminTetherTokensDeleteAsyncWithHttpInfo
+     *
+     * Delete a Lumo Tether enrollment token
+     *
+     * @param  string $orgId (required)
+     * @param  string $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherTokensDelete'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminTetherTokensDeleteAsyncWithHttpInfo($orgId, $id, string $contentType = self::contentTypes['adminTetherTokensDelete'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\MessageResponse';
+        $request = $this->adminTetherTokensDeleteRequest($orgId, $id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'adminTetherTokensDelete'
+     *
+     * @param  string $orgId (required)
+     * @param  string $id (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminTetherTokensDelete'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function adminTetherTokensDeleteRequest($orgId, $id, string $contentType = self::contentTypes['adminTetherTokensDelete'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling adminTetherTokensDelete'
+            );
+        }
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling adminTetherTokensDelete'
+            );
+        }
+        if (!preg_match("/[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]/", $id)) {
+            throw new \InvalidArgumentException("invalid value for \"id\" when calling AdminLumoTetherApi.adminTetherTokensDelete, must conform to the pattern /[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\d|214748364[0-7]/.");
+        }
+        
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

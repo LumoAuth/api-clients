@@ -18,6 +18,13 @@ import io.lumoauth.client.model.GetProtectedResourceMetadataRoot200Response;
 import io.lumoauth.client.model.GetServerChallengeResponse;
 import io.lumoauth.client.model.GetServerResponse;
 import io.lumoauth.client.model.ListServersResponse;
+import io.lumoauth.client.model.McpServerRuntimeConfigResponse;
+import io.lumoauth.client.model.McpServerRuntimeEventsRequest;
+import io.lumoauth.client.model.McpServerRuntimeEventsResponse;
+import io.lumoauth.client.model.McpServerRuntimeTokenStatusRequest;
+import io.lumoauth.client.model.McpServerRuntimeTokenStatusResponse;
+import io.lumoauth.client.model.McpServerRuntimeToolsRequest;
+import io.lumoauth.client.model.McpServerRuntimeToolsResponse;
 import io.lumoauth.client.model.McpServerToolAuthorizeRequest;
 import io.lumoauth.client.model.McpServerToolAuthorizeResponse;
 import io.lumoauth.client.model.ProtectedResourceMetadata;
@@ -40,7 +47,7 @@ public class McpApiTest {
     /**
      * MCP server protected resource metadata (RFC 9728)
      *
-     * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age&#x3D;3600).
+     * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age&#x3D;60).
      *
      * @throws ApiException if the Api call fails
      */
@@ -55,7 +62,7 @@ public class McpApiTest {
     /**
      * Organization-level protected resource metadata (RFC 9728)
      *
-     * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age&#x3D;3600).
+     * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age&#x3D;60; a list: max-age&#x3D;3600).
      *
      * @throws ApiException if the Api call fails
      */
@@ -111,9 +118,72 @@ public class McpApiTest {
     }
 
     /**
+     * Runtime configuration of an MCP server (server key)
+     *
+     * Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void mcpServerRuntimeConfigTest() throws ApiException {
+        String orgId = null;
+        String serverId = null;
+        McpServerRuntimeConfigResponse response = api.mcpServerRuntimeConfig(orgId, serverId);
+        // TODO: test validations
+    }
+
+    /**
+     * Report refused requests and the outcomes of tool calls (server key)
+     *
+     * Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. &#x60;request_refused&#x60; is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. &#x60;tool_outcome&#x60; says what happened to a tool call that LumoAuth allowed: it names the &#x60;action_id&#x60; from the response header &#x60;Lumo-Action-Id&#x60; of the decision and is stored as an action record with &#x60;reported.by &#x3D; mcp_server&#x60;. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 &#x60;request_refused&#x60;.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void mcpServerRuntimeEventsTest() throws ApiException {
+        String orgId = null;
+        String serverId = null;
+        McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest = null;
+        McpServerRuntimeEventsResponse response = api.mcpServerRuntimeEvents(orgId, serverId, mcpServerRuntimeEventsRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Whether an access token may still be used at an MCP server (server key)
+     *
+     * The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void mcpServerRuntimeTokenStatusTest() throws ApiException {
+        String orgId = null;
+        String serverId = null;
+        McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest = null;
+        McpServerRuntimeTokenStatusResponse response = api.mcpServerRuntimeTokenStatus(orgId, serverId, mcpServerRuntimeTokenStatusRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Report the tools that an MCP server serves (server key)
+     *
+     * Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void mcpServerRuntimeToolsTest() throws ApiException {
+        String orgId = null;
+        String serverId = null;
+        McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest = null;
+        McpServerRuntimeToolsResponse response = api.mcpServerRuntimeTools(orgId, serverId, mcpServerRuntimeToolsRequest);
+        // TODO: test validations
+    }
+
+    /**
      * Per-tool authorization for an MCP server (server credential)
      *
-     * Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller&#39;s token.
+     * Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller&#39;s token. With &#x60;tool&#x60; the call decides one tool, writes an audit entry and counts the call against the limit rules for the action &#x60;mcp:&lt;server id&gt;:&lt;tool&gt;&#x60; when an agent makes it; the response header &#x60;Lumo-Action-Id&#x60; names the decision. An assertion of the server key is accepted once on this form. With &#x60;tools&#x60; (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
      *
      * @throws ApiException if the Api call fails
      */

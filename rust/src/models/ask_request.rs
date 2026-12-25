@@ -19,9 +19,24 @@ pub struct AskRequest {
     /// Optional resource/attribute context for the decision.
     #[serde(rename = "context", skip_serializing_if = "Option::is_none")]
     pub context: Option<serde_json::Value>,
+    /// What the call is worth, as a decimal string. Required for an action that has an amount limit. Used by limit rules only.
+    #[serde(rename = "amount", skip_serializing_if = "Option::is_none")]
+    pub amount: Option<String>,
+    /// ISO 4217 code of amount.
+    #[serde(rename = "currency", skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
+    /// The user whom the agent acts for (id or email). Used by limit rules with the scope user.
+    #[serde(rename = "on_behalf_of", skip_serializing_if = "Option::is_none")]
+    pub on_behalf_of: Option<String>,
     /// Which decisions go to the audit log. denials (default): refusals only. always: allowed decisions too (agent.capability_check_allowed), for a tool-call hook that wants every decision on record.
     #[serde(rename = "audit", skip_serializing_if = "Option::is_none")]
     pub audit: Option<Audit>,
+    /// Agent callers: the task that this question belongs to. Limit rules per task count by it, and it is kept on the action record, so the records of one task can be read together. A value of another form is refused with 400 invalid_request and field task_id.
+    #[serde(rename = "task_id", skip_serializing_if = "Option::is_none")]
+    pub task_id: Option<String>,
+    /// Agent callers: SHA-256 of the arguments of the call that the question is about. Only the digest is kept, on the action record.
+    #[serde(rename = "arguments_digest", skip_serializing_if = "Option::is_none")]
+    pub arguments_digest: Option<String>,
 }
 
 impl AskRequest {
@@ -29,7 +44,12 @@ impl AskRequest {
         AskRequest {
             action: None,
             context: None,
+            amount: None,
+            currency: None,
+            on_behalf_of: None,
             audit: None,
+            task_id: None,
+            arguments_digest: None,
         }
     }
 }

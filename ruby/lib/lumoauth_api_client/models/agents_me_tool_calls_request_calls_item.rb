@@ -39,6 +39,15 @@ module LumoAuthApiClient
     # A short code for a failed call, never a message.
     attr_accessor :error_code
 
+    # The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent.
+    attr_accessor :action_id
+
+    # The task that the call belongs to.
+    attr_accessor :task_id
+
+    # W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used.
+    attr_accessor :traceparent
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -72,7 +81,10 @@ module LumoAuthApiClient
         :'arguments_sha256' => :'arguments_sha256',
         :'audit_id' => :'audit_id',
         :'occurred_at' => :'occurred_at',
-        :'error_code' => :'error_code'
+        :'error_code' => :'error_code',
+        :'action_id' => :'action_id',
+        :'task_id' => :'task_id',
+        :'traceparent' => :'traceparent'
       }
     end
 
@@ -97,7 +109,10 @@ module LumoAuthApiClient
         :'arguments_sha256' => :'String',
         :'audit_id' => :'String',
         :'occurred_at' => :'Time',
-        :'error_code' => :'String'
+        :'error_code' => :'String',
+        :'action_id' => :'String',
+        :'task_id' => :'String',
+        :'traceparent' => :'String'
       }
     end
 
@@ -162,6 +177,18 @@ module LumoAuthApiClient
       if attributes.key?(:'error_code')
         self.error_code = attributes[:'error_code']
       end
+
+      if attributes.key?(:'action_id')
+        self.action_id = attributes[:'action_id']
+      end
+
+      if attributes.key?(:'task_id')
+        self.task_id = attributes[:'task_id']
+      end
+
+      if attributes.key?(:'traceparent')
+        self.traceparent = attributes[:'traceparent']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -204,6 +231,15 @@ module LumoAuthApiClient
         invalid_properties.push("invalid value for \"error_code\", must conform to the pattern #{pattern}.")
       end
 
+      pattern = Regexp.new(/^act_[0-9a-f]{24}$/)
+      if !@action_id.nil? && @action_id !~ pattern
+        invalid_properties.push("invalid value for \"action_id\", must conform to the pattern #{pattern}.")
+      end
+
+      if !@task_id.nil? && @task_id.to_s.length > 100
+        invalid_properties.push('invalid value for "task_id", the character length must be smaller than or equal to 100.')
+      end
+
       invalid_properties
     end
 
@@ -223,6 +259,8 @@ module LumoAuthApiClient
       return false if !@arguments_sha256.nil? && @arguments_sha256 !~ Regexp.new(/^[0-9a-f]{64}$/)
       return false if !@audit_id.nil? && @audit_id !~ Regexp.new(/^[0-9a-f]{16}$/)
       return false if !@error_code.nil? && @error_code !~ Regexp.new(/^[A-Za-z0-9_.:-]{1,64}$/)
+      return false if !@action_id.nil? && @action_id !~ Regexp.new(/^act_[0-9a-f]{24}$/)
+      return false if !@task_id.nil? && @task_id.to_s.length > 100
       true
     end
 
@@ -317,6 +355,35 @@ module LumoAuthApiClient
       @error_code = error_code
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] action_id Value to be assigned
+    def action_id=(action_id)
+      if action_id.nil?
+        fail ArgumentError, 'action_id cannot be nil'
+      end
+
+      pattern = Regexp.new(/^act_[0-9a-f]{24}$/)
+      if action_id !~ pattern
+        fail ArgumentError, "invalid value for \"action_id\", must conform to the pattern #{pattern}."
+      end
+
+      @action_id = action_id
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] task_id Value to be assigned
+    def task_id=(task_id)
+      if task_id.nil?
+        fail ArgumentError, 'task_id cannot be nil'
+      end
+
+      if task_id.to_s.length > 100
+        fail ArgumentError, 'invalid value for "task_id", the character length must be smaller than or equal to 100.'
+      end
+
+      @task_id = task_id
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -330,7 +397,10 @@ module LumoAuthApiClient
           arguments_sha256 == o.arguments_sha256 &&
           audit_id == o.audit_id &&
           occurred_at == o.occurred_at &&
-          error_code == o.error_code
+          error_code == o.error_code &&
+          action_id == o.action_id &&
+          task_id == o.task_id &&
+          traceparent == o.traceparent
     end
 
     # @see the `==` method
@@ -342,7 +412,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [tool, server_id, decision, outcome, duration_ms, arguments_sha256, audit_id, occurred_at, error_code].hash
+      [tool, server_id, decision, outcome, duration_ms, arguments_sha256, audit_id, occurred_at, error_code, action_id, task_id, traceparent].hash
     end
 
     # Builds the object from hash

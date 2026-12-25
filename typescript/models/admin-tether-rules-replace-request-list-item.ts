@@ -33,7 +33,7 @@ export interface AdminTetherRulesReplaceRequestListItem {
      */
     'name': string;
     /**
-     * 
+     * ask: the action waits until a person answers; without an answer in time it is blocked.
      * @type {string}
      * @memberof AdminTetherRulesReplaceRequestListItem
      */
@@ -44,6 +44,30 @@ export interface AdminTetherRulesReplaceRequestListItem {
      * @memberof AdminTetherRulesReplaceRequestListItem
      */
     'enabled'?: boolean;
+    /**
+     * How serious a match is, for alerts.
+     * @type {string}
+     * @memberof AdminTetherRulesReplaceRequestListItem
+     */
+    'severity'?: AdminTetherRulesReplaceRequestListItemSeverity;
+    /**
+     * Deny and Ask rules only. monitor: this rule records what it would have done.
+     * @type {string}
+     * @memberof AdminTetherRulesReplaceRequestListItem
+     */
+    'mode'?: AdminTetherRulesReplaceRequestListItemMode;
+    /**
+     * Deny and Ask rules with mode monitor: the day (UTC) from which the rule enforces by itself.
+     * @type {string}
+     * @memberof AdminTetherRulesReplaceRequestListItem
+     */
+    'monitor_until'?: string | null;
+    /**
+     * Ask rules only: who answers. `{\"type\":\"admins\"}` (default), `{\"type\":\"user\",\"user_id\":\"<id of a user of this organization>\"}` or `{\"type\":\"self\"}` (the developer confirms in the coding tool).
+     * @type {{ [key: string]: any; }}
+     * @memberof AdminTetherRulesReplaceRequestListItem
+     */
+    'approver'?: { [key: string]: any; };
     /**
      * tools, capabilities, risks, commands, paths, mcp_servers, repos: lists of text. Every list that is sent must match.
      * @type {{ [key: string]: Array<string>; }}
@@ -64,7 +88,25 @@ export interface AdminTetherRulesReplaceRequestListItem {
     */
 export enum AdminTetherRulesReplaceRequestListItemEffect {
     ALLOW = 'allow',
-    DENY = 'deny'
+    DENY = 'deny',
+    ASK = 'ask'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum AdminTetherRulesReplaceRequestListItemSeverity {
+    LOW = 'low',
+    MEDIUM = 'medium',
+    HIGH = 'high'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum AdminTetherRulesReplaceRequestListItemMode {
+    ENFORCE = 'enforce',
+    MONITOR = 'monitor'
 }
 
 

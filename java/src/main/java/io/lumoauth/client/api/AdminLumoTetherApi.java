@@ -36,6 +36,7 @@ import io.lumoauth.client.model.AdminTetherSettingsGetResponse;
 import io.lumoauth.client.model.AdminTetherSettingsUpdateRequest;
 import io.lumoauth.client.model.AdminTetherTokensCreateRequest;
 import java.time.LocalDate;
+import io.lumoauth.client.model.MessageResponse;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -93,7 +94,7 @@ public class AdminLumoTetherApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The device </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> No such device </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> conflict: the device does not wait for approval, or every seat is in use </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> conflict: the device does not wait for approval, or the organization&#39;s device allowance is used up (the message says how many devices it may have and how to get more) </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call adminTetherDevicesApproveCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId, final ApiCallback _callback) throws ApiException {
@@ -171,7 +172,7 @@ public class AdminLumoTetherApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The device </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> No such device </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> conflict: the device does not wait for approval, or every seat is in use </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> conflict: the device does not wait for approval, or the organization&#39;s device allowance is used up (the message says how many devices it may have and how to get more) </td><td>  -  </td></tr>
      </table>
      */
     public AdminPoppyUpdateResponse adminTetherDevicesApprove(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId) throws ApiException {
@@ -192,7 +193,7 @@ public class AdminLumoTetherApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The device </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> No such device </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> conflict: the device does not wait for approval, or every seat is in use </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> conflict: the device does not wait for approval, or the organization&#39;s device allowance is used up (the message says how many devices it may have and how to get more) </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<AdminPoppyUpdateResponse> adminTetherDevicesApproveWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId) throws ApiException {
@@ -215,7 +216,7 @@ public class AdminLumoTetherApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The device </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> No such device </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> conflict: the device does not wait for approval, or every seat is in use </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> conflict: the device does not wait for approval, or the organization&#39;s device allowance is used up (the message says how many devices it may have and how to get more) </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call adminTetherDevicesApproveAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId, final ApiCallback<AdminPoppyUpdateResponse> _callback) throws ApiException {
@@ -363,6 +364,320 @@ public class AdminLumoTetherApi {
 
         okhttp3.Call localVarCall = adminTetherDevicesGetValidateBeforeCall(orgId, deviceId, _callback);
         Type localVarReturnType = new TypeToken<AdminPoppyUpdateResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminTetherDevicesInventory
+     * @param orgId  (required)
+     * @param deviceId  (required)
+     * @param page  (optional, default to 1)
+     * @param limit  (optional, default to 25)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A page of files </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No such device </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminTetherDevicesInventoryCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "deviceId" + "}", localVarApiClient.escapeString(deviceId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminTetherDevicesInventoryValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminTetherDevicesInventory(Async)");
+        }
+
+        // verify the required parameter 'deviceId' is set
+        if (deviceId == null) {
+            throw new ApiException("Missing the required parameter 'deviceId' when calling adminTetherDevicesInventory(Async)");
+        }
+
+        return adminTetherDevicesInventoryCall(orgId, deviceId, page, limit, _callback);
+
+    }
+
+    /**
+     * List the inventory files of a Lumo Tether device
+     * The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: &#x60;secret_vars&#x60; are the names of the variables, headers or options that hold one. A path is &#x60;sha256:&lt;hex&gt;&#x60; when the collection policy hashes paths. Files that the device has not reported within the organization&#39;s retention period are not returned.
+     * @param orgId  (required)
+     * @param deviceId  (required)
+     * @param page  (optional, default to 1)
+     * @param limit  (optional, default to 25)
+     * @return AdminTetherDevicesListResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A page of files </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No such device </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdminTetherDevicesListResponse adminTetherDevicesInventory(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit) throws ApiException {
+        ApiResponse<AdminTetherDevicesListResponse> localVarResp = adminTetherDevicesInventoryWithHttpInfo(orgId, deviceId, page, limit);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List the inventory files of a Lumo Tether device
+     * The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: &#x60;secret_vars&#x60; are the names of the variables, headers or options that hold one. A path is &#x60;sha256:&lt;hex&gt;&#x60; when the collection policy hashes paths. Files that the device has not reported within the organization&#39;s retention period are not returned.
+     * @param orgId  (required)
+     * @param deviceId  (required)
+     * @param page  (optional, default to 1)
+     * @param limit  (optional, default to 25)
+     * @return ApiResponse&lt;AdminTetherDevicesListResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A page of files </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No such device </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdminTetherDevicesListResponse> adminTetherDevicesInventoryWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = adminTetherDevicesInventoryValidateBeforeCall(orgId, deviceId, page, limit, null);
+        Type localVarReturnType = new TypeToken<AdminTetherDevicesListResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List the inventory files of a Lumo Tether device (asynchronously)
+     * The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: &#x60;secret_vars&#x60; are the names of the variables, headers or options that hold one. A path is &#x60;sha256:&lt;hex&gt;&#x60; when the collection policy hashes paths. Files that the device has not reported within the organization&#39;s retention period are not returned.
+     * @param orgId  (required)
+     * @param deviceId  (required)
+     * @param page  (optional, default to 1)
+     * @param limit  (optional, default to 25)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A page of files </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No such device </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminTetherDevicesInventoryAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, final ApiCallback<AdminTetherDevicesListResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminTetherDevicesInventoryValidateBeforeCall(orgId, deviceId, page, limit, _callback);
+        Type localVarReturnType = new TypeToken<AdminTetherDevicesListResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminTetherDevicesInventoryChanges
+     * @param orgId  (required)
+     * @param deviceId  (required)
+     * @param page  (optional, default to 1)
+     * @param limit  (optional, default to 25)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A page of changes </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No such device </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminTetherDevicesInventoryChangesCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "deviceId" + "}", localVarApiClient.escapeString(deviceId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminTetherDevicesInventoryChangesValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminTetherDevicesInventoryChanges(Async)");
+        }
+
+        // verify the required parameter 'deviceId' is set
+        if (deviceId == null) {
+            throw new ApiException("Missing the required parameter 'deviceId' when calling adminTetherDevicesInventoryChanges(Async)");
+        }
+
+        return adminTetherDevicesInventoryChangesCall(orgId, deviceId, page, limit, _callback);
+
+    }
+
+    /**
+     * List the inventory changes of a Lumo Tether device
+     * What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. &#x60;alerting&#x60; says that a finding of the change raises an alert. Changes older than the organization&#39;s retention period are not returned.
+     * @param orgId  (required)
+     * @param deviceId  (required)
+     * @param page  (optional, default to 1)
+     * @param limit  (optional, default to 25)
+     * @return AdminTetherDevicesListResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A page of changes </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No such device </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdminTetherDevicesListResponse adminTetherDevicesInventoryChanges(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit) throws ApiException {
+        ApiResponse<AdminTetherDevicesListResponse> localVarResp = adminTetherDevicesInventoryChangesWithHttpInfo(orgId, deviceId, page, limit);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List the inventory changes of a Lumo Tether device
+     * What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. &#x60;alerting&#x60; says that a finding of the change raises an alert. Changes older than the organization&#39;s retention period are not returned.
+     * @param orgId  (required)
+     * @param deviceId  (required)
+     * @param page  (optional, default to 1)
+     * @param limit  (optional, default to 25)
+     * @return ApiResponse&lt;AdminTetherDevicesListResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A page of changes </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No such device </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdminTetherDevicesListResponse> adminTetherDevicesInventoryChangesWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = adminTetherDevicesInventoryChangesValidateBeforeCall(orgId, deviceId, page, limit, null);
+        Type localVarReturnType = new TypeToken<AdminTetherDevicesListResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List the inventory changes of a Lumo Tether device (asynchronously)
+     * What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. &#x60;alerting&#x60; says that a finding of the change raises an alert. Changes older than the organization&#39;s retention period are not returned.
+     * @param orgId  (required)
+     * @param deviceId  (required)
+     * @param page  (optional, default to 1)
+     * @param limit  (optional, default to 25)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A page of changes </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No such device </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminTetherDevicesInventoryChangesAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String deviceId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, final ApiCallback<AdminTetherDevicesListResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminTetherDevicesInventoryChangesValidateBeforeCall(orgId, deviceId, page, limit, _callback);
+        Type localVarReturnType = new TypeToken<AdminTetherDevicesListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -608,7 +923,7 @@ public class AdminLumoTetherApi {
 
     /**
      * Revoke a Lumo Tether device
-     * Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+     * Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
      * @param orgId  (required)
      * @param deviceId  (required)
      * @return AdminPoppyUpdateResponse
@@ -628,7 +943,7 @@ public class AdminLumoTetherApi {
 
     /**
      * Revoke a Lumo Tether device
-     * Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+     * Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
      * @param orgId  (required)
      * @param deviceId  (required)
      * @return ApiResponse&lt;AdminPoppyUpdateResponse&gt;
@@ -649,7 +964,7 @@ public class AdminLumoTetherApi {
 
     /**
      * Revoke a Lumo Tether device (asynchronously)
-     * Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+     * Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
      * @param orgId  (required)
      * @param deviceId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -680,7 +995,7 @@ public class AdminLumoTetherApi {
      * @param kind  (optional)
      * @param category  (optional)
      * @param risk  (optional)
-     * @param outcome &#x60;blocked&#x60;: a rule stopped the action. (optional)
+     * @param outcome &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)
      * @param from  (optional)
      * @param to  (optional)
      * @param cursor &#x60;next_cursor&#x60; of the previous answer. (optional)
@@ -811,7 +1126,7 @@ public class AdminLumoTetherApi {
      * @param kind  (optional)
      * @param category  (optional)
      * @param risk  (optional)
-     * @param outcome &#x60;blocked&#x60;: a rule stopped the action. (optional)
+     * @param outcome &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)
      * @param from  (optional)
      * @param to  (optional)
      * @param cursor &#x60;next_cursor&#x60; of the previous answer. (optional)
@@ -842,7 +1157,7 @@ public class AdminLumoTetherApi {
      * @param kind  (optional)
      * @param category  (optional)
      * @param risk  (optional)
-     * @param outcome &#x60;blocked&#x60;: a rule stopped the action. (optional)
+     * @param outcome &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)
      * @param from  (optional)
      * @param to  (optional)
      * @param cursor &#x60;next_cursor&#x60; of the previous answer. (optional)
@@ -874,7 +1189,7 @@ public class AdminLumoTetherApi {
      * @param kind  (optional)
      * @param category  (optional)
      * @param risk  (optional)
-     * @param outcome &#x60;blocked&#x60;: a rule stopped the action. (optional)
+     * @param outcome &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)
      * @param from  (optional)
      * @param to  (optional)
      * @param cursor &#x60;next_cursor&#x60; of the previous answer. (optional)
@@ -907,7 +1222,7 @@ public class AdminLumoTetherApi {
      * @param kind  (optional)
      * @param category  (optional)
      * @param risk  (optional)
-     * @param outcome  (optional)
+     * @param outcome As on the list of events. (optional)
      * @param from  (optional)
      * @param to  (optional)
      * @param cursor  (optional)
@@ -1038,7 +1353,7 @@ public class AdminLumoTetherApi {
      * @param kind  (optional)
      * @param category  (optional)
      * @param risk  (optional)
-     * @param outcome  (optional)
+     * @param outcome As on the list of events. (optional)
      * @param from  (optional)
      * @param to  (optional)
      * @param cursor  (optional)
@@ -1069,7 +1384,7 @@ public class AdminLumoTetherApi {
      * @param kind  (optional)
      * @param category  (optional)
      * @param risk  (optional)
-     * @param outcome  (optional)
+     * @param outcome As on the list of events. (optional)
      * @param from  (optional)
      * @param to  (optional)
      * @param cursor  (optional)
@@ -1101,7 +1416,7 @@ public class AdminLumoTetherApi {
      * @param kind  (optional)
      * @param category  (optional)
      * @param risk  (optional)
-     * @param outcome  (optional)
+     * @param outcome As on the list of events. (optional)
      * @param from  (optional)
      * @param to  (optional)
      * @param cursor  (optional)
@@ -1603,7 +1918,7 @@ public class AdminLumoTetherApi {
 
     /**
      * Replace the Lumo Tether rules
-     * Replaces the whole rule set. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+     * Replaces the whole list of rules. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its &#x60;id&#x60; and its &#x60;effect&#x60; also keeps &#x60;severity&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60; and &#x60;approver&#x60; when they are not sent. The settings of the rule set (&#x60;fail&#x60;, &#x60;message&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60;, &#x60;ask_seconds&#x60;) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see &#x60;mode&#x60; in the settings.
      * @param orgId  (required)
      * @param adminTetherRulesReplaceRequest  (required)
      * @return AdminPoppyUpdateResponse
@@ -1624,7 +1939,7 @@ public class AdminLumoTetherApi {
 
     /**
      * Replace the Lumo Tether rules
-     * Replaces the whole rule set. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+     * Replaces the whole list of rules. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its &#x60;id&#x60; and its &#x60;effect&#x60; also keeps &#x60;severity&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60; and &#x60;approver&#x60; when they are not sent. The settings of the rule set (&#x60;fail&#x60;, &#x60;message&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60;, &#x60;ask_seconds&#x60;) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see &#x60;mode&#x60; in the settings.
      * @param orgId  (required)
      * @param adminTetherRulesReplaceRequest  (required)
      * @return ApiResponse&lt;AdminPoppyUpdateResponse&gt;
@@ -1646,7 +1961,7 @@ public class AdminLumoTetherApi {
 
     /**
      * Replace the Lumo Tether rules (asynchronously)
-     * Replaces the whole rule set. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+     * Replaces the whole list of rules. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its &#x60;id&#x60; and its &#x60;effect&#x60; also keeps &#x60;severity&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60; and &#x60;approver&#x60; when they are not sent. The settings of the rule set (&#x60;fail&#x60;, &#x60;message&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60;, &#x60;ask_seconds&#x60;) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see &#x60;mode&#x60; in the settings.
      * @param orgId  (required)
      * @param adminTetherRulesReplaceRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2373,7 +2688,7 @@ public class AdminLumoTetherApi {
 
     /**
      * Get the Lumo Tether settings
-     * Whether a new device waits for approval, and how long records are kept.
+     * Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
      * @param orgId  (required)
      * @return AdminTetherSettingsGetResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2391,7 +2706,7 @@ public class AdminLumoTetherApi {
 
     /**
      * Get the Lumo Tether settings
-     * Whether a new device waits for approval, and how long records are kept.
+     * Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
      * @param orgId  (required)
      * @return ApiResponse&lt;AdminTetherSettingsGetResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2410,7 +2725,7 @@ public class AdminLumoTetherApi {
 
     /**
      * Get the Lumo Tether settings (asynchronously)
-     * Whether a new device waits for approval, and how long records are kept.
+     * Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
      * @param orgId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2708,6 +3023,151 @@ public class AdminLumoTetherApi {
 
         okhttp3.Call localVarCall = adminTetherTokensCreateValidateBeforeCall(orgId, adminTetherTokensCreateRequest, _callback);
         Type localVarReturnType = new TypeToken<AdminPoppyUpdateResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminTetherTokensDelete
+     * @param orgId  (required)
+     * @param id  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The token is deleted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No such token </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> conflict: the token is neither revoked nor expired </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminTetherTokensDeleteCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminTetherTokensDeleteValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminTetherTokensDelete(Async)");
+        }
+
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling adminTetherTokensDelete(Async)");
+        }
+
+        return adminTetherTokensDeleteCall(orgId, id, _callback);
+
+    }
+
+    /**
+     * Delete a Lumo Tether enrollment token
+     * Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+     * @param orgId  (required)
+     * @param id  (required)
+     * @return MessageResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The token is deleted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No such token </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> conflict: the token is neither revoked nor expired </td><td>  -  </td></tr>
+     </table>
+     */
+    public MessageResponse adminTetherTokensDelete(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String id) throws ApiException {
+        ApiResponse<MessageResponse> localVarResp = adminTetherTokensDeleteWithHttpInfo(orgId, id);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Delete a Lumo Tether enrollment token
+     * Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+     * @param orgId  (required)
+     * @param id  (required)
+     * @return ApiResponse&lt;MessageResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The token is deleted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No such token </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> conflict: the token is neither revoked nor expired </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<MessageResponse> adminTetherTokensDeleteWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String id) throws ApiException {
+        okhttp3.Call localVarCall = adminTetherTokensDeleteValidateBeforeCall(orgId, id, null);
+        Type localVarReturnType = new TypeToken<MessageResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Delete a Lumo Tether enrollment token (asynchronously)
+     * Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+     * @param orgId  (required)
+     * @param id  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The token is deleted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No such token </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> conflict: the token is neither revoked nor expired </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminTetherTokensDeleteAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String id, final ApiCallback<MessageResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminTetherTokensDeleteValidateBeforeCall(orgId, id, _callback);
+        Type localVarReturnType = new TypeToken<MessageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

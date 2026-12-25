@@ -101,5 +101,17 @@ namespace LumoAuth.ApiClient.Test.Api
             //var response = instance.GetSsfConfiguration(orgId);
             //Assert.IsType<GetSsfConfigurationResponse>(response);
         }
+
+        /// <summary>
+        /// Test OauthCliClientMetadata
+        /// </summary>
+        [Fact]
+        public void OauthCliClientMetadataTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //var response = instance.OauthCliClientMetadata(orgId);
+            //Assert.IsType<OauthCliClientMetadataResponse>(response);
+        }
     }
 }

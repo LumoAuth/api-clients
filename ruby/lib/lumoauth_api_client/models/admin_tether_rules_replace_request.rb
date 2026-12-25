@@ -24,6 +24,15 @@ module LumoAuthApiClient
     # What the coding agent is told when a rule blocks it. Not sent: no change.
     attr_accessor :message
 
+    # monitor: every rule records what it would have done and blocks nothing. enforce: Deny and Ask rules apply, except the rules that are in monitor mode themselves. A new organization starts with monitor. Not sent: no change.
+    attr_accessor :mode
+
+    # With mode monitor: the day (UTC) from which the rules enforce by themselves. null: until mode is set to enforce. Not sent: no change, and null when mode is sent as enforce.
+    attr_accessor :monitor_until
+
+    # How long an Ask rule waits for a person before the action is blocked. Not sent: no change.
+    attr_accessor :ask_seconds
+
     attr_accessor :list
 
     class EnumAttributeValidator
@@ -54,6 +63,9 @@ module LumoAuthApiClient
         :'version' => :'version',
         :'fail' => :'fail',
         :'message' => :'message',
+        :'mode' => :'mode',
+        :'monitor_until' => :'monitor_until',
+        :'ask_seconds' => :'ask_seconds',
         :'list' => :'list'
       }
     end
@@ -74,6 +86,9 @@ module LumoAuthApiClient
         :'version' => :'Integer',
         :'fail' => :'String',
         :'message' => :'String',
+        :'mode' => :'String',
+        :'monitor_until' => :'Date',
+        :'ask_seconds' => :'Integer',
         :'list' => :'Array<AdminTetherRulesReplaceRequestListItem>'
       }
     end
@@ -81,6 +96,7 @@ module LumoAuthApiClient
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'monitor_until',
       ])
     end
 
@@ -112,6 +128,18 @@ module LumoAuthApiClient
         self.message = attributes[:'message']
       end
 
+      if attributes.key?(:'mode')
+        self.mode = attributes[:'mode']
+      end
+
+      if attributes.key?(:'monitor_until')
+        self.monitor_until = attributes[:'monitor_until']
+      end
+
+      if attributes.key?(:'ask_seconds')
+        self.ask_seconds = attributes[:'ask_seconds']
+      end
+
       if attributes.key?(:'list')
         if (value = attributes[:'list']).is_a?(Array)
           self.list = value
@@ -128,6 +156,14 @@ module LumoAuthApiClient
       invalid_properties = Array.new
       if !@message.nil? && @message.to_s.length > 300
         invalid_properties.push('invalid value for "message", the character length must be smaller than or equal to 300.')
+      end
+
+      if !@ask_seconds.nil? && @ask_seconds > 300
+        invalid_properties.push('invalid value for "ask_seconds", must be smaller than or equal to 300.')
+      end
+
+      if !@ask_seconds.nil? && @ask_seconds < 30
+        invalid_properties.push('invalid value for "ask_seconds", must be greater than or equal to 30.')
       end
 
       if @list.nil?
@@ -148,6 +184,10 @@ module LumoAuthApiClient
       fail_validator = EnumAttributeValidator.new('String', ["open", "closed"])
       return false unless fail_validator.valid?(@fail)
       return false if !@message.nil? && @message.to_s.length > 300
+      mode_validator = EnumAttributeValidator.new('String', ["enforce", "monitor"])
+      return false unless mode_validator.valid?(@mode)
+      return false if !@ask_seconds.nil? && @ask_seconds > 300
+      return false if !@ask_seconds.nil? && @ask_seconds < 30
       return false if @list.nil?
       return false if @list.length > 200
       true
@@ -174,6 +214,31 @@ module LumoAuthApiClient
       @message = message
     end
 
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
+    # @param [Object] mode Object to be assigned
+    def mode=(mode)
+      @mode = mode
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] ask_seconds Value to be assigned
+    def ask_seconds=(ask_seconds)
+      if ask_seconds.nil?
+        fail ArgumentError, 'ask_seconds cannot be nil'
+      end
+
+      if ask_seconds > 300
+        fail ArgumentError, 'invalid value for "ask_seconds", must be smaller than or equal to 300.'
+      end
+
+      if ask_seconds < 30
+        fail ArgumentError, 'invalid value for "ask_seconds", must be greater than or equal to 30.'
+      end
+
+      @ask_seconds = ask_seconds
+    end
+
     # Custom attribute writer method with validation
     # @param [Object] list Value to be assigned
     def list=(list)
@@ -196,6 +261,9 @@ module LumoAuthApiClient
           version == o.version &&
           fail == o.fail &&
           message == o.message &&
+          mode == o.mode &&
+          monitor_until == o.monitor_until &&
+          ask_seconds == o.ask_seconds &&
           list == o.list
     end
 
@@ -208,7 +276,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [version, fail, message, list].hash
+      [version, fail, message, mode, monitor_until, ask_seconds, list].hash
     end
 
     # Builds the object from hash

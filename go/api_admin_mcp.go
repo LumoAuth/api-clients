@@ -124,6 +124,86 @@ type AdminMcpAPI interface {
 	AdminMcpServersListExecute(r ApiAdminMcpServersListRequest) (*AdminMcpServersListResponse, *http.Response, error)
 
 	/*
+	AdminMcpServersServerKeyCreate Create or replace the server key of an MCP server
+
+	The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (`server_key`, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With `public_key` it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param serverId
+	@return ApiAdminMcpServersServerKeyCreateRequest
+	*/
+	AdminMcpServersServerKeyCreate(ctx context.Context, orgId string, serverId string) ApiAdminMcpServersServerKeyCreateRequest
+
+	// AdminMcpServersServerKeyCreateExecute executes the request
+	//  @return AdminMcpServersServerKeyCreateResponse
+	AdminMcpServersServerKeyCreateExecute(r ApiAdminMcpServersServerKeyCreateRequest) (*AdminMcpServersServerKeyCreateResponse, *http.Response, error)
+
+	/*
+	AdminMcpServersServerKeyRevoke Remove every server key of an MCP server
+
+	After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param serverId
+	@return ApiAdminMcpServersServerKeyRevokeRequest
+	*/
+	AdminMcpServersServerKeyRevoke(ctx context.Context, orgId string, serverId string) ApiAdminMcpServersServerKeyRevokeRequest
+
+	// AdminMcpServersServerKeyRevokeExecute executes the request
+	//  @return MessageResponse
+	AdminMcpServersServerKeyRevokeExecute(r ApiAdminMcpServersServerKeyRevokeRequest) (*MessageResponse, *http.Response, error)
+
+	/*
+	AdminMcpServersToolsApprove Approve tool definitions of an MCP server
+
+	Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (`waiting_hash` from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send `"all": true` with `waiting_version` from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries `waiting_version` and `waiting` (name and hash of each waiting definition) as they are now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param serverId
+	@return ApiAdminMcpServersToolsApproveRequest
+	*/
+	AdminMcpServersToolsApprove(ctx context.Context, orgId string, serverId string) ApiAdminMcpServersToolsApproveRequest
+
+	// AdminMcpServersToolsApproveExecute executes the request
+	//  @return AdminMcpServersToolsApproveResponse
+	AdminMcpServersToolsApproveExecute(r ApiAdminMcpServersToolsApproveRequest) (*AdminMcpServersToolsApproveResponse, *http.Response, error)
+
+	/*
+	AdminMcpServersToolsKind Set the kind of a tool of an MCP server
+
+	The kind (`read`, `write`, `execute`, `external`, `destructive` or `admin`) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. `kind: null` returns to that default. The list of tools shows the kind that they suggest now as `suggested_kind`.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param serverId
+	@return ApiAdminMcpServersToolsKindRequest
+	*/
+	AdminMcpServersToolsKind(ctx context.Context, orgId string, serverId string) ApiAdminMcpServersToolsKindRequest
+
+	// AdminMcpServersToolsKindExecute executes the request
+	//  @return MessageResponse
+	AdminMcpServersToolsKindExecute(r ApiAdminMcpServersToolsKindRequest) (*MessageResponse, *http.Response, error)
+
+	/*
+	AdminMcpServersToolsList List the tools of an MCP server (tool inventory)
+
+	The tools that the MCP server reported, each with its state: `approved`, `new` (never approved) or `changed` (a definition that differs from the approved one waits). A tool whose name cannot be granted (`grantable: false`) stays `new`, has no `waiting_hash` and cannot be approved. `include=definitions` adds the approved and the waiting definition of each tool.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param serverId
+	@return ApiAdminMcpServersToolsListRequest
+	*/
+	AdminMcpServersToolsList(ctx context.Context, orgId string, serverId string) ApiAdminMcpServersToolsListRequest
+
+	// AdminMcpServersToolsListExecute executes the request
+	//  @return AdminMcpServersToolsListResponse
+	AdminMcpServersToolsListExecute(r ApiAdminMcpServersToolsListRequest) (*AdminMcpServersToolsListResponse, *http.Response, error)
+
+	/*
 	AdminMcpServersUserGrantsList List the people allowed to call tools of an MCP server
 
 	One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
@@ -1039,6 +1119,660 @@ func (a *AdminMcpAPIService) AdminMcpServersListExecute(r ApiAdminMcpServersList
 	}
 	if r.search != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminMcpServersServerKeyCreateRequest struct {
+	ctx context.Context
+	ApiService AdminMcpAPI
+	orgId string
+	serverId string
+	adminMcpServersServerKeyCreateRequest *AdminMcpServersServerKeyCreateRequest
+}
+
+func (r ApiAdminMcpServersServerKeyCreateRequest) AdminMcpServersServerKeyCreateRequest(adminMcpServersServerKeyCreateRequest AdminMcpServersServerKeyCreateRequest) ApiAdminMcpServersServerKeyCreateRequest {
+	r.adminMcpServersServerKeyCreateRequest = &adminMcpServersServerKeyCreateRequest
+	return r
+}
+
+func (r ApiAdminMcpServersServerKeyCreateRequest) Execute() (*AdminMcpServersServerKeyCreateResponse, *http.Response, error) {
+	return r.ApiService.AdminMcpServersServerKeyCreateExecute(r)
+}
+
+/*
+AdminMcpServersServerKeyCreate Create or replace the server key of an MCP server
+
+The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (`server_key`, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With `public_key` it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param serverId
+ @return ApiAdminMcpServersServerKeyCreateRequest
+*/
+func (a *AdminMcpAPIService) AdminMcpServersServerKeyCreate(ctx context.Context, orgId string, serverId string) ApiAdminMcpServersServerKeyCreateRequest {
+	return ApiAdminMcpServersServerKeyCreateRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminMcpServersServerKeyCreateResponse
+func (a *AdminMcpAPIService) AdminMcpServersServerKeyCreateExecute(r ApiAdminMcpServersServerKeyCreateRequest) (*AdminMcpServersServerKeyCreateResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminMcpServersServerKeyCreateResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminMcpAPIService.AdminMcpServersServerKeyCreate")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.adminMcpServersServerKeyCreateRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminMcpServersServerKeyRevokeRequest struct {
+	ctx context.Context
+	ApiService AdminMcpAPI
+	orgId string
+	serverId string
+}
+
+func (r ApiAdminMcpServersServerKeyRevokeRequest) Execute() (*MessageResponse, *http.Response, error) {
+	return r.ApiService.AdminMcpServersServerKeyRevokeExecute(r)
+}
+
+/*
+AdminMcpServersServerKeyRevoke Remove every server key of an MCP server
+
+After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param serverId
+ @return ApiAdminMcpServersServerKeyRevokeRequest
+*/
+func (a *AdminMcpAPIService) AdminMcpServersServerKeyRevoke(ctx context.Context, orgId string, serverId string) ApiAdminMcpServersServerKeyRevokeRequest {
+	return ApiAdminMcpServersServerKeyRevokeRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return MessageResponse
+func (a *AdminMcpAPIService) AdminMcpServersServerKeyRevokeExecute(r ApiAdminMcpServersServerKeyRevokeRequest) (*MessageResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *MessageResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminMcpAPIService.AdminMcpServersServerKeyRevoke")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminMcpServersToolsApproveRequest struct {
+	ctx context.Context
+	ApiService AdminMcpAPI
+	orgId string
+	serverId string
+	adminMcpServersToolsApproveRequest *AdminMcpServersToolsApproveRequest
+}
+
+func (r ApiAdminMcpServersToolsApproveRequest) AdminMcpServersToolsApproveRequest(adminMcpServersToolsApproveRequest AdminMcpServersToolsApproveRequest) ApiAdminMcpServersToolsApproveRequest {
+	r.adminMcpServersToolsApproveRequest = &adminMcpServersToolsApproveRequest
+	return r
+}
+
+func (r ApiAdminMcpServersToolsApproveRequest) Execute() (*AdminMcpServersToolsApproveResponse, *http.Response, error) {
+	return r.ApiService.AdminMcpServersToolsApproveExecute(r)
+}
+
+/*
+AdminMcpServersToolsApprove Approve tool definitions of an MCP server
+
+Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (`waiting_hash` from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send `"all": true` with `waiting_version` from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries `waiting_version` and `waiting` (name and hash of each waiting definition) as they are now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param serverId
+ @return ApiAdminMcpServersToolsApproveRequest
+*/
+func (a *AdminMcpAPIService) AdminMcpServersToolsApprove(ctx context.Context, orgId string, serverId string) ApiAdminMcpServersToolsApproveRequest {
+	return ApiAdminMcpServersToolsApproveRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminMcpServersToolsApproveResponse
+func (a *AdminMcpAPIService) AdminMcpServersToolsApproveExecute(r ApiAdminMcpServersToolsApproveRequest) (*AdminMcpServersToolsApproveResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminMcpServersToolsApproveResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminMcpAPIService.AdminMcpServersToolsApprove")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.adminMcpServersToolsApproveRequest == nil {
+		return localVarReturnValue, nil, reportError("adminMcpServersToolsApproveRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.adminMcpServersToolsApproveRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminMcpServersToolsKindRequest struct {
+	ctx context.Context
+	ApiService AdminMcpAPI
+	orgId string
+	serverId string
+	adminMcpServersToolsKindRequest *AdminMcpServersToolsKindRequest
+}
+
+func (r ApiAdminMcpServersToolsKindRequest) AdminMcpServersToolsKindRequest(adminMcpServersToolsKindRequest AdminMcpServersToolsKindRequest) ApiAdminMcpServersToolsKindRequest {
+	r.adminMcpServersToolsKindRequest = &adminMcpServersToolsKindRequest
+	return r
+}
+
+func (r ApiAdminMcpServersToolsKindRequest) Execute() (*MessageResponse, *http.Response, error) {
+	return r.ApiService.AdminMcpServersToolsKindExecute(r)
+}
+
+/*
+AdminMcpServersToolsKind Set the kind of a tool of an MCP server
+
+The kind (`read`, `write`, `execute`, `external`, `destructive` or `admin`) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. `kind: null` returns to that default. The list of tools shows the kind that they suggest now as `suggested_kind`.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param serverId
+ @return ApiAdminMcpServersToolsKindRequest
+*/
+func (a *AdminMcpAPIService) AdminMcpServersToolsKind(ctx context.Context, orgId string, serverId string) ApiAdminMcpServersToolsKindRequest {
+	return ApiAdminMcpServersToolsKindRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return MessageResponse
+func (a *AdminMcpAPIService) AdminMcpServersToolsKindExecute(r ApiAdminMcpServersToolsKindRequest) (*MessageResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *MessageResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminMcpAPIService.AdminMcpServersToolsKind")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.adminMcpServersToolsKindRequest == nil {
+		return localVarReturnValue, nil, reportError("adminMcpServersToolsKindRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.adminMcpServersToolsKindRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiAdminMcpServersToolsListRequest struct {
+	ctx context.Context
+	ApiService AdminMcpAPI
+	orgId string
+	serverId string
+	include *string
+	state *string
+}
+
+func (r ApiAdminMcpServersToolsListRequest) Include(include string) ApiAdminMcpServersToolsListRequest {
+	r.include = &include
+	return r
+}
+
+// Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed.
+func (r ApiAdminMcpServersToolsListRequest) State(state string) ApiAdminMcpServersToolsListRequest {
+	r.state = &state
+	return r
+}
+
+func (r ApiAdminMcpServersToolsListRequest) Execute() (*AdminMcpServersToolsListResponse, *http.Response, error) {
+	return r.ApiService.AdminMcpServersToolsListExecute(r)
+}
+
+/*
+AdminMcpServersToolsList List the tools of an MCP server (tool inventory)
+
+The tools that the MCP server reported, each with its state: `approved`, `new` (never approved) or `changed` (a definition that differs from the approved one waits). A tool whose name cannot be granted (`grantable: false`) stays `new`, has no `waiting_hash` and cannot be approved. `include=definitions` adds the approved and the waiting definition of each tool.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param serverId
+ @return ApiAdminMcpServersToolsListRequest
+*/
+func (a *AdminMcpAPIService) AdminMcpServersToolsList(ctx context.Context, orgId string, serverId string) ApiAdminMcpServersToolsListRequest {
+	return ApiAdminMcpServersToolsListRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminMcpServersToolsListResponse
+func (a *AdminMcpAPIService) AdminMcpServersToolsListExecute(r ApiAdminMcpServersToolsListRequest) (*AdminMcpServersToolsListResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminMcpServersToolsListResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminMcpAPIService.AdminMcpServersToolsList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.include != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include", r.include, "form", "")
+	}
+	if r.state != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "state", r.state, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

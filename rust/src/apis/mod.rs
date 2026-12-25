@@ -113,6 +113,8 @@ impl From<&str> for ContentType {
 
 pub mod a_auth_api;
 pub mod admin_abac_api;
+pub mod admin_action_records_api;
+pub mod admin_agent_stops_api;
 pub mod admin_agents_api;
 pub mod admin_audit_logs_api;
 pub mod admin_cross_app_access_api;

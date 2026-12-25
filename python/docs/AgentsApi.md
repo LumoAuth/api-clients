@@ -4,6 +4,8 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**action_record_keys**](AgentsApi.md#action_record_keys) | **GET** /orgs/{orgId}/api/v1/.well-known/action-record-keys.json | Public keys of the signed action records
+[**agent_approval_redeem**](AgentsApi.md#agent_approval_redeem) | **POST** /orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem | Spend one use of an approved action, for one exact call.
 [**agents_me_tool_calls**](AgentsApi.md#agents_me_tool_calls) | **POST** /orgs/{orgId}/api/v1/agents/me/tool-calls | Report the tool calls that the agent&#39;s host gated
 [**ask**](AgentsApi.md#ask) | **POST** /orgs/{orgId}/api/v1/agents/ask | Agent-friendly permission check (Natural Language style)
 [**attest**](AgentsApi.md#attest) | **POST** /orgs/{orgId}/api/v1/agents/{agentId}/attest | Workload attestation: exchange a cloud OIDC token for an agent access token
@@ -19,12 +21,181 @@ Method | HTTP request | Description
 [**verify_agent_card**](AgentsApi.md#verify_agent_card) | **POST** /orgs/{orgId}/api/v1/agents/agent-card/verify | Verify a signed A2A agent card
 
 
+# **action_record_keys**
+> ActionRecordKeysResponse action_record_keys(org_id)
+
+Public keys of the signed action records
+
+Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; `lumo_key_status` gives its state. Public and cacheable (Cache-Control: public, max-age=3600). Do not use this document to verify tokens.
+
+### Example
+
+
+```python
+import lumoauth_api_client
+from lumoauth_api_client.models.action_record_keys_response import ActionRecordKeysResponse
+from lumoauth_api_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://app.lumoauth.dev
+# See configuration.py for a list of all supported configuration parameters.
+configuration = lumoauth_api_client.Configuration(
+    host = "https://app.lumoauth.dev"
+)
+
+
+# Enter a context with an instance of the API client
+with lumoauth_api_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = lumoauth_api_client.AgentsApi(api_client)
+    org_id = 'org_id_example' # str | 
+
+    try:
+        # Public keys of the signed action records
+        api_response = api_instance.action_record_keys(org_id)
+        print("The response of AgentsApi->action_record_keys:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AgentsApi->action_record_keys: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org_id** | **str**|  | 
+
+### Return type
+
+[**ActionRecordKeysResponse**](ActionRecordKeysResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | JWK Set |  -  |
+**404** | invalid_tenant: unknown or inactive organization. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **agent_approval_redeem**
+> AgentApprovalRedeemResponse agent_approval_redeem(org_id, token, agent_approval_redeem_request=agent_approval_redeem_request)
+
+Spend one use of an approved action, for one exact call.
+
+The agent's enforcement code calls this BEFORE it runs the approved
+call, and runs the call only when the answer is 200 with
+`redeemed: true`. An approval says yes once (or `max_uses` times),
+within ten minutes of the decision.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+* Bearer (JWT) Authentication (BearerAuth):
+
+```python
+import lumoauth_api_client
+from lumoauth_api_client.models.agent_approval_redeem_request import AgentApprovalRedeemRequest
+from lumoauth_api_client.models.agent_approval_redeem_response import AgentApprovalRedeemResponse
+from lumoauth_api_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://app.lumoauth.dev
+# See configuration.py for a list of all supported configuration parameters.
+configuration = lumoauth_api_client.Configuration(
+    host = "https://app.lumoauth.dev"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Configure Bearer authorization (JWT): BearerAuth
+configuration = lumoauth_api_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with lumoauth_api_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = lumoauth_api_client.AgentsApi(api_client)
+    org_id = 'org_id_example' # str | 
+    token = 'token_example' # str | 
+    agent_approval_redeem_request = lumoauth_api_client.AgentApprovalRedeemRequest() # AgentApprovalRedeemRequest |  (optional)
+
+    try:
+        # Spend one use of an approved action, for one exact call.
+        api_response = api_instance.agent_approval_redeem(org_id, token, agent_approval_redeem_request=agent_approval_redeem_request)
+        print("The response of AgentsApi->agent_approval_redeem:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AgentsApi->agent_approval_redeem: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org_id** | **str**|  | 
+ **token** | **str**|  | 
+ **agent_approval_redeem_request** | [**AgentApprovalRedeemRequest**](AgentApprovalRedeemRequest.md)|  | [optional] 
+
+### Return type
+
+[**AgentApprovalRedeemResponse**](AgentApprovalRedeemResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The use is spent. Run the call. |  -  |
+**400** | Do not run the call. &#x60;invalid_request&#x60; (see &#x60;field&#x60;), &#x60;call_required&#x60; or &#x60;amount_required&#x60;. The body carries &#x60;redeemed: false&#x60;. |  -  |
+**403** | Caller is not an agent, the request belongs to another agent, or the token is a test token or scope-narrowed. |  -  |
+**404** | Organization or approval request not found. |  -  |
+**409** | Do not run the call. &#x60;not_approved&#x60;, &#x60;call_mismatch&#x60;, &#x60;amount_mismatch&#x60; or &#x60;grant_used&#x60;. |  -  |
+**410** | Do not run the call. &#x60;grant_not_active&#x60;: more than ten minutes passed since the decision. |  -  |
+**429** | Do not run the call. &#x60;limit_exceeded&#x60; (a limit rule, with &#x60;limit&#x60; and &#x60;Retry-After&#x60;) or &#x60;rate_limited&#x60;. |  -  |
+**503** | Do not run the call. The redemption could not be recorded. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **agents_me_tool_calls**
 > AgentsMeToolCallsResponse agents_me_tool_calls(org_id, agents_me_tool_calls_request)
 
 Report the tool calls that the agent's host gated
 
-Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
 
 ### Example
 
@@ -199,7 +370,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Authorization decision for the requested action. |  -  |
-**400** | Missing required field: action; invalid_request: audit is not denials or always; or invalid_action: an agent wrote the action in the dot form (invoices.read). Agents write &lt;resource&gt;:&lt;action&gt; (invoices:read); a user&#39;s action is a permission slug. |  -  |
+**400** | Missing required field: action; invalid_request: audit is not denials or always, or arguments_digest is not sha256: and 64 hexadecimal characters; or invalid_action: an agent wrote the action in the dot form (invoices.read). Agents write &lt;resource&gt;:&lt;action&gt; (invoices:read); a user&#39;s action is a permission slug. |  -  |
 **403** | plan_limit_reached: the Ask API calls that the plan includes for this month are used (plans without overage only). |  -  |
 **429** | budget_exceeded: the agent budget is spent. Retry-After holds the seconds until the spent window starts again. |  -  |
 
@@ -484,11 +655,12 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **201** | Approval request created and delivered (see &#x60;delivery&#x60;). |  -  |
 **202** | User has no push device; an email sign-in fallback link was sent. |  -  |
-**400** | Invalid JSON, task_id, reason, impact, expires_in or meta (invalid_meta names the field), or missing on_behalf_of. |  -  |
-**403** | Caller is not an agent, belongs to another organization, presents a scope-narrowed token (insufficient_scope), or lacks delegation permission. |  -  |
+**400** | Invalid JSON, task_id, reason, impact, expires_in, meta (invalid_meta names the field) or authorization_details (invalid_authorization_details names the field), or on_behalf_of_required: on_behalf_of was left out and the agent has no owner. |  -  |
+**403** | Caller is not an agent, belongs to another organization, presents a scope-narrowed token (insufficient_scope), lacks delegation permission for a named user (delegation_not_permitted), or plan_limit_reached: the agent approvals that the plan includes for this month are used. |  -  |
+**409** | owner_unavailable: on_behalf_of was left out and the owner&#39;s account cannot answer (deactivated, blocked or deleted). |  -  |
 **404** | Organization or target user not found. |  -  |
 **428** | User has no enrolled push device, no approval channel receives the request, and the email fallback could not be sent. |  -  |
-**429** | Rate limited (per organization, agent and user). |  -  |
+**429** | Rate limited (per organization, agent and user); &#x60;limit_exceeded&#x60;: a limit rule of the organization refuses the action (with &#x60;limit&#x60; and &#x60;Retry-After&#x60;); &#x60;too_many_pending_approvals&#x60;: too many requests of this agent, or for this person, already wait for an answer. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

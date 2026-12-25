@@ -60,7 +60,13 @@ class AdminTetherSettingsGetResponseData implements ModelInterface, ArrayAccess,
     protected static $openAPITypes = [
         'requireDeviceApproval' => 'bool',
         'retentionDays' => 'int',
-        'effectiveRetentionDays' => 'int'
+        'effectiveRetentionDays' => 'int',
+        'mode' => 'string',
+        'modeReason' => 'string',
+        'deviceSeats' => 'int',
+        'devices' => 'int',
+        'deviceAllowance' => 'int',
+        'freeDevices' => 'int'
     ];
 
     /**
@@ -73,7 +79,13 @@ class AdminTetherSettingsGetResponseData implements ModelInterface, ArrayAccess,
     protected static $openAPIFormats = [
         'requireDeviceApproval' => null,
         'retentionDays' => null,
-        'effectiveRetentionDays' => null
+        'effectiveRetentionDays' => null,
+        'mode' => null,
+        'modeReason' => null,
+        'deviceSeats' => null,
+        'devices' => null,
+        'deviceAllowance' => null,
+        'freeDevices' => null
     ];
 
     /**
@@ -84,7 +96,13 @@ class AdminTetherSettingsGetResponseData implements ModelInterface, ArrayAccess,
     protected static array $openAPINullables = [
         'requireDeviceApproval' => false,
         'retentionDays' => true,
-        'effectiveRetentionDays' => true
+        'effectiveRetentionDays' => true,
+        'mode' => false,
+        'modeReason' => true,
+        'deviceSeats' => false,
+        'devices' => false,
+        'deviceAllowance' => true,
+        'freeDevices' => false
     ];
 
     /**
@@ -175,7 +193,13 @@ class AdminTetherSettingsGetResponseData implements ModelInterface, ArrayAccess,
     protected static $attributeMap = [
         'requireDeviceApproval' => 'require_device_approval',
         'retentionDays' => 'retention_days',
-        'effectiveRetentionDays' => 'effective_retention_days'
+        'effectiveRetentionDays' => 'effective_retention_days',
+        'mode' => 'mode',
+        'modeReason' => 'mode_reason',
+        'deviceSeats' => 'device_seats',
+        'devices' => 'devices',
+        'deviceAllowance' => 'device_allowance',
+        'freeDevices' => 'free_devices'
     ];
 
     /**
@@ -186,7 +210,13 @@ class AdminTetherSettingsGetResponseData implements ModelInterface, ArrayAccess,
     protected static $setters = [
         'requireDeviceApproval' => 'setRequireDeviceApproval',
         'retentionDays' => 'setRetentionDays',
-        'effectiveRetentionDays' => 'setEffectiveRetentionDays'
+        'effectiveRetentionDays' => 'setEffectiveRetentionDays',
+        'mode' => 'setMode',
+        'modeReason' => 'setModeReason',
+        'deviceSeats' => 'setDeviceSeats',
+        'devices' => 'setDevices',
+        'deviceAllowance' => 'setDeviceAllowance',
+        'freeDevices' => 'setFreeDevices'
     ];
 
     /**
@@ -197,7 +227,13 @@ class AdminTetherSettingsGetResponseData implements ModelInterface, ArrayAccess,
     protected static $getters = [
         'requireDeviceApproval' => 'getRequireDeviceApproval',
         'retentionDays' => 'getRetentionDays',
-        'effectiveRetentionDays' => 'getEffectiveRetentionDays'
+        'effectiveRetentionDays' => 'getEffectiveRetentionDays',
+        'mode' => 'getMode',
+        'modeReason' => 'getModeReason',
+        'deviceSeats' => 'getDeviceSeats',
+        'devices' => 'getDevices',
+        'deviceAllowance' => 'getDeviceAllowance',
+        'freeDevices' => 'getFreeDevices'
     ];
 
     /**
@@ -241,6 +277,38 @@ class AdminTetherSettingsGetResponseData implements ModelInterface, ArrayAccess,
         return self::$openAPIModelName;
     }
 
+    public const MODE_ENFORCE = 'enforce';
+    public const MODE_RECORD = 'record';
+    public const MODE_REASON_PLAN = 'plan';
+    public const MODE_REASON_SEATS = 'seats';
+    public const MODE_REASON_TRIAL = 'trial';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getModeAllowableValues()
+    {
+        return [
+            self::MODE_ENFORCE,
+            self::MODE_RECORD,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getModeReasonAllowableValues()
+    {
+        return [
+            self::MODE_REASON_PLAN,
+            self::MODE_REASON_SEATS,
+            self::MODE_REASON_TRIAL,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -260,6 +328,12 @@ class AdminTetherSettingsGetResponseData implements ModelInterface, ArrayAccess,
         $this->setIfExists('requireDeviceApproval', $data ?? [], null);
         $this->setIfExists('retentionDays', $data ?? [], null);
         $this->setIfExists('effectiveRetentionDays', $data ?? [], null);
+        $this->setIfExists('mode', $data ?? [], null);
+        $this->setIfExists('modeReason', $data ?? [], null);
+        $this->setIfExists('deviceSeats', $data ?? [], null);
+        $this->setIfExists('devices', $data ?? [], null);
+        $this->setIfExists('deviceAllowance', $data ?? [], null);
+        $this->setIfExists('freeDevices', $data ?? [], null);
     }
 
     /**
@@ -288,6 +362,24 @@ class AdminTetherSettingsGetResponseData implements ModelInterface, ArrayAccess,
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getModeAllowableValues();
+        if (!is_null($this->container['mode']) && !in_array($this->container['mode'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'mode', must be one of '%s'",
+                $this->container['mode'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getModeReasonAllowableValues();
+        if (!is_null($this->container['modeReason']) && !in_array($this->container['modeReason'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'modeReason', must be one of '%s'",
+                $this->container['modeReason'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -395,6 +487,184 @@ class AdminTetherSettingsGetResponseData implements ModelInterface, ArrayAccess,
             }
         }
         $this->container['effectiveRetentionDays'] = $effectiveRetentionDays;
+
+        return $this;
+    }
+
+    /**
+     * Gets mode
+     *
+     * @return string|null
+     */
+    public function getMode()
+    {
+        return $this->container['mode'];
+    }
+
+    /**
+     * Sets mode
+     *
+     * @param string|null $mode What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done.
+     *
+     * @return self
+     */
+    public function setMode($mode)
+    {
+        if (is_null($mode)) {
+            throw new \InvalidArgumentException('non-nullable mode cannot be null');
+        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
+        $this->container['mode'] = $mode;
+
+        return $this;
+    }
+
+    /**
+     * Gets modeReason
+     *
+     * @return string|null
+     */
+    public function getModeReason()
+    {
+        return $this->container['modeReason'];
+    }
+
+    /**
+     * Sets modeReason
+     *
+     * @param string|null $modeReason Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce.
+     *
+     * @return self
+     */
+    public function setModeReason($modeReason)
+    {
+        if (is_null($modeReason)) {
+            array_push($this->openAPINullablesSetToNull, 'modeReason');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('modeReason', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
+        $this->container['modeReason'] = $modeReason;
+
+        return $this;
+    }
+
+    /**
+     * Gets deviceSeats
+     *
+     * @return int|null
+     */
+    public function getDeviceSeats()
+    {
+        return $this->container['deviceSeats'];
+    }
+
+    /**
+     * Sets deviceSeats
+     *
+     * @param int|null $deviceSeats Lumo Tether device seats that the organization holds. Rules deny while every enrolled device has a seat.
+     *
+     * @return self
+     */
+    public function setDeviceSeats($deviceSeats)
+    {
+        if (is_null($deviceSeats)) {
+            throw new \InvalidArgumentException('non-nullable deviceSeats cannot be null');
+        }
+        $this->container['deviceSeats'] = $deviceSeats;
+
+        return $this;
+    }
+
+    /**
+     * Gets devices
+     *
+     * @return int|null
+     */
+    public function getDevices()
+    {
+        return $this->container['devices'];
+    }
+
+    /**
+     * Sets devices
+     *
+     * @param int|null $devices Devices that hold a place now: active devices, and waiting ones while approval is required.
+     *
+     * @return self
+     */
+    public function setDevices($devices)
+    {
+        if (is_null($devices)) {
+            throw new \InvalidArgumentException('non-nullable devices cannot be null');
+        }
+        $this->container['devices'] = $devices;
+
+        return $this;
+    }
+
+    /**
+     * Gets deviceAllowance
+     *
+     * @return int|null
+     */
+    public function getDeviceAllowance()
+    {
+        return $this->container['deviceAllowance'];
+    }
+
+    /**
+     * Sets deviceAllowance
+     *
+     * @param int|null $deviceAllowance How many devices the organization may have. The larger of free_devices and device_seats; exactly device_seats while the mode is enforce for the plan. null: no limit.
+     *
+     * @return self
+     */
+    public function setDeviceAllowance($deviceAllowance)
+    {
+        if (is_null($deviceAllowance)) {
+            array_push($this->openAPINullablesSetToNull, 'deviceAllowance');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('deviceAllowance', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['deviceAllowance'] = $deviceAllowance;
+
+        return $this;
+    }
+
+    /**
+     * Gets freeDevices
+     *
+     * @return int|null
+     */
+    public function getFreeDevices()
+    {
+        return $this->container['freeDevices'];
+    }
+
+    /**
+     * Sets freeDevices
+     *
+     * @param int|null $freeDevices Devices that every plan records at no charge.
+     *
+     * @return self
+     */
+    public function setFreeDevices($freeDevices)
+    {
+        if (is_null($freeDevices)) {
+            throw new \InvalidArgumentException('non-nullable freeDevices cannot be null');
+        }
+        $this->container['freeDevices'] = $freeDevices;
 
         return $this;
     }

@@ -17,23 +17,45 @@ public struct AskRequest: Codable, JSONEncodable, Hashable {
         case always = "always"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
+    public static let taskIdRule = StringRule(minLength: nil, maxLength: 100, pattern: "/^[A-Za-z0-9_.:-]{1,100}$/")
+    public static let argumentsDigestRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^sha256:[0-9a-f]{64}$/")
     /** The action to authorize. */
     public var action: String?
     /** Optional resource/attribute context for the decision. */
     public var context: AnyCodable?
+    /** What the call is worth, as a decimal string. Required for an action that has an amount limit. Used by limit rules only. */
+    public var amount: String?
+    /** ISO 4217 code of amount. */
+    public var currency: String?
+    /** The user whom the agent acts for (id or email). Used by limit rules with the scope user. */
+    public var onBehalfOf: String?
     /** Which decisions go to the audit log. denials (default): refusals only. always: allowed decisions too (agent.capability_check_allowed), for a tool-call hook that wants every decision on record. */
     public var audit: Audit? = .denials
+    /** Agent callers: the task that this question belongs to. Limit rules per task count by it, and it is kept on the action record, so the records of one task can be read together. A value of another form is refused with 400 invalid_request and field task_id. */
+    public var taskId: String?
+    /** Agent callers: SHA-256 of the arguments of the call that the question is about. Only the digest is kept, on the action record. */
+    public var argumentsDigest: String?
 
-    public init(action: String? = nil, context: AnyCodable? = nil, audit: Audit? = .denials) {
+    public init(action: String? = nil, context: AnyCodable? = nil, amount: String? = nil, currency: String? = nil, onBehalfOf: String? = nil, audit: Audit? = .denials, taskId: String? = nil, argumentsDigest: String? = nil) {
         self.action = action
         self.context = context
+        self.amount = amount
+        self.currency = currency
+        self.onBehalfOf = onBehalfOf
         self.audit = audit
+        self.taskId = taskId
+        self.argumentsDigest = argumentsDigest
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case action
         case context
+        case amount
+        case currency
+        case onBehalfOf = "on_behalf_of"
         case audit
+        case taskId = "task_id"
+        case argumentsDigest = "arguments_digest"
     }
 
     // Encodable protocol methods
@@ -42,7 +64,12 @@ public struct AskRequest: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(action, forKey: .action)
         try container.encodeIfPresent(context, forKey: .context)
+        try container.encodeIfPresent(amount, forKey: .amount)
+        try container.encodeIfPresent(currency, forKey: .currency)
+        try container.encodeIfPresent(onBehalfOf, forKey: .onBehalfOf)
         try container.encodeIfPresent(audit, forKey: .audit)
+        try container.encodeIfPresent(taskId, forKey: .taskId)
+        try container.encodeIfPresent(argumentsDigest, forKey: .argumentsDigest)
     }
 }
 

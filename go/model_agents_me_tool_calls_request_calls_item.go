@@ -38,6 +38,12 @@ type AgentsMeToolCallsRequestCallsItem struct {
 	OccurredAt *time.Time `json:"occurred_at,omitempty"`
 	// A short code for a failed call, never a message.
 	ErrorCode *string `json:"error_code,omitempty" validate:"regexp=^[A-Za-z0-9_.:-]{1,64}$"`
+	// The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent.
+	ActionId *string `json:"action_id,omitempty" validate:"regexp=^act_[0-9a-f]{24}$"`
+	// The task that the call belongs to.
+	TaskId *string `json:"task_id,omitempty"`
+	// W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used.
+	Traceparent *string `json:"traceparent,omitempty"`
 }
 
 type _AgentsMeToolCallsRequestCallsItem AgentsMeToolCallsRequestCallsItem
@@ -333,6 +339,102 @@ func (o *AgentsMeToolCallsRequestCallsItem) SetErrorCode(v string) {
 	o.ErrorCode = &v
 }
 
+// GetActionId returns the ActionId field value if set, zero value otherwise.
+func (o *AgentsMeToolCallsRequestCallsItem) GetActionId() string {
+	if o == nil || IsNil(o.ActionId) {
+		var ret string
+		return ret
+	}
+	return *o.ActionId
+}
+
+// GetActionIdOk returns a tuple with the ActionId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AgentsMeToolCallsRequestCallsItem) GetActionIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ActionId) {
+		return nil, false
+	}
+	return o.ActionId, true
+}
+
+// HasActionId returns a boolean if a field has been set.
+func (o *AgentsMeToolCallsRequestCallsItem) HasActionId() bool {
+	if o != nil && !IsNil(o.ActionId) {
+		return true
+	}
+
+	return false
+}
+
+// SetActionId gets a reference to the given string and assigns it to the ActionId field.
+func (o *AgentsMeToolCallsRequestCallsItem) SetActionId(v string) {
+	o.ActionId = &v
+}
+
+// GetTaskId returns the TaskId field value if set, zero value otherwise.
+func (o *AgentsMeToolCallsRequestCallsItem) GetTaskId() string {
+	if o == nil || IsNil(o.TaskId) {
+		var ret string
+		return ret
+	}
+	return *o.TaskId
+}
+
+// GetTaskIdOk returns a tuple with the TaskId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AgentsMeToolCallsRequestCallsItem) GetTaskIdOk() (*string, bool) {
+	if o == nil || IsNil(o.TaskId) {
+		return nil, false
+	}
+	return o.TaskId, true
+}
+
+// HasTaskId returns a boolean if a field has been set.
+func (o *AgentsMeToolCallsRequestCallsItem) HasTaskId() bool {
+	if o != nil && !IsNil(o.TaskId) {
+		return true
+	}
+
+	return false
+}
+
+// SetTaskId gets a reference to the given string and assigns it to the TaskId field.
+func (o *AgentsMeToolCallsRequestCallsItem) SetTaskId(v string) {
+	o.TaskId = &v
+}
+
+// GetTraceparent returns the Traceparent field value if set, zero value otherwise.
+func (o *AgentsMeToolCallsRequestCallsItem) GetTraceparent() string {
+	if o == nil || IsNil(o.Traceparent) {
+		var ret string
+		return ret
+	}
+	return *o.Traceparent
+}
+
+// GetTraceparentOk returns a tuple with the Traceparent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AgentsMeToolCallsRequestCallsItem) GetTraceparentOk() (*string, bool) {
+	if o == nil || IsNil(o.Traceparent) {
+		return nil, false
+	}
+	return o.Traceparent, true
+}
+
+// HasTraceparent returns a boolean if a field has been set.
+func (o *AgentsMeToolCallsRequestCallsItem) HasTraceparent() bool {
+	if o != nil && !IsNil(o.Traceparent) {
+		return true
+	}
+
+	return false
+}
+
+// SetTraceparent gets a reference to the given string and assigns it to the Traceparent field.
+func (o *AgentsMeToolCallsRequestCallsItem) SetTraceparent(v string) {
+	o.Traceparent = &v
+}
+
 func (o AgentsMeToolCallsRequestCallsItem) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -365,6 +467,15 @@ func (o AgentsMeToolCallsRequestCallsItem) ToMap() (map[string]interface{}, erro
 	}
 	if !IsNil(o.ErrorCode) {
 		toSerialize["error_code"] = o.ErrorCode
+	}
+	if !IsNil(o.ActionId) {
+		toSerialize["action_id"] = o.ActionId
+	}
+	if !IsNil(o.TaskId) {
+		toSerialize["task_id"] = o.TaskId
+	}
+	if !IsNil(o.Traceparent) {
+		toSerialize["traceparent"] = o.Traceparent
 	}
 	return toSerialize, nil
 }

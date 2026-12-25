@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from lumoauth_api_client.models.get_approval_status_response_approved_by import GetApprovalStatusResponseApprovedBy
 from typing import Optional, Set
@@ -36,7 +36,10 @@ class GetApprovalStatusResponse(BaseModel):
     reason: Optional[StrictStr] = None
     responded_at: Optional[datetime] = None
     approved_by: Optional[GetApprovalStatusResponseApprovedBy] = None
-    __properties: ClassVar[List[str]] = ["approval_token", "status", "task_id", "impact", "reason", "responded_at", "approved_by"]
+    max_uses: Optional[StrictInt] = Field(default=None, description="How often the approval may be redeemed.")
+    uses_remaining: Optional[StrictInt] = None
+    redeemable_until: Optional[datetime] = Field(default=None, description="Set once approved: until when the approval can be redeemed.")
+    __properties: ClassVar[List[str]] = ["approval_token", "status", "task_id", "impact", "reason", "responded_at", "approved_by", "max_uses", "uses_remaining", "redeemable_until"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -80,6 +83,11 @@ class GetApprovalStatusResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of approved_by
         if self.approved_by:
             _dict['approved_by'] = self.approved_by.to_dict()
+        # set to None if redeemable_until (nullable) is None
+        # and model_fields_set contains the field
+        if self.redeemable_until is None and "redeemable_until" in self.model_fields_set:
+            _dict['redeemable_until'] = None
+
         return _dict
 
     @classmethod
@@ -98,7 +106,10 @@ class GetApprovalStatusResponse(BaseModel):
             "impact": obj.get("impact"),
             "reason": obj.get("reason"),
             "responded_at": obj.get("responded_at"),
-            "approved_by": GetApprovalStatusResponseApprovedBy.from_dict(obj["approved_by"]) if obj.get("approved_by") is not None else None
+            "approved_by": GetApprovalStatusResponseApprovedBy.from_dict(obj["approved_by"]) if obj.get("approved_by") is not None else None,
+            "max_uses": obj.get("max_uses"),
+            "uses_remaining": obj.get("uses_remaining"),
+            "redeemable_until": obj.get("redeemable_until")
         })
         return _obj
 

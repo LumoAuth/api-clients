@@ -65,6 +65,14 @@ public class AdminAgentsGenerateTokenResponseDataTest {
     }
 
     /**
+     * Test the property 'dpopJkt'
+     */
+    @Test
+    public void dpopJktTest() {
+        // TODO: test dpopJkt
+    }
+
+    /**
      * Test the property 'jti'
      */
     @Test

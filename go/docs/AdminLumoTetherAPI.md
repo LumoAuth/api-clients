@@ -6,6 +6,8 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AdminTetherDevicesApprove**](AdminLumoTetherAPI.md#AdminTetherDevicesApprove) | **Post** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve | Approve a Lumo Tether device
 [**AdminTetherDevicesGet**](AdminLumoTetherAPI.md#AdminTetherDevicesGet) | **Get** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId} | Get a Lumo Tether device
+[**AdminTetherDevicesInventory**](AdminLumoTetherAPI.md#AdminTetherDevicesInventory) | **Get** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory | List the inventory files of a Lumo Tether device
+[**AdminTetherDevicesInventoryChanges**](AdminLumoTetherAPI.md#AdminTetherDevicesInventoryChanges) | **Get** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes | List the inventory changes of a Lumo Tether device
 [**AdminTetherDevicesList**](AdminLumoTetherAPI.md#AdminTetherDevicesList) | **Get** /orgs/{orgId}/api/v1/admin/tether/devices | List Lumo Tether devices
 [**AdminTetherDevicesRevoke**](AdminLumoTetherAPI.md#AdminTetherDevicesRevoke) | **Post** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke | Revoke a Lumo Tether device
 [**AdminTetherEventsList**](AdminLumoTetherAPI.md#AdminTetherEventsList) | **Get** /orgs/{orgId}/api/v1/admin/tether/events | List coding agent events
@@ -21,6 +23,7 @@ Method | HTTP request | Description
 [**AdminTetherSettingsGet**](AdminLumoTetherAPI.md#AdminTetherSettingsGet) | **Get** /orgs/{orgId}/api/v1/admin/tether/settings | Get the Lumo Tether settings
 [**AdminTetherSettingsUpdate**](AdminLumoTetherAPI.md#AdminTetherSettingsUpdate) | **Patch** /orgs/{orgId}/api/v1/admin/tether/settings | Update the Lumo Tether settings
 [**AdminTetherTokensCreate**](AdminLumoTetherAPI.md#AdminTetherTokensCreate) | **Post** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | Create a Lumo Tether enrollment token
+[**AdminTetherTokensDelete**](AdminLumoTetherAPI.md#AdminTetherTokensDelete) | **Delete** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token
 [**AdminTetherTokensList**](AdminLumoTetherAPI.md#AdminTetherTokensList) | **Get** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens
 [**AdminTetherTokensRevoke**](AdminLumoTetherAPI.md#AdminTetherTokensRevoke) | **Post** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token
 
@@ -157,6 +160,160 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**AdminPoppyUpdateResponse**](AdminPoppyUpdateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminTetherDevicesInventory
+
+> AdminTetherDevicesListResponse AdminTetherDevicesInventory(ctx, orgId, deviceId).Page(page).Limit(limit).Execute()
+
+List the inventory files of a Lumo Tether device
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	deviceId := "deviceId_example" // string | 
+	page := int32(56) // int32 |  (optional) (default to 1)
+	limit := int32(56) // int32 |  (optional) (default to 25)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminLumoTetherAPI.AdminTetherDevicesInventory(context.Background(), orgId, deviceId).Page(page).Limit(limit).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminLumoTetherAPI.AdminTetherDevicesInventory``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminTetherDevicesInventory`: AdminTetherDevicesListResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminLumoTetherAPI.AdminTetherDevicesInventory`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**deviceId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminTetherDevicesInventoryRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **page** | **int32** |  | [default to 1]
+ **limit** | **int32** |  | [default to 25]
+
+### Return type
+
+[**AdminTetherDevicesListResponse**](AdminTetherDevicesListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminTetherDevicesInventoryChanges
+
+> AdminTetherDevicesListResponse AdminTetherDevicesInventoryChanges(ctx, orgId, deviceId).Page(page).Limit(limit).Execute()
+
+List the inventory changes of a Lumo Tether device
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	deviceId := "deviceId_example" // string | 
+	page := int32(56) // int32 |  (optional) (default to 1)
+	limit := int32(56) // int32 |  (optional) (default to 25)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminLumoTetherAPI.AdminTetherDevicesInventoryChanges(context.Background(), orgId, deviceId).Page(page).Limit(limit).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminLumoTetherAPI.AdminTetherDevicesInventoryChanges``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminTetherDevicesInventoryChanges`: AdminTetherDevicesListResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminLumoTetherAPI.AdminTetherDevicesInventoryChanges`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**deviceId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminTetherDevicesInventoryChangesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **page** | **int32** |  | [default to 1]
+ **limit** | **int32** |  | [default to 25]
+
+### Return type
+
+[**AdminTetherDevicesListResponse**](AdminTetherDevicesListResponse.md)
 
 ### Authorization
 
@@ -353,7 +510,7 @@ func main() {
 	kind := "kind_example" // string |  (optional)
 	category := "category_example" // string |  (optional)
 	risk := "risk_example" // string |  (optional)
-	outcome := "outcome_example" // string | `blocked`: a rule stopped the action. (optional)
+	outcome := "outcome_example" // string | `blocked`: a rule stopped the action. `would_block` and `would_ask`: a rule matched and only recorded the action. `asked`: a rule put the action to a person or to the developer (the event carries `approval`). (optional)
 	from := time.Now() // string |  (optional)
 	to := time.Now() // string |  (optional)
 	cursor := "cursor_example" // string | `next_cursor` of the previous answer. (optional)
@@ -394,7 +551,7 @@ Name | Type | Description  | Notes
  **kind** | **string** |  | 
  **category** | **string** |  | 
  **risk** | **string** |  | 
- **outcome** | **string** | &#x60;blocked&#x60;: a rule stopped the action. | 
+ **outcome** | **string** | &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). | 
  **from** | **string** |  | 
  **to** | **string** |  | 
  **cursor** | **string** | &#x60;next_cursor&#x60; of the previous answer. | 
@@ -448,7 +605,7 @@ func main() {
 	kind := "kind_example" // string |  (optional)
 	category := "category_example" // string |  (optional)
 	risk := "risk_example" // string |  (optional)
-	outcome := "outcome_example" // string |  (optional)
+	outcome := "outcome_example" // string | As on the list of events. (optional)
 	from := time.Now() // string |  (optional)
 	to := time.Now() // string |  (optional)
 	cursor := "cursor_example" // string |  (optional)
@@ -489,7 +646,7 @@ Name | Type | Description  | Notes
  **kind** | **string** |  | 
  **category** | **string** |  | 
  **risk** | **string** |  | 
- **outcome** | **string** |  | 
+ **outcome** | **string** | As on the list of events. | 
  **from** | **string** |  | 
  **to** | **string** |  | 
  **cursor** | **string** |  | 
@@ -1312,6 +1469,79 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminTetherTokensDelete
+
+> MessageResponse AdminTetherTokensDelete(ctx, orgId, id).Execute()
+
+Delete a Lumo Tether enrollment token
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	id := "id_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminLumoTetherAPI.AdminTetherTokensDelete(context.Background(), orgId, id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminLumoTetherAPI.AdminTetherTokensDelete``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminTetherTokensDelete`: MessageResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminLumoTetherAPI.AdminTetherTokensDelete`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminTetherTokensDeleteRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -20,7 +20,7 @@ module LumoAuthApiClient
       @api_client = api_client
     end
     # MCP server protected resource metadata (RFC 9728)
-    # Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age=3600).
+    # Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age=60).
     # @param org_id [String] 
     # @param server_id [String] 
     # @param [Hash] opts the optional parameters
@@ -31,7 +31,7 @@ module LumoAuthApiClient
     end
 
     # MCP server protected resource metadata (RFC 9728)
-    # Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age&#x3D;3600).
+    # Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age&#x3D;60).
     # @param org_id [String] 
     # @param server_id [String] 
     # @param [Hash] opts the optional parameters
@@ -89,7 +89,7 @@ module LumoAuthApiClient
     end
 
     # Organization-level protected resource metadata (RFC 9728)
-    # Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age=3600).
+    # Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age=60; a list: max-age=3600).
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
     # @return [GetProtectedResourceMetadataRoot200Response]
@@ -99,7 +99,7 @@ module LumoAuthApiClient
     end
 
     # Organization-level protected resource metadata (RFC 9728)
-    # Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age&#x3D;3600).
+    # Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age&#x3D;60; a list: max-age&#x3D;3600).
     # @param org_id [String] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetProtectedResourceMetadataRoot200Response, Integer, Hash)>] GetProtectedResourceMetadataRoot200Response data, response status code and response headers
@@ -352,8 +352,317 @@ module LumoAuthApiClient
       return data, status_code, headers
     end
 
+    # Runtime configuration of an MCP server (server key)
+    # Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [McpServerRuntimeConfigResponse]
+    def mcp_server_runtime_config(org_id, server_id, opts = {})
+      data, _status_code, _headers = mcp_server_runtime_config_with_http_info(org_id, server_id, opts)
+      data
+    end
+
+    # Runtime configuration of an MCP server (server key)
+    # Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(McpServerRuntimeConfigResponse, Integer, Hash)>] McpServerRuntimeConfigResponse data, response status code and response headers
+    def mcp_server_runtime_config_with_http_info(org_id, server_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: McpApi.mcp_server_runtime_config ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling McpApi.mcp_server_runtime_config"
+      end
+      # verify the required parameter 'server_id' is set
+      if @api_client.config.client_side_validation && server_id.nil?
+        fail ArgumentError, "Missing the required parameter 'server_id' when calling McpApi.mcp_server_runtime_config"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'McpServerRuntimeConfigResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"McpApi.mcp_server_runtime_config",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: McpApi#mcp_server_runtime_config\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Report refused requests and the outcomes of tool calls (server key)
+    # Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. `request_refused` is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. `tool_outcome` says what happened to a tool call that LumoAuth allowed: it names the `action_id` from the response header `Lumo-Action-Id` of the decision and is stored as an action record with `reported.by = mcp_server`. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 `request_refused`.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param mcp_server_runtime_events_request [McpServerRuntimeEventsRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [McpServerRuntimeEventsResponse]
+    def mcp_server_runtime_events(org_id, server_id, mcp_server_runtime_events_request, opts = {})
+      data, _status_code, _headers = mcp_server_runtime_events_with_http_info(org_id, server_id, mcp_server_runtime_events_request, opts)
+      data
+    end
+
+    # Report refused requests and the outcomes of tool calls (server key)
+    # Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. &#x60;request_refused&#x60; is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. &#x60;tool_outcome&#x60; says what happened to a tool call that LumoAuth allowed: it names the &#x60;action_id&#x60; from the response header &#x60;Lumo-Action-Id&#x60; of the decision and is stored as an action record with &#x60;reported.by &#x3D; mcp_server&#x60;. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 &#x60;request_refused&#x60;.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param mcp_server_runtime_events_request [McpServerRuntimeEventsRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(McpServerRuntimeEventsResponse, Integer, Hash)>] McpServerRuntimeEventsResponse data, response status code and response headers
+    def mcp_server_runtime_events_with_http_info(org_id, server_id, mcp_server_runtime_events_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: McpApi.mcp_server_runtime_events ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling McpApi.mcp_server_runtime_events"
+      end
+      # verify the required parameter 'server_id' is set
+      if @api_client.config.client_side_validation && server_id.nil?
+        fail ArgumentError, "Missing the required parameter 'server_id' when calling McpApi.mcp_server_runtime_events"
+      end
+      # verify the required parameter 'mcp_server_runtime_events_request' is set
+      if @api_client.config.client_side_validation && mcp_server_runtime_events_request.nil?
+        fail ArgumentError, "Missing the required parameter 'mcp_server_runtime_events_request' when calling McpApi.mcp_server_runtime_events"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(mcp_server_runtime_events_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'McpServerRuntimeEventsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"McpApi.mcp_server_runtime_events",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: McpApi#mcp_server_runtime_events\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Whether an access token may still be used at an MCP server (server key)
+    # The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param mcp_server_runtime_token_status_request [McpServerRuntimeTokenStatusRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [McpServerRuntimeTokenStatusResponse]
+    def mcp_server_runtime_token_status(org_id, server_id, mcp_server_runtime_token_status_request, opts = {})
+      data, _status_code, _headers = mcp_server_runtime_token_status_with_http_info(org_id, server_id, mcp_server_runtime_token_status_request, opts)
+      data
+    end
+
+    # Whether an access token may still be used at an MCP server (server key)
+    # The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param mcp_server_runtime_token_status_request [McpServerRuntimeTokenStatusRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(McpServerRuntimeTokenStatusResponse, Integer, Hash)>] McpServerRuntimeTokenStatusResponse data, response status code and response headers
+    def mcp_server_runtime_token_status_with_http_info(org_id, server_id, mcp_server_runtime_token_status_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: McpApi.mcp_server_runtime_token_status ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling McpApi.mcp_server_runtime_token_status"
+      end
+      # verify the required parameter 'server_id' is set
+      if @api_client.config.client_side_validation && server_id.nil?
+        fail ArgumentError, "Missing the required parameter 'server_id' when calling McpApi.mcp_server_runtime_token_status"
+      end
+      # verify the required parameter 'mcp_server_runtime_token_status_request' is set
+      if @api_client.config.client_side_validation && mcp_server_runtime_token_status_request.nil?
+        fail ArgumentError, "Missing the required parameter 'mcp_server_runtime_token_status_request' when calling McpApi.mcp_server_runtime_token_status"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(mcp_server_runtime_token_status_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'McpServerRuntimeTokenStatusResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"McpApi.mcp_server_runtime_token_status",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: McpApi#mcp_server_runtime_token_status\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Report the tools that an MCP server serves (server key)
+    # Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param mcp_server_runtime_tools_request [McpServerRuntimeToolsRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [McpServerRuntimeToolsResponse]
+    def mcp_server_runtime_tools(org_id, server_id, mcp_server_runtime_tools_request, opts = {})
+      data, _status_code, _headers = mcp_server_runtime_tools_with_http_info(org_id, server_id, mcp_server_runtime_tools_request, opts)
+      data
+    end
+
+    # Report the tools that an MCP server serves (server key)
+    # Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param mcp_server_runtime_tools_request [McpServerRuntimeToolsRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(McpServerRuntimeToolsResponse, Integer, Hash)>] McpServerRuntimeToolsResponse data, response status code and response headers
+    def mcp_server_runtime_tools_with_http_info(org_id, server_id, mcp_server_runtime_tools_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: McpApi.mcp_server_runtime_tools ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling McpApi.mcp_server_runtime_tools"
+      end
+      # verify the required parameter 'server_id' is set
+      if @api_client.config.client_side_validation && server_id.nil?
+        fail ArgumentError, "Missing the required parameter 'server_id' when calling McpApi.mcp_server_runtime_tools"
+      end
+      # verify the required parameter 'mcp_server_runtime_tools_request' is set
+      if @api_client.config.client_side_validation && mcp_server_runtime_tools_request.nil?
+        fail ArgumentError, "Missing the required parameter 'mcp_server_runtime_tools_request' when calling McpApi.mcp_server_runtime_tools"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(mcp_server_runtime_tools_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'McpServerRuntimeToolsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"McpApi.mcp_server_runtime_tools",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: McpApi#mcp_server_runtime_tools\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Per-tool authorization for an MCP server (server credential)
-    # Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server's tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller's token.
+    # Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server's tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller's token. With `tool` the call decides one tool, writes an audit entry and counts the call against the limit rules for the action `mcp:<server id>:<tool>` when an agent makes it; the response header `Lumo-Action-Id` names the decision. An assertion of the server key is accepted once on this form. With `tools` (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
     # @param org_id [String] 
     # @param server_id [String] 
     # @param mcp_server_tool_authorize_request [McpServerToolAuthorizeRequest] 
@@ -365,7 +674,7 @@ module LumoAuthApiClient
     end
 
     # Per-tool authorization for an MCP server (server credential)
-    # Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller&#39;s token.
+    # Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller&#39;s token. With &#x60;tool&#x60; the call decides one tool, writes an audit entry and counts the call against the limit rules for the action &#x60;mcp:&lt;server id&gt;:&lt;tool&gt;&#x60; when an agent makes it; the response header &#x60;Lumo-Action-Id&#x60; names the decision. An assertion of the server key is accepted once on this form. With &#x60;tools&#x60; (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
     # @param org_id [String] 
     # @param server_id [String] 
     # @param mcp_server_tool_authorize_request [McpServerToolAuthorizeRequest] 

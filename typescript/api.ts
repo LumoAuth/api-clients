@@ -16,6 +16,8 @@
 
 export * from './api/aauth-api';
 export * from './api/admin-abac-api';
+export * from './api/admin-action-records-api';
+export * from './api/admin-agent-stops-api';
 export * from './api/admin-agents-api';
 export * from './api/admin-audit-logs-api';
 export * from './api/admin-cross-app-access-api';

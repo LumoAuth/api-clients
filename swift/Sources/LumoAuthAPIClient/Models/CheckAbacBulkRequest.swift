@@ -14,7 +14,7 @@ public struct CheckAbacBulkRequest: Codable, JSONEncodable, Hashable {
 
     /** Each {\"resourceType\", \"action\", \"resourceId\"}. */
     public var checks: [[String: AnyCodable]]
-    /** Ask about this user instead of the caller, for every check. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key. */
+    /** Ask about this user instead of the caller, for every check. Needs the `authz:check` scope. Required with an API key. */
     public var userId: UUID?
     public var environment: [String: AnyCodable]?
 

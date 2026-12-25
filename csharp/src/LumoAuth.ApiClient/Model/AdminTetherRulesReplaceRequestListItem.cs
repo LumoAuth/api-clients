@@ -34,8 +34,9 @@ namespace LumoAuth.ApiClient.Model
     public partial class AdminTetherRulesReplaceRequestListItem : IValidatableObject
     {
         /// <summary>
-        /// Defines Effect
+        /// ask: the action waits until a person answers; without an answer in time it is blocked.
         /// </summary>
+        /// <value>ask: the action waits until a person answers; without an answer in time it is blocked.</value>
         [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
         public enum EffectEnum
         {
@@ -55,15 +56,94 @@ namespace LumoAuth.ApiClient.Model
             /// Enum Deny for value: deny
             /// </summary>
             [EnumMember(Value = "deny")]
-            Deny = 2
+            Deny = 2,
+
+            /// <summary>
+            /// Enum Ask for value: ask
+            /// </summary>
+            [EnumMember(Value = "ask")]
+            Ask = 3
         }
 
 
         /// <summary>
-        /// Gets or Sets Effect
+        /// ask: the action waits until a person answers; without an answer in time it is blocked.
         /// </summary>
+        /// <value>ask: the action waits until a person answers; without an answer in time it is blocked.</value>
         [DataMember(Name = "effect", IsRequired = true, EmitDefaultValue = true)]
         public EffectEnum Effect { get; set; }
+        /// <summary>
+        /// How serious a match is, for alerts.
+        /// </summary>
+        /// <value>How serious a match is, for alerts.</value>
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
+        public enum SeverityEnum
+        {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
+            /// <summary>
+            /// Enum Low for value: low
+            /// </summary>
+            [EnumMember(Value = "low")]
+            Low = 1,
+
+            /// <summary>
+            /// Enum Medium for value: medium
+            /// </summary>
+            [EnumMember(Value = "medium")]
+            Medium = 2,
+
+            /// <summary>
+            /// Enum High for value: high
+            /// </summary>
+            [EnumMember(Value = "high")]
+            High = 3
+        }
+
+
+        /// <summary>
+        /// How serious a match is, for alerts.
+        /// </summary>
+        /// <value>How serious a match is, for alerts.</value>
+        [DataMember(Name = "severity", EmitDefaultValue = false)]
+        public SeverityEnum? Severity { get; set; }
+        /// <summary>
+        /// Deny and Ask rules only. monitor: this rule records what it would have done.
+        /// </summary>
+        /// <value>Deny and Ask rules only. monitor: this rule records what it would have done.</value>
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
+        public enum ModeEnum
+        {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
+            /// <summary>
+            /// Enum Enforce for value: enforce
+            /// </summary>
+            [EnumMember(Value = "enforce")]
+            Enforce = 1,
+
+            /// <summary>
+            /// Enum Monitor for value: monitor
+            /// </summary>
+            [EnumMember(Value = "monitor")]
+            Monitor = 2
+        }
+
+
+        /// <summary>
+        /// Deny and Ask rules only. monitor: this rule records what it would have done.
+        /// </summary>
+        /// <value>Deny and Ask rules only. monitor: this rule records what it would have done.</value>
+        [DataMember(Name = "mode", EmitDefaultValue = false)]
+        public ModeEnum? Mode { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="AdminTetherRulesReplaceRequestListItem" /> class.
         /// </summary>
@@ -74,11 +154,15 @@ namespace LumoAuth.ApiClient.Model
         /// </summary>
         /// <param name="id">id.</param>
         /// <param name="name">name (required).</param>
-        /// <param name="effect">effect (required).</param>
+        /// <param name="effect">ask: the action waits until a person answers; without an answer in time it is blocked. (required).</param>
         /// <param name="enabled">enabled (default to true).</param>
+        /// <param name="severity">How serious a match is, for alerts. (default to SeverityEnum.Medium).</param>
+        /// <param name="mode">Deny and Ask rules only. monitor: this rule records what it would have done. (default to ModeEnum.Enforce).</param>
+        /// <param name="monitorUntil">Deny and Ask rules with mode monitor: the day (UTC) from which the rule enforces by itself..</param>
+        /// <param name="approver">Ask rules only: who answers. &#x60;{\&quot;type\&quot;:\&quot;admins\&quot;}&#x60; (default), &#x60;{\&quot;type\&quot;:\&quot;user\&quot;,\&quot;user_id\&quot;:\&quot;&lt;id of a user of this organization&gt;\&quot;}&#x60; or &#x60;{\&quot;type\&quot;:\&quot;self\&quot;}&#x60; (the developer confirms in the coding tool)..</param>
         /// <param name="match">tools, capabilities, risks, commands, paths, mcp_servers, repos: lists of text. Every list that is sent must match. (required).</param>
         /// <param name="message">message.</param>
-        public AdminTetherRulesReplaceRequestListItem(string id = default, string name = default, EffectEnum effect = default, bool enabled = true, Dictionary<string, List<string>> match = default, string message = default)
+        public AdminTetherRulesReplaceRequestListItem(string id = default, string name = default, EffectEnum effect = default, bool enabled = true, SeverityEnum? severity = SeverityEnum.Medium, ModeEnum? mode = ModeEnum.Enforce, DateOnly? monitorUntil = default, Dictionary<string, Object> approver = default, Dictionary<string, List<string>> match = default, string message = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -95,6 +179,10 @@ namespace LumoAuth.ApiClient.Model
             this.Match = match;
             this.Id = id;
             this.Enabled = enabled;
+            this.Severity = severity;
+            this.Mode = mode;
+            this.MonitorUntil = monitorUntil;
+            this.Approver = approver;
             this.Message = message;
         }
 
@@ -118,6 +206,20 @@ namespace LumoAuth.ApiClient.Model
         /// </summary>
         [DataMember(Name = "enabled", EmitDefaultValue = true)]
         public bool Enabled { get; set; }
+
+        /// <summary>
+        /// Deny and Ask rules with mode monitor: the day (UTC) from which the rule enforces by itself.
+        /// </summary>
+        /// <value>Deny and Ask rules with mode monitor: the day (UTC) from which the rule enforces by itself.</value>
+        [DataMember(Name = "monitor_until", EmitDefaultValue = true)]
+        public DateOnly? MonitorUntil { get; set; }
+
+        /// <summary>
+        /// Ask rules only: who answers. &#x60;{\&quot;type\&quot;:\&quot;admins\&quot;}&#x60; (default), &#x60;{\&quot;type\&quot;:\&quot;user\&quot;,\&quot;user_id\&quot;:\&quot;&lt;id of a user of this organization&gt;\&quot;}&#x60; or &#x60;{\&quot;type\&quot;:\&quot;self\&quot;}&#x60; (the developer confirms in the coding tool).
+        /// </summary>
+        /// <value>Ask rules only: who answers. &#x60;{\&quot;type\&quot;:\&quot;admins\&quot;}&#x60; (default), &#x60;{\&quot;type\&quot;:\&quot;user\&quot;,\&quot;user_id\&quot;:\&quot;&lt;id of a user of this organization&gt;\&quot;}&#x60; or &#x60;{\&quot;type\&quot;:\&quot;self\&quot;}&#x60; (the developer confirms in the coding tool).</value>
+        [DataMember(Name = "approver", EmitDefaultValue = false)]
+        public Dictionary<string, Object> Approver { get; set; }
 
         /// <summary>
         /// tools, capabilities, risks, commands, paths, mcp_servers, repos: lists of text. Every list that is sent must match.
@@ -144,6 +246,10 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Effect: ").Append(Effect).Append("\n");
             sb.Append("  Enabled: ").Append(Enabled).Append("\n");
+            sb.Append("  Severity: ").Append(Severity).Append("\n");
+            sb.Append("  Mode: ").Append(Mode).Append("\n");
+            sb.Append("  MonitorUntil: ").Append(MonitorUntil).Append("\n");
+            sb.Append("  Approver: ").Append(Approver).Append("\n");
             sb.Append("  Match: ").Append(Match).Append("\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
             sb.Append("}\n");

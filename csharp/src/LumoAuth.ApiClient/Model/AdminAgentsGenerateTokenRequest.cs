@@ -38,12 +38,14 @@ namespace LumoAuth.ApiClient.Model
         /// </summary>
         /// <param name="expiresIn">Token lifetime in seconds. Default 3600, minimum 60, at most 86400 (24 hours). Above 3600 only together with &#x60;resource&#x60;: a long-lived token is always bound to one MCP server, never to the organization API..</param>
         /// <param name="scopes">Optional subset of the agent&#39;s capabilities to carry in the token. Omit for all of them; a scope the agent does not have is rejected with 400..</param>
-        /// <param name="resource">Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server&#39;s token lifetime. Servers that require DPoP are refused with 400..</param>
-        public AdminAgentsGenerateTokenRequest(int expiresIn = default, List<string> scopes = default, string resource = default)
+        /// <param name="resource">Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server&#39;s token lifetime. A server that requires DPoP needs &#x60;dpopJkt&#x60; too..</param>
+        /// <param name="dpopJkt">Optional. The RFC 7638 SHA-256 thumbprint of the public JWK of the key that will present the token. The token then carries it as &#x60;cnf.jkt&#x60; (RFC 9449), &#x60;tokenType&#x60; is &#x60;DPoP&#x60;, and every request with the token needs a DPoP proof signed with that key. Required for an agent that only takes DPoP-bound tokens and for an MCP server that requires DPoP. The spelling &#x60;dpop_jkt&#x60; is accepted too..</param>
+        public AdminAgentsGenerateTokenRequest(int expiresIn = default, List<string> scopes = default, string resource = default, string dpopJkt = default)
         {
             this.ExpiresIn = expiresIn;
             this.Scopes = scopes;
             this.Resource = resource;
+            this.DpopJkt = dpopJkt;
         }
 
         /// <summary>
@@ -67,14 +69,24 @@ namespace LumoAuth.ApiClient.Model
         public List<string> Scopes { get; set; }
 
         /// <summary>
-        /// Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server&#39;s token lifetime. Servers that require DPoP are refused with 400.
+        /// Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server&#39;s token lifetime. A server that requires DPoP needs &#x60;dpopJkt&#x60; too.
         /// </summary>
-        /// <value>Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server&#39;s token lifetime. Servers that require DPoP are refused with 400.</value>
+        /// <value>Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server&#39;s token lifetime. A server that requires DPoP needs &#x60;dpopJkt&#x60; too.</value>
         /*
         <example>https://invoices.example.com/mcp</example>
         */
         [DataMember(Name = "resource", EmitDefaultValue = false)]
         public string Resource { get; set; }
+
+        /// <summary>
+        /// Optional. The RFC 7638 SHA-256 thumbprint of the public JWK of the key that will present the token. The token then carries it as &#x60;cnf.jkt&#x60; (RFC 9449), &#x60;tokenType&#x60; is &#x60;DPoP&#x60;, and every request with the token needs a DPoP proof signed with that key. Required for an agent that only takes DPoP-bound tokens and for an MCP server that requires DPoP. The spelling &#x60;dpop_jkt&#x60; is accepted too.
+        /// </summary>
+        /// <value>Optional. The RFC 7638 SHA-256 thumbprint of the public JWK of the key that will present the token. The token then carries it as &#x60;cnf.jkt&#x60; (RFC 9449), &#x60;tokenType&#x60; is &#x60;DPoP&#x60;, and every request with the token needs a DPoP proof signed with that key. Required for an agent that only takes DPoP-bound tokens and for an MCP server that requires DPoP. The spelling &#x60;dpop_jkt&#x60; is accepted too.</value>
+        /*
+        <example>0ZcOCORZNYy-DWpqq30jZyJGHTN0d2HglBV3uiguA4I</example>
+        */
+        [DataMember(Name = "dpopJkt", EmitDefaultValue = false)]
+        public string DpopJkt { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -87,6 +99,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  ExpiresIn: ").Append(ExpiresIn).Append("\n");
             sb.Append("  Scopes: ").Append(Scopes).Append("\n");
             sb.Append("  Resource: ").Append(Resource).Append("\n");
+            sb.Append("  DpopJkt: ").Append(DpopJkt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -107,6 +120,15 @@ namespace LumoAuth.ApiClient.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            if (this.DpopJkt != null) {
+                // DpopJkt (string) pattern
+                Regex regexDpopJkt = new Regex(@"^[A-Za-z0-9_-]{43}$", RegexOptions.CultureInvariant);
+                if (!regexDpopJkt.Match(this.DpopJkt).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DpopJkt, must match a pattern of " + regexDpopJkt, new [] { "DpopJkt" });
+                }
+            }
+
             yield break;
         }
     }

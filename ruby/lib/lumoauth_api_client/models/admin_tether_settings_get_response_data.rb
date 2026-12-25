@@ -23,12 +23,58 @@ module LumoAuthApiClient
     # The period in force: the shorter of the own period and the plan's. null: no limit.
     attr_accessor :effective_retention_days
 
+    # What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done.
+    attr_accessor :mode
+
+    # Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce.
+    attr_accessor :mode_reason
+
+    # Lumo Tether device seats that the organization holds. Rules deny while every enrolled device has a seat.
+    attr_accessor :device_seats
+
+    # Devices that hold a place now: active devices, and waiting ones while approval is required.
+    attr_accessor :devices
+
+    # How many devices the organization may have. The larger of free_devices and device_seats; exactly device_seats while the mode is enforce for the plan. null: no limit.
+    attr_accessor :device_allowance
+
+    # Devices that every plan records at no charge.
+    attr_accessor :free_devices
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'require_device_approval' => :'require_device_approval',
         :'retention_days' => :'retention_days',
-        :'effective_retention_days' => :'effective_retention_days'
+        :'effective_retention_days' => :'effective_retention_days',
+        :'mode' => :'mode',
+        :'mode_reason' => :'mode_reason',
+        :'device_seats' => :'device_seats',
+        :'devices' => :'devices',
+        :'device_allowance' => :'device_allowance',
+        :'free_devices' => :'free_devices'
       }
     end
 
@@ -47,7 +93,13 @@ module LumoAuthApiClient
       {
         :'require_device_approval' => :'Boolean',
         :'retention_days' => :'Integer',
-        :'effective_retention_days' => :'Integer'
+        :'effective_retention_days' => :'Integer',
+        :'mode' => :'String',
+        :'mode_reason' => :'String',
+        :'device_seats' => :'Integer',
+        :'devices' => :'Integer',
+        :'device_allowance' => :'Integer',
+        :'free_devices' => :'Integer'
       }
     end
 
@@ -55,7 +107,9 @@ module LumoAuthApiClient
     def self.openapi_nullable
       Set.new([
         :'retention_days',
-        :'effective_retention_days'
+        :'effective_retention_days',
+        :'mode_reason',
+        :'device_allowance',
       ])
     end
 
@@ -86,6 +140,30 @@ module LumoAuthApiClient
       if attributes.key?(:'effective_retention_days')
         self.effective_retention_days = attributes[:'effective_retention_days']
       end
+
+      if attributes.key?(:'mode')
+        self.mode = attributes[:'mode']
+      end
+
+      if attributes.key?(:'mode_reason')
+        self.mode_reason = attributes[:'mode_reason']
+      end
+
+      if attributes.key?(:'device_seats')
+        self.device_seats = attributes[:'device_seats']
+      end
+
+      if attributes.key?(:'devices')
+        self.devices = attributes[:'devices']
+      end
+
+      if attributes.key?(:'device_allowance')
+        self.device_allowance = attributes[:'device_allowance']
+      end
+
+      if attributes.key?(:'free_devices')
+        self.free_devices = attributes[:'free_devices']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -100,7 +178,25 @@ module LumoAuthApiClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      mode_validator = EnumAttributeValidator.new('String', ["enforce", "record"])
+      return false unless mode_validator.valid?(@mode)
+      mode_reason_validator = EnumAttributeValidator.new('String', ["plan", "seats", "trial"])
+      return false unless mode_reason_validator.valid?(@mode_reason)
       true
+    end
+
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
+    # @param [Object] mode Object to be assigned
+    def mode=(mode)
+      @mode = mode
+    end
+
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
+    # @param [Object] mode_reason Object to be assigned
+    def mode_reason=(mode_reason)
+      @mode_reason = mode_reason
     end
 
     # Checks equality by comparing each attribute.
@@ -110,7 +206,13 @@ module LumoAuthApiClient
       self.class == o.class &&
           require_device_approval == o.require_device_approval &&
           retention_days == o.retention_days &&
-          effective_retention_days == o.effective_retention_days
+          effective_retention_days == o.effective_retention_days &&
+          mode == o.mode &&
+          mode_reason == o.mode_reason &&
+          device_seats == o.device_seats &&
+          devices == o.devices &&
+          device_allowance == o.device_allowance &&
+          free_devices == o.free_devices
     end
 
     # @see the `==` method
@@ -122,7 +224,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [require_device_approval, retention_days, effective_retention_days].hash
+      [require_device_approval, retention_days, effective_retention_days, mode, mode_reason, device_seats, devices, device_allowance, free_devices].hash
     end
 
     # Builds the object from hash

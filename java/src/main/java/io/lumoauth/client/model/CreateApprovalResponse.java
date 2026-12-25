@@ -20,6 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.net.URI;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -51,7 +52,7 @@ import io.lumoauth.client.JSON;
 /**
  * CreateApprovalResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class CreateApprovalResponse {
   public static final String SERIALIZED_NAME_APPROVAL_TOKEN = "approval_token";
   @SerializedName(SERIALIZED_NAME_APPROVAL_TOKEN)
@@ -88,6 +89,8 @@ public class CreateApprovalResponse {
     SLACK("slack"),
     
     DISCORD("discord"),
+    
+    INBOX("inbox"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
@@ -138,6 +141,11 @@ public class CreateApprovalResponse {
   @SerializedName(SERIALIZED_NAME_DELIVERY)
   @javax.annotation.Nullable
   private List<DeliveryEnum> delivery = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_APPROVAL_URL = "approval_url";
+  @SerializedName(SERIALIZED_NAME_APPROVAL_URL)
+  @javax.annotation.Nullable
+  private URI approvalUrl;
 
   public CreateApprovalResponse() {
   }
@@ -251,7 +259,7 @@ public class CreateApprovalResponse {
   }
 
   /**
-   * Where the request went: &#x60;push&#x60; (the LumoAuth app), &#x60;slack&#x60;, &#x60;discord&#x60;.
+   * Where the request went: &#x60;push&#x60; (the LumoAuth app), &#x60;slack&#x60;, &#x60;discord&#x60;, &#x60;inbox&#x60; (the owner&#39;s approvals inbox in the portal; only for a request without on_behalf_of).
    * @return delivery
    */
   @javax.annotation.Nullable
@@ -261,6 +269,25 @@ public class CreateApprovalResponse {
 
   public void setDelivery(@javax.annotation.Nullable List<DeliveryEnum> delivery) {
     this.delivery = delivery;
+  }
+
+
+  public CreateApprovalResponse approvalUrl(@javax.annotation.Nullable URI approvalUrl) {
+    this.approvalUrl = approvalUrl;
+    return this;
+  }
+
+  /**
+   * Only for a request without on_behalf_of: the page where the owner answers after signing in. The address carries no credential; show it to the person who runs the agent.
+   * @return approvalUrl
+   */
+  @javax.annotation.Nullable
+  public URI getApprovalUrl() {
+    return approvalUrl;
+  }
+
+  public void setApprovalUrl(@javax.annotation.Nullable URI approvalUrl) {
+    this.approvalUrl = approvalUrl;
   }
 
 
@@ -279,12 +306,13 @@ public class CreateApprovalResponse {
         Objects.equals(this.expiresAt, createApprovalResponse.expiresAt) &&
         Objects.equals(this.taskId, createApprovalResponse.taskId) &&
         Objects.equals(this.impact, createApprovalResponse.impact) &&
-        Objects.equals(this.delivery, createApprovalResponse.delivery);
+        Objects.equals(this.delivery, createApprovalResponse.delivery) &&
+        Objects.equals(this.approvalUrl, createApprovalResponse.approvalUrl);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(approvalToken, status, expiresAt, taskId, impact, delivery);
+    return Objects.hash(approvalToken, status, expiresAt, taskId, impact, delivery, approvalUrl);
   }
 
   @Override
@@ -297,6 +325,7 @@ public class CreateApprovalResponse {
     sb.append("    taskId: ").append(toIndentedString(taskId)).append("\n");
     sb.append("    impact: ").append(toIndentedString(impact)).append("\n");
     sb.append("    delivery: ").append(toIndentedString(delivery)).append("\n");
+    sb.append("    approvalUrl: ").append(toIndentedString(approvalUrl)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -318,7 +347,7 @@ public class CreateApprovalResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("approval_token", "status", "expires_at", "task_id", "impact", "delivery"));
+    openapiFields = new HashSet<String>(Arrays.asList("approval_token", "status", "expires_at", "task_id", "impact", "delivery", "approval_url"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -355,6 +384,9 @@ public class CreateApprovalResponse {
       // ensure the optional json data is an array if present
       if (jsonObj.get("delivery") != null && !jsonObj.get("delivery").isJsonNull() && !jsonObj.get("delivery").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `delivery` to be an array in the JSON string but got `%s`", jsonObj.get("delivery").toString()));
+      }
+      if ((jsonObj.get("approval_url") != null && !jsonObj.get("approval_url").isJsonNull()) && !jsonObj.get("approval_url").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `approval_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("approval_url").toString()));
       }
   }
 

@@ -21,8 +21,23 @@ module LumoAuthApiClient
     # Optional resource/attribute context for the decision.
     attr_accessor :context
 
+    # What the call is worth, as a decimal string. Required for an action that has an amount limit. Used by limit rules only.
+    attr_accessor :amount
+
+    # ISO 4217 code of amount.
+    attr_accessor :currency
+
+    # The user whom the agent acts for (id or email). Used by limit rules with the scope user.
+    attr_accessor :on_behalf_of
+
     # Which decisions go to the audit log. denials (default): refusals only. always: allowed decisions too (agent.capability_check_allowed), for a tool-call hook that wants every decision on record.
     attr_accessor :audit
+
+    # Agent callers: the task that this question belongs to. Limit rules per task count by it, and it is kept on the action record, so the records of one task can be read together. A value of another form is refused with 400 invalid_request and field task_id.
+    attr_accessor :task_id
+
+    # Agent callers: SHA-256 of the arguments of the call that the question is about. Only the digest is kept, on the action record.
+    attr_accessor :arguments_digest
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -51,7 +66,12 @@ module LumoAuthApiClient
       {
         :'action' => :'action',
         :'context' => :'context',
-        :'audit' => :'audit'
+        :'amount' => :'amount',
+        :'currency' => :'currency',
+        :'on_behalf_of' => :'on_behalf_of',
+        :'audit' => :'audit',
+        :'task_id' => :'task_id',
+        :'arguments_digest' => :'arguments_digest'
       }
     end
 
@@ -70,7 +90,12 @@ module LumoAuthApiClient
       {
         :'action' => :'String',
         :'context' => :'Object',
-        :'audit' => :'String'
+        :'amount' => :'String',
+        :'currency' => :'String',
+        :'on_behalf_of' => :'String',
+        :'audit' => :'String',
+        :'task_id' => :'String',
+        :'arguments_digest' => :'String'
       }
     end
 
@@ -104,10 +129,30 @@ module LumoAuthApiClient
         self.context = attributes[:'context']
       end
 
+      if attributes.key?(:'amount')
+        self.amount = attributes[:'amount']
+      end
+
+      if attributes.key?(:'currency')
+        self.currency = attributes[:'currency']
+      end
+
+      if attributes.key?(:'on_behalf_of')
+        self.on_behalf_of = attributes[:'on_behalf_of']
+      end
+
       if attributes.key?(:'audit')
         self.audit = attributes[:'audit']
       else
         self.audit = 'denials'
+      end
+
+      if attributes.key?(:'task_id')
+        self.task_id = attributes[:'task_id']
+      end
+
+      if attributes.key?(:'arguments_digest')
+        self.arguments_digest = attributes[:'arguments_digest']
       end
     end
 
@@ -116,6 +161,20 @@ module LumoAuthApiClient
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@task_id.nil? && @task_id.to_s.length > 100
+        invalid_properties.push('invalid value for "task_id", the character length must be smaller than or equal to 100.')
+      end
+
+      pattern = Regexp.new(/^[A-Za-z0-9_.:-]{1,100}$/)
+      if !@task_id.nil? && @task_id !~ pattern
+        invalid_properties.push("invalid value for \"task_id\", must conform to the pattern #{pattern}.")
+      end
+
+      pattern = Regexp.new(/^sha256:[0-9a-f]{64}$/)
+      if !@arguments_digest.nil? && @arguments_digest !~ pattern
+        invalid_properties.push("invalid value for \"arguments_digest\", must conform to the pattern #{pattern}.")
+      end
+
       invalid_properties
     end
 
@@ -125,6 +184,9 @@ module LumoAuthApiClient
       warn '[DEPRECATED] the `valid?` method is obsolete'
       audit_validator = EnumAttributeValidator.new('String', ["denials", "always"])
       return false unless audit_validator.valid?(@audit)
+      return false if !@task_id.nil? && @task_id.to_s.length > 100
+      return false if !@task_id.nil? && @task_id !~ Regexp.new(/^[A-Za-z0-9_.:-]{1,100}$/)
+      return false if !@arguments_digest.nil? && @arguments_digest !~ Regexp.new(/^sha256:[0-9a-f]{64}$/)
       true
     end
 
@@ -135,6 +197,40 @@ module LumoAuthApiClient
       @audit = audit
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] task_id Value to be assigned
+    def task_id=(task_id)
+      if task_id.nil?
+        fail ArgumentError, 'task_id cannot be nil'
+      end
+
+      if task_id.to_s.length > 100
+        fail ArgumentError, 'invalid value for "task_id", the character length must be smaller than or equal to 100.'
+      end
+
+      pattern = Regexp.new(/^[A-Za-z0-9_.:-]{1,100}$/)
+      if task_id !~ pattern
+        fail ArgumentError, "invalid value for \"task_id\", must conform to the pattern #{pattern}."
+      end
+
+      @task_id = task_id
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] arguments_digest Value to be assigned
+    def arguments_digest=(arguments_digest)
+      if arguments_digest.nil?
+        fail ArgumentError, 'arguments_digest cannot be nil'
+      end
+
+      pattern = Regexp.new(/^sha256:[0-9a-f]{64}$/)
+      if arguments_digest !~ pattern
+        fail ArgumentError, "invalid value for \"arguments_digest\", must conform to the pattern #{pattern}."
+      end
+
+      @arguments_digest = arguments_digest
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -142,7 +238,12 @@ module LumoAuthApiClient
       self.class == o.class &&
           action == o.action &&
           context == o.context &&
-          audit == o.audit
+          amount == o.amount &&
+          currency == o.currency &&
+          on_behalf_of == o.on_behalf_of &&
+          audit == o.audit &&
+          task_id == o.task_id &&
+          arguments_digest == o.arguments_digest
     end
 
     # @see the `==` method
@@ -154,7 +255,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [action, context, audit].hash
+      [action, context, amount, currency, on_behalf_of, audit, task_id, arguments_digest].hash
     end
 
     # Builds the object from hash

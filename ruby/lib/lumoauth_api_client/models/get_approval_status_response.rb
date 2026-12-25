@@ -29,6 +29,14 @@ module LumoAuthApiClient
 
     attr_accessor :approved_by
 
+    # How often the approval may be redeemed.
+    attr_accessor :max_uses
+
+    attr_accessor :uses_remaining
+
+    # Set once approved: until when the approval can be redeemed.
+    attr_accessor :redeemable_until
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -38,7 +46,10 @@ module LumoAuthApiClient
         :'impact' => :'impact',
         :'reason' => :'reason',
         :'responded_at' => :'responded_at',
-        :'approved_by' => :'approved_by'
+        :'approved_by' => :'approved_by',
+        :'max_uses' => :'max_uses',
+        :'uses_remaining' => :'uses_remaining',
+        :'redeemable_until' => :'redeemable_until'
       }
     end
 
@@ -61,13 +72,17 @@ module LumoAuthApiClient
         :'impact' => :'String',
         :'reason' => :'String',
         :'responded_at' => :'Time',
-        :'approved_by' => :'GetApprovalStatusResponseApprovedBy'
+        :'approved_by' => :'GetApprovalStatusResponseApprovedBy',
+        :'max_uses' => :'Integer',
+        :'uses_remaining' => :'Integer',
+        :'redeemable_until' => :'Time'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'redeemable_until'
       ])
     end
 
@@ -114,6 +129,18 @@ module LumoAuthApiClient
       if attributes.key?(:'approved_by')
         self.approved_by = attributes[:'approved_by']
       end
+
+      if attributes.key?(:'max_uses')
+        self.max_uses = attributes[:'max_uses']
+      end
+
+      if attributes.key?(:'uses_remaining')
+        self.uses_remaining = attributes[:'uses_remaining']
+      end
+
+      if attributes.key?(:'redeemable_until')
+        self.redeemable_until = attributes[:'redeemable_until']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -142,7 +169,10 @@ module LumoAuthApiClient
           impact == o.impact &&
           reason == o.reason &&
           responded_at == o.responded_at &&
-          approved_by == o.approved_by
+          approved_by == o.approved_by &&
+          max_uses == o.max_uses &&
+          uses_remaining == o.uses_remaining &&
+          redeemable_until == o.redeemable_until
     end
 
     # @see the `==` method
@@ -154,7 +184,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [approval_token, status, task_id, impact, reason, responded_at, approved_by].hash
+      [approval_token, status, task_id, impact, reason, responded_at, approved_by, max_uses, uses_remaining, redeemable_until].hash
     end
 
     # Builds the object from hash

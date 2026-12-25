@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,9 +28,24 @@ class McpServerToolAuthorizeResponse(BaseModel):
     McpServerToolAuthorizeResponse
     """ # noqa: E501
     allowed: Optional[StrictBool] = None
+    reason: Optional[StrictStr] = None
+    max_age: Optional[StrictInt] = Field(default=None, description="Single form, allowed answers: seconds for which the MCP server may reuse this answer. 0 when a limit rule counted the call: ask again for every call.")
+    limit: Optional[Dict[str, Any]] = Field(default=None, description="With reason limit_exceeded: the rule that refused the call (limit_id, rule, reason, action, scope, window, …).")
+    retry_after: Optional[StrictInt] = Field(default=None, description="With reason limit_exceeded: seconds until the window of the rule ends.")
+    message: Optional[StrictStr] = Field(default=None, description="With reason limit_exceeded: one sentence for the caller.")
+    needs_approval: Optional[StrictBool] = Field(default=None, description="With reason limit_exceeded: the rule sends a call above the ceiling to a person.")
+    tier: Optional[StrictStr] = Field(default=None, description="The kind of the tool: one of the six kinds of the LumoAuth Guard.")
+    effect: Optional[StrictStr] = None
     subject: Optional[Dict[str, Any]] = None
     resource: Optional[Dict[str, Any]] = None
-    __properties: ClassVar[List[str]] = ["allowed", "subject", "resource"]
+    decisions: Optional[Dict[str, Any]] = Field(default=None, description="List form only: tool name to {allowed, reason, tier, effect}.")
+    __properties: ClassVar[List[str]] = ["allowed", "reason", "max_age", "limit", "retry_after", "message", "needs_approval", "tier", "effect", "subject", "resource", "decisions"]
+
+    # `reason` is one of: 'granted', 'everyone', 'approved', 'no_matching_grant', 'blocked_by_policy', 'approval_required', 'tool_not_approved', 'tool_not_grantable', 'limit_exceeded'. Another value is kept as it is: a newer server can send it.
+
+    # `tier` is one of: 'read', 'write', 'execute', 'external', 'destructive', 'admin'. Another value is kept as it is: a newer server can send it.
+
+    # `effect` is one of: 'grant', 'everyone', 'ask', 'block'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -71,6 +86,11 @@ class McpServerToolAuthorizeResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if retry_after (nullable) is None
+        # and model_fields_set contains the field
+        if self.retry_after is None and "retry_after" in self.model_fields_set:
+            _dict['retry_after'] = None
+
         return _dict
 
     @classmethod
@@ -84,8 +104,17 @@ class McpServerToolAuthorizeResponse(BaseModel):
 
         _obj = cls.model_validate({
             "allowed": obj.get("allowed"),
+            "reason": obj.get("reason"),
+            "max_age": obj.get("max_age"),
+            "limit": obj.get("limit"),
+            "retry_after": obj.get("retry_after"),
+            "message": obj.get("message"),
+            "needs_approval": obj.get("needs_approval"),
+            "tier": obj.get("tier"),
+            "effect": obj.get("effect"),
             "subject": obj.get("subject"),
-            "resource": obj.get("resource")
+            "resource": obj.get("resource"),
+            "decisions": obj.get("decisions")
         })
         return _obj
 

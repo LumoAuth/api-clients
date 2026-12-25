@@ -42,6 +42,24 @@ export interface AdminTetherRulesReplaceRequest {
      */
     'message'?: string;
     /**
+     * monitor: every rule records what it would have done and blocks nothing. enforce: Deny and Ask rules apply, except the rules that are in monitor mode themselves. A new organization starts with monitor. Not sent: no change.
+     * @type {string}
+     * @memberof AdminTetherRulesReplaceRequest
+     */
+    'mode'?: AdminTetherRulesReplaceRequestMode;
+    /**
+     * With mode monitor: the day (UTC) from which the rules enforce by themselves. null: until mode is set to enforce. Not sent: no change, and null when mode is sent as enforce.
+     * @type {string}
+     * @memberof AdminTetherRulesReplaceRequest
+     */
+    'monitor_until'?: string | null;
+    /**
+     * How long an Ask rule waits for a person before the action is blocked. Not sent: no change.
+     * @type {number}
+     * @memberof AdminTetherRulesReplaceRequest
+     */
+    'ask_seconds'?: number;
+    /**
      * 
      * @type {Array<AdminTetherRulesReplaceRequestListItem>}
      * @memberof AdminTetherRulesReplaceRequest
@@ -56,6 +74,14 @@ export interface AdminTetherRulesReplaceRequest {
 export enum AdminTetherRulesReplaceRequestFail {
     OPEN = 'open',
     CLOSED = 'closed'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum AdminTetherRulesReplaceRequestMode {
+    ENFORCE = 'enforce',
+    MONITOR = 'monitor'
 }
 
 

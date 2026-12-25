@@ -22,6 +22,7 @@ var _ MappedNullable = &GetCurrentAgentResponse{}
 type GetCurrentAgentResponse struct {
 	Identity *GetCurrentAgentResponseIdentity `json:"identity,omitempty"`
 	Capabilities []string `json:"capabilities,omitempty"`
+	Owner NullableGetCurrentAgentResponseOwner `json:"owner,omitempty"`
 	Workspace *GetCurrentAgentResponseWorkspace `json:"workspace,omitempty"`
 }
 
@@ -106,6 +107,48 @@ func (o *GetCurrentAgentResponse) SetCapabilities(v []string) {
 	o.Capabilities = v
 }
 
+// GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetCurrentAgentResponse) GetOwner() GetCurrentAgentResponseOwner {
+	if o == nil || IsNil(o.Owner.Get()) {
+		var ret GetCurrentAgentResponseOwner
+		return ret
+	}
+	return *o.Owner.Get()
+}
+
+// GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetCurrentAgentResponse) GetOwnerOk() (*GetCurrentAgentResponseOwner, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Owner.Get(), o.Owner.IsSet()
+}
+
+// HasOwner returns a boolean if a field has been set.
+func (o *GetCurrentAgentResponse) HasOwner() bool {
+	if o != nil && o.Owner.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOwner gets a reference to the given NullableGetCurrentAgentResponseOwner and assigns it to the Owner field.
+func (o *GetCurrentAgentResponse) SetOwner(v GetCurrentAgentResponseOwner) {
+	o.Owner.Set(&v)
+}
+// SetOwnerNil sets the value for Owner to be an explicit nil
+func (o *GetCurrentAgentResponse) SetOwnerNil() {
+	o.Owner.Set(nil)
+}
+
+// UnsetOwner ensures that no value is present for Owner, not even an explicit nil
+func (o *GetCurrentAgentResponse) UnsetOwner() {
+	o.Owner.Unset()
+}
+
 // GetWorkspace returns the Workspace field value if set, zero value otherwise.
 func (o *GetCurrentAgentResponse) GetWorkspace() GetCurrentAgentResponseWorkspace {
 	if o == nil || IsNil(o.Workspace) {
@@ -153,6 +196,9 @@ func (o GetCurrentAgentResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Capabilities) {
 		toSerialize["capabilities"] = o.Capabilities
+	}
+	if o.Owner.IsSet() {
+		toSerialize["owner"] = o.Owner.Get()
 	}
 	if !IsNil(o.Workspace) {
 		toSerialize["workspace"] = o.Workspace

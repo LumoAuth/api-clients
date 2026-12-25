@@ -9,8 +9,12 @@ Name | Type | Description | Notes
 **action** | **str** |  | [optional] 
 **context** | **object** |  | [optional] 
 **reason** | **str** |  | [optional] 
-**decided_by** | **str** | Which check produced the answer. Always pdp for a user caller. | [optional] 
+**decided_by** | **str** | Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed. | [optional] 
+**limit** | **object** | Only with decided_by limit: the rule (limit_id, rule, reason, action, scope, window, on_exceed, max_count, used_count, max_amount, used_amount, currency, window_ends_at). | [optional] 
+**retry_after** | **int** | Only with decided_by limit: seconds until the window ends (also in the Retry-After header); null for a limit per task. | [optional] 
+**needs_approval** | **bool** | Only with decided_by limit: the rule sends a use above the ceiling to a person. Ask for an approval. | [optional] 
 **audit_id** | **str** |  | [optional] 
+**action_id** | **str** | Agent callers: the id of the signed action record of this decision. Also sent as the Lumo-Action-Id response header. Send it back as action_id in the tool-call report. | [optional] 
 
 ## Example
 

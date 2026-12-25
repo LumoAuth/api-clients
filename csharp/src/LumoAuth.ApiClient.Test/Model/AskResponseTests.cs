@@ -101,12 +101,48 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Limit'
+        /// </summary>
+        [Fact]
+        public void LimitTest()
+        {
+            // TODO unit test for the property 'Limit'
+        }
+
+        /// <summary>
+        /// Test the property 'RetryAfter'
+        /// </summary>
+        [Fact]
+        public void RetryAfterTest()
+        {
+            // TODO unit test for the property 'RetryAfter'
+        }
+
+        /// <summary>
+        /// Test the property 'NeedsApproval'
+        /// </summary>
+        [Fact]
+        public void NeedsApprovalTest()
+        {
+            // TODO unit test for the property 'NeedsApproval'
+        }
+
+        /// <summary>
         /// Test the property 'AuditId'
         /// </summary>
         [Fact]
         public void AuditIdTest()
         {
             // TODO unit test for the property 'AuditId'
+        }
+
+        /// <summary>
+        /// Test the property 'ActionId'
+        /// </summary>
+        [Fact]
+        public void ActionIdTest()
+        {
+            // TODO unit test for the property 'ActionId'
         }
     }
 }

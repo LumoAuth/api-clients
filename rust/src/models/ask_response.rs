@@ -21,11 +21,23 @@ pub struct AskResponse {
     pub context: Option<serde_json::Value>,
     #[serde(rename = "reason", skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
-    /// Which check produced the answer. Always pdp for a user caller.
+    /// Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed.
     #[serde(rename = "decided_by", skip_serializing_if = "Option::is_none")]
     pub decided_by: Option<DecidedBy>,
+    /// Only with decided_by limit: the rule (limit_id, rule, reason, action, scope, window, on_exceed, max_count, used_count, max_amount, used_amount, currency, window_ends_at).
+    #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
+    pub limit: Option<serde_json::Value>,
+    /// Only with decided_by limit: seconds until the window ends (also in the Retry-After header); null for a limit per task.
+    #[serde(rename = "retry_after", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub retry_after: Option<Option<i32>>,
+    /// Only with decided_by limit: the rule sends a use above the ceiling to a person. Ask for an approval.
+    #[serde(rename = "needs_approval", skip_serializing_if = "Option::is_none")]
+    pub needs_approval: Option<bool>,
     #[serde(rename = "audit_id", skip_serializing_if = "Option::is_none")]
     pub audit_id: Option<String>,
+    /// Agent callers: the id of the signed action record of this decision. Also sent as the Lumo-Action-Id response header. Send it back as action_id in the tool-call report.
+    #[serde(rename = "action_id", skip_serializing_if = "Option::is_none")]
+    pub action_id: Option<String>,
 }
 
 impl AskResponse {
@@ -36,11 +48,15 @@ impl AskResponse {
             context: None,
             reason: None,
             decided_by: None,
+            limit: None,
+            retry_after: None,
+            needs_approval: None,
             audit_id: None,
+            action_id: None,
         }
     }
 }
-/// Which check produced the answer. Always pdp for a user caller.
+/// Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum DecidedBy {
     #[serde(rename = "capability")]
@@ -49,6 +65,8 @@ pub enum DecidedBy {
     Pdp,
     #[serde(rename = "deny_override")]
     DenyOverride,
+    #[serde(rename = "limit")]
+    Limit,
     /// A value that this version of the client does not know: a newer server sent it.
     #[serde(rename = "unknown_default_open_api", other)]
     UnknownDefaultOpenApi,

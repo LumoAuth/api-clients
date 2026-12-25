@@ -25,7 +25,7 @@ type CheckPermissionsBulkRequest struct {
 	Permissions []string `json:"permissions"`
 	// Optional: resource_id and the slugs of defined environment attributes.
 	Context map[string]interface{} `json:"context,omitempty"`
-	// Optional: the user or agent to ask about ({\"type\": \"user\"|\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller. Another subject needs the authz.check permission or the authz:check scope.
+	// Optional: the user or agent to ask about ({\"type\": \"user\"|\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller. Another subject needs the authz:check scope on the access token or API key.
 	Subject map[string]interface{} `json:"subject,omitempty"`
 }
 

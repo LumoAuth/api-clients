@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,10 +30,35 @@ class AskRequest(BaseModel):
     """ # noqa: E501
     action: Optional[StrictStr] = Field(default=None, description="The action to authorize.")
     context: Optional[Dict[str, Any]] = Field(default=None, description="Optional resource/attribute context for the decision.")
+    amount: Optional[StrictStr] = Field(default=None, description="What the call is worth, as a decimal string. Required for an action that has an amount limit. Used by limit rules only.")
+    currency: Optional[StrictStr] = Field(default=None, description="ISO 4217 code of amount.")
+    on_behalf_of: Optional[StrictStr] = Field(default=None, description="The user whom the agent acts for (id or email). Used by limit rules with the scope user.")
     audit: Optional[StrictStr] = Field(default='denials', description="Which decisions go to the audit log. denials (default): refusals only. always: allowed decisions too (agent.capability_check_allowed), for a tool-call hook that wants every decision on record.")
-    __properties: ClassVar[List[str]] = ["action", "context", "audit"]
+    task_id: Optional[Annotated[str, Field(strict=True, max_length=100)]] = Field(default=None, description="Agent callers: the task that this question belongs to. Limit rules per task count by it, and it is kept on the action record, so the records of one task can be read together. A value of another form is refused with 400 invalid_request and field task_id.")
+    arguments_digest: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Agent callers: SHA-256 of the arguments of the call that the question is about. Only the digest is kept, on the action record.")
+    __properties: ClassVar[List[str]] = ["action", "context", "amount", "currency", "on_behalf_of", "audit", "task_id", "arguments_digest"]
 
     # `audit` is one of: 'denials', 'always'. Another value is kept as it is: a newer server can send it.
+
+    @field_validator('task_id')
+    def task_id_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[A-Za-z0-9_.:-]{1,100}$", value):
+            raise ValueError(r"must validate the regular expression /^[A-Za-z0-9_.:-]{1,100}$/")
+        return value
+
+    @field_validator('arguments_digest')
+    def arguments_digest_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^sha256:[0-9a-f]{64}$", value):
+            raise ValueError(r"must validate the regular expression /^sha256:[0-9a-f]{64}$/")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -87,7 +113,12 @@ class AskRequest(BaseModel):
         _obj = cls.model_validate({
             "action": obj.get("action"),
             "context": obj.get("context"),
-            "audit": obj.get("audit") if obj.get("audit") is not None else 'denials'
+            "amount": obj.get("amount"),
+            "currency": obj.get("currency"),
+            "on_behalf_of": obj.get("on_behalf_of"),
+            "audit": obj.get("audit") if obj.get("audit") is not None else 'denials',
+            "task_id": obj.get("task_id"),
+            "arguments_digest": obj.get("arguments_digest")
         })
         return _obj
 

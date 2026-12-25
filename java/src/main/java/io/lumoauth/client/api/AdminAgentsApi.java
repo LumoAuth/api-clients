@@ -27,6 +27,10 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import io.lumoauth.client.model.AdminAgentLimitsCreateRequest;
+import io.lumoauth.client.model.AdminAgentLimitsCreateResponse;
+import io.lumoauth.client.model.AdminAgentLimitsListResponse;
+import io.lumoauth.client.model.AdminAgentLimitsUpdateRequest;
 import io.lumoauth.client.model.AdminAgentsActivateResponse;
 import io.lumoauth.client.model.AdminAgentsAgentsDisableResponse;
 import io.lumoauth.client.model.AdminAgentsAgentsEnableResponse;
@@ -47,6 +51,7 @@ import io.lumoauth.client.model.AdminAgentsRevokeKeyResponse;
 import io.lumoauth.client.model.AdminAgentsRotateCredentialsResponse;
 import io.lumoauth.client.model.AdminAgentsSetScopesRequest;
 import io.lumoauth.client.model.AdminAgentsSetScopesResponse;
+import io.lumoauth.client.model.MessageResponse;
 import io.lumoauth.client.model.PutAdminAgentsUpdateRequest;
 import io.lumoauth.client.model.PutAdminAgentsUpdateResponse;
 
@@ -93,6 +98,727 @@ public class AdminAgentsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for adminAgentLimitsCreate
+     * @param orgId  (required)
+     * @param adminAgentLimitsCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The rule </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request: a field is missing or malformed; details.field names it </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> plan_limit_reached: the plan allows no further rule </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminAgentLimitsCreateCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = adminAgentLimitsCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/agent-limits"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminAgentLimitsCreateValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminAgentLimitsCreate(Async)");
+        }
+
+        // verify the required parameter 'adminAgentLimitsCreateRequest' is set
+        if (adminAgentLimitsCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'adminAgentLimitsCreateRequest' when calling adminAgentLimitsCreate(Async)");
+        }
+
+        return adminAgentLimitsCreateCall(orgId, adminAgentLimitsCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a limit rule
+     * Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+     * @param orgId  (required)
+     * @param adminAgentLimitsCreateRequest  (required)
+     * @return AdminAgentLimitsCreateResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The rule </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request: a field is missing or malformed; details.field names it </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> plan_limit_reached: the plan allows no further rule </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdminAgentLimitsCreateResponse adminAgentLimitsCreate(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest) throws ApiException {
+        ApiResponse<AdminAgentLimitsCreateResponse> localVarResp = adminAgentLimitsCreateWithHttpInfo(orgId, adminAgentLimitsCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a limit rule
+     * Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+     * @param orgId  (required)
+     * @param adminAgentLimitsCreateRequest  (required)
+     * @return ApiResponse&lt;AdminAgentLimitsCreateResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The rule </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request: a field is missing or malformed; details.field names it </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> plan_limit_reached: the plan allows no further rule </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdminAgentLimitsCreateResponse> adminAgentLimitsCreateWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = adminAgentLimitsCreateValidateBeforeCall(orgId, adminAgentLimitsCreateRequest, null);
+        Type localVarReturnType = new TypeToken<AdminAgentLimitsCreateResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a limit rule (asynchronously)
+     * Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+     * @param orgId  (required)
+     * @param adminAgentLimitsCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The rule </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request: a field is missing or malformed; details.field names it </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> plan_limit_reached: the plan allows no further rule </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminAgentLimitsCreateAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest, final ApiCallback<AdminAgentLimitsCreateResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminAgentLimitsCreateValidateBeforeCall(orgId, adminAgentLimitsCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<AdminAgentLimitsCreateResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminAgentLimitsDelete
+     * @param orgId  (required)
+     * @param limitId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Deleted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Limit rule not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminAgentLimitsDeleteCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "limitId" + "}", localVarApiClient.escapeString(limitId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminAgentLimitsDeleteValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminAgentLimitsDelete(Async)");
+        }
+
+        // verify the required parameter 'limitId' is set
+        if (limitId == null) {
+            throw new ApiException("Missing the required parameter 'limitId' when calling adminAgentLimitsDelete(Async)");
+        }
+
+        return adminAgentLimitsDeleteCall(orgId, limitId, _callback);
+
+    }
+
+    /**
+     * Delete a limit rule
+     * Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+     * @param orgId  (required)
+     * @param limitId  (required)
+     * @return MessageResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Deleted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Limit rule not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public MessageResponse adminAgentLimitsDelete(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId) throws ApiException {
+        ApiResponse<MessageResponse> localVarResp = adminAgentLimitsDeleteWithHttpInfo(orgId, limitId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Delete a limit rule
+     * Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+     * @param orgId  (required)
+     * @param limitId  (required)
+     * @return ApiResponse&lt;MessageResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Deleted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Limit rule not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<MessageResponse> adminAgentLimitsDeleteWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId) throws ApiException {
+        okhttp3.Call localVarCall = adminAgentLimitsDeleteValidateBeforeCall(orgId, limitId, null);
+        Type localVarReturnType = new TypeToken<MessageResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Delete a limit rule (asynchronously)
+     * Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+     * @param orgId  (required)
+     * @param limitId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Deleted </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Limit rule not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminAgentLimitsDeleteAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId, final ApiCallback<MessageResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminAgentLimitsDeleteValidateBeforeCall(orgId, limitId, _callback);
+        Type localVarReturnType = new TypeToken<MessageResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminAgentLimitsGet
+     * @param orgId  (required)
+     * @param limitId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rule </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Limit rule not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminAgentLimitsGetCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "limitId" + "}", localVarApiClient.escapeString(limitId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminAgentLimitsGetValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminAgentLimitsGet(Async)");
+        }
+
+        // verify the required parameter 'limitId' is set
+        if (limitId == null) {
+            throw new ApiException("Missing the required parameter 'limitId' when calling adminAgentLimitsGet(Async)");
+        }
+
+        return adminAgentLimitsGetCall(orgId, limitId, _callback);
+
+    }
+
+    /**
+     * Get a limit rule
+     * One rule, with what it has counted in the window that is running now.
+     * @param orgId  (required)
+     * @param limitId  (required)
+     * @return AdminAgentLimitsCreateResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rule </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Limit rule not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdminAgentLimitsCreateResponse adminAgentLimitsGet(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId) throws ApiException {
+        ApiResponse<AdminAgentLimitsCreateResponse> localVarResp = adminAgentLimitsGetWithHttpInfo(orgId, limitId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Get a limit rule
+     * One rule, with what it has counted in the window that is running now.
+     * @param orgId  (required)
+     * @param limitId  (required)
+     * @return ApiResponse&lt;AdminAgentLimitsCreateResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rule </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Limit rule not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdminAgentLimitsCreateResponse> adminAgentLimitsGetWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId) throws ApiException {
+        okhttp3.Call localVarCall = adminAgentLimitsGetValidateBeforeCall(orgId, limitId, null);
+        Type localVarReturnType = new TypeToken<AdminAgentLimitsCreateResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Get a limit rule (asynchronously)
+     * One rule, with what it has counted in the window that is running now.
+     * @param orgId  (required)
+     * @param limitId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rule </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Limit rule not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminAgentLimitsGetAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId, final ApiCallback<AdminAgentLimitsCreateResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminAgentLimitsGetValidateBeforeCall(orgId, limitId, _callback);
+        Type localVarReturnType = new TypeToken<AdminAgentLimitsCreateResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminAgentLimitsList
+     * @param orgId  (required)
+     * @param agentId Only the rules written for this agent. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rules </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> agent_id names no agent of this organization </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminAgentLimitsListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String agentId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/agent-limits"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (agentId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("agent_id", agentId));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminAgentLimitsListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String agentId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminAgentLimitsList(Async)");
+        }
+
+        return adminAgentLimitsListCall(orgId, agentId, _callback);
+
+    }
+
+    /**
+     * List limit rules
+     * Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+     * @param orgId  (required)
+     * @param agentId Only the rules written for this agent. (optional)
+     * @return AdminAgentLimitsListResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rules </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> agent_id names no agent of this organization </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdminAgentLimitsListResponse adminAgentLimitsList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String agentId) throws ApiException {
+        ApiResponse<AdminAgentLimitsListResponse> localVarResp = adminAgentLimitsListWithHttpInfo(orgId, agentId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List limit rules
+     * Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+     * @param orgId  (required)
+     * @param agentId Only the rules written for this agent. (optional)
+     * @return ApiResponse&lt;AdminAgentLimitsListResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rules </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> agent_id names no agent of this organization </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdminAgentLimitsListResponse> adminAgentLimitsListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String agentId) throws ApiException {
+        okhttp3.Call localVarCall = adminAgentLimitsListValidateBeforeCall(orgId, agentId, null);
+        Type localVarReturnType = new TypeToken<AdminAgentLimitsListResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List limit rules (asynchronously)
+     * Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+     * @param orgId  (required)
+     * @param agentId Only the rules written for this agent. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rules </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> agent_id names no agent of this organization </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminAgentLimitsListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String agentId, final ApiCallback<AdminAgentLimitsListResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminAgentLimitsListValidateBeforeCall(orgId, agentId, _callback);
+        Type localVarReturnType = new TypeToken<AdminAgentLimitsListResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for adminAgentLimitsUpdate
+     * @param orgId  (required)
+     * @param limitId  (required)
+     * @param adminAgentLimitsUpdateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rule </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request: a field is malformed; details.field names it </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Limit rule not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminAgentLimitsUpdateCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId, @javax.annotation.Nonnull AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = adminAgentLimitsUpdateRequest;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "limitId" + "}", localVarApiClient.escapeString(limitId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PATCH", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminAgentLimitsUpdateValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId, @javax.annotation.Nonnull AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminAgentLimitsUpdate(Async)");
+        }
+
+        // verify the required parameter 'limitId' is set
+        if (limitId == null) {
+            throw new ApiException("Missing the required parameter 'limitId' when calling adminAgentLimitsUpdate(Async)");
+        }
+
+        // verify the required parameter 'adminAgentLimitsUpdateRequest' is set
+        if (adminAgentLimitsUpdateRequest == null) {
+            throw new ApiException("Missing the required parameter 'adminAgentLimitsUpdateRequest' when calling adminAgentLimitsUpdate(Async)");
+        }
+
+        return adminAgentLimitsUpdateCall(orgId, limitId, adminAgentLimitsUpdateRequest, _callback);
+
+    }
+
+    /**
+     * Change a limit rule
+     * Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \&quot;max_amount\&quot;: null or \&quot;max_count\&quot;: null to remove one ceiling; a rule keeps at least one.
+     * @param orgId  (required)
+     * @param limitId  (required)
+     * @param adminAgentLimitsUpdateRequest  (required)
+     * @return AdminAgentLimitsCreateResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rule </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request: a field is malformed; details.field names it </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Limit rule not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdminAgentLimitsCreateResponse adminAgentLimitsUpdate(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId, @javax.annotation.Nonnull AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest) throws ApiException {
+        ApiResponse<AdminAgentLimitsCreateResponse> localVarResp = adminAgentLimitsUpdateWithHttpInfo(orgId, limitId, adminAgentLimitsUpdateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Change a limit rule
+     * Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \&quot;max_amount\&quot;: null or \&quot;max_count\&quot;: null to remove one ceiling; a rule keeps at least one.
+     * @param orgId  (required)
+     * @param limitId  (required)
+     * @param adminAgentLimitsUpdateRequest  (required)
+     * @return ApiResponse&lt;AdminAgentLimitsCreateResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rule </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request: a field is malformed; details.field names it </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Limit rule not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdminAgentLimitsCreateResponse> adminAgentLimitsUpdateWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId, @javax.annotation.Nonnull AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest) throws ApiException {
+        okhttp3.Call localVarCall = adminAgentLimitsUpdateValidateBeforeCall(orgId, limitId, adminAgentLimitsUpdateRequest, null);
+        Type localVarReturnType = new TypeToken<AdminAgentLimitsCreateResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Change a limit rule (asynchronously)
+     * Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \&quot;max_amount\&quot;: null or \&quot;max_count\&quot;: null to remove one ceiling; a rule keeps at least one.
+     * @param orgId  (required)
+     * @param limitId  (required)
+     * @param adminAgentLimitsUpdateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The rule </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request: a field is malformed; details.field names it </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Limit rule not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminAgentLimitsUpdateAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String limitId, @javax.annotation.Nonnull AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest, final ApiCallback<AdminAgentLimitsCreateResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminAgentLimitsUpdateValidateBeforeCall(orgId, limitId, adminAgentLimitsUpdateRequest, _callback);
+        Type localVarReturnType = new TypeToken<AdminAgentLimitsCreateResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for adminAgentsActivate
      * @param orgId  (required)
@@ -1174,7 +1900,7 @@ public class AdminAgentsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> A generated agent token. The token value is returned ONCE. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Inactive agent, an agent that only takes DPoP-bound tokens (a minted token cannot be bound to its key), requested scopes outside the agent&#39;s capabilities, a resource that is not an active MCP server of this organization, or expiresIn above 3600 without a resource. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Inactive agent, an agent or MCP server that only takes DPoP-bound tokens when no &#x60;dpopJkt&#x60; was sent (the message names the field), a &#x60;dpopJkt&#x60; that is not a SHA-256 JWK thumbprint, requested scopes outside the agent&#39;s capabilities, a resource that is not an active MCP server of this organization, or expiresIn above 3600 without a resource. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Admin privileges required. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization or agent not found. </td><td>  -  </td></tr>
@@ -1257,7 +1983,7 @@ public class AdminAgentsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> A generated agent token. The token value is returned ONCE. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Inactive agent, an agent that only takes DPoP-bound tokens (a minted token cannot be bound to its key), requested scopes outside the agent&#39;s capabilities, a resource that is not an active MCP server of this organization, or expiresIn above 3600 without a resource. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Inactive agent, an agent or MCP server that only takes DPoP-bound tokens when no &#x60;dpopJkt&#x60; was sent (the message names the field), a &#x60;dpopJkt&#x60; that is not a SHA-256 JWK thumbprint, requested scopes outside the agent&#39;s capabilities, a resource that is not an active MCP server of this organization, or expiresIn above 3600 without a resource. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Admin privileges required. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization or agent not found. </td><td>  -  </td></tr>
@@ -1282,7 +2008,7 @@ public class AdminAgentsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> A generated agent token. The token value is returned ONCE. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Inactive agent, an agent that only takes DPoP-bound tokens (a minted token cannot be bound to its key), requested scopes outside the agent&#39;s capabilities, a resource that is not an active MCP server of this organization, or expiresIn above 3600 without a resource. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Inactive agent, an agent or MCP server that only takes DPoP-bound tokens when no &#x60;dpopJkt&#x60; was sent (the message names the field), a &#x60;dpopJkt&#x60; that is not a SHA-256 JWK thumbprint, requested scopes outside the agent&#39;s capabilities, a resource that is not an active MCP server of this organization, or expiresIn above 3600 without a resource. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Admin privileges required. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization or agent not found. </td><td>  -  </td></tr>
@@ -1309,7 +2035,7 @@ public class AdminAgentsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> A generated agent token. The token value is returned ONCE. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Inactive agent, an agent that only takes DPoP-bound tokens (a minted token cannot be bound to its key), requested scopes outside the agent&#39;s capabilities, a resource that is not an active MCP server of this organization, or expiresIn above 3600 without a resource. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Inactive agent, an agent or MCP server that only takes DPoP-bound tokens when no &#x60;dpopJkt&#x60; was sent (the message names the field), a &#x60;dpopJkt&#x60; that is not a SHA-256 JWK thumbprint, requested scopes outside the agent&#39;s capabilities, a resource that is not an active MCP server of this organization, or expiresIn above 3600 without a resource. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Admin privileges required. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization or agent not found. </td><td>  -  </td></tr>

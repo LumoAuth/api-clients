@@ -55,6 +55,32 @@ namespace LumoAuth.ApiClient.Test.Api
         }
 
         /// <summary>
+        /// Test ActionRecordKeys
+        /// </summary>
+        [Fact]
+        public void ActionRecordKeysTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //var response = instance.ActionRecordKeys(orgId);
+            //Assert.IsType<ActionRecordKeysResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AgentApprovalRedeem
+        /// </summary>
+        [Fact]
+        public void AgentApprovalRedeemTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string token = null;
+            //AgentApprovalRedeemRequest? agentApprovalRedeemRequest = null;
+            //var response = instance.AgentApprovalRedeem(orgId, token, agentApprovalRedeemRequest);
+            //Assert.IsType<AgentApprovalRedeemResponse>(response);
+        }
+
+        /// <summary>
         /// Test AgentsMeToolCalls
         /// </summary>
         [Fact]

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **identity** | [**GetCurrentAgentResponseIdentity**](GetCurrentAgentResponseIdentity.md) |  | [optional] 
 **capabilities** | **List[str]** |  | [optional] 
+**owner** | [**GetCurrentAgentResponseOwner**](GetCurrentAgentResponseOwner.md) |  | [optional] 
 **workspace** | [**GetCurrentAgentResponseWorkspace**](GetCurrentAgentResponseWorkspace.md) |  | [optional] 
 
 ## Example

@@ -268,5 +268,68 @@ module LumoAuthApiClient
       end
       return data, status_code, headers
     end
+
+    # Client ID Metadata Document of the LumoAuth CLI
+    # Public and cacheable. The document that the LumoAuth command line tool names as its `client_id` when it signs a developer in with the authorization code flow on a loopback address (`lumo mcp doctor --interactive`). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as `lumoauth_cli_client_id`.
+    # @param org_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [OauthCliClientMetadataResponse]
+    def oauth_cli_client_metadata(org_id, opts = {})
+      data, _status_code, _headers = oauth_cli_client_metadata_with_http_info(org_id, opts)
+      data
+    end
+
+    # Client ID Metadata Document of the LumoAuth CLI
+    # Public and cacheable. The document that the LumoAuth command line tool names as its &#x60;client_id&#x60; when it signs a developer in with the authorization code flow on a loopback address (&#x60;lumo mcp doctor --interactive&#x60;). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as &#x60;lumoauth_cli_client_id&#x60;.
+    # @param org_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(OauthCliClientMetadataResponse, Integer, Hash)>] OauthCliClientMetadataResponse data, response status code and response headers
+    def oauth_cli_client_metadata_with_http_info(org_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: WellKnownApi.oauth_cli_client_metadata ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling WellKnownApi.oauth_cli_client_metadata"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'OauthCliClientMetadataResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || []
+
+      new_options = opts.merge(
+        :operation => :"WellKnownApi.oauth_cli_client_metadata",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: WellKnownApi#oauth_cli_client_metadata\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
   end
 end

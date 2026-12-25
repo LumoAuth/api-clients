@@ -19,18 +19,20 @@ public struct CreateApprovalRequest: Codable, JSONEncodable, Hashable {
     public var reason: String?
     /** One of low, medium, high, critical. */
     public var impact: String?
-    /** User id or email the agent acts for (delegation required). When it is the agent's owner, the request also goes to the organization's Slack and Discord approval channels that have agent approvals switched on. */
+    /** Leave it out (or send null) to ask the agent's own owner: that form is on every plan, needs no delegation switch, always waits in the owner's approvals inbox in the portal, and counts against the plan's monthly agent approvals. A user id or email asks that user instead and needs \"May act on behalf of users\" on the agent, also when it names the owner. A request for the owner also goes to the owner's LumoAuth app and to the organization's Slack and Discord approval channels that have agent approvals switched on. */
     public var onBehalfOf: String?
     /** Seconds the person has to answer (60-600, default 120). An integer outside the range is clamped. */
     public var expiresIn: Int? = 120
+    public var authorizationDetails: CreateApprovalRequestAuthorizationDetails?
     public var meta: CreateApprovalRequestMeta?
 
-    public init(taskId: String? = nil, reason: String? = nil, impact: String? = nil, onBehalfOf: String? = nil, expiresIn: Int? = 120, meta: CreateApprovalRequestMeta? = nil) {
+    public init(taskId: String? = nil, reason: String? = nil, impact: String? = nil, onBehalfOf: String? = nil, expiresIn: Int? = 120, authorizationDetails: CreateApprovalRequestAuthorizationDetails? = nil, meta: CreateApprovalRequestMeta? = nil) {
         self.taskId = taskId
         self.reason = reason
         self.impact = impact
         self.onBehalfOf = onBehalfOf
         self.expiresIn = expiresIn
+        self.authorizationDetails = authorizationDetails
         self.meta = meta
     }
 
@@ -40,6 +42,7 @@ public struct CreateApprovalRequest: Codable, JSONEncodable, Hashable {
         case impact
         case onBehalfOf = "on_behalf_of"
         case expiresIn = "expires_in"
+        case authorizationDetails = "authorization_details"
         case meta
     }
 
@@ -52,6 +55,7 @@ public struct CreateApprovalRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(impact, forKey: .impact)
         try container.encodeIfPresent(onBehalfOf, forKey: .onBehalfOf)
         try container.encodeIfPresent(expiresIn, forKey: .expiresIn)
+        try container.encodeIfPresent(authorizationDetails, forKey: .authorizationDetails)
         try container.encodeIfPresent(meta, forKey: .meta)
     }
 }

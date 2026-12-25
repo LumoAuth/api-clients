@@ -60,7 +60,12 @@ class AskRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'action' => 'string',
         'context' => 'object',
-        'audit' => 'string'
+        'amount' => 'string',
+        'currency' => 'string',
+        'onBehalfOf' => 'string',
+        'audit' => 'string',
+        'taskId' => 'string',
+        'argumentsDigest' => 'string'
     ];
 
     /**
@@ -73,7 +78,12 @@ class AskRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'action' => null,
         'context' => null,
-        'audit' => null
+        'amount' => null,
+        'currency' => null,
+        'onBehalfOf' => null,
+        'audit' => null,
+        'taskId' => null,
+        'argumentsDigest' => null
     ];
 
     /**
@@ -84,7 +94,12 @@ class AskRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'action' => false,
         'context' => false,
-        'audit' => false
+        'amount' => false,
+        'currency' => false,
+        'onBehalfOf' => false,
+        'audit' => false,
+        'taskId' => false,
+        'argumentsDigest' => false
     ];
 
     /**
@@ -175,7 +190,12 @@ class AskRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'action' => 'action',
         'context' => 'context',
-        'audit' => 'audit'
+        'amount' => 'amount',
+        'currency' => 'currency',
+        'onBehalfOf' => 'on_behalf_of',
+        'audit' => 'audit',
+        'taskId' => 'task_id',
+        'argumentsDigest' => 'arguments_digest'
     ];
 
     /**
@@ -186,7 +206,12 @@ class AskRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'action' => 'setAction',
         'context' => 'setContext',
-        'audit' => 'setAudit'
+        'amount' => 'setAmount',
+        'currency' => 'setCurrency',
+        'onBehalfOf' => 'setOnBehalfOf',
+        'audit' => 'setAudit',
+        'taskId' => 'setTaskId',
+        'argumentsDigest' => 'setArgumentsDigest'
     ];
 
     /**
@@ -197,7 +222,12 @@ class AskRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'action' => 'getAction',
         'context' => 'getContext',
-        'audit' => 'getAudit'
+        'amount' => 'getAmount',
+        'currency' => 'getCurrency',
+        'onBehalfOf' => 'getOnBehalfOf',
+        'audit' => 'getAudit',
+        'taskId' => 'getTaskId',
+        'argumentsDigest' => 'getArgumentsDigest'
     ];
 
     /**
@@ -274,7 +304,12 @@ class AskRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('action', $data ?? [], null);
         $this->setIfExists('context', $data ?? [], null);
+        $this->setIfExists('amount', $data ?? [], null);
+        $this->setIfExists('currency', $data ?? [], null);
+        $this->setIfExists('onBehalfOf', $data ?? [], null);
         $this->setIfExists('audit', $data ?? [], 'denials');
+        $this->setIfExists('taskId', $data ?? [], null);
+        $this->setIfExists('argumentsDigest', $data ?? [], null);
     }
 
     /**
@@ -311,6 +346,18 @@ class AskRequest implements ModelInterface, ArrayAccess, \JsonSerializable
                 $this->container['audit'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        if (!is_null($this->container['taskId']) && (mb_strlen($this->container['taskId']) > 100)) {
+            $invalidProperties[] = "invalid value for 'taskId', the character length must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['taskId']) && !preg_match("/^[A-Za-z0-9_.:-]{1,100}$/", $this->container['taskId'])) {
+            $invalidProperties[] = "invalid value for 'taskId', must be conform to the pattern /^[A-Za-z0-9_.:-]{1,100}$/.";
+        }
+
+        if (!is_null($this->container['argumentsDigest']) && !preg_match("/^sha256:[0-9a-f]{64}$/", $this->container['argumentsDigest'])) {
+            $invalidProperties[] = "invalid value for 'argumentsDigest', must be conform to the pattern /^sha256:[0-9a-f]{64}$/.";
         }
 
         return $invalidProperties;
@@ -383,6 +430,87 @@ class AskRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets amount
+     *
+     * @return string|null
+     */
+    public function getAmount()
+    {
+        return $this->container['amount'];
+    }
+
+    /**
+     * Sets amount
+     *
+     * @param string|null $amount What the call is worth, as a decimal string. Required for an action that has an amount limit. Used by limit rules only.
+     *
+     * @return self
+     */
+    public function setAmount($amount)
+    {
+        if (is_null($amount)) {
+            throw new \InvalidArgumentException('non-nullable amount cannot be null');
+        }
+        $this->container['amount'] = $amount;
+
+        return $this;
+    }
+
+    /**
+     * Gets currency
+     *
+     * @return string|null
+     */
+    public function getCurrency()
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param string|null $currency ISO 4217 code of amount.
+     *
+     * @return self
+     */
+    public function setCurrency($currency)
+    {
+        if (is_null($currency)) {
+            throw new \InvalidArgumentException('non-nullable currency cannot be null');
+        }
+        $this->container['currency'] = $currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets onBehalfOf
+     *
+     * @return string|null
+     */
+    public function getOnBehalfOf()
+    {
+        return $this->container['onBehalfOf'];
+    }
+
+    /**
+     * Sets onBehalfOf
+     *
+     * @param string|null $onBehalfOf The user whom the agent acts for (id or email). Used by limit rules with the scope user.
+     *
+     * @return self
+     */
+    public function setOnBehalfOf($onBehalfOf)
+    {
+        if (is_null($onBehalfOf)) {
+            throw new \InvalidArgumentException('non-nullable onBehalfOf cannot be null');
+        }
+        $this->container['onBehalfOf'] = $onBehalfOf;
+
+        return $this;
+    }
+
+    /**
      * Gets audit
      *
      * @return string|null
@@ -406,6 +534,72 @@ class AskRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['audit'] = $audit;
+
+        return $this;
+    }
+
+    /**
+     * Gets taskId
+     *
+     * @return string|null
+     */
+    public function getTaskId()
+    {
+        return $this->container['taskId'];
+    }
+
+    /**
+     * Sets taskId
+     *
+     * @param string|null $taskId Agent callers: the task that this question belongs to. Limit rules per task count by it, and it is kept on the action record, so the records of one task can be read together. A value of another form is refused with 400 invalid_request and field task_id.
+     *
+     * @return self
+     */
+    public function setTaskId($taskId)
+    {
+        if (is_null($taskId)) {
+            throw new \InvalidArgumentException('non-nullable taskId cannot be null');
+        }
+        if ((mb_strlen($taskId) > 100)) {
+            throw new \InvalidArgumentException('invalid length for $taskId when calling AskRequest., must be smaller than or equal to 100.');
+        }
+        if ((!preg_match("/^[A-Za-z0-9_.:-]{1,100}$/", ObjectSerializer::toString($taskId)))) {
+            throw new \InvalidArgumentException("invalid value for \$taskId when calling AskRequest., must conform to the pattern /^[A-Za-z0-9_.:-]{1,100}$/.");
+        }
+
+        $this->container['taskId'] = $taskId;
+
+        return $this;
+    }
+
+    /**
+     * Gets argumentsDigest
+     *
+     * @return string|null
+     */
+    public function getArgumentsDigest()
+    {
+        return $this->container['argumentsDigest'];
+    }
+
+    /**
+     * Sets argumentsDigest
+     *
+     * @param string|null $argumentsDigest Agent callers: SHA-256 of the arguments of the call that the question is about. Only the digest is kept, on the action record.
+     *
+     * @return self
+     */
+    public function setArgumentsDigest($argumentsDigest)
+    {
+        if (is_null($argumentsDigest)) {
+            throw new \InvalidArgumentException('non-nullable argumentsDigest cannot be null');
+        }
+
+        if ((!preg_match("/^sha256:[0-9a-f]{64}$/", ObjectSerializer::toString($argumentsDigest)))) {
+            throw new \InvalidArgumentException("invalid value for \$argumentsDigest when calling AskRequest., must conform to the pattern /^sha256:[0-9a-f]{64}$/.");
+        }
+
+        $this->container['argumentsDigest'] = $argumentsDigest;
 
         return $this;
     }

@@ -9,7 +9,8 @@ Name | Type | Description | Notes
 **ExpiresAt** | Pointer to **time.Time** |  | [optional] 
 **TaskId** | Pointer to **string** |  | [optional] 
 **Impact** | Pointer to **string** |  | [optional] 
-**Delivery** | Pointer to **[]string** | Where the request went: &#x60;push&#x60; (the LumoAuth app), &#x60;slack&#x60;, &#x60;discord&#x60;. | [optional] 
+**Delivery** | Pointer to **[]string** | Where the request went: &#x60;push&#x60; (the LumoAuth app), &#x60;slack&#x60;, &#x60;discord&#x60;, &#x60;inbox&#x60; (the owner&#39;s approvals inbox in the portal; only for a request without on_behalf_of). | [optional] 
+**ApprovalUrl** | Pointer to **string** | Only for a request without on_behalf_of: the page where the owner answers after signing in. The address carries no credential; show it to the person who runs the agent. | [optional] 
 
 ## Methods
 
@@ -179,6 +180,31 @@ SetDelivery sets Delivery field to given value.
 `func (o *CreateApprovalResponse) HasDelivery() bool`
 
 HasDelivery returns a boolean if a field has been set.
+
+### GetApprovalUrl
+
+`func (o *CreateApprovalResponse) GetApprovalUrl() string`
+
+GetApprovalUrl returns the ApprovalUrl field if non-nil, zero value otherwise.
+
+### GetApprovalUrlOk
+
+`func (o *CreateApprovalResponse) GetApprovalUrlOk() (*string, bool)`
+
+GetApprovalUrlOk returns a tuple with the ApprovalUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApprovalUrl
+
+`func (o *CreateApprovalResponse) SetApprovalUrl(v string)`
+
+SetApprovalUrl sets ApprovalUrl field to given value.
+
+### HasApprovalUrl
+
+`func (o *CreateApprovalResponse) HasApprovalUrl() bool`
+
+HasApprovalUrl returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

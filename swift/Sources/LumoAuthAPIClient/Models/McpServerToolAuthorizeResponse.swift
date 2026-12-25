@@ -12,20 +12,82 @@ import AnyCodable
 
 public struct McpServerToolAuthorizeResponse: Codable, JSONEncodable, Hashable {
 
+    public enum Reason: String, Codable, CaseIterable, CaseIterableDefaultsLast {
+        case granted = "granted"
+        case everyone = "everyone"
+        case approved = "approved"
+        case noMatchingGrant = "no_matching_grant"
+        case blockedByPolicy = "blocked_by_policy"
+        case approvalRequired = "approval_required"
+        case toolNotApproved = "tool_not_approved"
+        case toolNotGrantable = "tool_not_grantable"
+        case limitExceeded = "limit_exceeded"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
+    }
+    public enum Tier: String, Codable, CaseIterable, CaseIterableDefaultsLast {
+        case read = "read"
+        case write = "write"
+        case execute = "execute"
+        case external = "external"
+        case destructive = "destructive"
+        case admin = "admin"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
+    }
+    public enum Effect: String, Codable, CaseIterable, CaseIterableDefaultsLast {
+        case grant = "grant"
+        case everyone = "everyone"
+        case ask = "ask"
+        case block = "block"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
+    }
     public var allowed: Bool?
+    public var reason: Reason?
+    /** Single form, allowed answers: seconds for which the MCP server may reuse this answer. 0 when a limit rule counted the call: ask again for every call. */
+    public var maxAge: Int?
+    /** With reason limit_exceeded: the rule that refused the call (limit_id, rule, reason, action, scope, window, …). */
+    public var limit: AnyCodable?
+    /** With reason limit_exceeded: seconds until the window of the rule ends. */
+    public var retryAfter: Int?
+    /** With reason limit_exceeded: one sentence for the caller. */
+    public var message: String?
+    /** With reason limit_exceeded: the rule sends a call above the ceiling to a person. */
+    public var needsApproval: Bool?
+    /** The kind of the tool: one of the six kinds of the LumoAuth Guard. */
+    public var tier: Tier?
+    public var effect: Effect?
     public var subject: AnyCodable?
     public var resource: AnyCodable?
+    /** List form only: tool name to {allowed, reason, tier, effect}. */
+    public var decisions: AnyCodable?
 
-    public init(allowed: Bool? = nil, subject: AnyCodable? = nil, resource: AnyCodable? = nil) {
+    public init(allowed: Bool? = nil, reason: Reason? = nil, maxAge: Int? = nil, limit: AnyCodable? = nil, retryAfter: Int? = nil, message: String? = nil, needsApproval: Bool? = nil, tier: Tier? = nil, effect: Effect? = nil, subject: AnyCodable? = nil, resource: AnyCodable? = nil, decisions: AnyCodable? = nil) {
         self.allowed = allowed
+        self.reason = reason
+        self.maxAge = maxAge
+        self.limit = limit
+        self.retryAfter = retryAfter
+        self.message = message
+        self.needsApproval = needsApproval
+        self.tier = tier
+        self.effect = effect
         self.subject = subject
         self.resource = resource
+        self.decisions = decisions
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case allowed
+        case reason
+        case maxAge = "max_age"
+        case limit
+        case retryAfter = "retry_after"
+        case message
+        case needsApproval = "needs_approval"
+        case tier
+        case effect
         case subject
         case resource
+        case decisions
     }
 
     // Encodable protocol methods
@@ -33,8 +95,17 @@ public struct McpServerToolAuthorizeResponse: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(allowed, forKey: .allowed)
+        try container.encodeIfPresent(reason, forKey: .reason)
+        try container.encodeIfPresent(maxAge, forKey: .maxAge)
+        try container.encodeIfPresent(limit, forKey: .limit)
+        try container.encodeIfPresent(retryAfter, forKey: .retryAfter)
+        try container.encodeIfPresent(message, forKey: .message)
+        try container.encodeIfPresent(needsApproval, forKey: .needsApproval)
+        try container.encodeIfPresent(tier, forKey: .tier)
+        try container.encodeIfPresent(effect, forKey: .effect)
         try container.encodeIfPresent(subject, forKey: .subject)
         try container.encodeIfPresent(resource, forKey: .resource)
+        try container.encodeIfPresent(decisions, forKey: .decisions)
     }
 }
 

@@ -17,9 +17,13 @@ module LumoAuthApiClient
   class AdminAgentsGenerateTokenResponseData
     attr_accessor :access_token
 
+    # `DPoP` when the token is bound to a key (`dpopJkt` was sent): send it as `Authorization: DPoP <token>` with a proof.
     attr_accessor :token_type
 
     attr_accessor :expires_in
+
+    # The key thumbprint the token is bound to (`cnf.jkt`), or null for a bearer token.
+    attr_accessor :dpop_jkt
 
     # The token id. Written to the agent.token_issued audit event; the kill switch and a capability reduction deny-list it.
     attr_accessor :jti
@@ -29,12 +33,35 @@ module LumoAuthApiClient
     # The MCP server the token is bound to, when `resource` was sent.
     attr_accessor :resource
 
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'access_token' => :'accessToken',
         :'token_type' => :'tokenType',
         :'expires_in' => :'expiresIn',
+        :'dpop_jkt' => :'dpopJkt',
         :'jti' => :'jti',
         :'scopes' => :'scopes',
         :'resource' => :'resource'
@@ -57,6 +84,7 @@ module LumoAuthApiClient
         :'access_token' => :'String',
         :'token_type' => :'String',
         :'expires_in' => :'Integer',
+        :'dpop_jkt' => :'String',
         :'jti' => :'String',
         :'scopes' => :'Array<String>',
         :'resource' => :'String'
@@ -66,6 +94,7 @@ module LumoAuthApiClient
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'dpop_jkt',
         :'resource'
       ])
     end
@@ -98,6 +127,10 @@ module LumoAuthApiClient
         self.expires_in = attributes[:'expires_in']
       end
 
+      if attributes.key?(:'dpop_jkt')
+        self.dpop_jkt = attributes[:'dpop_jkt']
+      end
+
       if attributes.key?(:'jti')
         self.jti = attributes[:'jti']
       end
@@ -125,7 +158,16 @@ module LumoAuthApiClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      token_type_validator = EnumAttributeValidator.new('String', ["Bearer", "DPoP"])
+      return false unless token_type_validator.valid?(@token_type)
       true
+    end
+
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
+    # @param [Object] token_type Object to be assigned
+    def token_type=(token_type)
+      @token_type = token_type
     end
 
     # Checks equality by comparing each attribute.
@@ -136,6 +178,7 @@ module LumoAuthApiClient
           access_token == o.access_token &&
           token_type == o.token_type &&
           expires_in == o.expires_in &&
+          dpop_jkt == o.dpop_jkt &&
           jti == o.jti &&
           scopes == o.scopes &&
           resource == o.resource
@@ -150,7 +193,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [access_token, token_type, expires_in, jti, scopes, resource].hash
+      [access_token, token_type, expires_in, dpop_jkt, jti, scopes, resource].hash
     end
 
     # Builds the object from hash

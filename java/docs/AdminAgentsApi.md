@@ -4,6 +4,11 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**adminAgentLimitsCreate**](AdminAgentsApi.md#adminAgentLimitsCreate) | **POST** /orgs/{orgId}/api/v1/admin/agent-limits | Create a limit rule |
+| [**adminAgentLimitsDelete**](AdminAgentsApi.md#adminAgentLimitsDelete) | **DELETE** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Delete a limit rule |
+| [**adminAgentLimitsGet**](AdminAgentsApi.md#adminAgentLimitsGet) | **GET** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Get a limit rule |
+| [**adminAgentLimitsList**](AdminAgentsApi.md#adminAgentLimitsList) | **GET** /orgs/{orgId}/api/v1/admin/agent-limits | List limit rules |
+| [**adminAgentLimitsUpdate**](AdminAgentsApi.md#adminAgentLimitsUpdate) | **PATCH** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Change a limit rule |
 | [**adminAgentsActivate**](AdminAgentsApi.md#adminAgentsActivate) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/activate | Activate an agent |
 | [**adminAgentsAgentsDisable**](AdminAgentsApi.md#adminAgentsAgentsDisable) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/disable | Disable agent |
 | [**adminAgentsAgentsEnable**](AdminAgentsApi.md#adminAgentsAgentsEnable) | **POST** /orgs/{orgId}/api/v1/admin/agents/{agentId}/enable | Enable agent |
@@ -22,6 +27,390 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**patchAdminAgentsUpdate**](AdminAgentsApi.md#patchAdminAgentsUpdate) | **PATCH** /orgs/{orgId}/api/v1/admin/agents/{agentId} | Update an existing agent |
 | [**putAdminAgentsUpdate**](AdminAgentsApi.md#putAdminAgentsUpdate) | **PUT** /orgs/{orgId}/api/v1/admin/agents/{agentId} | Update an existing agent |
 
+
+<a id="adminAgentLimitsCreate"></a>
+# **adminAgentLimitsCreate**
+> AdminAgentLimitsCreateResponse adminAgentLimitsCreate(orgId, adminAgentLimitsCreateRequest)
+
+Create a limit rule
+
+Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.AdminAgentsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure API key authorization: ApiKeyAuth
+    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
+    ApiKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //ApiKeyAuth.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    AdminAgentsApi apiInstance = new AdminAgentsApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest = new AdminAgentLimitsCreateRequest(); // AdminAgentLimitsCreateRequest | 
+    try {
+      AdminAgentLimitsCreateResponse result = apiInstance.adminAgentLimitsCreate(orgId, adminAgentLimitsCreateRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AdminAgentsApi#adminAgentLimitsCreate");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+| **adminAgentLimitsCreateRequest** | [**AdminAgentLimitsCreateRequest**](AdminAgentLimitsCreateRequest.md)|  | |
+
+### Return type
+
+[**AdminAgentLimitsCreateResponse**](AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The rule |  -  |
+| **400** | invalid_request: a field is missing or malformed; details.field names it |  -  |
+| **403** | plan_limit_reached: the plan allows no further rule |  -  |
+
+<a id="adminAgentLimitsDelete"></a>
+# **adminAgentLimitsDelete**
+> MessageResponse adminAgentLimitsDelete(orgId, limitId)
+
+Delete a limit rule
+
+Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.AdminAgentsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure API key authorization: ApiKeyAuth
+    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
+    ApiKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //ApiKeyAuth.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    AdminAgentsApi apiInstance = new AdminAgentsApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    String limitId = "limitId_example"; // String | 
+    try {
+      MessageResponse result = apiInstance.adminAgentLimitsDelete(orgId, limitId);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AdminAgentsApi#adminAgentLimitsDelete");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+| **limitId** | **String**|  | |
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Deleted |  -  |
+| **404** | Limit rule not found |  -  |
+
+<a id="adminAgentLimitsGet"></a>
+# **adminAgentLimitsGet**
+> AdminAgentLimitsCreateResponse adminAgentLimitsGet(orgId, limitId)
+
+Get a limit rule
+
+One rule, with what it has counted in the window that is running now.
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.AdminAgentsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure API key authorization: ApiKeyAuth
+    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
+    ApiKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //ApiKeyAuth.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    AdminAgentsApi apiInstance = new AdminAgentsApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    String limitId = "limitId_example"; // String | 
+    try {
+      AdminAgentLimitsCreateResponse result = apiInstance.adminAgentLimitsGet(orgId, limitId);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AdminAgentsApi#adminAgentLimitsGet");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+| **limitId** | **String**|  | |
+
+### Return type
+
+[**AdminAgentLimitsCreateResponse**](AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The rule |  -  |
+| **404** | Limit rule not found |  -  |
+
+<a id="adminAgentLimitsList"></a>
+# **adminAgentLimitsList**
+> AdminAgentLimitsListResponse adminAgentLimitsList(orgId, agentId)
+
+List limit rules
+
+Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.AdminAgentsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure API key authorization: ApiKeyAuth
+    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
+    ApiKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //ApiKeyAuth.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    AdminAgentsApi apiInstance = new AdminAgentsApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    String agentId = "agentId_example"; // String | Only the rules written for this agent.
+    try {
+      AdminAgentLimitsListResponse result = apiInstance.adminAgentLimitsList(orgId, agentId);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AdminAgentsApi#adminAgentLimitsList");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+| **agentId** | **String**| Only the rules written for this agent. | [optional] |
+
+### Return type
+
+[**AdminAgentLimitsListResponse**](AdminAgentLimitsListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The rules |  -  |
+| **404** | agent_id names no agent of this organization |  -  |
+
+<a id="adminAgentLimitsUpdate"></a>
+# **adminAgentLimitsUpdate**
+> AdminAgentLimitsCreateResponse adminAgentLimitsUpdate(orgId, limitId, adminAgentLimitsUpdateRequest)
+
+Change a limit rule
+
+Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \&quot;max_amount\&quot;: null or \&quot;max_count\&quot;: null to remove one ceiling; a rule keeps at least one.
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.AdminAgentsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure API key authorization: ApiKeyAuth
+    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
+    ApiKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //ApiKeyAuth.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    AdminAgentsApi apiInstance = new AdminAgentsApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    String limitId = "limitId_example"; // String | 
+    AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest = new AdminAgentLimitsUpdateRequest(); // AdminAgentLimitsUpdateRequest | 
+    try {
+      AdminAgentLimitsCreateResponse result = apiInstance.adminAgentLimitsUpdate(orgId, limitId, adminAgentLimitsUpdateRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AdminAgentsApi#adminAgentLimitsUpdate");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+| **limitId** | **String**|  | |
+| **adminAgentLimitsUpdateRequest** | [**AdminAgentLimitsUpdateRequest**](AdminAgentLimitsUpdateRequest.md)|  | |
+
+### Return type
+
+[**AdminAgentLimitsCreateResponse**](AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The rule |  -  |
+| **400** | invalid_request: a field is malformed; details.field names it |  -  |
+| **404** | Limit rule not found |  -  |
 
 <a id="adminAgentsActivate"></a>
 # **adminAgentsActivate**
@@ -636,7 +1025,7 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | A generated agent token. The token value is returned ONCE. |  -  |
-| **400** | Inactive agent, an agent that only takes DPoP-bound tokens (a minted token cannot be bound to its key), requested scopes outside the agent&#39;s capabilities, a resource that is not an active MCP server of this organization, or expiresIn above 3600 without a resource. |  -  |
+| **400** | Inactive agent, an agent or MCP server that only takes DPoP-bound tokens when no &#x60;dpopJkt&#x60; was sent (the message names the field), a &#x60;dpopJkt&#x60; that is not a SHA-256 JWK thumbprint, requested scopes outside the agent&#39;s capabilities, a resource that is not an active MCP server of this organization, or expiresIn above 3600 without a resource. |  -  |
 | **401** | Authentication required. |  -  |
 | **403** | Admin privileges required. |  -  |
 | **404** | Organization or agent not found. |  -  |

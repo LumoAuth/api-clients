@@ -72,5 +72,68 @@ namespace LumoAuth.ApiClient.Test.Model
         {
             // TODO unit test for the property 'Tool'
         }
+
+        /// <summary>
+        /// Test the property 'Tools'
+        /// </summary>
+        [Fact]
+        public void ToolsTest()
+        {
+            // TODO unit test for the property 'Tools'
+        }
+
+        /// <summary>
+        /// Test the property 'Approval'
+        /// </summary>
+        [Fact]
+        public void ApprovalTest()
+        {
+            // TODO unit test for the property 'Approval'
+        }
+
+        /// <summary>
+        /// Test the property 'OnBehalfOf'
+        /// </summary>
+        [Fact]
+        public void OnBehalfOfTest()
+        {
+            // TODO unit test for the property 'OnBehalfOf'
+        }
+
+        /// <summary>
+        /// Test the property 'Actor'
+        /// </summary>
+        [Fact]
+        public void ActorTest()
+        {
+            // TODO unit test for the property 'Actor'
+        }
+
+        /// <summary>
+        /// Test the property 'Amount'
+        /// </summary>
+        [Fact]
+        public void AmountTest()
+        {
+            // TODO unit test for the property 'Amount'
+        }
+
+        /// <summary>
+        /// Test the property 'Currency'
+        /// </summary>
+        [Fact]
+        public void CurrencyTest()
+        {
+            // TODO unit test for the property 'Currency'
+        }
+
+        /// <summary>
+        /// Test the property 'TaskId'
+        /// </summary>
+        [Fact]
+        public void TaskIdTest()
+        {
+            // TODO unit test for the property 'TaskId'
+        }
     }
 }

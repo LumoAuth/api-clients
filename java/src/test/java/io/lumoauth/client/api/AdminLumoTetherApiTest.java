@@ -23,6 +23,7 @@ import io.lumoauth.client.model.AdminTetherSettingsGetResponse;
 import io.lumoauth.client.model.AdminTetherSettingsUpdateRequest;
 import io.lumoauth.client.model.AdminTetherTokensCreateRequest;
 import java.time.LocalDate;
+import io.lumoauth.client.model.MessageResponse;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -70,6 +71,40 @@ public class AdminLumoTetherApiTest {
     }
 
     /**
+     * List the inventory files of a Lumo Tether device
+     *
+     * The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: &#x60;secret_vars&#x60; are the names of the variables, headers or options that hold one. A path is &#x60;sha256:&lt;hex&gt;&#x60; when the collection policy hashes paths. Files that the device has not reported within the organization&#39;s retention period are not returned.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminTetherDevicesInventoryTest() throws ApiException {
+        String orgId = null;
+        String deviceId = null;
+        Integer page = null;
+        Integer limit = null;
+        AdminTetherDevicesListResponse response = api.adminTetherDevicesInventory(orgId, deviceId, page, limit);
+        // TODO: test validations
+    }
+
+    /**
+     * List the inventory changes of a Lumo Tether device
+     *
+     * What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. &#x60;alerting&#x60; says that a finding of the change raises an alert. Changes older than the organization&#39;s retention period are not returned.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminTetherDevicesInventoryChangesTest() throws ApiException {
+        String orgId = null;
+        String deviceId = null;
+        Integer page = null;
+        Integer limit = null;
+        AdminTetherDevicesListResponse response = api.adminTetherDevicesInventoryChanges(orgId, deviceId, page, limit);
+        // TODO: test validations
+    }
+
+    /**
      * List Lumo Tether devices
      *
      * The computers that are enrolled in Lumo Tether, newest enrollment first.
@@ -90,7 +125,7 @@ public class AdminLumoTetherApiTest {
     /**
      * Revoke a Lumo Tether device
      *
-     * Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+     * Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
      *
      * @throws ApiException if the Api call fails
      */
@@ -200,7 +235,7 @@ public class AdminLumoTetherApiTest {
     /**
      * Replace the Lumo Tether rules
      *
-     * Replaces the whole rule set. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+     * Replaces the whole list of rules. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its &#x60;id&#x60; and its &#x60;effect&#x60; also keeps &#x60;severity&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60; and &#x60;approver&#x60; when they are not sent. The settings of the rule set (&#x60;fail&#x60;, &#x60;message&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60;, &#x60;ask_seconds&#x60;) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see &#x60;mode&#x60; in the settings.
      *
      * @throws ApiException if the Api call fails
      */
@@ -282,7 +317,7 @@ public class AdminLumoTetherApiTest {
     /**
      * Get the Lumo Tether settings
      *
-     * Whether a new device waits for approval, and how long records are kept.
+     * Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
      *
      * @throws ApiException if the Api call fails
      */
@@ -320,6 +355,21 @@ public class AdminLumoTetherApiTest {
         String orgId = null;
         AdminTetherTokensCreateRequest adminTetherTokensCreateRequest = null;
         AdminPoppyUpdateResponse response = api.adminTetherTokensCreate(orgId, adminTetherTokensCreateRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Delete a Lumo Tether enrollment token
+     *
+     * Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminTetherTokensDeleteTest() throws ApiException {
+        String orgId = null;
+        String id = null;
+        MessageResponse response = api.adminTetherTokensDelete(orgId, id);
         // TODO: test validations
     }
 

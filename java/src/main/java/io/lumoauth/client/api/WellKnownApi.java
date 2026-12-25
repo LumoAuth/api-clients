@@ -30,6 +30,7 @@ import java.io.IOException;
 import io.lumoauth.client.model.AuthorizationServerMetadata;
 import io.lumoauth.client.model.GetSsfConfigurationResponse;
 import io.lumoauth.client.model.JsonWebKeySet;
+import io.lumoauth.client.model.OauthCliClientMetadataResponse;
 import io.lumoauth.client.model.OpenIdConfiguration;
 
 import java.lang.reflect.Type;
@@ -596,6 +597,137 @@ public class WellKnownApi {
 
         okhttp3.Call localVarCall = getSsfConfigurationValidateBeforeCall(orgId, _callback);
         Type localVarReturnType = new TypeToken<GetSsfConfigurationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for oauthCliClientMetadata
+     * @param orgId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The metadata document. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Organization not found, or the address is not one that this organization goes by. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call oauthCliClientMetadataCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call oauthCliClientMetadataValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling oauthCliClientMetadata(Async)");
+        }
+
+        return oauthCliClientMetadataCall(orgId, _callback);
+
+    }
+
+    /**
+     * Client ID Metadata Document of the LumoAuth CLI
+     * Public and cacheable. The document that the LumoAuth command line tool names as its &#x60;client_id&#x60; when it signs a developer in with the authorization code flow on a loopback address (&#x60;lumo mcp doctor --interactive&#x60;). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as &#x60;lumoauth_cli_client_id&#x60;.
+     * @param orgId  (required)
+     * @return OauthCliClientMetadataResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The metadata document. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Organization not found, or the address is not one that this organization goes by. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OauthCliClientMetadataResponse oauthCliClientMetadata(@javax.annotation.Nonnull String orgId) throws ApiException {
+        ApiResponse<OauthCliClientMetadataResponse> localVarResp = oauthCliClientMetadataWithHttpInfo(orgId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Client ID Metadata Document of the LumoAuth CLI
+     * Public and cacheable. The document that the LumoAuth command line tool names as its &#x60;client_id&#x60; when it signs a developer in with the authorization code flow on a loopback address (&#x60;lumo mcp doctor --interactive&#x60;). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as &#x60;lumoauth_cli_client_id&#x60;.
+     * @param orgId  (required)
+     * @return ApiResponse&lt;OauthCliClientMetadataResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The metadata document. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Organization not found, or the address is not one that this organization goes by. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<OauthCliClientMetadataResponse> oauthCliClientMetadataWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
+        okhttp3.Call localVarCall = oauthCliClientMetadataValidateBeforeCall(orgId, null);
+        Type localVarReturnType = new TypeToken<OauthCliClientMetadataResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Client ID Metadata Document of the LumoAuth CLI (asynchronously)
+     * Public and cacheable. The document that the LumoAuth command line tool names as its &#x60;client_id&#x60; when it signs a developer in with the authorization code flow on a loopback address (&#x60;lumo mcp doctor --interactive&#x60;). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as &#x60;lumoauth_cli_client_id&#x60;.
+     * @param orgId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The metadata document. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Organization not found, or the address is not one that this organization goes by. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call oauthCliClientMetadataAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<OauthCliClientMetadataResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = oauthCliClientMetadataValidateBeforeCall(orgId, _callback);
+        Type localVarReturnType = new TypeToken<OauthCliClientMetadataResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

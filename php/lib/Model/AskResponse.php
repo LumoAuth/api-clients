@@ -63,7 +63,11 @@ class AskResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'context' => 'object',
         'reason' => 'string',
         'decidedBy' => 'string',
-        'auditId' => 'string'
+        'limit' => 'object',
+        'retryAfter' => 'int',
+        'needsApproval' => 'bool',
+        'auditId' => 'string',
+        'actionId' => 'string'
     ];
 
     /**
@@ -79,7 +83,11 @@ class AskResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'context' => null,
         'reason' => null,
         'decidedBy' => null,
-        'auditId' => null
+        'limit' => null,
+        'retryAfter' => null,
+        'needsApproval' => null,
+        'auditId' => null,
+        'actionId' => null
     ];
 
     /**
@@ -93,7 +101,11 @@ class AskResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'context' => false,
         'reason' => false,
         'decidedBy' => false,
-        'auditId' => false
+        'limit' => false,
+        'retryAfter' => true,
+        'needsApproval' => false,
+        'auditId' => false,
+        'actionId' => false
     ];
 
     /**
@@ -187,7 +199,11 @@ class AskResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'context' => 'context',
         'reason' => 'reason',
         'decidedBy' => 'decided_by',
-        'auditId' => 'audit_id'
+        'limit' => 'limit',
+        'retryAfter' => 'retry_after',
+        'needsApproval' => 'needs_approval',
+        'auditId' => 'audit_id',
+        'actionId' => 'action_id'
     ];
 
     /**
@@ -201,7 +217,11 @@ class AskResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'context' => 'setContext',
         'reason' => 'setReason',
         'decidedBy' => 'setDecidedBy',
-        'auditId' => 'setAuditId'
+        'limit' => 'setLimit',
+        'retryAfter' => 'setRetryAfter',
+        'needsApproval' => 'setNeedsApproval',
+        'auditId' => 'setAuditId',
+        'actionId' => 'setActionId'
     ];
 
     /**
@@ -215,7 +235,11 @@ class AskResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'context' => 'getContext',
         'reason' => 'getReason',
         'decidedBy' => 'getDecidedBy',
-        'auditId' => 'getAuditId'
+        'limit' => 'getLimit',
+        'retryAfter' => 'getRetryAfter',
+        'needsApproval' => 'getNeedsApproval',
+        'auditId' => 'getAuditId',
+        'actionId' => 'getActionId'
     ];
 
     /**
@@ -262,6 +286,7 @@ class AskResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     public const DECIDED_BY_CAPABILITY = 'capability';
     public const DECIDED_BY_PDP = 'pdp';
     public const DECIDED_BY_DENY_OVERRIDE = 'deny_override';
+    public const DECIDED_BY_LIMIT = 'limit';
 
     /**
      * Gets allowable values of the enum
@@ -274,6 +299,7 @@ class AskResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             self::DECIDED_BY_CAPABILITY,
             self::DECIDED_BY_PDP,
             self::DECIDED_BY_DENY_OVERRIDE,
+            self::DECIDED_BY_LIMIT,
         ];
     }
 
@@ -297,7 +323,11 @@ class AskResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('context', $data ?? [], null);
         $this->setIfExists('reason', $data ?? [], null);
         $this->setIfExists('decidedBy', $data ?? [], null);
+        $this->setIfExists('limit', $data ?? [], null);
+        $this->setIfExists('retryAfter', $data ?? [], null);
+        $this->setIfExists('needsApproval', $data ?? [], null);
         $this->setIfExists('auditId', $data ?? [], null);
+        $this->setIfExists('actionId', $data ?? [], null);
     }
 
     /**
@@ -472,7 +502,7 @@ class AskResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets decidedBy
      *
-     * @param string|null $decidedBy Which check produced the answer. Always pdp for a user caller.
+     * @param string|null $decidedBy Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed.
      *
      * @return self
      */
@@ -483,6 +513,94 @@ class AskResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         // A value outside the list is kept: a newer server can send it. valid() reports it.
         $this->container['decidedBy'] = $decidedBy;
+
+        return $this;
+    }
+
+    /**
+     * Gets limit
+     *
+     * @return object|null
+     */
+    public function getLimit()
+    {
+        return $this->container['limit'];
+    }
+
+    /**
+     * Sets limit
+     *
+     * @param object|null $limit Only with decided_by limit: the rule (limit_id, rule, reason, action, scope, window, on_exceed, max_count, used_count, max_amount, used_amount, currency, window_ends_at).
+     *
+     * @return self
+     */
+    public function setLimit($limit)
+    {
+        if (is_null($limit)) {
+            throw new \InvalidArgumentException('non-nullable limit cannot be null');
+        }
+        $this->container['limit'] = $limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets retryAfter
+     *
+     * @return int|null
+     */
+    public function getRetryAfter()
+    {
+        return $this->container['retryAfter'];
+    }
+
+    /**
+     * Sets retryAfter
+     *
+     * @param int|null $retryAfter Only with decided_by limit: seconds until the window ends (also in the Retry-After header); null for a limit per task.
+     *
+     * @return self
+     */
+    public function setRetryAfter($retryAfter)
+    {
+        if (is_null($retryAfter)) {
+            array_push($this->openAPINullablesSetToNull, 'retryAfter');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('retryAfter', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['retryAfter'] = $retryAfter;
+
+        return $this;
+    }
+
+    /**
+     * Gets needsApproval
+     *
+     * @return bool|null
+     */
+    public function getNeedsApproval()
+    {
+        return $this->container['needsApproval'];
+    }
+
+    /**
+     * Sets needsApproval
+     *
+     * @param bool|null $needsApproval Only with decided_by limit: the rule sends a use above the ceiling to a person. Ask for an approval.
+     *
+     * @return self
+     */
+    public function setNeedsApproval($needsApproval)
+    {
+        if (is_null($needsApproval)) {
+            throw new \InvalidArgumentException('non-nullable needsApproval cannot be null');
+        }
+        $this->container['needsApproval'] = $needsApproval;
 
         return $this;
     }
@@ -510,6 +628,33 @@ class AskResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable auditId cannot be null');
         }
         $this->container['auditId'] = $auditId;
+
+        return $this;
+    }
+
+    /**
+     * Gets actionId
+     *
+     * @return string|null
+     */
+    public function getActionId()
+    {
+        return $this->container['actionId'];
+    }
+
+    /**
+     * Sets actionId
+     *
+     * @param string|null $actionId Agent callers: the id of the signed action record of this decision. Also sent as the Lumo-Action-Id response header. Send it back as action_id in the tool-call report.
+     *
+     * @return self
+     */
+    public function setActionId($actionId)
+    {
+        if (is_null($actionId)) {
+            throw new \InvalidArgumentException('non-nullable actionId cannot be null');
+        }
+        $this->container['actionId'] = $actionId;
 
         return $this;
     }

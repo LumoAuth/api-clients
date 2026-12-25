@@ -18,7 +18,7 @@ module LumoAuthApiClient
     # Each {\"resourceType\", \"action\", \"resourceId\"}.
     attr_accessor :checks
 
-    # Ask about this user instead of the caller, for every check. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+    # Ask about this user instead of the caller, for every check. Needs the `authz:check` scope. Required with an API key.
     attr_accessor :user_id
 
     attr_accessor :environment

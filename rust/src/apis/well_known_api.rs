@@ -47,6 +47,14 @@ pub enum GetSsfConfigurationError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`oauth_cli_client_metadata`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum OauthCliClientMetadataError {
+    Status404(),
+    UnknownValue(serde_json::Value),
+}
+
 
 /// Public, CORS-enabled and cacheable (Cache-Control: public, max-age=3600). Endpoint URLs are rewritten to the organization's custom domain when one is active. RFC 8414 clients read it from /.well-known/oauth-authorization-server/orgs/{orgId}/api/v1 (the issuer's path-inserted location) and, on a verified custom domain, from /.well-known/oauth-authorization-server.
 pub async fn get_authorization_server_metadata(configuration: &configuration::Configuration, org_id: &str) -> Result<models::AuthorizationServerMetadata, Error<GetAuthorizationServerMetadataError>> {
@@ -191,6 +199,43 @@ pub async fn get_ssf_configuration(configuration: &configuration::Configuration,
     } else {
         let content = resp.text().await?;
         let entity: Option<GetSsfConfigurationError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Public and cacheable. The document that the LumoAuth command line tool names as its `client_id` when it signs a developer in with the authorization code flow on a loopback address (`lumo mcp doctor --interactive`). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as `lumoauth_cli_client_id`.
+pub async fn oauth_cli_client_metadata(configuration: &configuration::Configuration, org_id: &str) -> Result<models::OauthCliClientMetadataResponse, Error<OauthCliClientMetadataError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_org_id = org_id;
+
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OauthCliClientMetadataResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OauthCliClientMetadataResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<OauthCliClientMetadataError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

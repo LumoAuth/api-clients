@@ -110,4 +110,28 @@ public class AgentsMeToolCallsRequestCallsItemTest {
         // TODO: test errorCode
     }
 
+    /**
+     * Test the property 'actionId'
+     */
+    @Test
+    public void actionIdTest() {
+        // TODO: test actionId
+    }
+
+    /**
+     * Test the property 'taskId'
+     */
+    @Test
+    public void taskIdTest() {
+        // TODO: test taskId
+    }
+
+    /**
+     * Test the property 'traceparent'
+     */
+    @Test
+    public void traceparentTest() {
+        // TODO: test traceparent
+    }
+
 }

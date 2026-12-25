@@ -28,6 +28,54 @@ export interface McpServerToolAuthorizeResponse {
     'allowed'?: boolean;
     /**
      * 
+     * @type {string}
+     * @memberof McpServerToolAuthorizeResponse
+     */
+    'reason'?: McpServerToolAuthorizeResponseReason;
+    /**
+     * Single form, allowed answers: seconds for which the MCP server may reuse this answer. 0 when a limit rule counted the call: ask again for every call.
+     * @type {number}
+     * @memberof McpServerToolAuthorizeResponse
+     */
+    'max_age'?: number;
+    /**
+     * With reason limit_exceeded: the rule that refused the call (limit_id, rule, reason, action, scope, window, …).
+     * @type {object}
+     * @memberof McpServerToolAuthorizeResponse
+     */
+    'limit'?: object;
+    /**
+     * With reason limit_exceeded: seconds until the window of the rule ends.
+     * @type {number}
+     * @memberof McpServerToolAuthorizeResponse
+     */
+    'retry_after'?: number | null;
+    /**
+     * With reason limit_exceeded: one sentence for the caller.
+     * @type {string}
+     * @memberof McpServerToolAuthorizeResponse
+     */
+    'message'?: string;
+    /**
+     * With reason limit_exceeded: the rule sends a call above the ceiling to a person.
+     * @type {boolean}
+     * @memberof McpServerToolAuthorizeResponse
+     */
+    'needs_approval'?: boolean;
+    /**
+     * The kind of the tool: one of the six kinds of the LumoAuth Guard.
+     * @type {string}
+     * @memberof McpServerToolAuthorizeResponse
+     */
+    'tier'?: McpServerToolAuthorizeResponseTier;
+    /**
+     * 
+     * @type {string}
+     * @memberof McpServerToolAuthorizeResponse
+     */
+    'effect'?: McpServerToolAuthorizeResponseEffect;
+    /**
+     * 
      * @type {object}
      * @memberof McpServerToolAuthorizeResponse
      */
@@ -38,5 +86,50 @@ export interface McpServerToolAuthorizeResponse {
      * @memberof McpServerToolAuthorizeResponse
      */
     'resource'?: object;
+    /**
+     * List form only: tool name to {allowed, reason, tier, effect}.
+     * @type {object}
+     * @memberof McpServerToolAuthorizeResponse
+     */
+    'decisions'?: object;
 }
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum McpServerToolAuthorizeResponseReason {
+    GRANTED = 'granted',
+    EVERYONE = 'everyone',
+    APPROVED = 'approved',
+    NO_MATCHING_GRANT = 'no_matching_grant',
+    BLOCKED_BY_POLICY = 'blocked_by_policy',
+    APPROVAL_REQUIRED = 'approval_required',
+    TOOL_NOT_APPROVED = 'tool_not_approved',
+    TOOL_NOT_GRANTABLE = 'tool_not_grantable',
+    LIMIT_EXCEEDED = 'limit_exceeded'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum McpServerToolAuthorizeResponseTier {
+    READ = 'read',
+    WRITE = 'write',
+    EXECUTE = 'execute',
+    EXTERNAL = 'external',
+    DESTRUCTIVE = 'destructive',
+    ADMIN = 'admin'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum McpServerToolAuthorizeResponseEffect {
+    GRANT = 'grant',
+    EVERYONE = 'everyone',
+    ASK = 'ask',
+    BLOCK = 'block'
+}
+
 

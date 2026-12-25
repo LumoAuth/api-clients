@@ -22,6 +22,14 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
+import type { AdminAgentLimitsCreateRequest } from '../models';
+// @ts-ignore
+import type { AdminAgentLimitsCreateResponse } from '../models';
+// @ts-ignore
+import type { AdminAgentLimitsListResponse } from '../models';
+// @ts-ignore
+import type { AdminAgentLimitsUpdateRequest } from '../models';
+// @ts-ignore
 import type { AdminAgentsActivateResponse } from '../models';
 // @ts-ignore
 import type { AdminAgentsAgentsDisableResponse } from '../models';
@@ -62,6 +70,8 @@ import type { AdminAgentsSetScopesRequest } from '../models';
 // @ts-ignore
 import type { AdminAgentsSetScopesResponse } from '../models';
 // @ts-ignore
+import type { MessageResponse } from '../models';
+// @ts-ignore
 import type { PutAdminAgentsUpdateRequest } from '../models';
 // @ts-ignore
 import type { PutAdminAgentsUpdateResponse } from '../models';
@@ -71,6 +81,240 @@ import type { PutAdminAgentsUpdateResponse } from '../models';
  */
 export const AdminAgentsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
+        /**
+         * Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+         * @summary Create a limit rule
+         * @param {string} orgId 
+         * @param {AdminAgentLimitsCreateRequest} adminAgentLimitsCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminAgentLimitsCreate: async (orgId: string, adminAgentLimitsCreateRequest: AdminAgentLimitsCreateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminAgentLimitsCreate', 'orgId', orgId)
+            // verify required parameter 'adminAgentLimitsCreateRequest' is not null or undefined
+            assertParamExists('adminAgentLimitsCreate', 'adminAgentLimitsCreateRequest', adminAgentLimitsCreateRequest)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/agent-limits`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(adminAgentLimitsCreateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+         * @summary Delete a limit rule
+         * @param {string} orgId 
+         * @param {string} limitId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminAgentLimitsDelete: async (orgId: string, limitId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminAgentLimitsDelete', 'orgId', orgId)
+            // verify required parameter 'limitId' is not null or undefined
+            assertParamExists('adminAgentLimitsDelete', 'limitId', limitId)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"limitId"}}`, encodeURIComponent(String(limitId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * One rule, with what it has counted in the window that is running now.
+         * @summary Get a limit rule
+         * @param {string} orgId 
+         * @param {string} limitId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminAgentLimitsGet: async (orgId: string, limitId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminAgentLimitsGet', 'orgId', orgId)
+            // verify required parameter 'limitId' is not null or undefined
+            assertParamExists('adminAgentLimitsGet', 'limitId', limitId)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"limitId"}}`, encodeURIComponent(String(limitId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+         * @summary List limit rules
+         * @param {string} orgId 
+         * @param {string} [agentId] Only the rules written for this agent.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminAgentLimitsList: async (orgId: string, agentId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminAgentLimitsList', 'orgId', orgId)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/agent-limits`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (agentId !== undefined) {
+                localVarQueryParameter['agent_id'] = agentId;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \"max_amount\": null or \"max_count\": null to remove one ceiling; a rule keeps at least one.
+         * @summary Change a limit rule
+         * @param {string} orgId 
+         * @param {string} limitId 
+         * @param {AdminAgentLimitsUpdateRequest} adminAgentLimitsUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminAgentLimitsUpdate: async (orgId: string, limitId: string, adminAgentLimitsUpdateRequest: AdminAgentLimitsUpdateRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('adminAgentLimitsUpdate', 'orgId', orgId)
+            // verify required parameter 'limitId' is not null or undefined
+            assertParamExists('adminAgentLimitsUpdate', 'limitId', limitId)
+            // verify required parameter 'adminAgentLimitsUpdateRequest' is not null or undefined
+            assertParamExists('adminAgentLimitsUpdate', 'adminAgentLimitsUpdateRequest', adminAgentLimitsUpdateRequest)
+            const localVarPath = `/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
+                .replace(`{${"limitId"}}`, encodeURIComponent(String(limitId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication ApiKeyAuth required
+            await setApiKeyToObject(localVarHeaderParameter, "X-API-Key", configuration)
+
+            // authentication BearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(adminAgentLimitsUpdateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
         /**
          * 
          * @summary Activate an agent
@@ -891,6 +1135,77 @@ export const AdminAgentsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = AdminAgentsApiAxiosParamCreator(configuration)
     return {
         /**
+         * Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+         * @summary Create a limit rule
+         * @param {string} orgId 
+         * @param {AdminAgentLimitsCreateRequest} adminAgentLimitsCreateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminAgentLimitsCreate(orgId: string, adminAgentLimitsCreateRequest: AdminAgentLimitsCreateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminAgentLimitsCreateResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminAgentLimitsCreate(orgId, adminAgentLimitsCreateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminAgentsApi.adminAgentLimitsCreate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+         * @summary Delete a limit rule
+         * @param {string} orgId 
+         * @param {string} limitId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminAgentLimitsDelete(orgId: string, limitId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MessageResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminAgentLimitsDelete(orgId, limitId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminAgentsApi.adminAgentLimitsDelete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * One rule, with what it has counted in the window that is running now.
+         * @summary Get a limit rule
+         * @param {string} orgId 
+         * @param {string} limitId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminAgentLimitsGet(orgId: string, limitId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminAgentLimitsCreateResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminAgentLimitsGet(orgId, limitId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminAgentsApi.adminAgentLimitsGet']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+         * @summary List limit rules
+         * @param {string} orgId 
+         * @param {string} [agentId] Only the rules written for this agent.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminAgentLimitsList(orgId: string, agentId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminAgentLimitsListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminAgentLimitsList(orgId, agentId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminAgentsApi.adminAgentLimitsList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \"max_amount\": null or \"max_count\": null to remove one ceiling; a rule keeps at least one.
+         * @summary Change a limit rule
+         * @param {string} orgId 
+         * @param {string} limitId 
+         * @param {AdminAgentLimitsUpdateRequest} adminAgentLimitsUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async adminAgentLimitsUpdate(orgId: string, limitId: string, adminAgentLimitsUpdateRequest: AdminAgentLimitsUpdateRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminAgentLimitsCreateResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminAgentLimitsUpdate(orgId, limitId, adminAgentLimitsUpdateRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AdminAgentsApi.adminAgentLimitsUpdate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * 
          * @summary Activate an agent
          * @param {string} orgId 
@@ -1147,6 +1462,56 @@ export const AdminAgentsApiFactory = function (configuration?: Configuration, ba
     const localVarFp = AdminAgentsApiFp(configuration)
     return {
         /**
+         * Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+         * @summary Create a limit rule
+         * @param {AdminAgentsApiAdminAgentLimitsCreateRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminAgentLimitsCreate(requestParameters: AdminAgentsApiAdminAgentLimitsCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminAgentLimitsCreateResponse> {
+            return localVarFp.adminAgentLimitsCreate(requestParameters.orgId, requestParameters.adminAgentLimitsCreateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+         * @summary Delete a limit rule
+         * @param {AdminAgentsApiAdminAgentLimitsDeleteRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminAgentLimitsDelete(requestParameters: AdminAgentsApiAdminAgentLimitsDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<MessageResponse> {
+            return localVarFp.adminAgentLimitsDelete(requestParameters.orgId, requestParameters.limitId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * One rule, with what it has counted in the window that is running now.
+         * @summary Get a limit rule
+         * @param {AdminAgentsApiAdminAgentLimitsGetRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminAgentLimitsGet(requestParameters: AdminAgentsApiAdminAgentLimitsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminAgentLimitsCreateResponse> {
+            return localVarFp.adminAgentLimitsGet(requestParameters.orgId, requestParameters.limitId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+         * @summary List limit rules
+         * @param {AdminAgentsApiAdminAgentLimitsListRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminAgentLimitsList(requestParameters: AdminAgentsApiAdminAgentLimitsListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminAgentLimitsListResponse> {
+            return localVarFp.adminAgentLimitsList(requestParameters.orgId, requestParameters.agentId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \"max_amount\": null or \"max_count\": null to remove one ceiling; a rule keeps at least one.
+         * @summary Change a limit rule
+         * @param {AdminAgentsApiAdminAgentLimitsUpdateRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        adminAgentLimitsUpdate(requestParameters: AdminAgentsApiAdminAgentLimitsUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminAgentLimitsCreateResponse> {
+            return localVarFp.adminAgentLimitsUpdate(requestParameters.orgId, requestParameters.limitId, requestParameters.adminAgentLimitsUpdateRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
          * 
          * @summary Activate an agent
          * @param {AdminAgentsApiAdminAgentsActivateRequest} requestParameters Request parameters.
@@ -1326,6 +1691,56 @@ export const AdminAgentsApiFactory = function (configuration?: Configuration, ba
  */
 export interface AdminAgentsApiInterface {
     /**
+     * Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+     * @summary Create a limit rule
+     * @param {AdminAgentsApiAdminAgentLimitsCreateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminAgentsApiInterface
+     */
+    adminAgentLimitsCreate(requestParameters: AdminAgentsApiAdminAgentLimitsCreateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminAgentLimitsCreateResponse>;
+
+    /**
+     * Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+     * @summary Delete a limit rule
+     * @param {AdminAgentsApiAdminAgentLimitsDeleteRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminAgentsApiInterface
+     */
+    adminAgentLimitsDelete(requestParameters: AdminAgentsApiAdminAgentLimitsDeleteRequest, options?: RawAxiosRequestConfig): AxiosPromise<MessageResponse>;
+
+    /**
+     * One rule, with what it has counted in the window that is running now.
+     * @summary Get a limit rule
+     * @param {AdminAgentsApiAdminAgentLimitsGetRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminAgentsApiInterface
+     */
+    adminAgentLimitsGet(requestParameters: AdminAgentsApiAdminAgentLimitsGetRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminAgentLimitsCreateResponse>;
+
+    /**
+     * Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+     * @summary List limit rules
+     * @param {AdminAgentsApiAdminAgentLimitsListRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminAgentsApiInterface
+     */
+    adminAgentLimitsList(requestParameters: AdminAgentsApiAdminAgentLimitsListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminAgentLimitsListResponse>;
+
+    /**
+     * Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \"max_amount\": null or \"max_count\": null to remove one ceiling; a rule keeps at least one.
+     * @summary Change a limit rule
+     * @param {AdminAgentsApiAdminAgentLimitsUpdateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminAgentsApiInterface
+     */
+    adminAgentLimitsUpdate(requestParameters: AdminAgentsApiAdminAgentLimitsUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminAgentLimitsCreateResponse>;
+
+    /**
      * 
      * @summary Activate an agent
      * @param {AdminAgentsApiAdminAgentsActivateRequest} requestParameters Request parameters.
@@ -1495,6 +1910,118 @@ export interface AdminAgentsApiInterface {
      */
     putAdminAgentsUpdate(requestParameters: AdminAgentsApiPutAdminAgentsUpdateRequest, options?: RawAxiosRequestConfig): AxiosPromise<PutAdminAgentsUpdateResponse>;
 
+}
+
+/**
+ * Request parameters for adminAgentLimitsCreate operation in AdminAgentsApi.
+ * @export
+ * @interface AdminAgentsApiAdminAgentLimitsCreateRequest
+ */
+export interface AdminAgentsApiAdminAgentLimitsCreateRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminAgentsApiAdminAgentLimitsCreate
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {AdminAgentLimitsCreateRequest}
+     * @memberof AdminAgentsApiAdminAgentLimitsCreate
+     */
+    readonly adminAgentLimitsCreateRequest: AdminAgentLimitsCreateRequest
+}
+
+/**
+ * Request parameters for adminAgentLimitsDelete operation in AdminAgentsApi.
+ * @export
+ * @interface AdminAgentsApiAdminAgentLimitsDeleteRequest
+ */
+export interface AdminAgentsApiAdminAgentLimitsDeleteRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminAgentsApiAdminAgentLimitsDelete
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminAgentsApiAdminAgentLimitsDelete
+     */
+    readonly limitId: string
+}
+
+/**
+ * Request parameters for adminAgentLimitsGet operation in AdminAgentsApi.
+ * @export
+ * @interface AdminAgentsApiAdminAgentLimitsGetRequest
+ */
+export interface AdminAgentsApiAdminAgentLimitsGetRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminAgentsApiAdminAgentLimitsGet
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminAgentsApiAdminAgentLimitsGet
+     */
+    readonly limitId: string
+}
+
+/**
+ * Request parameters for adminAgentLimitsList operation in AdminAgentsApi.
+ * @export
+ * @interface AdminAgentsApiAdminAgentLimitsListRequest
+ */
+export interface AdminAgentsApiAdminAgentLimitsListRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminAgentsApiAdminAgentLimitsList
+     */
+    readonly orgId: string
+
+    /**
+     * Only the rules written for this agent.
+     * @type {string}
+     * @memberof AdminAgentsApiAdminAgentLimitsList
+     */
+    readonly agentId?: string
+}
+
+/**
+ * Request parameters for adminAgentLimitsUpdate operation in AdminAgentsApi.
+ * @export
+ * @interface AdminAgentsApiAdminAgentLimitsUpdateRequest
+ */
+export interface AdminAgentsApiAdminAgentLimitsUpdateRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminAgentsApiAdminAgentLimitsUpdate
+     */
+    readonly orgId: string
+
+    /**
+     * 
+     * @type {string}
+     * @memberof AdminAgentsApiAdminAgentLimitsUpdate
+     */
+    readonly limitId: string
+
+    /**
+     * 
+     * @type {AdminAgentLimitsUpdateRequest}
+     * @memberof AdminAgentsApiAdminAgentLimitsUpdate
+     */
+    readonly adminAgentLimitsUpdateRequest: AdminAgentLimitsUpdateRequest
 }
 
 /**
@@ -1917,6 +2444,66 @@ export interface AdminAgentsApiPutAdminAgentsUpdateRequest {
  * @extends {BaseAPI}
  */
 export class AdminAgentsApi extends BaseAPI implements AdminAgentsApiInterface {
+    /**
+     * Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+     * @summary Create a limit rule
+     * @param {AdminAgentsApiAdminAgentLimitsCreateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminAgentsApi
+     */
+    public adminAgentLimitsCreate(requestParameters: AdminAgentsApiAdminAgentLimitsCreateRequest, options?: RawAxiosRequestConfig) {
+        return AdminAgentsApiFp(this.configuration).adminAgentLimitsCreate(requestParameters.orgId, requestParameters.adminAgentLimitsCreateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+     * @summary Delete a limit rule
+     * @param {AdminAgentsApiAdminAgentLimitsDeleteRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminAgentsApi
+     */
+    public adminAgentLimitsDelete(requestParameters: AdminAgentsApiAdminAgentLimitsDeleteRequest, options?: RawAxiosRequestConfig) {
+        return AdminAgentsApiFp(this.configuration).adminAgentLimitsDelete(requestParameters.orgId, requestParameters.limitId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * One rule, with what it has counted in the window that is running now.
+     * @summary Get a limit rule
+     * @param {AdminAgentsApiAdminAgentLimitsGetRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminAgentsApi
+     */
+    public adminAgentLimitsGet(requestParameters: AdminAgentsApiAdminAgentLimitsGetRequest, options?: RawAxiosRequestConfig) {
+        return AdminAgentsApiFp(this.configuration).adminAgentLimitsGet(requestParameters.orgId, requestParameters.limitId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+     * @summary List limit rules
+     * @param {AdminAgentsApiAdminAgentLimitsListRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminAgentsApi
+     */
+    public adminAgentLimitsList(requestParameters: AdminAgentsApiAdminAgentLimitsListRequest, options?: RawAxiosRequestConfig) {
+        return AdminAgentsApiFp(this.configuration).adminAgentLimitsList(requestParameters.orgId, requestParameters.agentId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \"max_amount\": null or \"max_count\": null to remove one ceiling; a rule keeps at least one.
+     * @summary Change a limit rule
+     * @param {AdminAgentsApiAdminAgentLimitsUpdateRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AdminAgentsApi
+     */
+    public adminAgentLimitsUpdate(requestParameters: AdminAgentsApiAdminAgentLimitsUpdateRequest, options?: RawAxiosRequestConfig) {
+        return AdminAgentsApiFp(this.configuration).adminAgentLimitsUpdate(requestParameters.orgId, requestParameters.limitId, requestParameters.adminAgentLimitsUpdateRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @summary Activate an agent

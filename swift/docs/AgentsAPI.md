@@ -4,6 +4,8 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**actionRecordKeys**](AgentsAPI.md#actionrecordkeys) | **GET** /orgs/{orgId}/api/v1/.well-known/action-record-keys.json | Public keys of the signed action records
+[**agentApprovalRedeem**](AgentsAPI.md#agentapprovalredeem) | **POST** /orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem | Spend one use of an approved action, for one exact call.
 [**agentsMeToolCalls**](AgentsAPI.md#agentsmetoolcalls) | **POST** /orgs/{orgId}/api/v1/agents/me/tool-calls | Report the tool calls that the agent&#39;s host gated
 [**ask**](AgentsAPI.md#ask) | **POST** /orgs/{orgId}/api/v1/agents/ask | Agent-friendly permission check (Natural Language style)
 [**attest**](AgentsAPI.md#attest) | **POST** /orgs/{orgId}/api/v1/agents/{agentId}/attest | Workload attestation: exchange a cloud OIDC token for an agent access token
@@ -19,14 +21,14 @@ Method | HTTP request | Description
 [**verifyAgentCard**](AgentsAPI.md#verifyagentcard) | **POST** /orgs/{orgId}/api/v1/agents/agent-card/verify | Verify a signed A2A agent card
 
 
-# **agentsMeToolCalls**
+# **actionRecordKeys**
 ```swift
-    open class func agentsMeToolCalls(orgId: String, agentsMeToolCallsRequest: AgentsMeToolCallsRequest, completion: @escaping (_ data: AgentsMeToolCallsResponse?, _ error: Error?) -> Void)
+    open class func actionRecordKeys(orgId: String, completion: @escaping (_ data: ActionRecordKeysResponse?, _ error: Error?) -> Void)
 ```
 
-Report the tool calls that the agent's host gated
+Public keys of the signed action records
 
-Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; `lumo_key_status` gives its state. Public and cacheable (Cache-Control: public, max-age=3600). Do not use this document to verify tokens.
 
 ### Example
 ```swift
@@ -34,7 +36,111 @@ Records each call as an agent.tool_call.reported audit entry, marked as reported
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
-let agentsMeToolCallsRequest = AgentsMeToolCallsRequest(calls: [AgentsMeToolCallsRequestCallsItem(tool: "tool_example", serverId: "serverId_example", decision: "decision_example", outcome: "outcome_example", durationMs: 123, argumentsSha256: "argumentsSha256_example", auditId: "auditId_example", occurredAt: Date(), errorCode: "errorCode_example")]) // AgentsMeToolCallsRequest | 
+
+// Public keys of the signed action records
+AgentsAPI.actionRecordKeys(orgId: orgId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+
+### Return type
+
+[**ActionRecordKeysResponse**](ActionRecordKeysResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **agentApprovalRedeem**
+```swift
+    open class func agentApprovalRedeem(orgId: String, token: String, agentApprovalRedeemRequest: AgentApprovalRedeemRequest? = nil, completion: @escaping (_ data: AgentApprovalRedeemResponse?, _ error: Error?) -> Void)
+```
+
+Spend one use of an approved action, for one exact call.
+
+The agent's enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with `redeemed: true`. An approval says yes once (or `max_uses` times), within ten minutes of the decision.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let token = "token_example" // String | 
+let agentApprovalRedeemRequest = AgentApprovalRedeemRequest(callSha256: "callSha256_example", amount: "amount_example", currency: "currency_example") // AgentApprovalRedeemRequest |  (optional)
+
+// Spend one use of an approved action, for one exact call.
+AgentsAPI.agentApprovalRedeem(orgId: orgId, token: token, agentApprovalRedeemRequest: agentApprovalRedeemRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **token** | **String** |  | 
+ **agentApprovalRedeemRequest** | [**AgentApprovalRedeemRequest**](AgentApprovalRedeemRequest.md) |  | [optional] 
+
+### Return type
+
+[**AgentApprovalRedeemResponse**](AgentApprovalRedeemResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **agentsMeToolCalls**
+```swift
+    open class func agentsMeToolCalls(orgId: String, agentsMeToolCallsRequest: AgentsMeToolCallsRequest, completion: @escaping (_ data: AgentsMeToolCallsResponse?, _ error: Error?) -> Void)
+```
+
+Report the tool calls that the agent's host gated
+
+Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let agentsMeToolCallsRequest = AgentsMeToolCallsRequest(calls: [AgentsMeToolCallsRequestCallsItem(tool: "tool_example", serverId: "serverId_example", decision: "decision_example", outcome: "outcome_example", durationMs: 123, argumentsSha256: "argumentsSha256_example", auditId: "auditId_example", occurredAt: Date(), errorCode: "errorCode_example", actionId: "actionId_example", taskId: "taskId_example", traceparent: "traceparent_example")]) // AgentsMeToolCallsRequest | 
 
 // Report the tool calls that the agent's host gated
 AgentsAPI.agentsMeToolCalls(orgId: orgId, agentsMeToolCallsRequest: agentsMeToolCallsRequest) { (response, error) in
@@ -86,7 +192,7 @@ POST /orgs/{orgId}/api/v1/agents/ask Body: {   \"action\": \"document:read\",   
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
-let askRequest = AskRequest(action: "action_example", context: 123, audit: "audit_example") // AskRequest | 
+let askRequest = AskRequest(action: "action_example", context: 123, amount: "amount_example", currency: "currency_example", onBehalfOf: "onBehalfOf_example", audit: "audit_example", taskId: "taskId_example", argumentsDigest: "argumentsDigest_example") // AskRequest | 
 
 // Agent-friendly permission check (Natural Language style)
 AgentsAPI.ask(orgId: orgId, askRequest: askRequest) { (response, error) in
@@ -242,7 +348,7 @@ Name | Type | Description  | Notes
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
-let createApprovalRequest = CreateApprovalRequest(taskId: "taskId_example", reason: "reason_example", impact: "impact_example", onBehalfOf: "onBehalfOf_example", expiresIn: 123, meta: CreateApprovalRequestMeta(kind: "kind_example", host: "host_example", tool: "tool_example", server: "server_example", capability: "capability_example", risk: "risk_example", why: "why_example", title: "title_example", args: ["args_example"], argumentsSha256: "argumentsSha256_example")) // CreateApprovalRequest | 
+let createApprovalRequest = CreateApprovalRequest(taskId: "taskId_example", reason: "reason_example", impact: "impact_example", onBehalfOf: "onBehalfOf_example", expiresIn: 123, authorizationDetails: CreateApprovalRequestAuthorizationDetails(type: "type_example", actions: ["actions_example"], identifier: "identifier_example", amount: "amount_example", currency: "currency_example", maxUses: 123, callSha256: "callSha256_example"), meta: CreateApprovalRequestMeta(kind: "kind_example", host: "host_example", tool: "tool_example", server: "server_example", capability: "capability_example", risk: "risk_example", why: "why_example", title: "title_example", args: ["args_example"], argumentsSha256: "argumentsSha256_example")) // CreateApprovalRequest | 
 
 AgentsAPI.createApproval(orgId: orgId, createApprovalRequest: createApprovalRequest) { (response, error) in
     guard error == nil else {

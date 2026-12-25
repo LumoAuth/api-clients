@@ -54,6 +54,10 @@ type APIClient struct {
 
 	AdminAbacAPI AdminAbacAPI
 
+	AdminActionRecordsAPI AdminActionRecordsAPI
+
+	AdminAgentStopsAPI AdminAgentStopsAPI
+
 	AdminAgentsAPI AdminAgentsAPI
 
 	AdminAuditLogsAPI AdminAuditLogsAPI
@@ -135,6 +139,8 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	// API Services
 	c.AAuthAPI = (*AAuthAPIService)(&c.common)
 	c.AdminAbacAPI = (*AdminAbacAPIService)(&c.common)
+	c.AdminActionRecordsAPI = (*AdminActionRecordsAPIService)(&c.common)
+	c.AdminAgentStopsAPI = (*AdminAgentStopsAPIService)(&c.common)
 	c.AdminAgentsAPI = (*AdminAgentsAPIService)(&c.common)
 	c.AdminAuditLogsAPI = (*AdminAuditLogsAPIService)(&c.common)
 	c.AdminCrossAppAccessAPI = (*AdminCrossAppAccessAPIService)(&c.common)

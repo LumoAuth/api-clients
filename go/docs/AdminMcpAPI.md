@@ -11,6 +11,11 @@ Method | HTTP request | Description
 [**AdminMcpServersGrantsRemove**](AdminMcpAPI.md#AdminMcpServersGrantsRemove) | **Delete** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Remove every grant of an agent on an MCP server
 [**AdminMcpServersGrantsSet**](AdminMcpAPI.md#AdminMcpServersGrantsSet) | **Put** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Set the tools of an MCP server that an agent may call
 [**AdminMcpServersList**](AdminMcpAPI.md#AdminMcpServersList) | **Get** /orgs/{orgId}/api/v1/admin/mcp/servers | List MCP servers
+[**AdminMcpServersServerKeyCreate**](AdminMcpAPI.md#AdminMcpServersServerKeyCreate) | **Post** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key | Create or replace the server key of an MCP server
+[**AdminMcpServersServerKeyRevoke**](AdminMcpAPI.md#AdminMcpServersServerKeyRevoke) | **Delete** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key | Remove every server key of an MCP server
+[**AdminMcpServersToolsApprove**](AdminMcpAPI.md#AdminMcpServersToolsApprove) | **Post** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve | Approve tool definitions of an MCP server
+[**AdminMcpServersToolsKind**](AdminMcpAPI.md#AdminMcpServersToolsKind) | **Post** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind | Set the kind of a tool of an MCP server
+[**AdminMcpServersToolsList**](AdminMcpAPI.md#AdminMcpServersToolsList) | **Get** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools | List the tools of an MCP server (tool inventory)
 [**AdminMcpServersUserGrantsList**](AdminMcpAPI.md#AdminMcpServersUserGrantsList) | **Get** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users | List the people allowed to call tools of an MCP server
 [**AdminMcpServersUserGrantsRemove**](AdminMcpAPI.md#AdminMcpServersUserGrantsRemove) | **Delete** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Remove every grant of a user on an MCP server
 [**AdminMcpServersUserGrantsSet**](AdminMcpAPI.md#AdminMcpServersUserGrantsSet) | **Put** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Set the tools of an MCP server that a user may call
@@ -515,6 +520,381 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**AdminMcpServersListResponse**](AdminMcpServersListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminMcpServersServerKeyCreate
+
+> AdminMcpServersServerKeyCreateResponse AdminMcpServersServerKeyCreate(ctx, orgId, serverId).AdminMcpServersServerKeyCreateRequest(adminMcpServersServerKeyCreateRequest).Execute()
+
+Create or replace the server key of an MCP server
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	serverId := "serverId_example" // string | 
+	adminMcpServersServerKeyCreateRequest := *openapiclient.NewAdminMcpServersServerKeyCreateRequest() // AdminMcpServersServerKeyCreateRequest |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminMcpAPI.AdminMcpServersServerKeyCreate(context.Background(), orgId, serverId).AdminMcpServersServerKeyCreateRequest(adminMcpServersServerKeyCreateRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminMcpAPI.AdminMcpServersServerKeyCreate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminMcpServersServerKeyCreate`: AdminMcpServersServerKeyCreateResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminMcpAPI.AdminMcpServersServerKeyCreate`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**serverId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminMcpServersServerKeyCreateRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **adminMcpServersServerKeyCreateRequest** | [**AdminMcpServersServerKeyCreateRequest**](AdminMcpServersServerKeyCreateRequest.md) |  | 
+
+### Return type
+
+[**AdminMcpServersServerKeyCreateResponse**](AdminMcpServersServerKeyCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminMcpServersServerKeyRevoke
+
+> MessageResponse AdminMcpServersServerKeyRevoke(ctx, orgId, serverId).Execute()
+
+Remove every server key of an MCP server
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	serverId := "serverId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminMcpAPI.AdminMcpServersServerKeyRevoke(context.Background(), orgId, serverId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminMcpAPI.AdminMcpServersServerKeyRevoke``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminMcpServersServerKeyRevoke`: MessageResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminMcpAPI.AdminMcpServersServerKeyRevoke`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**serverId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminMcpServersServerKeyRevokeRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminMcpServersToolsApprove
+
+> AdminMcpServersToolsApproveResponse AdminMcpServersToolsApprove(ctx, orgId, serverId).AdminMcpServersToolsApproveRequest(adminMcpServersToolsApproveRequest).Execute()
+
+Approve tool definitions of an MCP server
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	serverId := "serverId_example" // string | 
+	adminMcpServersToolsApproveRequest := *openapiclient.NewAdminMcpServersToolsApproveRequest() // AdminMcpServersToolsApproveRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminMcpAPI.AdminMcpServersToolsApprove(context.Background(), orgId, serverId).AdminMcpServersToolsApproveRequest(adminMcpServersToolsApproveRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminMcpAPI.AdminMcpServersToolsApprove``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminMcpServersToolsApprove`: AdminMcpServersToolsApproveResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminMcpAPI.AdminMcpServersToolsApprove`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**serverId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminMcpServersToolsApproveRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **adminMcpServersToolsApproveRequest** | [**AdminMcpServersToolsApproveRequest**](AdminMcpServersToolsApproveRequest.md) |  | 
+
+### Return type
+
+[**AdminMcpServersToolsApproveResponse**](AdminMcpServersToolsApproveResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminMcpServersToolsKind
+
+> MessageResponse AdminMcpServersToolsKind(ctx, orgId, serverId).AdminMcpServersToolsKindRequest(adminMcpServersToolsKindRequest).Execute()
+
+Set the kind of a tool of an MCP server
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	serverId := "serverId_example" // string | 
+	adminMcpServersToolsKindRequest := *openapiclient.NewAdminMcpServersToolsKindRequest("Name_example") // AdminMcpServersToolsKindRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminMcpAPI.AdminMcpServersToolsKind(context.Background(), orgId, serverId).AdminMcpServersToolsKindRequest(adminMcpServersToolsKindRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminMcpAPI.AdminMcpServersToolsKind``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminMcpServersToolsKind`: MessageResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminMcpAPI.AdminMcpServersToolsKind`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**serverId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminMcpServersToolsKindRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **adminMcpServersToolsKindRequest** | [**AdminMcpServersToolsKindRequest**](AdminMcpServersToolsKindRequest.md) |  | 
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminMcpServersToolsList
+
+> AdminMcpServersToolsListResponse AdminMcpServersToolsList(ctx, orgId, serverId).Include(include).State(state).Execute()
+
+List the tools of an MCP server (tool inventory)
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	serverId := "serverId_example" // string | 
+	include := "include_example" // string |  (optional)
+	state := "state_example" // string | Only tools in this state. `waiting` = new or changed. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminMcpAPI.AdminMcpServersToolsList(context.Background(), orgId, serverId).Include(include).State(state).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminMcpAPI.AdminMcpServersToolsList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminMcpServersToolsList`: AdminMcpServersToolsListResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminMcpAPI.AdminMcpServersToolsList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**serverId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminMcpServersToolsListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **include** | **string** |  | 
+ **state** | **string** | Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. | 
+
+### Return type
+
+[**AdminMcpServersToolsListResponse**](AdminMcpServersToolsListResponse.md)
 
 ### Authorization
 

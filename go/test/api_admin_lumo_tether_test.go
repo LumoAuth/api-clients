@@ -52,6 +52,36 @@ func Test_lumoauthclient_AdminLumoTetherAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AdminLumoTetherAPIService AdminTetherDevicesInventory", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var deviceId string
+
+		resp, httpRes, err := apiClient.AdminLumoTetherAPI.AdminTetherDevicesInventory(context.Background(), orgId, deviceId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AdminLumoTetherAPIService AdminTetherDevicesInventoryChanges", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var deviceId string
+
+		resp, httpRes, err := apiClient.AdminLumoTetherAPI.AdminTetherDevicesInventoryChanges(context.Background(), orgId, deviceId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AdminLumoTetherAPIService AdminTetherDevicesList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -259,6 +289,21 @@ func Test_lumoauthclient_AdminLumoTetherAPIService(t *testing.T) {
 		var orgId string
 
 		resp, httpRes, err := apiClient.AdminLumoTetherAPI.AdminTetherTokensCreate(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AdminLumoTetherAPIService AdminTetherTokensDelete", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var id string
+
+		resp, httpRes, err := apiClient.AdminLumoTetherAPI.AdminTetherTokensDelete(context.Background(), orgId, id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

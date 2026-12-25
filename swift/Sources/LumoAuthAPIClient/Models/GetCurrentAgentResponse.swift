@@ -14,17 +14,20 @@ public struct GetCurrentAgentResponse: Codable, JSONEncodable, Hashable {
 
     public var identity: GetCurrentAgentResponseIdentity?
     public var capabilities: [String]?
+    public var owner: GetCurrentAgentResponseOwner?
     public var workspace: GetCurrentAgentResponseWorkspace?
 
-    public init(identity: GetCurrentAgentResponseIdentity? = nil, capabilities: [String]? = nil, workspace: GetCurrentAgentResponseWorkspace? = nil) {
+    public init(identity: GetCurrentAgentResponseIdentity? = nil, capabilities: [String]? = nil, owner: GetCurrentAgentResponseOwner? = nil, workspace: GetCurrentAgentResponseWorkspace? = nil) {
         self.identity = identity
         self.capabilities = capabilities
+        self.owner = owner
         self.workspace = workspace
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case identity
         case capabilities
+        case owner
         case workspace
     }
 
@@ -34,6 +37,7 @@ public struct GetCurrentAgentResponse: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(identity, forKey: .identity)
         try container.encodeIfPresent(capabilities, forKey: .capabilities)
+        try container.encodeIfPresent(owner, forKey: .owner)
         try container.encodeIfPresent(workspace, forKey: .workspace)
     }
 }

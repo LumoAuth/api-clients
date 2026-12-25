@@ -51,22 +51,81 @@ import io.lumoauth.client.JSON;
 /**
  * AdminAgentsGenerateTokenResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class AdminAgentsGenerateTokenResponseData {
   public static final String SERIALIZED_NAME_ACCESS_TOKEN = "accessToken";
   @SerializedName(SERIALIZED_NAME_ACCESS_TOKEN)
   @javax.annotation.Nullable
   private String accessToken;
 
+  /**
+   * &#x60;DPoP&#x60; when the token is bound to a key (&#x60;dpopJkt&#x60; was sent): send it as &#x60;Authorization: DPoP &lt;token&gt;&#x60; with a proof.
+   */
+  @JsonAdapter(TokenTypeEnum.Adapter.class)
+  public enum TokenTypeEnum {
+    BEARER("Bearer"),
+    
+    DPO_P("DPoP"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    TokenTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static TokenTypeEnum fromValue(String value) {
+      for (TokenTypeEnum b : TokenTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<TokenTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final TokenTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public TokenTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return TokenTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TokenTypeEnum.fromValue(value);
+    }
+  }
+
   public static final String SERIALIZED_NAME_TOKEN_TYPE = "tokenType";
   @SerializedName(SERIALIZED_NAME_TOKEN_TYPE)
   @javax.annotation.Nullable
-  private String tokenType;
+  private TokenTypeEnum tokenType;
 
   public static final String SERIALIZED_NAME_EXPIRES_IN = "expiresIn";
   @SerializedName(SERIALIZED_NAME_EXPIRES_IN)
   @javax.annotation.Nullable
   private Integer expiresIn;
+
+  public static final String SERIALIZED_NAME_DPOP_JKT = "dpopJkt";
+  @SerializedName(SERIALIZED_NAME_DPOP_JKT)
+  @javax.annotation.Nullable
+  private String dpopJkt;
 
   public static final String SERIALIZED_NAME_JTI = "jti";
   @SerializedName(SERIALIZED_NAME_JTI)
@@ -105,21 +164,21 @@ public class AdminAgentsGenerateTokenResponseData {
   }
 
 
-  public AdminAgentsGenerateTokenResponseData tokenType(@javax.annotation.Nullable String tokenType) {
+  public AdminAgentsGenerateTokenResponseData tokenType(@javax.annotation.Nullable TokenTypeEnum tokenType) {
     this.tokenType = tokenType;
     return this;
   }
 
   /**
-   * Get tokenType
+   * &#x60;DPoP&#x60; when the token is bound to a key (&#x60;dpopJkt&#x60; was sent): send it as &#x60;Authorization: DPoP &lt;token&gt;&#x60; with a proof.
    * @return tokenType
    */
   @javax.annotation.Nullable
-  public String getTokenType() {
+  public TokenTypeEnum getTokenType() {
     return tokenType;
   }
 
-  public void setTokenType(@javax.annotation.Nullable String tokenType) {
+  public void setTokenType(@javax.annotation.Nullable TokenTypeEnum tokenType) {
     this.tokenType = tokenType;
   }
 
@@ -140,6 +199,25 @@ public class AdminAgentsGenerateTokenResponseData {
 
   public void setExpiresIn(@javax.annotation.Nullable Integer expiresIn) {
     this.expiresIn = expiresIn;
+  }
+
+
+  public AdminAgentsGenerateTokenResponseData dpopJkt(@javax.annotation.Nullable String dpopJkt) {
+    this.dpopJkt = dpopJkt;
+    return this;
+  }
+
+  /**
+   * The key thumbprint the token is bound to (&#x60;cnf.jkt&#x60;), or null for a bearer token.
+   * @return dpopJkt
+   */
+  @javax.annotation.Nullable
+  public String getDpopJkt() {
+    return dpopJkt;
+  }
+
+  public void setDpopJkt(@javax.annotation.Nullable String dpopJkt) {
+    this.dpopJkt = dpopJkt;
   }
 
 
@@ -221,6 +299,7 @@ public class AdminAgentsGenerateTokenResponseData {
     return Objects.equals(this.accessToken, adminAgentsGenerateTokenResponseData.accessToken) &&
         Objects.equals(this.tokenType, adminAgentsGenerateTokenResponseData.tokenType) &&
         Objects.equals(this.expiresIn, adminAgentsGenerateTokenResponseData.expiresIn) &&
+        Objects.equals(this.dpopJkt, adminAgentsGenerateTokenResponseData.dpopJkt) &&
         Objects.equals(this.jti, adminAgentsGenerateTokenResponseData.jti) &&
         Objects.equals(this.scopes, adminAgentsGenerateTokenResponseData.scopes) &&
         Objects.equals(this.resource, adminAgentsGenerateTokenResponseData.resource);
@@ -232,7 +311,7 @@ public class AdminAgentsGenerateTokenResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessToken, tokenType, expiresIn, jti, scopes, resource);
+    return Objects.hash(accessToken, tokenType, expiresIn, dpopJkt, jti, scopes, resource);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -249,6 +328,7 @@ public class AdminAgentsGenerateTokenResponseData {
     sb.append("    accessToken: ").append(toIndentedString(accessToken)).append("\n");
     sb.append("    tokenType: ").append(toIndentedString(tokenType)).append("\n");
     sb.append("    expiresIn: ").append(toIndentedString(expiresIn)).append("\n");
+    sb.append("    dpopJkt: ").append(toIndentedString(dpopJkt)).append("\n");
     sb.append("    jti: ").append(toIndentedString(jti)).append("\n");
     sb.append("    scopes: ").append(toIndentedString(scopes)).append("\n");
     sb.append("    resource: ").append(toIndentedString(resource)).append("\n");
@@ -273,7 +353,7 @@ public class AdminAgentsGenerateTokenResponseData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("accessToken", "tokenType", "expiresIn", "jti", "scopes", "resource"));
+    openapiFields = new HashSet<String>(Arrays.asList("accessToken", "tokenType", "expiresIn", "dpopJkt", "jti", "scopes", "resource"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -300,6 +380,13 @@ public class AdminAgentsGenerateTokenResponseData {
       }
       if ((jsonObj.get("tokenType") != null && !jsonObj.get("tokenType").isJsonNull()) && !jsonObj.get("tokenType").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `tokenType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tokenType").toString()));
+      }
+      // validate the optional field `tokenType`
+      if (jsonObj.get("tokenType") != null && !jsonObj.get("tokenType").isJsonNull()) {
+        TokenTypeEnum.validateJsonElement(jsonObj.get("tokenType"));
+      }
+      if ((jsonObj.get("dpopJkt") != null && !jsonObj.get("dpopJkt").isJsonNull()) && !jsonObj.get("dpopJkt").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `dpopJkt` to be a primitive type in the JSON string but got `%s`", jsonObj.get("dpopJkt").toString()));
       }
       if ((jsonObj.get("jti") != null && !jsonObj.get("jti").isJsonNull()) && !jsonObj.get("jti").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `jti` to be a primitive type in the JSON string but got `%s`", jsonObj.get("jti").toString()));

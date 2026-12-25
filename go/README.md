@@ -121,6 +121,20 @@ Class | Method | HTTP request | Description
 *AdminAbacAPI* | [**PatchAbacPoliciesUpdate**](docs/AdminAbacAPI.md#patchabacpoliciesupdate) | **Patch** /orgs/{orgId}/api/v1/abac/policies/{id} | Partially update an ABAC policy
 *AdminAbacAPI* | [**PutAbacAttributesUpdate**](docs/AdminAbacAPI.md#putabacattributesupdate) | **Put** /orgs/{orgId}/api/v1/abac/attributes/{id} | Update an attribute definition
 *AdminAbacAPI* | [**PutAbacPoliciesUpdate**](docs/AdminAbacAPI.md#putabacpoliciesupdate) | **Put** /orgs/{orgId}/api/v1/abac/policies/{id} | Update an ABAC policy
+*AdminActionRecordsAPI* | [**AdminActionRecordsExport**](docs/AdminActionRecordsAPI.md#adminactionrecordsexport) | **Get** /orgs/{orgId}/api/v1/admin/action-records/export | Export the action records of one task or one trace as a signed file
+*AdminActionRecordsAPI* | [**AdminActionRecordsGet**](docs/AdminActionRecordsAPI.md#adminactionrecordsget) | **Get** /orgs/{orgId}/api/v1/admin/action-records/{recordId} | Get one action with the records that continue it
+*AdminActionRecordsAPI* | [**AdminActionRecordsList**](docs/AdminActionRecordsAPI.md#adminactionrecordslist) | **Get** /orgs/{orgId}/api/v1/admin/action-records | List action records
+*AdminAgentStopsAPI* | [**AdminAgentStopsKillSwitchTestLast**](docs/AdminAgentStopsAPI.md#adminagentstopskillswitchtestlast) | **Get** /orgs/{orgId}/api/v1/admin/agent-stops/kill-switch-test | Get the result of the last kill switch test
+*AdminAgentStopsAPI* | [**AdminAgentStopsKillSwitchTestRun**](docs/AdminAgentStopsAPI.md#adminagentstopskillswitchtestrun) | **Post** /orgs/{orgId}/api/v1/admin/agent-stops/kill-switch-test | Test the kill switch on a disposable agent
+*AdminAgentStopsAPI* | [**AdminAgentStopsList**](docs/AdminAgentStopsAPI.md#adminagentstopslist) | **Get** /orgs/{orgId}/api/v1/admin/agent-stops | List the stops of agents
+*AdminAgentStopsAPI* | [**AdminAgentStopsReport**](docs/AdminAgentStopsAPI.md#adminagentstopsreport) | **Get** /orgs/{orgId}/api/v1/admin/agent-stops/{stopId} | Get the containment report of one stop
+*AdminAgentStopsAPI* | [**AdminAgentStopsRules**](docs/AdminAgentStopsAPI.md#adminagentstopsrules) | **Get** /orgs/{orgId}/api/v1/admin/agent-stops/rules | List the automatic stop rules
+*AdminAgentStopsAPI* | [**AdminAgentStopsRulesUpdate**](docs/AdminAgentStopsAPI.md#adminagentstopsrulesupdate) | **Put** /orgs/{orgId}/api/v1/admin/agent-stops/rules | Change automatic stop rules
+*AdminAgentsAPI* | [**AdminAgentLimitsCreate**](docs/AdminAgentsAPI.md#adminagentlimitscreate) | **Post** /orgs/{orgId}/api/v1/admin/agent-limits | Create a limit rule
+*AdminAgentsAPI* | [**AdminAgentLimitsDelete**](docs/AdminAgentsAPI.md#adminagentlimitsdelete) | **Delete** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Delete a limit rule
+*AdminAgentsAPI* | [**AdminAgentLimitsGet**](docs/AdminAgentsAPI.md#adminagentlimitsget) | **Get** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Get a limit rule
+*AdminAgentsAPI* | [**AdminAgentLimitsList**](docs/AdminAgentsAPI.md#adminagentlimitslist) | **Get** /orgs/{orgId}/api/v1/admin/agent-limits | List limit rules
+*AdminAgentsAPI* | [**AdminAgentLimitsUpdate**](docs/AdminAgentsAPI.md#adminagentlimitsupdate) | **Patch** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Change a limit rule
 *AdminAgentsAPI* | [**AdminAgentsActivate**](docs/AdminAgentsAPI.md#adminagentsactivate) | **Post** /orgs/{orgId}/api/v1/admin/agents/{agentId}/activate | Activate an agent
 *AdminAgentsAPI* | [**AdminAgentsAgentsDisable**](docs/AdminAgentsAPI.md#adminagentsagentsdisable) | **Post** /orgs/{orgId}/api/v1/admin/agents/{agentId}/disable | Disable agent
 *AdminAgentsAPI* | [**AdminAgentsAgentsEnable**](docs/AdminAgentsAPI.md#adminagentsagentsenable) | **Post** /orgs/{orgId}/api/v1/admin/agents/{agentId}/enable | Enable agent
@@ -190,6 +204,8 @@ Class | Method | HTTP request | Description
 *AdminIdentityProvidersAPI* | [**PutAdminSocialProvidersUpdate**](docs/AdminIdentityProvidersAPI.md#putadminsocialprovidersupdate) | **Put** /orgs/{orgId}/api/v1/admin/social-providers/{providerId} | Create or replace a social login provider
 *AdminLumoTetherAPI* | [**AdminTetherDevicesApprove**](docs/AdminLumoTetherAPI.md#admintetherdevicesapprove) | **Post** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve | Approve a Lumo Tether device
 *AdminLumoTetherAPI* | [**AdminTetherDevicesGet**](docs/AdminLumoTetherAPI.md#admintetherdevicesget) | **Get** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId} | Get a Lumo Tether device
+*AdminLumoTetherAPI* | [**AdminTetherDevicesInventory**](docs/AdminLumoTetherAPI.md#admintetherdevicesinventory) | **Get** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory | List the inventory files of a Lumo Tether device
+*AdminLumoTetherAPI* | [**AdminTetherDevicesInventoryChanges**](docs/AdminLumoTetherAPI.md#admintetherdevicesinventorychanges) | **Get** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes | List the inventory changes of a Lumo Tether device
 *AdminLumoTetherAPI* | [**AdminTetherDevicesList**](docs/AdminLumoTetherAPI.md#admintetherdeviceslist) | **Get** /orgs/{orgId}/api/v1/admin/tether/devices | List Lumo Tether devices
 *AdminLumoTetherAPI* | [**AdminTetherDevicesRevoke**](docs/AdminLumoTetherAPI.md#admintetherdevicesrevoke) | **Post** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke | Revoke a Lumo Tether device
 *AdminLumoTetherAPI* | [**AdminTetherEventsList**](docs/AdminLumoTetherAPI.md#admintethereventslist) | **Get** /orgs/{orgId}/api/v1/admin/tether/events | List coding agent events
@@ -205,6 +221,7 @@ Class | Method | HTTP request | Description
 *AdminLumoTetherAPI* | [**AdminTetherSettingsGet**](docs/AdminLumoTetherAPI.md#admintethersettingsget) | **Get** /orgs/{orgId}/api/v1/admin/tether/settings | Get the Lumo Tether settings
 *AdminLumoTetherAPI* | [**AdminTetherSettingsUpdate**](docs/AdminLumoTetherAPI.md#admintethersettingsupdate) | **Patch** /orgs/{orgId}/api/v1/admin/tether/settings | Update the Lumo Tether settings
 *AdminLumoTetherAPI* | [**AdminTetherTokensCreate**](docs/AdminLumoTetherAPI.md#admintethertokenscreate) | **Post** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | Create a Lumo Tether enrollment token
+*AdminLumoTetherAPI* | [**AdminTetherTokensDelete**](docs/AdminLumoTetherAPI.md#admintethertokensdelete) | **Delete** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token
 *AdminLumoTetherAPI* | [**AdminTetherTokensList**](docs/AdminLumoTetherAPI.md#admintethertokenslist) | **Get** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens
 *AdminLumoTetherAPI* | [**AdminTetherTokensRevoke**](docs/AdminLumoTetherAPI.md#admintethertokensrevoke) | **Post** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token
 *AdminMcpAPI* | [**AdminMcpServersCreate**](docs/AdminMcpAPI.md#adminmcpserverscreate) | **Post** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server
@@ -214,6 +231,11 @@ Class | Method | HTTP request | Description
 *AdminMcpAPI* | [**AdminMcpServersGrantsRemove**](docs/AdminMcpAPI.md#adminmcpserversgrantsremove) | **Delete** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Remove every grant of an agent on an MCP server
 *AdminMcpAPI* | [**AdminMcpServersGrantsSet**](docs/AdminMcpAPI.md#adminmcpserversgrantsset) | **Put** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId} | Set the tools of an MCP server that an agent may call
 *AdminMcpAPI* | [**AdminMcpServersList**](docs/AdminMcpAPI.md#adminmcpserverslist) | **Get** /orgs/{orgId}/api/v1/admin/mcp/servers | List MCP servers
+*AdminMcpAPI* | [**AdminMcpServersServerKeyCreate**](docs/AdminMcpAPI.md#adminmcpserversserverkeycreate) | **Post** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key | Create or replace the server key of an MCP server
+*AdminMcpAPI* | [**AdminMcpServersServerKeyRevoke**](docs/AdminMcpAPI.md#adminmcpserversserverkeyrevoke) | **Delete** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key | Remove every server key of an MCP server
+*AdminMcpAPI* | [**AdminMcpServersToolsApprove**](docs/AdminMcpAPI.md#adminmcpserverstoolsapprove) | **Post** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve | Approve tool definitions of an MCP server
+*AdminMcpAPI* | [**AdminMcpServersToolsKind**](docs/AdminMcpAPI.md#adminmcpserverstoolskind) | **Post** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind | Set the kind of a tool of an MCP server
+*AdminMcpAPI* | [**AdminMcpServersToolsList**](docs/AdminMcpAPI.md#adminmcpserverstoolslist) | **Get** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools | List the tools of an MCP server (tool inventory)
 *AdminMcpAPI* | [**AdminMcpServersUserGrantsList**](docs/AdminMcpAPI.md#adminmcpserversusergrantslist) | **Get** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users | List the people allowed to call tools of an MCP server
 *AdminMcpAPI* | [**AdminMcpServersUserGrantsRemove**](docs/AdminMcpAPI.md#adminmcpserversusergrantsremove) | **Delete** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Remove every grant of a user on an MCP server
 *AdminMcpAPI* | [**AdminMcpServersUserGrantsSet**](docs/AdminMcpAPI.md#adminmcpserversusergrantsset) | **Put** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Set the tools of an MCP server that a user may call
@@ -392,6 +414,8 @@ Class | Method | HTTP request | Description
 *AdminWebhooksAPI* | [**AdminWebhooksWebhooksEnable**](docs/AdminWebhooksAPI.md#adminwebhookswebhooksenable) | **Post** /orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/enable | Enable a webhook
 *AdminWebhooksAPI* | [**PatchAdminWebhooksUpdate**](docs/AdminWebhooksAPI.md#patchadminwebhooksupdate) | **Patch** /orgs/{orgId}/api/v1/admin/webhooks/{webhookId} | Partially update a webhook
 *AdminWebhooksAPI* | [**PutAdminWebhooksUpdate**](docs/AdminWebhooksAPI.md#putadminwebhooksupdate) | **Put** /orgs/{orgId}/api/v1/admin/webhooks/{webhookId} | Update a webhook
+*AgentsAPI* | [**ActionRecordKeys**](docs/AgentsAPI.md#actionrecordkeys) | **Get** /orgs/{orgId}/api/v1/.well-known/action-record-keys.json | Public keys of the signed action records
+*AgentsAPI* | [**AgentApprovalRedeem**](docs/AgentsAPI.md#agentapprovalredeem) | **Post** /orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem | Spend one use of an approved action, for one exact call.
 *AgentsAPI* | [**AgentsMeToolCalls**](docs/AgentsAPI.md#agentsmetoolcalls) | **Post** /orgs/{orgId}/api/v1/agents/me/tool-calls | Report the tool calls that the agent&#39;s host gated
 *AgentsAPI* | [**Ask**](docs/AgentsAPI.md#ask) | **Post** /orgs/{orgId}/api/v1/agents/ask | Agent-friendly permission check (Natural Language style)
 *AgentsAPI* | [**Attest**](docs/AgentsAPI.md#attest) | **Post** /orgs/{orgId}/api/v1/agents/{agentId}/attest | Workload attestation: exchange a cloud OIDC token for an agent access token
@@ -432,6 +456,8 @@ Class | Method | HTTP request | Description
 *JitAPI* | [**EvaluateTask**](docs/JitAPI.md#evaluatetask) | **Post** /orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate | CAEP: Trigger continuous access evaluation for a task.
 *JitAPI* | [**GetRequestStatus**](docs/JitAPI.md#getrequeststatus) | **Get** /orgs/{orgId}/api/v1/jit/request/{requestId}/status | Get the status of a JIT permission request.
 *JitAPI* | [**GetRequestToken**](docs/JitAPI.md#getrequesttoken) | **Post** /orgs/{orgId}/api/v1/jit/request/{requestId}/token | Exchange an approved JIT request for a downscoped token.
+*JitAPI* | [**JitPendingRequest**](docs/JitAPI.md#jitpendingrequest) | **Get** /orgs/{orgId}/api/v1/jit/pending/{requestId} | One pending request of the review inbox
+*JitAPI* | [**JitRedeem**](docs/JitAPI.md#jitredeem) | **Post** /orgs/{orgId}/api/v1/jit/redeem | Spend one use of a just-in-time grant, for one exact call.
 *JitAPI* | [**ListPendingRequests**](docs/JitAPI.md#listpendingrequests) | **Get** /orgs/{orgId}/api/v1/jit/pending | Get pending HITL requests for the tenant.
 *JitAPI* | [**RequestPermission**](docs/JitAPI.md#requestpermission) | **Post** /orgs/{orgId}/api/v1/jit/request | Request a JIT permission using RFC 9396 authorization_details.
 *McpAPI* | [**GetProtectedResourceMetadata**](docs/McpAPI.md#getprotectedresourcemetadata) | **Get** /orgs/{orgId}/api/v1/.well-known/oauth-protected-resource/mcp/{serverId} | MCP server protected resource metadata (RFC 9728)
@@ -439,6 +465,10 @@ Class | Method | HTTP request | Description
 *McpAPI* | [**GetServer**](docs/McpAPI.md#getserver) | **Get** /orgs/{orgId}/api/v1/mcp/servers/{serverId} | REST API: Get a specific MCP server.
 *McpAPI* | [**GetServerChallenge**](docs/McpAPI.md#getserverchallenge) | **Get** /orgs/{orgId}/api/v1/mcp/{serverId}/challenge | Simulated MCP server authorization challenge
 *McpAPI* | [**ListServers**](docs/McpAPI.md#listservers) | **Get** /orgs/{orgId}/api/v1/mcp/servers | REST API: List MCP servers for a tenant.
+*McpAPI* | [**McpServerRuntimeConfig**](docs/McpAPI.md#mcpserverruntimeconfig) | **Get** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config | Runtime configuration of an MCP server (server key)
+*McpAPI* | [**McpServerRuntimeEvents**](docs/McpAPI.md#mcpserverruntimeevents) | **Post** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events | Report refused requests and the outcomes of tool calls (server key)
+*McpAPI* | [**McpServerRuntimeTokenStatus**](docs/McpAPI.md#mcpserverruntimetokenstatus) | **Post** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status | Whether an access token may still be used at an MCP server (server key)
+*McpAPI* | [**McpServerRuntimeTools**](docs/McpAPI.md#mcpserverruntimetools) | **Post** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools | Report the tools that an MCP server serves (server key)
 *McpAPI* | [**McpServerToolAuthorize**](docs/McpAPI.md#mcpservertoolauthorize) | **Post** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/tools/authorize | Per-tool authorization for an MCP server (server credential)
 *McpAPI* | [**PostServerChallenge**](docs/McpAPI.md#postserverchallenge) | **Post** /orgs/{orgId}/api/v1/mcp/{serverId}/challenge | Simulated MCP server authorization challenge (POST)
 *MfaAPI* | [**CreateMfaChallenge**](docs/MfaAPI.md#createmfachallenge) | **Post** /orgs/{orgId}/api/v1/mfa/challenges | Start an MFA challenge
@@ -495,6 +525,7 @@ Class | Method | HTTP request | Description
 *WellKnownAPI* | [**GetJwks**](docs/WellKnownAPI.md#getjwks) | **Get** /orgs/{orgId}/api/v1/.well-known/jwks.json | JSON Web Key Set (RFC 7517)
 *WellKnownAPI* | [**GetOpenidConfiguration**](docs/WellKnownAPI.md#getopenidconfiguration) | **Get** /orgs/{orgId}/api/v1/.well-known/openid-configuration | OpenID Provider configuration (OIDC Discovery 1.0)
 *WellKnownAPI* | [**GetSsfConfiguration**](docs/WellKnownAPI.md#getssfconfiguration) | **Get** /orgs/{orgId}/api/v1/.well-known/ssf-configuration | SSF transmitter configuration metadata
+*WellKnownAPI* | [**OauthCliClientMetadata**](docs/WellKnownAPI.md#oauthcliclientmetadata) | **Get** /orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json | Client ID Metadata Document of the LumoAuth CLI
 
 
 ## Documentation For Models
@@ -512,12 +543,42 @@ Class | Method | HTTP request | Description
  - [AbacPolicy](docs/AbacPolicy.md)
  - [AbacResourceAttribute](docs/AbacResourceAttribute.md)
  - [AbacUserAttributesResponse](docs/AbacUserAttributesResponse.md)
+ - [ActionRecord](docs/ActionRecord.md)
+ - [ActionRecordKeysResponse](docs/ActionRecordKeysResponse.md)
+ - [ActionRecordKeysResponseKeysItem](docs/ActionRecordKeysResponseKeysItem.md)
+ - [ActionRecordOutcome](docs/ActionRecordOutcome.md)
  - [AddUserGroupRequest](docs/AddUserGroupRequest.md)
  - [AddUserGroupResponse](docs/AddUserGroupResponse.md)
  - [AddUserPermissionRequest](docs/AddUserPermissionRequest.md)
  - [AddUserPermissionResponse](docs/AddUserPermissionResponse.md)
  - [AddUserRoleRequest](docs/AddUserRoleRequest.md)
  - [AddUserRoleResponse](docs/AddUserRoleResponse.md)
+ - [AdminActionRecordsExportResponse](docs/AdminActionRecordsExportResponse.md)
+ - [AdminActionRecordsExportResponseRecordsItem](docs/AdminActionRecordsExportResponseRecordsItem.md)
+ - [AdminActionRecordsGetResponse](docs/AdminActionRecordsGetResponse.md)
+ - [AdminActionRecordsListResponse](docs/AdminActionRecordsListResponse.md)
+ - [AdminAgentLimitsCreateRequest](docs/AdminAgentLimitsCreateRequest.md)
+ - [AdminAgentLimitsCreateResponse](docs/AdminAgentLimitsCreateResponse.md)
+ - [AdminAgentLimitsListResponse](docs/AdminAgentLimitsListResponse.md)
+ - [AdminAgentLimitsUpdateRequest](docs/AdminAgentLimitsUpdateRequest.md)
+ - [AdminAgentStopsKillSwitchTestLastResponse](docs/AdminAgentStopsKillSwitchTestLastResponse.md)
+ - [AdminAgentStopsKillSwitchTestLastResponseData](docs/AdminAgentStopsKillSwitchTestLastResponseData.md)
+ - [AdminAgentStopsKillSwitchTestRunResponse](docs/AdminAgentStopsKillSwitchTestRunResponse.md)
+ - [AdminAgentStopsKillSwitchTestRunResponseData](docs/AdminAgentStopsKillSwitchTestRunResponseData.md)
+ - [AdminAgentStopsKillSwitchTestRunResponseDataStepsItem](docs/AdminAgentStopsKillSwitchTestRunResponseDataStepsItem.md)
+ - [AdminAgentStopsListResponse](docs/AdminAgentStopsListResponse.md)
+ - [AdminAgentStopsListResponseDataItem](docs/AdminAgentStopsListResponseDataItem.md)
+ - [AdminAgentStopsReportResponse](docs/AdminAgentStopsReportResponse.md)
+ - [AdminAgentStopsReportResponseData](docs/AdminAgentStopsReportResponseData.md)
+ - [AdminAgentStopsReportResponseDataEnforcementPointsItem](docs/AdminAgentStopsReportResponseDataEnforcementPointsItem.md)
+ - [AdminAgentStopsReportResponseDataRefusedAfterStopItem](docs/AdminAgentStopsReportResponseDataRefusedAfterStopItem.md)
+ - [AdminAgentStopsReportResponseDataWorstCase](docs/AdminAgentStopsReportResponseDataWorstCase.md)
+ - [AdminAgentStopsRulesResponse](docs/AdminAgentStopsRulesResponse.md)
+ - [AdminAgentStopsRulesResponseDataItem](docs/AdminAgentStopsRulesResponseDataItem.md)
+ - [AdminAgentStopsRulesResponseDataItemBounds](docs/AdminAgentStopsRulesResponseDataItemBounds.md)
+ - [AdminAgentStopsRulesResponseDataItemDefault](docs/AdminAgentStopsRulesResponseDataItemDefault.md)
+ - [AdminAgentStopsRulesUpdateRequest](docs/AdminAgentStopsRulesUpdateRequest.md)
+ - [AdminAgentStopsRulesUpdateRequestRulesValue](docs/AdminAgentStopsRulesUpdateRequestRulesValue.md)
  - [AdminAgentsActivateResponse](docs/AdminAgentsActivateResponse.md)
  - [AdminAgentsAgentsDisableResponse](docs/AdminAgentsAgentsDisableResponse.md)
  - [AdminAgentsAgentsEnableResponse](docs/AdminAgentsAgentsEnableResponse.md)
@@ -618,6 +679,17 @@ Class | Method | HTTP request | Description
  - [AdminMcpServersGrantsSetResponse](docs/AdminMcpServersGrantsSetResponse.md)
  - [AdminMcpServersGrantsSetResponseData](docs/AdminMcpServersGrantsSetResponseData.md)
  - [AdminMcpServersListResponse](docs/AdminMcpServersListResponse.md)
+ - [AdminMcpServersServerKeyCreateRequest](docs/AdminMcpServersServerKeyCreateRequest.md)
+ - [AdminMcpServersServerKeyCreateResponse](docs/AdminMcpServersServerKeyCreateResponse.md)
+ - [AdminMcpServersServerKeyCreateResponseData](docs/AdminMcpServersServerKeyCreateResponseData.md)
+ - [AdminMcpServersToolsApproveRequest](docs/AdminMcpServersToolsApproveRequest.md)
+ - [AdminMcpServersToolsApproveRequestToolsItem](docs/AdminMcpServersToolsApproveRequestToolsItem.md)
+ - [AdminMcpServersToolsApproveResponse](docs/AdminMcpServersToolsApproveResponse.md)
+ - [AdminMcpServersToolsApproveResponseData](docs/AdminMcpServersToolsApproveResponseData.md)
+ - [AdminMcpServersToolsKindRequest](docs/AdminMcpServersToolsKindRequest.md)
+ - [AdminMcpServersToolsListResponse](docs/AdminMcpServersToolsListResponse.md)
+ - [AdminMcpServersToolsListResponseDataItem](docs/AdminMcpServersToolsListResponseDataItem.md)
+ - [AdminMcpServersToolsListResponseKindsItem](docs/AdminMcpServersToolsListResponseKindsItem.md)
  - [AdminMcpServersUserGrantsListResponse](docs/AdminMcpServersUserGrantsListResponse.md)
  - [AdminMcpServersUserGrantsListResponseDataItem](docs/AdminMcpServersUserGrantsListResponseDataItem.md)
  - [AdminMcpServersUserGrantsRemoveResponse](docs/AdminMcpServersUserGrantsRemoveResponse.md)
@@ -756,6 +828,8 @@ Class | Method | HTTP request | Description
  - [AdminWebhooksTunnelStartResponseData](docs/AdminWebhooksTunnelStartResponseData.md)
  - [AdminWebhooksWebhooksDisableResponse](docs/AdminWebhooksWebhooksDisableResponse.md)
  - [AdminWebhooksWebhooksEnableResponse](docs/AdminWebhooksWebhooksEnableResponse.md)
+ - [AgentApprovalRedeemRequest](docs/AgentApprovalRedeemRequest.md)
+ - [AgentApprovalRedeemResponse](docs/AgentApprovalRedeemResponse.md)
  - [AgentOutboundConnection](docs/AgentOutboundConnection.md)
  - [AgentsMeToolCallsRequest](docs/AgentsMeToolCallsRequest.md)
  - [AgentsMeToolCallsRequestCallsItem](docs/AgentsMeToolCallsRequestCallsItem.md)
@@ -806,6 +880,7 @@ Class | Method | HTTP request | Description
  - [CimdCheckResultShadowClient](docs/CimdCheckResultShadowClient.md)
  - [CompleteTaskResponse](docs/CompleteTaskResponse.md)
  - [CreateApprovalRequest](docs/CreateApprovalRequest.md)
+ - [CreateApprovalRequestAuthorizationDetails](docs/CreateApprovalRequestAuthorizationDetails.md)
  - [CreateApprovalRequestMeta](docs/CreateApprovalRequestMeta.md)
  - [CreateApprovalResponse](docs/CreateApprovalResponse.md)
  - [CreateApprovalResponse202](docs/CreateApprovalResponse202.md)
@@ -858,6 +933,7 @@ Class | Method | HTTP request | Description
  - [GetConnectionTokenResponse](docs/GetConnectionTokenResponse.md)
  - [GetCurrentAgentResponse](docs/GetCurrentAgentResponse.md)
  - [GetCurrentAgentResponseIdentity](docs/GetCurrentAgentResponseIdentity.md)
+ - [GetCurrentAgentResponseOwner](docs/GetCurrentAgentResponseOwner.md)
  - [GetCurrentAgentResponseWorkspace](docs/GetCurrentAgentResponseWorkspace.md)
  - [GetIssuerMetadataResponse](docs/GetIssuerMetadataResponse.md)
  - [GetJwksResponseKeysItem](docs/GetJwksResponseKeysItem.md)
@@ -896,6 +972,9 @@ Class | Method | HTTP request | Description
  - [IssueTemporaryAccessCodeRequest](docs/IssueTemporaryAccessCodeRequest.md)
  - [IssueTemporaryAccessCodeResponse](docs/IssueTemporaryAccessCodeResponse.md)
  - [IssueTemporaryAccessCodeResponseData](docs/IssueTemporaryAccessCodeResponseData.md)
+ - [JitPendingRequestResponse](docs/JitPendingRequestResponse.md)
+ - [JitRedeemRequest](docs/JitRedeemRequest.md)
+ - [JitRedeemResponse](docs/JitRedeemResponse.md)
  - [JsonWebKeySet](docs/JsonWebKeySet.md)
  - [JwksResponse](docs/JwksResponse.md)
  - [ListAttributeDefinitionsResponse](docs/ListAttributeDefinitionsResponse.md)
@@ -921,7 +1000,22 @@ Class | Method | HTTP request | Description
  - [McpServer](docs/McpServer.md)
  - [McpServerPosture](docs/McpServerPosture.md)
  - [McpServerPostureChecksInner](docs/McpServerPostureChecksInner.md)
+ - [McpServerRuntimeConfigResponse](docs/McpServerRuntimeConfigResponse.md)
+ - [McpServerRuntimeConfigResponseChecks](docs/McpServerRuntimeConfigResponseChecks.md)
+ - [McpServerRuntimeConfigResponseToolPinning](docs/McpServerRuntimeConfigResponseToolPinning.md)
+ - [McpServerRuntimeConfigResponseToolPolicy](docs/McpServerRuntimeConfigResponseToolPolicy.md)
+ - [McpServerRuntimeEventsRequest](docs/McpServerRuntimeEventsRequest.md)
+ - [McpServerRuntimeEventsRequestEventsItem](docs/McpServerRuntimeEventsRequestEventsItem.md)
+ - [McpServerRuntimeEventsResponse](docs/McpServerRuntimeEventsResponse.md)
+ - [McpServerRuntimeTokenStatusRequest](docs/McpServerRuntimeTokenStatusRequest.md)
+ - [McpServerRuntimeTokenStatusResponse](docs/McpServerRuntimeTokenStatusResponse.md)
+ - [McpServerRuntimeToolsRequest](docs/McpServerRuntimeToolsRequest.md)
+ - [McpServerRuntimeToolsRequestClient](docs/McpServerRuntimeToolsRequestClient.md)
+ - [McpServerRuntimeToolsRequestToolsItem](docs/McpServerRuntimeToolsRequestToolsItem.md)
+ - [McpServerRuntimeToolsResponse](docs/McpServerRuntimeToolsResponse.md)
+ - [McpServerRuntimeToolsResponseToolsItem](docs/McpServerRuntimeToolsResponseToolsItem.md)
  - [McpServerToolAuthorizeRequest](docs/McpServerToolAuthorizeRequest.md)
+ - [McpServerToolAuthorizeRequestActor](docs/McpServerToolAuthorizeRequestActor.md)
  - [McpServerToolAuthorizeRequestSubject](docs/McpServerToolAuthorizeRequestSubject.md)
  - [McpServerToolAuthorizeResponse](docs/McpServerToolAuthorizeResponse.md)
  - [McpServerWrite](docs/McpServerWrite.md)
@@ -940,6 +1034,7 @@ Class | Method | HTTP request | Description
  - [OAuthClientSecretIssued](docs/OAuthClientSecretIssued.md)
  - [OAuthClientWrite](docs/OAuthClientWrite.md)
  - [OAuthScope](docs/OAuthScope.md)
+ - [OauthCliClientMetadataResponse](docs/OauthCliClientMetadataResponse.md)
  - [OpenIdConfiguration](docs/OpenIdConfiguration.md)
  - [Organization](docs/Organization.md)
  - [OrganizationInvitation](docs/OrganizationInvitation.md)

@@ -13,6 +13,255 @@ import AnyCodable
 open class AdminAgentsAPI {
 
     /**
+     Create a limit rule
+     
+     - parameter orgId: (path)  
+     - parameter adminAgentLimitsCreateRequest: (body)  
+     - returns: AdminAgentLimitsCreateResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminAgentLimitsCreate(orgId: String, adminAgentLimitsCreateRequest: AdminAgentLimitsCreateRequest) async throws -> AdminAgentLimitsCreateResponse {
+        return try await adminAgentLimitsCreateWithRequestBuilder(orgId: orgId, adminAgentLimitsCreateRequest: adminAgentLimitsCreateRequest).execute().body
+    }
+
+    /**
+     Create a limit rule
+     - POST /orgs/{orgId}/api/v1/admin/agent-limits
+     - Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter adminAgentLimitsCreateRequest: (body)  
+     - returns: RequestBuilder<AdminAgentLimitsCreateResponse> 
+     */
+    open class func adminAgentLimitsCreateWithRequestBuilder(orgId: String, adminAgentLimitsCreateRequest: AdminAgentLimitsCreateRequest) -> RequestBuilder<AdminAgentLimitsCreateResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/agent-limits"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminAgentLimitsCreateRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AdminAgentLimitsCreateResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Delete a limit rule
+     
+     - parameter orgId: (path)  
+     - parameter limitId: (path)  
+     - returns: MessageResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminAgentLimitsDelete(orgId: String, limitId: String) async throws -> MessageResponse {
+        return try await adminAgentLimitsDeleteWithRequestBuilder(orgId: orgId, limitId: limitId).execute().body
+    }
+
+    /**
+     Delete a limit rule
+     - DELETE /orgs/{orgId}/api/v1/admin/agent-limits/{limitId}
+     - Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter limitId: (path)  
+     - returns: RequestBuilder<MessageResponse> 
+     */
+    open class func adminAgentLimitsDeleteWithRequestBuilder(orgId: String, limitId: String) -> RequestBuilder<MessageResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let limitIdPreEscape = "\(APIHelper.mapValueToPathItem(limitId))"
+        let limitIdPostEscape = limitIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{limitId}", with: limitIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<MessageResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Get a limit rule
+     
+     - parameter orgId: (path)  
+     - parameter limitId: (path)  
+     - returns: AdminAgentLimitsCreateResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminAgentLimitsGet(orgId: String, limitId: String) async throws -> AdminAgentLimitsCreateResponse {
+        return try await adminAgentLimitsGetWithRequestBuilder(orgId: orgId, limitId: limitId).execute().body
+    }
+
+    /**
+     Get a limit rule
+     - GET /orgs/{orgId}/api/v1/admin/agent-limits/{limitId}
+     - One rule, with what it has counted in the window that is running now.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter limitId: (path)  
+     - returns: RequestBuilder<AdminAgentLimitsCreateResponse> 
+     */
+    open class func adminAgentLimitsGetWithRequestBuilder(orgId: String, limitId: String) -> RequestBuilder<AdminAgentLimitsCreateResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let limitIdPreEscape = "\(APIHelper.mapValueToPathItem(limitId))"
+        let limitIdPostEscape = limitIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{limitId}", with: limitIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AdminAgentLimitsCreateResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     List limit rules
+     
+     - parameter orgId: (path)  
+     - parameter agentId: (query) Only the rules written for this agent. (optional)
+     - returns: AdminAgentLimitsListResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminAgentLimitsList(orgId: String, agentId: String? = nil) async throws -> AdminAgentLimitsListResponse {
+        return try await adminAgentLimitsListWithRequestBuilder(orgId: orgId, agentId: agentId).execute().body
+    }
+
+    /**
+     List limit rules
+     - GET /orgs/{orgId}/api/v1/admin/agent-limits
+     - Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter agentId: (query) Only the rules written for this agent. (optional)
+     - returns: RequestBuilder<AdminAgentLimitsListResponse> 
+     */
+    open class func adminAgentLimitsListWithRequestBuilder(orgId: String, agentId: String? = nil) -> RequestBuilder<AdminAgentLimitsListResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/agent-limits"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "agent_id": (wrappedValue: agentId?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AdminAgentLimitsListResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Change a limit rule
+     
+     - parameter orgId: (path)  
+     - parameter limitId: (path)  
+     - parameter adminAgentLimitsUpdateRequest: (body)  
+     - returns: AdminAgentLimitsCreateResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminAgentLimitsUpdate(orgId: String, limitId: String, adminAgentLimitsUpdateRequest: AdminAgentLimitsUpdateRequest) async throws -> AdminAgentLimitsCreateResponse {
+        return try await adminAgentLimitsUpdateWithRequestBuilder(orgId: orgId, limitId: limitId, adminAgentLimitsUpdateRequest: adminAgentLimitsUpdateRequest).execute().body
+    }
+
+    /**
+     Change a limit rule
+     - PATCH /orgs/{orgId}/api/v1/admin/agent-limits/{limitId}
+     - Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \"max_amount\": null or \"max_count\": null to remove one ceiling; a rule keeps at least one.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter limitId: (path)  
+     - parameter adminAgentLimitsUpdateRequest: (body)  
+     - returns: RequestBuilder<AdminAgentLimitsCreateResponse> 
+     */
+    open class func adminAgentLimitsUpdateWithRequestBuilder(orgId: String, limitId: String, adminAgentLimitsUpdateRequest: AdminAgentLimitsUpdateRequest) -> RequestBuilder<AdminAgentLimitsCreateResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let limitIdPreEscape = "\(APIHelper.mapValueToPathItem(limitId))"
+        let limitIdPostEscape = limitIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{limitId}", with: limitIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminAgentLimitsUpdateRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AdminAgentLimitsCreateResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PATCH", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Activate an agent
      
      - parameter orgId: (path)  

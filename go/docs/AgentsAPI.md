@@ -4,6 +4,8 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**ActionRecordKeys**](AgentsAPI.md#ActionRecordKeys) | **Get** /orgs/{orgId}/api/v1/.well-known/action-record-keys.json | Public keys of the signed action records
+[**AgentApprovalRedeem**](AgentsAPI.md#AgentApprovalRedeem) | **Post** /orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem | Spend one use of an approved action, for one exact call.
 [**AgentsMeToolCalls**](AgentsAPI.md#AgentsMeToolCalls) | **Post** /orgs/{orgId}/api/v1/agents/me/tool-calls | Report the tool calls that the agent&#39;s host gated
 [**Ask**](AgentsAPI.md#Ask) | **Post** /orgs/{orgId}/api/v1/agents/ask | Agent-friendly permission check (Natural Language style)
 [**Attest**](AgentsAPI.md#Attest) | **Post** /orgs/{orgId}/api/v1/agents/{agentId}/attest | Workload attestation: exchange a cloud OIDC token for an agent access token
@@ -18,6 +20,151 @@ Method | HTTP request | Description
 [**StartAgentEnrollment**](AgentsAPI.md#StartAgentEnrollment) | **Post** /orgs/{orgId}/api/v1/agents/enrollments | Start an agent enrollment (no credential)
 [**VerifyAgentCard**](AgentsAPI.md#VerifyAgentCard) | **Post** /orgs/{orgId}/api/v1/agents/agent-card/verify | Verify a signed A2A agent card
 
+
+
+## ActionRecordKeys
+
+> ActionRecordKeysResponse ActionRecordKeys(ctx, orgId).Execute()
+
+Public keys of the signed action records
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentsAPI.ActionRecordKeys(context.Background(), orgId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ActionRecordKeys``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ActionRecordKeys`: ActionRecordKeysResponse
+	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ActionRecordKeys`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiActionRecordKeysRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**ActionRecordKeysResponse**](ActionRecordKeysResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AgentApprovalRedeem
+
+> AgentApprovalRedeemResponse AgentApprovalRedeem(ctx, orgId, token).AgentApprovalRedeemRequest(agentApprovalRedeemRequest).Execute()
+
+Spend one use of an approved action, for one exact call.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	token := "token_example" // string | 
+	agentApprovalRedeemRequest := *openapiclient.NewAgentApprovalRedeemRequest() // AgentApprovalRedeemRequest |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentsAPI.AgentApprovalRedeem(context.Background(), orgId, token).AgentApprovalRedeemRequest(agentApprovalRedeemRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.AgentApprovalRedeem``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AgentApprovalRedeem`: AgentApprovalRedeemResponse
+	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.AgentApprovalRedeem`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**token** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAgentApprovalRedeemRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **agentApprovalRedeemRequest** | [**AgentApprovalRedeemRequest**](AgentApprovalRedeemRequest.md) |  | 
+
+### Return type
+
+[**AgentApprovalRedeemResponse**](AgentApprovalRedeemResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## AgentsMeToolCalls

@@ -20,6 +20,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -46,6 +47,70 @@ public class McpServerToolAuthorizeResponseTest {
     }
 
     /**
+     * Test the property 'reason'
+     */
+    @Test
+    public void reasonTest() {
+        // TODO: test reason
+    }
+
+    /**
+     * Test the property 'maxAge'
+     */
+    @Test
+    public void maxAgeTest() {
+        // TODO: test maxAge
+    }
+
+    /**
+     * Test the property 'limit'
+     */
+    @Test
+    public void limitTest() {
+        // TODO: test limit
+    }
+
+    /**
+     * Test the property 'retryAfter'
+     */
+    @Test
+    public void retryAfterTest() {
+        // TODO: test retryAfter
+    }
+
+    /**
+     * Test the property 'message'
+     */
+    @Test
+    public void messageTest() {
+        // TODO: test message
+    }
+
+    /**
+     * Test the property 'needsApproval'
+     */
+    @Test
+    public void needsApprovalTest() {
+        // TODO: test needsApproval
+    }
+
+    /**
+     * Test the property 'tier'
+     */
+    @Test
+    public void tierTest() {
+        // TODO: test tier
+    }
+
+    /**
+     * Test the property 'effect'
+     */
+    @Test
+    public void effectTest() {
+        // TODO: test effect
+    }
+
+    /**
      * Test the property 'subject'
      */
     @Test
@@ -59,6 +124,14 @@ public class McpServerToolAuthorizeResponseTest {
     @Test
     public void resourceTest() {
         // TODO: test resource
+    }
+
+    /**
+     * Test the property 'decisions'
+     */
+    @Test
+    public void decisionsTest() {
+        // TODO: test decisions
     }
 
 }

@@ -22,6 +22,79 @@ func Test_lumoauthclient_AdminAgentsAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test AdminAgentsAPIService AdminAgentLimitsCreate", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.AdminAgentsAPI.AdminAgentLimitsCreate(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AdminAgentsAPIService AdminAgentLimitsDelete", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var limitId string
+
+		resp, httpRes, err := apiClient.AdminAgentsAPI.AdminAgentLimitsDelete(context.Background(), orgId, limitId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AdminAgentsAPIService AdminAgentLimitsGet", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var limitId string
+
+		resp, httpRes, err := apiClient.AdminAgentsAPI.AdminAgentLimitsGet(context.Background(), orgId, limitId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AdminAgentsAPIService AdminAgentLimitsList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+
+		resp, httpRes, err := apiClient.AdminAgentsAPI.AdminAgentLimitsList(context.Background(), orgId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AdminAgentsAPIService AdminAgentLimitsUpdate", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var orgId string
+		var limitId string
+
+		resp, httpRes, err := apiClient.AdminAgentsAPI.AdminAgentLimitsUpdate(context.Background(), orgId, limitId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AdminAgentsAPIService AdminAgentsActivate", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

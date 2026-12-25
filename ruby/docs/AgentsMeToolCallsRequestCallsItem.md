@@ -13,6 +13,9 @@
 | **audit_id** | **String** | audit_id of the Ask API answer that allowed or denied the call. | [optional] |
 | **occurred_at** | **Time** | When the call ran; within the last 24 hours. | [optional] |
 | **error_code** | **String** | A short code for a failed call, never a message. | [optional] |
+| **action_id** | **String** | The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent. | [optional] |
+| **task_id** | **String** | The task that the call belongs to. | [optional] |
+| **traceparent** | **String** | W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used. | [optional] |
 
 ## Example
 
@@ -28,7 +31,10 @@ instance = LumoAuthApiClient::AgentsMeToolCallsRequestCallsItem.new(
   arguments_sha256: null,
   audit_id: null,
   occurred_at: null,
-  error_code: null
+  error_code: null,
+  action_id: null,
+  task_id: null,
+  traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
 )
 ```
 

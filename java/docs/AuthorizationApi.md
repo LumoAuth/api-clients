@@ -891,7 +891,7 @@ public class Example {
 |-------------|-------------|------------------|
 | **200** | The userset tree for object#relation. |  -  |
 | **400** | Missing object/relation or malformed object identifier. |  -  |
-| **403** | insufficient_permissions — expand requires the authz.check permission or the authz:check scope. |  -  |
+| **403** | insufficient_permissions — expand requires the authz:check scope on the access token or API key. |  -  |
 
 <a id="expandRelationScoped"></a>
 # **expandRelationScoped**
@@ -968,7 +968,7 @@ public class Example {
 |-------------|-------------|------------------|
 | **200** | The userset tree for object#relation. |  -  |
 | **400** | Missing object/relation or malformed object identifier. |  -  |
-| **403** | insufficient_permissions — expand requires the authz.check permission or the authz:check scope; or the token is for another organization. |  -  |
+| **403** | insufficient_permissions — expand requires the authz:check scope on the access token or API key; or the token is for another organization. |  -  |
 
 <a id="getMyAttributes"></a>
 # **getMyAttributes**

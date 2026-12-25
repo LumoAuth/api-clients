@@ -24,8 +24,10 @@ type AdminAgentsGenerateTokenRequest struct {
 	ExpiresIn *int32 `json:"expiresIn,omitempty"`
 	// Optional subset of the agent's capabilities to carry in the token. Omit for all of them; a scope the agent does not have is rejected with 400.
 	Scopes []string `json:"scopes,omitempty"`
-	// Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server's token lifetime. Servers that require DPoP are refused with 400.
+	// Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server's token lifetime. A server that requires DPoP needs `dpopJkt` too.
 	Resource *string `json:"resource,omitempty"`
+	// Optional. The RFC 7638 SHA-256 thumbprint of the public JWK of the key that will present the token. The token then carries it as `cnf.jkt` (RFC 9449), `tokenType` is `DPoP`, and every request with the token needs a DPoP proof signed with that key. Required for an agent that only takes DPoP-bound tokens and for an MCP server that requires DPoP. The spelling `dpop_jkt` is accepted too.
+	DpopJkt *string `json:"dpopJkt,omitempty" validate:"regexp=^[A-Za-z0-9_-]{43}$"`
 }
 
 // NewAdminAgentsGenerateTokenRequest instantiates a new AdminAgentsGenerateTokenRequest object
@@ -141,6 +143,38 @@ func (o *AdminAgentsGenerateTokenRequest) SetResource(v string) {
 	o.Resource = &v
 }
 
+// GetDpopJkt returns the DpopJkt field value if set, zero value otherwise.
+func (o *AdminAgentsGenerateTokenRequest) GetDpopJkt() string {
+	if o == nil || IsNil(o.DpopJkt) {
+		var ret string
+		return ret
+	}
+	return *o.DpopJkt
+}
+
+// GetDpopJktOk returns a tuple with the DpopJkt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminAgentsGenerateTokenRequest) GetDpopJktOk() (*string, bool) {
+	if o == nil || IsNil(o.DpopJkt) {
+		return nil, false
+	}
+	return o.DpopJkt, true
+}
+
+// HasDpopJkt returns a boolean if a field has been set.
+func (o *AdminAgentsGenerateTokenRequest) HasDpopJkt() bool {
+	if o != nil && !IsNil(o.DpopJkt) {
+		return true
+	}
+
+	return false
+}
+
+// SetDpopJkt gets a reference to the given string and assigns it to the DpopJkt field.
+func (o *AdminAgentsGenerateTokenRequest) SetDpopJkt(v string) {
+	o.DpopJkt = &v
+}
+
 func (o AdminAgentsGenerateTokenRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -159,6 +193,9 @@ func (o AdminAgentsGenerateTokenRequest) ToMap() (map[string]interface{}, error)
 	}
 	if !IsNil(o.Resource) {
 		toSerialize["resource"] = o.Resource
+	}
+	if !IsNil(o.DpopJkt) {
+		toSerialize["dpopJkt"] = o.DpopJkt
 	}
 	return toSerialize, nil
 }

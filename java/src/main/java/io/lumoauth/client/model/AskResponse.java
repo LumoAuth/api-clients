@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -48,7 +49,7 @@ import io.lumoauth.client.JSON;
 /**
  * AskResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class AskResponse {
   public static final String SERIALIZED_NAME_ALLOWED = "allowed";
   @SerializedName(SERIALIZED_NAME_ALLOWED)
@@ -71,7 +72,7 @@ public class AskResponse {
   private String reason;
 
   /**
-   * Which check produced the answer. Always pdp for a user caller.
+   * Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed.
    */
   @JsonAdapter(DecidedByEnum.Adapter.class)
   public enum DecidedByEnum {
@@ -80,6 +81,8 @@ public class AskResponse {
     PDP("pdp"),
     
     DENY_OVERRIDE("deny_override"),
+    
+    LIMIT("limit"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
@@ -131,10 +134,30 @@ public class AskResponse {
   @javax.annotation.Nullable
   private DecidedByEnum decidedBy;
 
+  public static final String SERIALIZED_NAME_LIMIT = "limit";
+  @SerializedName(SERIALIZED_NAME_LIMIT)
+  @javax.annotation.Nullable
+  private Object limit;
+
+  public static final String SERIALIZED_NAME_RETRY_AFTER = "retry_after";
+  @SerializedName(SERIALIZED_NAME_RETRY_AFTER)
+  @javax.annotation.Nullable
+  private Integer retryAfter;
+
+  public static final String SERIALIZED_NAME_NEEDS_APPROVAL = "needs_approval";
+  @SerializedName(SERIALIZED_NAME_NEEDS_APPROVAL)
+  @javax.annotation.Nullable
+  private Boolean needsApproval;
+
   public static final String SERIALIZED_NAME_AUDIT_ID = "audit_id";
   @SerializedName(SERIALIZED_NAME_AUDIT_ID)
   @javax.annotation.Nullable
   private String auditId;
+
+  public static final String SERIALIZED_NAME_ACTION_ID = "action_id";
+  @SerializedName(SERIALIZED_NAME_ACTION_ID)
+  @javax.annotation.Nullable
+  private String actionId;
 
   public AskResponse() {
   }
@@ -221,7 +244,7 @@ public class AskResponse {
   }
 
   /**
-   * Which check produced the answer. Always pdp for a user caller.
+   * Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed.
    * @return decidedBy
    */
   @javax.annotation.Nullable
@@ -231,6 +254,63 @@ public class AskResponse {
 
   public void setDecidedBy(@javax.annotation.Nullable DecidedByEnum decidedBy) {
     this.decidedBy = decidedBy;
+  }
+
+
+  public AskResponse limit(@javax.annotation.Nullable Object limit) {
+    this.limit = limit;
+    return this;
+  }
+
+  /**
+   * Only with decided_by limit: the rule (limit_id, rule, reason, action, scope, window, on_exceed, max_count, used_count, max_amount, used_amount, currency, window_ends_at).
+   * @return limit
+   */
+  @javax.annotation.Nullable
+  public Object getLimit() {
+    return limit;
+  }
+
+  public void setLimit(@javax.annotation.Nullable Object limit) {
+    this.limit = limit;
+  }
+
+
+  public AskResponse retryAfter(@javax.annotation.Nullable Integer retryAfter) {
+    this.retryAfter = retryAfter;
+    return this;
+  }
+
+  /**
+   * Only with decided_by limit: seconds until the window ends (also in the Retry-After header); null for a limit per task.
+   * @return retryAfter
+   */
+  @javax.annotation.Nullable
+  public Integer getRetryAfter() {
+    return retryAfter;
+  }
+
+  public void setRetryAfter(@javax.annotation.Nullable Integer retryAfter) {
+    this.retryAfter = retryAfter;
+  }
+
+
+  public AskResponse needsApproval(@javax.annotation.Nullable Boolean needsApproval) {
+    this.needsApproval = needsApproval;
+    return this;
+  }
+
+  /**
+   * Only with decided_by limit: the rule sends a use above the ceiling to a person. Ask for an approval.
+   * @return needsApproval
+   */
+  @javax.annotation.Nullable
+  public Boolean getNeedsApproval() {
+    return needsApproval;
+  }
+
+  public void setNeedsApproval(@javax.annotation.Nullable Boolean needsApproval) {
+    this.needsApproval = needsApproval;
   }
 
 
@@ -253,6 +333,25 @@ public class AskResponse {
   }
 
 
+  public AskResponse actionId(@javax.annotation.Nullable String actionId) {
+    this.actionId = actionId;
+    return this;
+  }
+
+  /**
+   * Agent callers: the id of the signed action record of this decision. Also sent as the Lumo-Action-Id response header. Send it back as action_id in the tool-call report.
+   * @return actionId
+   */
+  @javax.annotation.Nullable
+  public String getActionId() {
+    return actionId;
+  }
+
+  public void setActionId(@javax.annotation.Nullable String actionId) {
+    this.actionId = actionId;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -268,12 +367,27 @@ public class AskResponse {
         Objects.equals(this.context, askResponse.context) &&
         Objects.equals(this.reason, askResponse.reason) &&
         Objects.equals(this.decidedBy, askResponse.decidedBy) &&
-        Objects.equals(this.auditId, askResponse.auditId);
+        Objects.equals(this.limit, askResponse.limit) &&
+        Objects.equals(this.retryAfter, askResponse.retryAfter) &&
+        Objects.equals(this.needsApproval, askResponse.needsApproval) &&
+        Objects.equals(this.auditId, askResponse.auditId) &&
+        Objects.equals(this.actionId, askResponse.actionId);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(allowed, action, context, reason, decidedBy, auditId);
+    return Objects.hash(allowed, action, context, reason, decidedBy, limit, retryAfter, needsApproval, auditId, actionId);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -285,7 +399,11 @@ public class AskResponse {
     sb.append("    context: ").append(toIndentedString(context)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    decidedBy: ").append(toIndentedString(decidedBy)).append("\n");
+    sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
+    sb.append("    retryAfter: ").append(toIndentedString(retryAfter)).append("\n");
+    sb.append("    needsApproval: ").append(toIndentedString(needsApproval)).append("\n");
     sb.append("    auditId: ").append(toIndentedString(auditId)).append("\n");
+    sb.append("    actionId: ").append(toIndentedString(actionId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -307,7 +425,7 @@ public class AskResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("allowed", "action", "context", "reason", "decided_by", "audit_id"));
+    openapiFields = new HashSet<String>(Arrays.asList("allowed", "action", "context", "reason", "decided_by", "limit", "retry_after", "needs_approval", "audit_id", "action_id"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -344,6 +462,9 @@ public class AskResponse {
       }
       if ((jsonObj.get("audit_id") != null && !jsonObj.get("audit_id").isJsonNull()) && !jsonObj.get("audit_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `audit_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("audit_id").toString()));
+      }
+      if ((jsonObj.get("action_id") != null && !jsonObj.get("action_id").isJsonNull()) && !jsonObj.get("action_id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `action_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("action_id").toString()));
       }
   }
 

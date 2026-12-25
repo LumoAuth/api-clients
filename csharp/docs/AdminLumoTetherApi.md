@@ -6,6 +6,8 @@ All URIs are relative to *https://app.lumoauth.dev*
 |--------|--------------|-------------|
 | [**AdminTetherDevicesApprove**](AdminLumoTetherApi.md#admintetherdevicesapprove) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve | Approve a Lumo Tether device |
 | [**AdminTetherDevicesGet**](AdminLumoTetherApi.md#admintetherdevicesget) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId} | Get a Lumo Tether device |
+| [**AdminTetherDevicesInventory**](AdminLumoTetherApi.md#admintetherdevicesinventory) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory | List the inventory files of a Lumo Tether device |
+| [**AdminTetherDevicesInventoryChanges**](AdminLumoTetherApi.md#admintetherdevicesinventorychanges) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes | List the inventory changes of a Lumo Tether device |
 | [**AdminTetherDevicesList**](AdminLumoTetherApi.md#admintetherdeviceslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices | List Lumo Tether devices |
 | [**AdminTetherDevicesRevoke**](AdminLumoTetherApi.md#admintetherdevicesrevoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke | Revoke a Lumo Tether device |
 | [**AdminTetherEventsList**](AdminLumoTetherApi.md#admintethereventslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/events | List coding agent events |
@@ -21,6 +23,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**AdminTetherSettingsGet**](AdminLumoTetherApi.md#admintethersettingsget) | **GET** /orgs/{orgId}/api/v1/admin/tether/settings | Get the Lumo Tether settings |
 | [**AdminTetherSettingsUpdate**](AdminLumoTetherApi.md#admintethersettingsupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/tether/settings | Update the Lumo Tether settings |
 | [**AdminTetherTokensCreate**](AdminLumoTetherApi.md#admintethertokenscreate) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | Create a Lumo Tether enrollment token |
+| [**AdminTetherTokensDelete**](AdminLumoTetherApi.md#admintethertokensdelete) | **DELETE** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token |
 | [**AdminTetherTokensList**](AdminLumoTetherApi.md#admintethertokenslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens |
 | [**AdminTetherTokensRevoke**](AdminLumoTetherApi.md#admintethertokensrevoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token |
 
@@ -126,7 +129,7 @@ catch (ApiException e)
 |-------------|-------------|------------------|
 | **200** | The device |  -  |
 | **404** | No such device |  -  |
-| **409** | conflict: the device does not wait for approval, or every seat is in use |  -  |
+| **409** | conflict: the device does not wait for approval, or the organization&#39;s device allowance is used up (the message says how many devices it may have and how to get more) |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -231,6 +234,224 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The device |  -  |
+| **404** | No such device |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="admintetherdevicesinventory"></a>
+# **AdminTetherDevicesInventory**
+> AdminTetherDevicesListResponse AdminTetherDevicesInventory (string orgId, string deviceId, int? page = null, int? limit = null)
+
+List the inventory files of a Lumo Tether device
+
+The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization's retention period are not returned.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using LumoAuth.ApiClient.Api;
+using LumoAuth.ApiClient.Client;
+using LumoAuth.ApiClient.Model;
+
+namespace Example
+{
+    public class AdminTetherDevicesInventoryExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://app.lumoauth.dev";
+            // Configure API key authorization: ApiKeyAuth
+            config.AddApiKey("X-API-Key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-API-Key", "Bearer");
+            // Configure Bearer token for authorization: BearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdminLumoTetherApi(httpClient, config, httpClientHandler);
+            var orgId = "orgId_example";  // string | 
+            var deviceId = "deviceId_example";  // string | 
+            var page = 1;  // int? |  (optional)  (default to 1)
+            var limit = 25;  // int? |  (optional)  (default to 25)
+
+            try
+            {
+                // List the inventory files of a Lumo Tether device
+                AdminTetherDevicesListResponse result = apiInstance.AdminTetherDevicesInventory(orgId, deviceId, page, limit);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdminLumoTetherApi.AdminTetherDevicesInventory: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the AdminTetherDevicesInventoryWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // List the inventory files of a Lumo Tether device
+    ApiResponse<AdminTetherDevicesListResponse> response = apiInstance.AdminTetherDevicesInventoryWithHttpInfo(orgId, deviceId, page, limit);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdminLumoTetherApi.AdminTetherDevicesInventoryWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **orgId** | **string** |  |  |
+| **deviceId** | **string** |  |  |
+| **page** | **int?** |  | [optional] [default to 1] |
+| **limit** | **int?** |  | [optional] [default to 25] |
+
+### Return type
+
+[**AdminTetherDevicesListResponse**](AdminTetherDevicesListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | A page of files |  -  |
+| **404** | No such device |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="admintetherdevicesinventorychanges"></a>
+# **AdminTetherDevicesInventoryChanges**
+> AdminTetherDevicesListResponse AdminTetherDevicesInventoryChanges (string orgId, string deviceId, int? page = null, int? limit = null)
+
+List the inventory changes of a Lumo Tether device
+
+What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization's retention period are not returned.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using LumoAuth.ApiClient.Api;
+using LumoAuth.ApiClient.Client;
+using LumoAuth.ApiClient.Model;
+
+namespace Example
+{
+    public class AdminTetherDevicesInventoryChangesExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://app.lumoauth.dev";
+            // Configure API key authorization: ApiKeyAuth
+            config.AddApiKey("X-API-Key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-API-Key", "Bearer");
+            // Configure Bearer token for authorization: BearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdminLumoTetherApi(httpClient, config, httpClientHandler);
+            var orgId = "orgId_example";  // string | 
+            var deviceId = "deviceId_example";  // string | 
+            var page = 1;  // int? |  (optional)  (default to 1)
+            var limit = 25;  // int? |  (optional)  (default to 25)
+
+            try
+            {
+                // List the inventory changes of a Lumo Tether device
+                AdminTetherDevicesListResponse result = apiInstance.AdminTetherDevicesInventoryChanges(orgId, deviceId, page, limit);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdminLumoTetherApi.AdminTetherDevicesInventoryChanges: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the AdminTetherDevicesInventoryChangesWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // List the inventory changes of a Lumo Tether device
+    ApiResponse<AdminTetherDevicesListResponse> response = apiInstance.AdminTetherDevicesInventoryChangesWithHttpInfo(orgId, deviceId, page, limit);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdminLumoTetherApi.AdminTetherDevicesInventoryChangesWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **orgId** | **string** |  |  |
+| **deviceId** | **string** |  |  |
+| **page** | **int?** |  | [optional] [default to 1] |
+| **limit** | **int?** |  | [optional] [default to 25] |
+
+### Return type
+
+[**AdminTetherDevicesListResponse**](AdminTetherDevicesListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | A page of changes |  -  |
 | **404** | No such device |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -352,7 +573,7 @@ catch (ApiException e)
 
 Revoke a Lumo Tether device
 
-Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
 
 ### Example
 ```csharp
@@ -495,7 +716,7 @@ namespace Example
             var kind = "session.start";  // string? |  (optional) 
             var category = "sessions";  // string? |  (optional) 
             var risk = "read";  // string? |  (optional) 
-            var outcome = "succeeded";  // string? | `blocked`: a rule stopped the action. (optional) 
+            var outcome = "succeeded";  // string? | `blocked`: a rule stopped the action. `would_block` and `would_ask`: a rule matched and only recorded the action. `asked`: a rule put the action to a person or to the developer (the event carries `approval`). (optional) 
             var from = DateOnly.Parse("2013-10-20");  // DateOnly? |  (optional) 
             var to = DateOnly.Parse("2013-10-20");  // DateOnly? |  (optional) 
             var cursor = "cursor_example";  // string? | `next_cursor` of the previous answer. (optional) 
@@ -550,7 +771,7 @@ catch (ApiException e)
 | **kind** | **string?** |  | [optional]  |
 | **category** | **string?** |  | [optional]  |
 | **risk** | **string?** |  | [optional]  |
-| **outcome** | **string?** | &#x60;blocked&#x60;: a rule stopped the action. | [optional]  |
+| **outcome** | **string?** | &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). | [optional]  |
 | **from** | **DateOnly?** |  | [optional]  |
 | **to** | **DateOnly?** |  | [optional]  |
 | **cursor** | **string?** | &#x60;next_cursor&#x60; of the previous answer. | [optional]  |
@@ -622,7 +843,7 @@ namespace Example
             var kind = "session.start";  // string? |  (optional) 
             var category = "sessions";  // string? |  (optional) 
             var risk = "read";  // string? |  (optional) 
-            var outcome = "succeeded";  // string? |  (optional) 
+            var outcome = "succeeded";  // string? | As on the list of events. (optional) 
             var from = DateOnly.Parse("2013-10-20");  // DateOnly? |  (optional) 
             var to = DateOnly.Parse("2013-10-20");  // DateOnly? |  (optional) 
             var cursor = "cursor_example";  // string? |  (optional) 
@@ -677,7 +898,7 @@ catch (ApiException e)
 | **kind** | **string?** |  | [optional]  |
 | **category** | **string?** |  | [optional]  |
 | **risk** | **string?** |  | [optional]  |
-| **outcome** | **string?** |  | [optional]  |
+| **outcome** | **string?** | As on the list of events. | [optional]  |
 | **from** | **DateOnly?** |  | [optional]  |
 | **to** | **DateOnly?** |  | [optional]  |
 | **cursor** | **string?** |  | [optional]  |
@@ -1021,7 +1242,7 @@ catch (ApiException e)
 
 Replace the Lumo Tether rules
 
-Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
 
 ### Example
 ```csharp
@@ -1563,7 +1784,7 @@ catch (ApiException e)
 
 Get the Lumo Tether settings
 
-Whether a new device waits for approval, and how long records are kept.
+Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
 
 ### Example
 ```csharp
@@ -1866,6 +2087,112 @@ catch (ApiException e)
 |-------------|-------------|------------------|
 | **201** | The token. &#x60;token&#x60; is returned only here. |  -  |
 | **422** | validation_error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="admintethertokensdelete"></a>
+# **AdminTetherTokensDelete**
+> MessageResponse AdminTetherTokensDelete (string orgId, string id)
+
+Delete a Lumo Tether enrollment token
+
+Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net.Http;
+using LumoAuth.ApiClient.Api;
+using LumoAuth.ApiClient.Client;
+using LumoAuth.ApiClient.Model;
+
+namespace Example
+{
+    public class AdminTetherTokensDeleteExample
+    {
+        public static void Main()
+        {
+            Configuration config = new Configuration();
+            config.BasePath = "https://app.lumoauth.dev";
+            // Configure API key authorization: ApiKeyAuth
+            config.AddApiKey("X-API-Key", "YOUR_API_KEY");
+            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+            // config.AddApiKeyPrefix("X-API-Key", "Bearer");
+            // Configure Bearer token for authorization: BearerAuth
+            config.AccessToken = "YOUR_BEARER_TOKEN";
+
+            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
+            HttpClient httpClient = new HttpClient();
+            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            var apiInstance = new AdminLumoTetherApi(httpClient, config, httpClientHandler);
+            var orgId = "orgId_example";  // string | 
+            var id = "id_example";  // string | 
+
+            try
+            {
+                // Delete a Lumo Tether enrollment token
+                MessageResponse result = apiInstance.AdminTetherTokensDelete(orgId, id);
+                Debug.WriteLine(result);
+            }
+            catch (ApiException  e)
+            {
+                Debug.Print("Exception when calling AdminLumoTetherApi.AdminTetherTokensDelete: " + e.Message);
+                Debug.Print("Status Code: " + e.ErrorCode);
+                Debug.Print(e.StackTrace);
+            }
+        }
+    }
+}
+```
+
+#### Using the AdminTetherTokensDeleteWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // Delete a Lumo Tether enrollment token
+    ApiResponse<MessageResponse> response = apiInstance.AdminTetherTokensDeleteWithHttpInfo(orgId, id);
+    Debug.Write("Status Code: " + response.StatusCode);
+    Debug.Write("Response Headers: " + response.Headers);
+    Debug.Write("Response Body: " + response.Data);
+}
+catch (ApiException e)
+{
+    Debug.Print("Exception when calling AdminLumoTetherApi.AdminTetherTokensDeleteWithHttpInfo: " + e.Message);
+    Debug.Print("Status Code: " + e.ErrorCode);
+    Debug.Print(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **orgId** | **string** |  |  |
+| **id** | **string** |  |  |
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The token is deleted |  -  |
+| **404** | No such token |  -  |
+| **409** | conflict: the token is neither revoked nor expired |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

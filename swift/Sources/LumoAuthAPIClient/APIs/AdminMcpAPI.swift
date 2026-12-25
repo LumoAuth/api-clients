@@ -377,6 +377,287 @@ open class AdminMcpAPI {
     }
 
     /**
+     Create or replace the server key of an MCP server
+     
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter adminMcpServersServerKeyCreateRequest: (body)  (optional)
+     - returns: AdminMcpServersServerKeyCreateResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminMcpServersServerKeyCreate(orgId: String, serverId: String, adminMcpServersServerKeyCreateRequest: AdminMcpServersServerKeyCreateRequest? = nil) async throws -> AdminMcpServersServerKeyCreateResponse {
+        return try await adminMcpServersServerKeyCreateWithRequestBuilder(orgId: orgId, serverId: serverId, adminMcpServersServerKeyCreateRequest: adminMcpServersServerKeyCreateRequest).execute().body
+    }
+
+    /**
+     Create or replace the server key of an MCP server
+     - POST /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key
+     - The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (`server_key`, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With `public_key` it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter adminMcpServersServerKeyCreateRequest: (body)  (optional)
+     - returns: RequestBuilder<AdminMcpServersServerKeyCreateResponse> 
+     */
+    open class func adminMcpServersServerKeyCreateWithRequestBuilder(orgId: String, serverId: String, adminMcpServersServerKeyCreateRequest: AdminMcpServersServerKeyCreateRequest? = nil) -> RequestBuilder<AdminMcpServersServerKeyCreateResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
+        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminMcpServersServerKeyCreateRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AdminMcpServersServerKeyCreateResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Remove every server key of an MCP server
+     
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - returns: MessageResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminMcpServersServerKeyRevoke(orgId: String, serverId: String) async throws -> MessageResponse {
+        return try await adminMcpServersServerKeyRevokeWithRequestBuilder(orgId: orgId, serverId: serverId).execute().body
+    }
+
+    /**
+     Remove every server key of an MCP server
+     - DELETE /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key
+     - After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - returns: RequestBuilder<MessageResponse> 
+     */
+    open class func adminMcpServersServerKeyRevokeWithRequestBuilder(orgId: String, serverId: String) -> RequestBuilder<MessageResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
+        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<MessageResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Approve tool definitions of an MCP server
+     
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter adminMcpServersToolsApproveRequest: (body)  
+     - returns: AdminMcpServersToolsApproveResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminMcpServersToolsApprove(orgId: String, serverId: String, adminMcpServersToolsApproveRequest: AdminMcpServersToolsApproveRequest) async throws -> AdminMcpServersToolsApproveResponse {
+        return try await adminMcpServersToolsApproveWithRequestBuilder(orgId: orgId, serverId: serverId, adminMcpServersToolsApproveRequest: adminMcpServersToolsApproveRequest).execute().body
+    }
+
+    /**
+     Approve tool definitions of an MCP server
+     - POST /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve
+     - Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (`waiting_hash` from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send `\"all\": true` with `waiting_version` from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries `waiting_version` and `waiting` (name and hash of each waiting definition) as they are now.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter adminMcpServersToolsApproveRequest: (body)  
+     - returns: RequestBuilder<AdminMcpServersToolsApproveResponse> 
+     */
+    open class func adminMcpServersToolsApproveWithRequestBuilder(orgId: String, serverId: String, adminMcpServersToolsApproveRequest: AdminMcpServersToolsApproveRequest) -> RequestBuilder<AdminMcpServersToolsApproveResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
+        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminMcpServersToolsApproveRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AdminMcpServersToolsApproveResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Set the kind of a tool of an MCP server
+     
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter adminMcpServersToolsKindRequest: (body)  
+     - returns: MessageResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminMcpServersToolsKind(orgId: String, serverId: String, adminMcpServersToolsKindRequest: AdminMcpServersToolsKindRequest) async throws -> MessageResponse {
+        return try await adminMcpServersToolsKindWithRequestBuilder(orgId: orgId, serverId: serverId, adminMcpServersToolsKindRequest: adminMcpServersToolsKindRequest).execute().body
+    }
+
+    /**
+     Set the kind of a tool of an MCP server
+     - POST /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind
+     - The kind (`read`, `write`, `execute`, `external`, `destructive` or `admin`) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. `kind: null` returns to that default. The list of tools shows the kind that they suggest now as `suggested_kind`.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter adminMcpServersToolsKindRequest: (body)  
+     - returns: RequestBuilder<MessageResponse> 
+     */
+    open class func adminMcpServersToolsKindWithRequestBuilder(orgId: String, serverId: String, adminMcpServersToolsKindRequest: AdminMcpServersToolsKindRequest) -> RequestBuilder<MessageResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
+        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminMcpServersToolsKindRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<MessageResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     * enum for parameter include
+     */
+    public enum Include_adminMcpServersToolsList: String, CaseIterable {
+        case definitions = "definitions"
+    }
+
+    /**
+     * enum for parameter state
+     */
+    public enum State_adminMcpServersToolsList: String, CaseIterable {
+        case approved = "approved"
+        case new = "new"
+        case changed = "changed"
+        case waiting = "waiting"
+    }
+
+    /**
+     List the tools of an MCP server (tool inventory)
+     
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter include: (query)  (optional)
+     - parameter state: (query) Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)
+     - returns: AdminMcpServersToolsListResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminMcpServersToolsList(orgId: String, serverId: String, include: Include_adminMcpServersToolsList? = nil, state: State_adminMcpServersToolsList? = nil) async throws -> AdminMcpServersToolsListResponse {
+        return try await adminMcpServersToolsListWithRequestBuilder(orgId: orgId, serverId: serverId, include: include, state: state).execute().body
+    }
+
+    /**
+     List the tools of an MCP server (tool inventory)
+     - GET /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools
+     - The tools that the MCP server reported, each with its state: `approved`, `new` (never approved) or `changed` (a definition that differs from the approved one waits). A tool whose name cannot be granted (`grantable: false`) stays `new`, has no `waiting_hash` and cannot be approved. `include=definitions` adds the approved and the waiting definition of each tool.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter serverId: (path)  
+     - parameter include: (query)  (optional)
+     - parameter state: (query) Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)
+     - returns: RequestBuilder<AdminMcpServersToolsListResponse> 
+     */
+    open class func adminMcpServersToolsListWithRequestBuilder(orgId: String, serverId: String, include: Include_adminMcpServersToolsList? = nil, state: State_adminMcpServersToolsList? = nil) -> RequestBuilder<AdminMcpServersToolsListResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
+        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "state": (wrappedValue: state?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AdminMcpServersToolsListResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      List the people allowed to call tools of an MCP server
      
      - parameter orgId: (path)  

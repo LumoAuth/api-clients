@@ -17,6 +17,8 @@ pub struct GetCurrentAgentResponse {
     pub identity: Option<Box<models::GetCurrentAgentResponseIdentity>>,
     #[serde(rename = "capabilities", skip_serializing_if = "Option::is_none")]
     pub capabilities: Option<Vec<String>>,
+    #[serde(rename = "owner", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub owner: Option<Option<Box<models::GetCurrentAgentResponseOwner>>>,
     #[serde(rename = "workspace", skip_serializing_if = "Option::is_none")]
     pub workspace: Option<Box<models::GetCurrentAgentResponseWorkspace>>,
 }
@@ -26,6 +28,7 @@ impl GetCurrentAgentResponse {
         GetCurrentAgentResponse {
             identity: None,
             capabilities: None,
+            owner: None,
             workspace: None,
         }
     }

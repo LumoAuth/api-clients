@@ -48,7 +48,7 @@ import io.lumoauth.client.JSON;
 /**
  * AskRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class AskRequest {
   public static final String SERIALIZED_NAME_ACTION = "action";
   @SerializedName(SERIALIZED_NAME_ACTION)
@@ -59,6 +59,21 @@ public class AskRequest {
   @SerializedName(SERIALIZED_NAME_CONTEXT)
   @javax.annotation.Nullable
   private Object context;
+
+  public static final String SERIALIZED_NAME_AMOUNT = "amount";
+  @SerializedName(SERIALIZED_NAME_AMOUNT)
+  @javax.annotation.Nullable
+  private String amount;
+
+  public static final String SERIALIZED_NAME_CURRENCY = "currency";
+  @SerializedName(SERIALIZED_NAME_CURRENCY)
+  @javax.annotation.Nullable
+  private String currency;
+
+  public static final String SERIALIZED_NAME_ON_BEHALF_OF = "on_behalf_of";
+  @SerializedName(SERIALIZED_NAME_ON_BEHALF_OF)
+  @javax.annotation.Nullable
+  private String onBehalfOf;
 
   /**
    * Which decisions go to the audit log. denials (default): refusals only. always: allowed decisions too (agent.capability_check_allowed), for a tool-call hook that wants every decision on record.
@@ -119,6 +134,16 @@ public class AskRequest {
   @javax.annotation.Nullable
   private AuditEnum audit = AuditEnum.DENIALS;
 
+  public static final String SERIALIZED_NAME_TASK_ID = "task_id";
+  @SerializedName(SERIALIZED_NAME_TASK_ID)
+  @javax.annotation.Nullable
+  private String taskId;
+
+  public static final String SERIALIZED_NAME_ARGUMENTS_DIGEST = "arguments_digest";
+  @SerializedName(SERIALIZED_NAME_ARGUMENTS_DIGEST)
+  @javax.annotation.Nullable
+  private String argumentsDigest;
+
   public AskRequest() {
   }
 
@@ -160,6 +185,63 @@ public class AskRequest {
   }
 
 
+  public AskRequest amount(@javax.annotation.Nullable String amount) {
+    this.amount = amount;
+    return this;
+  }
+
+  /**
+   * What the call is worth, as a decimal string. Required for an action that has an amount limit. Used by limit rules only.
+   * @return amount
+   */
+  @javax.annotation.Nullable
+  public String getAmount() {
+    return amount;
+  }
+
+  public void setAmount(@javax.annotation.Nullable String amount) {
+    this.amount = amount;
+  }
+
+
+  public AskRequest currency(@javax.annotation.Nullable String currency) {
+    this.currency = currency;
+    return this;
+  }
+
+  /**
+   * ISO 4217 code of amount.
+   * @return currency
+   */
+  @javax.annotation.Nullable
+  public String getCurrency() {
+    return currency;
+  }
+
+  public void setCurrency(@javax.annotation.Nullable String currency) {
+    this.currency = currency;
+  }
+
+
+  public AskRequest onBehalfOf(@javax.annotation.Nullable String onBehalfOf) {
+    this.onBehalfOf = onBehalfOf;
+    return this;
+  }
+
+  /**
+   * The user whom the agent acts for (id or email). Used by limit rules with the scope user.
+   * @return onBehalfOf
+   */
+  @javax.annotation.Nullable
+  public String getOnBehalfOf() {
+    return onBehalfOf;
+  }
+
+  public void setOnBehalfOf(@javax.annotation.Nullable String onBehalfOf) {
+    this.onBehalfOf = onBehalfOf;
+  }
+
+
   public AskRequest audit(@javax.annotation.Nullable AuditEnum audit) {
     this.audit = audit;
     return this;
@@ -179,6 +261,44 @@ public class AskRequest {
   }
 
 
+  public AskRequest taskId(@javax.annotation.Nullable String taskId) {
+    this.taskId = taskId;
+    return this;
+  }
+
+  /**
+   * Agent callers: the task that this question belongs to. Limit rules per task count by it, and it is kept on the action record, so the records of one task can be read together. A value of another form is refused with 400 invalid_request and field task_id.
+   * @return taskId
+   */
+  @javax.annotation.Nullable
+  public String getTaskId() {
+    return taskId;
+  }
+
+  public void setTaskId(@javax.annotation.Nullable String taskId) {
+    this.taskId = taskId;
+  }
+
+
+  public AskRequest argumentsDigest(@javax.annotation.Nullable String argumentsDigest) {
+    this.argumentsDigest = argumentsDigest;
+    return this;
+  }
+
+  /**
+   * Agent callers: SHA-256 of the arguments of the call that the question is about. Only the digest is kept, on the action record.
+   * @return argumentsDigest
+   */
+  @javax.annotation.Nullable
+  public String getArgumentsDigest() {
+    return argumentsDigest;
+  }
+
+  public void setArgumentsDigest(@javax.annotation.Nullable String argumentsDigest) {
+    this.argumentsDigest = argumentsDigest;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -191,12 +311,17 @@ public class AskRequest {
     AskRequest askRequest = (AskRequest) o;
     return Objects.equals(this.action, askRequest.action) &&
         Objects.equals(this.context, askRequest.context) &&
-        Objects.equals(this.audit, askRequest.audit);
+        Objects.equals(this.amount, askRequest.amount) &&
+        Objects.equals(this.currency, askRequest.currency) &&
+        Objects.equals(this.onBehalfOf, askRequest.onBehalfOf) &&
+        Objects.equals(this.audit, askRequest.audit) &&
+        Objects.equals(this.taskId, askRequest.taskId) &&
+        Objects.equals(this.argumentsDigest, askRequest.argumentsDigest);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(action, context, audit);
+    return Objects.hash(action, context, amount, currency, onBehalfOf, audit, taskId, argumentsDigest);
   }
 
   @Override
@@ -205,7 +330,12 @@ public class AskRequest {
     sb.append("class AskRequest {\n");
     sb.append("    action: ").append(toIndentedString(action)).append("\n");
     sb.append("    context: ").append(toIndentedString(context)).append("\n");
+    sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append("    onBehalfOf: ").append(toIndentedString(onBehalfOf)).append("\n");
     sb.append("    audit: ").append(toIndentedString(audit)).append("\n");
+    sb.append("    taskId: ").append(toIndentedString(taskId)).append("\n");
+    sb.append("    argumentsDigest: ").append(toIndentedString(argumentsDigest)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -227,7 +357,7 @@ public class AskRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("action", "context", "audit"));
+    openapiFields = new HashSet<String>(Arrays.asList("action", "context", "amount", "currency", "on_behalf_of", "audit", "task_id", "arguments_digest"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -252,12 +382,27 @@ public class AskRequest {
       if ((jsonObj.get("action") != null && !jsonObj.get("action").isJsonNull()) && !jsonObj.get("action").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `action` to be a primitive type in the JSON string but got `%s`", jsonObj.get("action").toString()));
       }
+      if ((jsonObj.get("amount") != null && !jsonObj.get("amount").isJsonNull()) && !jsonObj.get("amount").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `amount` to be a primitive type in the JSON string but got `%s`", jsonObj.get("amount").toString()));
+      }
+      if ((jsonObj.get("currency") != null && !jsonObj.get("currency").isJsonNull()) && !jsonObj.get("currency").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `currency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currency").toString()));
+      }
+      if ((jsonObj.get("on_behalf_of") != null && !jsonObj.get("on_behalf_of").isJsonNull()) && !jsonObj.get("on_behalf_of").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `on_behalf_of` to be a primitive type in the JSON string but got `%s`", jsonObj.get("on_behalf_of").toString()));
+      }
       if ((jsonObj.get("audit") != null && !jsonObj.get("audit").isJsonNull()) && !jsonObj.get("audit").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `audit` to be a primitive type in the JSON string but got `%s`", jsonObj.get("audit").toString()));
       }
       // validate the optional field `audit`
       if (jsonObj.get("audit") != null && !jsonObj.get("audit").isJsonNull()) {
         AuditEnum.validateJsonElement(jsonObj.get("audit"));
+      }
+      if ((jsonObj.get("task_id") != null && !jsonObj.get("task_id").isJsonNull()) && !jsonObj.get("task_id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `task_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("task_id").toString()));
+      }
+      if ((jsonObj.get("arguments_digest") != null && !jsonObj.get("arguments_digest").isJsonNull()) && !jsonObj.get("arguments_digest").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `arguments_digest` to be a primitive type in the JSON string but got `%s`", jsonObj.get("arguments_digest").toString()));
       }
   }
 

@@ -104,7 +104,165 @@ tags:
 - description: "Coding agents on developer computers: devices, enrollment tokens,\
     \ collection policy, rules, settings, sessions and events."
   name: "Admin: Lumo Tether"
+- description: "Signed records of what agents asked for, what was decided and what\
+    \ was reported, with export."
+  name: "Admin: Action Records"
+- description: "Reports of stopped agents, the automatic stop rules and the test of\
+    \ the kill switch."
+  name: "Admin: Agent Stops"
 paths:
+  /orgs/{orgId}/api/v1/admin/action-records/export:
+    get:
+      description: "Returns a JSON file with the records in chain order, each with\
+        \ its own signature, a signed manifest that binds the set, and the public\
+        \ keys. The file verifies offline. Give taskId, traceId or both. At most 2,000\
+        \ records; a larger selection is refused. The export is written to the audit\
+        \ log."
+      operationId: adminActionRecordsExport
+      parameters:
+      - explode: true
+        in: query
+        name: taskId
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: traceId
+        required: false
+        schema:
+          pattern: "^[0-9a-f]{32}$"
+          type: string
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminActionRecordsExportResponse"
+          description: The export file.
+        "400":
+          description: "Neither taskId nor traceId was given, a value is not valid,\
+            \ or the selection holds more than 2,000 records."
+        "404":
+          description: No record matches.
+      summary: Export the action records of one task or one trace as a signed file
+      tags:
+      - "Admin: Action Records"
+      x-symfony-route: api_admin_action_records_export
+  /orgs/{orgId}/api/v1/admin/agent-stops/rules:
+    get:
+      description: "Every rule with its threshold, its response (alert or suspend),\
+        \ the fixed window, the default and the range that the threshold may take."
+      operationId: adminAgentStopsRules
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminAgentStopsRulesResponse"
+          description: The rules
+      summary: List the automatic stop rules
+      tags:
+      - "Admin: Agent Stops"
+      x-symfony-route: api_admin_agent_stops_rules
+    put:
+      description: "Send only the rules to change. A rule that is not named keeps\
+        \ its setting. A threshold outside the rule's range is refused, and so is\
+        \ an unknown rule or field value. The change is written to the audit log."
+      operationId: adminAgentStopsRulesUpdate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminAgentStopsRulesUpdateRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminAgentStopsRulesResponse"
+          description: The rules after the change
+        "400":
+          description: "Unknown rule, a threshold outside the range, or a value of\
+            \ the wrong type. Nothing was changed."
+      summary: Change automatic stop rules
+      tags:
+      - "Admin: Agent Stops"
+      x-symfony-route: api_admin_agent_stops_rules_update
+  /orgs/{orgId}/api/v1/admin/agent-stops/kill-switch-test:
+    get:
+      operationId: adminAgentStopsKillSwitchTestLast
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminAgentStopsKillSwitchTestLastResponse"
+          description: "The last test, or null when none ran yet"
+      summary: Get the result of the last kill switch test
+      tags:
+      - "Admin: Agent Stops"
+      x-symfony-route: api_admin_agent_stops_kill_switch_test_last
+    post:
+      description: "Creates a test agent, issues it a token, suspends it, checks that\
+        \ the token and the agent are refused, and deletes it. No real agent is touched.\
+        \ At most one test per organization per minute."
+      operationId: adminAgentStopsKillSwitchTestRun
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminAgentStopsKillSwitchTestRunResponse"
+          description: The test ran. `passed` says whether every step held.
+        "429":
+          description: A test ran less than a minute ago.
+      summary: Test the kill switch on a disposable agent
+      tags:
+      - "Admin: Agent Stops"
+      x-symfony-route: api_admin_agent_stops_kill_switch_test_run
   /orgs/{orgId}/api/v1/aauth/agent/token:
     post:
       description: |-
@@ -397,7 +555,7 @@ paths:
                 $ref: "#/components/schemas/JwksResponse"
           description: The agent JWKS.
         "404":
-          description: Agent not found.
+          description: No active agent with this id.
       security: []
       summary: Agent JWKS endpoint
       tags:
@@ -487,7 +645,7 @@ paths:
                 $ref: "#/components/schemas/JwksResponse"
           description: The resource JWKS.
         "404":
-          description: Resource not found.
+          description: No active resource with this id.
       security: []
       summary: Resource JWKS endpoint
       tags:
@@ -521,15 +679,19 @@ paths:
             \ of the agent key) and must be presented with a DPoP proof from that\
             \ key."
         "400":
-          description: Invalid exchange request (grant_type / subject_token).
+          description: "Invalid exchange request (`unsupported_grant_type`, `invalid_request`),\
+            \ a refused `scope` (`invalid_scope`), or a verified AAuth token whose\
+            \ agent is not registered or not active in the organization (`invalid_grant`)."
         "401":
           description: "The AAuth token is invalid, expired, or revoked, or the RFC\
             \ 9421 request signature is missing/invalid/replayed."
         "403":
-          description: Denied by a conditional access policy.
+          description: "Denied by a conditional access policy (`access_policy_denied`),\
+            \ or a monthly plan limit is reached (`plan_limit_reached`)."
         "429":
-          description: "Rate limit exceeded (per IP or per agent), or the agent budget\
-            \ is spent (access_denied)."
+          description: "Rate limit exceeded per IP or per agent (`rate_limit_exceeded`),\
+            \ or the agent budget is spent (`budget_exceeded`, with a `Retry-After`\
+            \ header)."
       security:
       - AAuthSigned: []
       tags:
@@ -1010,6 +1172,36 @@ paths:
       tags:
       - Authorization
       x-symfony-route: api_abac_attribute_definitions
+  /orgs/{orgId}/api/v1/.well-known/action-record-keys.json:
+    get:
+      description: "Every key that signed an action record of the organization, as\
+        \ a JWK Set. A rotated, revoked or removed key stays listed, so that older\
+        \ records keep verifying; `lumo_key_status` gives its state. Public and cacheable\
+        \ (Cache-Control: public, max-age=3600). Do not use this document to verify\
+        \ tokens."
+      operationId: actionRecordKeys
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionRecordKeysResponse"
+          description: JWK Set
+        "404":
+          description: "invalid_tenant: unknown or inactive organization."
+      security: []
+      summary: Public keys of the signed action records
+      tags:
+      - Agents
+      x-symfony-route: action_record_keys
   /orgs/{orgId}/api/v1/abac/attributes:
     get:
       operationId: abacAttributesList
@@ -1589,6 +1781,189 @@ paths:
       tags:
       - "Admin: Abac"
       x-symfony-route: api_abac_policies_toggle
+  /orgs/{orgId}/api/v1/admin/action-records:
+    get:
+      description: "Newest first. Page with `before`: pass the `seq` of the last record\
+        \ of a page to get the next older page."
+      operationId: adminActionRecordsList
+      parameters:
+      - explode: true
+        in: query
+        name: agentId
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: event
+        required: false
+        schema:
+          enum:
+          - token.issued
+          - token.refused
+          - ask
+          - mcp.tool
+          - jit.request
+          - jit.decision
+          - jit.token
+          - approval.request
+          - approval.decision
+          - limit
+          - grant.redeem
+          - tool_call
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: result
+        required: false
+        schema:
+          enum:
+          - issued
+          - allowed
+          - denied
+          - pending
+          - approved
+          - refused
+          - expired
+          - succeeded
+          - failed
+          - not_run
+          - reported
+          type: string
+        style: form
+      - description: "decision: LumoAuth decided. report: an agent told LumoAuth afterwards."
+        explode: true
+        in: query
+        name: kind
+        required: false
+        schema:
+          enum:
+          - decision
+          - report
+          type: string
+        style: form
+      - description: The 32 hexadecimal characters of the W3C trace id.
+        explode: true
+        in: query
+        name: traceId
+        required: false
+        schema:
+          pattern: "^[0-9a-f]{32}$"
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: taskId
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "The `grantId` of a record: every record of that just-in-time\
+          \ request or approval (the request, the answer, the token, each use and\
+          \ the reported tool calls)."
+        explode: true
+        in: query
+        name: grantId
+        required: false
+        schema:
+          example: approval:57
+          maxLength: 140
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: from
+        required: false
+        schema:
+          format: date-time
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: to
+        required: false
+        schema:
+          format: date-time
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 50
+          maximum: 200
+          minimum: 1
+          type: integer
+        style: form
+      - description: Only records with a lower seq.
+        explode: true
+        in: query
+        name: before
+        required: false
+        schema:
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminActionRecordsListResponse"
+          description: Action records
+        "400":
+          description: A filter value is not valid (the message names it).
+      summary: List action records
+      tags:
+      - "Admin: Action Records"
+      x-symfony-route: api_admin_action_records_list
+  /orgs/{orgId}/api/v1/admin/action-records/{recordId}:
+    get:
+      description: "The decision record, and under `related` the records that refer\
+        \ to it with `ref`. For the request of an approval or of a just-in-time permission\
+        \ these are the answer, the token and each use of the grant. For a decision\
+        \ or a use they are the tool calls that the agent or an MCP server reported\
+        \ afterwards."
+      operationId: adminActionRecordsGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: recordId
+        required: true
+        schema:
+          pattern: "act_[0-9a-f]{24}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminActionRecordsGetResponse"
+          description: The action
+        "404":
+          description: "Unknown record, or a record past the audit retention period."
+      summary: Get one action with the records that continue it
+      tags:
+      - "Admin: Action Records"
+      x-symfony-route: api_admin_action_records_get
   /orgs/{orgId}/api/v1/admin/agents:
     get:
       operationId: adminAgentsList
@@ -2292,10 +2667,11 @@ paths:
                 $ref: "#/components/schemas/AdminAgentsGenerateTokenResponse"
           description: A generated agent token. The token value is returned ONCE.
         "400":
-          description: "Inactive agent, an agent that only takes DPoP-bound tokens\
-            \ (a minted token cannot be bound to its key), requested scopes outside\
-            \ the agent's capabilities, a resource that is not an active MCP server\
-            \ of this organization, or expiresIn above 3600 without a resource."
+          description: "Inactive agent, an agent or MCP server that only takes DPoP-bound\
+            \ tokens when no `dpopJkt` was sent (the message names the field), a `dpopJkt`\
+            \ that is not a SHA-256 JWK thumbprint, requested scopes outside the agent's\
+            \ capabilities, a resource that is not an active MCP server of this organization,\
+            \ or expiresIn above 3600 without a resource."
         "401":
           description: Authentication required.
         "403":
@@ -2310,6 +2686,269 @@ paths:
       tags:
       - "Admin: Agents"
       x-symfony-route: api_admin_agents_generate_token
+  /orgs/{orgId}/api/v1/admin/agent-limits:
+    get:
+      description: "Every limit rule of the organization, oldest first, each with\
+        \ what it has counted in the window that is running now. With agent_id, only\
+        \ the rules written for that agent (rules for every agent are not included)."
+      operationId: adminAgentLimitsList
+      parameters:
+      - description: Only the rules written for this agent.
+        explode: true
+        in: query
+        name: agent_id
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminAgentLimitsListResponse"
+          description: The rules
+        "404":
+          description: agent_id names no agent of this organization
+      summary: List limit rules
+      tags:
+      - "Admin: Agents"
+      x-symfony-route: api_admin_agent_limits_list
+    post:
+      description: "Creates a rule that limits how often an agent may do an action,\
+        \ how much the amounts may sum up to, or both. The rule applies from the next\
+        \ decision on. Your plan sets how many rules an organization may have."
+      operationId: adminAgentLimitsCreate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminAgentLimitsCreateRequest"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminAgentLimitsCreateResponse"
+          description: The rule
+        "400":
+          description: "invalid_request: a field is missing or malformed; details.field\
+            \ names it"
+        "403":
+          description: "plan_limit_reached: the plan allows no further rule"
+      summary: Create a limit rule
+      tags:
+      - "Admin: Agents"
+      x-symfony-route: api_admin_agent_limits_create
+  /orgs/{orgId}/api/v1/admin/agent-limits/{limitId}:
+    delete:
+      description: Deletes the rule and its counters. The action is no longer limited
+        by it from the next decision on.
+      operationId: adminAgentLimitsDelete
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: limitId
+        required: true
+        schema:
+          pattern: "lim_[0-9a-f]{16}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+          description: Deleted
+        "404":
+          description: Limit rule not found
+      summary: Delete a limit rule
+      tags:
+      - "Admin: Agents"
+      x-symfony-route: api_admin_agent_limits_delete
+    get:
+      description: "One rule, with what it has counted in the window that is running\
+        \ now."
+      operationId: adminAgentLimitsGet
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: limitId
+        required: true
+        schema:
+          pattern: "lim_[0-9a-f]{16}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminAgentLimitsCreateResponse"
+          description: The rule
+        "404":
+          description: Limit rule not found
+      summary: Get a limit rule
+      tags:
+      - "Admin: Agents"
+      x-symfony-route: api_admin_agent_limits_get
+    patch:
+      description: "Changes the fields that you send; the others keep their value.\
+        \ A change of action, scope, window, currency or agent starts the count of\
+        \ the rule again, because the earlier count was for another rule. Send \"\
+        max_amount\": null or \"max_count\": null to remove one ceiling; a rule keeps\
+        \ at least one."
+      operationId: adminAgentLimitsUpdate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: limitId
+        required: true
+        schema:
+          pattern: "lim_[0-9a-f]{16}"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminAgentLimitsUpdateRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminAgentLimitsCreateResponse"
+          description: The rule
+        "400":
+          description: "invalid_request: a field is malformed; details.field names\
+            \ it"
+        "404":
+          description: Limit rule not found
+      summary: Change a limit rule
+      tags:
+      - "Admin: Agents"
+      x-symfony-route: api_admin_agent_limits_update
+  /orgs/{orgId}/api/v1/admin/agent-stops:
+    get:
+      description: "Newest first: every use of the kill switch, every automatic stop\
+        \ and every deletion. Kill switch tests are left out unless an agent id of\
+        \ a test agent is given."
+      operationId: adminAgentStopsList
+      parameters:
+      - description: Only the stops of this agent.
+        explode: true
+        in: query
+        name: agentId
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 20
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminAgentStopsListResponse"
+          description: Stops
+      summary: List the stops of agents
+      tags:
+      - "Admin: Agent Stops"
+      x-symfony-route: api_admin_agent_stops_list
+  /orgs/{orgId}/api/v1/admin/agent-stops/{stopId}:
+    get:
+      description: "What the stop ended, where it holds already, until when a token\
+        \ that was alive can still be accepted by a resource server that verifies\
+        \ it by itself, what LumoAuth admitted for the agent after the stop (this\
+        \ list should be empty) and what was reported after the stop."
+      operationId: adminAgentStopsReport
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: stopId
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\\
+            d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\\
+            d|214748364[0-7]"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminAgentStopsReportResponse"
+          description: The containment report
+        "404":
+          description: Unknown stop.
+      summary: Get the containment report of one stop
+      tags:
+      - "Admin: Agent Stops"
+      x-symfony-route: api_admin_agent_stops_report
   /orgs/{orgId}/api/v1/admin/audit-logs:
     get:
       operationId: adminAuditLogsList
@@ -5332,8 +5971,6 @@ paths:
         "400":
           description: "Neither tools nor all_tools sent, tools is not a list of names,\
             \ a name contains / : # or *, is empty or too long, or more than 200 names"
-        "403":
-          description: "plan: granting needs the Fine-grained authorization feature"
         "404":
           description: MCP server or agent not found
       summary: Set the tools of an MCP server that an agent may call
@@ -5454,14 +6091,252 @@ paths:
         "400":
           description: "Neither tools nor all_tools sent, tools is not a list of names,\
             \ a name contains / : # or *, is empty or too long, or more than 200 names"
-        "403":
-          description: "plan: granting needs the Fine-grained authorization feature"
         "404":
           description: MCP server or user not found
       summary: Set the tools of an MCP server that a user may call
       tags:
       - "Admin: Mcp"
       x-symfony-route: api_admin_mcp_servers_user_grants_set
+  /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key:
+    delete:
+      description: After this the MCP server can no longer ask LumoAuth as itself.
+        A server that still runs with the removed key then refuses tool calls until
+        a new key is deployed.
+      operationId: adminMcpServersServerKeyRevoke
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: serverId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+          description: Removed
+        "404":
+          description: MCP server not found
+      summary: Remove every server key of an MCP server
+      tags:
+      - "Admin: Mcp"
+      x-symfony-route: api_admin_mcp_servers_server_key_revoke
+    post:
+      description: "The server key is the credential with which the MCP server asks\
+        \ LumoAuth as itself: for the stop check before a tool runs, for per-tool\
+        \ decisions and to report its tools. Without a body LumoAuth creates an Ed25519\
+        \ key pair, returns the private half once (`server_key`, for the environment\
+        \ value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With `public_key`\
+        \ it registers a key pair that you created yourself. A key that this call\
+        \ replaces stays valid for 24 hours, so you can deploy the new one without\
+        \ a gap."
+      operationId: adminMcpServersServerKeyCreate
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: serverId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminMcpServersServerKeyCreateRequest"
+        required: false
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminMcpServersServerKeyCreateResponse"
+          description: The key. `server_key` is returned only here.
+        "400":
+          description: "public_key is not an Ed25519 public key, or the server checks\
+            \ no token"
+        "401":
+          description: "insufficient_user_authentication: the access token needs a\
+            \ recent sign-in"
+        "404":
+          description: MCP server not found
+      summary: Create or replace the server key of an MCP server
+      tags:
+      - "Admin: Mcp"
+      x-symfony-route: api_admin_mcp_servers_server_key_create
+  /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools:
+    get:
+      description: "The tools that the MCP server reported, each with its state: `approved`,\
+        \ `new` (never approved) or `changed` (a definition that differs from the\
+        \ approved one waits). A tool whose name cannot be granted (`grantable: false`)\
+        \ stays `new`, has no `waiting_hash` and cannot be approved. `include=definitions`\
+        \ adds the approved and the waiting definition of each tool."
+      operationId: adminMcpServersToolsList
+      parameters:
+      - explode: true
+        in: query
+        name: include
+        required: false
+        schema:
+          enum:
+          - definitions
+          type: string
+        style: form
+      - description: Only tools in this state. `waiting` = new or changed.
+        explode: true
+        in: query
+        name: state
+        required: false
+        schema:
+          enum:
+          - approved
+          - new
+          - changed
+          - waiting
+          type: string
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: serverId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminMcpServersToolsListResponse"
+          description: The inventory.
+        "404":
+          description: MCP server not found
+      summary: List the tools of an MCP server (tool inventory)
+      tags:
+      - "Admin: Mcp"
+      x-symfony-route: api_admin_mcp_servers_tools_list
+  /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve:
+    post:
+      description: "Makes a waiting definition the approved one (the pin). Name each\
+        \ tool with the hash that you reviewed (`waiting_hash` from the tool list):\
+        \ if the server reported another definition in the meantime the call answers\
+        \ 409 and approves nothing. To approve everything that waits, send `\"all\"\
+        : true` with `waiting_version` from the tool list that you reviewed: if anything\
+        \ was added to, changed in or taken out of the waiting list since then, the\
+        \ call answers 409 and approves nothing. A 409 carries `waiting_version` and\
+        \ `waiting` (name and hash of each waiting definition) as they are now."
+      operationId: adminMcpServersToolsApprove
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: serverId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminMcpServersToolsApproveRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminMcpServersToolsApproveResponse"
+          description: Approved.
+        "400":
+          description: "Neither tools nor all, all without waiting_version, or a malformed\
+            \ entry"
+        "404":
+          description: MCP server not found
+        "409":
+          description: "A named tool is unknown (`reason: unknown_tool`), its name\
+            \ can never be granted (`not_grantable`), its waiting definition has another\
+            \ hash now (`definition_changed`), or the waiting list is not the reviewed\
+            \ one (`inventory_changed`). Nothing was approved. The answer carries\
+            \ `waiting_version` and `waiting` as they are now."
+      summary: Approve tool definitions of an MCP server
+      tags:
+      - "Admin: Mcp"
+      x-symfony-route: api_admin_mcp_servers_tools_approve
+  /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind:
+    post:
+      description: "The kind (`read`, `write`, `execute`, `external`, `destructive`\
+        \ or `admin`) decides which rule of the per-tool grants applies to the tool.\
+        \ By default it is the kind that the name and the annotations of the tool\
+        \ suggested when its definition was approved. `kind: null` returns to that\
+        \ default. The list of tools shows the kind that they suggest now as `suggested_kind`."
+      operationId: adminMcpServersToolsKind
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: serverId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminMcpServersToolsKindRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+          description: Set
+        "400":
+          description: Unknown kind
+        "404":
+          description: MCP server or tool not found
+      summary: Set the kind of a tool of an MCP server
+      tags:
+      - "Admin: Mcp"
+      x-symfony-route: api_admin_mcp_servers_tools_kind
   /orgs/{orgId}/api/v1/admin/users/{userId}/authenticators:
     get:
       description: "Every enrolled authenticator (passkeys, push devices, authenticator\
@@ -9787,16 +10662,18 @@ paths:
         "404":
           description: No such device
         "409":
-          description: "conflict: the device does not wait for approval, or every\
-            \ seat is in use"
+          description: "conflict: the device does not wait for approval, or the organization's\
+            \ device allowance is used up (the message says how many devices it may\
+            \ have and how to get more)"
       summary: Approve a Lumo Tether device
       tags:
       - "Admin: Lumo Tether"
       x-symfony-route: api_admin_tether_devices_approve
   /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke:
     post:
-      description: Refuses every later request of the device and frees its seat. Its
-        records stay. A device that is already revoked stays as it is.
+      description: Refuses every later request of the device. Another device can then
+        enroll in its place. Its records stay. A device that is already revoked stays
+        as it is.
       operationId: adminTetherDevicesRevoke
       parameters:
       - explode: false
@@ -9937,6 +10814,45 @@ paths:
       tags:
       - "Admin: Lumo Tether"
       x-symfony-route: api_admin_tether_tokens_revoke
+  /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}:
+    delete:
+      description: "Removes a token that was revoked or has expired from the list.\
+        \ A token that can still enroll computers is refused: revoke it first. Computers\
+        \ that the token enrolled stay enrolled."
+      operationId: adminTetherTokensDelete
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "[1-9]\\d{0,8}|1\\d{9}|20\\d{8}|21[0-3]\\d{7}|214[0-6]\\d{6}|2147[0-3]\\\
+            d{5}|21474[0-7]\\d{4}|214748[0-2]\\d{3}|2147483[0-5]\\d{2}|21474836[0-3]\\\
+            d|214748364[0-7]"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+          description: The token is deleted
+        "404":
+          description: No such token
+        "409":
+          description: "conflict: the token is neither revoked nor expired"
+      summary: Delete a Lumo Tether enrollment token
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_tokens_delete
   /orgs/{orgId}/api/v1/admin/tether/policy:
     get:
       description: What Lumo Tether records on developers' computers. The rules have
@@ -10022,9 +10938,14 @@ paths:
       - "Admin: Lumo Tether"
       x-symfony-route: api_admin_tether_rules_get
     put:
-      description: Replaces the whole rule set. A rule that is not in `list` is deleted.
-        Keep the `id` of a rule to keep its history; a rule without one gets a new
-        ID. Devices apply the new version at their next sync.
+      description: "Replaces the whole list of rules. A rule that is not in `list`\
+        \ is deleted. Keep the `id` of a rule to keep its history; a rule without\
+        \ one gets a new ID. A rule that keeps its `id` and its `effect` also keeps\
+        \ `severity`, `mode`, `monitor_until` and `approver` when they are not sent.\
+        \ The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`,\
+        \ `ask_seconds`) keep their stored value when they are not sent. Devices apply\
+        \ the new version at their next sync. Whether a Deny rule blocks an action\
+        \ also depends on the plan and the device seats: see `mode` in the settings."
       operationId: adminTetherRulesReplace
       parameters:
       - explode: false
@@ -10058,8 +10979,10 @@ paths:
       x-symfony-route: api_admin_tether_rules_replace
   /orgs/{orgId}/api/v1/admin/tether/settings:
     get:
-      description: "Whether a new device waits for approval, and how long records\
-        \ are kept."
+      description: "Whether a new device waits for approval, how long records are\
+        \ kept, whether rules deny or only record now, and how many devices may enroll.\
+        \ The mode and the device numbers follow the plan and the device seats; they\
+        \ are read-only here."
       operationId: adminTetherSettingsGet
       parameters:
       - explode: false
@@ -10426,7 +11349,9 @@ paths:
           - admin
           type: string
         style: form
-      - description: "`blocked`: a rule stopped the action."
+      - description: "`blocked`: a rule stopped the action. `would_block` and `would_ask`:\
+          \ a rule matched and only recorded the action. `asked`: a rule put the action\
+          \ to a person or to the developer (the event carries `approval`)."
         explode: true
         in: query
         name: outcome
@@ -10437,6 +11362,9 @@ paths:
           - failed
           - denied
           - blocked
+          - would_block
+          - would_ask
+          - asked
           type: string
         style: form
       - explode: true
@@ -10589,7 +11517,8 @@ paths:
           - admin
           type: string
         style: form
-      - explode: true
+      - description: As on the list of events.
+        explode: true
         in: query
         name: outcome
         required: false
@@ -10599,6 +11528,9 @@ paths:
           - failed
           - denied
           - blocked
+          - would_block
+          - would_ask
+          - asked
           type: string
         style: form
       - explode: true
@@ -10654,6 +11586,122 @@ paths:
       tags:
       - "Admin: Lumo Tether"
       x-symfony-route: api_admin_tether_events_list_content
+  /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory:
+    get:
+      description: "The instruction, rules, settings, hook, permission and MCP files\
+        \ that the device reported, system-level files first, then by OS account and\
+        \ path. The inventory holds paths, hashes and facts. It never holds the content\
+        \ of a file or the value of a secret: `secret_vars` are the names of the variables,\
+        \ headers or options that hold one. A path is `sha256:<hex>` when the collection\
+        \ policy hashes paths. Files that the device has not reported within the organization's\
+        \ retention period are not returned."
+      operationId: adminTetherDevicesInventory
+      parameters:
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: deviceId
+        required: true
+        schema:
+          pattern: "tdv_[0-9a-f]{32}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherDevicesListResponse"
+          description: A page of files
+        "404":
+          description: No such device
+      summary: List the inventory files of a Lumo Tether device
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_devices_inventory
+  /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes:
+    get:
+      description: "What differed between two reports of the device, newest first:\
+        \ a new file, a changed file, a removed file, each with its findings (a new\
+        \ hook, a switch to acting without asking, a changed API address, a new or\
+        \ changed MCP server). The first report of a device and OS account is the\
+        \ starting point and lists no change. `alerting` says that a finding of the\
+        \ change raises an alert. Changes older than the organization's retention\
+        \ period are not returned."
+      operationId: adminTetherDevicesInventoryChanges
+      parameters:
+      - explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: deviceId
+        required: true
+        schema:
+          pattern: "tdv_[0-9a-f]{32}"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminTetherDevicesListResponse"
+          description: A page of changes
+        "404":
+          description: No such device
+      summary: List the inventory changes of a Lumo Tether device
+      tags:
+      - "Admin: Lumo Tether"
+      x-symfony-route: api_admin_tether_devices_inventory_changes
   /orgs/{orgId}/api/v1/admin/users:
     get:
       operationId: listUsers
@@ -12527,14 +13575,14 @@ paths:
       x-symfony-route: api_agents_me_usage
   /orgs/{orgId}/api/v1/agents/me/tool-calls:
     post:
-      description: "Records each call as an agent.tool_call.reported audit entry,\
-        \ marked as reported by the agent. Send what the host knows after a call:\
-        \ the tool, how the gate decided (allowed or denied by LumoAuth, approved,\
-        \ refused or expired by a person, blocked by the host's own rules) and the\
-        \ outcome. Never send arguments or results: arguments_sha256 identifies the\
-        \ arguments, and an unknown field is refused. Up to 50 calls per report. Agent\
-        \ credentials only; portal test tokens and scope-narrowed tokens are refused.\
-        \ Rate limited per agent."
+      description: "Records each call as an agent.tool_call.reported audit entry and\
+        \ as one signed action record of kind report, both marked as reported by the\
+        \ agent. Send what the host knows after a call: the tool, how the gate decided\
+        \ (allowed or denied by LumoAuth, approved, refused or expired by a person,\
+        \ blocked by the host's own rules) and the outcome. Never send arguments or\
+        \ results: arguments_sha256 identifies the arguments, and an unknown field\
+        \ is refused. Up to 50 calls per report. Agent credentials only; portal test\
+        \ tokens and scope-narrowed tokens are refused. Rate limited per agent."
       operationId: agentsMeToolCalls
       parameters:
       - explode: false
@@ -12602,8 +13650,9 @@ paths:
           description: Authorization decision for the requested action.
         "400":
           description: "Missing required field: action; invalid_request: audit is\
-            \ not denials or always; or invalid_action: an agent wrote the action\
-            \ in the dot form (invoices.read). Agents write <resource>:<action> (invoices:read);\
+            \ not denials or always, or arguments_digest is not sha256: and 64 hexadecimal\
+            \ characters; or invalid_action: an agent wrote the action in the dot\
+            \ form (invoices.read). Agents write <resource>:<action> (invoices:read);\
             \ a user's action is a permission slug."
         "403":
           description: "plan_limit_reached: the Ask API calls that the plan includes\
@@ -12647,18 +13696,28 @@ paths:
           description: User has no push device; an email sign-in fallback link was
             sent.
         "400":
-          description: "Invalid JSON, task_id, reason, impact, expires_in or meta\
-            \ (invalid_meta names the field), or missing on_behalf_of."
+          description: "Invalid JSON, task_id, reason, impact, expires_in, meta (invalid_meta\
+            \ names the field) or authorization_details (invalid_authorization_details\
+            \ names the field), or on_behalf_of_required: on_behalf_of was left out\
+            \ and the agent has no owner."
         "403":
           description: "Caller is not an agent, belongs to another organization, presents\
-            \ a scope-narrowed token (insufficient_scope), or lacks delegation permission."
+            \ a scope-narrowed token (insufficient_scope), lacks delegation permission\
+            \ for a named user (delegation_not_permitted), or plan_limit_reached:\
+            \ the agent approvals that the plan includes for this month are used."
+        "409":
+          description: "owner_unavailable: on_behalf_of was left out and the owner's\
+            \ account cannot answer (deactivated, blocked or deleted)."
         "404":
           description: Organization or target user not found.
         "428":
           description: "User has no enrolled push device, no approval channel receives\
             \ the request, and the email fallback could not be sent."
         "429":
-          description: "Rate limited (per organization, agent and user)."
+          description: "Rate limited (per organization, agent and user); `limit_exceeded`:\
+            \ a limit rule of the organization refuses the action (with `limit` and\
+            \ `Retry-After`); `too_many_pending_approvals`: too many requests of this\
+            \ agent, or for this person, already wait for an answer."
       tags:
       - Agents
       x-symfony-route: agent_approval_create
@@ -12695,6 +13754,65 @@ paths:
       tags:
       - Agents
       x-symfony-route: agent_approval_status
+  /orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem:
+    post:
+      description: |-
+        The agent's enforcement code calls this BEFORE it runs the approved
+        call, and runs the call only when the answer is 200 with
+        `redeemed: true`. An approval says yes once (or `max_uses` times),
+        within ten minutes of the decision.
+      operationId: agentApprovalRedeem
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: token
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgentApprovalRedeemRequest"
+        required: false
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentApprovalRedeemResponse"
+          description: The use is spent. Run the call.
+        "400":
+          description: "Do not run the call. `invalid_request` (see `field`), `call_required`\
+            \ or `amount_required`. The body carries `redeemed: false`."
+        "403":
+          description: "Caller is not an agent, the request belongs to another agent,\
+            \ or the token is a test token or scope-narrowed."
+        "404":
+          description: Organization or approval request not found.
+        "409":
+          description: "Do not run the call. `not_approved`, `call_mismatch`, `amount_mismatch`\
+            \ or `grant_used`."
+        "410":
+          description: "Do not run the call. `grant_not_active`: more than ten minutes\
+            \ passed since the decision."
+        "429":
+          description: "Do not run the call. `limit_exceeded` (a limit rule, with\
+            \ `limit` and `Retry-After`) or `rate_limited`."
+        "503":
+          description: Do not run the call. The redemption could not be recorded.
+      summary: "Spend one use of an approved action, for one exact call."
+      tags:
+      - Agents
+      x-symfony-route: agent_approval_redeem
   /orgs/{orgId}/api/v1/agents/{agentId}/attest:
     post:
       description: "Public (the attestation token is the credential). The agent runtime\
@@ -13263,8 +14381,8 @@ paths:
         "400":
           description: Missing object/relation or malformed object identifier.
         "403":
-          description: insufficient_permissions — expand requires the authz.check
-            permission or the authz:check scope.
+          description: insufficient_permissions — expand requires the authz:check
+            scope on the access token or API key.
       summary: |-
         Zanzibar-style userset expansion: every subject that satisfies
         `object#relation`, as a tree that mirrors the namespace rewrites.
@@ -13493,6 +14611,60 @@ paths:
       tags:
       - Jit
       x-symfony-route: jit_get_token
+  /orgs/{orgId}/api/v1/jit/redeem:
+    post:
+      description: |-
+        The enforcement point (an MCP server, a proxy, an SDK adapter, your
+        API) calls this BEFORE it runs the call, and runs the call only when
+        the answer is 200 with `redeemed: true`.
+      operationId: jitRedeem
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JitRedeemRequest"
+        required: false
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JitRedeemResponse"
+          description: The use is spent. Run the call.
+        "400":
+          description: "Do not run the call. `invalid_request` (malformed JSON or\
+            \ member, see `field`), `call_required` (the grant is bound to a call\
+            \ and no digest was sent) or `amount_required`. The body carries `redeemed:\
+            \ false`."
+        "401":
+          description: Invalid or missing token.
+        "409":
+          description: "Do not run the call. `call_mismatch` (the digest is not the\
+            \ approved one), `amount_mismatch` (above the approved amount or another\
+            \ currency) or `grant_used` (every use is spent). The body carries `redeemed:\
+            \ false`."
+        "410":
+          description: "Do not run the call. `grant_not_active`: the grant expired,\
+            \ was revoked, or its task has ended."
+        "429":
+          description: "Do not run the call. `limit_exceeded` (a limit rule of the\
+            \ organization, with `limit` and `Retry-After`) or `rate_limit_exceeded`."
+        "503":
+          description: Do not run the call. The redemption could not be recorded.
+      security:
+      - BearerAuth: []
+      summary: "Spend one use of a just-in-time grant, for one exact call."
+      tags:
+      - Jit
+      x-symfony-route: jit_redeem
   /orgs/{orgId}/api/v1/jit/task/{taskId}/complete:
     post:
       operationId: completeTask
@@ -13642,7 +14814,11 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ListPendingRequestsResponse"
-          description: Pending HITL requests the caller may act on.
+          description: "Pending HITL requests the caller may see. Each row carries\
+            \ `can_decide` (whether the caller's approve or deny would be accepted\
+            \ now) and `reason` (why not: `agent_owner`, `on_own_behalf`, `outside_agent_audience`,\
+            \ `account_inactive`, `missing_permission`; null when `can_decide` is\
+            \ true) with `reason_description`."
         "401":
           description: Authentication required.
         "403":
@@ -13655,6 +14831,54 @@ paths:
       tags:
       - Jit
       x-symfony-route: jit_pending_requests
+  /orgs/{orgId}/api/v1/jit/pending/{requestId}:
+    get:
+      description: "Returns one request that waits for a decision, in the shape of\
+        \ a row of GET /jit/pending. For a reviewer (`jit.approve`), and for the user\
+        \ whose own consent the request waits for. `can_decide` says whether the caller's\
+        \ approve or deny would be accepted, and `reason` why not."
+      operationId: jitPendingRequest
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: requestId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JitPendingRequestResponse"
+          description: The pending request.
+        "401":
+          description: Authentication required.
+        "403":
+          description: "The caller belongs to another organization, lacks jit.approve\
+            \ (and the request does not wait for their consent), or is outside the\
+            \ audience of the agent."
+        "404":
+          description: Organization or request not found.
+        "410":
+          description: "request_not_pending: the request was decided, cancelled or\
+            \ has expired. `status` names its state."
+        "429":
+          description: Too many review calls.
+      security:
+      - BearerAuth: []
+      summary: One pending request of the review inbox
+      tags:
+      - Jit
+      x-symfony-route: jit_pending_request
   /orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate:
     post:
       operationId: evaluateTask
@@ -13701,7 +14925,7 @@ paths:
     get:
       description: "Public discovery document for one MCP server, served both under\
         \ the organization prefix and at the root-level well-known suffix form (MCP\
-        \ 2025-11-25). Cacheable (Cache-Control: public, max-age=3600)."
+        \ 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age=60)."
       operationId: getProtectedResourceMetadata
       parameters:
       - explode: false
@@ -13742,8 +14966,8 @@ paths:
     get:
       description: "Root fallback: with exactly one protected MCP server its metadata\
         \ document is returned directly; with several, a list of resources pointing\
-        \ at their per-server metadata URLs. Public and cacheable (Cache-Control:\
-        \ public, max-age=3600)."
+        \ at their per-server metadata URLs. Public and cacheable (one server: max-age=60;\
+        \ a list: max-age=3600)."
       operationId: getProtectedResourceMetadataRoot
       parameters:
       - explode: false
@@ -13804,9 +15028,10 @@ paths:
             not a scope token (RFC 6749 section 3.3). The value is not repeated.
         "401":
           description: "unauthorized / invalid_token with the MCP WWW-Authenticate\
-            \ challenge (resource_metadata, and scope when the server includes it).\
-            \ A token is also invalid when the account, agent or application it was\
-            \ issued to is no longer active."
+            \ challenge (resource_metadata, and scope whenever the server has scopes:\
+            \ its basic scopes, or its whole scope list when it names no basic scopes;\
+            \ never offline_access). A token is also invalid when the account, agent\
+            \ or application it was issued to is no longer active."
           headers:
             WWW-Authenticate:
               explode: false
@@ -13866,9 +15091,10 @@ paths:
             not a scope token (RFC 6749 section 3.3). The value is not repeated.
         "401":
           description: "unauthorized / invalid_token with the MCP WWW-Authenticate\
-            \ challenge (resource_metadata, and scope when the server includes it).\
-            \ A token is also invalid when the account, agent or application it was\
-            \ issued to is no longer active."
+            \ challenge (resource_metadata, and scope whenever the server has scopes:\
+            \ its basic scopes, or its whole scope list when it names no basic scopes;\
+            \ never offline_access). A token is also invalid when the account, agent\
+            \ or application it was issued to is no longer active."
           headers:
             WWW-Authenticate:
               explode: false
@@ -13898,10 +15124,17 @@ paths:
       x-symfony-route: mcp_server_challenge
   /orgs/{orgId}/api/v1/mcp/servers/{serverId}/tools/authorize:
     post:
-      description: Called by the MCP server with its own client-credentials access
-        token (scope mcp:authorize; the client must be listed in the server's tool_authorizer_client_ids).
-        The body names the caller the server already verified. The server never forwards
-        the caller's token.
+      description: "Called by the MCP server as itself: with an assertion signed by\
+        \ its server key, or with its own client-credentials access token (scope mcp:authorize;\
+        \ the client must be listed in the server's tool_authorizer_client_ids). The\
+        \ body names the caller that the server already verified. The server never\
+        \ forwards the caller's token. With `tool` the call decides one tool, writes\
+        \ an audit entry and counts the call against the limit rules for the action\
+        \ `mcp:<server id>:<tool>` when an agent makes it; the response header `Lumo-Action-Id`\
+        \ names the decision. An assertion of the server key is accepted once on this\
+        \ form. With `tools` (at most 200 names) it decides several for a tool list,\
+        \ counts nothing and writes at most one audit entry in ten minutes about the\
+        \ tools that were left out."
       operationId: mcpServerToolAuthorize
       parameters:
       - explode: false
@@ -13930,14 +15163,21 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/McpServerToolAuthorizeResponse"
-          description: Allowed.
+          description: "Allowed (single form), or the decisions (list form)."
         "400":
-          description: invalid_request — malformed subject or tool.
+          description: "invalid_request — malformed subject, tool, actor, amount,\
+            \ on_behalf_of or task_id (`field` names the member)."
         "401":
-          description: invalid_token — no valid client-credentials token of this organization.
+          description: invalid_token / invalid_server_key — no valid credential of
+            this MCP server. assertion_used — the single form received an assertion
+            that was sent before.
         "403":
-          description: "Denied (allowed=false), or insufficient_scope / not an authorizer\
-            \ client of this server."
+          description: "Denied (allowed=false; with reason limit_exceeded also limit,\
+            \ retry_after, message and the Retry-After header), or insufficient_scope\
+            \ / not an authorizer client of this server."
+        "503":
+          description: temporarily_unavailable — a limit rule could not be counted.
+            Do not run the tool.
         "404":
           description: "not_found — unknown organization, or unknown / inactive MCP\
             \ server."
@@ -14008,6 +15248,199 @@ paths:
       tags:
       - Mcp
       x-symfony-route: api_mcp_server_get
+  /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config:
+    get:
+      description: "Called by the MCP server with an assertion signed by its server\
+        \ key. Returns the registration as it is now (status, Require DPoP, scopes),\
+        \ how long a stop check may be reused, the rules for per-tool grants and the\
+        \ approved tool definitions. The LumoAuth MCP packages read it at start-up\
+        \ and every 60 seconds, so a changed setting applies without a restart."
+      operationId: mcpServerRuntimeConfig
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: serverId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/McpServerRuntimeConfigResponse"
+          description: The configuration.
+        "401":
+          description: invalid_server_key
+        "404":
+          description: "not_found: unknown organization"
+        "429":
+          description: too_many_requests (Retry-After header)
+      summary: Runtime configuration of an MCP server (server key)
+      tags:
+      - Mcp
+      x-symfony-route: api_mcp_server_runtime_config
+  /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools:
+    post:
+      description: "Called by the MCP server with an assertion signed by its server\
+        \ key. LumoAuth stores each definition, computes its hash and compares it\
+        \ with the approved one. The first complete report of a server pins what it\
+        \ lists. After that a new tool or a changed definition waits for an administrator;\
+        \ this call cannot approve anything. At most 500 tools, 64 KiB per definition,\
+        \ 2 MiB per request and 20 reports a minute per server."
+      operationId: mcpServerRuntimeTools
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: serverId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/McpServerRuntimeToolsRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/McpServerRuntimeToolsResponse"
+          description: What LumoAuth recorded for each tool.
+        "400":
+          description: "invalid_request: the body is not a JSON object with a tools\
+            \ list"
+        "401":
+          description: "invalid_server_key, or assertion_used: this assertion was\
+            \ sent before. Sign a new one for each request."
+        "403":
+          description: "server_inactive: the MCP server is switched off"
+        "413":
+          description: request_too_large
+        "429":
+          description: too_many_requests (Retry-After header)
+      summary: Report the tools that an MCP server serves (server key)
+      tags:
+      - Mcp
+      x-symfony-route: api_mcp_server_runtime_tools
+  /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status:
+    post:
+      description: "The stop check. Called by the MCP server with an assertion signed\
+        \ by its server key, for an access token that a caller presented to it. LumoAuth\
+        \ answers whether the token is still valid for this server and whether the\
+        \ account, the agent and the application that it names are still active. The\
+        \ MCP packages ask before a state-changing tool runs and reuse a positive\
+        \ answer for at most 5 seconds (60 seconds for read-only calls)."
+      operationId: mcpServerRuntimeTokenStatus
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: serverId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/McpServerRuntimeTokenStatusRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/McpServerRuntimeTokenStatusResponse"
+          description: The answer.
+        "400":
+          description: invalid_request
+        "401":
+          description: invalid_server_key
+        "429":
+          description: too_many_requests (Retry-After header)
+      summary: Whether an access token may still be used at an MCP server (server
+        key)
+      tags:
+      - Mcp
+      x-symfony-route: api_mcp_server_runtime_token_status
+  /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events:
+    post:
+      description: "Called by the MCP server with an assertion signed by its server\
+        \ key; the assertion is accepted once. Two kinds of event. `request_refused`\
+        \ is a count of requests that the server refused by itself (no token, an invalid\
+        \ token, a tool that is not approved), so that the refusal appears in the\
+        \ audit log. `tool_outcome` says what happened to a tool call that LumoAuth\
+        \ allowed: it names the `action_id` from the response header `Lumo-Action-Id`\
+        \ of the decision and is stored as an action record with `reported.by = mcp_server`.\
+        \ An outcome is accepted only for a decision that allowed a call of this tool\
+        \ at this server. No caller data, arguments, results or error messages are\
+        \ accepted. At most 100 events per call, of which at most 20 `request_refused`."
+      operationId: mcpServerRuntimeEvents
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - explode: false
+        in: path
+        name: serverId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/McpServerRuntimeEventsRequest"
+        required: true
+      responses:
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/McpServerRuntimeEventsResponse"
+          description: Recorded.
+        "400":
+          description: invalid_request
+        "401":
+          description: "invalid_server_key, or assertion_used: this assertion was\
+            \ sent before. Sign a new one for each request."
+        "429":
+          description: too_many_requests (Retry-After header)
+      summary: Report refused requests and the outcomes of tool calls (server key)
+      tags:
+      - Mcp
+      x-symfony-route: api_mcp_server_runtime_events
   /orgs/{orgId}/api/v1/me:
     get:
       description: Returns the authenticated principal (user or agent). Use the `subject_type`
@@ -14879,11 +16312,21 @@ paths:
                 type: string
               style: simple
         "403":
-          description: access_denied.
+          description: "access_denied. Agent profile: the organization switched agent-initiated\
+            \ requests off, the agent may not act on behalf of users, the plan has\
+            \ no just-in-time agent permissions (with feature and upgrade), or an\
+            \ authorization policy denies the request for this agent. Each of these\
+            \ is decided before the user is looked up, so the answer is the same for\
+            \ every hint. A refusal that depends on the user (an inactive account,\
+            \ a user outside the audience of the agent) is never an error: it is answered\
+            \ with 200 like an unknown user, and the reason is in the audit log."
         "429":
           description: "too_many_requests (rate limit exceeded; Retry-After names\
             \ the seconds to wait), or slow_down when the target user already has\
-            \ too many pending requests."
+            \ too many pending requests. Agent profile: limit_exceeded when a limit\
+            \ rule refuses the request (with limit and retry_after), and too_many_pending_approvals\
+            \ when the agent or the review queue of the organization holds its largest\
+            \ number of waiting requests (with scope, max_pending, pending and retry_after)."
       security:
       - ClientAuth: []
       - {}
@@ -15584,6 +17027,39 @@ paths:
       tags:
       - OAuth
       x-symfony-route: oidc_client_configuration
+  /orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json:
+    get:
+      description: "Public and cacheable. The document that the LumoAuth command line\
+        \ tool names as its `client_id` when it signs a developer in with the authorization\
+        \ code flow on a loopback address (`lumo mcp doctor --interactive`). It identifies\
+        \ a public client with PKCE and grants nothing: the organization treats it\
+        \ like every other metadata-document client (its switch, domain list, loopback\
+        \ policy, scope rules, consent and per-client block apply). The authorization\
+        \ server metadata names this address as `lumoauth_cli_client_id`."
+      operationId: oauthCliClientMetadata
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OauthCliClientMetadataResponse"
+          description: The metadata document.
+        "404":
+          description: "Organization not found, or the address is not one that this\
+            \ organization goes by."
+      security: []
+      summary: Client ID Metadata Document of the LumoAuth CLI
+      tags:
+      - WellKnown
+      x-symfony-route: oauth_cli_client_metadata
   /orgs/{orgId}/api/v1/.well-known/openid-configuration:
     get:
       description: "Public, CORS-enabled and cacheable (Cache-Control: public, max-age=3600).\
@@ -16213,8 +17689,8 @@ paths:
         "400":
           description: Missing object/relation or malformed object identifier.
         "403":
-          description: insufficient_permissions — expand requires the authz.check
-            permission or the authz:check scope; or the token is for another organization.
+          description: insufficient_permissions — expand requires the authz:check
+            scope on the access token or API key; or the token is for another organization.
       summary: |-
         Zanzibar Expand: the userset tree of every subject satisfying
         `object#relation`. Always reveals other subjects, so it requires the
@@ -16224,6 +17700,116 @@ paths:
       x-symfony-route: api_zanzibar_expand_scoped
 components:
   schemas:
+    ActionRecord:
+      example:
+        traceId: traceId
+        agentId: agentId
+        grantId: approval:57
+        kind: decision
+        kid: kid
+        jws: jws
+        signed: true
+        result: issued
+        ref: ref
+        recordedAt: 2000-01-23T04:56:07.000+00:00
+        record: "{}"
+        recordHash: recordHash
+        id: act_5f2c0e9a7b3d4c1e8f6a2b1c
+        event: token.issued
+        seq: 0
+        taskId: taskId
+        outcome:
+          result: approved
+          recordId: recordId
+          recordedAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          example: act_5f2c0e9a7b3d4c1e8f6a2b1c
+          type: string
+        seq:
+          description: Position in the organization's chain.
+          type: integer
+        kind:
+          enum:
+          - decision
+          - report
+          type: string
+        event:
+          enum:
+          - token.issued
+          - token.refused
+          - ask
+          - mcp.tool
+          - jit.request
+          - jit.decision
+          - jit.token
+          - approval.request
+          - approval.decision
+          - grant.redeem
+          - limit
+          - tool_call
+          type: string
+        result:
+          enum:
+          - issued
+          - allowed
+          - denied
+          - pending
+          - approved
+          - refused
+          - expired
+          - succeeded
+          - failed
+          - not_run
+          - reported
+          type: string
+        agentId:
+          nullable: true
+          type: string
+        traceId:
+          nullable: true
+          type: string
+        taskId:
+          nullable: true
+          type: string
+        grantId:
+          description: "The just-in-time request or the approval that the record belongs\
+            \ to, as type and id (jit_request:<id> or approval:<id>). The request,\
+            \ its answer, its token, each use and the reported tool calls carry the\
+            \ same value. null for every other record."
+          example: approval:57
+          nullable: true
+          type: string
+        ref:
+          description: The record that this record continues. A record of a just-in-time
+            request or of an approval names the record of the request. A reported
+            tool call names the decision or the use that allowed it.
+          nullable: true
+          type: string
+        recordedAt:
+          format: date-time
+          type: string
+        signed:
+          type: boolean
+        kid:
+          description: The key that signed the record.
+          nullable: true
+          type: string
+        record:
+          description: The record exactly as it was signed.
+          type: object
+        recordHash:
+          description: "sha256: and the SHA-256 of the signed bytes. The next record\
+            \ of the chain names it as prev."
+          type: string
+        jws:
+          description: JWS compact serialization of the record. Returned for a single
+            record; null while the signature is on its way.
+          nullable: true
+          type: string
+        outcome:
+          $ref: "#/components/schemas/ActionRecord_outcome"
+      type: object
     PoppyError:
       description: "An error with a JSON body, as Personal Agent Protocol defines\
         \ it (invalid_session, session_ended, version_unsupported, invalid_request)."
@@ -19579,6 +21165,263 @@ components:
           format: date-time
           type: string
       type: object
+    AdminActionRecordsExportResponseRecordsItem:
+      example:
+        payload: payload
+        jws: jws
+        seq: 0
+      properties:
+        seq:
+          type: integer
+        jws:
+          description: The signed record (typ lumo-action-record+jws).
+          type: string
+        payload:
+          description: "Only for a record that still waits for its signature: the\
+            \ canonical JSON."
+          type: string
+      type: object
+    AdminActionRecordsExportResponse:
+      example:
+        manifest_jws: manifest_jws
+        records:
+        - payload: payload
+          jws: jws
+          seq: 0
+        - payload: payload
+          jws: jws
+          seq: 0
+        manifest: "{}"
+        keys: "{}"
+      properties:
+        manifest:
+          description: "format, version, org, exported_at, selection, count, first_seq,\
+            \ last_seq, records_digest."
+          type: object
+        manifest_jws:
+          description: JWS over the canonical JSON of manifest (typ lumo-action-records-export+jws).
+          type: string
+        keys:
+          description: The organization's action record keys (a JWK Set).
+          type: object
+        records:
+          items:
+            $ref: "#/components/schemas/AdminActionRecordsExportResponseRecordsItem"
+          type: array
+      type: object
+    AdminAgentStopsRulesResponseDataItemDefault:
+      example:
+        response: alert
+        threshold: 1
+      properties:
+        threshold:
+          type: integer
+        response:
+          enum:
+          - alert
+          - suspend
+          type: string
+      type: object
+    AdminAgentStopsRulesResponseDataItemBounds:
+      example:
+        min: 5
+        max: 5
+      properties:
+        min:
+          type: integer
+        max:
+          type: integer
+      type: object
+    AdminAgentStopsRulesResponseDataItem:
+      example:
+        default:
+          response: alert
+          threshold: 1
+        response: alert
+        name: token_rate
+        windowSeconds: 6
+        bounds:
+          min: 5
+          max: 5
+        description: description
+        threshold: 0
+        label: label
+        enabled: true
+      properties:
+        name:
+          enum:
+          - token_rate
+          - denials_in_a_row
+          - privileged_fanout
+          - calls_after_budget
+          - approval_burst
+          type: string
+        label:
+          type: string
+        description:
+          type: string
+        enabled:
+          type: boolean
+        threshold:
+          type: integer
+        response:
+          enum:
+          - alert
+          - suspend
+          type: string
+        windowSeconds:
+          type: integer
+        default:
+          $ref: "#/components/schemas/AdminAgentStopsRulesResponseDataItemDefault"
+        bounds:
+          $ref: "#/components/schemas/AdminAgentStopsRulesResponseDataItemBounds"
+      type: object
+    AdminAgentStopsRulesResponse:
+      example:
+        data:
+        - default:
+            response: alert
+            threshold: 1
+          response: alert
+          name: token_rate
+          windowSeconds: 6
+          bounds:
+            min: 5
+            max: 5
+          description: description
+          threshold: 0
+          label: label
+          enabled: true
+        - default:
+            response: alert
+            threshold: 1
+          response: alert
+          name: token_rate
+          windowSeconds: 6
+          bounds:
+            min: 5
+            max: 5
+          description: description
+          threshold: 0
+          label: label
+          enabled: true
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/AdminAgentStopsRulesResponseDataItem"
+          type: array
+      type: object
+    AdminAgentStopsRulesUpdateRequest:
+      example:
+        rules:
+          denials_in_a_row:
+            threshold: 15
+            response: suspend
+      properties:
+        rules:
+          additionalProperties:
+            $ref: "#/components/schemas/AdminAgentStopsRulesUpdateRequest_rules_value"
+          example:
+            denials_in_a_row:
+              threshold: 15
+              response: suspend
+          type: object
+      type: object
+    AdminAgentStopsKillSwitchTestLastResponseData:
+      example:
+        at: 2000-01-23T04:56:07.000+00:00
+        by: by
+        passed: true
+        stop_ms: 0
+      nullable: true
+      properties:
+        at:
+          format: date-time
+          type: string
+        passed:
+          type: boolean
+        stop_ms:
+          description: How long the stop took.
+          nullable: true
+          type: integer
+        by:
+          description: The user who ran it.
+          nullable: true
+          type: string
+      type: object
+    AdminAgentStopsKillSwitchTestLastResponse:
+      example:
+        data:
+          at: 2000-01-23T04:56:07.000+00:00
+          by: by
+          passed: true
+          stop_ms: 0
+      properties:
+        data:
+          $ref: "#/components/schemas/AdminAgentStopsKillSwitchTestLastResponseData"
+      type: object
+    AdminAgentStopsKillSwitchTestRunResponseDataStepsItem:
+      example:
+        step: step
+        detail: detail
+        ok: true
+      properties:
+        step:
+          type: string
+        ok:
+          type: boolean
+        detail:
+          type: string
+      type: object
+    AdminAgentStopsKillSwitchTestRunResponseData:
+      example:
+        at: 2000-01-23T04:56:07.000+00:00
+        stop_id: 6
+        passed: true
+        stop_ms: 0
+        steps:
+        - step: step
+          detail: detail
+          ok: true
+        - step: step
+          detail: detail
+          ok: true
+      properties:
+        passed:
+          type: boolean
+        at:
+          format: date-time
+          type: string
+        stop_ms:
+          nullable: true
+          type: integer
+        stop_id:
+          description: "The stop of the test agent; its containment report is at /agent-stops/{stopId}."
+          nullable: true
+          type: integer
+        steps:
+          items:
+            $ref: "#/components/schemas/AdminAgentStopsKillSwitchTestRunResponseDataStepsItem"
+          type: array
+      type: object
+    AdminAgentStopsKillSwitchTestRunResponse:
+      example:
+        data:
+          at: 2000-01-23T04:56:07.000+00:00
+          stop_id: 6
+          passed: true
+          stop_ms: 0
+          steps:
+          - step: step
+            detail: detail
+            ok: true
+          - step: step
+            detail: detail
+            ok: true
+      properties:
+        data:
+          $ref: "#/components/schemas/AdminAgentStopsKillSwitchTestRunResponseData"
+      type: object
     IssueAgentTokenRequest:
       example:
         refresh_token: refresh_token
@@ -19974,7 +21817,7 @@ components:
           type: string
         userId:
           description: Ask about this user instead of the caller. Needs the `authz:check`
-            scope (or the `authz.check` permission). Required with an API key.
+            scope. Required with an API key.
           format: uuid
           type: string
         environment:
@@ -20050,8 +21893,7 @@ components:
           type: array
         userId:
           description: "Ask about this user instead of the caller, for every check.\
-            \ Needs the `authz:check` scope (or the `authz.check` permission). Required\
-            \ with an API key."
+            \ Needs the `authz:check` scope. Required with an API key."
           format: uuid
           type: string
         environment:
@@ -20381,6 +22223,63 @@ components:
           type: array
         pagination:
           $ref: "#/components/schemas/PaginationMeta"
+      type: object
+    ActionRecordKeysResponseKeysItem:
+      example:
+        kty: RSA
+        use: sig
+        kid: kid
+        lumo_key_status: active
+        alg: RS256
+      properties:
+        kty:
+          enum:
+          - RSA
+          - EC
+          type: string
+        kid:
+          type: string
+        use:
+          example: sig
+          type: string
+        alg:
+          example: RS256
+          type: string
+        lumo_key_status:
+          description: "active: signs now. rotated: replaced, still trusted for the\
+            \ records it signed. revoked: an administrator revoked it; treat its records\
+            \ with care. removed: the signing key was deleted."
+          enum:
+          - active
+          - rotated
+          - revoked
+          - removed
+          type: string
+      required:
+      - alg
+      - kid
+      - kty
+      type: object
+    ActionRecordKeysResponse:
+      example:
+        keys:
+        - kty: RSA
+          use: sig
+          kid: kid
+          lumo_key_status: active
+          alg: RS256
+        - kty: RSA
+          use: sig
+          kid: kid
+          lumo_key_status: active
+          alg: RS256
+      properties:
+        keys:
+          items:
+            $ref: "#/components/schemas/ActionRecordKeysResponseKeysItem"
+          type: array
+      required:
+      - keys
       type: object
     AbacAttributesListResponse:
       example:
@@ -20810,6 +22709,144 @@ components:
           example: Policy activated successfully
           type: string
       type: object
+    AdminActionRecordsListResponse:
+      example:
+        data:
+        - traceId: traceId
+          agentId: agentId
+          grantId: approval:57
+          kind: decision
+          kid: kid
+          jws: jws
+          signed: true
+          result: issued
+          ref: ref
+          recordedAt: 2000-01-23T04:56:07.000+00:00
+          record: "{}"
+          recordHash: recordHash
+          id: act_5f2c0e9a7b3d4c1e8f6a2b1c
+          event: token.issued
+          seq: 0
+          taskId: taskId
+          outcome:
+            result: approved
+            recordId: recordId
+            recordedAt: 2000-01-23T04:56:07.000+00:00
+        - traceId: traceId
+          agentId: agentId
+          grantId: approval:57
+          kind: decision
+          kid: kid
+          jws: jws
+          signed: true
+          result: issued
+          ref: ref
+          recordedAt: 2000-01-23T04:56:07.000+00:00
+          record: "{}"
+          recordHash: recordHash
+          id: act_5f2c0e9a7b3d4c1e8f6a2b1c
+          event: token.issued
+          seq: 0
+          taskId: taskId
+          outcome:
+            result: approved
+            recordId: recordId
+            recordedAt: 2000-01-23T04:56:07.000+00:00
+        waiting: 1
+        nextBefore: 6
+        resourceType: action_records
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/ActionRecord"
+          type: array
+        nextBefore:
+          description: Pass as `before` for the next older page; null on the last
+            page.
+          nullable: true
+          type: integer
+        waiting:
+          description: "Records of the organization that are stored and do not have\
+            \ their position in the chain yet. They are not in `data`. Normally 0:\
+            \ a record waits only when the chain was busy at its decision, and then\
+            \ for a moment."
+          type: integer
+        resourceType:
+          example: action_records
+          type: string
+      type: object
+    AdminActionRecordsGetResponse:
+      example:
+        data:
+          traceId: traceId
+          agentId: agentId
+          grantId: approval:57
+          kind: decision
+          kid: kid
+          jws: jws
+          signed: true
+          result: issued
+          ref: ref
+          recordedAt: 2000-01-23T04:56:07.000+00:00
+          record: "{}"
+          recordHash: recordHash
+          id: act_5f2c0e9a7b3d4c1e8f6a2b1c
+          event: token.issued
+          seq: 0
+          taskId: taskId
+          outcome:
+            result: approved
+            recordId: recordId
+            recordedAt: 2000-01-23T04:56:07.000+00:00
+        related:
+        - traceId: traceId
+          agentId: agentId
+          grantId: approval:57
+          kind: decision
+          kid: kid
+          jws: jws
+          signed: true
+          result: issued
+          ref: ref
+          recordedAt: 2000-01-23T04:56:07.000+00:00
+          record: "{}"
+          recordHash: recordHash
+          id: act_5f2c0e9a7b3d4c1e8f6a2b1c
+          event: token.issued
+          seq: 0
+          taskId: taskId
+          outcome:
+            result: approved
+            recordId: recordId
+            recordedAt: 2000-01-23T04:56:07.000+00:00
+        - traceId: traceId
+          agentId: agentId
+          grantId: approval:57
+          kind: decision
+          kid: kid
+          jws: jws
+          signed: true
+          result: issued
+          ref: ref
+          recordedAt: 2000-01-23T04:56:07.000+00:00
+          record: "{}"
+          recordHash: recordHash
+          id: act_5f2c0e9a7b3d4c1e8f6a2b1c
+          event: token.issued
+          seq: 0
+          taskId: taskId
+          outcome:
+            result: approved
+            recordId: recordId
+            recordedAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        data:
+          $ref: "#/components/schemas/ActionRecord"
+        related:
+          items:
+            $ref: "#/components/schemas/ActionRecord"
+          type: array
+      type: object
     AdminAgentsListResponse:
       example:
         pagination: "{}"
@@ -20864,10 +22901,11 @@ components:
           description: "The agent budget. Keys: max_api_calls_per_hour, max_api_calls_per_day,\
             \ max_tokens_per_hour, max_tokens_per_day (whole numbers), max_cost_per_day_usd,\
             \ max_cost_per_month_usd, hard_limit (USD), max_steps, timeout_seconds\
-            \ (whole numbers, read by the agent from UserInfo), and the gateway-only\
-            \ max_cost_usd, monthly_usd, max_budget (USD). Each value must be greater\
-            \ than zero; an unknown key or an invalid value is refused with 400. Leave\
-            \ it out for an agent without a budget."
+            \ (whole numbers; stored and returned in UserInfo, never enforced by LumoAuth:\
+            \ the agent's own code must apply them), and the gateway-only max_cost_usd,\
+            \ monthly_usd, max_budget (USD). Each value must be greater than zero;\
+            \ an unknown key or an invalid value is refused with 400. Leave it out\
+            \ for an agent without a budget."
           example:
             max_api_calls_per_hour: 500
             max_tokens_per_day: 100000
@@ -20957,11 +22995,12 @@ components:
           description: "The agent budget. Keys: max_api_calls_per_hour, max_api_calls_per_day,\
             \ max_tokens_per_hour, max_tokens_per_day (whole numbers), max_cost_per_day_usd,\
             \ max_cost_per_month_usd, hard_limit (USD), max_steps, timeout_seconds\
-            \ (whole numbers, read by the agent from UserInfo), and the gateway-only\
-            \ max_cost_usd, monthly_usd, max_budget (USD). Each value must be greater\
-            \ than zero; an unknown key or an invalid value is refused with 400. An\
-            \ update replaces the whole policy; {} or null removes the budget, and\
-            \ a request without the field leaves it as it is."
+            \ (whole numbers; stored and returned in UserInfo, never enforced by LumoAuth:\
+            \ the agent's own code must apply them), and the gateway-only max_cost_usd,\
+            \ monthly_usd, max_budget (USD). Each value must be greater than zero;\
+            \ an unknown key or an invalid value is refused with 400. An update replaces\
+            \ the whole policy; {} or null removes the budget, and a request without\
+            \ the field leaves it as it is."
           example:
             max_api_calls_per_hour: 500
             max_tokens_per_day: 100000
@@ -21214,6 +23253,7 @@ components:
       example:
         expiresIn: 600
         resource: https://invoices.example.com/mcp
+        dpopJkt: 0ZcOCORZNYy-DWpqq30jZyJGHTN0d2HglBV3uiguA4I
         scopes:
         - invoices:read
       properties:
@@ -21235,16 +23275,27 @@ components:
         resource:
           description: Optional resource URI of an active MCP server of this organization.
             The token is then audience-bound to that server (and no longer works on
-            the LumoAuth API) and lives at most the server's token lifetime. Servers
-            that require DPoP are refused with 400.
+            the LumoAuth API) and lives at most the server's token lifetime. A server
+            that requires DPoP needs `dpopJkt` too.
           example: https://invoices.example.com/mcp
           format: uri
+          type: string
+        dpopJkt:
+          description: "Optional. The RFC 7638 SHA-256 thumbprint of the public JWK\
+            \ of the key that will present the token. The token then carries it as\
+            \ `cnf.jkt` (RFC 9449), `tokenType` is `DPoP`, and every request with\
+            \ the token needs a DPoP proof signed with that key. Required for an agent\
+            \ that only takes DPoP-bound tokens and for an MCP server that requires\
+            \ DPoP. The spelling `dpop_jkt` is accepted too."
+          example: 0ZcOCORZNYy-DWpqq30jZyJGHTN0d2HglBV3uiguA4I
+          pattern: "^[A-Za-z0-9_-]{43}$"
           type: string
       type: object
     AdminAgentsGenerateTokenResponseData:
       example:
         expiresIn: 600
         resource: resource
+        dpopJkt: dpopJkt
         scopes:
         - invoices:read
         accessToken: eyJ...
@@ -21255,11 +23306,21 @@ components:
           example: eyJ...
           type: string
         tokenType:
+          description: "`DPoP` when the token is bound to a key (`dpopJkt` was sent):\
+            \ send it as `Authorization: DPoP <token>` with a proof."
+          enum:
+          - Bearer
+          - DPoP
           example: Bearer
           type: string
         expiresIn:
           example: 600
           type: integer
+        dpopJkt:
+          description: "The key thumbprint the token is bound to (`cnf.jkt`), or null\
+            \ for a bearer token."
+          nullable: true
+          type: string
         jti:
           description: The token id. Written to the agent.token_issued audit event;
             the kill switch and a capability reduction deny-list it.
@@ -21281,6 +23342,7 @@ components:
         data:
           expiresIn: 600
           resource: resource
+          dpopJkt: dpopJkt
           scopes:
           - invoices:read
           accessToken: eyJ...
@@ -21289,6 +23351,499 @@ components:
       properties:
         data:
           $ref: "#/components/schemas/AdminAgentsGenerateTokenResponseData"
+      type: object
+    AdminAgentLimitsListResponse:
+      example:
+        total: 0
+        data:
+        - "{}"
+        - "{}"
+      properties:
+        data:
+          items:
+            description: "A limit rule: limit_id, agent_id, action, scope, window,\
+              \ max_count, max_amount, currency, on_exceed, enabled, description (the\
+              \ rule as a sentence), created_at, updated_at, and what it has counted\
+              \ in the window that is running now: used_count, used_amount, window_ends_at."
+            type: object
+          type: array
+        total:
+          type: integer
+      type: object
+    AdminAgentLimitsCreateRequest:
+      example:
+        max_count: 0
+        agent_id: agent_id
+        on_exceed: deny
+        scope: agent
+        action: refunds:create
+        max_amount: "500.00"
+        currency: USD
+        window: day
+        enabled: true
+      properties:
+        action:
+          description: "The action that the rule limits, in the form <resource>:<action>,\
+            \ for example refunds:create. refunds:* covers every action of the resource.\
+            \ * covers every action and takes max_count only. The dot form (refunds.create)\
+            \ is refused. A tool of an MCP server is mcp:<server id>:<tool>, with\
+            \ the tool name as the server spells it (at most 80 bytes; no \"/\", \"\
+            :\", \"#\", \"*\" or control character); mcp:<server id>:* covers every\
+            \ tool of the server."
+          example: refunds:create
+          type: string
+        agent_id:
+          description: "The agent that the rule is for. Leave it out, or send null,\
+            \ for a rule that applies to every agent of the organization."
+          nullable: true
+          type: string
+        scope:
+          description: "What gets its own counter: agent (default), user (the user\
+            \ whom the agent acts for), task (one just-in-time task) or organization\
+            \ (every agent together)."
+          enum:
+          - agent
+          - user
+          - task
+          - organization
+          type: string
+        window:
+          description: "The time over which the rule counts: minute, hour, day or\
+            \ month (aligned to the clock in UTC), or task (the whole life of one\
+            \ just-in-time task)."
+          enum:
+          - task
+          - minute
+          - hour
+          - day
+          - month
+          example: day
+          type: string
+        max_count:
+          description: "The most uses in one window: a whole number from 1 to 1,000,000."
+          nullable: true
+          type: integer
+        max_amount:
+          description: "The most that the amounts of the uses may sum up to in one\
+            \ window, as a decimal string such as \"500.00\". Needs currency. A call\
+            \ for an action with such a rule must state its amount."
+          example: "500.00"
+          nullable: true
+          type: string
+        currency:
+          description: "The ISO 4217 code of max_amount in upper case, for example\
+            \ USD. Amounts in another currency are not counted by this rule; they\
+            \ need a rule of their own."
+          example: USD
+          nullable: true
+          type: string
+        on_exceed:
+          description: "deny (default): a use over the ceiling is refused. review:\
+            \ it is sent to a person, and counted when that person approves it."
+          enum:
+          - deny
+          - review
+          type: string
+        enabled:
+          description: false switches the rule off without deleting it. Default true.
+          type: boolean
+      required:
+      - action
+      - window
+      type: object
+    AdminAgentLimitsCreateResponse:
+      example:
+        data: "{}"
+      properties:
+        data:
+          description: "A limit rule: limit_id, agent_id, action, scope, window, max_count,\
+            \ max_amount, currency, on_exceed, enabled, description (the rule as a\
+            \ sentence), created_at, updated_at, and what it has counted in the window\
+            \ that is running now: used_count, used_amount, window_ends_at."
+          type: object
+      type: object
+    AdminAgentLimitsUpdateRequest:
+      example:
+        max_count: 0
+        agent_id: agent_id
+        on_exceed: deny
+        scope: agent
+        action: action
+        max_amount: max_amount
+        currency: currency
+        window: task
+        enabled: true
+      properties:
+        action:
+          description: "The action that the rule limits, in the form <resource>:<action>,\
+            \ for example refunds:create. refunds:* covers every action of the resource.\
+            \ * covers every action and takes max_count only. The dot form (refunds.create)\
+            \ is refused. A tool of an MCP server is mcp:<server id>:<tool>, with\
+            \ the tool name as the server spells it (at most 80 bytes; no \"/\", \"\
+            :\", \"#\", \"*\" or control character); mcp:<server id>:* covers every\
+            \ tool of the server."
+          type: string
+        agent_id:
+          description: "The agent that the rule is for. Leave it out, or send null,\
+            \ for a rule that applies to every agent of the organization."
+          nullable: true
+          type: string
+        scope:
+          description: "What gets its own counter: agent (default), user (the user\
+            \ whom the agent acts for), task (one just-in-time task) or organization\
+            \ (every agent together)."
+          enum:
+          - agent
+          - user
+          - task
+          - organization
+          type: string
+        window:
+          description: "The time over which the rule counts: minute, hour, day or\
+            \ month (aligned to the clock in UTC), or task (the whole life of one\
+            \ just-in-time task)."
+          enum:
+          - task
+          - minute
+          - hour
+          - day
+          - month
+          type: string
+        max_count:
+          description: "The most uses in one window: a whole number from 1 to 1,000,000."
+          nullable: true
+          type: integer
+        max_amount:
+          description: "The most that the amounts of the uses may sum up to in one\
+            \ window, as a decimal string such as \"500.00\". Needs currency. A call\
+            \ for an action with such a rule must state its amount."
+          nullable: true
+          type: string
+        currency:
+          description: "The ISO 4217 code of max_amount in upper case, for example\
+            \ USD. Amounts in another currency are not counted by this rule; they\
+            \ need a rule of their own."
+          nullable: true
+          type: string
+        on_exceed:
+          description: "deny (default): a use over the ceiling is refused. review:\
+            \ it is sent to a person, and counted when that person approves it."
+          enum:
+          - deny
+          - review
+          type: string
+        enabled:
+          description: false switches the rule off without deleting it. Default true.
+          type: boolean
+      type: object
+    AdminAgentStopsListResponseDataItem:
+      example:
+        latestTokenExpiry: 2000-01-23T04:56:07.000+00:00
+        agentId: agentId
+        stoppedAt: 2000-01-23T04:56:07.000+00:00
+        agentName: agentName
+        cause: manual
+        rule: rule
+        resumedAt: 2000-01-23T04:56:07.000+00:00
+        id: 0
+        statusAfter: suspended
+      properties:
+        id:
+          type: integer
+        agentId:
+          type: string
+        agentName:
+          type: string
+        stoppedAt:
+          format: date-time
+          type: string
+        statusAfter:
+          enum:
+          - suspended
+          - revoked
+          - inactive
+          - deleted
+          type: string
+        cause:
+          enum:
+          - manual
+          - rule
+          - system
+          - test
+          type: string
+        rule:
+          nullable: true
+          type: string
+        resumedAt:
+          format: date-time
+          nullable: true
+          type: string
+        latestTokenExpiry:
+          format: date-time
+          nullable: true
+          type: string
+      type: object
+    AdminAgentStopsListResponse:
+      example:
+        data:
+        - latestTokenExpiry: 2000-01-23T04:56:07.000+00:00
+          agentId: agentId
+          stoppedAt: 2000-01-23T04:56:07.000+00:00
+          agentName: agentName
+          cause: manual
+          rule: rule
+          resumedAt: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          statusAfter: suspended
+        - latestTokenExpiry: 2000-01-23T04:56:07.000+00:00
+          agentId: agentId
+          stoppedAt: 2000-01-23T04:56:07.000+00:00
+          agentName: agentName
+          cause: manual
+          rule: rule
+          resumedAt: 2000-01-23T04:56:07.000+00:00
+          id: 0
+          statusAfter: suspended
+        resourceType: agent_stops
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/AdminAgentStopsListResponseDataItem"
+          type: array
+        resourceType:
+          example: agent_stops
+          type: string
+      type: object
+    AdminAgentStopsReportResponseDataEnforcementPointsItem:
+      example:
+        token_expires_at: 2000-01-23T04:56:07.000+00:00
+        name: name
+        state: enforced
+        type: lumoauth
+        last_checked_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        type:
+          enum:
+          - lumoauth
+          - mcp_server
+          - resource
+          - client
+          type: string
+        name:
+          type: string
+        state:
+          description: "enforced: LumoAuth itself. confirmed: the point asked LumoAuth\
+            \ after the stop. until_token_expiry: it held a live token and has not\
+            \ asked since. not_asked_since: no live token and no question since the\
+            \ stop."
+          enum:
+          - enforced
+          - confirmed
+          - until_token_expiry
+          - not_asked_since
+          type: string
+        last_checked_at:
+          format: date-time
+          nullable: true
+          type: string
+        token_expires_at:
+          format: date-time
+          nullable: true
+          type: string
+      type: object
+    AdminAgentStopsReportResponseDataWorstCase:
+      example:
+        latest_token_expiry: 2000-01-23T04:56:07.000+00:00
+        seconds_remaining: 6
+        still_open: true
+        seconds_after_stop: 0
+      properties:
+        latest_token_expiry:
+          format: date-time
+          nullable: true
+          type: string
+        seconds_after_stop:
+          type: integer
+        seconds_remaining:
+          type: integer
+        still_open:
+          type: boolean
+      type: object
+    AdminAgentStopsReportResponseDataRefusedAfterStopItem:
+      example:
+        server_name: server_name
+        reason: reason
+        audit_id: 5
+        count: 1
+        mcp_server: mcp_server
+        time: 2000-01-23T04:56:07.000+00:00
+        event: mcp.token.refused
+        names_agent: true
+        tool: tool
+      properties:
+        time:
+          format: date-time
+          type: string
+        event:
+          enum:
+          - mcp.token.refused
+          - mcp.request.refused
+          type: string
+        mcp_server:
+          type: string
+        server_name:
+          nullable: true
+          type: string
+        reason:
+          nullable: true
+          type: string
+        tool:
+          nullable: true
+          type: string
+        count:
+          type: integer
+        names_agent:
+          type: boolean
+        audit_id:
+          nullable: true
+          type: integer
+      type: object
+    AdminAgentStopsReportResponseData:
+      example:
+        refused_after_stop:
+        - server_name: server_name
+          reason: reason
+          audit_id: 5
+          count: 1
+          mcp_server: mcp_server
+          time: 2000-01-23T04:56:07.000+00:00
+          event: mcp.token.refused
+          names_agent: true
+          tool: tool
+        - server_name: server_name
+          reason: reason
+          audit_id: 5
+          count: 1
+          mcp_server: mcp_server
+          time: 2000-01-23T04:56:07.000+00:00
+          event: mcp.token.refused
+          names_agent: true
+          tool: tool
+        stop: "{}"
+        records_waiting: 5
+        generated_at: 2000-01-23T04:56:07.000+00:00
+        admitted_after_stop:
+        - "{}"
+        - "{}"
+        reported_after_stop:
+        - "{}"
+        - "{}"
+        ended: "{}"
+        worst_case:
+          latest_token_expiry: 2000-01-23T04:56:07.000+00:00
+          seconds_remaining: 6
+          still_open: true
+          seconds_after_stop: 0
+        enforcement_points:
+        - token_expires_at: 2000-01-23T04:56:07.000+00:00
+          name: name
+          state: enforced
+          type: lumoauth
+          last_checked_at: 2000-01-23T04:56:07.000+00:00
+        - token_expires_at: 2000-01-23T04:56:07.000+00:00
+          name: name
+          state: enforced
+          type: lumoauth
+          last_checked_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        stop:
+          type: object
+        ended:
+          description: "total, tokens, jit, vault, approvals, and detail with every\
+            \ counter of the kill switch."
+          type: object
+        enforcement_points:
+          items:
+            $ref: "#/components/schemas/AdminAgentStopsReportResponseDataEnforcementPointsItem"
+          type: array
+        worst_case:
+          $ref: "#/components/schemas/AdminAgentStopsReportResponseDataWorstCase"
+        admitted_after_stop:
+          items:
+            type: object
+          type: array
+        reported_after_stop:
+          items:
+            type: object
+          type: array
+        refused_after_stop:
+          description: "Refusals at an enforcement point after the stop, from the\
+            \ audit entries `mcp.token.refused` and `mcp.request.refused`. An entry\
+            \ with `names_agent: false` is a count that an MCP server reported without\
+            \ naming the caller."
+          items:
+            $ref: "#/components/schemas/AdminAgentStopsReportResponseDataRefusedAfterStopItem"
+          type: array
+        records_waiting:
+          description: Action records of the organization that are stored and do not
+            have their position in the chain yet. They are not in the two record lists
+            until they have it.
+          type: integer
+        generated_at:
+          format: date-time
+          type: string
+      type: object
+    AdminAgentStopsReportResponse:
+      example:
+        data:
+          refused_after_stop:
+          - server_name: server_name
+            reason: reason
+            audit_id: 5
+            count: 1
+            mcp_server: mcp_server
+            time: 2000-01-23T04:56:07.000+00:00
+            event: mcp.token.refused
+            names_agent: true
+            tool: tool
+          - server_name: server_name
+            reason: reason
+            audit_id: 5
+            count: 1
+            mcp_server: mcp_server
+            time: 2000-01-23T04:56:07.000+00:00
+            event: mcp.token.refused
+            names_agent: true
+            tool: tool
+          stop: "{}"
+          records_waiting: 5
+          generated_at: 2000-01-23T04:56:07.000+00:00
+          admitted_after_stop:
+          - "{}"
+          - "{}"
+          reported_after_stop:
+          - "{}"
+          - "{}"
+          ended: "{}"
+          worst_case:
+            latest_token_expiry: 2000-01-23T04:56:07.000+00:00
+            seconds_remaining: 6
+            still_open: true
+            seconds_after_stop: 0
+          enforcement_points:
+          - token_expires_at: 2000-01-23T04:56:07.000+00:00
+            name: name
+            state: enforced
+            type: lumoauth
+            last_checked_at: 2000-01-23T04:56:07.000+00:00
+          - token_expires_at: 2000-01-23T04:56:07.000+00:00
+            name: name
+            state: enforced
+            type: lumoauth
+            last_checked_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        data:
+          $ref: "#/components/schemas/AdminAgentStopsReportResponseData"
       type: object
     AdminAuditLogsListResponse:
       example:
@@ -23779,6 +26334,374 @@ components:
       properties:
         data:
           $ref: "#/components/schemas/AdminMcpServersUserGrantsRemoveResponseData"
+      type: object
+    AdminMcpServersServerKeyCreateRequest:
+      example:
+        public_key: public_key
+      properties:
+        public_key:
+          description: Optional. The base64url form of the 32 raw bytes of an Ed25519
+            public key that you created. LumoAuth then returns no private key.
+          type: string
+      type: object
+    AdminMcpServersServerKeyCreateResponseData:
+      example:
+        keys:
+        - "{}"
+        - "{}"
+        kid: kid
+        server_id: server_id
+        server_key: server_key
+      properties:
+        server_id:
+          type: string
+        kid:
+          description: "Key id: the first 16 hexadecimal characters of SHA-256 over\
+            \ the public key."
+          type: string
+        server_key:
+          description: "lmsk_…: the private key, shown once. null when you registered\
+            \ your own public key."
+          nullable: true
+          type: string
+        keys:
+          items:
+            type: object
+          type: array
+      type: object
+    AdminMcpServersServerKeyCreateResponse:
+      example:
+        data:
+          keys:
+          - "{}"
+          - "{}"
+          kid: kid
+          server_id: server_id
+          server_key: server_key
+        message: message
+      properties:
+        data:
+          $ref: "#/components/schemas/AdminMcpServersServerKeyCreateResponseData"
+        message:
+          type: string
+      type: object
+    AdminMcpServersToolsListResponseDataItem:
+      example:
+        not_grantable_reason: name_too_long
+        rule_effect: grant
+        kind: read
+        grantable: true
+        first_seen_at: 2000-01-23T04:56:07.000+00:00
+        approved_hash: approved_hash
+        waiting_hash: waiting_hash
+        suggested_kind: read
+        effect: not_grantable
+        name: name
+        not_grantable_message: not_grantable_message
+        state: approved
+        present: true
+        last_seen_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        name:
+          type: string
+        state:
+          enum:
+          - approved
+          - new
+          - changed
+          type: string
+        kind:
+          description: "One of the six kinds of the LumoAuth Guard. It decides which\
+            \ rule of the per-tool grants applies. It is the administrator's choice,\
+            \ else the kind that was stored when the definition was approved, else\
+            \ (never approved) the kind that the name says."
+          enum:
+          - read
+          - write
+          - execute
+          - external
+          - destructive
+          - admin
+          type: string
+        suggested_kind:
+          description: "The kind that the name and the definition of the tool suggest\
+            \ now. It differs from `kind` when an administrator chose another kind,\
+            \ and for a tool that was approved under earlier name rules."
+          enum:
+          - read
+          - write
+          - execute
+          - external
+          - destructive
+          - admin
+          type: string
+        grantable:
+          description: "False for a tool whose name is longer than 80 bytes of UTF-8,\
+            \ holds \"/\", \":\", \"#\" or \"*\", or holds a control character. Such\
+            \ a tool can never be granted, checked or approved. Rename it in the MCP\
+            \ server."
+          type: boolean
+        not_grantable_reason:
+          enum:
+          - name_too_long
+          - name_has_reserved_character
+          - name_has_control_character
+          nullable: true
+          type: string
+        not_grantable_message:
+          nullable: true
+          type: string
+        effect:
+          description: "What a call of the tool meets right now, from the function\
+            \ that decides a call. `not_grantable`: the name can never be granted.\
+            \ `withheld`: tool pinning withholds the tool until its definition is\
+            \ approved. `block`, `everyone`, `ask`, `grant`: the rule for the tool's\
+            \ kind; a tool without an approved definition needs a grant unless its\
+            \ kind is blocked. Read it together with `tool_policy_enabled`: while\
+            \ per-tool grants are off, the server does not ask about a tool that is\
+            \ neither `not_grantable` nor `withheld`."
+          enum:
+          - not_grantable
+          - withheld
+          - block
+          - everyone
+          - ask
+          - grant
+          type: string
+        rule_effect:
+          description: "The rule for the tool's kind alone, without the name rule\
+            \ and tool pinning."
+          enum:
+          - grant
+          - everyone
+          - ask
+          - block
+          type: string
+        approved_hash:
+          nullable: true
+          type: string
+        waiting_hash:
+          nullable: true
+          type: string
+        present:
+          description: Whether the last complete report listed the tool.
+          type: boolean
+        first_seen_at:
+          format: date-time
+          type: string
+        last_seen_at:
+          format: date-time
+          type: string
+      type: object
+    AdminMcpServersToolsListResponseKindsItem:
+      example:
+        effects:
+        - grant
+        - grant
+        kind: read
+        meaning: Reads data. Changes nothing.
+        follows_write: true
+        rule: grant
+        label: Tools that only read
+      properties:
+        kind:
+          enum:
+          - read
+          - write
+          - execute
+          - external
+          - destructive
+          - admin
+          type: string
+        label:
+          example: Tools that only read
+          type: string
+        meaning:
+          example: Reads data. Changes nothing.
+          type: string
+        effects:
+          description: The rule values that the kind may have.
+          items:
+            enum:
+            - grant
+            - everyone
+            - ask
+            - block
+            type: string
+          type: array
+        follows_write:
+          description: "True for execute, external and admin: the kind uses the rule\
+            \ for write while it has no rule of its own."
+          type: boolean
+        rule:
+          description: The rule of the kind on this server now.
+          enum:
+          - grant
+          - everyone
+          - ask
+          - block
+          type: string
+      type: object
+    AdminMcpServersToolsListResponse:
+      example:
+        data:
+        - not_grantable_reason: name_too_long
+          rule_effect: grant
+          kind: read
+          grantable: true
+          first_seen_at: 2000-01-23T04:56:07.000+00:00
+          approved_hash: approved_hash
+          waiting_hash: waiting_hash
+          suggested_kind: read
+          effect: not_grantable
+          name: name
+          not_grantable_message: not_grantable_message
+          state: approved
+          present: true
+          last_seen_at: 2000-01-23T04:56:07.000+00:00
+        - not_grantable_reason: name_too_long
+          rule_effect: grant
+          kind: read
+          grantable: true
+          first_seen_at: 2000-01-23T04:56:07.000+00:00
+          approved_hash: approved_hash
+          waiting_hash: waiting_hash
+          suggested_kind: read
+          effect: not_grantable
+          name: name
+          not_grantable_message: not_grantable_message
+          state: approved
+          present: true
+          last_seen_at: 2000-01-23T04:56:07.000+00:00
+        kinds:
+        - effects:
+          - grant
+          - grant
+          kind: read
+          meaning: Reads data. Changes nothing.
+          follows_write: true
+          rule: grant
+          label: Tools that only read
+        - effects:
+          - grant
+          - grant
+          kind: read
+          meaning: Reads data. Changes nothing.
+          follows_write: true
+          rule: grant
+          label: Tools that only read
+        hash_form: lumoauth-tool-hash-1
+        server_id: server_id
+        pinning_mode: enforce
+        baseline_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/AdminMcpServersToolsListResponseDataItem"
+          type: array
+        server_id:
+          type: string
+        pinning_mode:
+          enum:
+          - enforce
+          - record
+          type: string
+        kinds:
+          description: "The six kinds in the order of the LumoAuth Guard, with its\
+            \ label and sentence for each, word for word."
+          items:
+            $ref: "#/components/schemas/AdminMcpServersToolsListResponseKindsItem"
+          type: array
+        baseline_at:
+          format: date-time
+          nullable: true
+          type: string
+        hash_form:
+          example: lumoauth-tool-hash-1
+          type: string
+      type: object
+    AdminMcpServersToolsApproveRequestToolsItem:
+      example:
+        name: name
+        hash: sha256:…
+      properties:
+        name:
+          type: string
+        hash:
+          example: sha256:…
+          type: string
+      required:
+      - hash
+      - name
+      type: object
+    AdminMcpServersToolsApproveRequest:
+      example:
+        all: true
+        waiting_version: sha256:…
+        tools:
+        - name: name
+          hash: sha256:…
+        - name: name
+          hash: sha256:…
+      properties:
+        tools:
+          items:
+            $ref: "#/components/schemas/AdminMcpServersToolsApproveRequestToolsItem"
+          type: array
+        all:
+          description: "Approve every waiting definition. Needs `waiting_version`.\
+            \ Use `tools` or `all`, not both."
+          type: boolean
+        waiting_version:
+          description: "With `all`: the `waiting_version` of the tool list that was\
+            \ reviewed."
+          example: sha256:…
+          type: string
+      type: object
+    AdminMcpServersToolsApproveResponseData:
+      example:
+        approved:
+        - approved
+        - approved
+        server_id: server_id
+      properties:
+        approved:
+          items:
+            type: string
+          type: array
+        server_id:
+          type: string
+      type: object
+    AdminMcpServersToolsApproveResponse:
+      example:
+        data:
+          approved:
+          - approved
+          - approved
+          server_id: server_id
+      properties:
+        data:
+          $ref: "#/components/schemas/AdminMcpServersToolsApproveResponseData"
+      type: object
+    AdminMcpServersToolsKindRequest:
+      example:
+        kind: read
+        name: name
+      properties:
+        name:
+          type: string
+        kind:
+          enum:
+          - read
+          - write
+          - execute
+          - external
+          - destructive
+          - admin
+          nullable: true
+          type: string
+      required:
+      - name
       type: object
     ListUserAuthenticatorsResponse:
       example:
@@ -27740,12 +30663,17 @@ components:
       type: object
     AdminTetherRulesReplaceRequestListItem:
       example:
+        severity: medium
+        mode: enforce
+        approver:
+          key: ""
         effect: allow
         name: name
         match:
           key:
           - match
           - match
+        monitor_until: 2000-01-23
         id: tr_0123456789abcdef
         message: message
         enabled: true
@@ -27757,13 +30685,44 @@ components:
           maxLength: 80
           type: string
         effect:
+          description: "ask: the action waits until a person answers; without an answer\
+            \ in time it is blocked."
           enum:
           - allow
           - deny
+          - ask
           type: string
         enabled:
           default: true
           type: boolean
+        severity:
+          default: medium
+          description: "How serious a match is, for alerts."
+          enum:
+          - low
+          - medium
+          - high
+          type: string
+        mode:
+          default: enforce
+          description: "Deny and Ask rules only. monitor: this rule records what it\
+            \ would have done."
+          enum:
+          - enforce
+          - monitor
+          type: string
+        monitor_until:
+          description: "Deny and Ask rules with mode monitor: the day (UTC) from which\
+            \ the rule enforces by itself."
+          format: date
+          nullable: true
+          type: string
+        approver:
+          additionalProperties: true
+          description: "Ask rules only: who answers. `{\"type\":\"admins\"}` (default),\
+            \ `{\"type\":\"user\",\"user_id\":\"<id of a user of this organization>\"\
+            }` or `{\"type\":\"self\"}` (the developer confirms in the coding tool)."
+          type: object
         match:
           additionalProperties:
             items:
@@ -27782,51 +30741,79 @@ components:
       type: object
     AdminTetherRulesReplaceRequest:
       example:
+        mode: enforce
         fail: open
+        ask_seconds: 192
+        monitor_until: 2000-01-23
         message: message
         list:
-        - effect: allow
+        - severity: medium
+          mode: enforce
+          approver:
+            key: ""
+          effect: allow
           name: name
           match:
             key:
             - match
             - match
+          monitor_until: 2000-01-23
           id: tr_0123456789abcdef
           message: message
           enabled: true
-        - effect: allow
+        - severity: medium
+          mode: enforce
+          approver:
+            key: ""
+          effect: allow
           name: name
           match:
             key:
             - match
             - match
+          monitor_until: 2000-01-23
           id: tr_0123456789abcdef
           message: message
           enabled: true
-        - effect: allow
+        - severity: medium
+          mode: enforce
+          approver:
+            key: ""
+          effect: allow
           name: name
           match:
             key:
             - match
             - match
+          monitor_until: 2000-01-23
           id: tr_0123456789abcdef
           message: message
           enabled: true
-        - effect: allow
+        - severity: medium
+          mode: enforce
+          approver:
+            key: ""
+          effect: allow
           name: name
           match:
             key:
             - match
             - match
+          monitor_until: 2000-01-23
           id: tr_0123456789abcdef
           message: message
           enabled: true
-        - effect: allow
+        - severity: medium
+          mode: enforce
+          approver:
+            key: ""
+          effect: allow
           name: name
           match:
             key:
             - match
             - match
+          monitor_until: 2000-01-23
           id: tr_0123456789abcdef
           message: message
           enabled: true
@@ -27849,6 +30836,28 @@ components:
             \ no change."
           maxLength: 300
           type: string
+        mode:
+          description: "monitor: every rule records what it would have done and blocks\
+            \ nothing. enforce: Deny and Ask rules apply, except the rules that are\
+            \ in monitor mode themselves. A new organization starts with monitor.\
+            \ Not sent: no change."
+          enum:
+          - enforce
+          - monitor
+          type: string
+        monitor_until:
+          description: "With mode monitor: the day (UTC) from which the rules enforce\
+            \ by themselves. null: until mode is set to enforce. Not sent: no change,\
+            \ and null when mode is sent as enforce."
+          format: date
+          nullable: true
+          type: string
+        ask_seconds:
+          description: "How long an Ask rule waits for a person before the action\
+            \ is blocked. Not sent: no change."
+          maximum: 300
+          minimum: 30
+          type: integer
         list:
           items:
             $ref: "#/components/schemas/AdminTetherRulesReplaceRequestListItem"
@@ -27859,9 +30868,15 @@ components:
       type: object
     AdminTetherSettingsGetResponseData:
       example:
+        mode: enforce
+        device_seats: 1
         require_device_approval: true
         effective_retention_days: 6
         retention_days: 0
+        devices: 5
+        device_allowance: 5
+        free_devices: 2
+        mode_reason: plan
       properties:
         require_device_approval:
           type: boolean
@@ -27875,13 +30890,53 @@ components:
             \ plan's. null: no limit."
           nullable: true
           type: integer
+        mode:
+          description: "What devices are served now. enforce: Deny and Ask rules block\
+            \ or hold actions. record: rules only record what they would have done."
+          enum:
+          - enforce
+          - record
+          type: string
+        mode_reason:
+          description: "Why the mode is record. plan: the plan has no rules that deny.\
+            \ seats: fewer device seats than enrolled devices, or none. trial: an\
+            \ administrator keeps all rules in monitor mode. null with enforce."
+          enum:
+          - plan
+          - seats
+          - trial
+          nullable: true
+          type: string
+        device_seats:
+          description: Lumo Tether device seats that the organization holds. Rules
+            deny while every enrolled device has a seat.
+          type: integer
+        devices:
+          description: "Devices that hold a place now: active devices, and waiting\
+            \ ones while approval is required."
+          type: integer
+        device_allowance:
+          description: "How many devices the organization may have. The larger of\
+            \ free_devices and device_seats; exactly device_seats while the mode is\
+            \ enforce for the plan. null: no limit."
+          nullable: true
+          type: integer
+        free_devices:
+          description: Devices that every plan records at no charge.
+          type: integer
       type: object
     AdminTetherSettingsGetResponse:
       example:
         data:
+          mode: enforce
+          device_seats: 1
           require_device_approval: true
           effective_retention_days: 6
           retention_days: 0
+          devices: 5
+          device_allowance: 5
+          free_devices: 2
+          mode_reason: plan
       properties:
         data:
           $ref: "#/components/schemas/AdminTetherSettingsGetResponseData"
@@ -29429,6 +32484,19 @@ components:
           description: Present when the principal is an agent.
           type: string
       type: object
+    GetCurrentAgentResponseOwner:
+      description: "Present when the principal is an agent: the user who is responsible\
+        \ for the agent, the one whom a request without on_behalf_of reaches. `null`\
+        \ when the agent has no owner in this organization. It holds the id only,\
+        \ never a name or an address."
+      example:
+        id: id
+      nullable: true
+      properties:
+        id:
+          description: "The user id, as accepted in on_behalf_of."
+          type: string
+      type: object
     GetCurrentAgentResponseWorkspace:
       example:
         api_base: api_base
@@ -29441,6 +32509,8 @@ components:
       type: object
     GetCurrentAgentResponse:
       example:
+        owner:
+          id: id
         workspace:
           api_base: api_base
           slug: slug
@@ -29460,6 +32530,8 @@ components:
           items:
             type: string
           type: array
+        owner:
+          $ref: "#/components/schemas/GetCurrentAgentResponseOwner"
         workspace:
           $ref: "#/components/schemas/GetCurrentAgentResponseWorkspace"
       type: object
@@ -29511,7 +32583,10 @@ components:
         arguments_sha256: arguments_sha256
         audit_id: audit_id
         decision: allowed
+        action_id: action_id
+        traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
         error_code: error_code
+        task_id: task_id
         server_id: mcp_0123456789abcdef01234567
         tool: gmail.send
         outcome: succeeded
@@ -29562,6 +32637,23 @@ components:
           description: "A short code for a failed call, never a message."
           pattern: "^[A-Za-z0-9_.:-]{1,64}$"
           type: string
+        action_id:
+          description: "The action_id of the LumoAuth decision that this call followed\
+            \ (Ask API answer, or the Lumo-Action-Id response header). Joins the report\
+            \ to that decision in the action record. It must be a decision recorded\
+            \ for this agent."
+          pattern: "^act_[0-9a-f]{24}$"
+          type: string
+        task_id:
+          description: The task that the call belongs to.
+          maxLength: 100
+          type: string
+        traceparent:
+          description: "W3C trace context of this call, for a report that is sent\
+            \ later or in a batch. Without it the traceparent header of the report\
+            \ request is used."
+          example: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
+          type: string
       required:
       - decision
       - tool
@@ -29574,7 +32666,10 @@ components:
           arguments_sha256: arguments_sha256
           audit_id: audit_id
           decision: allowed
+          action_id: action_id
+          traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
           error_code: error_code
+          task_id: task_id
           server_id: mcp_0123456789abcdef01234567
           tool: gmail.send
           outcome: succeeded
@@ -29583,7 +32678,10 @@ components:
           arguments_sha256: arguments_sha256
           audit_id: audit_id
           decision: allowed
+          action_id: action_id
+          traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
           error_code: error_code
+          task_id: task_id
           server_id: mcp_0123456789abcdef01234567
           tool: gmail.send
           outcome: succeeded
@@ -29592,7 +32690,10 @@ components:
           arguments_sha256: arguments_sha256
           audit_id: audit_id
           decision: allowed
+          action_id: action_id
+          traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
           error_code: error_code
+          task_id: task_id
           server_id: mcp_0123456789abcdef01234567
           tool: gmail.send
           outcome: succeeded
@@ -29601,7 +32702,10 @@ components:
           arguments_sha256: arguments_sha256
           audit_id: audit_id
           decision: allowed
+          action_id: action_id
+          traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
           error_code: error_code
+          task_id: task_id
           server_id: mcp_0123456789abcdef01234567
           tool: gmail.send
           outcome: succeeded
@@ -29610,7 +32714,10 @@ components:
           arguments_sha256: arguments_sha256
           audit_id: audit_id
           decision: allowed
+          action_id: action_id
+          traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
           error_code: error_code
+          task_id: task_id
           server_id: mcp_0123456789abcdef01234567
           tool: gmail.send
           outcome: succeeded
@@ -29631,10 +32738,15 @@ components:
       type: object
     AskRequest:
       example:
+        amount: "50.00"
+        on_behalf_of: on_behalf_of
         audit: denials
+        arguments_digest: arguments_digest
         context:
           id: "123"
         action: document:read
+        currency: USD
+        task_id: task_id
       properties:
         action:
           description: The action to authorize.
@@ -29645,6 +32757,19 @@ components:
           example:
             id: "123"
           type: object
+        amount:
+          description: "What the call is worth, as a decimal string. Required for\
+            \ an action that has an amount limit. Used by limit rules only."
+          example: "50.00"
+          type: string
+        currency:
+          description: ISO 4217 code of amount.
+          example: USD
+          type: string
+        on_behalf_of:
+          description: The user whom the agent acts for (id or email). Used by limit
+            rules with the scope user.
+          type: string
         audit:
           default: denials
           description: "Which decisions go to the audit log. denials (default): refusals\
@@ -29654,14 +32779,31 @@ components:
           - denials
           - always
           type: string
+        task_id:
+          description: "Agent callers: the task that this question belongs to. Limit\
+            \ rules per task count by it, and it is kept on the action record, so\
+            \ the records of one task can be read together. A value of another form\
+            \ is refused with 400 invalid_request and field task_id."
+          maxLength: 100
+          pattern: "^[A-Za-z0-9_.:-]{1,100}$"
+          type: string
+        arguments_digest:
+          description: "Agent callers: SHA-256 of the arguments of the call that the\
+            \ question is about. Only the digest is kept, on the action record."
+          pattern: "^sha256:[0-9a-f]{64}$"
+          type: string
       type: object
     AskResponse:
       example:
         reason: reason
         audit_id: audit_id
+        action_id: act_5f2c0e9a7b3d4c1e8f6a2b1c
         allowed: true
+        needs_approval: true
         context: "{}"
+        limit: "{}"
         action: document:read
+        retry_after: 0
         decided_by: capability
       properties:
         allowed:
@@ -29675,13 +32817,88 @@ components:
         reason:
           type: string
         decided_by:
-          description: Which check produced the answer. Always pdp for a user caller.
+          description: "Which check produced the answer. Always pdp for a user caller.\
+            \ limit: a limit rule of the organization refused a use that the capability\
+            \ check allowed."
           enum:
           - capability
           - pdp
           - deny_override
+          - limit
           type: string
+        limit:
+          description: "Only with decided_by limit: the rule (limit_id, rule, reason,\
+            \ action, scope, window, on_exceed, max_count, used_count, max_amount,\
+            \ used_amount, currency, window_ends_at)."
+          type: object
+        retry_after:
+          description: "Only with decided_by limit: seconds until the window ends\
+            \ (also in the Retry-After header); null for a limit per task."
+          nullable: true
+          type: integer
+        needs_approval:
+          description: "Only with decided_by limit: the rule sends a use above the\
+            \ ceiling to a person. Ask for an approval."
+          type: boolean
         audit_id:
+          type: string
+        action_id:
+          description: "Agent callers: the id of the signed action record of this\
+            \ decision. Also sent as the Lumo-Action-Id response header. Send it back\
+            \ as action_id in the tool-call report."
+          example: act_5f2c0e9a7b3d4c1e8f6a2b1c
+          type: string
+      type: object
+    CreateApprovalRequestAuthorizationDetails:
+      description: "The action as facts. The approval card is built from this object,\
+        \ limit rules judge it and the redemption enforces it. Without it the request\
+        \ carries only the agent's own words (`reason`, `meta`)."
+      example:
+        identifier: order_8841
+        amount: "50.00"
+        max_uses: 60
+        currency: USD
+        type: refunds
+        actions:
+        - create
+        call_sha256: call_sha256
+      properties:
+        type:
+          description: Required. The resource that the action is on.
+          example: refunds
+          maxLength: 128
+          type: string
+        actions:
+          example:
+          - create
+          items:
+            maxLength: 128
+            type: string
+          maxItems: 20
+          type: array
+        identifier:
+          example: order_8841
+          maxLength: 512
+          type: string
+        amount:
+          description: "Decimal string, greater than zero, no more decimal places\
+            \ than the currency has. A JSON number is refused."
+          example: "50.00"
+          type: string
+        currency:
+          description: ISO 4217 code in upper case. Required with amount.
+          example: USD
+          type: string
+        max_uses:
+          default: 1
+          description: How often the approval may be redeemed.
+          maximum: 100
+          minimum: 1
+          type: integer
+        call_sha256:
+          description: Digest of the exact call. The approval is then redeemable for
+            that call only.
+          pattern: "^[0-9a-f]{64}$"
           type: string
       type: object
     CreateApprovalRequestMeta:
@@ -29751,6 +32968,15 @@ components:
       example:
         reason: reason
         on_behalf_of: on_behalf_of
+        authorization_details:
+          identifier: order_8841
+          amount: "50.00"
+          max_uses: 60
+          currency: USD
+          type: refunds
+          actions:
+          - create
+          call_sha256: call_sha256
         meta:
           args:
           - args
@@ -29783,10 +33009,15 @@ components:
           example: medium
           type: string
         on_behalf_of:
-          description: "User id or email the agent acts for (delegation required).\
-            \ When it is the agent's owner, the request also goes to the organization's\
-            \ Slack and Discord approval channels that have agent approvals switched\
-            \ on."
+          description: "Leave it out (or send null) to ask the agent's own owner:\
+            \ that form is on every plan, needs no delegation switch, always waits\
+            \ in the owner's approvals inbox in the portal, and counts against the\
+            \ plan's monthly agent approvals. A user id or email asks that user instead\
+            \ and needs \"May act on behalf of users\" on the agent, also when it\
+            \ names the owner. A request for the owner also goes to the owner's LumoAuth\
+            \ app and to the organization's Slack and Discord approval channels that\
+            \ have agent approvals switched on."
+          nullable: true
           type: string
         expires_in:
           default: 120
@@ -29795,6 +33026,8 @@ components:
           maximum: 600
           minimum: 60
           type: integer
+        authorization_details:
+          $ref: "#/components/schemas/CreateApprovalRequestAuthorizationDetails"
         meta:
           $ref: "#/components/schemas/CreateApprovalRequestMeta"
       type: object
@@ -29807,6 +33040,7 @@ components:
         impact: impact
         approval_token: approval_token
         task_id: task_id
+        approval_url: https://openapi-generator.tech
         status: pending
       properties:
         approval_token:
@@ -29823,14 +33057,22 @@ components:
           type: string
         delivery:
           description: "Where the request went: `push` (the LumoAuth app), `slack`,\
-            \ `discord`."
+            \ `discord`, `inbox` (the owner's approvals inbox in the portal; only\
+            \ for a request without on_behalf_of)."
           items:
             enum:
             - push
             - slack
             - discord
+            - inbox
             type: string
           type: array
+        approval_url:
+          description: "Only for a request without on_behalf_of: the page where the\
+            \ owner answers after signing in. The address carries no credential; show\
+            \ it to the person who runs the agent."
+          format: uri
+          type: string
       type: object
     CreateApprovalResponse202:
       example:
@@ -29862,10 +33104,13 @@ components:
         reason: reason
         approved_by:
           user_id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        max_uses: 0
+        uses_remaining: 6
         impact: impact
         approval_token: approval_token
         responded_at: 2000-01-23T04:56:07.000+00:00
         task_id: task_id
+        redeemable_until: 2000-01-23T04:56:07.000+00:00
         status: approved
       properties:
         approval_token:
@@ -29884,6 +33129,80 @@ components:
           type: string
         approved_by:
           $ref: "#/components/schemas/GetApprovalStatusResponseApprovedBy"
+        max_uses:
+          description: How often the approval may be redeemed.
+          type: integer
+        uses_remaining:
+          type: integer
+        redeemable_until:
+          description: "Set once approved: until when the approval can be redeemed."
+          format: date-time
+          nullable: true
+          type: string
+      type: object
+    AgentApprovalRedeemRequest:
+      example:
+        amount: "50.00"
+        currency: USD
+        call_sha256: call_sha256
+      properties:
+        call_sha256:
+          description: "Digest of the exact call that is about to run: lower-case\
+            \ hex SHA-256 of the RFC 8785 canonical JSON of {\"arguments\": <arguments\
+            \ object>, \"name\": <tool or action name>}. Required when the approval\
+            \ is bound to a call."
+          pattern: "^[0-9a-f]{64}$"
+          type: string
+        amount:
+          description: Amount of the call that is about to run. Required when the
+            approval carries an amount and is not bound to a call.
+          example: "50.00"
+          type: string
+        currency:
+          example: USD
+          type: string
+      type: object
+    AgentApprovalRedeemResponse:
+      example:
+        amount: amount
+        expires_at: 2000-01-23T04:56:07.000+00:00
+        agent_id: agent_id
+        max_uses: 6
+        redeemed: true
+        authorization_details: "{}"
+        use: 0
+        uses_remaining: 1
+        task_id: task_id
+        currency: currency
+        call_sha256: call_sha256
+      properties:
+        redeemed:
+          example: true
+          type: boolean
+        agent_id:
+          type: string
+        task_id:
+          type: string
+        authorization_details:
+          description: What was approved; absent for a request without a structured
+            action.
+          type: object
+        call_sha256:
+          type: string
+        amount:
+          type: string
+        currency:
+          type: string
+        use:
+          type: integer
+        max_uses:
+          type: integer
+        uses_remaining:
+          type: integer
+        expires_at:
+          description: Until when the remaining uses can be redeemed.
+          format: date-time
+          type: string
       type: object
     AttestRequest:
       example:
@@ -30782,8 +34101,8 @@ components:
           additionalProperties: true
           description: "Optional: the user or agent to ask about ({\"type\": \"user\"\
             |\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller.\
-            \ Another subject needs the authz.check permission or the authz:check\
-            \ scope."
+            \ Another subject needs the authz:check scope on the access token or API\
+            \ key."
           type: object
       required:
       - permission
@@ -30842,8 +34161,8 @@ components:
           additionalProperties: true
           description: "Optional: the user or agent to ask about ({\"type\": \"user\"\
             |\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller.\
-            \ Another subject needs the authz.check permission or the authz:check\
-            \ scope."
+            \ Another subject needs the authz:check scope on the access token or API\
+            \ key."
           type: object
       required:
       - permissions
@@ -31282,6 +34601,81 @@ components:
         expires_in:
           type: integer
       type: object
+    JitRedeemRequest:
+      example:
+        amount: "50.00"
+        grant_id: grant_id
+        currency: USD
+        call_sha256: call_sha256
+      properties:
+        grant_id:
+          description: "Only when the caller authenticates with the agent credential:\
+            \ the `grant_id` of the token response (the token's `jti`). Leave it out\
+            \ when the Authorization header carries the just-in-time token itself."
+          type: string
+        call_sha256:
+          description: "Digest of the exact call that is about to run: lower-case\
+            \ hex SHA-256 of the RFC 8785 canonical JSON of {\"arguments\": <arguments\
+            \ object>, \"name\": <tool or action name>}. Required when the grant is\
+            \ bound to a call."
+          pattern: "^[0-9a-f]{64}$"
+          type: string
+        amount:
+          description: "Amount of the call that is about to run, as a decimal string.\
+            \ Required when the grant carries an amount and is not bound to a call."
+          example: "50.00"
+          type: string
+        currency:
+          description: ISO 4217 code of `amount`.
+          example: USD
+          type: string
+      type: object
+    JitRedeemResponse:
+      example:
+        amount: amount
+        expires_at: 2000-01-23T04:56:07.000+00:00
+        agent_id: agent_id
+        max_uses: 6
+        redeemed: true
+        authorization_details: "{}"
+        use: 0
+        uses_remaining: 1
+        grant_id: grant_id
+        task_id: task_id
+        currency: currency
+        call_sha256: call_sha256
+      properties:
+        redeemed:
+          example: true
+          type: boolean
+        grant_id:
+          type: string
+        agent_id:
+          type: string
+        task_id:
+          type: string
+        authorization_details:
+          description: What was approved.
+          type: object
+        call_sha256:
+          type: string
+        amount:
+          type: string
+        currency:
+          type: string
+        use:
+          description: "Number of this use, counted from 1."
+          type: integer
+        max_uses:
+          description: Absent for a grant without a use count.
+          type: integer
+        uses_remaining:
+          description: Absent for a grant without a use count.
+          type: integer
+        expires_at:
+          format: date-time
+          type: string
+      type: object
     CompleteTaskResponse:
       example:
         completed_at: 2000-01-23T04:56:07.000+00:00
@@ -31375,6 +34769,77 @@ components:
           type: array
         pagination:
           type: object
+      type: object
+    JitPendingRequestResponse:
+      example:
+        reason: agent_owner
+        agent: "{}"
+        agent_id: agent_id
+        agent_name: agent_name
+        on_behalf_of: on_behalf_of
+        delegation_consent_required: true
+        created_at: 2000-01-23T04:56:07.000+00:00
+        task_id: task_id
+        reason_description: reason_description
+        requested_ttl: 0
+        risk_level: risk_level
+        your_consent_required: true
+        expires_at: 2000-01-23T04:56:07.000+00:00
+        authorization_details: "{}"
+        justification: justification
+        request_id: request_id
+        can_decide: true
+      properties:
+        request_id:
+          type: string
+        agent_id:
+          type: string
+        agent_name:
+          type: string
+        agent:
+          type: object
+        task_id:
+          type: string
+        authorization_details:
+          type: object
+        justification:
+          nullable: true
+          type: string
+        risk_level:
+          type: string
+        on_behalf_of:
+          nullable: true
+          type: string
+        delegation_consent_required:
+          type: boolean
+        your_consent_required:
+          type: boolean
+        can_decide:
+          description: Whether an approve or deny by the caller would be accepted
+            now.
+          type: boolean
+        reason:
+          description: Why the caller cannot decide the request; null when `can_decide`
+            is true.
+          enum:
+          - agent_owner
+          - on_own_behalf
+          - outside_agent_audience
+          - account_inactive
+          - missing_permission
+          nullable: true
+          type: string
+        reason_description:
+          nullable: true
+          type: string
+        requested_ttl:
+          type: integer
+        created_at:
+          format: date-time
+          type: string
+        expires_at:
+          format: date-time
+          type: string
       type: object
     ProtectedResourceMetadata:
       additionalProperties: true
@@ -31548,11 +35013,37 @@ components:
       - id
       - type
       type: object
+    McpServerToolAuthorizeRequestActor:
+      description: "Single form, user subject: the agent that acts for the user (`act.sub`\
+        \ of the token), when the question is about the user. Limit rules are then\
+        \ counted for this agent, with the subject as the user."
+      example:
+        id: id
+        type: agent
+      properties:
+        type:
+          enum:
+          - agent
+          type: string
+        id:
+          type: string
+      type: object
     McpServerToolAuthorizeRequest:
       example:
+        actor:
+          id: id
+          type: agent
+        amount: "50.00"
+        on_behalf_of: on_behalf_of
         subject:
           id: id
           type: user
+        approval: verified
+        currency: USD
+        task_id: task_id
+        tools:
+        - tools
+        - tools
         tool: send_payment_reminder
       properties:
         subject:
@@ -31560,22 +35051,114 @@ components:
         tool:
           example: send_payment_reminder
           type: string
+        tools:
+          description: "Several tools at once, for filtering a tool list. Use `tool`\
+            \ or `tools`, not both."
+          items:
+            type: string
+          type: array
+        approval:
+          description: The MCP server found a person's approval for this call in the
+            caller's token (for a tool whose rule is `ask`).
+          enum:
+          - verified
+          type: string
+        on_behalf_of:
+          description: "Single form, agent subject: the user whom the agent acts for\
+            \ (the `sub` of a delegated token). Limit rules with the scope `user`\
+            \ count per this user."
+          type: string
+        actor:
+          $ref: "#/components/schemas/McpServerToolAuthorizeRequestActor"
+        amount:
+          description: "Single form: the amount of the call, for limit rules that\
+            \ sum amounts. With `currency`."
+          example: "50.00"
+          type: string
+        currency:
+          example: USD
+          type: string
+        task_id:
+          description: "Single form: the task of the call, for limit rules per task."
+          type: string
       required:
       - subject
-      - tool
       type: object
     McpServerToolAuthorizeResponse:
       example:
+        max_age: 0
+        reason: granted
+        tier: read
         resource: "{}"
         allowed: true
         subject: "{}"
+        needs_approval: true
+        effect: grant
+        limit: "{}"
+        decisions: "{}"
+        retry_after: 6
+        message: message
       properties:
         allowed:
           example: true
           type: boolean
+        reason:
+          enum:
+          - granted
+          - everyone
+          - approved
+          - no_matching_grant
+          - blocked_by_policy
+          - approval_required
+          - tool_not_approved
+          - tool_not_grantable
+          - limit_exceeded
+          type: string
+        max_age:
+          description: "Single form, allowed answers: seconds for which the MCP server\
+            \ may reuse this answer. 0 when a limit rule counted the call: ask again\
+            \ for every call."
+          type: integer
+        limit:
+          description: "With reason limit_exceeded: the rule that refused the call\
+            \ (limit_id, rule, reason, action, scope, window, …)."
+          type: object
+        retry_after:
+          description: "With reason limit_exceeded: seconds until the window of the\
+            \ rule ends."
+          nullable: true
+          type: integer
+        message:
+          description: "With reason limit_exceeded: one sentence for the caller."
+          type: string
+        needs_approval:
+          description: "With reason limit_exceeded: the rule sends a call above the\
+            \ ceiling to a person."
+          type: boolean
+        tier:
+          description: "The kind of the tool: one of the six kinds of the LumoAuth\
+            \ Guard."
+          enum:
+          - read
+          - write
+          - execute
+          - external
+          - destructive
+          - admin
+          type: string
+        effect:
+          enum:
+          - grant
+          - everyone
+          - ask
+          - block
+          type: string
         subject:
           type: object
         resource:
+          type: object
+        decisions:
+          description: "List form only: tool name to {allowed, reason, tier, effect}."
           type: object
       type: object
     ListServersResponseDataItem:
@@ -31711,6 +35294,357 @@ components:
           type: string
         discovery:
           $ref: "#/components/schemas/GetServerResponseDiscovery"
+      type: object
+    McpServerRuntimeConfigResponseChecks:
+      example:
+        refresh_interval: 60
+        strict_ttl: 5
+        relaxed_ttl: 60
+      properties:
+        strict_ttl:
+          example: 5
+          type: integer
+        relaxed_ttl:
+          example: 60
+          type: integer
+        refresh_interval:
+          example: 60
+          type: integer
+      type: object
+    McpServerRuntimeConfigResponseToolPolicy:
+      example:
+        rules: "{}"
+        enabled: true
+      properties:
+        enabled:
+          type: boolean
+        rules:
+          description: "The rule of each of the six kinds: read, write, execute, external,\
+            \ destructive, admin."
+          type: object
+      type: object
+    McpServerRuntimeConfigResponseToolPinning:
+      example:
+        mode: enforce
+        baseline_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        mode:
+          enum:
+          - enforce
+          - record
+          type: string
+        baseline_at:
+          format: date-time
+          nullable: true
+          type: string
+      type: object
+    McpServerRuntimeConfigResponse:
+      example:
+        token_lifetime: 0
+        checks:
+          refresh_interval: 60
+          strict_ttl: 5
+          relaxed_ttl: 60
+        resource: resource
+        tool_pinning:
+          mode: enforce
+          baseline_at: 2000-01-23T04:56:07.000+00:00
+        tool_policy:
+          rules: "{}"
+          enabled: true
+        review_url: review_url
+        require_dpop: true
+        server_id: server_id
+        scopes_supported:
+        - scopes_supported
+        - scopes_supported
+        tools:
+        - "{}"
+        - "{}"
+        status: active
+      properties:
+        server_id:
+          type: string
+        status:
+          enum:
+          - active
+          - inactive
+          - suspended
+          type: string
+        resource:
+          type: string
+        require_dpop:
+          type: boolean
+        scopes_supported:
+          items:
+            type: string
+          type: array
+        token_lifetime:
+          type: integer
+        checks:
+          $ref: "#/components/schemas/McpServerRuntimeConfigResponseChecks"
+        tool_policy:
+          $ref: "#/components/schemas/McpServerRuntimeConfigResponseToolPolicy"
+        tool_pinning:
+          $ref: "#/components/schemas/McpServerRuntimeConfigResponseToolPinning"
+        tools:
+          items:
+            type: object
+          type: array
+        review_url:
+          type: string
+      type: object
+    McpServerRuntimeToolsRequestToolsItem:
+      example:
+        definition: "{}"
+        hash: hash
+      properties:
+        definition:
+          description: "The tool as a tools/list result carries it: name, title, description,\
+            \ inputSchema, outputSchema, annotations."
+          type: object
+        hash:
+          description: The hash that the server computed (sha256:…). LumoAuth computes
+            its own.
+          type: string
+      required:
+      - definition
+      type: object
+    McpServerRuntimeToolsRequestClient:
+      example:
+        name: name
+        version: version
+      properties:
+        name:
+          type: string
+        version:
+          type: string
+      type: object
+    McpServerRuntimeToolsRequest:
+      example:
+        client:
+          name: name
+          version: version
+        complete: true
+        tools:
+        - definition: "{}"
+          hash: hash
+        - definition: "{}"
+          hash: hash
+      properties:
+        tools:
+          items:
+            $ref: "#/components/schemas/McpServerRuntimeToolsRequestToolsItem"
+          type: array
+        complete:
+          description: Whether the list is every tool that the server serves. Default
+            true.
+          type: boolean
+        client:
+          $ref: "#/components/schemas/McpServerRuntimeToolsRequestClient"
+      required:
+      - tools
+      type: object
+    McpServerRuntimeToolsResponseToolsItem:
+      example:
+        not_grantable_reason: name_too_long
+        approved: true
+        grantable: true
+        name: name
+        approved_hash: approved_hash
+        message: "Cannot be granted: its name is longer than 80 bytes."
+        hash: hash
+      properties:
+        name:
+          type: string
+        hash:
+          type: string
+        approved_hash:
+          nullable: true
+          type: string
+        approved:
+          type: boolean
+        grantable:
+          description: "Only present, as false, for a tool whose name is longer than\
+            \ 80 bytes of UTF-8 or holds \"/\", \":\", \"#\" or \"*\". LumoAuth records\
+            \ such a tool and never approves or grants it."
+          type: boolean
+        not_grantable_reason:
+          enum:
+          - name_too_long
+          - name_has_reserved_character
+          - name_has_control_character
+          type: string
+        message:
+          example: "Cannot be granted: its name is longer than 80 bytes."
+          type: string
+      type: object
+    McpServerRuntimeToolsResponse:
+      example:
+        mode: enforce
+        rejected:
+        - "{}"
+        - "{}"
+        baseline_created: true
+        review_url: review_url
+        tools:
+        - not_grantable_reason: name_too_long
+          approved: true
+          grantable: true
+          name: name
+          approved_hash: approved_hash
+          message: "Cannot be granted: its name is longer than 80 bytes."
+          hash: hash
+        - not_grantable_reason: name_too_long
+          approved: true
+          grantable: true
+          name: name
+          approved_hash: approved_hash
+          message: "Cannot be granted: its name is longer than 80 bytes."
+          hash: hash
+      properties:
+        mode:
+          enum:
+          - enforce
+          - record
+          type: string
+        baseline_created:
+          type: boolean
+        tools:
+          items:
+            $ref: "#/components/schemas/McpServerRuntimeToolsResponseToolsItem"
+          type: array
+        rejected:
+          items:
+            type: object
+          type: array
+        review_url:
+          type: string
+      type: object
+    McpServerRuntimeTokenStatusRequest:
+      example:
+        token: token
+      properties:
+        token:
+          description: The access token that the caller presented to the MCP server.
+          type: string
+      required:
+      - token
+      type: object
+    McpServerRuntimeTokenStatusResponse:
+      example:
+        reason: invalid
+        active: true
+        exp: 0
+      properties:
+        active:
+          type: boolean
+        exp:
+          description: "Expiry of the token (Unix time), when active."
+          type: integer
+        reason:
+          description: Why the token is not active.
+          enum:
+          - invalid
+          - revoked
+          - subject_inactive
+          - client_inactive
+          - server_inactive
+          type: string
+      type: object
+    McpServerRuntimeEventsRequestEventsItem:
+      example:
+        duration_ms: 0
+        reason: missing_token
+        action_id: action_id
+        count: 1
+        error_code: error_code
+        type: request_refused
+        tool: tool
+        outcome: succeeded
+      properties:
+        type:
+          enum:
+          - request_refused
+          - tool_outcome
+          type: string
+        reason:
+          description: '`request_refused` only.'
+          enum:
+          - missing_token
+          - invalid_token
+          - token_inactive
+          - insufficient_scope
+          - tool_not_approved
+          - tool_not_granted
+          - tool_blocked
+          - approval_required
+          - lumoauth_unreachable
+          - limit_exceeded
+          - approval_not_redeemed
+          type: string
+        tool:
+          type: string
+        count:
+          description: '`request_refused` only.'
+          minimum: 1
+          type: integer
+        action_id:
+          description: "`tool_outcome` only: the `Lumo-Action-Id` of the decision\
+            \ that allowed the call."
+          pattern: "^act_[0-9a-f]{24}$"
+          type: string
+        outcome:
+          description: '`tool_outcome` only.'
+          enum:
+          - succeeded
+          - failed
+          - not_run
+          type: string
+        duration_ms:
+          description: "`tool_outcome` only: how long the tool ran."
+          minimum: 0
+          type: integer
+        error_code:
+          description: "`tool_outcome` only: a short code (1 to 64 letters, digits,\
+            \ \"_\", \".\", \":\" or \"-\"), never a message."
+          type: string
+      required:
+      - type
+      type: object
+    McpServerRuntimeEventsRequest:
+      example:
+        events:
+        - duration_ms: 0
+          reason: missing_token
+          action_id: action_id
+          count: 1
+          error_code: error_code
+          type: request_refused
+          tool: tool
+          outcome: succeeded
+        - duration_ms: 0
+          reason: missing_token
+          action_id: action_id
+          count: 1
+          error_code: error_code
+          type: request_refused
+          tool: tool
+          outcome: succeeded
+      properties:
+        events:
+          items:
+            $ref: "#/components/schemas/McpServerRuntimeEventsRequestEventsItem"
+          type: array
+      required:
+      - events
+      type: object
+    McpServerRuntimeEventsResponse:
+      example:
+        accepted: 0
+      properties:
+        accepted:
+          type: integer
       type: object
     GetMeResponse:
       example:
@@ -33337,6 +37271,55 @@ components:
       - response_types
       - token_endpoint_auth_method
       type: object
+    OauthCliClientMetadataResponse:
+      example:
+        grant_types:
+        - authorization_code
+        application_type: native
+        redirect_uris:
+        - http://127.0.0.1/callback
+        - http://localhost/callback
+        client_name: LumoAuth CLI
+        client_id: https://openapi-generator.tech
+        token_endpoint_auth_method: none
+        response_types:
+        - code
+      properties:
+        client_id:
+          description: The address of this document.
+          format: uri
+          type: string
+        client_name:
+          example: LumoAuth CLI
+          type: string
+        application_type:
+          example: native
+          type: string
+        redirect_uris:
+          description: Loopback addresses; the tool listens on a port that the system
+            picks.
+          example:
+          - http://127.0.0.1/callback
+          - http://localhost/callback
+          items:
+            type: string
+          type: array
+        grant_types:
+          example:
+          - authorization_code
+          items:
+            type: string
+          type: array
+        response_types:
+          example:
+          - code
+          items:
+            type: string
+          type: array
+        token_endpoint_auth_method:
+          example: none
+          type: string
+      type: object
     OpenIdConfiguration:
       example:
         request_parameter_supported: true
@@ -34208,6 +38191,28 @@ components:
       - $ref: "#/components/schemas/EmailEnrollmentStarted"
       - $ref: "#/components/schemas/PushEnrollmentStarted"
       - $ref: "#/components/schemas/PasskeyEnrollmentStarted"
+    ActionRecord_outcome:
+      description: "For a record with the result pending: the answer that was recorded\
+        \ later. The record itself never changes. null while no answer is recorded,\
+        \ and for every other record."
+      example:
+        result: approved
+        recordId: recordId
+        recordedAt: 2000-01-23T04:56:07.000+00:00
+      nullable: true
+      properties:
+        result:
+          enum:
+          - approved
+          - denied
+          - expired
+          type: string
+        recordId:
+          type: string
+        recordedAt:
+          format: date-time
+          type: string
+      type: object
     PoppyDocument_organization:
       example:
         logo_uri: https://openapi-generator.tech
@@ -35118,6 +39123,18 @@ components:
           type: string
         authorization_configured:
           type: boolean
+      type: object
+    AdminAgentStopsRulesUpdateRequest_rules_value:
+      properties:
+        enabled:
+          type: boolean
+        threshold:
+          type: integer
+        response:
+          enum:
+          - alert
+          - suspend
+          type: string
       type: object
     CreateClientResponse_data:
       allOf:

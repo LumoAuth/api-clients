@@ -25,6 +25,18 @@ type AdminTetherSettingsGetResponseData struct {
 	RetentionDays NullableInt32 `json:"retention_days,omitempty"`
 	// The period in force: the shorter of the own period and the plan's. null: no limit.
 	EffectiveRetentionDays NullableInt32 `json:"effective_retention_days,omitempty"`
+	// What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done.
+	Mode *string `json:"mode,omitempty"`
+	// Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce.
+	ModeReason NullableString `json:"mode_reason,omitempty"`
+	// Lumo Tether device seats that the organization holds. Rules deny while every enrolled device has a seat.
+	DeviceSeats *int32 `json:"device_seats,omitempty"`
+	// Devices that hold a place now: active devices, and waiting ones while approval is required.
+	Devices *int32 `json:"devices,omitempty"`
+	// How many devices the organization may have. The larger of free_devices and device_seats; exactly device_seats while the mode is enforce for the plan. null: no limit.
+	DeviceAllowance NullableInt32 `json:"device_allowance,omitempty"`
+	// Devices that every plan records at no charge.
+	FreeDevices *int32 `json:"free_devices,omitempty"`
 }
 
 // NewAdminTetherSettingsGetResponseData instantiates a new AdminTetherSettingsGetResponseData object
@@ -160,6 +172,218 @@ func (o *AdminTetherSettingsGetResponseData) UnsetEffectiveRetentionDays() {
 	o.EffectiveRetentionDays.Unset()
 }
 
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *AdminTetherSettingsGetResponseData) GetMode() string {
+	if o == nil || IsNil(o.Mode) {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminTetherSettingsGetResponseData) GetModeOk() (*string, bool) {
+	if o == nil || IsNil(o.Mode) {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *AdminTetherSettingsGetResponseData) HasMode() bool {
+	if o != nil && !IsNil(o.Mode) {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *AdminTetherSettingsGetResponseData) SetMode(v string) {
+	o.Mode = &v
+}
+
+// GetModeReason returns the ModeReason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AdminTetherSettingsGetResponseData) GetModeReason() string {
+	if o == nil || IsNil(o.ModeReason.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ModeReason.Get()
+}
+
+// GetModeReasonOk returns a tuple with the ModeReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AdminTetherSettingsGetResponseData) GetModeReasonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ModeReason.Get(), o.ModeReason.IsSet()
+}
+
+// HasModeReason returns a boolean if a field has been set.
+func (o *AdminTetherSettingsGetResponseData) HasModeReason() bool {
+	if o != nil && o.ModeReason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetModeReason gets a reference to the given NullableString and assigns it to the ModeReason field.
+func (o *AdminTetherSettingsGetResponseData) SetModeReason(v string) {
+	o.ModeReason.Set(&v)
+}
+// SetModeReasonNil sets the value for ModeReason to be an explicit nil
+func (o *AdminTetherSettingsGetResponseData) SetModeReasonNil() {
+	o.ModeReason.Set(nil)
+}
+
+// UnsetModeReason ensures that no value is present for ModeReason, not even an explicit nil
+func (o *AdminTetherSettingsGetResponseData) UnsetModeReason() {
+	o.ModeReason.Unset()
+}
+
+// GetDeviceSeats returns the DeviceSeats field value if set, zero value otherwise.
+func (o *AdminTetherSettingsGetResponseData) GetDeviceSeats() int32 {
+	if o == nil || IsNil(o.DeviceSeats) {
+		var ret int32
+		return ret
+	}
+	return *o.DeviceSeats
+}
+
+// GetDeviceSeatsOk returns a tuple with the DeviceSeats field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminTetherSettingsGetResponseData) GetDeviceSeatsOk() (*int32, bool) {
+	if o == nil || IsNil(o.DeviceSeats) {
+		return nil, false
+	}
+	return o.DeviceSeats, true
+}
+
+// HasDeviceSeats returns a boolean if a field has been set.
+func (o *AdminTetherSettingsGetResponseData) HasDeviceSeats() bool {
+	if o != nil && !IsNil(o.DeviceSeats) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceSeats gets a reference to the given int32 and assigns it to the DeviceSeats field.
+func (o *AdminTetherSettingsGetResponseData) SetDeviceSeats(v int32) {
+	o.DeviceSeats = &v
+}
+
+// GetDevices returns the Devices field value if set, zero value otherwise.
+func (o *AdminTetherSettingsGetResponseData) GetDevices() int32 {
+	if o == nil || IsNil(o.Devices) {
+		var ret int32
+		return ret
+	}
+	return *o.Devices
+}
+
+// GetDevicesOk returns a tuple with the Devices field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminTetherSettingsGetResponseData) GetDevicesOk() (*int32, bool) {
+	if o == nil || IsNil(o.Devices) {
+		return nil, false
+	}
+	return o.Devices, true
+}
+
+// HasDevices returns a boolean if a field has been set.
+func (o *AdminTetherSettingsGetResponseData) HasDevices() bool {
+	if o != nil && !IsNil(o.Devices) {
+		return true
+	}
+
+	return false
+}
+
+// SetDevices gets a reference to the given int32 and assigns it to the Devices field.
+func (o *AdminTetherSettingsGetResponseData) SetDevices(v int32) {
+	o.Devices = &v
+}
+
+// GetDeviceAllowance returns the DeviceAllowance field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AdminTetherSettingsGetResponseData) GetDeviceAllowance() int32 {
+	if o == nil || IsNil(o.DeviceAllowance.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.DeviceAllowance.Get()
+}
+
+// GetDeviceAllowanceOk returns a tuple with the DeviceAllowance field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AdminTetherSettingsGetResponseData) GetDeviceAllowanceOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DeviceAllowance.Get(), o.DeviceAllowance.IsSet()
+}
+
+// HasDeviceAllowance returns a boolean if a field has been set.
+func (o *AdminTetherSettingsGetResponseData) HasDeviceAllowance() bool {
+	if o != nil && o.DeviceAllowance.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceAllowance gets a reference to the given NullableInt32 and assigns it to the DeviceAllowance field.
+func (o *AdminTetherSettingsGetResponseData) SetDeviceAllowance(v int32) {
+	o.DeviceAllowance.Set(&v)
+}
+// SetDeviceAllowanceNil sets the value for DeviceAllowance to be an explicit nil
+func (o *AdminTetherSettingsGetResponseData) SetDeviceAllowanceNil() {
+	o.DeviceAllowance.Set(nil)
+}
+
+// UnsetDeviceAllowance ensures that no value is present for DeviceAllowance, not even an explicit nil
+func (o *AdminTetherSettingsGetResponseData) UnsetDeviceAllowance() {
+	o.DeviceAllowance.Unset()
+}
+
+// GetFreeDevices returns the FreeDevices field value if set, zero value otherwise.
+func (o *AdminTetherSettingsGetResponseData) GetFreeDevices() int32 {
+	if o == nil || IsNil(o.FreeDevices) {
+		var ret int32
+		return ret
+	}
+	return *o.FreeDevices
+}
+
+// GetFreeDevicesOk returns a tuple with the FreeDevices field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminTetherSettingsGetResponseData) GetFreeDevicesOk() (*int32, bool) {
+	if o == nil || IsNil(o.FreeDevices) {
+		return nil, false
+	}
+	return o.FreeDevices, true
+}
+
+// HasFreeDevices returns a boolean if a field has been set.
+func (o *AdminTetherSettingsGetResponseData) HasFreeDevices() bool {
+	if o != nil && !IsNil(o.FreeDevices) {
+		return true
+	}
+
+	return false
+}
+
+// SetFreeDevices gets a reference to the given int32 and assigns it to the FreeDevices field.
+func (o *AdminTetherSettingsGetResponseData) SetFreeDevices(v int32) {
+	o.FreeDevices = &v
+}
+
 func (o AdminTetherSettingsGetResponseData) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -178,6 +402,24 @@ func (o AdminTetherSettingsGetResponseData) ToMap() (map[string]interface{}, err
 	}
 	if o.EffectiveRetentionDays.IsSet() {
 		toSerialize["effective_retention_days"] = o.EffectiveRetentionDays.Get()
+	}
+	if !IsNil(o.Mode) {
+		toSerialize["mode"] = o.Mode
+	}
+	if o.ModeReason.IsSet() {
+		toSerialize["mode_reason"] = o.ModeReason.Get()
+	}
+	if !IsNil(o.DeviceSeats) {
+		toSerialize["device_seats"] = o.DeviceSeats
+	}
+	if !IsNil(o.Devices) {
+		toSerialize["devices"] = o.Devices
+	}
+	if o.DeviceAllowance.IsSet() {
+		toSerialize["device_allowance"] = o.DeviceAllowance.Get()
+	}
+	if !IsNil(o.FreeDevices) {
+		toSerialize["free_devices"] = o.FreeDevices
 	}
 	return toSerialize, nil
 }

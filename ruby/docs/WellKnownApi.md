@@ -8,6 +8,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**get_jwks**](WellKnownApi.md#get_jwks) | **GET** /orgs/{orgId}/api/v1/.well-known/jwks.json | JSON Web Key Set (RFC 7517) |
 | [**get_openid_configuration**](WellKnownApi.md#get_openid_configuration) | **GET** /orgs/{orgId}/api/v1/.well-known/openid-configuration | OpenID Provider configuration (OIDC Discovery 1.0) |
 | [**get_ssf_configuration**](WellKnownApi.md#get_ssf_configuration) | **GET** /orgs/{orgId}/api/v1/.well-known/ssf-configuration | SSF transmitter configuration metadata |
+| [**oauth_cli_client_metadata**](WellKnownApi.md#oauth_cli_client_metadata) | **GET** /orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json | Client ID Metadata Document of the LumoAuth CLI |
 
 
 ## get_authorization_server_metadata
@@ -253,6 +254,70 @@ end
 ### Return type
 
 [**GetSsfConfigurationResponse**](GetSsfConfigurationResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## oauth_cli_client_metadata
+
+> <OauthCliClientMetadataResponse> oauth_cli_client_metadata(org_id)
+
+Client ID Metadata Document of the LumoAuth CLI
+
+Public and cacheable. The document that the LumoAuth command line tool names as its `client_id` when it signs a developer in with the authorization code flow on a loopback address (`lumo mcp doctor --interactive`). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as `lumoauth_cli_client_id`.
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+
+api_instance = LumoAuthApiClient::WellKnownApi.new
+org_id = 'org_id_example' # String | 
+
+begin
+  # Client ID Metadata Document of the LumoAuth CLI
+  result = api_instance.oauth_cli_client_metadata(org_id)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling WellKnownApi->oauth_cli_client_metadata: #{e}"
+end
+```
+
+#### Using the oauth_cli_client_metadata_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<OauthCliClientMetadataResponse>, Integer, Hash)> oauth_cli_client_metadata_with_http_info(org_id)
+
+```ruby
+begin
+  # Client ID Metadata Document of the LumoAuth CLI
+  data, status_code, headers = api_instance.oauth_cli_client_metadata_with_http_info(org_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <OauthCliClientMetadataResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling WellKnownApi->oauth_cli_client_metadata_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+
+### Return type
+
+[**OauthCliClientMetadataResponse**](OauthCliClientMetadataResponse.md)
 
 ### Authorization
 

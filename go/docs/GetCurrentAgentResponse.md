@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Identity** | Pointer to [**GetCurrentAgentResponseIdentity**](GetCurrentAgentResponseIdentity.md) |  | [optional] 
 **Capabilities** | Pointer to **[]string** |  | [optional] 
+**Owner** | Pointer to [**NullableGetCurrentAgentResponseOwner**](GetCurrentAgentResponseOwner.md) |  | [optional] 
 **Workspace** | Pointer to [**GetCurrentAgentResponseWorkspace**](GetCurrentAgentResponseWorkspace.md) |  | [optional] 
 
 ## Methods
@@ -77,6 +78,41 @@ SetCapabilities sets Capabilities field to given value.
 
 HasCapabilities returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *GetCurrentAgentResponse) GetOwner() GetCurrentAgentResponseOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *GetCurrentAgentResponse) GetOwnerOk() (*GetCurrentAgentResponseOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *GetCurrentAgentResponse) SetOwner(v GetCurrentAgentResponseOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *GetCurrentAgentResponse) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *GetCurrentAgentResponse) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *GetCurrentAgentResponse) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetWorkspace
 
 `func (o *GetCurrentAgentResponse) GetWorkspace() GetCurrentAgentResponseWorkspace`

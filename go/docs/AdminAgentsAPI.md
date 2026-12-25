@@ -4,6 +4,11 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**AdminAgentLimitsCreate**](AdminAgentsAPI.md#AdminAgentLimitsCreate) | **Post** /orgs/{orgId}/api/v1/admin/agent-limits | Create a limit rule
+[**AdminAgentLimitsDelete**](AdminAgentsAPI.md#AdminAgentLimitsDelete) | **Delete** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Delete a limit rule
+[**AdminAgentLimitsGet**](AdminAgentsAPI.md#AdminAgentLimitsGet) | **Get** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Get a limit rule
+[**AdminAgentLimitsList**](AdminAgentsAPI.md#AdminAgentLimitsList) | **Get** /orgs/{orgId}/api/v1/admin/agent-limits | List limit rules
+[**AdminAgentLimitsUpdate**](AdminAgentsAPI.md#AdminAgentLimitsUpdate) | **Patch** /orgs/{orgId}/api/v1/admin/agent-limits/{limitId} | Change a limit rule
 [**AdminAgentsActivate**](AdminAgentsAPI.md#AdminAgentsActivate) | **Post** /orgs/{orgId}/api/v1/admin/agents/{agentId}/activate | Activate an agent
 [**AdminAgentsAgentsDisable**](AdminAgentsAPI.md#AdminAgentsAgentsDisable) | **Post** /orgs/{orgId}/api/v1/admin/agents/{agentId}/disable | Disable agent
 [**AdminAgentsAgentsEnable**](AdminAgentsAPI.md#AdminAgentsAgentsEnable) | **Post** /orgs/{orgId}/api/v1/admin/agents/{agentId}/enable | Enable agent
@@ -22,6 +27,371 @@ Method | HTTP request | Description
 [**PatchAdminAgentsUpdate**](AdminAgentsAPI.md#PatchAdminAgentsUpdate) | **Patch** /orgs/{orgId}/api/v1/admin/agents/{agentId} | Update an existing agent
 [**PutAdminAgentsUpdate**](AdminAgentsAPI.md#PutAdminAgentsUpdate) | **Put** /orgs/{orgId}/api/v1/admin/agents/{agentId} | Update an existing agent
 
+
+
+## AdminAgentLimitsCreate
+
+> AdminAgentLimitsCreateResponse AdminAgentLimitsCreate(ctx, orgId).AdminAgentLimitsCreateRequest(adminAgentLimitsCreateRequest).Execute()
+
+Create a limit rule
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	adminAgentLimitsCreateRequest := *openapiclient.NewAdminAgentLimitsCreateRequest("refunds:create", "day") // AdminAgentLimitsCreateRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminAgentsAPI.AdminAgentLimitsCreate(context.Background(), orgId).AdminAgentLimitsCreateRequest(adminAgentLimitsCreateRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminAgentsAPI.AdminAgentLimitsCreate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminAgentLimitsCreate`: AdminAgentLimitsCreateResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminAgentsAPI.AdminAgentLimitsCreate`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminAgentLimitsCreateRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **adminAgentLimitsCreateRequest** | [**AdminAgentLimitsCreateRequest**](AdminAgentLimitsCreateRequest.md) |  | 
+
+### Return type
+
+[**AdminAgentLimitsCreateResponse**](AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminAgentLimitsDelete
+
+> MessageResponse AdminAgentLimitsDelete(ctx, orgId, limitId).Execute()
+
+Delete a limit rule
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	limitId := "limitId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminAgentsAPI.AdminAgentLimitsDelete(context.Background(), orgId, limitId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminAgentsAPI.AdminAgentLimitsDelete``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminAgentLimitsDelete`: MessageResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminAgentsAPI.AdminAgentLimitsDelete`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**limitId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminAgentLimitsDeleteRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminAgentLimitsGet
+
+> AdminAgentLimitsCreateResponse AdminAgentLimitsGet(ctx, orgId, limitId).Execute()
+
+Get a limit rule
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	limitId := "limitId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminAgentsAPI.AdminAgentLimitsGet(context.Background(), orgId, limitId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminAgentsAPI.AdminAgentLimitsGet``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminAgentLimitsGet`: AdminAgentLimitsCreateResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminAgentsAPI.AdminAgentLimitsGet`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**limitId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminAgentLimitsGetRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**AdminAgentLimitsCreateResponse**](AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminAgentLimitsList
+
+> AdminAgentLimitsListResponse AdminAgentLimitsList(ctx, orgId).AgentId(agentId).Execute()
+
+List limit rules
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	agentId := "agentId_example" // string | Only the rules written for this agent. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminAgentsAPI.AdminAgentLimitsList(context.Background(), orgId).AgentId(agentId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminAgentsAPI.AdminAgentLimitsList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminAgentLimitsList`: AdminAgentLimitsListResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminAgentsAPI.AdminAgentLimitsList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminAgentLimitsListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **agentId** | **string** | Only the rules written for this agent. | 
+
+### Return type
+
+[**AdminAgentLimitsListResponse**](AdminAgentLimitsListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AdminAgentLimitsUpdate
+
+> AdminAgentLimitsCreateResponse AdminAgentLimitsUpdate(ctx, orgId, limitId).AdminAgentLimitsUpdateRequest(adminAgentLimitsUpdateRequest).Execute()
+
+Change a limit rule
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	limitId := "limitId_example" // string | 
+	adminAgentLimitsUpdateRequest := *openapiclient.NewAdminAgentLimitsUpdateRequest() // AdminAgentLimitsUpdateRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AdminAgentsAPI.AdminAgentLimitsUpdate(context.Background(), orgId, limitId).AdminAgentLimitsUpdateRequest(adminAgentLimitsUpdateRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AdminAgentsAPI.AdminAgentLimitsUpdate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AdminAgentLimitsUpdate`: AdminAgentLimitsCreateResponse
+	fmt.Fprintf(os.Stdout, "Response from `AdminAgentsAPI.AdminAgentLimitsUpdate`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**limitId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAdminAgentLimitsUpdateRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **adminAgentLimitsUpdateRequest** | [**AdminAgentLimitsUpdateRequest**](AdminAgentLimitsUpdateRequest.md) |  | 
+
+### Return type
+
+[**AdminAgentLimitsCreateResponse**](AdminAgentLimitsCreateResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## AdminAgentsActivate

@@ -21,15 +21,19 @@ module LumoAuthApiClient
     # Optional subset of the agent's capabilities to carry in the token. Omit for all of them; a scope the agent does not have is rejected with 400.
     attr_accessor :scopes
 
-    # Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server's token lifetime. Servers that require DPoP are refused with 400.
+    # Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server's token lifetime. A server that requires DPoP needs `dpopJkt` too.
     attr_accessor :resource
+
+    # Optional. The RFC 7638 SHA-256 thumbprint of the public JWK of the key that will present the token. The token then carries it as `cnf.jkt` (RFC 9449), `tokenType` is `DPoP`, and every request with the token needs a DPoP proof signed with that key. Required for an agent that only takes DPoP-bound tokens and for an MCP server that requires DPoP. The spelling `dpop_jkt` is accepted too.
+    attr_accessor :dpop_jkt
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'expires_in' => :'expiresIn',
         :'scopes' => :'scopes',
-        :'resource' => :'resource'
+        :'resource' => :'resource',
+        :'dpop_jkt' => :'dpopJkt'
       }
     end
 
@@ -48,7 +52,8 @@ module LumoAuthApiClient
       {
         :'expires_in' => :'Integer',
         :'scopes' => :'Array<String>',
-        :'resource' => :'String'
+        :'resource' => :'String',
+        :'dpop_jkt' => :'String'
       }
     end
 
@@ -87,6 +92,10 @@ module LumoAuthApiClient
       if attributes.key?(:'resource')
         self.resource = attributes[:'resource']
       end
+
+      if attributes.key?(:'dpop_jkt')
+        self.dpop_jkt = attributes[:'dpop_jkt']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -94,6 +103,11 @@ module LumoAuthApiClient
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      pattern = Regexp.new(/^[A-Za-z0-9_-]{43}$/)
+      if !@dpop_jkt.nil? && @dpop_jkt !~ pattern
+        invalid_properties.push("invalid value for \"dpop_jkt\", must conform to the pattern #{pattern}.")
+      end
+
       invalid_properties
     end
 
@@ -101,7 +115,23 @@ module LumoAuthApiClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@dpop_jkt.nil? && @dpop_jkt !~ Regexp.new(/^[A-Za-z0-9_-]{43}$/)
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] dpop_jkt Value to be assigned
+    def dpop_jkt=(dpop_jkt)
+      if dpop_jkt.nil?
+        fail ArgumentError, 'dpop_jkt cannot be nil'
+      end
+
+      pattern = Regexp.new(/^[A-Za-z0-9_-]{43}$/)
+      if dpop_jkt !~ pattern
+        fail ArgumentError, "invalid value for \"dpop_jkt\", must conform to the pattern #{pattern}."
+      end
+
+      @dpop_jkt = dpop_jkt
     end
 
     # Checks equality by comparing each attribute.
@@ -111,7 +141,8 @@ module LumoAuthApiClient
       self.class == o.class &&
           expires_in == o.expires_in &&
           scopes == o.scopes &&
-          resource == o.resource
+          resource == o.resource &&
+          dpop_jkt == o.dpop_jkt
     end
 
     # @see the `==` method
@@ -123,7 +154,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [expires_in, scopes, resource].hash
+      [expires_in, scopes, resource, dpop_jkt].hash
     end
 
     # Builds the object from hash

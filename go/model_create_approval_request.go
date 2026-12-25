@@ -26,10 +26,11 @@ type CreateApprovalRequest struct {
 	Reason *string `json:"reason,omitempty"`
 	// One of low, medium, high, critical.
 	Impact *string `json:"impact,omitempty"`
-	// User id or email the agent acts for (delegation required). When it is the agent's owner, the request also goes to the organization's Slack and Discord approval channels that have agent approvals switched on.
-	OnBehalfOf *string `json:"on_behalf_of,omitempty"`
+	// Leave it out (or send null) to ask the agent's own owner: that form is on every plan, needs no delegation switch, always waits in the owner's approvals inbox in the portal, and counts against the plan's monthly agent approvals. A user id or email asks that user instead and needs \"May act on behalf of users\" on the agent, also when it names the owner. A request for the owner also goes to the owner's LumoAuth app and to the organization's Slack and Discord approval channels that have agent approvals switched on.
+	OnBehalfOf NullableString `json:"on_behalf_of,omitempty"`
 	// Seconds the person has to answer (60-600, default 120). An integer outside the range is clamped.
 	ExpiresIn *int32 `json:"expires_in,omitempty"`
+	AuthorizationDetails *CreateApprovalRequestAuthorizationDetails `json:"authorization_details,omitempty"`
 	Meta *CreateApprovalRequestMeta `json:"meta,omitempty"`
 }
 
@@ -150,36 +151,46 @@ func (o *CreateApprovalRequest) SetImpact(v string) {
 	o.Impact = &v
 }
 
-// GetOnBehalfOf returns the OnBehalfOf field value if set, zero value otherwise.
+// GetOnBehalfOf returns the OnBehalfOf field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CreateApprovalRequest) GetOnBehalfOf() string {
-	if o == nil || IsNil(o.OnBehalfOf) {
+	if o == nil || IsNil(o.OnBehalfOf.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.OnBehalfOf
+	return *o.OnBehalfOf.Get()
 }
 
 // GetOnBehalfOfOk returns a tuple with the OnBehalfOf field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CreateApprovalRequest) GetOnBehalfOfOk() (*string, bool) {
-	if o == nil || IsNil(o.OnBehalfOf) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OnBehalfOf, true
+	return o.OnBehalfOf.Get(), o.OnBehalfOf.IsSet()
 }
 
 // HasOnBehalfOf returns a boolean if a field has been set.
 func (o *CreateApprovalRequest) HasOnBehalfOf() bool {
-	if o != nil && !IsNil(o.OnBehalfOf) {
+	if o != nil && o.OnBehalfOf.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetOnBehalfOf gets a reference to the given string and assigns it to the OnBehalfOf field.
+// SetOnBehalfOf gets a reference to the given NullableString and assigns it to the OnBehalfOf field.
 func (o *CreateApprovalRequest) SetOnBehalfOf(v string) {
-	o.OnBehalfOf = &v
+	o.OnBehalfOf.Set(&v)
+}
+// SetOnBehalfOfNil sets the value for OnBehalfOf to be an explicit nil
+func (o *CreateApprovalRequest) SetOnBehalfOfNil() {
+	o.OnBehalfOf.Set(nil)
+}
+
+// UnsetOnBehalfOf ensures that no value is present for OnBehalfOf, not even an explicit nil
+func (o *CreateApprovalRequest) UnsetOnBehalfOf() {
+	o.OnBehalfOf.Unset()
 }
 
 // GetExpiresIn returns the ExpiresIn field value if set, zero value otherwise.
@@ -212,6 +223,38 @@ func (o *CreateApprovalRequest) HasExpiresIn() bool {
 // SetExpiresIn gets a reference to the given int32 and assigns it to the ExpiresIn field.
 func (o *CreateApprovalRequest) SetExpiresIn(v int32) {
 	o.ExpiresIn = &v
+}
+
+// GetAuthorizationDetails returns the AuthorizationDetails field value if set, zero value otherwise.
+func (o *CreateApprovalRequest) GetAuthorizationDetails() CreateApprovalRequestAuthorizationDetails {
+	if o == nil || IsNil(o.AuthorizationDetails) {
+		var ret CreateApprovalRequestAuthorizationDetails
+		return ret
+	}
+	return *o.AuthorizationDetails
+}
+
+// GetAuthorizationDetailsOk returns a tuple with the AuthorizationDetails field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateApprovalRequest) GetAuthorizationDetailsOk() (*CreateApprovalRequestAuthorizationDetails, bool) {
+	if o == nil || IsNil(o.AuthorizationDetails) {
+		return nil, false
+	}
+	return o.AuthorizationDetails, true
+}
+
+// HasAuthorizationDetails returns a boolean if a field has been set.
+func (o *CreateApprovalRequest) HasAuthorizationDetails() bool {
+	if o != nil && !IsNil(o.AuthorizationDetails) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthorizationDetails gets a reference to the given CreateApprovalRequestAuthorizationDetails and assigns it to the AuthorizationDetails field.
+func (o *CreateApprovalRequest) SetAuthorizationDetails(v CreateApprovalRequestAuthorizationDetails) {
+	o.AuthorizationDetails = &v
 }
 
 // GetMeta returns the Meta field value if set, zero value otherwise.
@@ -265,11 +308,14 @@ func (o CreateApprovalRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Impact) {
 		toSerialize["impact"] = o.Impact
 	}
-	if !IsNil(o.OnBehalfOf) {
-		toSerialize["on_behalf_of"] = o.OnBehalfOf
+	if o.OnBehalfOf.IsSet() {
+		toSerialize["on_behalf_of"] = o.OnBehalfOf.Get()
 	}
 	if !IsNil(o.ExpiresIn) {
 		toSerialize["expires_in"] = o.ExpiresIn
+	}
+	if !IsNil(o.AuthorizationDetails) {
+		toSerialize["authorization_details"] = o.AuthorizationDetails
 	}
 	if !IsNil(o.Meta) {
 		toSerialize["meta"] = o.Meta

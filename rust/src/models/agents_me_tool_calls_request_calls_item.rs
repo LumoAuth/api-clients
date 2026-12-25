@@ -37,6 +37,15 @@ pub struct AgentsMeToolCallsRequestCallsItem {
     /// A short code for a failed call, never a message.
     #[serde(rename = "error_code", skip_serializing_if = "Option::is_none")]
     pub error_code: Option<String>,
+    /// The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent.
+    #[serde(rename = "action_id", skip_serializing_if = "Option::is_none")]
+    pub action_id: Option<String>,
+    /// The task that the call belongs to.
+    #[serde(rename = "task_id", skip_serializing_if = "Option::is_none")]
+    pub task_id: Option<String>,
+    /// W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used.
+    #[serde(rename = "traceparent", skip_serializing_if = "Option::is_none")]
+    pub traceparent: Option<String>,
 }
 
 impl AgentsMeToolCallsRequestCallsItem {
@@ -51,6 +60,9 @@ impl AgentsMeToolCallsRequestCallsItem {
             audit_id: None,
             occurred_at: None,
             error_code: None,
+            action_id: None,
+            task_id: None,
+            traceparent: None,
         }
     }
 }

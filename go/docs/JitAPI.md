@@ -11,6 +11,8 @@ Method | HTTP request | Description
 [**EvaluateTask**](JitAPI.md#EvaluateTask) | **Post** /orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate | CAEP: Trigger continuous access evaluation for a task.
 [**GetRequestStatus**](JitAPI.md#GetRequestStatus) | **Get** /orgs/{orgId}/api/v1/jit/request/{requestId}/status | Get the status of a JIT permission request.
 [**GetRequestToken**](JitAPI.md#GetRequestToken) | **Post** /orgs/{orgId}/api/v1/jit/request/{requestId}/token | Exchange an approved JIT request for a downscoped token.
+[**JitPendingRequest**](JitAPI.md#JitPendingRequest) | **Get** /orgs/{orgId}/api/v1/jit/pending/{requestId} | One pending request of the review inbox
+[**JitRedeem**](JitAPI.md#JitRedeem) | **Post** /orgs/{orgId}/api/v1/jit/redeem | Spend one use of a just-in-time grant, for one exact call.
 [**ListPendingRequests**](JitAPI.md#ListPendingRequests) | **Get** /orgs/{orgId}/api/v1/jit/pending | Get pending HITL requests for the tenant.
 [**RequestPermission**](JitAPI.md#RequestPermission) | **Post** /orgs/{orgId}/api/v1/jit/request | Request a JIT permission using RFC 9396 authorization_details.
 
@@ -515,6 +517,151 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## JitPendingRequest
+
+> JitPendingRequestResponse JitPendingRequest(ctx, orgId, requestId).Execute()
+
+One pending request of the review inbox
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	requestId := "requestId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.JitAPI.JitPendingRequest(context.Background(), orgId, requestId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `JitAPI.JitPendingRequest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `JitPendingRequest`: JitPendingRequestResponse
+	fmt.Fprintf(os.Stdout, "Response from `JitAPI.JitPendingRequest`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**requestId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiJitPendingRequestRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**JitPendingRequestResponse**](JitPendingRequestResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## JitRedeem
+
+> JitRedeemResponse JitRedeem(ctx, orgId).JitRedeemRequest(jitRedeemRequest).Execute()
+
+Spend one use of a just-in-time grant, for one exact call.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	jitRedeemRequest := *openapiclient.NewJitRedeemRequest() // JitRedeemRequest |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.JitAPI.JitRedeem(context.Background(), orgId).JitRedeemRequest(jitRedeemRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `JitAPI.JitRedeem``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `JitRedeem`: JitRedeemResponse
+	fmt.Fprintf(os.Stdout, "Response from `JitAPI.JitRedeem`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiJitRedeemRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **jitRedeemRequest** | [**JitRedeemRequest**](JitRedeemRequest.md) |  | 
+
+### Return type
+
+[**JitRedeemResponse**](JitRedeemResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

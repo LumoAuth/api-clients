@@ -32,6 +32,8 @@ public struct AgentsMeToolCallsRequestCallsItem: Codable, JSONEncodable, Hashabl
     public static let argumentsSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
     public static let auditIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{16}$/")
     public static let errorCodeRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[A-Za-z0-9_.:-]{1,64}$/")
+    public static let actionIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^act_[0-9a-f]{24}$/")
+    public static let taskIdRule = StringRule(minLength: nil, maxLength: 100, pattern: nil)
     public var tool: String
     /** The MCP server the tool belongs to, when it has one. */
     public var serverId: String?
@@ -47,8 +49,14 @@ public struct AgentsMeToolCallsRequestCallsItem: Codable, JSONEncodable, Hashabl
     public var occurredAt: Date?
     /** A short code for a failed call, never a message. */
     public var errorCode: String?
+    /** The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent. */
+    public var actionId: String?
+    /** The task that the call belongs to. */
+    public var taskId: String?
+    /** W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used. */
+    public var traceparent: String?
 
-    public init(tool: String, serverId: String? = nil, decision: Decision, outcome: Outcome? = nil, durationMs: Int? = nil, argumentsSha256: String? = nil, auditId: String? = nil, occurredAt: Date? = nil, errorCode: String? = nil) {
+    public init(tool: String, serverId: String? = nil, decision: Decision, outcome: Outcome? = nil, durationMs: Int? = nil, argumentsSha256: String? = nil, auditId: String? = nil, occurredAt: Date? = nil, errorCode: String? = nil, actionId: String? = nil, taskId: String? = nil, traceparent: String? = nil) {
         self.tool = tool
         self.serverId = serverId
         self.decision = decision
@@ -58,6 +66,9 @@ public struct AgentsMeToolCallsRequestCallsItem: Codable, JSONEncodable, Hashabl
         self.auditId = auditId
         self.occurredAt = occurredAt
         self.errorCode = errorCode
+        self.actionId = actionId
+        self.taskId = taskId
+        self.traceparent = traceparent
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -70,6 +81,9 @@ public struct AgentsMeToolCallsRequestCallsItem: Codable, JSONEncodable, Hashabl
         case auditId = "audit_id"
         case occurredAt = "occurred_at"
         case errorCode = "error_code"
+        case actionId = "action_id"
+        case taskId = "task_id"
+        case traceparent
     }
 
     // Encodable protocol methods
@@ -85,6 +99,9 @@ public struct AgentsMeToolCallsRequestCallsItem: Codable, JSONEncodable, Hashabl
         try container.encodeIfPresent(auditId, forKey: .auditId)
         try container.encodeIfPresent(occurredAt, forKey: .occurredAt)
         try container.encodeIfPresent(errorCode, forKey: .errorCode)
+        try container.encodeIfPresent(actionId, forKey: .actionId)
+        try container.encodeIfPresent(taskId, forKey: .taskId)
+        try container.encodeIfPresent(traceparent, forKey: .traceparent)
     }
 }
 

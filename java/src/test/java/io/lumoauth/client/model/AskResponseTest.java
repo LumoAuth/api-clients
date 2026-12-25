@@ -20,6 +20,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -78,11 +79,43 @@ public class AskResponseTest {
     }
 
     /**
+     * Test the property 'limit'
+     */
+    @Test
+    public void limitTest() {
+        // TODO: test limit
+    }
+
+    /**
+     * Test the property 'retryAfter'
+     */
+    @Test
+    public void retryAfterTest() {
+        // TODO: test retryAfter
+    }
+
+    /**
+     * Test the property 'needsApproval'
+     */
+    @Test
+    public void needsApprovalTest() {
+        // TODO: test needsApproval
+    }
+
+    /**
      * Test the property 'auditId'
      */
     @Test
     public void auditIdTest() {
         // TODO: test auditId
+    }
+
+    /**
+     * Test the property 'actionId'
+     */
+    @Test
+    public void actionIdTest() {
+        // TODO: test actionId
     }
 
 }

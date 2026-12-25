@@ -17,7 +17,13 @@ public struct AdminTetherRulesReplaceRequest: Codable, JSONEncodable, Hashable {
         case closed = "closed"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
+    public enum Mode: String, Codable, CaseIterable, CaseIterableDefaultsLast {
+        case enforce = "enforce"
+        case monitor = "monitor"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
+    }
     public static let messageRule = StringRule(minLength: nil, maxLength: 300, pattern: nil)
+    public static let askSecondsRule = NumericRule<Int>(minimum: 30, exclusiveMinimum: false, maximum: 300, exclusiveMaximum: false, multipleOf: nil)
     public static let listRule = ArrayRule(minItems: nil, maxItems: 200, uniqueItems: false)
     /** The version the change was made from. When the stored version is another one, nothing is changed and the answer is 409. Without it there is no such check. */
     public var version: Int?
@@ -25,12 +31,21 @@ public struct AdminTetherRulesReplaceRequest: Codable, JSONEncodable, Hashable {
     public var fail: Fail?
     /** What the coding agent is told when a rule blocks it. Not sent: no change. */
     public var message: String?
+    /** monitor: every rule records what it would have done and blocks nothing. enforce: Deny and Ask rules apply, except the rules that are in monitor mode themselves. A new organization starts with monitor. Not sent: no change. */
+    public var mode: Mode?
+    /** With mode monitor: the day (UTC) from which the rules enforce by themselves. null: until mode is set to enforce. Not sent: no change, and null when mode is sent as enforce. */
+    public var monitorUntil: Date?
+    /** How long an Ask rule waits for a person before the action is blocked. Not sent: no change. */
+    public var askSeconds: Int?
     public var list: [AdminTetherRulesReplaceRequestListItem]
 
-    public init(version: Int? = nil, fail: Fail? = nil, message: String? = nil, list: [AdminTetherRulesReplaceRequestListItem]) {
+    public init(version: Int? = nil, fail: Fail? = nil, message: String? = nil, mode: Mode? = nil, monitorUntil: Date? = nil, askSeconds: Int? = nil, list: [AdminTetherRulesReplaceRequestListItem]) {
         self.version = version
         self.fail = fail
         self.message = message
+        self.mode = mode
+        self.monitorUntil = monitorUntil
+        self.askSeconds = askSeconds
         self.list = list
     }
 
@@ -38,6 +53,9 @@ public struct AdminTetherRulesReplaceRequest: Codable, JSONEncodable, Hashable {
         case version
         case fail
         case message
+        case mode
+        case monitorUntil = "monitor_until"
+        case askSeconds = "ask_seconds"
         case list
     }
 
@@ -48,6 +66,9 @@ public struct AdminTetherRulesReplaceRequest: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(version, forKey: .version)
         try container.encodeIfPresent(fail, forKey: .fail)
         try container.encodeIfPresent(message, forKey: .message)
+        try container.encodeIfPresent(mode, forKey: .mode)
+        try container.encodeIfPresent(monitorUntil, forKey: .monitorUntil)
+        try container.encodeIfPresent(askSeconds, forKey: .askSeconds)
         try container.encode(list, forKey: .list)
     }
 }

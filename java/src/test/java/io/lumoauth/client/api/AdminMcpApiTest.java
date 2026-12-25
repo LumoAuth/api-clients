@@ -21,6 +21,12 @@ import io.lumoauth.client.model.AdminMcpServersGrantsRemoveResponse;
 import io.lumoauth.client.model.AdminMcpServersGrantsSetRequest;
 import io.lumoauth.client.model.AdminMcpServersGrantsSetResponse;
 import io.lumoauth.client.model.AdminMcpServersListResponse;
+import io.lumoauth.client.model.AdminMcpServersServerKeyCreateRequest;
+import io.lumoauth.client.model.AdminMcpServersServerKeyCreateResponse;
+import io.lumoauth.client.model.AdminMcpServersToolsApproveRequest;
+import io.lumoauth.client.model.AdminMcpServersToolsApproveResponse;
+import io.lumoauth.client.model.AdminMcpServersToolsKindRequest;
+import io.lumoauth.client.model.AdminMcpServersToolsListResponse;
 import io.lumoauth.client.model.AdminMcpServersUserGrantsListResponse;
 import io.lumoauth.client.model.AdminMcpServersUserGrantsRemoveResponse;
 import io.lumoauth.client.model.AdminMcpServersUserGrantsSetResponse;
@@ -138,6 +144,86 @@ public class AdminMcpApiTest {
         Integer limit = null;
         String search = null;
         AdminMcpServersListResponse response = api.adminMcpServersList(orgId, page, limit, search);
+        // TODO: test validations
+    }
+
+    /**
+     * Create or replace the server key of an MCP server
+     *
+     * The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (&#x60;server_key&#x60;, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With &#x60;public_key&#x60; it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminMcpServersServerKeyCreateTest() throws ApiException {
+        String orgId = null;
+        String serverId = null;
+        AdminMcpServersServerKeyCreateRequest adminMcpServersServerKeyCreateRequest = null;
+        AdminMcpServersServerKeyCreateResponse response = api.adminMcpServersServerKeyCreate(orgId, serverId, adminMcpServersServerKeyCreateRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Remove every server key of an MCP server
+     *
+     * After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminMcpServersServerKeyRevokeTest() throws ApiException {
+        String orgId = null;
+        String serverId = null;
+        MessageResponse response = api.adminMcpServersServerKeyRevoke(orgId, serverId);
+        // TODO: test validations
+    }
+
+    /**
+     * Approve tool definitions of an MCP server
+     *
+     * Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (&#x60;waiting_hash&#x60; from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send &#x60;\&quot;all\&quot;: true&#x60; with &#x60;waiting_version&#x60; from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; (name and hash of each waiting definition) as they are now.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminMcpServersToolsApproveTest() throws ApiException {
+        String orgId = null;
+        String serverId = null;
+        AdminMcpServersToolsApproveRequest adminMcpServersToolsApproveRequest = null;
+        AdminMcpServersToolsApproveResponse response = api.adminMcpServersToolsApprove(orgId, serverId, adminMcpServersToolsApproveRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Set the kind of a tool of an MCP server
+     *
+     * The kind (&#x60;read&#x60;, &#x60;write&#x60;, &#x60;execute&#x60;, &#x60;external&#x60;, &#x60;destructive&#x60; or &#x60;admin&#x60;) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. &#x60;kind: null&#x60; returns to that default. The list of tools shows the kind that they suggest now as &#x60;suggested_kind&#x60;.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminMcpServersToolsKindTest() throws ApiException {
+        String orgId = null;
+        String serverId = null;
+        AdminMcpServersToolsKindRequest adminMcpServersToolsKindRequest = null;
+        MessageResponse response = api.adminMcpServersToolsKind(orgId, serverId, adminMcpServersToolsKindRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * List the tools of an MCP server (tool inventory)
+     *
+     * The tools that the MCP server reported, each with its state: &#x60;approved&#x60;, &#x60;new&#x60; (never approved) or &#x60;changed&#x60; (a definition that differs from the approved one waits). A tool whose name cannot be granted (&#x60;grantable: false&#x60;) stays &#x60;new&#x60;, has no &#x60;waiting_hash&#x60; and cannot be approved. &#x60;include&#x3D;definitions&#x60; adds the approved and the waiting definition of each tool.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminMcpServersToolsListTest() throws ApiException {
+        String orgId = null;
+        String serverId = null;
+        String include = null;
+        String state = null;
+        AdminMcpServersToolsListResponse response = api.adminMcpServersToolsList(orgId, serverId, include, state);
         // TODO: test validations
     }
 

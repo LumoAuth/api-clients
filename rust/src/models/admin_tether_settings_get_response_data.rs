@@ -21,6 +21,24 @@ pub struct AdminTetherSettingsGetResponseData {
     /// The period in force: the shorter of the own period and the plan's. null: no limit.
     #[serde(rename = "effective_retention_days", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub effective_retention_days: Option<Option<i32>>,
+    /// What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done.
+    #[serde(rename = "mode", skip_serializing_if = "Option::is_none")]
+    pub mode: Option<Mode>,
+    /// Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce.
+    #[serde(rename = "mode_reason", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub mode_reason: Option<Option<ModeReason>>,
+    /// Lumo Tether device seats that the organization holds. Rules deny while every enrolled device has a seat.
+    #[serde(rename = "device_seats", skip_serializing_if = "Option::is_none")]
+    pub device_seats: Option<i32>,
+    /// Devices that hold a place now: active devices, and waiting ones while approval is required.
+    #[serde(rename = "devices", skip_serializing_if = "Option::is_none")]
+    pub devices: Option<i32>,
+    /// How many devices the organization may have. The larger of free_devices and device_seats; exactly device_seats while the mode is enforce for the plan. null: no limit.
+    #[serde(rename = "device_allowance", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub device_allowance: Option<Option<i32>>,
+    /// Devices that every plan records at no charge.
+    #[serde(rename = "free_devices", skip_serializing_if = "Option::is_none")]
+    pub free_devices: Option<i32>,
 }
 
 impl AdminTetherSettingsGetResponseData {
@@ -29,7 +47,49 @@ impl AdminTetherSettingsGetResponseData {
             require_device_approval: None,
             retention_days: None,
             effective_retention_days: None,
+            mode: None,
+            mode_reason: None,
+            device_seats: None,
+            devices: None,
+            device_allowance: None,
+            free_devices: None,
         }
+    }
+}
+/// What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Mode {
+    #[serde(rename = "enforce")]
+    Enforce,
+    #[serde(rename = "record")]
+    Record,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
+}
+
+impl Default for Mode {
+    fn default() -> Mode {
+        Self::Enforce
+    }
+}
+/// Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum ModeReason {
+    #[serde(rename = "plan")]
+    Plan,
+    #[serde(rename = "seats")]
+    Seats,
+    #[serde(rename = "trial")]
+    Trial,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
+}
+
+impl Default for ModeReason {
+    fn default() -> ModeReason {
+        Self::Plan
     }
 }
 

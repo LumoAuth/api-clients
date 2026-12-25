@@ -18,7 +18,7 @@ pub struct CheckPermissionsBulkRequest {
     /// Optional: resource_id and the slugs of defined environment attributes.
     #[serde(rename = "context", skip_serializing_if = "Option::is_none")]
     pub context: Option<std::collections::HashMap<String, serde_json::Value>>,
-    /// Optional: the user or agent to ask about ({\"type\": \"user\"|\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller. Another subject needs the authz.check permission or the authz:check scope.
+    /// Optional: the user or agent to ask about ({\"type\": \"user\"|\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller. Another subject needs the authz:check scope on the access token or API key.
     #[serde(rename = "subject", skip_serializing_if = "Option::is_none")]
     pub subject: Option<std::collections::HashMap<String, serde_json::Value>>,
 }

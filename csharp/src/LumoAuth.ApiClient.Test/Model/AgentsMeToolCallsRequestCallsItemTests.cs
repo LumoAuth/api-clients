@@ -135,5 +135,32 @@ namespace LumoAuth.ApiClient.Test.Model
         {
             // TODO unit test for the property 'ErrorCode'
         }
+
+        /// <summary>
+        /// Test the property 'ActionId'
+        /// </summary>
+        [Fact]
+        public void ActionIdTest()
+        {
+            // TODO unit test for the property 'ActionId'
+        }
+
+        /// <summary>
+        /// Test the property 'TaskId'
+        /// </summary>
+        [Fact]
+        public void TaskIdTest()
+        {
+            // TODO unit test for the property 'TaskId'
+        }
+
+        /// <summary>
+        /// Test the property 'Traceparent'
+        /// </summary>
+        [Fact]
+        public void TraceparentTest()
+        {
+            // TODO unit test for the property 'Traceparent'
+        }
     }
 }

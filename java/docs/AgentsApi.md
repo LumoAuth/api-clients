@@ -4,6 +4,8 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**actionRecordKeys**](AgentsApi.md#actionRecordKeys) | **GET** /orgs/{orgId}/api/v1/.well-known/action-record-keys.json | Public keys of the signed action records |
+| [**agentApprovalRedeem**](AgentsApi.md#agentApprovalRedeem) | **POST** /orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem | Spend one use of an approved action, for one exact call. |
 | [**agentsMeToolCalls**](AgentsApi.md#agentsMeToolCalls) | **POST** /orgs/{orgId}/api/v1/agents/me/tool-calls | Report the tool calls that the agent&#39;s host gated |
 | [**ask**](AgentsApi.md#ask) | **POST** /orgs/{orgId}/api/v1/agents/ask | Agent-friendly permission check (Natural Language style) |
 | [**attest**](AgentsApi.md#attest) | **POST** /orgs/{orgId}/api/v1/agents/{agentId}/attest | Workload attestation: exchange a cloud OIDC token for an agent access token |
@@ -19,13 +21,160 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**verifyAgentCard**](AgentsApi.md#verifyAgentCard) | **POST** /orgs/{orgId}/api/v1/agents/agent-card/verify | Verify a signed A2A agent card |
 
 
+<a id="actionRecordKeys"></a>
+# **actionRecordKeys**
+> ActionRecordKeysResponse actionRecordKeys(orgId)
+
+Public keys of the signed action records
+
+Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; &#x60;lumo_key_status&#x60; gives its state. Public and cacheable (Cache-Control: public, max-age&#x3D;3600). Do not use this document to verify tokens.
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.AgentsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+
+    AgentsApi apiInstance = new AgentsApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    try {
+      ActionRecordKeysResponse result = apiInstance.actionRecordKeys(orgId);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AgentsApi#actionRecordKeys");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+
+### Return type
+
+[**ActionRecordKeysResponse**](ActionRecordKeysResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | JWK Set |  -  |
+| **404** | invalid_tenant: unknown or inactive organization. |  -  |
+
+<a id="agentApprovalRedeem"></a>
+# **agentApprovalRedeem**
+> AgentApprovalRedeemResponse agentApprovalRedeem(orgId, token, agentApprovalRedeemRequest)
+
+Spend one use of an approved action, for one exact call.
+
+The agent&#39;s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;. An approval says yes once (or &#x60;max_uses&#x60; times), within ten minutes of the decision.
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.AgentsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure API key authorization: ApiKeyAuth
+    ApiKeyAuth ApiKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("ApiKeyAuth");
+    ApiKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //ApiKeyAuth.setApiKeyPrefix("Token");
+
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    AgentsApi apiInstance = new AgentsApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    String token = "token_example"; // String | 
+    AgentApprovalRedeemRequest agentApprovalRedeemRequest = new AgentApprovalRedeemRequest(); // AgentApprovalRedeemRequest | 
+    try {
+      AgentApprovalRedeemResponse result = apiInstance.agentApprovalRedeem(orgId, token, agentApprovalRedeemRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling AgentsApi#agentApprovalRedeem");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+| **token** | **String**|  | |
+| **agentApprovalRedeemRequest** | [**AgentApprovalRedeemRequest**](AgentApprovalRedeemRequest.md)|  | [optional] |
+
+### Return type
+
+[**AgentApprovalRedeemResponse**](AgentApprovalRedeemResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The use is spent. Run the call. |  -  |
+| **400** | Do not run the call. &#x60;invalid_request&#x60; (see &#x60;field&#x60;), &#x60;call_required&#x60; or &#x60;amount_required&#x60;. The body carries &#x60;redeemed: false&#x60;. |  -  |
+| **403** | Caller is not an agent, the request belongs to another agent, or the token is a test token or scope-narrowed. |  -  |
+| **404** | Organization or approval request not found. |  -  |
+| **409** | Do not run the call. &#x60;not_approved&#x60;, &#x60;call_mismatch&#x60;, &#x60;amount_mismatch&#x60; or &#x60;grant_used&#x60;. |  -  |
+| **410** | Do not run the call. &#x60;grant_not_active&#x60;: more than ten minutes passed since the decision. |  -  |
+| **429** | Do not run the call. &#x60;limit_exceeded&#x60; (a limit rule, with &#x60;limit&#x60; and &#x60;Retry-After&#x60;) or &#x60;rate_limited&#x60;. |  -  |
+| **503** | Do not run the call. The redemption could not be recorded. |  -  |
+
 <a id="agentsMeToolCalls"></a>
 # **agentsMeToolCalls**
 > AgentsMeToolCallsResponse agentsMeToolCalls(orgId, agentsMeToolCallsRequest)
 
 Report the tool calls that the agent&#39;s host gated
 
-Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
 
 ### Example
 ```java
@@ -171,7 +320,7 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Authorization decision for the requested action. |  -  |
-| **400** | Missing required field: action; invalid_request: audit is not denials or always; or invalid_action: an agent wrote the action in the dot form (invoices.read). Agents write &lt;resource&gt;:&lt;action&gt; (invoices:read); a user&#39;s action is a permission slug. |  -  |
+| **400** | Missing required field: action; invalid_request: audit is not denials or always, or arguments_digest is not sha256: and 64 hexadecimal characters; or invalid_action: an agent wrote the action in the dot form (invoices.read). Agents write &lt;resource&gt;:&lt;action&gt; (invoices:read); a user&#39;s action is a permission slug. |  -  |
 | **403** | plan_limit_reached: the Ask API calls that the plan includes for this month are used (plans without overage only). |  -  |
 | **429** | budget_exceeded: the agent budget is spent. Retry-After holds the seconds until the spent window starts again. |  -  |
 
@@ -409,11 +558,12 @@ public class Example {
 |-------------|-------------|------------------|
 | **201** | Approval request created and delivered (see &#x60;delivery&#x60;). |  -  |
 | **202** | User has no push device; an email sign-in fallback link was sent. |  -  |
-| **400** | Invalid JSON, task_id, reason, impact, expires_in or meta (invalid_meta names the field), or missing on_behalf_of. |  -  |
-| **403** | Caller is not an agent, belongs to another organization, presents a scope-narrowed token (insufficient_scope), or lacks delegation permission. |  -  |
+| **400** | Invalid JSON, task_id, reason, impact, expires_in, meta (invalid_meta names the field) or authorization_details (invalid_authorization_details names the field), or on_behalf_of_required: on_behalf_of was left out and the agent has no owner. |  -  |
+| **403** | Caller is not an agent, belongs to another organization, presents a scope-narrowed token (insufficient_scope), lacks delegation permission for a named user (delegation_not_permitted), or plan_limit_reached: the agent approvals that the plan includes for this month are used. |  -  |
+| **409** | owner_unavailable: on_behalf_of was left out and the owner&#39;s account cannot answer (deactivated, blocked or deleted). |  -  |
 | **404** | Organization or target user not found. |  -  |
 | **428** | User has no enrolled push device, no approval channel receives the request, and the email fallback could not be sent. |  -  |
-| **429** | Rate limited (per organization, agent and user). |  -  |
+| **429** | Rate limited (per organization, agent and user); &#x60;limit_exceeded&#x60;: a limit rule of the organization refuses the action (with &#x60;limit&#x60; and &#x60;Retry-After&#x60;); &#x60;too_many_pending_approvals&#x60;: too many requests of this agent, or for this person, already wait for an answer. |  -  |
 
 <a id="getAgentCard"></a>
 # **getAgentCard**

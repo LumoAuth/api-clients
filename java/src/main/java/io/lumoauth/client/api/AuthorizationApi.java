@@ -1555,7 +1555,7 @@ public class AuthorizationApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The userset tree for object#relation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Missing object/relation or malformed object identifier. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz.check permission or the authz:check scope. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz:check scope on the access token or API key. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call expandRelationCall(@javax.annotation.Nonnull ExpandRelationRequest expandRelationRequest, final ApiCallback _callback) throws ApiException {
@@ -1626,7 +1626,7 @@ public class AuthorizationApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The userset tree for object#relation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Missing object/relation or malformed object identifier. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz.check permission or the authz:check scope. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz:check scope on the access token or API key. </td><td>  -  </td></tr>
      </table>
      */
     public ExpandRelationResponse expandRelation(@javax.annotation.Nonnull ExpandRelationRequest expandRelationRequest) throws ApiException {
@@ -1646,7 +1646,7 @@ public class AuthorizationApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The userset tree for object#relation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Missing object/relation or malformed object identifier. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz.check permission or the authz:check scope. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz:check scope on the access token or API key. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<ExpandRelationResponse> expandRelationWithHttpInfo(@javax.annotation.Nonnull ExpandRelationRequest expandRelationRequest) throws ApiException {
@@ -1668,7 +1668,7 @@ public class AuthorizationApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The userset tree for object#relation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Missing object/relation or malformed object identifier. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz.check permission or the authz:check scope. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz:check scope on the access token or API key. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call expandRelationAsync(@javax.annotation.Nonnull ExpandRelationRequest expandRelationRequest, final ApiCallback<ExpandRelationResponse> _callback) throws ApiException {
@@ -1691,7 +1691,7 @@ public class AuthorizationApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The userset tree for object#relation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Missing object/relation or malformed object identifier. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz.check permission or the authz:check scope; or the token is for another organization. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz:check scope on the access token or API key; or the token is for another organization. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call expandRelationScopedCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull ExpandRelationRequest expandRelationRequest, final ApiCallback _callback) throws ApiException {
@@ -1769,7 +1769,7 @@ public class AuthorizationApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The userset tree for object#relation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Missing object/relation or malformed object identifier. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz.check permission or the authz:check scope; or the token is for another organization. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz:check scope on the access token or API key; or the token is for another organization. </td><td>  -  </td></tr>
      </table>
      */
     public ExpandRelationResponse expandRelationScoped(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull ExpandRelationRequest expandRelationRequest) throws ApiException {
@@ -1790,7 +1790,7 @@ public class AuthorizationApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The userset tree for object#relation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Missing object/relation or malformed object identifier. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz.check permission or the authz:check scope; or the token is for another organization. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz:check scope on the access token or API key; or the token is for another organization. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<ExpandRelationResponse> expandRelationScopedWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull ExpandRelationRequest expandRelationRequest) throws ApiException {
@@ -1813,7 +1813,7 @@ public class AuthorizationApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The userset tree for object#relation. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> Missing object/relation or malformed object identifier. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz.check permission or the authz:check scope; or the token is for another organization. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> insufficient_permissions — expand requires the authz:check scope on the access token or API key; or the token is for another organization. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call expandRelationScopedAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull ExpandRelationRequest expandRelationRequest, final ApiCallback<ExpandRelationResponse> _callback) throws ApiException {

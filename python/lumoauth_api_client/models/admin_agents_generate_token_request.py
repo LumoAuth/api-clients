@@ -18,8 +18,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,8 +30,19 @@ class AdminAgentsGenerateTokenRequest(BaseModel):
     """ # noqa: E501
     expires_in: Optional[StrictInt] = Field(default=None, description="Token lifetime in seconds. Default 3600, minimum 60, at most 86400 (24 hours). Above 3600 only together with `resource`: a long-lived token is always bound to one MCP server, never to the organization API.", alias="expiresIn")
     scopes: Optional[List[StrictStr]] = Field(default=None, description="Optional subset of the agent's capabilities to carry in the token. Omit for all of them; a scope the agent does not have is rejected with 400.")
-    resource: Optional[StrictStr] = Field(default=None, description="Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server's token lifetime. Servers that require DPoP are refused with 400.")
-    __properties: ClassVar[List[str]] = ["expiresIn", "scopes", "resource"]
+    resource: Optional[StrictStr] = Field(default=None, description="Optional resource URI of an active MCP server of this organization. The token is then audience-bound to that server (and no longer works on the LumoAuth API) and lives at most the server's token lifetime. A server that requires DPoP needs `dpopJkt` too.")
+    dpop_jkt: Optional[Annotated[str, Field(strict=True)]] = Field(default=None, description="Optional. The RFC 7638 SHA-256 thumbprint of the public JWK of the key that will present the token. The token then carries it as `cnf.jkt` (RFC 9449), `tokenType` is `DPoP`, and every request with the token needs a DPoP proof signed with that key. Required for an agent that only takes DPoP-bound tokens and for an MCP server that requires DPoP. The spelling `dpop_jkt` is accepted too.", alias="dpopJkt")
+    __properties: ClassVar[List[str]] = ["expiresIn", "scopes", "resource", "dpopJkt"]
+
+    @field_validator('dpop_jkt')
+    def dpop_jkt_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^[A-Za-z0-9_-]{43}$", value):
+            raise ValueError(r"must validate the regular expression /^[A-Za-z0-9_-]{43}$/")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -85,7 +97,8 @@ class AdminAgentsGenerateTokenRequest(BaseModel):
         _obj = cls.model_validate({
             "expiresIn": obj.get("expiresIn"),
             "scopes": obj.get("scopes"),
-            "resource": obj.get("resource")
+            "resource": obj.get("resource"),
+            "dpopJkt": obj.get("dpopJkt")
         })
         return _obj
 

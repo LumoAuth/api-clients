@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +30,17 @@ class AdminTetherSettingsGetResponseData(BaseModel):
     require_device_approval: Optional[StrictBool] = None
     retention_days: Optional[StrictInt] = Field(default=None, description="The organization's own period. null: as long as the plan keeps records.")
     effective_retention_days: Optional[StrictInt] = Field(default=None, description="The period in force: the shorter of the own period and the plan's. null: no limit.")
-    __properties: ClassVar[List[str]] = ["require_device_approval", "retention_days", "effective_retention_days"]
+    mode: Optional[StrictStr] = Field(default=None, description="What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done.")
+    mode_reason: Optional[StrictStr] = Field(default=None, description="Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce.")
+    device_seats: Optional[StrictInt] = Field(default=None, description="Lumo Tether device seats that the organization holds. Rules deny while every enrolled device has a seat.")
+    devices: Optional[StrictInt] = Field(default=None, description="Devices that hold a place now: active devices, and waiting ones while approval is required.")
+    device_allowance: Optional[StrictInt] = Field(default=None, description="How many devices the organization may have. The larger of free_devices and device_seats; exactly device_seats while the mode is enforce for the plan. null: no limit.")
+    free_devices: Optional[StrictInt] = Field(default=None, description="Devices that every plan records at no charge.")
+    __properties: ClassVar[List[str]] = ["require_device_approval", "retention_days", "effective_retention_days", "mode", "mode_reason", "device_seats", "devices", "device_allowance", "free_devices"]
+
+    # `mode` is one of: 'enforce', 'record'. Another value is kept as it is: a newer server can send it.
+
+    # `mode_reason` is one of: 'plan', 'seats', 'trial'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -81,6 +91,16 @@ class AdminTetherSettingsGetResponseData(BaseModel):
         if self.effective_retention_days is None and "effective_retention_days" in self.model_fields_set:
             _dict['effective_retention_days'] = None
 
+        # set to None if mode_reason (nullable) is None
+        # and model_fields_set contains the field
+        if self.mode_reason is None and "mode_reason" in self.model_fields_set:
+            _dict['mode_reason'] = None
+
+        # set to None if device_allowance (nullable) is None
+        # and model_fields_set contains the field
+        if self.device_allowance is None and "device_allowance" in self.model_fields_set:
+            _dict['device_allowance'] = None
+
         return _dict
 
     @classmethod
@@ -95,7 +115,13 @@ class AdminTetherSettingsGetResponseData(BaseModel):
         _obj = cls.model_validate({
             "require_device_approval": obj.get("require_device_approval"),
             "retention_days": obj.get("retention_days"),
-            "effective_retention_days": obj.get("effective_retention_days")
+            "effective_retention_days": obj.get("effective_retention_days"),
+            "mode": obj.get("mode"),
+            "mode_reason": obj.get("mode_reason"),
+            "device_seats": obj.get("device_seats"),
+            "devices": obj.get("devices"),
+            "device_allowance": obj.get("device_allowance"),
+            "free_devices": obj.get("free_devices")
         })
         return _obj
 

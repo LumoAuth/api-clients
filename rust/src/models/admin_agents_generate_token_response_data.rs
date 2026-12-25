@@ -15,10 +15,14 @@ use serde::{Deserialize, Serialize};
 pub struct AdminAgentsGenerateTokenResponseData {
     #[serde(rename = "accessToken", skip_serializing_if = "Option::is_none")]
     pub access_token: Option<String>,
+    /// `DPoP` when the token is bound to a key (`dpopJkt` was sent): send it as `Authorization: DPoP <token>` with a proof.
     #[serde(rename = "tokenType", skip_serializing_if = "Option::is_none")]
-    pub token_type: Option<String>,
+    pub token_type: Option<TokenType>,
     #[serde(rename = "expiresIn", skip_serializing_if = "Option::is_none")]
     pub expires_in: Option<i32>,
+    /// The key thumbprint the token is bound to (`cnf.jkt`), or null for a bearer token.
+    #[serde(rename = "dpopJkt", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub dpop_jkt: Option<Option<String>>,
     /// The token id. Written to the agent.token_issued audit event; the kill switch and a capability reduction deny-list it.
     #[serde(rename = "jti", skip_serializing_if = "Option::is_none")]
     pub jti: Option<String>,
@@ -35,10 +39,28 @@ impl AdminAgentsGenerateTokenResponseData {
             access_token: None,
             token_type: None,
             expires_in: None,
+            dpop_jkt: None,
             jti: None,
             scopes: None,
             resource: None,
         }
+    }
+}
+/// `DPoP` when the token is bound to a key (`dpopJkt` was sent): send it as `Authorization: DPoP <token>` with a proof.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum TokenType {
+    #[serde(rename = "Bearer")]
+    Bearer,
+    #[serde(rename = "DPoP")]
+    DpoP,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
+}
+
+impl Default for TokenType {
+    fn default() -> TokenType {
+        Self::Bearer
     }
 }
 

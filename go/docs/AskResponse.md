@@ -8,8 +8,12 @@ Name | Type | Description | Notes
 **Action** | Pointer to **string** |  | [optional] 
 **Context** | Pointer to **map[string]interface{}** |  | [optional] 
 **Reason** | Pointer to **string** |  | [optional] 
-**DecidedBy** | Pointer to **string** | Which check produced the answer. Always pdp for a user caller. | [optional] 
+**DecidedBy** | Pointer to **string** | Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed. | [optional] 
+**Limit** | Pointer to **map[string]interface{}** | Only with decided_by limit: the rule (limit_id, rule, reason, action, scope, window, on_exceed, max_count, used_count, max_amount, used_amount, currency, window_ends_at). | [optional] 
+**RetryAfter** | Pointer to **NullableInt32** | Only with decided_by limit: seconds until the window ends (also in the Retry-After header); null for a limit per task. | [optional] 
+**NeedsApproval** | Pointer to **bool** | Only with decided_by limit: the rule sends a use above the ceiling to a person. Ask for an approval. | [optional] 
 **AuditId** | Pointer to **string** |  | [optional] 
+**ActionId** | Pointer to **string** | Agent callers: the id of the signed action record of this decision. Also sent as the Lumo-Action-Id response header. Send it back as action_id in the tool-call report. | [optional] 
 
 ## Methods
 
@@ -155,6 +159,91 @@ SetDecidedBy sets DecidedBy field to given value.
 
 HasDecidedBy returns a boolean if a field has been set.
 
+### GetLimit
+
+`func (o *AskResponse) GetLimit() map[string]interface{}`
+
+GetLimit returns the Limit field if non-nil, zero value otherwise.
+
+### GetLimitOk
+
+`func (o *AskResponse) GetLimitOk() (*map[string]interface{}, bool)`
+
+GetLimitOk returns a tuple with the Limit field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLimit
+
+`func (o *AskResponse) SetLimit(v map[string]interface{})`
+
+SetLimit sets Limit field to given value.
+
+### HasLimit
+
+`func (o *AskResponse) HasLimit() bool`
+
+HasLimit returns a boolean if a field has been set.
+
+### GetRetryAfter
+
+`func (o *AskResponse) GetRetryAfter() int32`
+
+GetRetryAfter returns the RetryAfter field if non-nil, zero value otherwise.
+
+### GetRetryAfterOk
+
+`func (o *AskResponse) GetRetryAfterOk() (*int32, bool)`
+
+GetRetryAfterOk returns a tuple with the RetryAfter field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRetryAfter
+
+`func (o *AskResponse) SetRetryAfter(v int32)`
+
+SetRetryAfter sets RetryAfter field to given value.
+
+### HasRetryAfter
+
+`func (o *AskResponse) HasRetryAfter() bool`
+
+HasRetryAfter returns a boolean if a field has been set.
+
+### SetRetryAfterNil
+
+`func (o *AskResponse) SetRetryAfterNil(b bool)`
+
+ SetRetryAfterNil sets the value for RetryAfter to be an explicit nil
+
+### UnsetRetryAfter
+`func (o *AskResponse) UnsetRetryAfter()`
+
+UnsetRetryAfter ensures that no value is present for RetryAfter, not even an explicit nil
+### GetNeedsApproval
+
+`func (o *AskResponse) GetNeedsApproval() bool`
+
+GetNeedsApproval returns the NeedsApproval field if non-nil, zero value otherwise.
+
+### GetNeedsApprovalOk
+
+`func (o *AskResponse) GetNeedsApprovalOk() (*bool, bool)`
+
+GetNeedsApprovalOk returns a tuple with the NeedsApproval field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNeedsApproval
+
+`func (o *AskResponse) SetNeedsApproval(v bool)`
+
+SetNeedsApproval sets NeedsApproval field to given value.
+
+### HasNeedsApproval
+
+`func (o *AskResponse) HasNeedsApproval() bool`
+
+HasNeedsApproval returns a boolean if a field has been set.
+
 ### GetAuditId
 
 `func (o *AskResponse) GetAuditId() string`
@@ -179,6 +268,31 @@ SetAuditId sets AuditId field to given value.
 `func (o *AskResponse) HasAuditId() bool`
 
 HasAuditId returns a boolean if a field has been set.
+
+### GetActionId
+
+`func (o *AskResponse) GetActionId() string`
+
+GetActionId returns the ActionId field if non-nil, zero value otherwise.
+
+### GetActionIdOk
+
+`func (o *AskResponse) GetActionIdOk() (*string, bool)`
+
+GetActionIdOk returns a tuple with the ActionId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetActionId
+
+`func (o *AskResponse) SetActionId(v string)`
+
+SetActionId sets ActionId field to given value.
+
+### HasActionId
+
+`func (o *AskResponse) HasActionId() bool`
+
+HasActionId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

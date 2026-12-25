@@ -11,6 +11,9 @@ Name | Type | Description | Notes
 **Reason** | Pointer to **string** |  | [optional] 
 **RespondedAt** | Pointer to **time.Time** |  | [optional] 
 **ApprovedBy** | Pointer to [**GetApprovalStatusResponseApprovedBy**](GetApprovalStatusResponseApprovedBy.md) |  | [optional] 
+**MaxUses** | Pointer to **int32** | How often the approval may be redeemed. | [optional] 
+**UsesRemaining** | Pointer to **int32** |  | [optional] 
+**RedeemableUntil** | Pointer to **NullableTime** | Set once approved: until when the approval can be redeemed. | [optional] 
 
 ## Methods
 
@@ -206,6 +209,91 @@ SetApprovedBy sets ApprovedBy field to given value.
 
 HasApprovedBy returns a boolean if a field has been set.
 
+### GetMaxUses
+
+`func (o *GetApprovalStatusResponse) GetMaxUses() int32`
+
+GetMaxUses returns the MaxUses field if non-nil, zero value otherwise.
+
+### GetMaxUsesOk
+
+`func (o *GetApprovalStatusResponse) GetMaxUsesOk() (*int32, bool)`
+
+GetMaxUsesOk returns a tuple with the MaxUses field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxUses
+
+`func (o *GetApprovalStatusResponse) SetMaxUses(v int32)`
+
+SetMaxUses sets MaxUses field to given value.
+
+### HasMaxUses
+
+`func (o *GetApprovalStatusResponse) HasMaxUses() bool`
+
+HasMaxUses returns a boolean if a field has been set.
+
+### GetUsesRemaining
+
+`func (o *GetApprovalStatusResponse) GetUsesRemaining() int32`
+
+GetUsesRemaining returns the UsesRemaining field if non-nil, zero value otherwise.
+
+### GetUsesRemainingOk
+
+`func (o *GetApprovalStatusResponse) GetUsesRemainingOk() (*int32, bool)`
+
+GetUsesRemainingOk returns a tuple with the UsesRemaining field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUsesRemaining
+
+`func (o *GetApprovalStatusResponse) SetUsesRemaining(v int32)`
+
+SetUsesRemaining sets UsesRemaining field to given value.
+
+### HasUsesRemaining
+
+`func (o *GetApprovalStatusResponse) HasUsesRemaining() bool`
+
+HasUsesRemaining returns a boolean if a field has been set.
+
+### GetRedeemableUntil
+
+`func (o *GetApprovalStatusResponse) GetRedeemableUntil() time.Time`
+
+GetRedeemableUntil returns the RedeemableUntil field if non-nil, zero value otherwise.
+
+### GetRedeemableUntilOk
+
+`func (o *GetApprovalStatusResponse) GetRedeemableUntilOk() (*time.Time, bool)`
+
+GetRedeemableUntilOk returns a tuple with the RedeemableUntil field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRedeemableUntil
+
+`func (o *GetApprovalStatusResponse) SetRedeemableUntil(v time.Time)`
+
+SetRedeemableUntil sets RedeemableUntil field to given value.
+
+### HasRedeemableUntil
+
+`func (o *GetApprovalStatusResponse) HasRedeemableUntil() bool`
+
+HasRedeemableUntil returns a boolean if a field has been set.
+
+### SetRedeemableUntilNil
+
+`func (o *GetApprovalStatusResponse) SetRedeemableUntilNil(b bool)`
+
+ SetRedeemableUntilNil sets the value for RedeemableUntil to be an explicit nil
+
+### UnsetRedeemableUntil
+`func (o *GetApprovalStatusResponse) UnsetRedeemableUntil()`
+
+UnsetRedeemableUntil ensures that no value is present for RedeemableUntil, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

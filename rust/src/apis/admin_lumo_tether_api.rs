@@ -32,6 +32,22 @@ pub enum AdminTetherDevicesGetError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`admin_tether_devices_inventory`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AdminTetherDevicesInventoryError {
+    Status404(),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`admin_tether_devices_inventory_changes`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AdminTetherDevicesInventoryChangesError {
+    Status404(),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`admin_tether_devices_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -151,6 +167,15 @@ pub enum AdminTetherTokensCreateError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`admin_tether_tokens_delete`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AdminTetherTokensDeleteError {
+    Status404(),
+    Status409(),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`admin_tether_tokens_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -265,6 +290,120 @@ pub async fn admin_tether_devices_get(configuration: &configuration::Configurati
     }
 }
 
+/// The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization's retention period are not returned.
+pub async fn admin_tether_devices_inventory(configuration: &configuration::Configuration, org_id: &str, device_id: &str, page: Option<i32>, limit: Option<i32>) -> Result<models::AdminTetherDevicesListResponse, Error<AdminTetherDevicesInventoryError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_org_id = org_id;
+    let p_device_id = device_id;
+    let p_page = page;
+    let p_limit = limit;
+
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), deviceId=crate::apis::urlencode(p_device_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("X-API-Key", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AdminTetherDevicesListResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AdminTetherDevicesListResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AdminTetherDevicesInventoryError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization's retention period are not returned.
+pub async fn admin_tether_devices_inventory_changes(configuration: &configuration::Configuration, org_id: &str, device_id: &str, page: Option<i32>, limit: Option<i32>) -> Result<models::AdminTetherDevicesListResponse, Error<AdminTetherDevicesInventoryChangesError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_org_id = org_id;
+    let p_device_id = device_id;
+    let p_page = page;
+    let p_limit = limit;
+
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), deviceId=crate::apis::urlencode(p_device_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("X-API-Key", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AdminTetherDevicesListResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AdminTetherDevicesListResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AdminTetherDevicesInventoryChangesError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 /// The computers that are enrolled in Lumo Tether, newest enrollment first.
 pub async fn admin_tether_devices_list(configuration: &configuration::Configuration, org_id: &str, status: Option<&str>, search: Option<&str>, page: Option<i32>, limit: Option<i32>) -> Result<models::AdminTetherDevicesListResponse, Error<AdminTetherDevicesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
@@ -329,7 +468,7 @@ pub async fn admin_tether_devices_list(configuration: &configuration::Configurat
     }
 }
 
-/// Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+/// Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
 pub async fn admin_tether_devices_revoke(configuration: &configuration::Configuration, org_id: &str, device_id: &str) -> Result<models::AdminPoppyUpdateResponse, Error<AdminTetherDevicesRevokeError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
@@ -716,7 +855,7 @@ pub async fn admin_tether_rules_get(configuration: &configuration::Configuration
     }
 }
 
-/// Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+/// Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
 pub async fn admin_tether_rules_replace(configuration: &configuration::Configuration, org_id: &str, admin_tether_rules_replace_request: models::AdminTetherRulesReplaceRequest) -> Result<models::AdminPoppyUpdateResponse, Error<AdminTetherRulesReplaceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
@@ -1000,7 +1139,7 @@ pub async fn admin_tether_sessions_list(configuration: &configuration::Configura
     }
 }
 
-/// Whether a new device waits for approval, and how long records are kept.
+/// Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
 pub async fn admin_tether_settings_get(configuration: &configuration::Configuration, org_id: &str) -> Result<models::AdminTetherSettingsGetResponse, Error<AdminTetherSettingsGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
@@ -1144,6 +1283,55 @@ pub async fn admin_tether_tokens_create(configuration: &configuration::Configura
     } else {
         let content = resp.text().await?;
         let entity: Option<AdminTetherTokensCreateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+pub async fn admin_tether_tokens_delete(configuration: &configuration::Configuration, org_id: &str, id: &str) -> Result<models::MessageResponse, Error<AdminTetherTokensDeleteError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_org_id = org_id;
+    let p_id = id;
+
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("X-API-Key", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::MessageResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::MessageResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AdminTetherTokensDeleteError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

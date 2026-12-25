@@ -44,7 +44,7 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="resourceType">resourceType (required).</param>
         /// <param name="action">action (required).</param>
         /// <param name="resourceId">resourceId.</param>
-        /// <param name="userId">Ask about this user instead of the caller. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key..</param>
+        /// <param name="userId">Ask about this user instead of the caller. Needs the &#x60;authz:check&#x60; scope. Required with an API key..</param>
         /// <param name="varEnvironment">Values of defined environment attributes..</param>
         public CheckAbacRequest(string resourceType = default, string action = default, string resourceId = default, Guid userId = default, Dictionary<string, Object> varEnvironment = default)
         {
@@ -84,9 +84,9 @@ namespace LumoAuth.ApiClient.Model
         public string ResourceId { get; set; }
 
         /// <summary>
-        /// Ask about this user instead of the caller. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key.
+        /// Ask about this user instead of the caller. Needs the &#x60;authz:check&#x60; scope. Required with an API key.
         /// </summary>
-        /// <value>Ask about this user instead of the caller. Needs the &#x60;authz:check&#x60; scope (or the &#x60;authz.check&#x60; permission). Required with an API key.</value>
+        /// <value>Ask about this user instead of the caller. Needs the &#x60;authz:check&#x60; scope. Required with an API key.</value>
         [DataMember(Name = "userId", EmitDefaultValue = false)]
         public Guid UserId { get; set; }
 

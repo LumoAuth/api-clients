@@ -27,7 +27,10 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import io.lumoauth.client.model.ActionRecordKeysResponse;
 import io.lumoauth.client.model.AdminAgentsReportUsageRequest;
+import io.lumoauth.client.model.AgentApprovalRedeemRequest;
+import io.lumoauth.client.model.AgentApprovalRedeemResponse;
 import io.lumoauth.client.model.AgentsMeToolCallsRequest;
 import io.lumoauth.client.model.AgentsMeToolCallsResponse;
 import io.lumoauth.client.model.AskRequest;
@@ -94,6 +97,307 @@ public class AgentsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for actionRecordKeys
+     * @param orgId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> JWK Set </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> invalid_tenant: unknown or inactive organization. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call actionRecordKeysCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/.well-known/action-record-keys.json"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call actionRecordKeysValidateBeforeCall(@javax.annotation.Nonnull String orgId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling actionRecordKeys(Async)");
+        }
+
+        return actionRecordKeysCall(orgId, _callback);
+
+    }
+
+    /**
+     * Public keys of the signed action records
+     * Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; &#x60;lumo_key_status&#x60; gives its state. Public and cacheable (Cache-Control: public, max-age&#x3D;3600). Do not use this document to verify tokens.
+     * @param orgId  (required)
+     * @return ActionRecordKeysResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> JWK Set </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> invalid_tenant: unknown or inactive organization. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ActionRecordKeysResponse actionRecordKeys(@javax.annotation.Nonnull String orgId) throws ApiException {
+        ApiResponse<ActionRecordKeysResponse> localVarResp = actionRecordKeysWithHttpInfo(orgId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Public keys of the signed action records
+     * Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; &#x60;lumo_key_status&#x60; gives its state. Public and cacheable (Cache-Control: public, max-age&#x3D;3600). Do not use this document to verify tokens.
+     * @param orgId  (required)
+     * @return ApiResponse&lt;ActionRecordKeysResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> JWK Set </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> invalid_tenant: unknown or inactive organization. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ActionRecordKeysResponse> actionRecordKeysWithHttpInfo(@javax.annotation.Nonnull String orgId) throws ApiException {
+        okhttp3.Call localVarCall = actionRecordKeysValidateBeforeCall(orgId, null);
+        Type localVarReturnType = new TypeToken<ActionRecordKeysResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Public keys of the signed action records (asynchronously)
+     * Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; &#x60;lumo_key_status&#x60; gives its state. Public and cacheable (Cache-Control: public, max-age&#x3D;3600). Do not use this document to verify tokens.
+     * @param orgId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> JWK Set </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> invalid_tenant: unknown or inactive organization. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call actionRecordKeysAsync(@javax.annotation.Nonnull String orgId, final ApiCallback<ActionRecordKeysResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = actionRecordKeysValidateBeforeCall(orgId, _callback);
+        Type localVarReturnType = new TypeToken<ActionRecordKeysResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for agentApprovalRedeem
+     * @param orgId  (required)
+     * @param token  (required)
+     * @param agentApprovalRedeemRequest  (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The use is spent. Run the call. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Do not run the call. &#x60;invalid_request&#x60; (see &#x60;field&#x60;), &#x60;call_required&#x60; or &#x60;amount_required&#x60;. The body carries &#x60;redeemed: false&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Caller is not an agent, the request belongs to another agent, or the token is a test token or scope-narrowed. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Organization or approval request not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Do not run the call. &#x60;not_approved&#x60;, &#x60;call_mismatch&#x60;, &#x60;amount_mismatch&#x60; or &#x60;grant_used&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 410 </td><td> Do not run the call. &#x60;grant_not_active&#x60;: more than ten minutes passed since the decision. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Do not run the call. &#x60;limit_exceeded&#x60; (a limit rule, with &#x60;limit&#x60; and &#x60;Retry-After&#x60;) or &#x60;rate_limited&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Do not run the call. The redemption could not be recorded. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call agentApprovalRedeemCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String token, @javax.annotation.Nullable AgentApprovalRedeemRequest agentApprovalRedeemRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = agentApprovalRedeemRequest;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "token" + "}", localVarApiClient.escapeString(token.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call agentApprovalRedeemValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String token, @javax.annotation.Nullable AgentApprovalRedeemRequest agentApprovalRedeemRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling agentApprovalRedeem(Async)");
+        }
+
+        // verify the required parameter 'token' is set
+        if (token == null) {
+            throw new ApiException("Missing the required parameter 'token' when calling agentApprovalRedeem(Async)");
+        }
+
+        return agentApprovalRedeemCall(orgId, token, agentApprovalRedeemRequest, _callback);
+
+    }
+
+    /**
+     * Spend one use of an approved action, for one exact call.
+     * The agent&#39;s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;. An approval says yes once (or &#x60;max_uses&#x60; times), within ten minutes of the decision.
+     * @param orgId  (required)
+     * @param token  (required)
+     * @param agentApprovalRedeemRequest  (optional)
+     * @return AgentApprovalRedeemResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The use is spent. Run the call. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Do not run the call. &#x60;invalid_request&#x60; (see &#x60;field&#x60;), &#x60;call_required&#x60; or &#x60;amount_required&#x60;. The body carries &#x60;redeemed: false&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Caller is not an agent, the request belongs to another agent, or the token is a test token or scope-narrowed. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Organization or approval request not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Do not run the call. &#x60;not_approved&#x60;, &#x60;call_mismatch&#x60;, &#x60;amount_mismatch&#x60; or &#x60;grant_used&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 410 </td><td> Do not run the call. &#x60;grant_not_active&#x60;: more than ten minutes passed since the decision. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Do not run the call. &#x60;limit_exceeded&#x60; (a limit rule, with &#x60;limit&#x60; and &#x60;Retry-After&#x60;) or &#x60;rate_limited&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Do not run the call. The redemption could not be recorded. </td><td>  -  </td></tr>
+     </table>
+     */
+    public AgentApprovalRedeemResponse agentApprovalRedeem(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String token, @javax.annotation.Nullable AgentApprovalRedeemRequest agentApprovalRedeemRequest) throws ApiException {
+        ApiResponse<AgentApprovalRedeemResponse> localVarResp = agentApprovalRedeemWithHttpInfo(orgId, token, agentApprovalRedeemRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Spend one use of an approved action, for one exact call.
+     * The agent&#39;s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;. An approval says yes once (or &#x60;max_uses&#x60; times), within ten minutes of the decision.
+     * @param orgId  (required)
+     * @param token  (required)
+     * @param agentApprovalRedeemRequest  (optional)
+     * @return ApiResponse&lt;AgentApprovalRedeemResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The use is spent. Run the call. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Do not run the call. &#x60;invalid_request&#x60; (see &#x60;field&#x60;), &#x60;call_required&#x60; or &#x60;amount_required&#x60;. The body carries &#x60;redeemed: false&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Caller is not an agent, the request belongs to another agent, or the token is a test token or scope-narrowed. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Organization or approval request not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Do not run the call. &#x60;not_approved&#x60;, &#x60;call_mismatch&#x60;, &#x60;amount_mismatch&#x60; or &#x60;grant_used&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 410 </td><td> Do not run the call. &#x60;grant_not_active&#x60;: more than ten minutes passed since the decision. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Do not run the call. &#x60;limit_exceeded&#x60; (a limit rule, with &#x60;limit&#x60; and &#x60;Retry-After&#x60;) or &#x60;rate_limited&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Do not run the call. The redemption could not be recorded. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AgentApprovalRedeemResponse> agentApprovalRedeemWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String token, @javax.annotation.Nullable AgentApprovalRedeemRequest agentApprovalRedeemRequest) throws ApiException {
+        okhttp3.Call localVarCall = agentApprovalRedeemValidateBeforeCall(orgId, token, agentApprovalRedeemRequest, null);
+        Type localVarReturnType = new TypeToken<AgentApprovalRedeemResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Spend one use of an approved action, for one exact call. (asynchronously)
+     * The agent&#39;s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;. An approval says yes once (or &#x60;max_uses&#x60; times), within ten minutes of the decision.
+     * @param orgId  (required)
+     * @param token  (required)
+     * @param agentApprovalRedeemRequest  (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The use is spent. Run the call. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Do not run the call. &#x60;invalid_request&#x60; (see &#x60;field&#x60;), &#x60;call_required&#x60; or &#x60;amount_required&#x60;. The body carries &#x60;redeemed: false&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Caller is not an agent, the request belongs to another agent, or the token is a test token or scope-narrowed. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Organization or approval request not found. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Do not run the call. &#x60;not_approved&#x60;, &#x60;call_mismatch&#x60;, &#x60;amount_mismatch&#x60; or &#x60;grant_used&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 410 </td><td> Do not run the call. &#x60;grant_not_active&#x60;: more than ten minutes passed since the decision. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Do not run the call. &#x60;limit_exceeded&#x60; (a limit rule, with &#x60;limit&#x60; and &#x60;Retry-After&#x60;) or &#x60;rate_limited&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Do not run the call. The redemption could not be recorded. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call agentApprovalRedeemAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String token, @javax.annotation.Nullable AgentApprovalRedeemRequest agentApprovalRedeemRequest, final ApiCallback<AgentApprovalRedeemResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = agentApprovalRedeemValidateBeforeCall(orgId, token, agentApprovalRedeemRequest, _callback);
+        Type localVarReturnType = new TypeToken<AgentApprovalRedeemResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for agentsMeToolCalls
      * @param orgId  (required)
@@ -175,7 +479,7 @@ public class AgentsApi {
 
     /**
      * Report the tool calls that the agent&#39;s host gated
-     * Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+     * Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
      * @param orgId  (required)
      * @param agentsMeToolCallsRequest  (required)
      * @return AgentsMeToolCallsResponse
@@ -197,7 +501,7 @@ public class AgentsApi {
 
     /**
      * Report the tool calls that the agent&#39;s host gated
-     * Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+     * Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
      * @param orgId  (required)
      * @param agentsMeToolCallsRequest  (required)
      * @return ApiResponse&lt;AgentsMeToolCallsResponse&gt;
@@ -220,7 +524,7 @@ public class AgentsApi {
 
     /**
      * Report the tool calls that the agent&#39;s host gated (asynchronously)
-     * Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+     * Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
      * @param orgId  (required)
      * @param agentsMeToolCallsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -255,7 +559,7 @@ public class AgentsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Authorization decision for the requested action. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Missing required field: action; invalid_request: audit is not denials or always; or invalid_action: an agent wrote the action in the dot form (invoices.read). Agents write &lt;resource&gt;:&lt;action&gt; (invoices:read); a user&#39;s action is a permission slug. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Missing required field: action; invalid_request: audit is not denials or always, or arguments_digest is not sha256: and 64 hexadecimal characters; or invalid_action: an agent wrote the action in the dot form (invoices.read). Agents write &lt;resource&gt;:&lt;action&gt; (invoices:read); a user&#39;s action is a permission slug. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> plan_limit_reached: the Ask API calls that the plan includes for this month are used (plans without overage only). </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> budget_exceeded: the agent budget is spent. Retry-After holds the seconds until the spent window starts again. </td><td>  -  </td></tr>
      </table>
@@ -334,7 +638,7 @@ public class AgentsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Authorization decision for the requested action. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Missing required field: action; invalid_request: audit is not denials or always; or invalid_action: an agent wrote the action in the dot form (invoices.read). Agents write &lt;resource&gt;:&lt;action&gt; (invoices:read); a user&#39;s action is a permission slug. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Missing required field: action; invalid_request: audit is not denials or always, or arguments_digest is not sha256: and 64 hexadecimal characters; or invalid_action: an agent wrote the action in the dot form (invoices.read). Agents write &lt;resource&gt;:&lt;action&gt; (invoices:read); a user&#39;s action is a permission slug. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> plan_limit_reached: the Ask API calls that the plan includes for this month are used (plans without overage only). </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> budget_exceeded: the agent budget is spent. Retry-After holds the seconds until the spent window starts again. </td><td>  -  </td></tr>
      </table>
@@ -356,7 +660,7 @@ public class AgentsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Authorization decision for the requested action. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Missing required field: action; invalid_request: audit is not denials or always; or invalid_action: an agent wrote the action in the dot form (invoices.read). Agents write &lt;resource&gt;:&lt;action&gt; (invoices:read); a user&#39;s action is a permission slug. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Missing required field: action; invalid_request: audit is not denials or always, or arguments_digest is not sha256: and 64 hexadecimal characters; or invalid_action: an agent wrote the action in the dot form (invoices.read). Agents write &lt;resource&gt;:&lt;action&gt; (invoices:read); a user&#39;s action is a permission slug. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> plan_limit_reached: the Ask API calls that the plan includes for this month are used (plans without overage only). </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> budget_exceeded: the agent budget is spent. Retry-After holds the seconds until the spent window starts again. </td><td>  -  </td></tr>
      </table>
@@ -380,7 +684,7 @@ public class AgentsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Authorization decision for the requested action. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Missing required field: action; invalid_request: audit is not denials or always; or invalid_action: an agent wrote the action in the dot form (invoices.read). Agents write &lt;resource&gt;:&lt;action&gt; (invoices:read); a user&#39;s action is a permission slug. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Missing required field: action; invalid_request: audit is not denials or always, or arguments_digest is not sha256: and 64 hexadecimal characters; or invalid_action: an agent wrote the action in the dot form (invoices.read). Agents write &lt;resource&gt;:&lt;action&gt; (invoices:read); a user&#39;s action is a permission slug. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> plan_limit_reached: the Ask API calls that the plan includes for this month are used (plans without overage only). </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> budget_exceeded: the agent budget is spent. Retry-After holds the seconds until the spent window starts again. </td><td>  -  </td></tr>
      </table>
@@ -725,11 +1029,12 @@ public class AgentsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Approval request created and delivered (see &#x60;delivery&#x60;). </td><td>  -  </td></tr>
         <tr><td> 202 </td><td> User has no push device; an email sign-in fallback link was sent. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Invalid JSON, task_id, reason, impact, expires_in or meta (invalid_meta names the field), or missing on_behalf_of. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Caller is not an agent, belongs to another organization, presents a scope-narrowed token (insufficient_scope), or lacks delegation permission. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid JSON, task_id, reason, impact, expires_in, meta (invalid_meta names the field) or authorization_details (invalid_authorization_details names the field), or on_behalf_of_required: on_behalf_of was left out and the agent has no owner. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Caller is not an agent, belongs to another organization, presents a scope-narrowed token (insufficient_scope), lacks delegation permission for a named user (delegation_not_permitted), or plan_limit_reached: the agent approvals that the plan includes for this month are used. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> owner_unavailable: on_behalf_of was left out and the owner&#39;s account cannot answer (deactivated, blocked or deleted). </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization or target user not found. </td><td>  -  </td></tr>
         <tr><td> 428 </td><td> User has no enrolled push device, no approval channel receives the request, and the email fallback could not be sent. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited (per organization, agent and user). </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited (per organization, agent and user); &#x60;limit_exceeded&#x60;: a limit rule of the organization refuses the action (with &#x60;limit&#x60; and &#x60;Retry-After&#x60;); &#x60;too_many_pending_approvals&#x60;: too many requests of this agent, or for this person, already wait for an answer. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createApprovalCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull CreateApprovalRequest createApprovalRequest, final ApiCallback _callback) throws ApiException {
@@ -807,11 +1112,12 @@ public class AgentsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Approval request created and delivered (see &#x60;delivery&#x60;). </td><td>  -  </td></tr>
         <tr><td> 202 </td><td> User has no push device; an email sign-in fallback link was sent. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Invalid JSON, task_id, reason, impact, expires_in or meta (invalid_meta names the field), or missing on_behalf_of. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Caller is not an agent, belongs to another organization, presents a scope-narrowed token (insufficient_scope), or lacks delegation permission. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid JSON, task_id, reason, impact, expires_in, meta (invalid_meta names the field) or authorization_details (invalid_authorization_details names the field), or on_behalf_of_required: on_behalf_of was left out and the agent has no owner. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Caller is not an agent, belongs to another organization, presents a scope-narrowed token (insufficient_scope), lacks delegation permission for a named user (delegation_not_permitted), or plan_limit_reached: the agent approvals that the plan includes for this month are used. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> owner_unavailable: on_behalf_of was left out and the owner&#39;s account cannot answer (deactivated, blocked or deleted). </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization or target user not found. </td><td>  -  </td></tr>
         <tr><td> 428 </td><td> User has no enrolled push device, no approval channel receives the request, and the email fallback could not be sent. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited (per organization, agent and user). </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited (per organization, agent and user); &#x60;limit_exceeded&#x60;: a limit rule of the organization refuses the action (with &#x60;limit&#x60; and &#x60;Retry-After&#x60;); &#x60;too_many_pending_approvals&#x60;: too many requests of this agent, or for this person, already wait for an answer. </td><td>  -  </td></tr>
      </table>
      */
     public CreateApprovalResponse createApproval(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull CreateApprovalRequest createApprovalRequest) throws ApiException {
@@ -832,11 +1138,12 @@ public class AgentsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Approval request created and delivered (see &#x60;delivery&#x60;). </td><td>  -  </td></tr>
         <tr><td> 202 </td><td> User has no push device; an email sign-in fallback link was sent. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Invalid JSON, task_id, reason, impact, expires_in or meta (invalid_meta names the field), or missing on_behalf_of. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Caller is not an agent, belongs to another organization, presents a scope-narrowed token (insufficient_scope), or lacks delegation permission. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid JSON, task_id, reason, impact, expires_in, meta (invalid_meta names the field) or authorization_details (invalid_authorization_details names the field), or on_behalf_of_required: on_behalf_of was left out and the agent has no owner. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Caller is not an agent, belongs to another organization, presents a scope-narrowed token (insufficient_scope), lacks delegation permission for a named user (delegation_not_permitted), or plan_limit_reached: the agent approvals that the plan includes for this month are used. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> owner_unavailable: on_behalf_of was left out and the owner&#39;s account cannot answer (deactivated, blocked or deleted). </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization or target user not found. </td><td>  -  </td></tr>
         <tr><td> 428 </td><td> User has no enrolled push device, no approval channel receives the request, and the email fallback could not be sent. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited (per organization, agent and user). </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited (per organization, agent and user); &#x60;limit_exceeded&#x60;: a limit rule of the organization refuses the action (with &#x60;limit&#x60; and &#x60;Retry-After&#x60;); &#x60;too_many_pending_approvals&#x60;: too many requests of this agent, or for this person, already wait for an answer. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<CreateApprovalResponse> createApprovalWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull CreateApprovalRequest createApprovalRequest) throws ApiException {
@@ -859,11 +1166,12 @@ public class AgentsApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Approval request created and delivered (see &#x60;delivery&#x60;). </td><td>  -  </td></tr>
         <tr><td> 202 </td><td> User has no push device; an email sign-in fallback link was sent. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Invalid JSON, task_id, reason, impact, expires_in or meta (invalid_meta names the field), or missing on_behalf_of. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Caller is not an agent, belongs to another organization, presents a scope-narrowed token (insufficient_scope), or lacks delegation permission. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid JSON, task_id, reason, impact, expires_in, meta (invalid_meta names the field) or authorization_details (invalid_authorization_details names the field), or on_behalf_of_required: on_behalf_of was left out and the agent has no owner. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Caller is not an agent, belongs to another organization, presents a scope-narrowed token (insufficient_scope), lacks delegation permission for a named user (delegation_not_permitted), or plan_limit_reached: the agent approvals that the plan includes for this month are used. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> owner_unavailable: on_behalf_of was left out and the owner&#39;s account cannot answer (deactivated, blocked or deleted). </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization or target user not found. </td><td>  -  </td></tr>
         <tr><td> 428 </td><td> User has no enrolled push device, no approval channel receives the request, and the email fallback could not be sent. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limited (per organization, agent and user). </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limited (per organization, agent and user); &#x60;limit_exceeded&#x60;: a limit rule of the organization refuses the action (with &#x60;limit&#x60; and &#x60;Retry-After&#x60;); &#x60;too_many_pending_approvals&#x60;: too many requests of this agent, or for this person, already wait for an answer. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createApprovalAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull CreateApprovalRequest createApprovalRequest, final ApiCallback<CreateApprovalResponse> _callback) throws ApiException {

@@ -29,10 +29,56 @@ namespace LumoAuth.ApiClient.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Public keys of the signed action records
+        /// </summary>
+        /// <remarks>
+        /// Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; &#x60;lumo_key_status&#x60; gives its state. Public and cacheable (Cache-Control: public, max-age&#x3D;3600). Do not use this document to verify tokens.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <returns>ActionRecordKeysResponse</returns>
+        ActionRecordKeysResponse ActionRecordKeys(string orgId);
+
+        /// <summary>
+        /// Public keys of the signed action records
+        /// </summary>
+        /// <remarks>
+        /// Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; &#x60;lumo_key_status&#x60; gives its state. Public and cacheable (Cache-Control: public, max-age&#x3D;3600). Do not use this document to verify tokens.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <returns>ApiResponse of ActionRecordKeysResponse</returns>
+        ApiResponse<ActionRecordKeysResponse> ActionRecordKeysWithHttpInfo(string orgId);
+        /// <summary>
+        /// Spend one use of an approved action, for one exact call.
+        /// </summary>
+        /// <remarks>
+        /// The agent&#39;s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;. An approval says yes once (or &#x60;max_uses&#x60; times), within ten minutes of the decision.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="token"></param>
+        /// <param name="agentApprovalRedeemRequest"> (optional)</param>
+        /// <returns>AgentApprovalRedeemResponse</returns>
+        AgentApprovalRedeemResponse AgentApprovalRedeem(string orgId, string token, AgentApprovalRedeemRequest? agentApprovalRedeemRequest = default);
+
+        /// <summary>
+        /// Spend one use of an approved action, for one exact call.
+        /// </summary>
+        /// <remarks>
+        /// The agent&#39;s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;. An approval says yes once (or &#x60;max_uses&#x60; times), within ten minutes of the decision.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="token"></param>
+        /// <param name="agentApprovalRedeemRequest"> (optional)</param>
+        /// <returns>ApiResponse of AgentApprovalRedeemResponse</returns>
+        ApiResponse<AgentApprovalRedeemResponse> AgentApprovalRedeemWithHttpInfo(string orgId, string token, AgentApprovalRedeemRequest? agentApprovalRedeemRequest = default);
+        /// <summary>
         /// Report the tool calls that the agent&#39;s host gated
         /// </summary>
         /// <remarks>
-        /// Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+        /// Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -44,7 +90,7 @@ namespace LumoAuth.ApiClient.Api
         /// Report the tool calls that the agent&#39;s host gated
         /// </summary>
         /// <remarks>
-        /// Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+        /// Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -328,10 +374,60 @@ namespace LumoAuth.ApiClient.Api
     {
         #region Asynchronous Operations
         /// <summary>
+        /// Public keys of the signed action records
+        /// </summary>
+        /// <remarks>
+        /// Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; &#x60;lumo_key_status&#x60; gives its state. Public and cacheable (Cache-Control: public, max-age&#x3D;3600). Do not use this document to verify tokens.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ActionRecordKeysResponse</returns>
+        System.Threading.Tasks.Task<ActionRecordKeysResponse> ActionRecordKeysAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Public keys of the signed action records
+        /// </summary>
+        /// <remarks>
+        /// Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; &#x60;lumo_key_status&#x60; gives its state. Public and cacheable (Cache-Control: public, max-age&#x3D;3600). Do not use this document to verify tokens.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ActionRecordKeysResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ActionRecordKeysResponse>> ActionRecordKeysWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Spend one use of an approved action, for one exact call.
+        /// </summary>
+        /// <remarks>
+        /// The agent&#39;s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;. An approval says yes once (or &#x60;max_uses&#x60; times), within ten minutes of the decision.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="token"></param>
+        /// <param name="agentApprovalRedeemRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AgentApprovalRedeemResponse</returns>
+        System.Threading.Tasks.Task<AgentApprovalRedeemResponse> AgentApprovalRedeemAsync(string orgId, string token, AgentApprovalRedeemRequest? agentApprovalRedeemRequest = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Spend one use of an approved action, for one exact call.
+        /// </summary>
+        /// <remarks>
+        /// The agent&#39;s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;. An approval says yes once (or &#x60;max_uses&#x60; times), within ten minutes of the decision.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="token"></param>
+        /// <param name="agentApprovalRedeemRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AgentApprovalRedeemResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AgentApprovalRedeemResponse>> AgentApprovalRedeemWithHttpInfoAsync(string orgId, string token, AgentApprovalRedeemRequest? agentApprovalRedeemRequest = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Report the tool calls that the agent&#39;s host gated
         /// </summary>
         /// <remarks>
-        /// Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+        /// Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -344,7 +440,7 @@ namespace LumoAuth.ApiClient.Api
         /// Report the tool calls that the agent&#39;s host gated
         /// </summary>
         /// <remarks>
-        /// Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+        /// Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -866,7 +962,281 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Report the tool calls that the agent&#39;s host gated Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+        /// Public keys of the signed action records Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; &#x60;lumo_key_status&#x60; gives its state. Public and cacheable (Cache-Control: public, max-age&#x3D;3600). Do not use this document to verify tokens.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <returns>ActionRecordKeysResponse</returns>
+        public ActionRecordKeysResponse ActionRecordKeys(string orgId)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<ActionRecordKeysResponse> localVarResponse = ActionRecordKeysWithHttpInfo(orgId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Public keys of the signed action records Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; &#x60;lumo_key_status&#x60; gives its state. Public and cacheable (Cache-Control: public, max-age&#x3D;3600). Do not use this document to verify tokens.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <returns>ApiResponse of ActionRecordKeysResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<ActionRecordKeysResponse> ActionRecordKeysWithHttpInfo(string orgId)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AgentsApi->ActionRecordKeys");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ActionRecordKeysResponse>("/orgs/{orgId}/api/v1/.well-known/action-record-keys.json", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ActionRecordKeys", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Public keys of the signed action records Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; &#x60;lumo_key_status&#x60; gives its state. Public and cacheable (Cache-Control: public, max-age&#x3D;3600). Do not use this document to verify tokens.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ActionRecordKeysResponse</returns>
+        public async System.Threading.Tasks.Task<ActionRecordKeysResponse> ActionRecordKeysAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<ActionRecordKeysResponse> localVarResponse = await ActionRecordKeysWithHttpInfoAsync(orgId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Public keys of the signed action records Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; &#x60;lumo_key_status&#x60; gives its state. Public and cacheable (Cache-Control: public, max-age&#x3D;3600). Do not use this document to verify tokens.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ActionRecordKeysResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<ActionRecordKeysResponse>> ActionRecordKeysWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AgentsApi->ActionRecordKeys");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ActionRecordKeysResponse>("/orgs/{orgId}/api/v1/.well-known/action-record-keys.json", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ActionRecordKeys", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Spend one use of an approved action, for one exact call. The agent&#39;s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;. An approval says yes once (or &#x60;max_uses&#x60; times), within ten minutes of the decision.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="token"></param>
+        /// <param name="agentApprovalRedeemRequest"> (optional)</param>
+        /// <returns>AgentApprovalRedeemResponse</returns>
+        public AgentApprovalRedeemResponse AgentApprovalRedeem(string orgId, string token, AgentApprovalRedeemRequest? agentApprovalRedeemRequest = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AgentApprovalRedeemResponse> localVarResponse = AgentApprovalRedeemWithHttpInfo(orgId, token, agentApprovalRedeemRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Spend one use of an approved action, for one exact call. The agent&#39;s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;. An approval says yes once (or &#x60;max_uses&#x60; times), within ten minutes of the decision.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="token"></param>
+        /// <param name="agentApprovalRedeemRequest"> (optional)</param>
+        /// <returns>ApiResponse of AgentApprovalRedeemResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AgentApprovalRedeemResponse> AgentApprovalRedeemWithHttpInfo(string orgId, string token, AgentApprovalRedeemRequest? agentApprovalRedeemRequest = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AgentsApi->AgentApprovalRedeem");
+
+            // verify the required parameter 'token' is set
+            if (token == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'token' when calling AgentsApi->AgentApprovalRedeem");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("token", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(token)); // path parameter
+            localVarRequestOptions.Data = agentApprovalRedeemRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<AgentApprovalRedeemResponse>("/orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AgentApprovalRedeem", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Spend one use of an approved action, for one exact call. The agent&#39;s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;. An approval says yes once (or &#x60;max_uses&#x60; times), within ten minutes of the decision.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="token"></param>
+        /// <param name="agentApprovalRedeemRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AgentApprovalRedeemResponse</returns>
+        public async System.Threading.Tasks.Task<AgentApprovalRedeemResponse> AgentApprovalRedeemAsync(string orgId, string token, AgentApprovalRedeemRequest? agentApprovalRedeemRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AgentApprovalRedeemResponse> localVarResponse = await AgentApprovalRedeemWithHttpInfoAsync(orgId, token, agentApprovalRedeemRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Spend one use of an approved action, for one exact call. The agent&#39;s enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;. An approval says yes once (or &#x60;max_uses&#x60; times), within ten minutes of the decision.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="token"></param>
+        /// <param name="agentApprovalRedeemRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AgentApprovalRedeemResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AgentApprovalRedeemResponse>> AgentApprovalRedeemWithHttpInfoAsync(string orgId, string token, AgentApprovalRedeemRequest? agentApprovalRedeemRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AgentsApi->AgentApprovalRedeem");
+
+            // verify the required parameter 'token' is set
+            if (token == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'token' when calling AgentsApi->AgentApprovalRedeem");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("token", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(token)); // path parameter
+            localVarRequestOptions.Data = agentApprovalRedeemRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AgentApprovalRedeemResponse>("/orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AgentApprovalRedeem", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Report the tool calls that the agent&#39;s host gated Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -879,7 +1249,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Report the tool calls that the agent&#39;s host gated Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+        /// Report the tool calls that the agent&#39;s host gated Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -940,7 +1310,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Report the tool calls that the agent&#39;s host gated Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+        /// Report the tool calls that the agent&#39;s host gated Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -954,7 +1324,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Report the tool calls that the agent&#39;s host gated Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+        /// Report the tool calls that the agent&#39;s host gated Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host&#39;s own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>

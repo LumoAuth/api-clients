@@ -6,6 +6,8 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**adminTetherDevicesApprove**](AdminLumoTetherAPI.md#admintetherdevicesapprove) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve | Approve a Lumo Tether device
 [**adminTetherDevicesGet**](AdminLumoTetherAPI.md#admintetherdevicesget) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId} | Get a Lumo Tether device
+[**adminTetherDevicesInventory**](AdminLumoTetherAPI.md#admintetherdevicesinventory) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory | List the inventory files of a Lumo Tether device
+[**adminTetherDevicesInventoryChanges**](AdminLumoTetherAPI.md#admintetherdevicesinventorychanges) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes | List the inventory changes of a Lumo Tether device
 [**adminTetherDevicesList**](AdminLumoTetherAPI.md#admintetherdeviceslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices | List Lumo Tether devices
 [**adminTetherDevicesRevoke**](AdminLumoTetherAPI.md#admintetherdevicesrevoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke | Revoke a Lumo Tether device
 [**adminTetherEventsList**](AdminLumoTetherAPI.md#admintethereventslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/events | List coding agent events
@@ -21,6 +23,7 @@ Method | HTTP request | Description
 [**adminTetherSettingsGet**](AdminLumoTetherAPI.md#admintethersettingsget) | **GET** /orgs/{orgId}/api/v1/admin/tether/settings | Get the Lumo Tether settings
 [**adminTetherSettingsUpdate**](AdminLumoTetherAPI.md#admintethersettingsupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/tether/settings | Update the Lumo Tether settings
 [**adminTetherTokensCreate**](AdminLumoTetherAPI.md#admintethertokenscreate) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | Create a Lumo Tether enrollment token
+[**adminTetherTokensDelete**](AdminLumoTetherAPI.md#admintethertokensdelete) | **DELETE** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token
 [**adminTetherTokensList**](AdminLumoTetherAPI.md#admintethertokenslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens
 [**adminTetherTokensRevoke**](AdminLumoTetherAPI.md#admintethertokensrevoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token
 
@@ -129,6 +132,118 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **adminTetherDevicesInventory**
+```swift
+    open class func adminTetherDevicesInventory(orgId: String, deviceId: String, page: Int? = nil, limit: Int? = nil, completion: @escaping (_ data: AdminTetherDevicesListResponse?, _ error: Error?) -> Void)
+```
+
+List the inventory files of a Lumo Tether device
+
+The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization's retention period are not returned.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let deviceId = "deviceId_example" // String | 
+let page = 987 // Int |  (optional) (default to 1)
+let limit = 987 // Int |  (optional) (default to 25)
+
+// List the inventory files of a Lumo Tether device
+AdminLumoTetherAPI.adminTetherDevicesInventory(orgId: orgId, deviceId: deviceId, page: page, limit: limit) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **deviceId** | **String** |  | 
+ **page** | **Int** |  | [optional] [default to 1]
+ **limit** | **Int** |  | [optional] [default to 25]
+
+### Return type
+
+[**AdminTetherDevicesListResponse**](AdminTetherDevicesListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminTetherDevicesInventoryChanges**
+```swift
+    open class func adminTetherDevicesInventoryChanges(orgId: String, deviceId: String, page: Int? = nil, limit: Int? = nil, completion: @escaping (_ data: AdminTetherDevicesListResponse?, _ error: Error?) -> Void)
+```
+
+List the inventory changes of a Lumo Tether device
+
+What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization's retention period are not returned.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let deviceId = "deviceId_example" // String | 
+let page = 987 // Int |  (optional) (default to 1)
+let limit = 987 // Int |  (optional) (default to 25)
+
+// List the inventory changes of a Lumo Tether device
+AdminLumoTetherAPI.adminTetherDevicesInventoryChanges(orgId: orgId, deviceId: deviceId, page: page, limit: limit) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **deviceId** | **String** |  | 
+ **page** | **Int** |  | [optional] [default to 1]
+ **limit** | **Int** |  | [optional] [default to 25]
+
+### Return type
+
+[**AdminTetherDevicesListResponse**](AdminTetherDevicesListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **adminTetherDevicesList**
 ```swift
     open class func adminTetherDevicesList(orgId: String, status: Status_adminTetherDevicesList? = nil, search: String? = nil, page: Int? = nil, limit: Int? = nil, completion: @escaping (_ data: AdminTetherDevicesListResponse?, _ error: Error?) -> Void)
@@ -194,7 +309,7 @@ Name | Type | Description  | Notes
 
 Revoke a Lumo Tether device
 
-Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
 
 ### Example
 ```swift
@@ -261,7 +376,7 @@ let tool = "tool_example" // String |  (optional)
 let kind = "kind_example" // String |  (optional)
 let category = "category_example" // String |  (optional)
 let risk = "risk_example" // String |  (optional)
-let outcome = "outcome_example" // String | `blocked`: a rule stopped the action. (optional)
+let outcome = "outcome_example" // String | `blocked`: a rule stopped the action. `would_block` and `would_ask`: a rule matched and only recorded the action. `asked`: a rule put the action to a person or to the developer (the event carries `approval`). (optional)
 let from = Date() // Date |  (optional)
 let to = Date() // Date |  (optional)
 let cursor = "cursor_example" // String | `next_cursor` of the previous answer. (optional)
@@ -292,7 +407,7 @@ Name | Type | Description  | Notes
  **kind** | **String** |  | [optional] 
  **category** | **String** |  | [optional] 
  **risk** | **String** |  | [optional] 
- **outcome** | **String** | &#x60;blocked&#x60;: a rule stopped the action. | [optional] 
+ **outcome** | **String** | &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). | [optional] 
  **from** | **Date** |  | [optional] 
  **to** | **Date** |  | [optional] 
  **cursor** | **String** | &#x60;next_cursor&#x60; of the previous answer. | [optional] 
@@ -335,7 +450,7 @@ let tool = "tool_example" // String |  (optional)
 let kind = "kind_example" // String |  (optional)
 let category = "category_example" // String |  (optional)
 let risk = "risk_example" // String |  (optional)
-let outcome = "outcome_example" // String |  (optional)
+let outcome = "outcome_example" // String | As on the list of events. (optional)
 let from = Date() // Date |  (optional)
 let to = Date() // Date |  (optional)
 let cursor = "cursor_example" // String |  (optional)
@@ -366,7 +481,7 @@ Name | Type | Description  | Notes
  **kind** | **String** |  | [optional] 
  **category** | **String** |  | [optional] 
  **risk** | **String** |  | [optional] 
- **outcome** | **String** |  | [optional] 
+ **outcome** | **String** | As on the list of events. | [optional] 
  **from** | **Date** |  | [optional] 
  **to** | **Date** |  | [optional] 
  **cursor** | **String** |  | [optional] 
@@ -546,7 +661,7 @@ Name | Type | Description  | Notes
 
 Replace the Lumo Tether rules
 
-Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
 
 ### Example
 ```swift
@@ -554,7 +669,7 @@ Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `
 import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
-let adminTetherRulesReplaceRequest = AdminTetherRulesReplaceRequest(version: 123, fail: "fail_example", message: "message_example", list: [AdminTetherRulesReplaceRequestListItem(id: "id_example", name: "name_example", effect: "effect_example", enabled: false, match: "TODO", message: "message_example")]) // AdminTetherRulesReplaceRequest | 
+let adminTetherRulesReplaceRequest = AdminTetherRulesReplaceRequest(version: 123, fail: "fail_example", message: "message_example", mode: "mode_example", monitorUntil: Date(), askSeconds: 123, list: [AdminTetherRulesReplaceRequestListItem(id: "id_example", name: "name_example", effect: "effect_example", enabled: false, severity: "severity_example", mode: "mode_example", monitorUntil: Date(), approver: "TODO", match: "TODO", message: "message_example")]) // AdminTetherRulesReplaceRequest | 
 
 // Replace the Lumo Tether rules
 AdminLumoTetherAPI.adminTetherRulesReplace(orgId: orgId, adminTetherRulesReplaceRequest: adminTetherRulesReplaceRequest) { (response, error) in
@@ -822,7 +937,7 @@ Name | Type | Description  | Notes
 
 Get the Lumo Tether settings
 
-Whether a new device waits for approval, and how long records are kept.
+Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
 
 ### Example
 ```swift
@@ -965,6 +1080,58 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **adminTetherTokensDelete**
+```swift
+    open class func adminTetherTokensDelete(orgId: String, id: String, completion: @escaping (_ data: MessageResponse?, _ error: Error?) -> Void)
+```
+
+Delete a Lumo Tether enrollment token
+
+Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let id = "id_example" // String | 
+
+// Delete a Lumo Tether enrollment token
+AdminLumoTetherAPI.adminTetherTokensDelete(orgId: orgId, id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **id** | **String** |  | 
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

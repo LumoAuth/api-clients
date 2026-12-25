@@ -49,7 +49,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminTetherSettingsGetResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class AdminTetherSettingsGetResponseData {
   public static final String SERIALIZED_NAME_REQUIRE_DEVICE_APPROVAL = "require_device_approval";
   @SerializedName(SERIALIZED_NAME_REQUIRE_DEVICE_APPROVAL)
@@ -65,6 +65,146 @@ public class AdminTetherSettingsGetResponseData {
   @SerializedName(SERIALIZED_NAME_EFFECTIVE_RETENTION_DAYS)
   @javax.annotation.Nullable
   private Integer effectiveRetentionDays;
+
+  /**
+   * What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done.
+   */
+  @JsonAdapter(ModeEnum.Adapter.class)
+  public enum ModeEnum {
+    ENFORCE("enforce"),
+    
+    RECORD("record"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    ModeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ModeEnum fromValue(String value) {
+      for (ModeEnum b : ModeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<ModeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ModeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ModeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ModeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ModeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_MODE = "mode";
+  @SerializedName(SERIALIZED_NAME_MODE)
+  @javax.annotation.Nullable
+  private ModeEnum mode;
+
+  /**
+   * Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce.
+   */
+  @JsonAdapter(ModeReasonEnum.Adapter.class)
+  public enum ModeReasonEnum {
+    PLAN("plan"),
+    
+    SEATS("seats"),
+    
+    TRIAL("trial"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    ModeReasonEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ModeReasonEnum fromValue(String value) {
+      for (ModeReasonEnum b : ModeReasonEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    public static class Adapter extends TypeAdapter<ModeReasonEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ModeReasonEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ModeReasonEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ModeReasonEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ModeReasonEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_MODE_REASON = "mode_reason";
+  @SerializedName(SERIALIZED_NAME_MODE_REASON)
+  @javax.annotation.Nullable
+  private ModeReasonEnum modeReason;
+
+  public static final String SERIALIZED_NAME_DEVICE_SEATS = "device_seats";
+  @SerializedName(SERIALIZED_NAME_DEVICE_SEATS)
+  @javax.annotation.Nullable
+  private Integer deviceSeats;
+
+  public static final String SERIALIZED_NAME_DEVICES = "devices";
+  @SerializedName(SERIALIZED_NAME_DEVICES)
+  @javax.annotation.Nullable
+  private Integer devices;
+
+  public static final String SERIALIZED_NAME_DEVICE_ALLOWANCE = "device_allowance";
+  @SerializedName(SERIALIZED_NAME_DEVICE_ALLOWANCE)
+  @javax.annotation.Nullable
+  private Integer deviceAllowance;
+
+  public static final String SERIALIZED_NAME_FREE_DEVICES = "free_devices";
+  @SerializedName(SERIALIZED_NAME_FREE_DEVICES)
+  @javax.annotation.Nullable
+  private Integer freeDevices;
 
   public AdminTetherSettingsGetResponseData() {
   }
@@ -126,6 +266,120 @@ public class AdminTetherSettingsGetResponseData {
   }
 
 
+  public AdminTetherSettingsGetResponseData mode(@javax.annotation.Nullable ModeEnum mode) {
+    this.mode = mode;
+    return this;
+  }
+
+  /**
+   * What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done.
+   * @return mode
+   */
+  @javax.annotation.Nullable
+  public ModeEnum getMode() {
+    return mode;
+  }
+
+  public void setMode(@javax.annotation.Nullable ModeEnum mode) {
+    this.mode = mode;
+  }
+
+
+  public AdminTetherSettingsGetResponseData modeReason(@javax.annotation.Nullable ModeReasonEnum modeReason) {
+    this.modeReason = modeReason;
+    return this;
+  }
+
+  /**
+   * Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce.
+   * @return modeReason
+   */
+  @javax.annotation.Nullable
+  public ModeReasonEnum getModeReason() {
+    return modeReason;
+  }
+
+  public void setModeReason(@javax.annotation.Nullable ModeReasonEnum modeReason) {
+    this.modeReason = modeReason;
+  }
+
+
+  public AdminTetherSettingsGetResponseData deviceSeats(@javax.annotation.Nullable Integer deviceSeats) {
+    this.deviceSeats = deviceSeats;
+    return this;
+  }
+
+  /**
+   * Lumo Tether device seats that the organization holds. Rules deny while every enrolled device has a seat.
+   * @return deviceSeats
+   */
+  @javax.annotation.Nullable
+  public Integer getDeviceSeats() {
+    return deviceSeats;
+  }
+
+  public void setDeviceSeats(@javax.annotation.Nullable Integer deviceSeats) {
+    this.deviceSeats = deviceSeats;
+  }
+
+
+  public AdminTetherSettingsGetResponseData devices(@javax.annotation.Nullable Integer devices) {
+    this.devices = devices;
+    return this;
+  }
+
+  /**
+   * Devices that hold a place now: active devices, and waiting ones while approval is required.
+   * @return devices
+   */
+  @javax.annotation.Nullable
+  public Integer getDevices() {
+    return devices;
+  }
+
+  public void setDevices(@javax.annotation.Nullable Integer devices) {
+    this.devices = devices;
+  }
+
+
+  public AdminTetherSettingsGetResponseData deviceAllowance(@javax.annotation.Nullable Integer deviceAllowance) {
+    this.deviceAllowance = deviceAllowance;
+    return this;
+  }
+
+  /**
+   * How many devices the organization may have. The larger of free_devices and device_seats; exactly device_seats while the mode is enforce for the plan. null: no limit.
+   * @return deviceAllowance
+   */
+  @javax.annotation.Nullable
+  public Integer getDeviceAllowance() {
+    return deviceAllowance;
+  }
+
+  public void setDeviceAllowance(@javax.annotation.Nullable Integer deviceAllowance) {
+    this.deviceAllowance = deviceAllowance;
+  }
+
+
+  public AdminTetherSettingsGetResponseData freeDevices(@javax.annotation.Nullable Integer freeDevices) {
+    this.freeDevices = freeDevices;
+    return this;
+  }
+
+  /**
+   * Devices that every plan records at no charge.
+   * @return freeDevices
+   */
+  @javax.annotation.Nullable
+  public Integer getFreeDevices() {
+    return freeDevices;
+  }
+
+  public void setFreeDevices(@javax.annotation.Nullable Integer freeDevices) {
+    this.freeDevices = freeDevices;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -138,7 +392,13 @@ public class AdminTetherSettingsGetResponseData {
     AdminTetherSettingsGetResponseData adminTetherSettingsGetResponseData = (AdminTetherSettingsGetResponseData) o;
     return Objects.equals(this.requireDeviceApproval, adminTetherSettingsGetResponseData.requireDeviceApproval) &&
         Objects.equals(this.retentionDays, adminTetherSettingsGetResponseData.retentionDays) &&
-        Objects.equals(this.effectiveRetentionDays, adminTetherSettingsGetResponseData.effectiveRetentionDays);
+        Objects.equals(this.effectiveRetentionDays, adminTetherSettingsGetResponseData.effectiveRetentionDays) &&
+        Objects.equals(this.mode, adminTetherSettingsGetResponseData.mode) &&
+        Objects.equals(this.modeReason, adminTetherSettingsGetResponseData.modeReason) &&
+        Objects.equals(this.deviceSeats, adminTetherSettingsGetResponseData.deviceSeats) &&
+        Objects.equals(this.devices, adminTetherSettingsGetResponseData.devices) &&
+        Objects.equals(this.deviceAllowance, adminTetherSettingsGetResponseData.deviceAllowance) &&
+        Objects.equals(this.freeDevices, adminTetherSettingsGetResponseData.freeDevices);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -147,7 +407,7 @@ public class AdminTetherSettingsGetResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(requireDeviceApproval, retentionDays, effectiveRetentionDays);
+    return Objects.hash(requireDeviceApproval, retentionDays, effectiveRetentionDays, mode, modeReason, deviceSeats, devices, deviceAllowance, freeDevices);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -164,6 +424,12 @@ public class AdminTetherSettingsGetResponseData {
     sb.append("    requireDeviceApproval: ").append(toIndentedString(requireDeviceApproval)).append("\n");
     sb.append("    retentionDays: ").append(toIndentedString(retentionDays)).append("\n");
     sb.append("    effectiveRetentionDays: ").append(toIndentedString(effectiveRetentionDays)).append("\n");
+    sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
+    sb.append("    modeReason: ").append(toIndentedString(modeReason)).append("\n");
+    sb.append("    deviceSeats: ").append(toIndentedString(deviceSeats)).append("\n");
+    sb.append("    devices: ").append(toIndentedString(devices)).append("\n");
+    sb.append("    deviceAllowance: ").append(toIndentedString(deviceAllowance)).append("\n");
+    sb.append("    freeDevices: ").append(toIndentedString(freeDevices)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -185,7 +451,7 @@ public class AdminTetherSettingsGetResponseData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("require_device_approval", "retention_days", "effective_retention_days"));
+    openapiFields = new HashSet<String>(Arrays.asList("require_device_approval", "retention_days", "effective_retention_days", "mode", "mode_reason", "device_seats", "devices", "device_allowance", "free_devices"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -207,6 +473,20 @@ public class AdminTetherSettingsGetResponseData {
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
       // Fields that this version does not know are ignored: a newer server can send them.
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonNull()) && !jsonObj.get("mode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `mode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mode").toString()));
+      }
+      // validate the optional field `mode`
+      if (jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonNull()) {
+        ModeEnum.validateJsonElement(jsonObj.get("mode"));
+      }
+      if ((jsonObj.get("mode_reason") != null && !jsonObj.get("mode_reason").isJsonNull()) && !jsonObj.get("mode_reason").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `mode_reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mode_reason").toString()));
+      }
+      // validate the optional field `mode_reason`
+      if (jsonObj.get("mode_reason") != null && !jsonObj.get("mode_reason").isJsonNull()) {
+        ModeReasonEnum.validateJsonElement(jsonObj.get("mode_reason"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

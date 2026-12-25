@@ -6,6 +6,8 @@ All URIs are relative to *https://app.lumoauth.dev*
 | ------ | ------------ | ----------- |
 | [**admin_tether_devices_approve**](AdminLumoTetherApi.md#admin_tether_devices_approve) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve | Approve a Lumo Tether device |
 | [**admin_tether_devices_get**](AdminLumoTetherApi.md#admin_tether_devices_get) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId} | Get a Lumo Tether device |
+| [**admin_tether_devices_inventory**](AdminLumoTetherApi.md#admin_tether_devices_inventory) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory | List the inventory files of a Lumo Tether device |
+| [**admin_tether_devices_inventory_changes**](AdminLumoTetherApi.md#admin_tether_devices_inventory_changes) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes | List the inventory changes of a Lumo Tether device |
 | [**admin_tether_devices_list**](AdminLumoTetherApi.md#admin_tether_devices_list) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices | List Lumo Tether devices |
 | [**admin_tether_devices_revoke**](AdminLumoTetherApi.md#admin_tether_devices_revoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke | Revoke a Lumo Tether device |
 | [**admin_tether_events_list**](AdminLumoTetherApi.md#admin_tether_events_list) | **GET** /orgs/{orgId}/api/v1/admin/tether/events | List coding agent events |
@@ -21,6 +23,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**admin_tether_settings_get**](AdminLumoTetherApi.md#admin_tether_settings_get) | **GET** /orgs/{orgId}/api/v1/admin/tether/settings | Get the Lumo Tether settings |
 | [**admin_tether_settings_update**](AdminLumoTetherApi.md#admin_tether_settings_update) | **PATCH** /orgs/{orgId}/api/v1/admin/tether/settings | Update the Lumo Tether settings |
 | [**admin_tether_tokens_create**](AdminLumoTetherApi.md#admin_tether_tokens_create) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | Create a Lumo Tether enrollment token |
+| [**admin_tether_tokens_delete**](AdminLumoTetherApi.md#admin_tether_tokens_delete) | **DELETE** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token |
 | [**admin_tether_tokens_list**](AdminLumoTetherApi.md#admin_tether_tokens_list) | **GET** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens |
 | [**admin_tether_tokens_revoke**](AdminLumoTetherApi.md#admin_tether_tokens_revoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token |
 
@@ -177,6 +180,170 @@ end
 - **Accept**: application/json
 
 
+## admin_tether_devices_inventory
+
+> <AdminTetherDevicesListResponse> admin_tether_devices_inventory(org_id, device_id, opts)
+
+List the inventory files of a Lumo Tether device
+
+The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization's retention period are not returned.
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+# setup authorization
+LumoAuthApiClient.configure do |config|
+  # Configure API key authorization: ApiKeyAuth
+  config.api_key['X-API-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-API-Key'] = 'Bearer'
+
+  # Configure Bearer authorization (JWT): BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LumoAuthApiClient::AdminLumoTetherApi.new
+org_id = 'org_id_example' # String | 
+device_id = 'device_id_example' # String | 
+opts = {
+  page: 56, # Integer | 
+  limit: 56 # Integer | 
+}
+
+begin
+  # List the inventory files of a Lumo Tether device
+  result = api_instance.admin_tether_devices_inventory(org_id, device_id, opts)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminLumoTetherApi->admin_tether_devices_inventory: #{e}"
+end
+```
+
+#### Using the admin_tether_devices_inventory_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AdminTetherDevicesListResponse>, Integer, Hash)> admin_tether_devices_inventory_with_http_info(org_id, device_id, opts)
+
+```ruby
+begin
+  # List the inventory files of a Lumo Tether device
+  data, status_code, headers = api_instance.admin_tether_devices_inventory_with_http_info(org_id, device_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AdminTetherDevicesListResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminLumoTetherApi->admin_tether_devices_inventory_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+| **device_id** | **String** |  |  |
+| **page** | **Integer** |  | [optional][default to 1] |
+| **limit** | **Integer** |  | [optional][default to 25] |
+
+### Return type
+
+[**AdminTetherDevicesListResponse**](AdminTetherDevicesListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## admin_tether_devices_inventory_changes
+
+> <AdminTetherDevicesListResponse> admin_tether_devices_inventory_changes(org_id, device_id, opts)
+
+List the inventory changes of a Lumo Tether device
+
+What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization's retention period are not returned.
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+# setup authorization
+LumoAuthApiClient.configure do |config|
+  # Configure API key authorization: ApiKeyAuth
+  config.api_key['X-API-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-API-Key'] = 'Bearer'
+
+  # Configure Bearer authorization (JWT): BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LumoAuthApiClient::AdminLumoTetherApi.new
+org_id = 'org_id_example' # String | 
+device_id = 'device_id_example' # String | 
+opts = {
+  page: 56, # Integer | 
+  limit: 56 # Integer | 
+}
+
+begin
+  # List the inventory changes of a Lumo Tether device
+  result = api_instance.admin_tether_devices_inventory_changes(org_id, device_id, opts)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminLumoTetherApi->admin_tether_devices_inventory_changes: #{e}"
+end
+```
+
+#### Using the admin_tether_devices_inventory_changes_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AdminTetherDevicesListResponse>, Integer, Hash)> admin_tether_devices_inventory_changes_with_http_info(org_id, device_id, opts)
+
+```ruby
+begin
+  # List the inventory changes of a Lumo Tether device
+  data, status_code, headers = api_instance.admin_tether_devices_inventory_changes_with_http_info(org_id, device_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AdminTetherDevicesListResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminLumoTetherApi->admin_tether_devices_inventory_changes_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+| **device_id** | **String** |  |  |
+| **page** | **Integer** |  | [optional][default to 1] |
+| **limit** | **Integer** |  | [optional][default to 25] |
+
+### Return type
+
+[**AdminTetherDevicesListResponse**](AdminTetherDevicesListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## admin_tether_devices_list
 
 > <AdminTetherDevicesListResponse> admin_tether_devices_list(org_id, opts)
@@ -267,7 +434,7 @@ end
 
 Revoke a Lumo Tether device
 
-Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
 
 ### Examples
 
@@ -371,7 +538,7 @@ opts = {
   kind: 'session.start', # String | 
   category: 'sessions', # String | 
   risk: 'read', # String | 
-  outcome: 'succeeded', # String | `blocked`: a rule stopped the action.
+  outcome: 'succeeded', # String | `blocked`: a rule stopped the action. `would_block` and `would_ask`: a rule matched and only recorded the action. `asked`: a rule put the action to a person or to the developer (the event carries `approval`).
   from: Date.parse('2013-10-20'), # Date | 
   to: Date.parse('2013-10-20'), # Date | 
   cursor: 'cursor_example', # String | `next_cursor` of the previous answer.
@@ -417,7 +584,7 @@ end
 | **kind** | **String** |  | [optional] |
 | **category** | **String** |  | [optional] |
 | **risk** | **String** |  | [optional] |
-| **outcome** | **String** | &#x60;blocked&#x60;: a rule stopped the action. | [optional] |
+| **outcome** | **String** | &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). | [optional] |
 | **from** | **Date** |  | [optional] |
 | **to** | **Date** |  | [optional] |
 | **cursor** | **String** | &#x60;next_cursor&#x60; of the previous answer. | [optional] |
@@ -471,7 +638,7 @@ opts = {
   kind: 'session.start', # String | 
   category: 'sessions', # String | 
   risk: 'read', # String | 
-  outcome: 'succeeded', # String | 
+  outcome: 'succeeded', # String | As on the list of events.
   from: Date.parse('2013-10-20'), # Date | 
   to: Date.parse('2013-10-20'), # Date | 
   cursor: 'cursor_example', # String | 
@@ -517,7 +684,7 @@ end
 | **kind** | **String** |  | [optional] |
 | **category** | **String** |  | [optional] |
 | **risk** | **String** |  | [optional] |
-| **outcome** | **String** |  | [optional] |
+| **outcome** | **String** | As on the list of events. | [optional] |
 | **from** | **Date** |  | [optional] |
 | **to** | **Date** |  | [optional] |
 | **cursor** | **String** |  | [optional] |
@@ -767,7 +934,7 @@ end
 
 Replace the Lumo Tether rules
 
-Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
 
 ### Examples
 
@@ -1169,7 +1336,7 @@ end
 
 Get the Lumo Tether settings
 
-Whether a new device waits for approval, and how long records are kept.
+Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
 
 ### Examples
 
@@ -1386,6 +1553,82 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## admin_tether_tokens_delete
+
+> <MessageResponse> admin_tether_tokens_delete(org_id, id)
+
+Delete a Lumo Tether enrollment token
+
+Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+# setup authorization
+LumoAuthApiClient.configure do |config|
+  # Configure API key authorization: ApiKeyAuth
+  config.api_key['X-API-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-API-Key'] = 'Bearer'
+
+  # Configure Bearer authorization (JWT): BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LumoAuthApiClient::AdminLumoTetherApi.new
+org_id = 'org_id_example' # String | 
+id = 'id_example' # String | 
+
+begin
+  # Delete a Lumo Tether enrollment token
+  result = api_instance.admin_tether_tokens_delete(org_id, id)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminLumoTetherApi->admin_tether_tokens_delete: #{e}"
+end
+```
+
+#### Using the admin_tether_tokens_delete_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<MessageResponse>, Integer, Hash)> admin_tether_tokens_delete_with_http_info(org_id, id)
+
+```ruby
+begin
+  # Delete a Lumo Tether enrollment token
+  data, status_code, headers = api_instance.admin_tether_tokens_delete_with_http_info(org_id, id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <MessageResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminLumoTetherApi->admin_tether_tokens_delete_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+| **id** | **String** |  |  |
+
+### Return type
+
+[**MessageResponse**](MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 

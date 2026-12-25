@@ -26,7 +26,7 @@ type McpAPI interface {
 	/*
 	GetProtectedResourceMetadata MCP server protected resource metadata (RFC 9728)
 
-	Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age=3600).
+	Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age=60).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param orgId
@@ -42,7 +42,7 @@ type McpAPI interface {
 	/*
 	GetProtectedResourceMetadataRoot Organization-level protected resource metadata (RFC 9728)
 
-	Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age=3600).
+	Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age=60; a list: max-age=3600).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param orgId
@@ -102,9 +102,73 @@ type McpAPI interface {
 	ListServersExecute(r ApiListServersRequest) (*ListServersResponse, *http.Response, error)
 
 	/*
+	McpServerRuntimeConfig Runtime configuration of an MCP server (server key)
+
+	Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param serverId
+	@return ApiMcpServerRuntimeConfigRequest
+	*/
+	McpServerRuntimeConfig(ctx context.Context, orgId string, serverId string) ApiMcpServerRuntimeConfigRequest
+
+	// McpServerRuntimeConfigExecute executes the request
+	//  @return McpServerRuntimeConfigResponse
+	McpServerRuntimeConfigExecute(r ApiMcpServerRuntimeConfigRequest) (*McpServerRuntimeConfigResponse, *http.Response, error)
+
+	/*
+	McpServerRuntimeEvents Report refused requests and the outcomes of tool calls (server key)
+
+	Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. `request_refused` is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. `tool_outcome` says what happened to a tool call that LumoAuth allowed: it names the `action_id` from the response header `Lumo-Action-Id` of the decision and is stored as an action record with `reported.by = mcp_server`. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 `request_refused`.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param serverId
+	@return ApiMcpServerRuntimeEventsRequest
+	*/
+	McpServerRuntimeEvents(ctx context.Context, orgId string, serverId string) ApiMcpServerRuntimeEventsRequest
+
+	// McpServerRuntimeEventsExecute executes the request
+	//  @return McpServerRuntimeEventsResponse
+	McpServerRuntimeEventsExecute(r ApiMcpServerRuntimeEventsRequest) (*McpServerRuntimeEventsResponse, *http.Response, error)
+
+	/*
+	McpServerRuntimeTokenStatus Whether an access token may still be used at an MCP server (server key)
+
+	The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param serverId
+	@return ApiMcpServerRuntimeTokenStatusRequest
+	*/
+	McpServerRuntimeTokenStatus(ctx context.Context, orgId string, serverId string) ApiMcpServerRuntimeTokenStatusRequest
+
+	// McpServerRuntimeTokenStatusExecute executes the request
+	//  @return McpServerRuntimeTokenStatusResponse
+	McpServerRuntimeTokenStatusExecute(r ApiMcpServerRuntimeTokenStatusRequest) (*McpServerRuntimeTokenStatusResponse, *http.Response, error)
+
+	/*
+	McpServerRuntimeTools Report the tools that an MCP server serves (server key)
+
+	Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@param serverId
+	@return ApiMcpServerRuntimeToolsRequest
+	*/
+	McpServerRuntimeTools(ctx context.Context, orgId string, serverId string) ApiMcpServerRuntimeToolsRequest
+
+	// McpServerRuntimeToolsExecute executes the request
+	//  @return McpServerRuntimeToolsResponse
+	McpServerRuntimeToolsExecute(r ApiMcpServerRuntimeToolsRequest) (*McpServerRuntimeToolsResponse, *http.Response, error)
+
+	/*
 	McpServerToolAuthorize Per-tool authorization for an MCP server (server credential)
 
-	Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server's tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller's token.
+	Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server's tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller's token. With `tool` the call decides one tool, writes an audit entry and counts the call against the limit rules for the action `mcp:<server id>:<tool>` when an agent makes it; the response header `Lumo-Action-Id` names the decision. An assertion of the server key is accepted once on this form. With `tools` (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param orgId
@@ -151,7 +215,7 @@ func (r ApiGetProtectedResourceMetadataRequest) Execute() (*ProtectedResourceMet
 /*
 GetProtectedResourceMetadata MCP server protected resource metadata (RFC 9728)
 
-Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age=3600).
+Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age=60).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId
@@ -257,7 +321,7 @@ func (r ApiGetProtectedResourceMetadataRootRequest) Execute() (*GetProtectedReso
 /*
 GetProtectedResourceMetadataRoot Organization-level protected resource metadata (RFC 9728)
 
-Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age=3600).
+Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age=60; a list: max-age=3600).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId
@@ -692,6 +756,523 @@ func (a *McpAPIService) ListServersExecute(r ApiListServersRequest) (*ListServer
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiMcpServerRuntimeConfigRequest struct {
+	ctx context.Context
+	ApiService McpAPI
+	orgId string
+	serverId string
+}
+
+func (r ApiMcpServerRuntimeConfigRequest) Execute() (*McpServerRuntimeConfigResponse, *http.Response, error) {
+	return r.ApiService.McpServerRuntimeConfigExecute(r)
+}
+
+/*
+McpServerRuntimeConfig Runtime configuration of an MCP server (server key)
+
+Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param serverId
+ @return ApiMcpServerRuntimeConfigRequest
+*/
+func (a *McpAPIService) McpServerRuntimeConfig(ctx context.Context, orgId string, serverId string) ApiMcpServerRuntimeConfigRequest {
+	return ApiMcpServerRuntimeConfigRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return McpServerRuntimeConfigResponse
+func (a *McpAPIService) McpServerRuntimeConfigExecute(r ApiMcpServerRuntimeConfigRequest) (*McpServerRuntimeConfigResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *McpServerRuntimeConfigResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "McpAPIService.McpServerRuntimeConfig")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiMcpServerRuntimeEventsRequest struct {
+	ctx context.Context
+	ApiService McpAPI
+	orgId string
+	serverId string
+	mcpServerRuntimeEventsRequest *McpServerRuntimeEventsRequest
+}
+
+func (r ApiMcpServerRuntimeEventsRequest) McpServerRuntimeEventsRequest(mcpServerRuntimeEventsRequest McpServerRuntimeEventsRequest) ApiMcpServerRuntimeEventsRequest {
+	r.mcpServerRuntimeEventsRequest = &mcpServerRuntimeEventsRequest
+	return r
+}
+
+func (r ApiMcpServerRuntimeEventsRequest) Execute() (*McpServerRuntimeEventsResponse, *http.Response, error) {
+	return r.ApiService.McpServerRuntimeEventsExecute(r)
+}
+
+/*
+McpServerRuntimeEvents Report refused requests and the outcomes of tool calls (server key)
+
+Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. `request_refused` is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. `tool_outcome` says what happened to a tool call that LumoAuth allowed: it names the `action_id` from the response header `Lumo-Action-Id` of the decision and is stored as an action record with `reported.by = mcp_server`. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 `request_refused`.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param serverId
+ @return ApiMcpServerRuntimeEventsRequest
+*/
+func (a *McpAPIService) McpServerRuntimeEvents(ctx context.Context, orgId string, serverId string) ApiMcpServerRuntimeEventsRequest {
+	return ApiMcpServerRuntimeEventsRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return McpServerRuntimeEventsResponse
+func (a *McpAPIService) McpServerRuntimeEventsExecute(r ApiMcpServerRuntimeEventsRequest) (*McpServerRuntimeEventsResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *McpServerRuntimeEventsResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "McpAPIService.McpServerRuntimeEvents")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.mcpServerRuntimeEventsRequest == nil {
+		return localVarReturnValue, nil, reportError("mcpServerRuntimeEventsRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.mcpServerRuntimeEventsRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiMcpServerRuntimeTokenStatusRequest struct {
+	ctx context.Context
+	ApiService McpAPI
+	orgId string
+	serverId string
+	mcpServerRuntimeTokenStatusRequest *McpServerRuntimeTokenStatusRequest
+}
+
+func (r ApiMcpServerRuntimeTokenStatusRequest) McpServerRuntimeTokenStatusRequest(mcpServerRuntimeTokenStatusRequest McpServerRuntimeTokenStatusRequest) ApiMcpServerRuntimeTokenStatusRequest {
+	r.mcpServerRuntimeTokenStatusRequest = &mcpServerRuntimeTokenStatusRequest
+	return r
+}
+
+func (r ApiMcpServerRuntimeTokenStatusRequest) Execute() (*McpServerRuntimeTokenStatusResponse, *http.Response, error) {
+	return r.ApiService.McpServerRuntimeTokenStatusExecute(r)
+}
+
+/*
+McpServerRuntimeTokenStatus Whether an access token may still be used at an MCP server (server key)
+
+The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param serverId
+ @return ApiMcpServerRuntimeTokenStatusRequest
+*/
+func (a *McpAPIService) McpServerRuntimeTokenStatus(ctx context.Context, orgId string, serverId string) ApiMcpServerRuntimeTokenStatusRequest {
+	return ApiMcpServerRuntimeTokenStatusRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return McpServerRuntimeTokenStatusResponse
+func (a *McpAPIService) McpServerRuntimeTokenStatusExecute(r ApiMcpServerRuntimeTokenStatusRequest) (*McpServerRuntimeTokenStatusResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *McpServerRuntimeTokenStatusResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "McpAPIService.McpServerRuntimeTokenStatus")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.mcpServerRuntimeTokenStatusRequest == nil {
+		return localVarReturnValue, nil, reportError("mcpServerRuntimeTokenStatusRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.mcpServerRuntimeTokenStatusRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiMcpServerRuntimeToolsRequest struct {
+	ctx context.Context
+	ApiService McpAPI
+	orgId string
+	serverId string
+	mcpServerRuntimeToolsRequest *McpServerRuntimeToolsRequest
+}
+
+func (r ApiMcpServerRuntimeToolsRequest) McpServerRuntimeToolsRequest(mcpServerRuntimeToolsRequest McpServerRuntimeToolsRequest) ApiMcpServerRuntimeToolsRequest {
+	r.mcpServerRuntimeToolsRequest = &mcpServerRuntimeToolsRequest
+	return r
+}
+
+func (r ApiMcpServerRuntimeToolsRequest) Execute() (*McpServerRuntimeToolsResponse, *http.Response, error) {
+	return r.ApiService.McpServerRuntimeToolsExecute(r)
+}
+
+/*
+McpServerRuntimeTools Report the tools that an MCP server serves (server key)
+
+Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @param serverId
+ @return ApiMcpServerRuntimeToolsRequest
+*/
+func (a *McpAPIService) McpServerRuntimeTools(ctx context.Context, orgId string, serverId string) ApiMcpServerRuntimeToolsRequest {
+	return ApiMcpServerRuntimeToolsRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+		serverId: serverId,
+	}
+}
+
+// Execute executes the request
+//  @return McpServerRuntimeToolsResponse
+func (a *McpAPIService) McpServerRuntimeToolsExecute(r ApiMcpServerRuntimeToolsRequest) (*McpServerRuntimeToolsResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *McpServerRuntimeToolsResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "McpAPIService.McpServerRuntimeTools")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools"
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.mcpServerRuntimeToolsRequest == nil {
+		return localVarReturnValue, nil, reportError("mcpServerRuntimeToolsRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.mcpServerRuntimeToolsRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiMcpServerToolAuthorizeRequest struct {
 	ctx context.Context
 	ApiService McpAPI
@@ -712,7 +1293,7 @@ func (r ApiMcpServerToolAuthorizeRequest) Execute() (*McpServerToolAuthorizeResp
 /*
 McpServerToolAuthorize Per-tool authorization for an MCP server (server credential)
 
-Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server's tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller's token.
+Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server's tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller's token. With `tool` the call decides one tool, writes an audit entry and counts the call against the limit rules for the action `mcp:<server id>:<tool>` when an agent makes it; the response header `Lumo-Action-Id` names the decision. An assertion of the server key is accepted once on this form. With `tools` (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param orgId

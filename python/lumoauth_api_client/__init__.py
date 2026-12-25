@@ -21,6 +21,8 @@ __version__ = "2.0.0"
 __all__ = [
     "AAuthApi",
     "AdminAbacApi",
+    "AdminActionRecordsApi",
+    "AdminAgentStopsApi",
     "AdminAgentsApi",
     "AdminAuditLogsApi",
     "AdminCrossAppAccessApi",
@@ -74,12 +76,42 @@ __all__ = [
     "AbacPolicy",
     "AbacResourceAttribute",
     "AbacUserAttributesResponse",
+    "ActionRecord",
+    "ActionRecordKeysResponse",
+    "ActionRecordKeysResponseKeysItem",
+    "ActionRecordOutcome",
     "AddUserGroupRequest",
     "AddUserGroupResponse",
     "AddUserPermissionRequest",
     "AddUserPermissionResponse",
     "AddUserRoleRequest",
     "AddUserRoleResponse",
+    "AdminActionRecordsExportResponse",
+    "AdminActionRecordsExportResponseRecordsItem",
+    "AdminActionRecordsGetResponse",
+    "AdminActionRecordsListResponse",
+    "AdminAgentLimitsCreateRequest",
+    "AdminAgentLimitsCreateResponse",
+    "AdminAgentLimitsListResponse",
+    "AdminAgentLimitsUpdateRequest",
+    "AdminAgentStopsKillSwitchTestLastResponse",
+    "AdminAgentStopsKillSwitchTestLastResponseData",
+    "AdminAgentStopsKillSwitchTestRunResponse",
+    "AdminAgentStopsKillSwitchTestRunResponseData",
+    "AdminAgentStopsKillSwitchTestRunResponseDataStepsItem",
+    "AdminAgentStopsListResponse",
+    "AdminAgentStopsListResponseDataItem",
+    "AdminAgentStopsReportResponse",
+    "AdminAgentStopsReportResponseData",
+    "AdminAgentStopsReportResponseDataEnforcementPointsItem",
+    "AdminAgentStopsReportResponseDataRefusedAfterStopItem",
+    "AdminAgentStopsReportResponseDataWorstCase",
+    "AdminAgentStopsRulesResponse",
+    "AdminAgentStopsRulesResponseDataItem",
+    "AdminAgentStopsRulesResponseDataItemBounds",
+    "AdminAgentStopsRulesResponseDataItemDefault",
+    "AdminAgentStopsRulesUpdateRequest",
+    "AdminAgentStopsRulesUpdateRequestRulesValue",
     "AdminAgentsActivateResponse",
     "AdminAgentsAgentsDisableResponse",
     "AdminAgentsAgentsEnableResponse",
@@ -180,6 +212,17 @@ __all__ = [
     "AdminMcpServersGrantsSetResponse",
     "AdminMcpServersGrantsSetResponseData",
     "AdminMcpServersListResponse",
+    "AdminMcpServersServerKeyCreateRequest",
+    "AdminMcpServersServerKeyCreateResponse",
+    "AdminMcpServersServerKeyCreateResponseData",
+    "AdminMcpServersToolsApproveRequest",
+    "AdminMcpServersToolsApproveRequestToolsItem",
+    "AdminMcpServersToolsApproveResponse",
+    "AdminMcpServersToolsApproveResponseData",
+    "AdminMcpServersToolsKindRequest",
+    "AdminMcpServersToolsListResponse",
+    "AdminMcpServersToolsListResponseDataItem",
+    "AdminMcpServersToolsListResponseKindsItem",
     "AdminMcpServersUserGrantsListResponse",
     "AdminMcpServersUserGrantsListResponseDataItem",
     "AdminMcpServersUserGrantsRemoveResponse",
@@ -318,6 +361,8 @@ __all__ = [
     "AdminWebhooksTunnelStartResponseData",
     "AdminWebhooksWebhooksDisableResponse",
     "AdminWebhooksWebhooksEnableResponse",
+    "AgentApprovalRedeemRequest",
+    "AgentApprovalRedeemResponse",
     "AgentOutboundConnection",
     "AgentsMeToolCallsRequest",
     "AgentsMeToolCallsRequestCallsItem",
@@ -368,6 +413,7 @@ __all__ = [
     "CimdCheckResultShadowClient",
     "CompleteTaskResponse",
     "CreateApprovalRequest",
+    "CreateApprovalRequestAuthorizationDetails",
     "CreateApprovalRequestMeta",
     "CreateApprovalResponse",
     "CreateApprovalResponse202",
@@ -420,6 +466,7 @@ __all__ = [
     "GetConnectionTokenResponse",
     "GetCurrentAgentResponse",
     "GetCurrentAgentResponseIdentity",
+    "GetCurrentAgentResponseOwner",
     "GetCurrentAgentResponseWorkspace",
     "GetIssuerMetadataResponse",
     "GetJwksResponseKeysItem",
@@ -458,6 +505,9 @@ __all__ = [
     "IssueTemporaryAccessCodeRequest",
     "IssueTemporaryAccessCodeResponse",
     "IssueTemporaryAccessCodeResponseData",
+    "JitPendingRequestResponse",
+    "JitRedeemRequest",
+    "JitRedeemResponse",
     "JsonWebKeySet",
     "JwksResponse",
     "ListAttributeDefinitionsResponse",
@@ -483,7 +533,22 @@ __all__ = [
     "McpServer",
     "McpServerPosture",
     "McpServerPostureChecksInner",
+    "McpServerRuntimeConfigResponse",
+    "McpServerRuntimeConfigResponseChecks",
+    "McpServerRuntimeConfigResponseToolPinning",
+    "McpServerRuntimeConfigResponseToolPolicy",
+    "McpServerRuntimeEventsRequest",
+    "McpServerRuntimeEventsRequestEventsItem",
+    "McpServerRuntimeEventsResponse",
+    "McpServerRuntimeTokenStatusRequest",
+    "McpServerRuntimeTokenStatusResponse",
+    "McpServerRuntimeToolsRequest",
+    "McpServerRuntimeToolsRequestClient",
+    "McpServerRuntimeToolsRequestToolsItem",
+    "McpServerRuntimeToolsResponse",
+    "McpServerRuntimeToolsResponseToolsItem",
     "McpServerToolAuthorizeRequest",
+    "McpServerToolAuthorizeRequestActor",
     "McpServerToolAuthorizeRequestSubject",
     "McpServerToolAuthorizeResponse",
     "McpServerWrite",
@@ -502,6 +567,7 @@ __all__ = [
     "OAuthClientSecretIssued",
     "OAuthClientWrite",
     "OAuthScope",
+    "OauthCliClientMetadataResponse",
     "OpenIdConfiguration",
     "Organization",
     "OrganizationInvitation",
@@ -654,6 +720,8 @@ __all__ = [
 # import apis into sdk package
 from lumoauth_api_client.api.a_auth_api import AAuthApi as AAuthApi
 from lumoauth_api_client.api.admin_abac_api import AdminAbacApi as AdminAbacApi
+from lumoauth_api_client.api.admin_action_records_api import AdminActionRecordsApi as AdminActionRecordsApi
+from lumoauth_api_client.api.admin_agent_stops_api import AdminAgentStopsApi as AdminAgentStopsApi
 from lumoauth_api_client.api.admin_agents_api import AdminAgentsApi as AdminAgentsApi
 from lumoauth_api_client.api.admin_audit_logs_api import AdminAuditLogsApi as AdminAuditLogsApi
 from lumoauth_api_client.api.admin_cross_app_access_api import AdminCrossAppAccessApi as AdminCrossAppAccessApi
@@ -711,12 +779,42 @@ from lumoauth_api_client.models.abac_policies_toggle_response import AbacPolicie
 from lumoauth_api_client.models.abac_policy import AbacPolicy as AbacPolicy
 from lumoauth_api_client.models.abac_resource_attribute import AbacResourceAttribute as AbacResourceAttribute
 from lumoauth_api_client.models.abac_user_attributes_response import AbacUserAttributesResponse as AbacUserAttributesResponse
+from lumoauth_api_client.models.action_record import ActionRecord as ActionRecord
+from lumoauth_api_client.models.action_record_keys_response import ActionRecordKeysResponse as ActionRecordKeysResponse
+from lumoauth_api_client.models.action_record_keys_response_keys_item import ActionRecordKeysResponseKeysItem as ActionRecordKeysResponseKeysItem
+from lumoauth_api_client.models.action_record_outcome import ActionRecordOutcome as ActionRecordOutcome
 from lumoauth_api_client.models.add_user_group_request import AddUserGroupRequest as AddUserGroupRequest
 from lumoauth_api_client.models.add_user_group_response import AddUserGroupResponse as AddUserGroupResponse
 from lumoauth_api_client.models.add_user_permission_request import AddUserPermissionRequest as AddUserPermissionRequest
 from lumoauth_api_client.models.add_user_permission_response import AddUserPermissionResponse as AddUserPermissionResponse
 from lumoauth_api_client.models.add_user_role_request import AddUserRoleRequest as AddUserRoleRequest
 from lumoauth_api_client.models.add_user_role_response import AddUserRoleResponse as AddUserRoleResponse
+from lumoauth_api_client.models.admin_action_records_export_response import AdminActionRecordsExportResponse as AdminActionRecordsExportResponse
+from lumoauth_api_client.models.admin_action_records_export_response_records_item import AdminActionRecordsExportResponseRecordsItem as AdminActionRecordsExportResponseRecordsItem
+from lumoauth_api_client.models.admin_action_records_get_response import AdminActionRecordsGetResponse as AdminActionRecordsGetResponse
+from lumoauth_api_client.models.admin_action_records_list_response import AdminActionRecordsListResponse as AdminActionRecordsListResponse
+from lumoauth_api_client.models.admin_agent_limits_create_request import AdminAgentLimitsCreateRequest as AdminAgentLimitsCreateRequest
+from lumoauth_api_client.models.admin_agent_limits_create_response import AdminAgentLimitsCreateResponse as AdminAgentLimitsCreateResponse
+from lumoauth_api_client.models.admin_agent_limits_list_response import AdminAgentLimitsListResponse as AdminAgentLimitsListResponse
+from lumoauth_api_client.models.admin_agent_limits_update_request import AdminAgentLimitsUpdateRequest as AdminAgentLimitsUpdateRequest
+from lumoauth_api_client.models.admin_agent_stops_kill_switch_test_last_response import AdminAgentStopsKillSwitchTestLastResponse as AdminAgentStopsKillSwitchTestLastResponse
+from lumoauth_api_client.models.admin_agent_stops_kill_switch_test_last_response_data import AdminAgentStopsKillSwitchTestLastResponseData as AdminAgentStopsKillSwitchTestLastResponseData
+from lumoauth_api_client.models.admin_agent_stops_kill_switch_test_run_response import AdminAgentStopsKillSwitchTestRunResponse as AdminAgentStopsKillSwitchTestRunResponse
+from lumoauth_api_client.models.admin_agent_stops_kill_switch_test_run_response_data import AdminAgentStopsKillSwitchTestRunResponseData as AdminAgentStopsKillSwitchTestRunResponseData
+from lumoauth_api_client.models.admin_agent_stops_kill_switch_test_run_response_data_steps_item import AdminAgentStopsKillSwitchTestRunResponseDataStepsItem as AdminAgentStopsKillSwitchTestRunResponseDataStepsItem
+from lumoauth_api_client.models.admin_agent_stops_list_response import AdminAgentStopsListResponse as AdminAgentStopsListResponse
+from lumoauth_api_client.models.admin_agent_stops_list_response_data_item import AdminAgentStopsListResponseDataItem as AdminAgentStopsListResponseDataItem
+from lumoauth_api_client.models.admin_agent_stops_report_response import AdminAgentStopsReportResponse as AdminAgentStopsReportResponse
+from lumoauth_api_client.models.admin_agent_stops_report_response_data import AdminAgentStopsReportResponseData as AdminAgentStopsReportResponseData
+from lumoauth_api_client.models.admin_agent_stops_report_response_data_enforcement_points_item import AdminAgentStopsReportResponseDataEnforcementPointsItem as AdminAgentStopsReportResponseDataEnforcementPointsItem
+from lumoauth_api_client.models.admin_agent_stops_report_response_data_refused_after_stop_item import AdminAgentStopsReportResponseDataRefusedAfterStopItem as AdminAgentStopsReportResponseDataRefusedAfterStopItem
+from lumoauth_api_client.models.admin_agent_stops_report_response_data_worst_case import AdminAgentStopsReportResponseDataWorstCase as AdminAgentStopsReportResponseDataWorstCase
+from lumoauth_api_client.models.admin_agent_stops_rules_response import AdminAgentStopsRulesResponse as AdminAgentStopsRulesResponse
+from lumoauth_api_client.models.admin_agent_stops_rules_response_data_item import AdminAgentStopsRulesResponseDataItem as AdminAgentStopsRulesResponseDataItem
+from lumoauth_api_client.models.admin_agent_stops_rules_response_data_item_bounds import AdminAgentStopsRulesResponseDataItemBounds as AdminAgentStopsRulesResponseDataItemBounds
+from lumoauth_api_client.models.admin_agent_stops_rules_response_data_item_default import AdminAgentStopsRulesResponseDataItemDefault as AdminAgentStopsRulesResponseDataItemDefault
+from lumoauth_api_client.models.admin_agent_stops_rules_update_request import AdminAgentStopsRulesUpdateRequest as AdminAgentStopsRulesUpdateRequest
+from lumoauth_api_client.models.admin_agent_stops_rules_update_request_rules_value import AdminAgentStopsRulesUpdateRequestRulesValue as AdminAgentStopsRulesUpdateRequestRulesValue
 from lumoauth_api_client.models.admin_agents_activate_response import AdminAgentsActivateResponse as AdminAgentsActivateResponse
 from lumoauth_api_client.models.admin_agents_agents_disable_response import AdminAgentsAgentsDisableResponse as AdminAgentsAgentsDisableResponse
 from lumoauth_api_client.models.admin_agents_agents_enable_response import AdminAgentsAgentsEnableResponse as AdminAgentsAgentsEnableResponse
@@ -817,6 +915,17 @@ from lumoauth_api_client.models.admin_mcp_servers_grants_set_request import Admi
 from lumoauth_api_client.models.admin_mcp_servers_grants_set_response import AdminMcpServersGrantsSetResponse as AdminMcpServersGrantsSetResponse
 from lumoauth_api_client.models.admin_mcp_servers_grants_set_response_data import AdminMcpServersGrantsSetResponseData as AdminMcpServersGrantsSetResponseData
 from lumoauth_api_client.models.admin_mcp_servers_list_response import AdminMcpServersListResponse as AdminMcpServersListResponse
+from lumoauth_api_client.models.admin_mcp_servers_server_key_create_request import AdminMcpServersServerKeyCreateRequest as AdminMcpServersServerKeyCreateRequest
+from lumoauth_api_client.models.admin_mcp_servers_server_key_create_response import AdminMcpServersServerKeyCreateResponse as AdminMcpServersServerKeyCreateResponse
+from lumoauth_api_client.models.admin_mcp_servers_server_key_create_response_data import AdminMcpServersServerKeyCreateResponseData as AdminMcpServersServerKeyCreateResponseData
+from lumoauth_api_client.models.admin_mcp_servers_tools_approve_request import AdminMcpServersToolsApproveRequest as AdminMcpServersToolsApproveRequest
+from lumoauth_api_client.models.admin_mcp_servers_tools_approve_request_tools_item import AdminMcpServersToolsApproveRequestToolsItem as AdminMcpServersToolsApproveRequestToolsItem
+from lumoauth_api_client.models.admin_mcp_servers_tools_approve_response import AdminMcpServersToolsApproveResponse as AdminMcpServersToolsApproveResponse
+from lumoauth_api_client.models.admin_mcp_servers_tools_approve_response_data import AdminMcpServersToolsApproveResponseData as AdminMcpServersToolsApproveResponseData
+from lumoauth_api_client.models.admin_mcp_servers_tools_kind_request import AdminMcpServersToolsKindRequest as AdminMcpServersToolsKindRequest
+from lumoauth_api_client.models.admin_mcp_servers_tools_list_response import AdminMcpServersToolsListResponse as AdminMcpServersToolsListResponse
+from lumoauth_api_client.models.admin_mcp_servers_tools_list_response_data_item import AdminMcpServersToolsListResponseDataItem as AdminMcpServersToolsListResponseDataItem
+from lumoauth_api_client.models.admin_mcp_servers_tools_list_response_kinds_item import AdminMcpServersToolsListResponseKindsItem as AdminMcpServersToolsListResponseKindsItem
 from lumoauth_api_client.models.admin_mcp_servers_user_grants_list_response import AdminMcpServersUserGrantsListResponse as AdminMcpServersUserGrantsListResponse
 from lumoauth_api_client.models.admin_mcp_servers_user_grants_list_response_data_item import AdminMcpServersUserGrantsListResponseDataItem as AdminMcpServersUserGrantsListResponseDataItem
 from lumoauth_api_client.models.admin_mcp_servers_user_grants_remove_response import AdminMcpServersUserGrantsRemoveResponse as AdminMcpServersUserGrantsRemoveResponse
@@ -955,6 +1064,8 @@ from lumoauth_api_client.models.admin_webhooks_tunnel_start_response import Admi
 from lumoauth_api_client.models.admin_webhooks_tunnel_start_response_data import AdminWebhooksTunnelStartResponseData as AdminWebhooksTunnelStartResponseData
 from lumoauth_api_client.models.admin_webhooks_webhooks_disable_response import AdminWebhooksWebhooksDisableResponse as AdminWebhooksWebhooksDisableResponse
 from lumoauth_api_client.models.admin_webhooks_webhooks_enable_response import AdminWebhooksWebhooksEnableResponse as AdminWebhooksWebhooksEnableResponse
+from lumoauth_api_client.models.agent_approval_redeem_request import AgentApprovalRedeemRequest as AgentApprovalRedeemRequest
+from lumoauth_api_client.models.agent_approval_redeem_response import AgentApprovalRedeemResponse as AgentApprovalRedeemResponse
 from lumoauth_api_client.models.agent_outbound_connection import AgentOutboundConnection as AgentOutboundConnection
 from lumoauth_api_client.models.agents_me_tool_calls_request import AgentsMeToolCallsRequest as AgentsMeToolCallsRequest
 from lumoauth_api_client.models.agents_me_tool_calls_request_calls_item import AgentsMeToolCallsRequestCallsItem as AgentsMeToolCallsRequestCallsItem
@@ -1005,6 +1116,7 @@ from lumoauth_api_client.models.cimd_check_result_effective import CimdCheckResu
 from lumoauth_api_client.models.cimd_check_result_shadow_client import CimdCheckResultShadowClient as CimdCheckResultShadowClient
 from lumoauth_api_client.models.complete_task_response import CompleteTaskResponse as CompleteTaskResponse
 from lumoauth_api_client.models.create_approval_request import CreateApprovalRequest as CreateApprovalRequest
+from lumoauth_api_client.models.create_approval_request_authorization_details import CreateApprovalRequestAuthorizationDetails as CreateApprovalRequestAuthorizationDetails
 from lumoauth_api_client.models.create_approval_request_meta import CreateApprovalRequestMeta as CreateApprovalRequestMeta
 from lumoauth_api_client.models.create_approval_response import CreateApprovalResponse as CreateApprovalResponse
 from lumoauth_api_client.models.create_approval_response202 import CreateApprovalResponse202 as CreateApprovalResponse202
@@ -1057,6 +1169,7 @@ from lumoauth_api_client.models.get_connection_token_request import GetConnectio
 from lumoauth_api_client.models.get_connection_token_response import GetConnectionTokenResponse as GetConnectionTokenResponse
 from lumoauth_api_client.models.get_current_agent_response import GetCurrentAgentResponse as GetCurrentAgentResponse
 from lumoauth_api_client.models.get_current_agent_response_identity import GetCurrentAgentResponseIdentity as GetCurrentAgentResponseIdentity
+from lumoauth_api_client.models.get_current_agent_response_owner import GetCurrentAgentResponseOwner as GetCurrentAgentResponseOwner
 from lumoauth_api_client.models.get_current_agent_response_workspace import GetCurrentAgentResponseWorkspace as GetCurrentAgentResponseWorkspace
 from lumoauth_api_client.models.get_issuer_metadata_response import GetIssuerMetadataResponse as GetIssuerMetadataResponse
 from lumoauth_api_client.models.get_jwks_response_keys_item import GetJwksResponseKeysItem as GetJwksResponseKeysItem
@@ -1095,6 +1208,9 @@ from lumoauth_api_client.models.issue_resource_token_response import IssueResour
 from lumoauth_api_client.models.issue_temporary_access_code_request import IssueTemporaryAccessCodeRequest as IssueTemporaryAccessCodeRequest
 from lumoauth_api_client.models.issue_temporary_access_code_response import IssueTemporaryAccessCodeResponse as IssueTemporaryAccessCodeResponse
 from lumoauth_api_client.models.issue_temporary_access_code_response_data import IssueTemporaryAccessCodeResponseData as IssueTemporaryAccessCodeResponseData
+from lumoauth_api_client.models.jit_pending_request_response import JitPendingRequestResponse as JitPendingRequestResponse
+from lumoauth_api_client.models.jit_redeem_request import JitRedeemRequest as JitRedeemRequest
+from lumoauth_api_client.models.jit_redeem_response import JitRedeemResponse as JitRedeemResponse
 from lumoauth_api_client.models.json_web_key_set import JsonWebKeySet as JsonWebKeySet
 from lumoauth_api_client.models.jwks_response import JwksResponse as JwksResponse
 from lumoauth_api_client.models.list_attribute_definitions_response import ListAttributeDefinitionsResponse as ListAttributeDefinitionsResponse
@@ -1120,7 +1236,22 @@ from lumoauth_api_client.models.mark_user_verified_response import MarkUserVerif
 from lumoauth_api_client.models.mcp_server import McpServer as McpServer
 from lumoauth_api_client.models.mcp_server_posture import McpServerPosture as McpServerPosture
 from lumoauth_api_client.models.mcp_server_posture_checks_inner import McpServerPostureChecksInner as McpServerPostureChecksInner
+from lumoauth_api_client.models.mcp_server_runtime_config_response import McpServerRuntimeConfigResponse as McpServerRuntimeConfigResponse
+from lumoauth_api_client.models.mcp_server_runtime_config_response_checks import McpServerRuntimeConfigResponseChecks as McpServerRuntimeConfigResponseChecks
+from lumoauth_api_client.models.mcp_server_runtime_config_response_tool_pinning import McpServerRuntimeConfigResponseToolPinning as McpServerRuntimeConfigResponseToolPinning
+from lumoauth_api_client.models.mcp_server_runtime_config_response_tool_policy import McpServerRuntimeConfigResponseToolPolicy as McpServerRuntimeConfigResponseToolPolicy
+from lumoauth_api_client.models.mcp_server_runtime_events_request import McpServerRuntimeEventsRequest as McpServerRuntimeEventsRequest
+from lumoauth_api_client.models.mcp_server_runtime_events_request_events_item import McpServerRuntimeEventsRequestEventsItem as McpServerRuntimeEventsRequestEventsItem
+from lumoauth_api_client.models.mcp_server_runtime_events_response import McpServerRuntimeEventsResponse as McpServerRuntimeEventsResponse
+from lumoauth_api_client.models.mcp_server_runtime_token_status_request import McpServerRuntimeTokenStatusRequest as McpServerRuntimeTokenStatusRequest
+from lumoauth_api_client.models.mcp_server_runtime_token_status_response import McpServerRuntimeTokenStatusResponse as McpServerRuntimeTokenStatusResponse
+from lumoauth_api_client.models.mcp_server_runtime_tools_request import McpServerRuntimeToolsRequest as McpServerRuntimeToolsRequest
+from lumoauth_api_client.models.mcp_server_runtime_tools_request_client import McpServerRuntimeToolsRequestClient as McpServerRuntimeToolsRequestClient
+from lumoauth_api_client.models.mcp_server_runtime_tools_request_tools_item import McpServerRuntimeToolsRequestToolsItem as McpServerRuntimeToolsRequestToolsItem
+from lumoauth_api_client.models.mcp_server_runtime_tools_response import McpServerRuntimeToolsResponse as McpServerRuntimeToolsResponse
+from lumoauth_api_client.models.mcp_server_runtime_tools_response_tools_item import McpServerRuntimeToolsResponseToolsItem as McpServerRuntimeToolsResponseToolsItem
 from lumoauth_api_client.models.mcp_server_tool_authorize_request import McpServerToolAuthorizeRequest as McpServerToolAuthorizeRequest
+from lumoauth_api_client.models.mcp_server_tool_authorize_request_actor import McpServerToolAuthorizeRequestActor as McpServerToolAuthorizeRequestActor
 from lumoauth_api_client.models.mcp_server_tool_authorize_request_subject import McpServerToolAuthorizeRequestSubject as McpServerToolAuthorizeRequestSubject
 from lumoauth_api_client.models.mcp_server_tool_authorize_response import McpServerToolAuthorizeResponse as McpServerToolAuthorizeResponse
 from lumoauth_api_client.models.mcp_server_write import McpServerWrite as McpServerWrite
@@ -1139,6 +1270,7 @@ from lumoauth_api_client.models.o_auth_client import OAuthClient as OAuthClient
 from lumoauth_api_client.models.o_auth_client_secret_issued import OAuthClientSecretIssued as OAuthClientSecretIssued
 from lumoauth_api_client.models.o_auth_client_write import OAuthClientWrite as OAuthClientWrite
 from lumoauth_api_client.models.o_auth_scope import OAuthScope as OAuthScope
+from lumoauth_api_client.models.oauth_cli_client_metadata_response import OauthCliClientMetadataResponse as OauthCliClientMetadataResponse
 from lumoauth_api_client.models.open_id_configuration import OpenIdConfiguration as OpenIdConfiguration
 from lumoauth_api_client.models.organization import Organization as Organization
 from lumoauth_api_client.models.organization_invitation import OrganizationInvitation as OrganizationInvitation

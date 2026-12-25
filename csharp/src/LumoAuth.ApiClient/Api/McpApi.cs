@@ -32,7 +32,7 @@ namespace LumoAuth.ApiClient.Api
         /// MCP server protected resource metadata (RFC 9728)
         /// </summary>
         /// <remarks>
-        /// Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age&#x3D;60).
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -44,7 +44,7 @@ namespace LumoAuth.ApiClient.Api
         /// MCP server protected resource metadata (RFC 9728)
         /// </summary>
         /// <remarks>
-        /// Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age&#x3D;60).
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -55,7 +55,7 @@ namespace LumoAuth.ApiClient.Api
         /// Organization-level protected resource metadata (RFC 9728)
         /// </summary>
         /// <remarks>
-        /// Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age&#x3D;60; a list: max-age&#x3D;3600).
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -66,7 +66,7 @@ namespace LumoAuth.ApiClient.Api
         /// Organization-level protected resource metadata (RFC 9728)
         /// </summary>
         /// <remarks>
-        /// Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age&#x3D;60; a list: max-age&#x3D;3600).
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -140,10 +140,108 @@ namespace LumoAuth.ApiClient.Api
         /// <returns>ApiResponse of ListServersResponse</returns>
         ApiResponse<ListServersResponse> ListServersWithHttpInfo(string orgId);
         /// <summary>
+        /// Runtime configuration of an MCP server (server key)
+        /// </summary>
+        /// <remarks>
+        /// Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <returns>McpServerRuntimeConfigResponse</returns>
+        McpServerRuntimeConfigResponse McpServerRuntimeConfig(string orgId, string serverId);
+
+        /// <summary>
+        /// Runtime configuration of an MCP server (server key)
+        /// </summary>
+        /// <remarks>
+        /// Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <returns>ApiResponse of McpServerRuntimeConfigResponse</returns>
+        ApiResponse<McpServerRuntimeConfigResponse> McpServerRuntimeConfigWithHttpInfo(string orgId, string serverId);
+        /// <summary>
+        /// Report refused requests and the outcomes of tool calls (server key)
+        /// </summary>
+        /// <remarks>
+        /// Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. &#x60;request_refused&#x60; is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. &#x60;tool_outcome&#x60; says what happened to a tool call that LumoAuth allowed: it names the &#x60;action_id&#x60; from the response header &#x60;Lumo-Action-Id&#x60; of the decision and is stored as an action record with &#x60;reported.by &#x3D; mcp_server&#x60;. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 &#x60;request_refused&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeEventsRequest"></param>
+        /// <returns>McpServerRuntimeEventsResponse</returns>
+        McpServerRuntimeEventsResponse McpServerRuntimeEvents(string orgId, string serverId, McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest);
+
+        /// <summary>
+        /// Report refused requests and the outcomes of tool calls (server key)
+        /// </summary>
+        /// <remarks>
+        /// Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. &#x60;request_refused&#x60; is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. &#x60;tool_outcome&#x60; says what happened to a tool call that LumoAuth allowed: it names the &#x60;action_id&#x60; from the response header &#x60;Lumo-Action-Id&#x60; of the decision and is stored as an action record with &#x60;reported.by &#x3D; mcp_server&#x60;. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 &#x60;request_refused&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeEventsRequest"></param>
+        /// <returns>ApiResponse of McpServerRuntimeEventsResponse</returns>
+        ApiResponse<McpServerRuntimeEventsResponse> McpServerRuntimeEventsWithHttpInfo(string orgId, string serverId, McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest);
+        /// <summary>
+        /// Whether an access token may still be used at an MCP server (server key)
+        /// </summary>
+        /// <remarks>
+        /// The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeTokenStatusRequest"></param>
+        /// <returns>McpServerRuntimeTokenStatusResponse</returns>
+        McpServerRuntimeTokenStatusResponse McpServerRuntimeTokenStatus(string orgId, string serverId, McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest);
+
+        /// <summary>
+        /// Whether an access token may still be used at an MCP server (server key)
+        /// </summary>
+        /// <remarks>
+        /// The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeTokenStatusRequest"></param>
+        /// <returns>ApiResponse of McpServerRuntimeTokenStatusResponse</returns>
+        ApiResponse<McpServerRuntimeTokenStatusResponse> McpServerRuntimeTokenStatusWithHttpInfo(string orgId, string serverId, McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest);
+        /// <summary>
+        /// Report the tools that an MCP server serves (server key)
+        /// </summary>
+        /// <remarks>
+        /// Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeToolsRequest"></param>
+        /// <returns>McpServerRuntimeToolsResponse</returns>
+        McpServerRuntimeToolsResponse McpServerRuntimeTools(string orgId, string serverId, McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest);
+
+        /// <summary>
+        /// Report the tools that an MCP server serves (server key)
+        /// </summary>
+        /// <remarks>
+        /// Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeToolsRequest"></param>
+        /// <returns>ApiResponse of McpServerRuntimeToolsResponse</returns>
+        ApiResponse<McpServerRuntimeToolsResponse> McpServerRuntimeToolsWithHttpInfo(string orgId, string serverId, McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest);
+        /// <summary>
         /// Per-tool authorization for an MCP server (server credential)
         /// </summary>
         /// <remarks>
-        /// Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller&#39;s token.
+        /// Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller&#39;s token. With &#x60;tool&#x60; the call decides one tool, writes an audit entry and counts the call against the limit rules for the action &#x60;mcp:&lt;server id&gt;:&lt;tool&gt;&#x60; when an agent makes it; the response header &#x60;Lumo-Action-Id&#x60; names the decision. An assertion of the server key is accepted once on this form. With &#x60;tools&#x60; (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -156,7 +254,7 @@ namespace LumoAuth.ApiClient.Api
         /// Per-tool authorization for an MCP server (server credential)
         /// </summary>
         /// <remarks>
-        /// Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller&#39;s token.
+        /// Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller&#39;s token. With &#x60;tool&#x60; the call decides one tool, writes an audit entry and counts the call against the limit rules for the action &#x60;mcp:&lt;server id&gt;:&lt;tool&gt;&#x60; when an agent makes it; the response header &#x60;Lumo-Action-Id&#x60; names the decision. An assertion of the server key is accepted once on this form. With &#x60;tools&#x60; (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -200,7 +298,7 @@ namespace LumoAuth.ApiClient.Api
         /// MCP server protected resource metadata (RFC 9728)
         /// </summary>
         /// <remarks>
-        /// Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age&#x3D;60).
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -213,7 +311,7 @@ namespace LumoAuth.ApiClient.Api
         /// MCP server protected resource metadata (RFC 9728)
         /// </summary>
         /// <remarks>
-        /// Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age&#x3D;60).
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -225,7 +323,7 @@ namespace LumoAuth.ApiClient.Api
         /// Organization-level protected resource metadata (RFC 9728)
         /// </summary>
         /// <remarks>
-        /// Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age&#x3D;60; a list: max-age&#x3D;3600).
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -237,7 +335,7 @@ namespace LumoAuth.ApiClient.Api
         /// Organization-level protected resource metadata (RFC 9728)
         /// </summary>
         /// <remarks>
-        /// Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age&#x3D;60; a list: max-age&#x3D;3600).
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -318,10 +416,116 @@ namespace LumoAuth.ApiClient.Api
         /// <returns>Task of ApiResponse (ListServersResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<ListServersResponse>> ListServersWithHttpInfoAsync(string orgId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Runtime configuration of an MCP server (server key)
+        /// </summary>
+        /// <remarks>
+        /// Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of McpServerRuntimeConfigResponse</returns>
+        System.Threading.Tasks.Task<McpServerRuntimeConfigResponse> McpServerRuntimeConfigAsync(string orgId, string serverId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Runtime configuration of an MCP server (server key)
+        /// </summary>
+        /// <remarks>
+        /// Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (McpServerRuntimeConfigResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<McpServerRuntimeConfigResponse>> McpServerRuntimeConfigWithHttpInfoAsync(string orgId, string serverId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Report refused requests and the outcomes of tool calls (server key)
+        /// </summary>
+        /// <remarks>
+        /// Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. &#x60;request_refused&#x60; is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. &#x60;tool_outcome&#x60; says what happened to a tool call that LumoAuth allowed: it names the &#x60;action_id&#x60; from the response header &#x60;Lumo-Action-Id&#x60; of the decision and is stored as an action record with &#x60;reported.by &#x3D; mcp_server&#x60;. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 &#x60;request_refused&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeEventsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of McpServerRuntimeEventsResponse</returns>
+        System.Threading.Tasks.Task<McpServerRuntimeEventsResponse> McpServerRuntimeEventsAsync(string orgId, string serverId, McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Report refused requests and the outcomes of tool calls (server key)
+        /// </summary>
+        /// <remarks>
+        /// Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. &#x60;request_refused&#x60; is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. &#x60;tool_outcome&#x60; says what happened to a tool call that LumoAuth allowed: it names the &#x60;action_id&#x60; from the response header &#x60;Lumo-Action-Id&#x60; of the decision and is stored as an action record with &#x60;reported.by &#x3D; mcp_server&#x60;. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 &#x60;request_refused&#x60;.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeEventsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (McpServerRuntimeEventsResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<McpServerRuntimeEventsResponse>> McpServerRuntimeEventsWithHttpInfoAsync(string orgId, string serverId, McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Whether an access token may still be used at an MCP server (server key)
+        /// </summary>
+        /// <remarks>
+        /// The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeTokenStatusRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of McpServerRuntimeTokenStatusResponse</returns>
+        System.Threading.Tasks.Task<McpServerRuntimeTokenStatusResponse> McpServerRuntimeTokenStatusAsync(string orgId, string serverId, McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Whether an access token may still be used at an MCP server (server key)
+        /// </summary>
+        /// <remarks>
+        /// The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeTokenStatusRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (McpServerRuntimeTokenStatusResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<McpServerRuntimeTokenStatusResponse>> McpServerRuntimeTokenStatusWithHttpInfoAsync(string orgId, string serverId, McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Report the tools that an MCP server serves (server key)
+        /// </summary>
+        /// <remarks>
+        /// Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeToolsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of McpServerRuntimeToolsResponse</returns>
+        System.Threading.Tasks.Task<McpServerRuntimeToolsResponse> McpServerRuntimeToolsAsync(string orgId, string serverId, McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Report the tools that an MCP server serves (server key)
+        /// </summary>
+        /// <remarks>
+        /// Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeToolsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (McpServerRuntimeToolsResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<McpServerRuntimeToolsResponse>> McpServerRuntimeToolsWithHttpInfoAsync(string orgId, string serverId, McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// Per-tool authorization for an MCP server (server credential)
         /// </summary>
         /// <remarks>
-        /// Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller&#39;s token.
+        /// Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller&#39;s token. With &#x60;tool&#x60; the call decides one tool, writes an audit entry and counts the call against the limit rules for the action &#x60;mcp:&lt;server id&gt;:&lt;tool&gt;&#x60; when an agent makes it; the response header &#x60;Lumo-Action-Id&#x60; names the decision. An assertion of the server key is accepted once on this form. With &#x60;tools&#x60; (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -335,7 +539,7 @@ namespace LumoAuth.ApiClient.Api
         /// Per-tool authorization for an MCP server (server credential)
         /// </summary>
         /// <remarks>
-        /// Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller&#39;s token.
+        /// Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller&#39;s token. With &#x60;tool&#x60; the call decides one tool, writes an audit entry and counts the call against the limit rules for the action &#x60;mcp:&lt;server id&gt;:&lt;tool&gt;&#x60; when an agent makes it; the response header &#x60;Lumo-Action-Id&#x60; names the decision. An assertion of the server key is accepted once on this form. With &#x60;tools&#x60; (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -583,7 +787,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// MCP server protected resource metadata (RFC 9728) Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// MCP server protected resource metadata (RFC 9728) Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age&#x3D;60).
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -596,7 +800,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// MCP server protected resource metadata (RFC 9728) Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// MCP server protected resource metadata (RFC 9728) Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age&#x3D;60).
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -645,7 +849,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// MCP server protected resource metadata (RFC 9728) Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// MCP server protected resource metadata (RFC 9728) Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age&#x3D;60).
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -659,7 +863,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// MCP server protected resource metadata (RFC 9728) Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// MCP server protected resource metadata (RFC 9728) Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age&#x3D;60).
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -712,7 +916,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Organization-level protected resource metadata (RFC 9728) Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// Organization-level protected resource metadata (RFC 9728) Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age&#x3D;60; a list: max-age&#x3D;3600).
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -724,7 +928,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Organization-level protected resource metadata (RFC 9728) Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// Organization-level protected resource metadata (RFC 9728) Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age&#x3D;60; a list: max-age&#x3D;3600).
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -767,7 +971,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Organization-level protected resource metadata (RFC 9728) Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// Organization-level protected resource metadata (RFC 9728) Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age&#x3D;60; a list: max-age&#x3D;3600).
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -780,7 +984,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Organization-level protected resource metadata (RFC 9728) Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age&#x3D;3600).
+        /// Organization-level protected resource metadata (RFC 9728) Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age&#x3D;60; a list: max-age&#x3D;3600).
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1256,7 +1460,659 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Per-tool authorization for an MCP server (server credential) Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller&#39;s token.
+        /// Runtime configuration of an MCP server (server key) Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <returns>McpServerRuntimeConfigResponse</returns>
+        public McpServerRuntimeConfigResponse McpServerRuntimeConfig(string orgId, string serverId)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeConfigResponse> localVarResponse = McpServerRuntimeConfigWithHttpInfo(orgId, serverId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Runtime configuration of an MCP server (server key) Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <returns>ApiResponse of McpServerRuntimeConfigResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeConfigResponse> McpServerRuntimeConfigWithHttpInfo(string orgId, string serverId)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling McpApi->McpServerRuntimeConfig");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling McpApi->McpServerRuntimeConfig");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<McpServerRuntimeConfigResponse>("/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("McpServerRuntimeConfig", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Runtime configuration of an MCP server (server key) Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of McpServerRuntimeConfigResponse</returns>
+        public async System.Threading.Tasks.Task<McpServerRuntimeConfigResponse> McpServerRuntimeConfigAsync(string orgId, string serverId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeConfigResponse> localVarResponse = await McpServerRuntimeConfigWithHttpInfoAsync(orgId, serverId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Runtime configuration of an MCP server (server key) Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (McpServerRuntimeConfigResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeConfigResponse>> McpServerRuntimeConfigWithHttpInfoAsync(string orgId, string serverId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling McpApi->McpServerRuntimeConfig");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling McpApi->McpServerRuntimeConfig");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<McpServerRuntimeConfigResponse>("/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("McpServerRuntimeConfig", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Report refused requests and the outcomes of tool calls (server key) Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. &#x60;request_refused&#x60; is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. &#x60;tool_outcome&#x60; says what happened to a tool call that LumoAuth allowed: it names the &#x60;action_id&#x60; from the response header &#x60;Lumo-Action-Id&#x60; of the decision and is stored as an action record with &#x60;reported.by &#x3D; mcp_server&#x60;. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 &#x60;request_refused&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeEventsRequest"></param>
+        /// <returns>McpServerRuntimeEventsResponse</returns>
+        public McpServerRuntimeEventsResponse McpServerRuntimeEvents(string orgId, string serverId, McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeEventsResponse> localVarResponse = McpServerRuntimeEventsWithHttpInfo(orgId, serverId, mcpServerRuntimeEventsRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Report refused requests and the outcomes of tool calls (server key) Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. &#x60;request_refused&#x60; is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. &#x60;tool_outcome&#x60; says what happened to a tool call that LumoAuth allowed: it names the &#x60;action_id&#x60; from the response header &#x60;Lumo-Action-Id&#x60; of the decision and is stored as an action record with &#x60;reported.by &#x3D; mcp_server&#x60;. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 &#x60;request_refused&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeEventsRequest"></param>
+        /// <returns>ApiResponse of McpServerRuntimeEventsResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeEventsResponse> McpServerRuntimeEventsWithHttpInfo(string orgId, string serverId, McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling McpApi->McpServerRuntimeEvents");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling McpApi->McpServerRuntimeEvents");
+
+            // verify the required parameter 'mcpServerRuntimeEventsRequest' is set
+            if (mcpServerRuntimeEventsRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'mcpServerRuntimeEventsRequest' when calling McpApi->McpServerRuntimeEvents");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.Data = mcpServerRuntimeEventsRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<McpServerRuntimeEventsResponse>("/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("McpServerRuntimeEvents", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Report refused requests and the outcomes of tool calls (server key) Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. &#x60;request_refused&#x60; is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. &#x60;tool_outcome&#x60; says what happened to a tool call that LumoAuth allowed: it names the &#x60;action_id&#x60; from the response header &#x60;Lumo-Action-Id&#x60; of the decision and is stored as an action record with &#x60;reported.by &#x3D; mcp_server&#x60;. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 &#x60;request_refused&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeEventsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of McpServerRuntimeEventsResponse</returns>
+        public async System.Threading.Tasks.Task<McpServerRuntimeEventsResponse> McpServerRuntimeEventsAsync(string orgId, string serverId, McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeEventsResponse> localVarResponse = await McpServerRuntimeEventsWithHttpInfoAsync(orgId, serverId, mcpServerRuntimeEventsRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Report refused requests and the outcomes of tool calls (server key) Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. &#x60;request_refused&#x60; is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. &#x60;tool_outcome&#x60; says what happened to a tool call that LumoAuth allowed: it names the &#x60;action_id&#x60; from the response header &#x60;Lumo-Action-Id&#x60; of the decision and is stored as an action record with &#x60;reported.by &#x3D; mcp_server&#x60;. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 &#x60;request_refused&#x60;.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeEventsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (McpServerRuntimeEventsResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeEventsResponse>> McpServerRuntimeEventsWithHttpInfoAsync(string orgId, string serverId, McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling McpApi->McpServerRuntimeEvents");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling McpApi->McpServerRuntimeEvents");
+
+            // verify the required parameter 'mcpServerRuntimeEventsRequest' is set
+            if (mcpServerRuntimeEventsRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'mcpServerRuntimeEventsRequest' when calling McpApi->McpServerRuntimeEvents");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.Data = mcpServerRuntimeEventsRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<McpServerRuntimeEventsResponse>("/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("McpServerRuntimeEvents", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Whether an access token may still be used at an MCP server (server key) The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeTokenStatusRequest"></param>
+        /// <returns>McpServerRuntimeTokenStatusResponse</returns>
+        public McpServerRuntimeTokenStatusResponse McpServerRuntimeTokenStatus(string orgId, string serverId, McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeTokenStatusResponse> localVarResponse = McpServerRuntimeTokenStatusWithHttpInfo(orgId, serverId, mcpServerRuntimeTokenStatusRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Whether an access token may still be used at an MCP server (server key) The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeTokenStatusRequest"></param>
+        /// <returns>ApiResponse of McpServerRuntimeTokenStatusResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeTokenStatusResponse> McpServerRuntimeTokenStatusWithHttpInfo(string orgId, string serverId, McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling McpApi->McpServerRuntimeTokenStatus");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling McpApi->McpServerRuntimeTokenStatus");
+
+            // verify the required parameter 'mcpServerRuntimeTokenStatusRequest' is set
+            if (mcpServerRuntimeTokenStatusRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'mcpServerRuntimeTokenStatusRequest' when calling McpApi->McpServerRuntimeTokenStatus");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.Data = mcpServerRuntimeTokenStatusRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<McpServerRuntimeTokenStatusResponse>("/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("McpServerRuntimeTokenStatus", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Whether an access token may still be used at an MCP server (server key) The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeTokenStatusRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of McpServerRuntimeTokenStatusResponse</returns>
+        public async System.Threading.Tasks.Task<McpServerRuntimeTokenStatusResponse> McpServerRuntimeTokenStatusAsync(string orgId, string serverId, McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeTokenStatusResponse> localVarResponse = await McpServerRuntimeTokenStatusWithHttpInfoAsync(orgId, serverId, mcpServerRuntimeTokenStatusRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Whether an access token may still be used at an MCP server (server key) The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeTokenStatusRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (McpServerRuntimeTokenStatusResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeTokenStatusResponse>> McpServerRuntimeTokenStatusWithHttpInfoAsync(string orgId, string serverId, McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling McpApi->McpServerRuntimeTokenStatus");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling McpApi->McpServerRuntimeTokenStatus");
+
+            // verify the required parameter 'mcpServerRuntimeTokenStatusRequest' is set
+            if (mcpServerRuntimeTokenStatusRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'mcpServerRuntimeTokenStatusRequest' when calling McpApi->McpServerRuntimeTokenStatus");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.Data = mcpServerRuntimeTokenStatusRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<McpServerRuntimeTokenStatusResponse>("/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("McpServerRuntimeTokenStatus", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Report the tools that an MCP server serves (server key) Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeToolsRequest"></param>
+        /// <returns>McpServerRuntimeToolsResponse</returns>
+        public McpServerRuntimeToolsResponse McpServerRuntimeTools(string orgId, string serverId, McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeToolsResponse> localVarResponse = McpServerRuntimeToolsWithHttpInfo(orgId, serverId, mcpServerRuntimeToolsRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Report the tools that an MCP server serves (server key) Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeToolsRequest"></param>
+        /// <returns>ApiResponse of McpServerRuntimeToolsResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeToolsResponse> McpServerRuntimeToolsWithHttpInfo(string orgId, string serverId, McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling McpApi->McpServerRuntimeTools");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling McpApi->McpServerRuntimeTools");
+
+            // verify the required parameter 'mcpServerRuntimeToolsRequest' is set
+            if (mcpServerRuntimeToolsRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'mcpServerRuntimeToolsRequest' when calling McpApi->McpServerRuntimeTools");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.Data = mcpServerRuntimeToolsRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<McpServerRuntimeToolsResponse>("/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("McpServerRuntimeTools", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Report the tools that an MCP server serves (server key) Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeToolsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of McpServerRuntimeToolsResponse</returns>
+        public async System.Threading.Tasks.Task<McpServerRuntimeToolsResponse> McpServerRuntimeToolsAsync(string orgId, string serverId, McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeToolsResponse> localVarResponse = await McpServerRuntimeToolsWithHttpInfoAsync(orgId, serverId, mcpServerRuntimeToolsRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Report the tools that an MCP server serves (server key) Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="serverId"></param>
+        /// <param name="mcpServerRuntimeToolsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (McpServerRuntimeToolsResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<McpServerRuntimeToolsResponse>> McpServerRuntimeToolsWithHttpInfoAsync(string orgId, string serverId, McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling McpApi->McpServerRuntimeTools");
+
+            // verify the required parameter 'serverId' is set
+            if (serverId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'serverId' when calling McpApi->McpServerRuntimeTools");
+
+            // verify the required parameter 'mcpServerRuntimeToolsRequest' is set
+            if (mcpServerRuntimeToolsRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'mcpServerRuntimeToolsRequest' when calling McpApi->McpServerRuntimeTools");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("serverId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(serverId)); // path parameter
+            localVarRequestOptions.Data = mcpServerRuntimeToolsRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<McpServerRuntimeToolsResponse>("/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("McpServerRuntimeTools", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Per-tool authorization for an MCP server (server credential) Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller&#39;s token. With &#x60;tool&#x60; the call decides one tool, writes an audit entry and counts the call against the limit rules for the action &#x60;mcp:&lt;server id&gt;:&lt;tool&gt;&#x60; when an agent makes it; the response header &#x60;Lumo-Action-Id&#x60; names the decision. An assertion of the server key is accepted once on this form. With &#x60;tools&#x60; (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1270,7 +2126,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Per-tool authorization for an MCP server (server credential) Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller&#39;s token.
+        /// Per-tool authorization for an MCP server (server credential) Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller&#39;s token. With &#x60;tool&#x60; the call decides one tool, writes an audit entry and counts the call against the limit rules for the action &#x60;mcp:&lt;server id&gt;:&lt;tool&gt;&#x60; when an agent makes it; the response header &#x60;Lumo-Action-Id&#x60; names the decision. An assertion of the server key is accepted once on this form. With &#x60;tools&#x60; (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1337,7 +2193,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Per-tool authorization for an MCP server (server credential) Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller&#39;s token.
+        /// Per-tool authorization for an MCP server (server credential) Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller&#39;s token. With &#x60;tool&#x60; the call decides one tool, writes an audit entry and counts the call against the limit rules for the action &#x60;mcp:&lt;server id&gt;:&lt;tool&gt;&#x60; when an agent makes it; the response header &#x60;Lumo-Action-Id&#x60; names the decision. An assertion of the server key is accepted once on this form. With &#x60;tools&#x60; (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1352,7 +2208,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Per-tool authorization for an MCP server (server credential) Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller&#39;s token.
+        /// Per-tool authorization for an MCP server (server credential) Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller&#39;s token. With &#x60;tool&#x60; the call decides one tool, writes an audit entry and counts the call against the limit rules for the action &#x60;mcp:&lt;server id&gt;:&lt;tool&gt;&#x60; when an agent makes it; the response header &#x60;Lumo-Action-Id&#x60; names the decision. An assertion of the server key is accepted once on this form. With &#x60;tools&#x60; (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>

@@ -39,7 +39,7 @@ export interface CheckAbacRequest {
      */
     'resourceId'?: string;
     /**
-     * Ask about this user instead of the caller. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+     * Ask about this user instead of the caller. Needs the `authz:check` scope. Required with an API key.
      * @type {string}
      * @memberof CheckAbacRequest
      */

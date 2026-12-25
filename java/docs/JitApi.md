@@ -11,6 +11,8 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**evaluateTask**](JitApi.md#evaluateTask) | **POST** /orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate | CAEP: Trigger continuous access evaluation for a task. |
 | [**getRequestStatus**](JitApi.md#getRequestStatus) | **GET** /orgs/{orgId}/api/v1/jit/request/{requestId}/status | Get the status of a JIT permission request. |
 | [**getRequestToken**](JitApi.md#getRequestToken) | **POST** /orgs/{orgId}/api/v1/jit/request/{requestId}/token | Exchange an approved JIT request for a downscoped token. |
+| [**jitPendingRequest**](JitApi.md#jitPendingRequest) | **GET** /orgs/{orgId}/api/v1/jit/pending/{requestId} | One pending request of the review inbox |
+| [**jitRedeem**](JitApi.md#jitRedeem) | **POST** /orgs/{orgId}/api/v1/jit/redeem | Spend one use of a just-in-time grant, for one exact call. |
 | [**listPendingRequests**](JitApi.md#listPendingRequests) | **GET** /orgs/{orgId}/api/v1/jit/pending | Get pending HITL requests for the tenant. |
 | [**requestPermission**](JitApi.md#requestPermission) | **POST** /orgs/{orgId}/api/v1/jit/request | Request a JIT permission using RFC 9396 authorization_details. |
 
@@ -523,6 +525,155 @@ public class Example {
 | **404** | Organization or request not found. |  -  |
 | **429** | rate_limit_exceeded, or budget_exceeded when the agent budget is spent (Retry-After holds the seconds until the spent window starts again). |  -  |
 
+<a id="jitPendingRequest"></a>
+# **jitPendingRequest**
+> JitPendingRequestResponse jitPendingRequest(orgId, requestId)
+
+One pending request of the review inbox
+
+Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.JitApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    JitApi apiInstance = new JitApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    String requestId = "requestId_example"; // String | 
+    try {
+      JitPendingRequestResponse result = apiInstance.jitPendingRequest(orgId, requestId);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling JitApi#jitPendingRequest");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+| **requestId** | **String**|  | |
+
+### Return type
+
+[**JitPendingRequestResponse**](JitPendingRequestResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The pending request. |  -  |
+| **401** | Authentication required. |  -  |
+| **403** | The caller belongs to another organization, lacks jit.approve (and the request does not wait for their consent), or is outside the audience of the agent. |  -  |
+| **404** | Organization or request not found. |  -  |
+| **410** | request_not_pending: the request was decided, cancelled or has expired. &#x60;status&#x60; names its state. |  -  |
+| **429** | Too many review calls. |  -  |
+
+<a id="jitRedeem"></a>
+# **jitRedeem**
+> JitRedeemResponse jitRedeem(orgId, jitRedeemRequest)
+
+Spend one use of a just-in-time grant, for one exact call.
+
+The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+
+### Example
+```java
+// Import classes:
+import io.lumoauth.client.ApiClient;
+import io.lumoauth.client.ApiException;
+import io.lumoauth.client.Configuration;
+import io.lumoauth.client.auth.*;
+import io.lumoauth.client.models.*;
+import io.lumoauth.client.api.JitApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://app.lumoauth.dev");
+    
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
+
+    JitApi apiInstance = new JitApi(defaultClient);
+    String orgId = "orgId_example"; // String | 
+    JitRedeemRequest jitRedeemRequest = new JitRedeemRequest(); // JitRedeemRequest | 
+    try {
+      JitRedeemResponse result = apiInstance.jitRedeem(orgId, jitRedeemRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling JitApi#jitRedeem");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **orgId** | **String**|  | |
+| **jitRedeemRequest** | [**JitRedeemRequest**](JitRedeemRequest.md)|  | [optional] |
+
+### Return type
+
+[**JitRedeemResponse**](JitRedeemResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The use is spent. Run the call. |  -  |
+| **400** | Do not run the call. &#x60;invalid_request&#x60; (malformed JSON or member, see &#x60;field&#x60;), &#x60;call_required&#x60; (the grant is bound to a call and no digest was sent) or &#x60;amount_required&#x60;. The body carries &#x60;redeemed: false&#x60;. |  -  |
+| **401** | Invalid or missing token. |  -  |
+| **409** | Do not run the call. &#x60;call_mismatch&#x60; (the digest is not the approved one), &#x60;amount_mismatch&#x60; (above the approved amount or another currency) or &#x60;grant_used&#x60; (every use is spent). The body carries &#x60;redeemed: false&#x60;. |  -  |
+| **410** | Do not run the call. &#x60;grant_not_active&#x60;: the grant expired, was revoked, or its task has ended. |  -  |
+| **429** | Do not run the call. &#x60;limit_exceeded&#x60; (a limit rule of the organization, with &#x60;limit&#x60; and &#x60;Retry-After&#x60;) or &#x60;rate_limit_exceeded&#x60;. |  -  |
+| **503** | Do not run the call. The redemption could not be recorded. |  -  |
+
 <a id="listPendingRequests"></a>
 # **listPendingRequests**
 > ListPendingRequestsResponse listPendingRequests(orgId)
@@ -586,7 +737,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Pending HITL requests the caller may act on. |  -  |
+| **200** | Pending HITL requests the caller may see. Each row carries &#x60;can_decide&#x60; (whether the caller&#39;s approve or deny would be accepted now) and &#x60;reason&#x60; (why not: &#x60;agent_owner&#x60;, &#x60;on_own_behalf&#x60;, &#x60;outside_agent_audience&#x60;, &#x60;account_inactive&#x60;, &#x60;missing_permission&#x60;; null when &#x60;can_decide&#x60; is true) with &#x60;reason_description&#x60;. |  -  |
 | **401** | Authentication required. |  -  |
 | **403** | The caller belongs to another organization or lacks jit.approve. |  -  |
 | **404** | Organization not found. |  -  |

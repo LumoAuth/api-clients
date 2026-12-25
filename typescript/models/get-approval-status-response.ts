@@ -65,5 +65,23 @@ export interface GetApprovalStatusResponse {
      * @memberof GetApprovalStatusResponse
      */
     'approved_by'?: GetApprovalStatusResponseApprovedBy;
+    /**
+     * How often the approval may be redeemed.
+     * @type {number}
+     * @memberof GetApprovalStatusResponse
+     */
+    'max_uses'?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof GetApprovalStatusResponse
+     */
+    'uses_remaining'?: number;
+    /**
+     * Set once approved: until when the approval can be redeemed.
+     * @type {string}
+     * @memberof GetApprovalStatusResponse
+     */
+    'redeemable_until'?: string | null;
 }
 

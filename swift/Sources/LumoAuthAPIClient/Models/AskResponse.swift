@@ -16,23 +16,36 @@ public struct AskResponse: Codable, JSONEncodable, Hashable {
         case capability = "capability"
         case pdp = "pdp"
         case denyOverride = "deny_override"
+        case limit = "limit"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var allowed: Bool?
     public var action: String?
     public var context: AnyCodable?
     public var reason: String?
-    /** Which check produced the answer. Always pdp for a user caller. */
+    /** Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed. */
     public var decidedBy: DecidedBy?
+    /** Only with decided_by limit: the rule (limit_id, rule, reason, action, scope, window, on_exceed, max_count, used_count, max_amount, used_amount, currency, window_ends_at). */
+    public var limit: AnyCodable?
+    /** Only with decided_by limit: seconds until the window ends (also in the Retry-After header); null for a limit per task. */
+    public var retryAfter: Int?
+    /** Only with decided_by limit: the rule sends a use above the ceiling to a person. Ask for an approval. */
+    public var needsApproval: Bool?
     public var auditId: String?
+    /** Agent callers: the id of the signed action record of this decision. Also sent as the Lumo-Action-Id response header. Send it back as action_id in the tool-call report. */
+    public var actionId: String?
 
-    public init(allowed: Bool? = nil, action: String? = nil, context: AnyCodable? = nil, reason: String? = nil, decidedBy: DecidedBy? = nil, auditId: String? = nil) {
+    public init(allowed: Bool? = nil, action: String? = nil, context: AnyCodable? = nil, reason: String? = nil, decidedBy: DecidedBy? = nil, limit: AnyCodable? = nil, retryAfter: Int? = nil, needsApproval: Bool? = nil, auditId: String? = nil, actionId: String? = nil) {
         self.allowed = allowed
         self.action = action
         self.context = context
         self.reason = reason
         self.decidedBy = decidedBy
+        self.limit = limit
+        self.retryAfter = retryAfter
+        self.needsApproval = needsApproval
         self.auditId = auditId
+        self.actionId = actionId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -41,7 +54,11 @@ public struct AskResponse: Codable, JSONEncodable, Hashable {
         case context
         case reason
         case decidedBy = "decided_by"
+        case limit
+        case retryAfter = "retry_after"
+        case needsApproval = "needs_approval"
         case auditId = "audit_id"
+        case actionId = "action_id"
     }
 
     // Encodable protocol methods
@@ -53,7 +70,11 @@ public struct AskResponse: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(context, forKey: .context)
         try container.encodeIfPresent(reason, forKey: .reason)
         try container.encodeIfPresent(decidedBy, forKey: .decidedBy)
+        try container.encodeIfPresent(limit, forKey: .limit)
+        try container.encodeIfPresent(retryAfter, forKey: .retryAfter)
+        try container.encodeIfPresent(needsApproval, forKey: .needsApproval)
         try container.encodeIfPresent(auditId, forKey: .auditId)
+        try container.encodeIfPresent(actionId, forKey: .actionId)
     }
 }
 

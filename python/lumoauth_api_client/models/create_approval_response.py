@@ -33,10 +33,11 @@ class CreateApprovalResponse(BaseModel):
     expires_at: Optional[datetime] = None
     task_id: Optional[StrictStr] = None
     impact: Optional[StrictStr] = None
-    delivery: Optional[List[StrictStr]] = Field(default=None, description="Where the request went: `push` (the LumoAuth app), `slack`, `discord`.")
-    __properties: ClassVar[List[str]] = ["approval_token", "status", "expires_at", "task_id", "impact", "delivery"]
+    delivery: Optional[List[StrictStr]] = Field(default=None, description="Where the request went: `push` (the LumoAuth app), `slack`, `discord`, `inbox` (the owner's approvals inbox in the portal; only for a request without on_behalf_of).")
+    approval_url: Optional[StrictStr] = Field(default=None, description="Only for a request without on_behalf_of: the page where the owner answers after signing in. The address carries no credential; show it to the person who runs the agent.")
+    __properties: ClassVar[List[str]] = ["approval_token", "status", "expires_at", "task_id", "impact", "delivery", "approval_url"]
 
-    # `delivery` is one of: 'push', 'slack', 'discord'. Another value is kept as it is: a newer server can send it.
+    # `delivery` is one of: 'push', 'slack', 'discord', 'inbox'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -94,7 +95,8 @@ class CreateApprovalResponse(BaseModel):
             "expires_at": obj.get("expires_at"),
             "task_id": obj.get("task_id"),
             "impact": obj.get("impact"),
-            "delivery": obj.get("delivery")
+            "delivery": obj.get("delivery"),
+            "approval_url": obj.get("approval_url")
         })
         return _obj
 

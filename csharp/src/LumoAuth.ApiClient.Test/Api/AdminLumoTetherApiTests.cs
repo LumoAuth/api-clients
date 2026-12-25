@@ -81,6 +81,36 @@ namespace LumoAuth.ApiClient.Test.Api
         }
 
         /// <summary>
+        /// Test AdminTetherDevicesInventory
+        /// </summary>
+        [Fact]
+        public void AdminTetherDevicesInventoryTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string deviceId = null;
+            //int? page = null;
+            //int? limit = null;
+            //var response = instance.AdminTetherDevicesInventory(orgId, deviceId, page, limit);
+            //Assert.IsType<AdminTetherDevicesListResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AdminTetherDevicesInventoryChanges
+        /// </summary>
+        [Fact]
+        public void AdminTetherDevicesInventoryChangesTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string deviceId = null;
+            //int? page = null;
+            //int? limit = null;
+            //var response = instance.AdminTetherDevicesInventoryChanges(orgId, deviceId, page, limit);
+            //Assert.IsType<AdminTetherDevicesListResponse>(response);
+        }
+
+        /// <summary>
         /// Test AdminTetherDevicesList
         /// </summary>
         [Fact]
@@ -304,6 +334,19 @@ namespace LumoAuth.ApiClient.Test.Api
             //AdminTetherTokensCreateRequest adminTetherTokensCreateRequest = null;
             //var response = instance.AdminTetherTokensCreate(orgId, adminTetherTokensCreateRequest);
             //Assert.IsType<AdminPoppyUpdateResponse>(response);
+        }
+
+        /// <summary>
+        /// Test AdminTetherTokensDelete
+        /// </summary>
+        [Fact]
+        public void AdminTetherTokensDeleteTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //string id = null;
+            //var response = instance.AdminTetherTokensDelete(orgId, id);
+            //Assert.IsType<MessageResponse>(response);
         }
 
         /// <summary>

@@ -59,8 +59,17 @@ class McpServerToolAuthorizeResponse implements ModelInterface, ArrayAccess, \Js
       */
     protected static $openAPITypes = [
         'allowed' => 'bool',
+        'reason' => 'string',
+        'maxAge' => 'int',
+        'limit' => 'object',
+        'retryAfter' => 'int',
+        'message' => 'string',
+        'needsApproval' => 'bool',
+        'tier' => 'string',
+        'effect' => 'string',
         'subject' => 'object',
-        'resource' => 'object'
+        'resource' => 'object',
+        'decisions' => 'object'
     ];
 
     /**
@@ -72,8 +81,17 @@ class McpServerToolAuthorizeResponse implements ModelInterface, ArrayAccess, \Js
       */
     protected static $openAPIFormats = [
         'allowed' => null,
+        'reason' => null,
+        'maxAge' => null,
+        'limit' => null,
+        'retryAfter' => null,
+        'message' => null,
+        'needsApproval' => null,
+        'tier' => null,
+        'effect' => null,
         'subject' => null,
-        'resource' => null
+        'resource' => null,
+        'decisions' => null
     ];
 
     /**
@@ -83,8 +101,17 @@ class McpServerToolAuthorizeResponse implements ModelInterface, ArrayAccess, \Js
       */
     protected static array $openAPINullables = [
         'allowed' => false,
+        'reason' => false,
+        'maxAge' => false,
+        'limit' => false,
+        'retryAfter' => true,
+        'message' => false,
+        'needsApproval' => false,
+        'tier' => false,
+        'effect' => false,
         'subject' => false,
-        'resource' => false
+        'resource' => false,
+        'decisions' => false
     ];
 
     /**
@@ -174,8 +201,17 @@ class McpServerToolAuthorizeResponse implements ModelInterface, ArrayAccess, \Js
      */
     protected static $attributeMap = [
         'allowed' => 'allowed',
+        'reason' => 'reason',
+        'maxAge' => 'max_age',
+        'limit' => 'limit',
+        'retryAfter' => 'retry_after',
+        'message' => 'message',
+        'needsApproval' => 'needs_approval',
+        'tier' => 'tier',
+        'effect' => 'effect',
         'subject' => 'subject',
-        'resource' => 'resource'
+        'resource' => 'resource',
+        'decisions' => 'decisions'
     ];
 
     /**
@@ -185,8 +221,17 @@ class McpServerToolAuthorizeResponse implements ModelInterface, ArrayAccess, \Js
      */
     protected static $setters = [
         'allowed' => 'setAllowed',
+        'reason' => 'setReason',
+        'maxAge' => 'setMaxAge',
+        'limit' => 'setLimit',
+        'retryAfter' => 'setRetryAfter',
+        'message' => 'setMessage',
+        'needsApproval' => 'setNeedsApproval',
+        'tier' => 'setTier',
+        'effect' => 'setEffect',
         'subject' => 'setSubject',
-        'resource' => 'setResource'
+        'resource' => 'setResource',
+        'decisions' => 'setDecisions'
     ];
 
     /**
@@ -196,8 +241,17 @@ class McpServerToolAuthorizeResponse implements ModelInterface, ArrayAccess, \Js
      */
     protected static $getters = [
         'allowed' => 'getAllowed',
+        'reason' => 'getReason',
+        'maxAge' => 'getMaxAge',
+        'limit' => 'getLimit',
+        'retryAfter' => 'getRetryAfter',
+        'message' => 'getMessage',
+        'needsApproval' => 'getNeedsApproval',
+        'tier' => 'getTier',
+        'effect' => 'getEffect',
         'subject' => 'getSubject',
-        'resource' => 'getResource'
+        'resource' => 'getResource',
+        'decisions' => 'getDecisions'
     ];
 
     /**
@@ -241,6 +295,77 @@ class McpServerToolAuthorizeResponse implements ModelInterface, ArrayAccess, \Js
         return self::$openAPIModelName;
     }
 
+    public const REASON_GRANTED = 'granted';
+    public const REASON_EVERYONE = 'everyone';
+    public const REASON_APPROVED = 'approved';
+    public const REASON_NO_MATCHING_GRANT = 'no_matching_grant';
+    public const REASON_BLOCKED_BY_POLICY = 'blocked_by_policy';
+    public const REASON_APPROVAL_REQUIRED = 'approval_required';
+    public const REASON_TOOL_NOT_APPROVED = 'tool_not_approved';
+    public const REASON_TOOL_NOT_GRANTABLE = 'tool_not_grantable';
+    public const REASON_LIMIT_EXCEEDED = 'limit_exceeded';
+    public const TIER_READ = 'read';
+    public const TIER_WRITE = 'write';
+    public const TIER_EXECUTE = 'execute';
+    public const TIER_EXTERNAL = 'external';
+    public const TIER_DESTRUCTIVE = 'destructive';
+    public const TIER_ADMIN = 'admin';
+    public const EFFECT_GRANT = 'grant';
+    public const EFFECT_EVERYONE = 'everyone';
+    public const EFFECT_ASK = 'ask';
+    public const EFFECT_BLOCK = 'block';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getReasonAllowableValues()
+    {
+        return [
+            self::REASON_GRANTED,
+            self::REASON_EVERYONE,
+            self::REASON_APPROVED,
+            self::REASON_NO_MATCHING_GRANT,
+            self::REASON_BLOCKED_BY_POLICY,
+            self::REASON_APPROVAL_REQUIRED,
+            self::REASON_TOOL_NOT_APPROVED,
+            self::REASON_TOOL_NOT_GRANTABLE,
+            self::REASON_LIMIT_EXCEEDED,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTierAllowableValues()
+    {
+        return [
+            self::TIER_READ,
+            self::TIER_WRITE,
+            self::TIER_EXECUTE,
+            self::TIER_EXTERNAL,
+            self::TIER_DESTRUCTIVE,
+            self::TIER_ADMIN,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getEffectAllowableValues()
+    {
+        return [
+            self::EFFECT_GRANT,
+            self::EFFECT_EVERYONE,
+            self::EFFECT_ASK,
+            self::EFFECT_BLOCK,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -258,8 +383,17 @@ class McpServerToolAuthorizeResponse implements ModelInterface, ArrayAccess, \Js
     public function __construct(?array $data = null)
     {
         $this->setIfExists('allowed', $data ?? [], null);
+        $this->setIfExists('reason', $data ?? [], null);
+        $this->setIfExists('maxAge', $data ?? [], null);
+        $this->setIfExists('limit', $data ?? [], null);
+        $this->setIfExists('retryAfter', $data ?? [], null);
+        $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('needsApproval', $data ?? [], null);
+        $this->setIfExists('tier', $data ?? [], null);
+        $this->setIfExists('effect', $data ?? [], null);
         $this->setIfExists('subject', $data ?? [], null);
         $this->setIfExists('resource', $data ?? [], null);
+        $this->setIfExists('decisions', $data ?? [], null);
     }
 
     /**
@@ -288,6 +422,33 @@ class McpServerToolAuthorizeResponse implements ModelInterface, ArrayAccess, \Js
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getReasonAllowableValues();
+        if (!is_null($this->container['reason']) && !in_array($this->container['reason'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'reason', must be one of '%s'",
+                $this->container['reason'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getTierAllowableValues();
+        if (!is_null($this->container['tier']) && !in_array($this->container['tier'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'tier', must be one of '%s'",
+                $this->container['tier'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getEffectAllowableValues();
+        if (!is_null($this->container['effect']) && !in_array($this->container['effect'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'effect', must be one of '%s'",
+                $this->container['effect'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -327,6 +488,232 @@ class McpServerToolAuthorizeResponse implements ModelInterface, ArrayAccess, \Js
             throw new \InvalidArgumentException('non-nullable allowed cannot be null');
         }
         $this->container['allowed'] = $allowed;
+
+        return $this;
+    }
+
+    /**
+     * Gets reason
+     *
+     * @return string|null
+     */
+    public function getReason()
+    {
+        return $this->container['reason'];
+    }
+
+    /**
+     * Sets reason
+     *
+     * @param string|null $reason reason
+     *
+     * @return self
+     */
+    public function setReason($reason)
+    {
+        if (is_null($reason)) {
+            throw new \InvalidArgumentException('non-nullable reason cannot be null');
+        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
+        $this->container['reason'] = $reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets maxAge
+     *
+     * @return int|null
+     */
+    public function getMaxAge()
+    {
+        return $this->container['maxAge'];
+    }
+
+    /**
+     * Sets maxAge
+     *
+     * @param int|null $maxAge Single form, allowed answers: seconds for which the MCP server may reuse this answer. 0 when a limit rule counted the call: ask again for every call.
+     *
+     * @return self
+     */
+    public function setMaxAge($maxAge)
+    {
+        if (is_null($maxAge)) {
+            throw new \InvalidArgumentException('non-nullable maxAge cannot be null');
+        }
+        $this->container['maxAge'] = $maxAge;
+
+        return $this;
+    }
+
+    /**
+     * Gets limit
+     *
+     * @return object|null
+     */
+    public function getLimit()
+    {
+        return $this->container['limit'];
+    }
+
+    /**
+     * Sets limit
+     *
+     * @param object|null $limit With reason limit_exceeded: the rule that refused the call (limit_id, rule, reason, action, scope, window, …).
+     *
+     * @return self
+     */
+    public function setLimit($limit)
+    {
+        if (is_null($limit)) {
+            throw new \InvalidArgumentException('non-nullable limit cannot be null');
+        }
+        $this->container['limit'] = $limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets retryAfter
+     *
+     * @return int|null
+     */
+    public function getRetryAfter()
+    {
+        return $this->container['retryAfter'];
+    }
+
+    /**
+     * Sets retryAfter
+     *
+     * @param int|null $retryAfter With reason limit_exceeded: seconds until the window of the rule ends.
+     *
+     * @return self
+     */
+    public function setRetryAfter($retryAfter)
+    {
+        if (is_null($retryAfter)) {
+            array_push($this->openAPINullablesSetToNull, 'retryAfter');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('retryAfter', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['retryAfter'] = $retryAfter;
+
+        return $this;
+    }
+
+    /**
+     * Gets message
+     *
+     * @return string|null
+     */
+    public function getMessage()
+    {
+        return $this->container['message'];
+    }
+
+    /**
+     * Sets message
+     *
+     * @param string|null $message With reason limit_exceeded: one sentence for the caller.
+     *
+     * @return self
+     */
+    public function setMessage($message)
+    {
+        if (is_null($message)) {
+            throw new \InvalidArgumentException('non-nullable message cannot be null');
+        }
+        $this->container['message'] = $message;
+
+        return $this;
+    }
+
+    /**
+     * Gets needsApproval
+     *
+     * @return bool|null
+     */
+    public function getNeedsApproval()
+    {
+        return $this->container['needsApproval'];
+    }
+
+    /**
+     * Sets needsApproval
+     *
+     * @param bool|null $needsApproval With reason limit_exceeded: the rule sends a call above the ceiling to a person.
+     *
+     * @return self
+     */
+    public function setNeedsApproval($needsApproval)
+    {
+        if (is_null($needsApproval)) {
+            throw new \InvalidArgumentException('non-nullable needsApproval cannot be null');
+        }
+        $this->container['needsApproval'] = $needsApproval;
+
+        return $this;
+    }
+
+    /**
+     * Gets tier
+     *
+     * @return string|null
+     */
+    public function getTier()
+    {
+        return $this->container['tier'];
+    }
+
+    /**
+     * Sets tier
+     *
+     * @param string|null $tier The kind of the tool: one of the six kinds of the LumoAuth Guard.
+     *
+     * @return self
+     */
+    public function setTier($tier)
+    {
+        if (is_null($tier)) {
+            throw new \InvalidArgumentException('non-nullable tier cannot be null');
+        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
+        $this->container['tier'] = $tier;
+
+        return $this;
+    }
+
+    /**
+     * Gets effect
+     *
+     * @return string|null
+     */
+    public function getEffect()
+    {
+        return $this->container['effect'];
+    }
+
+    /**
+     * Sets effect
+     *
+     * @param string|null $effect effect
+     *
+     * @return self
+     */
+    public function setEffect($effect)
+    {
+        if (is_null($effect)) {
+            throw new \InvalidArgumentException('non-nullable effect cannot be null');
+        }
+        // A value outside the list is kept: a newer server can send it. valid() reports it.
+        $this->container['effect'] = $effect;
 
         return $this;
     }
@@ -381,6 +768,33 @@ class McpServerToolAuthorizeResponse implements ModelInterface, ArrayAccess, \Js
             throw new \InvalidArgumentException('non-nullable resource cannot be null');
         }
         $this->container['resource'] = $resource;
+
+        return $this;
+    }
+
+    /**
+     * Gets decisions
+     *
+     * @return object|null
+     */
+    public function getDecisions()
+    {
+        return $this->container['decisions'];
+    }
+
+    /**
+     * Sets decisions
+     *
+     * @param object|null $decisions List form only: tool name to {allowed, reason, tier, effect}.
+     *
+     * @return self
+     */
+    public function setDecisions($decisions)
+    {
+        if (is_null($decisions)) {
+            throw new \InvalidArgumentException('non-nullable decisions cannot be null');
+        }
+        $this->container['decisions'] = $decisions;
 
         return $this;
     }

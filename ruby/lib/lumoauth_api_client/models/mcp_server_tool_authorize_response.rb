@@ -17,16 +17,72 @@ module LumoAuthApiClient
   class McpServerToolAuthorizeResponse
     attr_accessor :allowed
 
+    attr_accessor :reason
+
+    # Single form, allowed answers: seconds for which the MCP server may reuse this answer. 0 when a limit rule counted the call: ask again for every call.
+    attr_accessor :max_age
+
+    # With reason limit_exceeded: the rule that refused the call (limit_id, rule, reason, action, scope, window, …).
+    attr_accessor :limit
+
+    # With reason limit_exceeded: seconds until the window of the rule ends.
+    attr_accessor :retry_after
+
+    # With reason limit_exceeded: one sentence for the caller.
+    attr_accessor :message
+
+    # With reason limit_exceeded: the rule sends a call above the ceiling to a person.
+    attr_accessor :needs_approval
+
+    # The kind of the tool: one of the six kinds of the LumoAuth Guard.
+    attr_accessor :tier
+
+    attr_accessor :effect
+
     attr_accessor :subject
 
     attr_accessor :resource
+
+    # List form only: tool name to {allowed, reason, tier, effect}.
+    attr_accessor :decisions
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'allowed' => :'allowed',
+        :'reason' => :'reason',
+        :'max_age' => :'max_age',
+        :'limit' => :'limit',
+        :'retry_after' => :'retry_after',
+        :'message' => :'message',
+        :'needs_approval' => :'needs_approval',
+        :'tier' => :'tier',
+        :'effect' => :'effect',
         :'subject' => :'subject',
-        :'resource' => :'resource'
+        :'resource' => :'resource',
+        :'decisions' => :'decisions'
       }
     end
 
@@ -44,14 +100,24 @@ module LumoAuthApiClient
     def self.openapi_types
       {
         :'allowed' => :'Boolean',
+        :'reason' => :'String',
+        :'max_age' => :'Integer',
+        :'limit' => :'Object',
+        :'retry_after' => :'Integer',
+        :'message' => :'String',
+        :'needs_approval' => :'Boolean',
+        :'tier' => :'String',
+        :'effect' => :'String',
         :'subject' => :'Object',
-        :'resource' => :'Object'
+        :'resource' => :'Object',
+        :'decisions' => :'Object'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'retry_after',
       ])
     end
 
@@ -75,12 +141,48 @@ module LumoAuthApiClient
         self.allowed = attributes[:'allowed']
       end
 
+      if attributes.key?(:'reason')
+        self.reason = attributes[:'reason']
+      end
+
+      if attributes.key?(:'max_age')
+        self.max_age = attributes[:'max_age']
+      end
+
+      if attributes.key?(:'limit')
+        self.limit = attributes[:'limit']
+      end
+
+      if attributes.key?(:'retry_after')
+        self.retry_after = attributes[:'retry_after']
+      end
+
+      if attributes.key?(:'message')
+        self.message = attributes[:'message']
+      end
+
+      if attributes.key?(:'needs_approval')
+        self.needs_approval = attributes[:'needs_approval']
+      end
+
+      if attributes.key?(:'tier')
+        self.tier = attributes[:'tier']
+      end
+
+      if attributes.key?(:'effect')
+        self.effect = attributes[:'effect']
+      end
+
       if attributes.key?(:'subject')
         self.subject = attributes[:'subject']
       end
 
       if attributes.key?(:'resource')
         self.resource = attributes[:'resource']
+      end
+
+      if attributes.key?(:'decisions')
+        self.decisions = attributes[:'decisions']
       end
     end
 
@@ -96,7 +198,34 @@ module LumoAuthApiClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      reason_validator = EnumAttributeValidator.new('String', ["granted", "everyone", "approved", "no_matching_grant", "blocked_by_policy", "approval_required", "tool_not_approved", "tool_not_grantable", "limit_exceeded"])
+      return false unless reason_validator.valid?(@reason)
+      tier_validator = EnumAttributeValidator.new('String', ["read", "write", "execute", "external", "destructive", "admin"])
+      return false unless tier_validator.valid?(@tier)
+      effect_validator = EnumAttributeValidator.new('String', ["grant", "everyone", "ask", "block"])
+      return false unless effect_validator.valid?(@effect)
       true
+    end
+
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
+    # @param [Object] reason Object to be assigned
+    def reason=(reason)
+      @reason = reason
+    end
+
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
+    # @param [Object] tier Object to be assigned
+    def tier=(tier)
+      @tier = tier
+    end
+
+    # Custom attribute writer method of an enum. A value outside the list is kept:
+    # a newer server can send it. `valid?` reports it.
+    # @param [Object] effect Object to be assigned
+    def effect=(effect)
+      @effect = effect
     end
 
     # Checks equality by comparing each attribute.
@@ -105,8 +234,17 @@ module LumoAuthApiClient
       return true if self.equal?(o)
       self.class == o.class &&
           allowed == o.allowed &&
+          reason == o.reason &&
+          max_age == o.max_age &&
+          limit == o.limit &&
+          retry_after == o.retry_after &&
+          message == o.message &&
+          needs_approval == o.needs_approval &&
+          tier == o.tier &&
+          effect == o.effect &&
           subject == o.subject &&
-          resource == o.resource
+          resource == o.resource &&
+          decisions == o.decisions
     end
 
     # @see the `==` method
@@ -118,7 +256,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [allowed, subject, resource].hash
+      [allowed, reason, max_age, limit, retry_after, message, needs_approval, tier, effect, subject, resource, decisions].hash
     end
 
     # Builds the object from hash

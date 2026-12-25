@@ -27,17 +27,23 @@ export interface AdminAgentsGenerateTokenResponseData {
      */
     'accessToken'?: string;
     /**
-     * 
+     * `DPoP` when the token is bound to a key (`dpopJkt` was sent): send it as `Authorization: DPoP <token>` with a proof.
      * @type {string}
      * @memberof AdminAgentsGenerateTokenResponseData
      */
-    'tokenType'?: string;
+    'tokenType'?: AdminAgentsGenerateTokenResponseDataTokenType;
     /**
      * 
      * @type {number}
      * @memberof AdminAgentsGenerateTokenResponseData
      */
     'expiresIn'?: number;
+    /**
+     * The key thumbprint the token is bound to (`cnf.jkt`), or null for a bearer token.
+     * @type {string}
+     * @memberof AdminAgentsGenerateTokenResponseData
+     */
+    'dpopJkt'?: string | null;
     /**
      * The token id. Written to the agent.token_issued audit event; the kill switch and a capability reduction deny-list it.
      * @type {string}
@@ -57,4 +63,14 @@ export interface AdminAgentsGenerateTokenResponseData {
      */
     'resource'?: string | null;
 }
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum AdminAgentsGenerateTokenResponseDataTokenType {
+    BEARER = 'Bearer',
+    DPO_P = 'DPoP'
+}
+
 

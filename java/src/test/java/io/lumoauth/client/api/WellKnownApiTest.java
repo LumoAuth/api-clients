@@ -17,6 +17,7 @@ import io.lumoauth.client.ApiException;
 import io.lumoauth.client.model.AuthorizationServerMetadata;
 import io.lumoauth.client.model.GetSsfConfigurationResponse;
 import io.lumoauth.client.model.JsonWebKeySet;
+import io.lumoauth.client.model.OauthCliClientMetadataResponse;
 import io.lumoauth.client.model.OpenIdConfiguration;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -85,6 +86,20 @@ public class WellKnownApiTest {
     public void getSsfConfigurationTest() throws ApiException {
         String orgId = null;
         GetSsfConfigurationResponse response = api.getSsfConfiguration(orgId);
+        // TODO: test validations
+    }
+
+    /**
+     * Client ID Metadata Document of the LumoAuth CLI
+     *
+     * Public and cacheable. The document that the LumoAuth command line tool names as its &#x60;client_id&#x60; when it signs a developer in with the authorization code flow on a loopback address (&#x60;lumo mcp doctor --interactive&#x60;). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as &#x60;lumoauth_cli_client_id&#x60;.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void oauthCliClientMetadataTest() throws ApiException {
+        String orgId = null;
+        OauthCliClientMetadataResponse response = api.oauthCliClientMetadata(orgId);
         // TODO: test validations
     }
 

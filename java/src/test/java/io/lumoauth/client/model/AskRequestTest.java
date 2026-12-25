@@ -54,11 +54,51 @@ public class AskRequestTest {
     }
 
     /**
+     * Test the property 'amount'
+     */
+    @Test
+    public void amountTest() {
+        // TODO: test amount
+    }
+
+    /**
+     * Test the property 'currency'
+     */
+    @Test
+    public void currencyTest() {
+        // TODO: test currency
+    }
+
+    /**
+     * Test the property 'onBehalfOf'
+     */
+    @Test
+    public void onBehalfOfTest() {
+        // TODO: test onBehalfOf
+    }
+
+    /**
      * Test the property 'audit'
      */
     @Test
     public void auditTest() {
         // TODO: test audit
+    }
+
+    /**
+     * Test the property 'taskId'
+     */
+    @Test
+    public void taskIdTest() {
+        // TODO: test taskId
+    }
+
+    /**
+     * Test the property 'argumentsDigest'
+     */
+    @Test
+    public void argumentsDigestTest() {
+        // TODO: test argumentsDigest
     }
 
 }

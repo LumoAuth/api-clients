@@ -34,19 +34,57 @@ namespace LumoAuth.ApiClient.Model
     public partial class AdminAgentsGenerateTokenResponseData : IValidatableObject
     {
         /// <summary>
+        /// &#x60;DPoP&#x60; when the token is bound to a key (&#x60;dpopJkt&#x60; was sent): send it as &#x60;Authorization: DPoP &lt;token&gt;&#x60; with a proof.
+        /// </summary>
+        /// <value>&#x60;DPoP&#x60; when the token is bound to a key (&#x60;dpopJkt&#x60; was sent): send it as &#x60;Authorization: DPoP &lt;token&gt;&#x60; with a proof.</value>
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
+        public enum TokenTypeEnum
+        {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
+            /// <summary>
+            /// Enum Bearer for value: Bearer
+            /// </summary>
+            [EnumMember(Value = "Bearer")]
+            Bearer = 1,
+
+            /// <summary>
+            /// Enum DPoP for value: DPoP
+            /// </summary>
+            [EnumMember(Value = "DPoP")]
+            DPoP = 2
+        }
+
+
+        /// <summary>
+        /// &#x60;DPoP&#x60; when the token is bound to a key (&#x60;dpopJkt&#x60; was sent): send it as &#x60;Authorization: DPoP &lt;token&gt;&#x60; with a proof.
+        /// </summary>
+        /// <value>&#x60;DPoP&#x60; when the token is bound to a key (&#x60;dpopJkt&#x60; was sent): send it as &#x60;Authorization: DPoP &lt;token&gt;&#x60; with a proof.</value>
+        /*
+        <example>Bearer</example>
+        */
+        [DataMember(Name = "tokenType", EmitDefaultValue = false)]
+        public TokenTypeEnum? TokenType { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="AdminAgentsGenerateTokenResponseData" /> class.
         /// </summary>
         /// <param name="accessToken">accessToken.</param>
-        /// <param name="tokenType">tokenType.</param>
+        /// <param name="tokenType">&#x60;DPoP&#x60; when the token is bound to a key (&#x60;dpopJkt&#x60; was sent): send it as &#x60;Authorization: DPoP &lt;token&gt;&#x60; with a proof..</param>
         /// <param name="expiresIn">expiresIn.</param>
+        /// <param name="dpopJkt">The key thumbprint the token is bound to (&#x60;cnf.jkt&#x60;), or null for a bearer token..</param>
         /// <param name="jti">The token id. Written to the agent.token_issued audit event; the kill switch and a capability reduction deny-list it..</param>
         /// <param name="scopes">scopes.</param>
         /// <param name="resource">The MCP server the token is bound to, when &#x60;resource&#x60; was sent..</param>
-        public AdminAgentsGenerateTokenResponseData(string accessToken = default, string tokenType = default, int expiresIn = default, string jti = default, List<string> scopes = default, string resource = default)
+        public AdminAgentsGenerateTokenResponseData(string accessToken = default, TokenTypeEnum? tokenType = default, int expiresIn = default, string dpopJkt = default, string jti = default, List<string> scopes = default, string resource = default)
         {
             this.AccessToken = accessToken;
             this.TokenType = tokenType;
             this.ExpiresIn = expiresIn;
+            this.DpopJkt = dpopJkt;
             this.Jti = jti;
             this.Scopes = scopes;
             this.Resource = resource;
@@ -62,15 +100,6 @@ namespace LumoAuth.ApiClient.Model
         public string AccessToken { get; set; }
 
         /// <summary>
-        /// Gets or Sets TokenType
-        /// </summary>
-        /*
-        <example>Bearer</example>
-        */
-        [DataMember(Name = "tokenType", EmitDefaultValue = false)]
-        public string TokenType { get; set; }
-
-        /// <summary>
         /// Gets or Sets ExpiresIn
         /// </summary>
         /*
@@ -78,6 +107,13 @@ namespace LumoAuth.ApiClient.Model
         */
         [DataMember(Name = "expiresIn", EmitDefaultValue = false)]
         public int ExpiresIn { get; set; }
+
+        /// <summary>
+        /// The key thumbprint the token is bound to (&#x60;cnf.jkt&#x60;), or null for a bearer token.
+        /// </summary>
+        /// <value>The key thumbprint the token is bound to (&#x60;cnf.jkt&#x60;), or null for a bearer token.</value>
+        [DataMember(Name = "dpopJkt", EmitDefaultValue = true)]
+        public string DpopJkt { get; set; }
 
         /// <summary>
         /// The token id. Written to the agent.token_issued audit event; the kill switch and a capability reduction deny-list it.
@@ -113,6 +149,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  AccessToken: ").Append(AccessToken).Append("\n");
             sb.Append("  TokenType: ").Append(TokenType).Append("\n");
             sb.Append("  ExpiresIn: ").Append(ExpiresIn).Append("\n");
+            sb.Append("  DpopJkt: ").Append(DpopJkt).Append("\n");
             sb.Append("  Jti: ").Append(Jti).Append("\n");
             sb.Append("  Scopes: ").Append(Scopes).Append("\n");
             sb.Append("  Resource: ").Append(Resource).Append("\n");

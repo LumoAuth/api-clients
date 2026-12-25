@@ -62,4 +62,52 @@ public class AdminTetherSettingsGetResponseDataTest {
         // TODO: test effectiveRetentionDays
     }
 
+    /**
+     * Test the property 'mode'
+     */
+    @Test
+    public void modeTest() {
+        // TODO: test mode
+    }
+
+    /**
+     * Test the property 'modeReason'
+     */
+    @Test
+    public void modeReasonTest() {
+        // TODO: test modeReason
+    }
+
+    /**
+     * Test the property 'deviceSeats'
+     */
+    @Test
+    public void deviceSeatsTest() {
+        // TODO: test deviceSeats
+    }
+
+    /**
+     * Test the property 'devices'
+     */
+    @Test
+    public void devicesTest() {
+        // TODO: test devices
+    }
+
+    /**
+     * Test the property 'deviceAllowance'
+     */
+    @Test
+    public void deviceAllowanceTest() {
+        // TODO: test deviceAllowance
+    }
+
+    /**
+     * Test the property 'freeDevices'
+     */
+    @Test
+    public void freeDevicesTest() {
+        // TODO: test freeDevices
+    }
+
 }

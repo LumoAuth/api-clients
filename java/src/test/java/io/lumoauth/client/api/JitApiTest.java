@@ -23,6 +23,9 @@ import io.lumoauth.client.model.DenyRequestRequest;
 import io.lumoauth.client.model.DenyRequestResponse;
 import io.lumoauth.client.model.GetRequestStatusResponse;
 import io.lumoauth.client.model.GetRequestTokenResponse;
+import io.lumoauth.client.model.JitPendingRequestResponse;
+import io.lumoauth.client.model.JitRedeemRequest;
+import io.lumoauth.client.model.JitRedeemResponse;
 import io.lumoauth.client.model.ListPendingRequestsResponse;
 import io.lumoauth.client.model.RequestPermissionRequest;
 import io.lumoauth.client.model.RequestPermissionResponse;
@@ -138,6 +141,36 @@ public class JitApiTest {
         String orgId = null;
         String requestId = null;
         GetRequestTokenResponse response = api.getRequestToken(orgId, requestId);
+        // TODO: test validations
+    }
+
+    /**
+     * One pending request of the review inbox
+     *
+     * Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void jitPendingRequestTest() throws ApiException {
+        String orgId = null;
+        String requestId = null;
+        JitPendingRequestResponse response = api.jitPendingRequest(orgId, requestId);
+        // TODO: test validations
+    }
+
+    /**
+     * Spend one use of a just-in-time grant, for one exact call.
+     *
+     * The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void jitRedeemTest() throws ApiException {
+        String orgId = null;
+        JitRedeemRequest jitRedeemRequest = null;
+        JitRedeemResponse response = api.jitRedeem(orgId, jitRedeemRequest);
         // TODO: test validations
     }
 

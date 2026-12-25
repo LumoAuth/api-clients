@@ -15,16 +15,57 @@ use serde::{Deserialize, Serialize};
 pub struct McpServerToolAuthorizeRequest {
     #[serde(rename = "subject")]
     pub subject: Box<models::McpServerToolAuthorizeRequestSubject>,
-    #[serde(rename = "tool")]
-    pub tool: String,
+    #[serde(rename = "tool", skip_serializing_if = "Option::is_none")]
+    pub tool: Option<String>,
+    /// Several tools at once, for filtering a tool list. Use `tool` or `tools`, not both.
+    #[serde(rename = "tools", skip_serializing_if = "Option::is_none")]
+    pub tools: Option<Vec<String>>,
+    /// The MCP server found a person's approval for this call in the caller's token (for a tool whose rule is `ask`).
+    #[serde(rename = "approval", skip_serializing_if = "Option::is_none")]
+    pub approval: Option<Approval>,
+    /// Single form, agent subject: the user whom the agent acts for (the `sub` of a delegated token). Limit rules with the scope `user` count per this user.
+    #[serde(rename = "on_behalf_of", skip_serializing_if = "Option::is_none")]
+    pub on_behalf_of: Option<String>,
+    #[serde(rename = "actor", skip_serializing_if = "Option::is_none")]
+    pub actor: Option<Box<models::McpServerToolAuthorizeRequestActor>>,
+    /// Single form: the amount of the call, for limit rules that sum amounts. With `currency`.
+    #[serde(rename = "amount", skip_serializing_if = "Option::is_none")]
+    pub amount: Option<String>,
+    #[serde(rename = "currency", skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
+    /// Single form: the task of the call, for limit rules per task.
+    #[serde(rename = "task_id", skip_serializing_if = "Option::is_none")]
+    pub task_id: Option<String>,
 }
 
 impl McpServerToolAuthorizeRequest {
-    pub fn new(subject: models::McpServerToolAuthorizeRequestSubject, tool: String) -> McpServerToolAuthorizeRequest {
+    pub fn new(subject: models::McpServerToolAuthorizeRequestSubject) -> McpServerToolAuthorizeRequest {
         McpServerToolAuthorizeRequest {
             subject: Box::new(subject),
-            tool,
+            tool: None,
+            tools: None,
+            approval: None,
+            on_behalf_of: None,
+            actor: None,
+            amount: None,
+            currency: None,
+            task_id: None,
         }
+    }
+}
+/// The MCP server found a person's approval for this call in the caller's token (for a tool whose rule is `ask`).
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Approval {
+    #[serde(rename = "verified")]
+    Verified,
+    /// A value that this version of the client does not know: a newer server sent it.
+    #[serde(rename = "unknown_default_open_api", other)]
+    UnknownDefaultOpenApi,
+}
+
+impl Default for Approval {
+    fn default() -> Approval {
+        Self::Verified
     }
 }
 

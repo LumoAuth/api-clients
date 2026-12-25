@@ -34,16 +34,207 @@ namespace LumoAuth.ApiClient.Model
     public partial class McpServerToolAuthorizeResponse : IValidatableObject
     {
         /// <summary>
+        /// Defines Reason
+        /// </summary>
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
+        public enum ReasonEnum
+        {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
+            /// <summary>
+            /// Enum Granted for value: granted
+            /// </summary>
+            [EnumMember(Value = "granted")]
+            Granted = 1,
+
+            /// <summary>
+            /// Enum Everyone for value: everyone
+            /// </summary>
+            [EnumMember(Value = "everyone")]
+            Everyone = 2,
+
+            /// <summary>
+            /// Enum Approved for value: approved
+            /// </summary>
+            [EnumMember(Value = "approved")]
+            Approved = 3,
+
+            /// <summary>
+            /// Enum NoMatchingGrant for value: no_matching_grant
+            /// </summary>
+            [EnumMember(Value = "no_matching_grant")]
+            NoMatchingGrant = 4,
+
+            /// <summary>
+            /// Enum BlockedByPolicy for value: blocked_by_policy
+            /// </summary>
+            [EnumMember(Value = "blocked_by_policy")]
+            BlockedByPolicy = 5,
+
+            /// <summary>
+            /// Enum ApprovalRequired for value: approval_required
+            /// </summary>
+            [EnumMember(Value = "approval_required")]
+            ApprovalRequired = 6,
+
+            /// <summary>
+            /// Enum ToolNotApproved for value: tool_not_approved
+            /// </summary>
+            [EnumMember(Value = "tool_not_approved")]
+            ToolNotApproved = 7,
+
+            /// <summary>
+            /// Enum ToolNotGrantable for value: tool_not_grantable
+            /// </summary>
+            [EnumMember(Value = "tool_not_grantable")]
+            ToolNotGrantable = 8,
+
+            /// <summary>
+            /// Enum LimitExceeded for value: limit_exceeded
+            /// </summary>
+            [EnumMember(Value = "limit_exceeded")]
+            LimitExceeded = 9
+        }
+
+
+        /// <summary>
+        /// Gets or Sets Reason
+        /// </summary>
+        [DataMember(Name = "reason", EmitDefaultValue = false)]
+        public ReasonEnum? Reason { get; set; }
+        /// <summary>
+        /// The kind of the tool: one of the six kinds of the LumoAuth Guard.
+        /// </summary>
+        /// <value>The kind of the tool: one of the six kinds of the LumoAuth Guard.</value>
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
+        public enum TierEnum
+        {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
+            /// <summary>
+            /// Enum Read for value: read
+            /// </summary>
+            [EnumMember(Value = "read")]
+            Read = 1,
+
+            /// <summary>
+            /// Enum Write for value: write
+            /// </summary>
+            [EnumMember(Value = "write")]
+            Write = 2,
+
+            /// <summary>
+            /// Enum Execute for value: execute
+            /// </summary>
+            [EnumMember(Value = "execute")]
+            Execute = 3,
+
+            /// <summary>
+            /// Enum External for value: external
+            /// </summary>
+            [EnumMember(Value = "external")]
+            External = 4,
+
+            /// <summary>
+            /// Enum Destructive for value: destructive
+            /// </summary>
+            [EnumMember(Value = "destructive")]
+            Destructive = 5,
+
+            /// <summary>
+            /// Enum Admin for value: admin
+            /// </summary>
+            [EnumMember(Value = "admin")]
+            Admin = 6
+        }
+
+
+        /// <summary>
+        /// The kind of the tool: one of the six kinds of the LumoAuth Guard.
+        /// </summary>
+        /// <value>The kind of the tool: one of the six kinds of the LumoAuth Guard.</value>
+        [DataMember(Name = "tier", EmitDefaultValue = false)]
+        public TierEnum? Tier { get; set; }
+        /// <summary>
+        /// Defines Effect
+        /// </summary>
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
+        public enum EffectEnum
+        {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
+            /// <summary>
+            /// Enum Grant for value: grant
+            /// </summary>
+            [EnumMember(Value = "grant")]
+            Grant = 1,
+
+            /// <summary>
+            /// Enum Everyone for value: everyone
+            /// </summary>
+            [EnumMember(Value = "everyone")]
+            Everyone = 2,
+
+            /// <summary>
+            /// Enum Ask for value: ask
+            /// </summary>
+            [EnumMember(Value = "ask")]
+            Ask = 3,
+
+            /// <summary>
+            /// Enum Block for value: block
+            /// </summary>
+            [EnumMember(Value = "block")]
+            Block = 4
+        }
+
+
+        /// <summary>
+        /// Gets or Sets Effect
+        /// </summary>
+        [DataMember(Name = "effect", EmitDefaultValue = false)]
+        public EffectEnum? Effect { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="McpServerToolAuthorizeResponse" /> class.
         /// </summary>
         /// <param name="allowed">allowed.</param>
+        /// <param name="reason">reason.</param>
+        /// <param name="maxAge">Single form, allowed answers: seconds for which the MCP server may reuse this answer. 0 when a limit rule counted the call: ask again for every call..</param>
+        /// <param name="limit">With reason limit_exceeded: the rule that refused the call (limit_id, rule, reason, action, scope, window, …)..</param>
+        /// <param name="retryAfter">With reason limit_exceeded: seconds until the window of the rule ends..</param>
+        /// <param name="message">With reason limit_exceeded: one sentence for the caller..</param>
+        /// <param name="needsApproval">With reason limit_exceeded: the rule sends a call above the ceiling to a person..</param>
+        /// <param name="tier">The kind of the tool: one of the six kinds of the LumoAuth Guard..</param>
+        /// <param name="effect">effect.</param>
         /// <param name="subject">subject.</param>
         /// <param name="resource">resource.</param>
-        public McpServerToolAuthorizeResponse(bool allowed = default, Object subject = default, Object resource = default)
+        /// <param name="decisions">List form only: tool name to {allowed, reason, tier, effect}..</param>
+        public McpServerToolAuthorizeResponse(bool allowed = default, ReasonEnum? reason = default, int maxAge = default, Object limit = default, int? retryAfter = default, string message = default, bool needsApproval = default, TierEnum? tier = default, EffectEnum? effect = default, Object subject = default, Object resource = default, Object decisions = default)
         {
             this.Allowed = allowed;
+            this.Reason = reason;
+            this.MaxAge = maxAge;
+            this.Limit = limit;
+            this.RetryAfter = retryAfter;
+            this.Message = message;
+            this.NeedsApproval = needsApproval;
+            this.Tier = tier;
+            this.Effect = effect;
             this.Subject = subject;
             this.Resource = resource;
+            this.Decisions = decisions;
         }
 
         /// <summary>
@@ -54,6 +245,41 @@ namespace LumoAuth.ApiClient.Model
         */
         [DataMember(Name = "allowed", EmitDefaultValue = true)]
         public bool Allowed { get; set; }
+
+        /// <summary>
+        /// Single form, allowed answers: seconds for which the MCP server may reuse this answer. 0 when a limit rule counted the call: ask again for every call.
+        /// </summary>
+        /// <value>Single form, allowed answers: seconds for which the MCP server may reuse this answer. 0 when a limit rule counted the call: ask again for every call.</value>
+        [DataMember(Name = "max_age", EmitDefaultValue = false)]
+        public int MaxAge { get; set; }
+
+        /// <summary>
+        /// With reason limit_exceeded: the rule that refused the call (limit_id, rule, reason, action, scope, window, …).
+        /// </summary>
+        /// <value>With reason limit_exceeded: the rule that refused the call (limit_id, rule, reason, action, scope, window, …).</value>
+        [DataMember(Name = "limit", EmitDefaultValue = false)]
+        public Object Limit { get; set; }
+
+        /// <summary>
+        /// With reason limit_exceeded: seconds until the window of the rule ends.
+        /// </summary>
+        /// <value>With reason limit_exceeded: seconds until the window of the rule ends.</value>
+        [DataMember(Name = "retry_after", EmitDefaultValue = true)]
+        public int? RetryAfter { get; set; }
+
+        /// <summary>
+        /// With reason limit_exceeded: one sentence for the caller.
+        /// </summary>
+        /// <value>With reason limit_exceeded: one sentence for the caller.</value>
+        [DataMember(Name = "message", EmitDefaultValue = false)]
+        public string Message { get; set; }
+
+        /// <summary>
+        /// With reason limit_exceeded: the rule sends a call above the ceiling to a person.
+        /// </summary>
+        /// <value>With reason limit_exceeded: the rule sends a call above the ceiling to a person.</value>
+        [DataMember(Name = "needs_approval", EmitDefaultValue = true)]
+        public bool NeedsApproval { get; set; }
 
         /// <summary>
         /// Gets or Sets Subject
@@ -68,6 +294,13 @@ namespace LumoAuth.ApiClient.Model
         public Object Resource { get; set; }
 
         /// <summary>
+        /// List form only: tool name to {allowed, reason, tier, effect}.
+        /// </summary>
+        /// <value>List form only: tool name to {allowed, reason, tier, effect}.</value>
+        [DataMember(Name = "decisions", EmitDefaultValue = false)]
+        public Object Decisions { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -76,8 +309,17 @@ namespace LumoAuth.ApiClient.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class McpServerToolAuthorizeResponse {\n");
             sb.Append("  Allowed: ").Append(Allowed).Append("\n");
+            sb.Append("  Reason: ").Append(Reason).Append("\n");
+            sb.Append("  MaxAge: ").Append(MaxAge).Append("\n");
+            sb.Append("  Limit: ").Append(Limit).Append("\n");
+            sb.Append("  RetryAfter: ").Append(RetryAfter).Append("\n");
+            sb.Append("  Message: ").Append(Message).Append("\n");
+            sb.Append("  NeedsApproval: ").Append(NeedsApproval).Append("\n");
+            sb.Append("  Tier: ").Append(Tier).Append("\n");
+            sb.Append("  Effect: ").Append(Effect).Append("\n");
             sb.Append("  Subject: ").Append(Subject).Append("\n");
             sb.Append("  Resource: ").Append(Resource).Append("\n");
+            sb.Append("  Decisions: ").Append(Decisions).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

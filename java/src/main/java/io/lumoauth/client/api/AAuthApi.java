@@ -225,7 +225,7 @@ public class AAuthApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The agent JWKS. </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Agent not found. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No active agent with this id. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getAgentJwksCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String agentId, final ApiCallback _callback) throws ApiException {
@@ -302,7 +302,7 @@ public class AAuthApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The agent JWKS. </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Agent not found. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No active agent with this id. </td><td>  -  </td></tr>
      </table>
      */
     public JwksResponse getAgentJwks(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String agentId) throws ApiException {
@@ -322,7 +322,7 @@ public class AAuthApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The agent JWKS. </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Agent not found. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No active agent with this id. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<JwksResponse> getAgentJwksWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String agentId) throws ApiException {
@@ -344,7 +344,7 @@ public class AAuthApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The agent JWKS. </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Agent not found. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No active agent with this id. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getAgentJwksAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String agentId, final ApiCallback<JwksResponse> _callback) throws ApiException {
@@ -888,7 +888,7 @@ public class AAuthApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The resource JWKS. </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No active resource with this id. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getResourceJwksCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String resourceId, final ApiCallback _callback) throws ApiException {
@@ -965,7 +965,7 @@ public class AAuthApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The resource JWKS. </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No active resource with this id. </td><td>  -  </td></tr>
      </table>
      */
     public JwksResponse getResourceJwks(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String resourceId) throws ApiException {
@@ -985,7 +985,7 @@ public class AAuthApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The resource JWKS. </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No active resource with this id. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<JwksResponse> getResourceJwksWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String resourceId) throws ApiException {
@@ -1007,7 +1007,7 @@ public class AAuthApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The resource JWKS. </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Resource not found. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> No active resource with this id. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call getResourceJwksAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String resourceId, final ApiCallback<JwksResponse> _callback) throws ApiException {
@@ -1595,10 +1595,10 @@ public class AAuthApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> A short-lived, DPoP-bound core-agent access token accepted by JIT, the token vault, and the authz PDP. It carries cnf.jkt (thumbprint of the agent key) and must be presented with a DPoP proof from that key. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Invalid exchange request (grant_type / subject_token). </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid exchange request (&#x60;unsupported_grant_type&#x60;, &#x60;invalid_request&#x60;), a refused &#x60;scope&#x60; (&#x60;invalid_scope&#x60;), or a verified AAuth token whose agent is not registered or not active in the organization (&#x60;invalid_grant&#x60;). </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> The AAuth token is invalid, expired, or revoked, or the RFC 9421 request signature is missing/invalid/replayed. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Denied by a conditional access policy. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limit exceeded (per IP or per agent), or the agent budget is spent (access_denied). </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Denied by a conditional access policy (&#x60;access_policy_denied&#x60;), or a monthly plan limit is reached (&#x60;plan_limit_reached&#x60;). </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limit exceeded per IP or per agent (&#x60;rate_limit_exceeded&#x60;), or the agent budget is spent (&#x60;budget_exceeded&#x60;, with a &#x60;Retry-After&#x60; header). </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call issuePlatformTokenCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull IssuePlatformTokenRequest issuePlatformTokenRequest, final ApiCallback _callback) throws ApiException {
@@ -1675,10 +1675,10 @@ public class AAuthApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> A short-lived, DPoP-bound core-agent access token accepted by JIT, the token vault, and the authz PDP. It carries cnf.jkt (thumbprint of the agent key) and must be presented with a DPoP proof from that key. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Invalid exchange request (grant_type / subject_token). </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid exchange request (&#x60;unsupported_grant_type&#x60;, &#x60;invalid_request&#x60;), a refused &#x60;scope&#x60; (&#x60;invalid_scope&#x60;), or a verified AAuth token whose agent is not registered or not active in the organization (&#x60;invalid_grant&#x60;). </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> The AAuth token is invalid, expired, or revoked, or the RFC 9421 request signature is missing/invalid/replayed. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Denied by a conditional access policy. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limit exceeded (per IP or per agent), or the agent budget is spent (access_denied). </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Denied by a conditional access policy (&#x60;access_policy_denied&#x60;), or a monthly plan limit is reached (&#x60;plan_limit_reached&#x60;). </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limit exceeded per IP or per agent (&#x60;rate_limit_exceeded&#x60;), or the agent budget is spent (&#x60;budget_exceeded&#x60;, with a &#x60;Retry-After&#x60; header). </td><td>  -  </td></tr>
      </table>
      */
     public IssuePlatformTokenResponse issuePlatformToken(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull IssuePlatformTokenRequest issuePlatformTokenRequest) throws ApiException {
@@ -1698,10 +1698,10 @@ public class AAuthApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> A short-lived, DPoP-bound core-agent access token accepted by JIT, the token vault, and the authz PDP. It carries cnf.jkt (thumbprint of the agent key) and must be presented with a DPoP proof from that key. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Invalid exchange request (grant_type / subject_token). </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid exchange request (&#x60;unsupported_grant_type&#x60;, &#x60;invalid_request&#x60;), a refused &#x60;scope&#x60; (&#x60;invalid_scope&#x60;), or a verified AAuth token whose agent is not registered or not active in the organization (&#x60;invalid_grant&#x60;). </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> The AAuth token is invalid, expired, or revoked, or the RFC 9421 request signature is missing/invalid/replayed. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Denied by a conditional access policy. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limit exceeded (per IP or per agent), or the agent budget is spent (access_denied). </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Denied by a conditional access policy (&#x60;access_policy_denied&#x60;), or a monthly plan limit is reached (&#x60;plan_limit_reached&#x60;). </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limit exceeded per IP or per agent (&#x60;rate_limit_exceeded&#x60;), or the agent budget is spent (&#x60;budget_exceeded&#x60;, with a &#x60;Retry-After&#x60; header). </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<IssuePlatformTokenResponse> issuePlatformTokenWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull IssuePlatformTokenRequest issuePlatformTokenRequest) throws ApiException {
@@ -1723,10 +1723,10 @@ public class AAuthApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> A short-lived, DPoP-bound core-agent access token accepted by JIT, the token vault, and the authz PDP. It carries cnf.jkt (thumbprint of the agent key) and must be presented with a DPoP proof from that key. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Invalid exchange request (grant_type / subject_token). </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid exchange request (&#x60;unsupported_grant_type&#x60;, &#x60;invalid_request&#x60;), a refused &#x60;scope&#x60; (&#x60;invalid_scope&#x60;), or a verified AAuth token whose agent is not registered or not active in the organization (&#x60;invalid_grant&#x60;). </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> The AAuth token is invalid, expired, or revoked, or the RFC 9421 request signature is missing/invalid/replayed. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Denied by a conditional access policy. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Rate limit exceeded (per IP or per agent), or the agent budget is spent (access_denied). </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Denied by a conditional access policy (&#x60;access_policy_denied&#x60;), or a monthly plan limit is reached (&#x60;plan_limit_reached&#x60;). </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Rate limit exceeded per IP or per agent (&#x60;rate_limit_exceeded&#x60;), or the agent budget is spent (&#x60;budget_exceeded&#x60;, with a &#x60;Retry-After&#x60; header). </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call issuePlatformTokenAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull IssuePlatformTokenRequest issuePlatformTokenRequest, final ApiCallback<IssuePlatformTokenResponse> _callback) throws ApiException {

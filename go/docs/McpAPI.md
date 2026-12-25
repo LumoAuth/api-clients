@@ -9,6 +9,10 @@ Method | HTTP request | Description
 [**GetServer**](McpAPI.md#GetServer) | **Get** /orgs/{orgId}/api/v1/mcp/servers/{serverId} | REST API: Get a specific MCP server.
 [**GetServerChallenge**](McpAPI.md#GetServerChallenge) | **Get** /orgs/{orgId}/api/v1/mcp/{serverId}/challenge | Simulated MCP server authorization challenge
 [**ListServers**](McpAPI.md#ListServers) | **Get** /orgs/{orgId}/api/v1/mcp/servers | REST API: List MCP servers for a tenant.
+[**McpServerRuntimeConfig**](McpAPI.md#McpServerRuntimeConfig) | **Get** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config | Runtime configuration of an MCP server (server key)
+[**McpServerRuntimeEvents**](McpAPI.md#McpServerRuntimeEvents) | **Post** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events | Report refused requests and the outcomes of tool calls (server key)
+[**McpServerRuntimeTokenStatus**](McpAPI.md#McpServerRuntimeTokenStatus) | **Post** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status | Whether an access token may still be used at an MCP server (server key)
+[**McpServerRuntimeTools**](McpAPI.md#McpServerRuntimeTools) | **Post** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools | Report the tools that an MCP server serves (server key)
 [**McpServerToolAuthorize**](McpAPI.md#McpServerToolAuthorize) | **Post** /orgs/{orgId}/api/v1/mcp/servers/{serverId}/tools/authorize | Per-tool authorization for an MCP server (server credential)
 [**PostServerChallenge**](McpAPI.md#PostServerChallenge) | **Post** /orgs/{orgId}/api/v1/mcp/{serverId}/challenge | Simulated MCP server authorization challenge (POST)
 
@@ -373,6 +377,304 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## McpServerRuntimeConfig
+
+> McpServerRuntimeConfigResponse McpServerRuntimeConfig(ctx, orgId, serverId).Execute()
+
+Runtime configuration of an MCP server (server key)
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	serverId := "serverId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.McpAPI.McpServerRuntimeConfig(context.Background(), orgId, serverId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `McpAPI.McpServerRuntimeConfig``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `McpServerRuntimeConfig`: McpServerRuntimeConfigResponse
+	fmt.Fprintf(os.Stdout, "Response from `McpAPI.McpServerRuntimeConfig`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**serverId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiMcpServerRuntimeConfigRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**McpServerRuntimeConfigResponse**](McpServerRuntimeConfigResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## McpServerRuntimeEvents
+
+> McpServerRuntimeEventsResponse McpServerRuntimeEvents(ctx, orgId, serverId).McpServerRuntimeEventsRequest(mcpServerRuntimeEventsRequest).Execute()
+
+Report refused requests and the outcomes of tool calls (server key)
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	serverId := "serverId_example" // string | 
+	mcpServerRuntimeEventsRequest := *openapiclient.NewMcpServerRuntimeEventsRequest([]openapiclient.McpServerRuntimeEventsRequestEventsItem{*openapiclient.NewMcpServerRuntimeEventsRequestEventsItem("Type_example")}) // McpServerRuntimeEventsRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.McpAPI.McpServerRuntimeEvents(context.Background(), orgId, serverId).McpServerRuntimeEventsRequest(mcpServerRuntimeEventsRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `McpAPI.McpServerRuntimeEvents``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `McpServerRuntimeEvents`: McpServerRuntimeEventsResponse
+	fmt.Fprintf(os.Stdout, "Response from `McpAPI.McpServerRuntimeEvents`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**serverId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiMcpServerRuntimeEventsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **mcpServerRuntimeEventsRequest** | [**McpServerRuntimeEventsRequest**](McpServerRuntimeEventsRequest.md) |  | 
+
+### Return type
+
+[**McpServerRuntimeEventsResponse**](McpServerRuntimeEventsResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## McpServerRuntimeTokenStatus
+
+> McpServerRuntimeTokenStatusResponse McpServerRuntimeTokenStatus(ctx, orgId, serverId).McpServerRuntimeTokenStatusRequest(mcpServerRuntimeTokenStatusRequest).Execute()
+
+Whether an access token may still be used at an MCP server (server key)
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	serverId := "serverId_example" // string | 
+	mcpServerRuntimeTokenStatusRequest := *openapiclient.NewMcpServerRuntimeTokenStatusRequest("Token_example") // McpServerRuntimeTokenStatusRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.McpAPI.McpServerRuntimeTokenStatus(context.Background(), orgId, serverId).McpServerRuntimeTokenStatusRequest(mcpServerRuntimeTokenStatusRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `McpAPI.McpServerRuntimeTokenStatus``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `McpServerRuntimeTokenStatus`: McpServerRuntimeTokenStatusResponse
+	fmt.Fprintf(os.Stdout, "Response from `McpAPI.McpServerRuntimeTokenStatus`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**serverId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiMcpServerRuntimeTokenStatusRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **mcpServerRuntimeTokenStatusRequest** | [**McpServerRuntimeTokenStatusRequest**](McpServerRuntimeTokenStatusRequest.md) |  | 
+
+### Return type
+
+[**McpServerRuntimeTokenStatusResponse**](McpServerRuntimeTokenStatusResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## McpServerRuntimeTools
+
+> McpServerRuntimeToolsResponse McpServerRuntimeTools(ctx, orgId, serverId).McpServerRuntimeToolsRequest(mcpServerRuntimeToolsRequest).Execute()
+
+Report the tools that an MCP server serves (server key)
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/lumoauth/api-clients/go/v2"
+)
+
+func main() {
+	orgId := "orgId_example" // string | 
+	serverId := "serverId_example" // string | 
+	mcpServerRuntimeToolsRequest := *openapiclient.NewMcpServerRuntimeToolsRequest([]openapiclient.McpServerRuntimeToolsRequestToolsItem{*openapiclient.NewMcpServerRuntimeToolsRequestToolsItem(map[string]interface{}(123))}) // McpServerRuntimeToolsRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.McpAPI.McpServerRuntimeTools(context.Background(), orgId, serverId).McpServerRuntimeToolsRequest(mcpServerRuntimeToolsRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `McpAPI.McpServerRuntimeTools``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `McpServerRuntimeTools`: McpServerRuntimeToolsResponse
+	fmt.Fprintf(os.Stdout, "Response from `McpAPI.McpServerRuntimeTools`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**orgId** | **string** |  | 
+**serverId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiMcpServerRuntimeToolsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **mcpServerRuntimeToolsRequest** | [**McpServerRuntimeToolsRequest**](McpServerRuntimeToolsRequest.md) |  | 
+
+### Return type
+
+[**McpServerRuntimeToolsResponse**](McpServerRuntimeToolsResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## McpServerToolAuthorize
 
 > McpServerToolAuthorizeResponse McpServerToolAuthorize(ctx, orgId, serverId).McpServerToolAuthorizeRequest(mcpServerToolAuthorizeRequest).Execute()
@@ -396,7 +698,7 @@ import (
 func main() {
 	orgId := "orgId_example" // string | 
 	serverId := "serverId_example" // string | 
-	mcpServerToolAuthorizeRequest := *openapiclient.NewMcpServerToolAuthorizeRequest(*openapiclient.NewMcpServerToolAuthorizeRequestSubject("Type_example", "Id_example"), "send_payment_reminder") // McpServerToolAuthorizeRequest | 
+	mcpServerToolAuthorizeRequest := *openapiclient.NewMcpServerToolAuthorizeRequest(*openapiclient.NewMcpServerToolAuthorizeRequestSubject("Type_example", "Id_example")) // McpServerToolAuthorizeRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

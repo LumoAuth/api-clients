@@ -22,12 +22,14 @@ pub struct CreateApprovalRequest {
     /// One of low, medium, high, critical.
     #[serde(rename = "impact", skip_serializing_if = "Option::is_none")]
     pub impact: Option<String>,
-    /// User id or email the agent acts for (delegation required). When it is the agent's owner, the request also goes to the organization's Slack and Discord approval channels that have agent approvals switched on.
-    #[serde(rename = "on_behalf_of", skip_serializing_if = "Option::is_none")]
-    pub on_behalf_of: Option<String>,
+    /// Leave it out (or send null) to ask the agent's own owner: that form is on every plan, needs no delegation switch, always waits in the owner's approvals inbox in the portal, and counts against the plan's monthly agent approvals. A user id or email asks that user instead and needs \"May act on behalf of users\" on the agent, also when it names the owner. A request for the owner also goes to the owner's LumoAuth app and to the organization's Slack and Discord approval channels that have agent approvals switched on.
+    #[serde(rename = "on_behalf_of", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub on_behalf_of: Option<Option<String>>,
     /// Seconds the person has to answer (60-600, default 120). An integer outside the range is clamped.
     #[serde(rename = "expires_in", skip_serializing_if = "Option::is_none")]
     pub expires_in: Option<i32>,
+    #[serde(rename = "authorization_details", skip_serializing_if = "Option::is_none")]
+    pub authorization_details: Option<Box<models::CreateApprovalRequestAuthorizationDetails>>,
     #[serde(rename = "meta", skip_serializing_if = "Option::is_none")]
     pub meta: Option<Box<models::CreateApprovalRequestMeta>>,
 }
@@ -40,6 +42,7 @@ impl CreateApprovalRequest {
             impact: None,
             on_behalf_of: None,
             expires_in: None,
+            authorization_details: None,
             meta: None,
         }
     }

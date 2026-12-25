@@ -19,6 +19,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.net.URI;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -86,6 +87,14 @@ public class CreateApprovalResponseTest {
     @Test
     public void deliveryTest() {
         // TODO: test delivery
+    }
+
+    /**
+     * Test the property 'approvalUrl'
+     */
+    @Test
+    public void approvalUrlTest() {
+        // TODO: test approvalUrl
     }
 
 }

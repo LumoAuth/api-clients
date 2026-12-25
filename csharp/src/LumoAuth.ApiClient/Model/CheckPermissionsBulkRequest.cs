@@ -43,7 +43,7 @@ namespace LumoAuth.ApiClient.Model
         /// </summary>
         /// <param name="permissions">permissions (required).</param>
         /// <param name="context">Optional: resource_id and the slugs of defined environment attributes..</param>
-        /// <param name="subject">Optional: the user or agent to ask about ({\&quot;type\&quot;: \&quot;user\&quot;|\&quot;agent\&quot;, \&quot;id\&quot;: \&quot;&lt;id&gt;\&quot;}). Without it the check is about the caller. Another subject needs the authz.check permission or the authz:check scope..</param>
+        /// <param name="subject">Optional: the user or agent to ask about ({\&quot;type\&quot;: \&quot;user\&quot;|\&quot;agent\&quot;, \&quot;id\&quot;: \&quot;&lt;id&gt;\&quot;}). Without it the check is about the caller. Another subject needs the authz:check scope on the access token or API key..</param>
         public CheckPermissionsBulkRequest(List<string> permissions = default, Dictionary<string, Object> context = default, Dictionary<string, Object> subject = default)
         {
             // to ensure "permissions" is required (not null)
@@ -70,9 +70,9 @@ namespace LumoAuth.ApiClient.Model
         public Dictionary<string, Object> Context { get; set; }
 
         /// <summary>
-        /// Optional: the user or agent to ask about ({\&quot;type\&quot;: \&quot;user\&quot;|\&quot;agent\&quot;, \&quot;id\&quot;: \&quot;&lt;id&gt;\&quot;}). Without it the check is about the caller. Another subject needs the authz.check permission or the authz:check scope.
+        /// Optional: the user or agent to ask about ({\&quot;type\&quot;: \&quot;user\&quot;|\&quot;agent\&quot;, \&quot;id\&quot;: \&quot;&lt;id&gt;\&quot;}). Without it the check is about the caller. Another subject needs the authz:check scope on the access token or API key.
         /// </summary>
-        /// <value>Optional: the user or agent to ask about ({\&quot;type\&quot;: \&quot;user\&quot;|\&quot;agent\&quot;, \&quot;id\&quot;: \&quot;&lt;id&gt;\&quot;}). Without it the check is about the caller. Another subject needs the authz.check permission or the authz:check scope.</value>
+        /// <value>Optional: the user or agent to ask about ({\&quot;type\&quot;: \&quot;user\&quot;|\&quot;agent\&quot;, \&quot;id\&quot;: \&quot;&lt;id&gt;\&quot;}). Without it the check is about the caller. Another subject needs the authz:check scope on the access token or API key.</value>
         [DataMember(Name = "subject", EmitDefaultValue = false)]
         public Dictionary<string, Object> Subject { get; set; }
 

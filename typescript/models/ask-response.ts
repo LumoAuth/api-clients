@@ -45,17 +45,41 @@ export interface AskResponse {
      */
     'reason'?: string;
     /**
-     * Which check produced the answer. Always pdp for a user caller.
+     * Which check produced the answer. Always pdp for a user caller. limit: a limit rule of the organization refused a use that the capability check allowed.
      * @type {string}
      * @memberof AskResponse
      */
     'decided_by'?: AskResponseDecidedBy;
+    /**
+     * Only with decided_by limit: the rule (limit_id, rule, reason, action, scope, window, on_exceed, max_count, used_count, max_amount, used_amount, currency, window_ends_at).
+     * @type {object}
+     * @memberof AskResponse
+     */
+    'limit'?: object;
+    /**
+     * Only with decided_by limit: seconds until the window ends (also in the Retry-After header); null for a limit per task.
+     * @type {number}
+     * @memberof AskResponse
+     */
+    'retry_after'?: number | null;
+    /**
+     * Only with decided_by limit: the rule sends a use above the ceiling to a person. Ask for an approval.
+     * @type {boolean}
+     * @memberof AskResponse
+     */
+    'needs_approval'?: boolean;
     /**
      * 
      * @type {string}
      * @memberof AskResponse
      */
     'audit_id'?: string;
+    /**
+     * Agent callers: the id of the signed action record of this decision. Also sent as the Lumo-Action-Id response header. Send it back as action_id in the tool-call report.
+     * @type {string}
+     * @memberof AskResponse
+     */
+    'action_id'?: string;
 }
 
 /**
@@ -65,7 +89,8 @@ export interface AskResponse {
 export enum AskResponseDecidedBy {
     CAPABILITY = 'capability',
     PDP = 'pdp',
-    DENY_OVERRIDE = 'deny_override'
+    DENY_OVERRIDE = 'deny_override',
+    LIMIT = 'limit'
 }
 
 

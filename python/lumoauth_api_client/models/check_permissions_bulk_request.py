@@ -29,7 +29,7 @@ class CheckPermissionsBulkRequest(BaseModel):
     """ # noqa: E501
     permissions: List[StrictStr]
     context: Optional[Dict[str, Any]] = Field(default=None, description="Optional: resource_id and the slugs of defined environment attributes.")
-    subject: Optional[Dict[str, Any]] = Field(default=None, description="Optional: the user or agent to ask about ({\"type\": \"user\"|\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller. Another subject needs the authz.check permission or the authz:check scope.")
+    subject: Optional[Dict[str, Any]] = Field(default=None, description="Optional: the user or agent to ask about ({\"type\": \"user\"|\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller. Another subject needs the authz:check scope on the access token or API key.")
     __properties: ClassVar[List[str]] = ["permissions", "context", "subject"]
 
     model_config = ConfigDict(

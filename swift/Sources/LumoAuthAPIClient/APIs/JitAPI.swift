@@ -339,6 +339,97 @@ open class JitAPI {
     }
 
     /**
+     One pending request of the review inbox
+     
+     - parameter orgId: (path)  
+     - parameter requestId: (path)  
+     - returns: JitPendingRequestResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func jitPendingRequest(orgId: String, requestId: String) async throws -> JitPendingRequestResponse {
+        return try await jitPendingRequestWithRequestBuilder(orgId: orgId, requestId: requestId).execute().body
+    }
+
+    /**
+     One pending request of the review inbox
+     - GET /orgs/{orgId}/api/v1/jit/pending/{requestId}
+     - Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (`jit.approve`), and for the user whose own consent the request waits for. `can_decide` says whether the caller's approve or deny would be accepted, and `reason` why not.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter requestId: (path)  
+     - returns: RequestBuilder<JitPendingRequestResponse> 
+     */
+    open class func jitPendingRequestWithRequestBuilder(orgId: String, requestId: String) -> RequestBuilder<JitPendingRequestResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/jit/pending/{requestId}"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let requestIdPreEscape = "\(APIHelper.mapValueToPathItem(requestId))"
+        let requestIdPostEscape = requestIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{requestId}", with: requestIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<JitPendingRequestResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Spend one use of a just-in-time grant, for one exact call.
+     
+     - parameter orgId: (path)  
+     - parameter jitRedeemRequest: (body)  (optional)
+     - returns: JitRedeemResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func jitRedeem(orgId: String, jitRedeemRequest: JitRedeemRequest? = nil) async throws -> JitRedeemResponse {
+        return try await jitRedeemWithRequestBuilder(orgId: orgId, jitRedeemRequest: jitRedeemRequest).execute().body
+    }
+
+    /**
+     Spend one use of a just-in-time grant, for one exact call.
+     - POST /orgs/{orgId}/api/v1/jit/redeem
+     - The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with `redeemed: true`.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter jitRedeemRequest: (body)  (optional)
+     - returns: RequestBuilder<JitRedeemResponse> 
+     */
+    open class func jitRedeemWithRequestBuilder(orgId: String, jitRedeemRequest: JitRedeemRequest? = nil) -> RequestBuilder<JitRedeemResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/jit/redeem"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: jitRedeemRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<JitRedeemResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Get pending HITL requests for the tenant.
      
      - parameter orgId: (path)  

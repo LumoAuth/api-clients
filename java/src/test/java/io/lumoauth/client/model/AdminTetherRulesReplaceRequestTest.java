@@ -20,9 +20,11 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.lumoauth.client.model.AdminTetherRulesReplaceRequestListItem;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -62,6 +64,30 @@ public class AdminTetherRulesReplaceRequestTest {
     @Test
     public void messageTest() {
         // TODO: test message
+    }
+
+    /**
+     * Test the property 'mode'
+     */
+    @Test
+    public void modeTest() {
+        // TODO: test mode
+    }
+
+    /**
+     * Test the property 'monitorUntil'
+     */
+    @Test
+    public void monitorUntilTest() {
+        // TODO: test monitorUntil
+    }
+
+    /**
+     * Test the property 'askSeconds'
+     */
+    @Test
+    public void askSecondsTest() {
+        // TODO: test askSeconds
     }
 
     /**

@@ -13,6 +13,97 @@ import AnyCodable
 open class AgentsAPI {
 
     /**
+     Public keys of the signed action records
+     
+     - parameter orgId: (path)  
+     - returns: ActionRecordKeysResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func actionRecordKeys(orgId: String) async throws -> ActionRecordKeysResponse {
+        return try await actionRecordKeysWithRequestBuilder(orgId: orgId).execute().body
+    }
+
+    /**
+     Public keys of the signed action records
+     - GET /orgs/{orgId}/api/v1/.well-known/action-record-keys.json
+     - Every key that signed an action record of the organization, as a JWK Set. A rotated, revoked or removed key stays listed, so that older records keep verifying; `lumo_key_status` gives its state. Public and cacheable (Cache-Control: public, max-age=3600). Do not use this document to verify tokens.
+     - parameter orgId: (path)  
+     - returns: RequestBuilder<ActionRecordKeysResponse> 
+     */
+    open class func actionRecordKeysWithRequestBuilder(orgId: String) -> RequestBuilder<ActionRecordKeysResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/.well-known/action-record-keys.json"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ActionRecordKeysResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
+    }
+
+    /**
+     Spend one use of an approved action, for one exact call.
+     
+     - parameter orgId: (path)  
+     - parameter token: (path)  
+     - parameter agentApprovalRedeemRequest: (body)  (optional)
+     - returns: AgentApprovalRedeemResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func agentApprovalRedeem(orgId: String, token: String, agentApprovalRedeemRequest: AgentApprovalRedeemRequest? = nil) async throws -> AgentApprovalRedeemResponse {
+        return try await agentApprovalRedeemWithRequestBuilder(orgId: orgId, token: token, agentApprovalRedeemRequest: agentApprovalRedeemRequest).execute().body
+    }
+
+    /**
+     Spend one use of an approved action, for one exact call.
+     - POST /orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem
+     - The agent's enforcement code calls this BEFORE it runs the approved call, and runs the call only when the answer is 200 with `redeemed: true`. An approval says yes once (or `max_uses` times), within ten minutes of the decision.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter token: (path)  
+     - parameter agentApprovalRedeemRequest: (body)  (optional)
+     - returns: RequestBuilder<AgentApprovalRedeemResponse> 
+     */
+    open class func agentApprovalRedeemWithRequestBuilder(orgId: String, token: String, agentApprovalRedeemRequest: AgentApprovalRedeemRequest? = nil) -> RequestBuilder<AgentApprovalRedeemResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let tokenPreEscape = "\(APIHelper.mapValueToPathItem(token))"
+        let tokenPostEscape = tokenPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{token}", with: tokenPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: agentApprovalRedeemRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AgentApprovalRedeemResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Report the tool calls that the agent's host gated
      
      - parameter orgId: (path)  
@@ -27,7 +118,7 @@ open class AgentsAPI {
     /**
      Report the tool calls that the agent's host gated
      - POST /orgs/{orgId}/api/v1/agents/me/tool-calls
-     - Records each call as an agent.tool_call.reported audit entry, marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
+     - Records each call as an agent.tool_call.reported audit entry and as one signed action record of kind report, both marked as reported by the agent. Send what the host knows after a call: the tool, how the gate decided (allowed or denied by LumoAuth, approved, refused or expired by a person, blocked by the host's own rules) and the outcome. Never send arguments or results: arguments_sha256 identifies the arguments, and an unknown field is refused. Up to 50 calls per report. Agent credentials only; portal test tokens and scope-narrowed tokens are refused. Rate limited per agent.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth

@@ -34,16 +34,100 @@ namespace LumoAuth.ApiClient.Model
     public partial class AdminTetherSettingsGetResponseData : IValidatableObject
     {
         /// <summary>
+        /// What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done.
+        /// </summary>
+        /// <value>What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done.</value>
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
+        public enum ModeEnum
+        {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
+            /// <summary>
+            /// Enum Enforce for value: enforce
+            /// </summary>
+            [EnumMember(Value = "enforce")]
+            Enforce = 1,
+
+            /// <summary>
+            /// Enum Record for value: record
+            /// </summary>
+            [EnumMember(Value = "record")]
+            Record = 2
+        }
+
+
+        /// <summary>
+        /// What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done.
+        /// </summary>
+        /// <value>What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done.</value>
+        [DataMember(Name = "mode", EmitDefaultValue = false)]
+        public ModeEnum? Mode { get; set; }
+        /// <summary>
+        /// Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce.
+        /// </summary>
+        /// <value>Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce.</value>
+        [JsonConverter(typeof(LumoAuth.ApiClient.Client.LenientEnumConverter))]
+        public enum ModeReasonEnum
+        {
+            /// <summary>
+            /// A value that this version of the client does not know: a newer server sent it.
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 0,
+
+            /// <summary>
+            /// Enum Plan for value: plan
+            /// </summary>
+            [EnumMember(Value = "plan")]
+            Plan = 1,
+
+            /// <summary>
+            /// Enum Seats for value: seats
+            /// </summary>
+            [EnumMember(Value = "seats")]
+            Seats = 2,
+
+            /// <summary>
+            /// Enum Trial for value: trial
+            /// </summary>
+            [EnumMember(Value = "trial")]
+            Trial = 3
+        }
+
+
+        /// <summary>
+        /// Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce.
+        /// </summary>
+        /// <value>Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce.</value>
+        [DataMember(Name = "mode_reason", EmitDefaultValue = true)]
+        public ModeReasonEnum? ModeReason { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="AdminTetherSettingsGetResponseData" /> class.
         /// </summary>
         /// <param name="requireDeviceApproval">requireDeviceApproval.</param>
         /// <param name="retentionDays">The organization&#39;s own period. null: as long as the plan keeps records..</param>
         /// <param name="effectiveRetentionDays">The period in force: the shorter of the own period and the plan&#39;s. null: no limit..</param>
-        public AdminTetherSettingsGetResponseData(bool requireDeviceApproval = default, int? retentionDays = default, int? effectiveRetentionDays = default)
+        /// <param name="mode">What devices are served now. enforce: Deny and Ask rules block or hold actions. record: rules only record what they would have done..</param>
+        /// <param name="modeReason">Why the mode is record. plan: the plan has no rules that deny. seats: fewer device seats than enrolled devices, or none. trial: an administrator keeps all rules in monitor mode. null with enforce..</param>
+        /// <param name="deviceSeats">Lumo Tether device seats that the organization holds. Rules deny while every enrolled device has a seat..</param>
+        /// <param name="devices">Devices that hold a place now: active devices, and waiting ones while approval is required..</param>
+        /// <param name="deviceAllowance">How many devices the organization may have. The larger of free_devices and device_seats; exactly device_seats while the mode is enforce for the plan. null: no limit..</param>
+        /// <param name="freeDevices">Devices that every plan records at no charge..</param>
+        public AdminTetherSettingsGetResponseData(bool requireDeviceApproval = default, int? retentionDays = default, int? effectiveRetentionDays = default, ModeEnum? mode = default, ModeReasonEnum? modeReason = default, int deviceSeats = default, int devices = default, int? deviceAllowance = default, int freeDevices = default)
         {
             this.RequireDeviceApproval = requireDeviceApproval;
             this.RetentionDays = retentionDays;
             this.EffectiveRetentionDays = effectiveRetentionDays;
+            this.Mode = mode;
+            this.ModeReason = modeReason;
+            this.DeviceSeats = deviceSeats;
+            this.Devices = devices;
+            this.DeviceAllowance = deviceAllowance;
+            this.FreeDevices = freeDevices;
         }
 
         /// <summary>
@@ -67,6 +151,34 @@ namespace LumoAuth.ApiClient.Model
         public int? EffectiveRetentionDays { get; set; }
 
         /// <summary>
+        /// Lumo Tether device seats that the organization holds. Rules deny while every enrolled device has a seat.
+        /// </summary>
+        /// <value>Lumo Tether device seats that the organization holds. Rules deny while every enrolled device has a seat.</value>
+        [DataMember(Name = "device_seats", EmitDefaultValue = false)]
+        public int DeviceSeats { get; set; }
+
+        /// <summary>
+        /// Devices that hold a place now: active devices, and waiting ones while approval is required.
+        /// </summary>
+        /// <value>Devices that hold a place now: active devices, and waiting ones while approval is required.</value>
+        [DataMember(Name = "devices", EmitDefaultValue = false)]
+        public int Devices { get; set; }
+
+        /// <summary>
+        /// How many devices the organization may have. The larger of free_devices and device_seats; exactly device_seats while the mode is enforce for the plan. null: no limit.
+        /// </summary>
+        /// <value>How many devices the organization may have. The larger of free_devices and device_seats; exactly device_seats while the mode is enforce for the plan. null: no limit.</value>
+        [DataMember(Name = "device_allowance", EmitDefaultValue = true)]
+        public int? DeviceAllowance { get; set; }
+
+        /// <summary>
+        /// Devices that every plan records at no charge.
+        /// </summary>
+        /// <value>Devices that every plan records at no charge.</value>
+        [DataMember(Name = "free_devices", EmitDefaultValue = false)]
+        public int FreeDevices { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -77,6 +189,12 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  RequireDeviceApproval: ").Append(RequireDeviceApproval).Append("\n");
             sb.Append("  RetentionDays: ").Append(RetentionDays).Append("\n");
             sb.Append("  EffectiveRetentionDays: ").Append(EffectiveRetentionDays).Append("\n");
+            sb.Append("  Mode: ").Append(Mode).Append("\n");
+            sb.Append("  ModeReason: ").Append(ModeReason).Append("\n");
+            sb.Append("  DeviceSeats: ").Append(DeviceSeats).Append("\n");
+            sb.Append("  Devices: ").Append(Devices).Append("\n");
+            sb.Append("  DeviceAllowance: ").Append(DeviceAllowance).Append("\n");
+            sb.Append("  FreeDevices: ").Append(FreeDevices).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

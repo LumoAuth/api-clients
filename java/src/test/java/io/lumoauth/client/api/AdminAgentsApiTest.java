@@ -14,6 +14,10 @@
 package io.lumoauth.client.api;
 
 import io.lumoauth.client.ApiException;
+import io.lumoauth.client.model.AdminAgentLimitsCreateRequest;
+import io.lumoauth.client.model.AdminAgentLimitsCreateResponse;
+import io.lumoauth.client.model.AdminAgentLimitsListResponse;
+import io.lumoauth.client.model.AdminAgentLimitsUpdateRequest;
 import io.lumoauth.client.model.AdminAgentsActivateResponse;
 import io.lumoauth.client.model.AdminAgentsAgentsDisableResponse;
 import io.lumoauth.client.model.AdminAgentsAgentsEnableResponse;
@@ -34,6 +38,7 @@ import io.lumoauth.client.model.AdminAgentsRevokeKeyResponse;
 import io.lumoauth.client.model.AdminAgentsRotateCredentialsResponse;
 import io.lumoauth.client.model.AdminAgentsSetScopesRequest;
 import io.lumoauth.client.model.AdminAgentsSetScopesResponse;
+import io.lumoauth.client.model.MessageResponse;
 import io.lumoauth.client.model.PutAdminAgentsUpdateRequest;
 import io.lumoauth.client.model.PutAdminAgentsUpdateResponse;
 import org.junit.jupiter.api.Disabled;
@@ -51,6 +56,82 @@ import java.util.Map;
 public class AdminAgentsApiTest {
 
     private final AdminAgentsApi api = new AdminAgentsApi();
+
+    /**
+     * Create a limit rule
+     *
+     * Creates a rule that limits how often an agent may do an action, how much the amounts may sum up to, or both. The rule applies from the next decision on. Your plan sets how many rules an organization may have.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminAgentLimitsCreateTest() throws ApiException {
+        String orgId = null;
+        AdminAgentLimitsCreateRequest adminAgentLimitsCreateRequest = null;
+        AdminAgentLimitsCreateResponse response = api.adminAgentLimitsCreate(orgId, adminAgentLimitsCreateRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Delete a limit rule
+     *
+     * Deletes the rule and its counters. The action is no longer limited by it from the next decision on.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminAgentLimitsDeleteTest() throws ApiException {
+        String orgId = null;
+        String limitId = null;
+        MessageResponse response = api.adminAgentLimitsDelete(orgId, limitId);
+        // TODO: test validations
+    }
+
+    /**
+     * Get a limit rule
+     *
+     * One rule, with what it has counted in the window that is running now.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminAgentLimitsGetTest() throws ApiException {
+        String orgId = null;
+        String limitId = null;
+        AdminAgentLimitsCreateResponse response = api.adminAgentLimitsGet(orgId, limitId);
+        // TODO: test validations
+    }
+
+    /**
+     * List limit rules
+     *
+     * Every limit rule of the organization, oldest first, each with what it has counted in the window that is running now. With agent_id, only the rules written for that agent (rules for every agent are not included).
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminAgentLimitsListTest() throws ApiException {
+        String orgId = null;
+        String agentId = null;
+        AdminAgentLimitsListResponse response = api.adminAgentLimitsList(orgId, agentId);
+        // TODO: test validations
+    }
+
+    /**
+     * Change a limit rule
+     *
+     * Changes the fields that you send; the others keep their value. A change of action, scope, window, currency or agent starts the count of the rule again, because the earlier count was for another rule. Send \&quot;max_amount\&quot;: null or \&quot;max_count\&quot;: null to remove one ceiling; a rule keeps at least one.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminAgentLimitsUpdateTest() throws ApiException {
+        String orgId = null;
+        String limitId = null;
+        AdminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest = null;
+        AdminAgentLimitsCreateResponse response = api.adminAgentLimitsUpdate(orgId, limitId, adminAgentLimitsUpdateRequest);
+        // TODO: test validations
+    }
 
     /**
      * Activate an agent

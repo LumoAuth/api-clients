@@ -23,9 +23,12 @@ pub struct CreateApprovalResponse {
     pub task_id: Option<String>,
     #[serde(rename = "impact", skip_serializing_if = "Option::is_none")]
     pub impact: Option<String>,
-    /// Where the request went: `push` (the LumoAuth app), `slack`, `discord`.
+    /// Where the request went: `push` (the LumoAuth app), `slack`, `discord`, `inbox` (the owner's approvals inbox in the portal; only for a request without on_behalf_of).
     #[serde(rename = "delivery", skip_serializing_if = "Option::is_none")]
     pub delivery: Option<Vec<Delivery>>,
+    /// Only for a request without on_behalf_of: the page where the owner answers after signing in. The address carries no credential; show it to the person who runs the agent.
+    #[serde(rename = "approval_url", skip_serializing_if = "Option::is_none")]
+    pub approval_url: Option<String>,
 }
 
 impl CreateApprovalResponse {
@@ -37,10 +40,11 @@ impl CreateApprovalResponse {
             task_id: None,
             impact: None,
             delivery: None,
+            approval_url: None,
         }
     }
 }
-/// Where the request went: `push` (the LumoAuth app), `slack`, `discord`.
+/// Where the request went: `push` (the LumoAuth app), `slack`, `discord`, `inbox` (the owner's approvals inbox in the portal; only for a request without on_behalf_of).
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Delivery {
     #[serde(rename = "push")]
@@ -49,6 +53,8 @@ pub enum Delivery {
     Slack,
     #[serde(rename = "discord")]
     Discord,
+    #[serde(rename = "inbox")]
+    Inbox,
     /// A value that this version of the client does not know: a newer server sent it.
     #[serde(rename = "unknown_default_open_api", other)]
     UnknownDefaultOpenApi,

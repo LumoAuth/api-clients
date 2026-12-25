@@ -71,12 +71,22 @@ namespace LumoAuth.ApiClient.Model
         /// </summary>
         /// <param name="action">The action to authorize..</param>
         /// <param name="context">Optional resource/attribute context for the decision..</param>
+        /// <param name="amount">What the call is worth, as a decimal string. Required for an action that has an amount limit. Used by limit rules only..</param>
+        /// <param name="currency">ISO 4217 code of amount..</param>
+        /// <param name="onBehalfOf">The user whom the agent acts for (id or email). Used by limit rules with the scope user..</param>
         /// <param name="audit">Which decisions go to the audit log. denials (default): refusals only. always: allowed decisions too (agent.capability_check_allowed), for a tool-call hook that wants every decision on record. (default to AuditEnum.Denials).</param>
-        public AskRequest(string action = default, Object context = default, AuditEnum? audit = AuditEnum.Denials)
+        /// <param name="taskId">Agent callers: the task that this question belongs to. Limit rules per task count by it, and it is kept on the action record, so the records of one task can be read together. A value of another form is refused with 400 invalid_request and field task_id..</param>
+        /// <param name="argumentsDigest">Agent callers: SHA-256 of the arguments of the call that the question is about. Only the digest is kept, on the action record..</param>
+        public AskRequest(string action = default, Object context = default, string amount = default, string currency = default, string onBehalfOf = default, AuditEnum? audit = AuditEnum.Denials, string taskId = default, string argumentsDigest = default)
         {
             this.Action = action;
             this.Context = context;
+            this.Amount = amount;
+            this.Currency = currency;
+            this.OnBehalfOf = onBehalfOf;
             this.Audit = audit;
+            this.TaskId = taskId;
+            this.ArgumentsDigest = argumentsDigest;
         }
 
         /// <summary>
@@ -100,6 +110,47 @@ namespace LumoAuth.ApiClient.Model
         public Object Context { get; set; }
 
         /// <summary>
+        /// What the call is worth, as a decimal string. Required for an action that has an amount limit. Used by limit rules only.
+        /// </summary>
+        /// <value>What the call is worth, as a decimal string. Required for an action that has an amount limit. Used by limit rules only.</value>
+        /*
+        <example>50.00</example>
+        */
+        [DataMember(Name = "amount", EmitDefaultValue = false)]
+        public string Amount { get; set; }
+
+        /// <summary>
+        /// ISO 4217 code of amount.
+        /// </summary>
+        /// <value>ISO 4217 code of amount.</value>
+        /*
+        <example>USD</example>
+        */
+        [DataMember(Name = "currency", EmitDefaultValue = false)]
+        public string Currency { get; set; }
+
+        /// <summary>
+        /// The user whom the agent acts for (id or email). Used by limit rules with the scope user.
+        /// </summary>
+        /// <value>The user whom the agent acts for (id or email). Used by limit rules with the scope user.</value>
+        [DataMember(Name = "on_behalf_of", EmitDefaultValue = false)]
+        public string OnBehalfOf { get; set; }
+
+        /// <summary>
+        /// Agent callers: the task that this question belongs to. Limit rules per task count by it, and it is kept on the action record, so the records of one task can be read together. A value of another form is refused with 400 invalid_request and field task_id.
+        /// </summary>
+        /// <value>Agent callers: the task that this question belongs to. Limit rules per task count by it, and it is kept on the action record, so the records of one task can be read together. A value of another form is refused with 400 invalid_request and field task_id.</value>
+        [DataMember(Name = "task_id", EmitDefaultValue = false)]
+        public string TaskId { get; set; }
+
+        /// <summary>
+        /// Agent callers: SHA-256 of the arguments of the call that the question is about. Only the digest is kept, on the action record.
+        /// </summary>
+        /// <value>Agent callers: SHA-256 of the arguments of the call that the question is about. Only the digest is kept, on the action record.</value>
+        [DataMember(Name = "arguments_digest", EmitDefaultValue = false)]
+        public string ArgumentsDigest { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -109,7 +160,12 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("class AskRequest {\n");
             sb.Append("  Action: ").Append(Action).Append("\n");
             sb.Append("  Context: ").Append(Context).Append("\n");
+            sb.Append("  Amount: ").Append(Amount).Append("\n");
+            sb.Append("  Currency: ").Append(Currency).Append("\n");
+            sb.Append("  OnBehalfOf: ").Append(OnBehalfOf).Append("\n");
             sb.Append("  Audit: ").Append(Audit).Append("\n");
+            sb.Append("  TaskId: ").Append(TaskId).Append("\n");
+            sb.Append("  ArgumentsDigest: ").Append(ArgumentsDigest).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -130,6 +186,30 @@ namespace LumoAuth.ApiClient.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // TaskId (string) maxLength
+            if (this.TaskId != null && this.TaskId.Length > 100)
+            {
+                yield return new ValidationResult("Invalid value for TaskId, length must be less than 100.", new [] { "TaskId" });
+            }
+
+            if (this.TaskId != null) {
+                // TaskId (string) pattern
+                Regex regexTaskId = new Regex(@"^[A-Za-z0-9_.:-]{1,100}$", RegexOptions.CultureInvariant);
+                if (!regexTaskId.Match(this.TaskId).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TaskId, must match a pattern of " + regexTaskId, new [] { "TaskId" });
+                }
+            }
+
+            if (this.ArgumentsDigest != null) {
+                // ArgumentsDigest (string) pattern
+                Regex regexArgumentsDigest = new Regex(@"^sha256:[0-9a-f]{64}$", RegexOptions.CultureInvariant);
+                if (!regexArgumentsDigest.Match(this.ArgumentsDigest).Success)
+                {
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ArgumentsDigest, must match a pattern of " + regexArgumentsDigest, new [] { "ArgumentsDigest" });
+                }
+            }
+
             yield break;
         }
     }

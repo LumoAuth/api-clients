@@ -18,9 +18,11 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import io.lumoauth.client.model.CreateApprovalRequestAuthorizationDetails;
 import io.lumoauth.client.model.CreateApprovalRequestMeta;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -76,6 +78,14 @@ public class CreateApprovalRequestTest {
     @Test
     public void expiresInTest() {
         // TODO: test expiresIn
+    }
+
+    /**
+     * Test the property 'authorizationDetails'
+     */
+    @Test
+    public void authorizationDetailsTest() {
+        // TODO: test authorizationDetails
     }
 
     /**

@@ -21,8 +21,11 @@ var _ MappedNullable = &AdminAgentsGenerateTokenResponseData{}
 // AdminAgentsGenerateTokenResponseData struct for AdminAgentsGenerateTokenResponseData
 type AdminAgentsGenerateTokenResponseData struct {
 	AccessToken *string `json:"accessToken,omitempty"`
+	// `DPoP` when the token is bound to a key (`dpopJkt` was sent): send it as `Authorization: DPoP <token>` with a proof.
 	TokenType *string `json:"tokenType,omitempty"`
 	ExpiresIn *int32 `json:"expiresIn,omitempty"`
+	// The key thumbprint the token is bound to (`cnf.jkt`), or null for a bearer token.
+	DpopJkt NullableString `json:"dpopJkt,omitempty"`
 	// The token id. Written to the agent.token_issued audit event; the kill switch and a capability reduction deny-list it.
 	Jti *string `json:"jti,omitempty"`
 	Scopes []string `json:"scopes,omitempty"`
@@ -141,6 +144,48 @@ func (o *AdminAgentsGenerateTokenResponseData) HasExpiresIn() bool {
 // SetExpiresIn gets a reference to the given int32 and assigns it to the ExpiresIn field.
 func (o *AdminAgentsGenerateTokenResponseData) SetExpiresIn(v int32) {
 	o.ExpiresIn = &v
+}
+
+// GetDpopJkt returns the DpopJkt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AdminAgentsGenerateTokenResponseData) GetDpopJkt() string {
+	if o == nil || IsNil(o.DpopJkt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DpopJkt.Get()
+}
+
+// GetDpopJktOk returns a tuple with the DpopJkt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AdminAgentsGenerateTokenResponseData) GetDpopJktOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DpopJkt.Get(), o.DpopJkt.IsSet()
+}
+
+// HasDpopJkt returns a boolean if a field has been set.
+func (o *AdminAgentsGenerateTokenResponseData) HasDpopJkt() bool {
+	if o != nil && o.DpopJkt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDpopJkt gets a reference to the given NullableString and assigns it to the DpopJkt field.
+func (o *AdminAgentsGenerateTokenResponseData) SetDpopJkt(v string) {
+	o.DpopJkt.Set(&v)
+}
+// SetDpopJktNil sets the value for DpopJkt to be an explicit nil
+func (o *AdminAgentsGenerateTokenResponseData) SetDpopJktNil() {
+	o.DpopJkt.Set(nil)
+}
+
+// UnsetDpopJkt ensures that no value is present for DpopJkt, not even an explicit nil
+func (o *AdminAgentsGenerateTokenResponseData) UnsetDpopJkt() {
+	o.DpopJkt.Unset()
 }
 
 // GetJti returns the Jti field value if set, zero value otherwise.
@@ -267,6 +312,9 @@ func (o AdminAgentsGenerateTokenResponseData) ToMap() (map[string]interface{}, e
 	}
 	if !IsNil(o.ExpiresIn) {
 		toSerialize["expiresIn"] = o.ExpiresIn
+	}
+	if o.DpopJkt.IsSet() {
+		toSerialize["dpopJkt"] = o.DpopJkt.Get()
 	}
 	if !IsNil(o.Jti) {
 		toSerialize["jti"] = o.Jti

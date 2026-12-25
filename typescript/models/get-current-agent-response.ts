@@ -18,6 +18,9 @@
 import type { GetCurrentAgentResponseIdentity } from './get-current-agent-response-identity';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { GetCurrentAgentResponseOwner } from './get-current-agent-response-owner';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { GetCurrentAgentResponseWorkspace } from './get-current-agent-response-workspace';
 
 /**
@@ -38,6 +41,12 @@ export interface GetCurrentAgentResponse {
      * @memberof GetCurrentAgentResponse
      */
     'capabilities'?: Array<string>;
+    /**
+     * 
+     * @type {GetCurrentAgentResponseOwner}
+     * @memberof GetCurrentAgentResponse
+     */
+    'owner'?: GetCurrentAgentResponseOwner | null;
     /**
      * 
      * @type {GetCurrentAgentResponseWorkspace}

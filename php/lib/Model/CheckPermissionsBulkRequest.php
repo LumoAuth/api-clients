@@ -374,7 +374,7 @@ class CheckPermissionsBulkRequest implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets subject
      *
-     * @param array<string,mixed>|null $subject Optional: the user or agent to ask about ({\"type\": \"user\"|\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller. Another subject needs the authz.check permission or the authz:check scope.
+     * @param array<string,mixed>|null $subject Optional: the user or agent to ask about ({\"type\": \"user\"|\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller. Another subject needs the authz:check scope on the access token or API key.
      *
      * @return self
      */

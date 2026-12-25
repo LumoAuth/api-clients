@@ -25,8 +25,11 @@ module LumoAuthApiClient
 
     attr_accessor :impact
 
-    # Where the request went: `push` (the LumoAuth app), `slack`, `discord`.
+    # Where the request went: `push` (the LumoAuth app), `slack`, `discord`, `inbox` (the owner's approvals inbox in the portal; only for a request without on_behalf_of).
     attr_accessor :delivery
+
+    # Only for a request without on_behalf_of: the page where the owner answers after signing in. The address carries no credential; show it to the person who runs the agent.
+    attr_accessor :approval_url
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -58,7 +61,8 @@ module LumoAuthApiClient
         :'expires_at' => :'expires_at',
         :'task_id' => :'task_id',
         :'impact' => :'impact',
-        :'delivery' => :'delivery'
+        :'delivery' => :'delivery',
+        :'approval_url' => :'approval_url'
       }
     end
 
@@ -80,7 +84,8 @@ module LumoAuthApiClient
         :'expires_at' => :'Time',
         :'task_id' => :'String',
         :'impact' => :'String',
-        :'delivery' => :'Array<String>'
+        :'delivery' => :'Array<String>',
+        :'approval_url' => :'String'
       }
     end
 
@@ -131,6 +136,10 @@ module LumoAuthApiClient
           self.delivery = value
         end
       end
+
+      if attributes.key?(:'approval_url')
+        self.approval_url = attributes[:'approval_url']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -158,7 +167,8 @@ module LumoAuthApiClient
           expires_at == o.expires_at &&
           task_id == o.task_id &&
           impact == o.impact &&
-          delivery == o.delivery
+          delivery == o.delivery &&
+          approval_url == o.approval_url
     end
 
     # @see the `==` method
@@ -170,7 +180,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [approval_token, status, expires_at, task_id, impact, delivery].hash
+      [approval_token, status, expires_at, task_id, impact, delivery, approval_url].hash
     end
 
     # Builds the object from hash

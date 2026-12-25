@@ -75,6 +75,60 @@ namespace LumoAuth.ApiClient.Api
         /// <returns>ApiResponse of AdminPoppyUpdateResponse</returns>
         ApiResponse<AdminPoppyUpdateResponse> AdminTetherDevicesGetWithHttpInfo(string orgId, string deviceId);
         /// <summary>
+        /// List the inventory files of a Lumo Tether device
+        /// </summary>
+        /// <remarks>
+        /// The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: &#x60;secret_vars&#x60; are the names of the variables, headers or options that hold one. A path is &#x60;sha256:&lt;hex&gt;&#x60; when the collection policy hashes paths. Files that the device has not reported within the organization&#39;s retention period are not returned.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <returns>AdminTetherDevicesListResponse</returns>
+        AdminTetherDevicesListResponse AdminTetherDevicesInventory(string orgId, string deviceId, int? page = default, int? limit = default);
+
+        /// <summary>
+        /// List the inventory files of a Lumo Tether device
+        /// </summary>
+        /// <remarks>
+        /// The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: &#x60;secret_vars&#x60; are the names of the variables, headers or options that hold one. A path is &#x60;sha256:&lt;hex&gt;&#x60; when the collection policy hashes paths. Files that the device has not reported within the organization&#39;s retention period are not returned.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <returns>ApiResponse of AdminTetherDevicesListResponse</returns>
+        ApiResponse<AdminTetherDevicesListResponse> AdminTetherDevicesInventoryWithHttpInfo(string orgId, string deviceId, int? page = default, int? limit = default);
+        /// <summary>
+        /// List the inventory changes of a Lumo Tether device
+        /// </summary>
+        /// <remarks>
+        /// What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. &#x60;alerting&#x60; says that a finding of the change raises an alert. Changes older than the organization&#39;s retention period are not returned.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <returns>AdminTetherDevicesListResponse</returns>
+        AdminTetherDevicesListResponse AdminTetherDevicesInventoryChanges(string orgId, string deviceId, int? page = default, int? limit = default);
+
+        /// <summary>
+        /// List the inventory changes of a Lumo Tether device
+        /// </summary>
+        /// <remarks>
+        /// What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. &#x60;alerting&#x60; says that a finding of the change raises an alert. Changes older than the organization&#39;s retention period are not returned.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <returns>ApiResponse of AdminTetherDevicesListResponse</returns>
+        ApiResponse<AdminTetherDevicesListResponse> AdminTetherDevicesInventoryChangesWithHttpInfo(string orgId, string deviceId, int? page = default, int? limit = default);
+        /// <summary>
         /// List Lumo Tether devices
         /// </summary>
         /// <remarks>
@@ -107,7 +161,7 @@ namespace LumoAuth.ApiClient.Api
         /// Revoke a Lumo Tether device
         /// </summary>
         /// <remarks>
-        /// Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+        /// Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -119,7 +173,7 @@ namespace LumoAuth.ApiClient.Api
         /// Revoke a Lumo Tether device
         /// </summary>
         /// <remarks>
-        /// Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+        /// Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -141,7 +195,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. (optional)</param>
+        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor">&#x60;next_cursor&#x60; of the previous answer. (optional)</param>
@@ -164,7 +218,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. (optional)</param>
+        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor">&#x60;next_cursor&#x60; of the previous answer. (optional)</param>
@@ -186,7 +240,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome"> (optional)</param>
+        /// <param name="outcome">As on the list of events. (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor"> (optional)</param>
@@ -209,7 +263,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome"> (optional)</param>
+        /// <param name="outcome">As on the list of events. (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor"> (optional)</param>
@@ -285,7 +339,7 @@ namespace LumoAuth.ApiClient.Api
         /// Replace the Lumo Tether rules
         /// </summary>
         /// <remarks>
-        /// Replaces the whole rule set. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+        /// Replaces the whole list of rules. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its &#x60;id&#x60; and its &#x60;effect&#x60; also keeps &#x60;severity&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60; and &#x60;approver&#x60; when they are not sent. The settings of the rule set (&#x60;fail&#x60;, &#x60;message&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60;, &#x60;ask_seconds&#x60;) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see &#x60;mode&#x60; in the settings.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -297,7 +351,7 @@ namespace LumoAuth.ApiClient.Api
         /// Replace the Lumo Tether rules
         /// </summary>
         /// <remarks>
-        /// Replaces the whole rule set. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+        /// Replaces the whole list of rules. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its &#x60;id&#x60; and its &#x60;effect&#x60; also keeps &#x60;severity&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60; and &#x60;approver&#x60; when they are not sent. The settings of the rule set (&#x60;fail&#x60;, &#x60;message&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60;, &#x60;ask_seconds&#x60;) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see &#x60;mode&#x60; in the settings.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -415,7 +469,7 @@ namespace LumoAuth.ApiClient.Api
         /// Get the Lumo Tether settings
         /// </summary>
         /// <remarks>
-        /// Whether a new device waits for approval, and how long records are kept.
+        /// Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -426,7 +480,7 @@ namespace LumoAuth.ApiClient.Api
         /// Get the Lumo Tether settings
         /// </summary>
         /// <remarks>
-        /// Whether a new device waits for approval, and how long records are kept.
+        /// Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -478,6 +532,29 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="adminTetherTokensCreateRequest"></param>
         /// <returns>ApiResponse of AdminPoppyUpdateResponse</returns>
         ApiResponse<AdminPoppyUpdateResponse> AdminTetherTokensCreateWithHttpInfo(string orgId, AdminTetherTokensCreateRequest adminTetherTokensCreateRequest);
+        /// <summary>
+        /// Delete a Lumo Tether enrollment token
+        /// </summary>
+        /// <remarks>
+        /// Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="id"></param>
+        /// <returns>MessageResponse</returns>
+        MessageResponse AdminTetherTokensDelete(string orgId, string id);
+
+        /// <summary>
+        /// Delete a Lumo Tether enrollment token
+        /// </summary>
+        /// <remarks>
+        /// Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="id"></param>
+        /// <returns>ApiResponse of MessageResponse</returns>
+        ApiResponse<MessageResponse> AdminTetherTokensDeleteWithHttpInfo(string orgId, string id);
         /// <summary>
         /// List Lumo Tether enrollment tokens
         /// </summary>
@@ -586,6 +663,64 @@ namespace LumoAuth.ApiClient.Api
         /// <returns>Task of ApiResponse (AdminPoppyUpdateResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<AdminPoppyUpdateResponse>> AdminTetherDevicesGetWithHttpInfoAsync(string orgId, string deviceId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// List the inventory files of a Lumo Tether device
+        /// </summary>
+        /// <remarks>
+        /// The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: &#x60;secret_vars&#x60; are the names of the variables, headers or options that hold one. A path is &#x60;sha256:&lt;hex&gt;&#x60; when the collection policy hashes paths. Files that the device has not reported within the organization&#39;s retention period are not returned.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminTetherDevicesListResponse</returns>
+        System.Threading.Tasks.Task<AdminTetherDevicesListResponse> AdminTetherDevicesInventoryAsync(string orgId, string deviceId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List the inventory files of a Lumo Tether device
+        /// </summary>
+        /// <remarks>
+        /// The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: &#x60;secret_vars&#x60; are the names of the variables, headers or options that hold one. A path is &#x60;sha256:&lt;hex&gt;&#x60; when the collection policy hashes paths. Files that the device has not reported within the organization&#39;s retention period are not returned.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminTetherDevicesListResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AdminTetherDevicesListResponse>> AdminTetherDevicesInventoryWithHttpInfoAsync(string orgId, string deviceId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List the inventory changes of a Lumo Tether device
+        /// </summary>
+        /// <remarks>
+        /// What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. &#x60;alerting&#x60; says that a finding of the change raises an alert. Changes older than the organization&#39;s retention period are not returned.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminTetherDevicesListResponse</returns>
+        System.Threading.Tasks.Task<AdminTetherDevicesListResponse> AdminTetherDevicesInventoryChangesAsync(string orgId, string deviceId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List the inventory changes of a Lumo Tether device
+        /// </summary>
+        /// <remarks>
+        /// What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. &#x60;alerting&#x60; says that a finding of the change raises an alert. Changes older than the organization&#39;s retention period are not returned.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminTetherDevicesListResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AdminTetherDevicesListResponse>> AdminTetherDevicesInventoryChangesWithHttpInfoAsync(string orgId, string deviceId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// List Lumo Tether devices
         /// </summary>
         /// <remarks>
@@ -620,7 +755,7 @@ namespace LumoAuth.ApiClient.Api
         /// Revoke a Lumo Tether device
         /// </summary>
         /// <remarks>
-        /// Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+        /// Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -633,7 +768,7 @@ namespace LumoAuth.ApiClient.Api
         /// Revoke a Lumo Tether device
         /// </summary>
         /// <remarks>
-        /// Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+        /// Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -656,7 +791,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. (optional)</param>
+        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor">&#x60;next_cursor&#x60; of the previous answer. (optional)</param>
@@ -680,7 +815,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. (optional)</param>
+        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor">&#x60;next_cursor&#x60; of the previous answer. (optional)</param>
@@ -703,7 +838,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome"> (optional)</param>
+        /// <param name="outcome">As on the list of events. (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor"> (optional)</param>
@@ -727,7 +862,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome"> (optional)</param>
+        /// <param name="outcome">As on the list of events. (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor"> (optional)</param>
@@ -810,7 +945,7 @@ namespace LumoAuth.ApiClient.Api
         /// Replace the Lumo Tether rules
         /// </summary>
         /// <remarks>
-        /// Replaces the whole rule set. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+        /// Replaces the whole list of rules. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its &#x60;id&#x60; and its &#x60;effect&#x60; also keeps &#x60;severity&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60; and &#x60;approver&#x60; when they are not sent. The settings of the rule set (&#x60;fail&#x60;, &#x60;message&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60;, &#x60;ask_seconds&#x60;) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see &#x60;mode&#x60; in the settings.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -823,7 +958,7 @@ namespace LumoAuth.ApiClient.Api
         /// Replace the Lumo Tether rules
         /// </summary>
         /// <remarks>
-        /// Replaces the whole rule set. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+        /// Replaces the whole list of rules. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its &#x60;id&#x60; and its &#x60;effect&#x60; also keeps &#x60;severity&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60; and &#x60;approver&#x60; when they are not sent. The settings of the rule set (&#x60;fail&#x60;, &#x60;message&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60;, &#x60;ask_seconds&#x60;) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see &#x60;mode&#x60; in the settings.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -953,7 +1088,7 @@ namespace LumoAuth.ApiClient.Api
         /// Get the Lumo Tether settings
         /// </summary>
         /// <remarks>
-        /// Whether a new device waits for approval, and how long records are kept.
+        /// Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -965,7 +1100,7 @@ namespace LumoAuth.ApiClient.Api
         /// Get the Lumo Tether settings
         /// </summary>
         /// <remarks>
-        /// Whether a new device waits for approval, and how long records are kept.
+        /// Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1022,6 +1157,31 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminPoppyUpdateResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<AdminPoppyUpdateResponse>> AdminTetherTokensCreateWithHttpInfoAsync(string orgId, AdminTetherTokensCreateRequest adminTetherTokensCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Delete a Lumo Tether enrollment token
+        /// </summary>
+        /// <remarks>
+        /// Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="id"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MessageResponse</returns>
+        System.Threading.Tasks.Task<MessageResponse> AdminTetherTokensDeleteAsync(string orgId, string id, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete a Lumo Tether enrollment token
+        /// </summary>
+        /// <remarks>
+        /// Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="id"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MessageResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<MessageResponse>> AdminTetherTokensDeleteWithHttpInfoAsync(string orgId, string id, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List Lumo Tether enrollment tokens
         /// </summary>
@@ -1590,6 +1750,356 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
+        /// List the inventory files of a Lumo Tether device The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: &#x60;secret_vars&#x60; are the names of the variables, headers or options that hold one. A path is &#x60;sha256:&lt;hex&gt;&#x60; when the collection policy hashes paths. Files that the device has not reported within the organization&#39;s retention period are not returned.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <returns>AdminTetherDevicesListResponse</returns>
+        public AdminTetherDevicesListResponse AdminTetherDevicesInventory(string orgId, string deviceId, int? page = default, int? limit = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminTetherDevicesListResponse> localVarResponse = AdminTetherDevicesInventoryWithHttpInfo(orgId, deviceId, page, limit);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the inventory files of a Lumo Tether device The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: &#x60;secret_vars&#x60; are the names of the variables, headers or options that hold one. A path is &#x60;sha256:&lt;hex&gt;&#x60; when the collection policy hashes paths. Files that the device has not reported within the organization&#39;s retention period are not returned.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <returns>ApiResponse of AdminTetherDevicesListResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminTetherDevicesListResponse> AdminTetherDevicesInventoryWithHttpInfo(string orgId, string deviceId, int? page = default, int? limit = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminLumoTetherApi->AdminTetherDevicesInventory");
+
+            // verify the required parameter 'deviceId' is set
+            if (deviceId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'deviceId' when calling AdminLumoTetherApi->AdminTetherDevicesInventory");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("deviceId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(deviceId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<AdminTetherDevicesListResponse>("/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminTetherDevicesInventory", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the inventory files of a Lumo Tether device The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: &#x60;secret_vars&#x60; are the names of the variables, headers or options that hold one. A path is &#x60;sha256:&lt;hex&gt;&#x60; when the collection policy hashes paths. Files that the device has not reported within the organization&#39;s retention period are not returned.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminTetherDevicesListResponse</returns>
+        public async System.Threading.Tasks.Task<AdminTetherDevicesListResponse> AdminTetherDevicesInventoryAsync(string orgId, string deviceId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminTetherDevicesListResponse> localVarResponse = await AdminTetherDevicesInventoryWithHttpInfoAsync(orgId, deviceId, page, limit, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the inventory files of a Lumo Tether device The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: &#x60;secret_vars&#x60; are the names of the variables, headers or options that hold one. A path is &#x60;sha256:&lt;hex&gt;&#x60; when the collection policy hashes paths. Files that the device has not reported within the organization&#39;s retention period are not returned.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminTetherDevicesListResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminTetherDevicesListResponse>> AdminTetherDevicesInventoryWithHttpInfoAsync(string orgId, string deviceId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminLumoTetherApi->AdminTetherDevicesInventory");
+
+            // verify the required parameter 'deviceId' is set
+            if (deviceId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'deviceId' when calling AdminLumoTetherApi->AdminTetherDevicesInventory");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("deviceId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(deviceId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<AdminTetherDevicesListResponse>("/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminTetherDevicesInventory", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the inventory changes of a Lumo Tether device What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. &#x60;alerting&#x60; says that a finding of the change raises an alert. Changes older than the organization&#39;s retention period are not returned.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <returns>AdminTetherDevicesListResponse</returns>
+        public AdminTetherDevicesListResponse AdminTetherDevicesInventoryChanges(string orgId, string deviceId, int? page = default, int? limit = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminTetherDevicesListResponse> localVarResponse = AdminTetherDevicesInventoryChangesWithHttpInfo(orgId, deviceId, page, limit);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the inventory changes of a Lumo Tether device What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. &#x60;alerting&#x60; says that a finding of the change raises an alert. Changes older than the organization&#39;s retention period are not returned.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <returns>ApiResponse of AdminTetherDevicesListResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminTetherDevicesListResponse> AdminTetherDevicesInventoryChangesWithHttpInfo(string orgId, string deviceId, int? page = default, int? limit = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminLumoTetherApi->AdminTetherDevicesInventoryChanges");
+
+            // verify the required parameter 'deviceId' is set
+            if (deviceId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'deviceId' when calling AdminLumoTetherApi->AdminTetherDevicesInventoryChanges");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("deviceId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(deviceId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<AdminTetherDevicesListResponse>("/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminTetherDevicesInventoryChanges", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the inventory changes of a Lumo Tether device What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. &#x60;alerting&#x60; says that a finding of the change raises an alert. Changes older than the organization&#39;s retention period are not returned.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminTetherDevicesListResponse</returns>
+        public async System.Threading.Tasks.Task<AdminTetherDevicesListResponse> AdminTetherDevicesInventoryChangesAsync(string orgId, string deviceId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminTetherDevicesListResponse> localVarResponse = await AdminTetherDevicesInventoryChangesWithHttpInfoAsync(orgId, deviceId, page, limit, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the inventory changes of a Lumo Tether device What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. &#x60;alerting&#x60; says that a finding of the change raises an alert. Changes older than the organization&#39;s retention period are not returned.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="deviceId"></param>
+        /// <param name="page"> (optional, default to 1)</param>
+        /// <param name="limit"> (optional, default to 25)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminTetherDevicesListResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminTetherDevicesListResponse>> AdminTetherDevicesInventoryChangesWithHttpInfoAsync(string orgId, string deviceId, int? page = default, int? limit = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminLumoTetherApi->AdminTetherDevicesInventoryChanges");
+
+            // verify the required parameter 'deviceId' is set
+            if (deviceId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'deviceId' when calling AdminLumoTetherApi->AdminTetherDevicesInventoryChanges");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("deviceId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(deviceId)); // path parameter
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LumoAuth.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<AdminTetherDevicesListResponse>("/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminTetherDevicesInventoryChanges", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// List Lumo Tether devices The computers that are enrolled in Lumo Tether, newest enrollment first.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1775,7 +2285,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Revoke a Lumo Tether device Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+        /// Revoke a Lumo Tether device Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1788,7 +2298,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Revoke a Lumo Tether device Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+        /// Revoke a Lumo Tether device Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1848,7 +2358,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Revoke a Lumo Tether device Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+        /// Revoke a Lumo Tether device Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1862,7 +2372,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Revoke a Lumo Tether device Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+        /// Revoke a Lumo Tether device Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1937,7 +2447,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. (optional)</param>
+        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor">&#x60;next_cursor&#x60; of the previous answer. (optional)</param>
@@ -1961,7 +2471,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. (optional)</param>
+        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor">&#x60;next_cursor&#x60; of the previous answer. (optional)</param>
@@ -2075,7 +2585,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. (optional)</param>
+        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor">&#x60;next_cursor&#x60; of the previous answer. (optional)</param>
@@ -2100,7 +2610,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. (optional)</param>
+        /// <param name="outcome">&#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor">&#x60;next_cursor&#x60; of the previous answer. (optional)</param>
@@ -2218,7 +2728,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome"> (optional)</param>
+        /// <param name="outcome">As on the list of events. (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor"> (optional)</param>
@@ -2242,7 +2752,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome"> (optional)</param>
+        /// <param name="outcome">As on the list of events. (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor"> (optional)</param>
@@ -2356,7 +2866,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome"> (optional)</param>
+        /// <param name="outcome">As on the list of events. (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor"> (optional)</param>
@@ -2381,7 +2891,7 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="kind"> (optional)</param>
         /// <param name="category"> (optional)</param>
         /// <param name="risk"> (optional)</param>
-        /// <param name="outcome"> (optional)</param>
+        /// <param name="outcome">As on the list of events. (optional)</param>
         /// <param name="from"> (optional)</param>
         /// <param name="to"> (optional)</param>
         /// <param name="cursor"> (optional)</param>
@@ -2915,7 +3425,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Replace the Lumo Tether rules Replaces the whole rule set. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+        /// Replace the Lumo Tether rules Replaces the whole list of rules. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its &#x60;id&#x60; and its &#x60;effect&#x60; also keeps &#x60;severity&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60; and &#x60;approver&#x60; when they are not sent. The settings of the rule set (&#x60;fail&#x60;, &#x60;message&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60;, &#x60;ask_seconds&#x60;) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see &#x60;mode&#x60; in the settings.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -2928,7 +3438,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Replace the Lumo Tether rules Replaces the whole rule set. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+        /// Replace the Lumo Tether rules Replaces the whole list of rules. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its &#x60;id&#x60; and its &#x60;effect&#x60; also keeps &#x60;severity&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60; and &#x60;approver&#x60; when they are not sent. The settings of the rule set (&#x60;fail&#x60;, &#x60;message&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60;, &#x60;ask_seconds&#x60;) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see &#x60;mode&#x60; in the settings.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -2989,7 +3499,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Replace the Lumo Tether rules Replaces the whole rule set. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+        /// Replace the Lumo Tether rules Replaces the whole list of rules. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its &#x60;id&#x60; and its &#x60;effect&#x60; also keeps &#x60;severity&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60; and &#x60;approver&#x60; when they are not sent. The settings of the rule set (&#x60;fail&#x60;, &#x60;message&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60;, &#x60;ask_seconds&#x60;) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see &#x60;mode&#x60; in the settings.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -3003,7 +3513,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Replace the Lumo Tether rules Replaces the whole rule set. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+        /// Replace the Lumo Tether rules Replaces the whole list of rules. A rule that is not in &#x60;list&#x60; is deleted. Keep the &#x60;id&#x60; of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its &#x60;id&#x60; and its &#x60;effect&#x60; also keeps &#x60;severity&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60; and &#x60;approver&#x60; when they are not sent. The settings of the rule set (&#x60;fail&#x60;, &#x60;message&#x60;, &#x60;mode&#x60;, &#x60;monitor_until&#x60;, &#x60;ask_seconds&#x60;) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see &#x60;mode&#x60; in the settings.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -3778,7 +4288,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Get the Lumo Tether settings Whether a new device waits for approval, and how long records are kept.
+        /// Get the Lumo Tether settings Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -3790,7 +4300,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Get the Lumo Tether settings Whether a new device waits for approval, and how long records are kept.
+        /// Get the Lumo Tether settings Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -3844,7 +4354,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Get the Lumo Tether settings Whether a new device waits for approval, and how long records are kept.
+        /// Get the Lumo Tether settings Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -3857,7 +4367,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Get the Lumo Tether settings Whether a new device waits for approval, and how long records are kept.
+        /// Get the Lumo Tether settings Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -4214,6 +4724,157 @@ namespace LumoAuth.ApiClient.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AdminTetherTokensCreate", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete a Lumo Tether enrollment token Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="id"></param>
+        /// <returns>MessageResponse</returns>
+        public MessageResponse AdminTetherTokensDelete(string orgId, string id)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> localVarResponse = AdminTetherTokensDeleteWithHttpInfo(orgId, id);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a Lumo Tether enrollment token Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="id"></param>
+        /// <returns>ApiResponse of MessageResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> AdminTetherTokensDeleteWithHttpInfo(string orgId, string id)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminLumoTetherApi->AdminTetherTokensDelete");
+
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'id' when calling AdminLumoTetherApi->AdminTetherTokensDelete");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("id", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(id)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Delete<MessageResponse>("/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminTetherTokensDelete", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete a Lumo Tether enrollment token Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="id"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MessageResponse</returns>
+        public async System.Threading.Tasks.Task<MessageResponse> AdminTetherTokensDeleteAsync(string orgId, string id, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<MessageResponse> localVarResponse = await AdminTetherTokensDeleteWithHttpInfoAsync(orgId, id, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete a Lumo Tether enrollment token Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="id"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MessageResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<MessageResponse>> AdminTetherTokensDeleteWithHttpInfoAsync(string orgId, string id, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminLumoTetherApi->AdminTetherTokensDelete");
+
+            // verify the required parameter 'id' is set
+            if (id == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'id' when calling AdminLumoTetherApi->AdminTetherTokensDelete");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("id", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(id)); // path parameter
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.DeleteAsync<MessageResponse>("/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminTetherTokensDelete", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

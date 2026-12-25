@@ -21,7 +21,7 @@ module LumoAuthApiClient
 
     attr_accessor :resource_id
 
-    # Ask about this user instead of the caller. Needs the `authz:check` scope (or the `authz.check` permission). Required with an API key.
+    # Ask about this user instead of the caller. Needs the `authz:check` scope. Required with an API key.
     attr_accessor :user_id
 
     # Values of defined environment attributes.

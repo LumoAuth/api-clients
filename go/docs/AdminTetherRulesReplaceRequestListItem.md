@@ -6,8 +6,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** |  | [optional] 
 **Name** | **string** |  | 
-**Effect** | **string** |  | 
+**Effect** | **string** | ask: the action waits until a person answers; without an answer in time it is blocked. | 
 **Enabled** | Pointer to **bool** |  | [optional] [default to true]
+**Severity** | Pointer to **string** | How serious a match is, for alerts. | [optional] [default to "medium"]
+**Mode** | Pointer to **string** | Deny and Ask rules only. monitor: this rule records what it would have done. | [optional] [default to "enforce"]
+**MonitorUntil** | Pointer to **NullableString** | Deny and Ask rules with mode monitor: the day (UTC) from which the rule enforces by itself. | [optional] 
+**Approver** | Pointer to **map[string]interface{}** | Ask rules only: who answers. &#x60;{\&quot;type\&quot;:\&quot;admins\&quot;}&#x60; (default), &#x60;{\&quot;type\&quot;:\&quot;user\&quot;,\&quot;user_id\&quot;:\&quot;&lt;id of a user of this organization&gt;\&quot;}&#x60; or &#x60;{\&quot;type\&quot;:\&quot;self\&quot;}&#x60; (the developer confirms in the coding tool). | [optional] 
 **Match** | **map[string][]string** | tools, capabilities, risks, commands, paths, mcp_servers, repos: lists of text. Every list that is sent must match. | 
 **Message** | Pointer to **NullableString** |  | [optional] 
 
@@ -119,6 +123,116 @@ SetEnabled sets Enabled field to given value.
 `func (o *AdminTetherRulesReplaceRequestListItem) HasEnabled() bool`
 
 HasEnabled returns a boolean if a field has been set.
+
+### GetSeverity
+
+`func (o *AdminTetherRulesReplaceRequestListItem) GetSeverity() string`
+
+GetSeverity returns the Severity field if non-nil, zero value otherwise.
+
+### GetSeverityOk
+
+`func (o *AdminTetherRulesReplaceRequestListItem) GetSeverityOk() (*string, bool)`
+
+GetSeverityOk returns a tuple with the Severity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSeverity
+
+`func (o *AdminTetherRulesReplaceRequestListItem) SetSeverity(v string)`
+
+SetSeverity sets Severity field to given value.
+
+### HasSeverity
+
+`func (o *AdminTetherRulesReplaceRequestListItem) HasSeverity() bool`
+
+HasSeverity returns a boolean if a field has been set.
+
+### GetMode
+
+`func (o *AdminTetherRulesReplaceRequestListItem) GetMode() string`
+
+GetMode returns the Mode field if non-nil, zero value otherwise.
+
+### GetModeOk
+
+`func (o *AdminTetherRulesReplaceRequestListItem) GetModeOk() (*string, bool)`
+
+GetModeOk returns a tuple with the Mode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMode
+
+`func (o *AdminTetherRulesReplaceRequestListItem) SetMode(v string)`
+
+SetMode sets Mode field to given value.
+
+### HasMode
+
+`func (o *AdminTetherRulesReplaceRequestListItem) HasMode() bool`
+
+HasMode returns a boolean if a field has been set.
+
+### GetMonitorUntil
+
+`func (o *AdminTetherRulesReplaceRequestListItem) GetMonitorUntil() string`
+
+GetMonitorUntil returns the MonitorUntil field if non-nil, zero value otherwise.
+
+### GetMonitorUntilOk
+
+`func (o *AdminTetherRulesReplaceRequestListItem) GetMonitorUntilOk() (*string, bool)`
+
+GetMonitorUntilOk returns a tuple with the MonitorUntil field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMonitorUntil
+
+`func (o *AdminTetherRulesReplaceRequestListItem) SetMonitorUntil(v string)`
+
+SetMonitorUntil sets MonitorUntil field to given value.
+
+### HasMonitorUntil
+
+`func (o *AdminTetherRulesReplaceRequestListItem) HasMonitorUntil() bool`
+
+HasMonitorUntil returns a boolean if a field has been set.
+
+### SetMonitorUntilNil
+
+`func (o *AdminTetherRulesReplaceRequestListItem) SetMonitorUntilNil(b bool)`
+
+ SetMonitorUntilNil sets the value for MonitorUntil to be an explicit nil
+
+### UnsetMonitorUntil
+`func (o *AdminTetherRulesReplaceRequestListItem) UnsetMonitorUntil()`
+
+UnsetMonitorUntil ensures that no value is present for MonitorUntil, not even an explicit nil
+### GetApprover
+
+`func (o *AdminTetherRulesReplaceRequestListItem) GetApprover() map[string]interface{}`
+
+GetApprover returns the Approver field if non-nil, zero value otherwise.
+
+### GetApproverOk
+
+`func (o *AdminTetherRulesReplaceRequestListItem) GetApproverOk() (*map[string]interface{}, bool)`
+
+GetApproverOk returns a tuple with the Approver field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApprover
+
+`func (o *AdminTetherRulesReplaceRequestListItem) SetApprover(v map[string]interface{})`
+
+SetApprover sets Approver field to given value.
+
+### HasApprover
+
+`func (o *AdminTetherRulesReplaceRequestListItem) HasApprover() bool`
+
+HasApprover returns a boolean if a field has been set.
 
 ### GetMatch
 

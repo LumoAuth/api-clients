@@ -31,6 +31,13 @@ import io.lumoauth.client.model.GetProtectedResourceMetadataRoot200Response;
 import io.lumoauth.client.model.GetServerChallengeResponse;
 import io.lumoauth.client.model.GetServerResponse;
 import io.lumoauth.client.model.ListServersResponse;
+import io.lumoauth.client.model.McpServerRuntimeConfigResponse;
+import io.lumoauth.client.model.McpServerRuntimeEventsRequest;
+import io.lumoauth.client.model.McpServerRuntimeEventsResponse;
+import io.lumoauth.client.model.McpServerRuntimeTokenStatusRequest;
+import io.lumoauth.client.model.McpServerRuntimeTokenStatusResponse;
+import io.lumoauth.client.model.McpServerRuntimeToolsRequest;
+import io.lumoauth.client.model.McpServerRuntimeToolsResponse;
 import io.lumoauth.client.model.McpServerToolAuthorizeRequest;
 import io.lumoauth.client.model.McpServerToolAuthorizeResponse;
 import io.lumoauth.client.model.ProtectedResourceMetadata;
@@ -157,7 +164,7 @@ public class McpApi {
 
     /**
      * MCP server protected resource metadata (RFC 9728)
-     * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age&#x3D;3600).
+     * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age&#x3D;60).
      * @param orgId  (required)
      * @param serverId  (required)
      * @return ProtectedResourceMetadata
@@ -177,7 +184,7 @@ public class McpApi {
 
     /**
      * MCP server protected resource metadata (RFC 9728)
-     * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age&#x3D;3600).
+     * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age&#x3D;60).
      * @param orgId  (required)
      * @param serverId  (required)
      * @return ApiResponse&lt;ProtectedResourceMetadata&gt;
@@ -198,7 +205,7 @@ public class McpApi {
 
     /**
      * MCP server protected resource metadata (RFC 9728) (asynchronously)
-     * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2025-11-25). Cacheable (Cache-Control: public, max-age&#x3D;3600).
+     * Public discovery document for one MCP server, served both under the organization prefix and at the root-level well-known suffix form (MCP 2026-07-28). Cacheable for one minute (Cache-Control: public, max-age&#x3D;60).
      * @param orgId  (required)
      * @param serverId  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -291,7 +298,7 @@ public class McpApi {
 
     /**
      * Organization-level protected resource metadata (RFC 9728)
-     * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age&#x3D;3600).
+     * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age&#x3D;60; a list: max-age&#x3D;3600).
      * @param orgId  (required)
      * @return GetProtectedResourceMetadataRoot200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -310,7 +317,7 @@ public class McpApi {
 
     /**
      * Organization-level protected resource metadata (RFC 9728)
-     * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age&#x3D;3600).
+     * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age&#x3D;60; a list: max-age&#x3D;3600).
      * @param orgId  (required)
      * @return ApiResponse&lt;GetProtectedResourceMetadataRoot200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -330,7 +337,7 @@ public class McpApi {
 
     /**
      * Organization-level protected resource metadata (RFC 9728) (asynchronously)
-     * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (Cache-Control: public, max-age&#x3D;3600).
+     * Root fallback: with exactly one protected MCP server its metadata document is returned directly; with several, a list of resources pointing at their per-server metadata URLs. Public and cacheable (one server: max-age&#x3D;60; a list: max-age&#x3D;3600).
      * @param orgId  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -508,7 +515,7 @@ public class McpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The access token is valid for this MCP server, or the server checks no token. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_scope — the &#x60;scope&#x60; parameter holds a value that is not a scope token (RFC 6749 section 3.3). The value is not repeated. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope when the server includes it). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
+        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope whenever the server has scopes: its basic scopes, or its whole scope list when it names no basic scopes; never offline_access). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the token lacks required scopes (listed in scope and in WWW-Authenticate). </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 404 </td><td> not_found — unknown organization, or unknown / inactive MCP server. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> too_many_requests (Retry-After header). </td><td>  -  </td></tr>
@@ -589,7 +596,7 @@ public class McpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The access token is valid for this MCP server, or the server checks no token. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_scope — the &#x60;scope&#x60; parameter holds a value that is not a scope token (RFC 6749 section 3.3). The value is not repeated. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope when the server includes it). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
+        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope whenever the server has scopes: its basic scopes, or its whole scope list when it names no basic scopes; never offline_access). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the token lacks required scopes (listed in scope and in WWW-Authenticate). </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 404 </td><td> not_found — unknown organization, or unknown / inactive MCP server. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> too_many_requests (Retry-After header). </td><td>  -  </td></tr>
@@ -613,7 +620,7 @@ public class McpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The access token is valid for this MCP server, or the server checks no token. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_scope — the &#x60;scope&#x60; parameter holds a value that is not a scope token (RFC 6749 section 3.3). The value is not repeated. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope when the server includes it). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
+        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope whenever the server has scopes: its basic scopes, or its whole scope list when it names no basic scopes; never offline_access). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the token lacks required scopes (listed in scope and in WWW-Authenticate). </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 404 </td><td> not_found — unknown organization, or unknown / inactive MCP server. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> too_many_requests (Retry-After header). </td><td>  -  </td></tr>
@@ -639,7 +646,7 @@ public class McpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The access token is valid for this MCP server, or the server checks no token. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_scope — the &#x60;scope&#x60; parameter holds a value that is not a scope token (RFC 6749 section 3.3). The value is not repeated. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope when the server includes it). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
+        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope whenever the server has scopes: its basic scopes, or its whole scope list when it names no basic scopes; never offline_access). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the token lacks required scopes (listed in scope and in WWW-Authenticate). </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 404 </td><td> not_found — unknown organization, or unknown / inactive MCP server. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> too_many_requests (Retry-After header). </td><td>  -  </td></tr>
@@ -788,6 +795,640 @@ public class McpApi {
         return localVarCall;
     }
     /**
+     * Build call for mcpServerRuntimeConfig
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The configuration. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> not_found: unknown organization </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call mcpServerRuntimeConfigCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "serverId" + "}", localVarApiClient.escapeString(serverId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call mcpServerRuntimeConfigValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling mcpServerRuntimeConfig(Async)");
+        }
+
+        // verify the required parameter 'serverId' is set
+        if (serverId == null) {
+            throw new ApiException("Missing the required parameter 'serverId' when calling mcpServerRuntimeConfig(Async)");
+        }
+
+        return mcpServerRuntimeConfigCall(orgId, serverId, _callback);
+
+    }
+
+    /**
+     * Runtime configuration of an MCP server (server key)
+     * Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @return McpServerRuntimeConfigResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The configuration. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> not_found: unknown organization </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public McpServerRuntimeConfigResponse mcpServerRuntimeConfig(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId) throws ApiException {
+        ApiResponse<McpServerRuntimeConfigResponse> localVarResp = mcpServerRuntimeConfigWithHttpInfo(orgId, serverId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Runtime configuration of an MCP server (server key)
+     * Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @return ApiResponse&lt;McpServerRuntimeConfigResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The configuration. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> not_found: unknown organization </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<McpServerRuntimeConfigResponse> mcpServerRuntimeConfigWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId) throws ApiException {
+        okhttp3.Call localVarCall = mcpServerRuntimeConfigValidateBeforeCall(orgId, serverId, null);
+        Type localVarReturnType = new TypeToken<McpServerRuntimeConfigResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Runtime configuration of an MCP server (server key) (asynchronously)
+     * Called by the MCP server with an assertion signed by its server key. Returns the registration as it is now (status, Require DPoP, scopes), how long a stop check may be reused, the rules for per-tool grants and the approved tool definitions. The LumoAuth MCP packages read it at start-up and every 60 seconds, so a changed setting applies without a restart.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The configuration. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> not_found: unknown organization </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call mcpServerRuntimeConfigAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, final ApiCallback<McpServerRuntimeConfigResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = mcpServerRuntimeConfigValidateBeforeCall(orgId, serverId, _callback);
+        Type localVarReturnType = new TypeToken<McpServerRuntimeConfigResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for mcpServerRuntimeEvents
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param mcpServerRuntimeEventsRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Recorded. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key, or assertion_used: this assertion was sent before. Sign a new one for each request. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call mcpServerRuntimeEventsCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = mcpServerRuntimeEventsRequest;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "serverId" + "}", localVarApiClient.escapeString(serverId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call mcpServerRuntimeEventsValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling mcpServerRuntimeEvents(Async)");
+        }
+
+        // verify the required parameter 'serverId' is set
+        if (serverId == null) {
+            throw new ApiException("Missing the required parameter 'serverId' when calling mcpServerRuntimeEvents(Async)");
+        }
+
+        // verify the required parameter 'mcpServerRuntimeEventsRequest' is set
+        if (mcpServerRuntimeEventsRequest == null) {
+            throw new ApiException("Missing the required parameter 'mcpServerRuntimeEventsRequest' when calling mcpServerRuntimeEvents(Async)");
+        }
+
+        return mcpServerRuntimeEventsCall(orgId, serverId, mcpServerRuntimeEventsRequest, _callback);
+
+    }
+
+    /**
+     * Report refused requests and the outcomes of tool calls (server key)
+     * Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. &#x60;request_refused&#x60; is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. &#x60;tool_outcome&#x60; says what happened to a tool call that LumoAuth allowed: it names the &#x60;action_id&#x60; from the response header &#x60;Lumo-Action-Id&#x60; of the decision and is stored as an action record with &#x60;reported.by &#x3D; mcp_server&#x60;. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 &#x60;request_refused&#x60;.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param mcpServerRuntimeEventsRequest  (required)
+     * @return McpServerRuntimeEventsResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Recorded. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key, or assertion_used: this assertion was sent before. Sign a new one for each request. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public McpServerRuntimeEventsResponse mcpServerRuntimeEvents(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest) throws ApiException {
+        ApiResponse<McpServerRuntimeEventsResponse> localVarResp = mcpServerRuntimeEventsWithHttpInfo(orgId, serverId, mcpServerRuntimeEventsRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Report refused requests and the outcomes of tool calls (server key)
+     * Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. &#x60;request_refused&#x60; is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. &#x60;tool_outcome&#x60; says what happened to a tool call that LumoAuth allowed: it names the &#x60;action_id&#x60; from the response header &#x60;Lumo-Action-Id&#x60; of the decision and is stored as an action record with &#x60;reported.by &#x3D; mcp_server&#x60;. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 &#x60;request_refused&#x60;.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param mcpServerRuntimeEventsRequest  (required)
+     * @return ApiResponse&lt;McpServerRuntimeEventsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Recorded. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key, or assertion_used: this assertion was sent before. Sign a new one for each request. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<McpServerRuntimeEventsResponse> mcpServerRuntimeEventsWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest) throws ApiException {
+        okhttp3.Call localVarCall = mcpServerRuntimeEventsValidateBeforeCall(orgId, serverId, mcpServerRuntimeEventsRequest, null);
+        Type localVarReturnType = new TypeToken<McpServerRuntimeEventsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Report refused requests and the outcomes of tool calls (server key) (asynchronously)
+     * Called by the MCP server with an assertion signed by its server key; the assertion is accepted once. Two kinds of event. &#x60;request_refused&#x60; is a count of requests that the server refused by itself (no token, an invalid token, a tool that is not approved), so that the refusal appears in the audit log. &#x60;tool_outcome&#x60; says what happened to a tool call that LumoAuth allowed: it names the &#x60;action_id&#x60; from the response header &#x60;Lumo-Action-Id&#x60; of the decision and is stored as an action record with &#x60;reported.by &#x3D; mcp_server&#x60;. An outcome is accepted only for a decision that allowed a call of this tool at this server. No caller data, arguments, results or error messages are accepted. At most 100 events per call, of which at most 20 &#x60;request_refused&#x60;.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param mcpServerRuntimeEventsRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Recorded. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key, or assertion_used: this assertion was sent before. Sign a new one for each request. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call mcpServerRuntimeEventsAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeEventsRequest mcpServerRuntimeEventsRequest, final ApiCallback<McpServerRuntimeEventsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = mcpServerRuntimeEventsValidateBeforeCall(orgId, serverId, mcpServerRuntimeEventsRequest, _callback);
+        Type localVarReturnType = new TypeToken<McpServerRuntimeEventsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for mcpServerRuntimeTokenStatus
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param mcpServerRuntimeTokenStatusRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The answer. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call mcpServerRuntimeTokenStatusCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = mcpServerRuntimeTokenStatusRequest;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "serverId" + "}", localVarApiClient.escapeString(serverId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call mcpServerRuntimeTokenStatusValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling mcpServerRuntimeTokenStatus(Async)");
+        }
+
+        // verify the required parameter 'serverId' is set
+        if (serverId == null) {
+            throw new ApiException("Missing the required parameter 'serverId' when calling mcpServerRuntimeTokenStatus(Async)");
+        }
+
+        // verify the required parameter 'mcpServerRuntimeTokenStatusRequest' is set
+        if (mcpServerRuntimeTokenStatusRequest == null) {
+            throw new ApiException("Missing the required parameter 'mcpServerRuntimeTokenStatusRequest' when calling mcpServerRuntimeTokenStatus(Async)");
+        }
+
+        return mcpServerRuntimeTokenStatusCall(orgId, serverId, mcpServerRuntimeTokenStatusRequest, _callback);
+
+    }
+
+    /**
+     * Whether an access token may still be used at an MCP server (server key)
+     * The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param mcpServerRuntimeTokenStatusRequest  (required)
+     * @return McpServerRuntimeTokenStatusResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The answer. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public McpServerRuntimeTokenStatusResponse mcpServerRuntimeTokenStatus(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest) throws ApiException {
+        ApiResponse<McpServerRuntimeTokenStatusResponse> localVarResp = mcpServerRuntimeTokenStatusWithHttpInfo(orgId, serverId, mcpServerRuntimeTokenStatusRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Whether an access token may still be used at an MCP server (server key)
+     * The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param mcpServerRuntimeTokenStatusRequest  (required)
+     * @return ApiResponse&lt;McpServerRuntimeTokenStatusResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The answer. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<McpServerRuntimeTokenStatusResponse> mcpServerRuntimeTokenStatusWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest) throws ApiException {
+        okhttp3.Call localVarCall = mcpServerRuntimeTokenStatusValidateBeforeCall(orgId, serverId, mcpServerRuntimeTokenStatusRequest, null);
+        Type localVarReturnType = new TypeToken<McpServerRuntimeTokenStatusResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Whether an access token may still be used at an MCP server (server key) (asynchronously)
+     * The stop check. Called by the MCP server with an assertion signed by its server key, for an access token that a caller presented to it. LumoAuth answers whether the token is still valid for this server and whether the account, the agent and the application that it names are still active. The MCP packages ask before a state-changing tool runs and reuse a positive answer for at most 5 seconds (60 seconds for read-only calls).
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param mcpServerRuntimeTokenStatusRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The answer. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call mcpServerRuntimeTokenStatusAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeTokenStatusRequest mcpServerRuntimeTokenStatusRequest, final ApiCallback<McpServerRuntimeTokenStatusResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = mcpServerRuntimeTokenStatusValidateBeforeCall(orgId, serverId, mcpServerRuntimeTokenStatusRequest, _callback);
+        Type localVarReturnType = new TypeToken<McpServerRuntimeTokenStatusResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for mcpServerRuntimeTools
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param mcpServerRuntimeToolsRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> What LumoAuth recorded for each tool. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request: the body is not a JSON object with a tools list </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key, or assertion_used: this assertion was sent before. Sign a new one for each request. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> server_inactive: the MCP server is switched off </td><td>  -  </td></tr>
+        <tr><td> 413 </td><td> request_too_large </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call mcpServerRuntimeToolsCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = mcpServerRuntimeToolsRequest;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "serverId" + "}", localVarApiClient.escapeString(serverId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call mcpServerRuntimeToolsValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling mcpServerRuntimeTools(Async)");
+        }
+
+        // verify the required parameter 'serverId' is set
+        if (serverId == null) {
+            throw new ApiException("Missing the required parameter 'serverId' when calling mcpServerRuntimeTools(Async)");
+        }
+
+        // verify the required parameter 'mcpServerRuntimeToolsRequest' is set
+        if (mcpServerRuntimeToolsRequest == null) {
+            throw new ApiException("Missing the required parameter 'mcpServerRuntimeToolsRequest' when calling mcpServerRuntimeTools(Async)");
+        }
+
+        return mcpServerRuntimeToolsCall(orgId, serverId, mcpServerRuntimeToolsRequest, _callback);
+
+    }
+
+    /**
+     * Report the tools that an MCP server serves (server key)
+     * Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param mcpServerRuntimeToolsRequest  (required)
+     * @return McpServerRuntimeToolsResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> What LumoAuth recorded for each tool. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request: the body is not a JSON object with a tools list </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key, or assertion_used: this assertion was sent before. Sign a new one for each request. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> server_inactive: the MCP server is switched off </td><td>  -  </td></tr>
+        <tr><td> 413 </td><td> request_too_large </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public McpServerRuntimeToolsResponse mcpServerRuntimeTools(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest) throws ApiException {
+        ApiResponse<McpServerRuntimeToolsResponse> localVarResp = mcpServerRuntimeToolsWithHttpInfo(orgId, serverId, mcpServerRuntimeToolsRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Report the tools that an MCP server serves (server key)
+     * Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param mcpServerRuntimeToolsRequest  (required)
+     * @return ApiResponse&lt;McpServerRuntimeToolsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> What LumoAuth recorded for each tool. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request: the body is not a JSON object with a tools list </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key, or assertion_used: this assertion was sent before. Sign a new one for each request. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> server_inactive: the MCP server is switched off </td><td>  -  </td></tr>
+        <tr><td> 413 </td><td> request_too_large </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<McpServerRuntimeToolsResponse> mcpServerRuntimeToolsWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest) throws ApiException {
+        okhttp3.Call localVarCall = mcpServerRuntimeToolsValidateBeforeCall(orgId, serverId, mcpServerRuntimeToolsRequest, null);
+        Type localVarReturnType = new TypeToken<McpServerRuntimeToolsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Report the tools that an MCP server serves (server key) (asynchronously)
+     * Called by the MCP server with an assertion signed by its server key. LumoAuth stores each definition, computes its hash and compares it with the approved one. The first complete report of a server pins what it lists. After that a new tool or a changed definition waits for an administrator; this call cannot approve anything. At most 500 tools, 64 KiB per definition, 2 MiB per request and 20 reports a minute per server.
+     * @param orgId  (required)
+     * @param serverId  (required)
+     * @param mcpServerRuntimeToolsRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> What LumoAuth recorded for each tool. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request: the body is not a JSON object with a tools list </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_server_key, or assertion_used: this assertion was sent before. Sign a new one for each request. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> server_inactive: the MCP server is switched off </td><td>  -  </td></tr>
+        <tr><td> 413 </td><td> request_too_large </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> too_many_requests (Retry-After header) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call mcpServerRuntimeToolsAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String serverId, @javax.annotation.Nonnull McpServerRuntimeToolsRequest mcpServerRuntimeToolsRequest, final ApiCallback<McpServerRuntimeToolsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = mcpServerRuntimeToolsValidateBeforeCall(orgId, serverId, mcpServerRuntimeToolsRequest, _callback);
+        Type localVarReturnType = new TypeToken<McpServerRuntimeToolsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for mcpServerToolAuthorize
      * @param orgId  (required)
      * @param serverId  (required)
@@ -799,10 +1440,11 @@ public class McpApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Allowed. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> invalid_request — malformed subject or tool. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> invalid_token — no valid client-credentials token of this organization. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Denied (allowed&#x3D;false), or insufficient_scope / not an authorizer client of this server. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Allowed (single form), or the decisions (list form). </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request — malformed subject, tool, actor, amount, on_behalf_of or task_id (&#x60;field&#x60; names the member). </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_token / invalid_server_key — no valid credential of this MCP server. assertion_used — the single form received an assertion that was sent before. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Denied (allowed&#x3D;false; with reason limit_exceeded also limit, retry_after, message and the Retry-After header), or insufficient_scope / not an authorizer client of this server. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> temporarily_unavailable — a limit rule could not be counted. Do not run the tool. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> not_found — unknown organization, or unknown / inactive MCP server. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> too_many_requests (Retry-After header). </td><td>  -  </td></tr>
      </table>
@@ -877,7 +1519,7 @@ public class McpApi {
 
     /**
      * Per-tool authorization for an MCP server (server credential)
-     * Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller&#39;s token.
+     * Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller&#39;s token. With &#x60;tool&#x60; the call decides one tool, writes an audit entry and counts the call against the limit rules for the action &#x60;mcp:&lt;server id&gt;:&lt;tool&gt;&#x60; when an agent makes it; the response header &#x60;Lumo-Action-Id&#x60; names the decision. An assertion of the server key is accepted once on this form. With &#x60;tools&#x60; (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
      * @param orgId  (required)
      * @param serverId  (required)
      * @param mcpServerToolAuthorizeRequest  (required)
@@ -887,10 +1529,11 @@ public class McpApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Allowed. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> invalid_request — malformed subject or tool. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> invalid_token — no valid client-credentials token of this organization. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Denied (allowed&#x3D;false), or insufficient_scope / not an authorizer client of this server. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Allowed (single form), or the decisions (list form). </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request — malformed subject, tool, actor, amount, on_behalf_of or task_id (&#x60;field&#x60; names the member). </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_token / invalid_server_key — no valid credential of this MCP server. assertion_used — the single form received an assertion that was sent before. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Denied (allowed&#x3D;false; with reason limit_exceeded also limit, retry_after, message and the Retry-After header), or insufficient_scope / not an authorizer client of this server. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> temporarily_unavailable — a limit rule could not be counted. Do not run the tool. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> not_found — unknown organization, or unknown / inactive MCP server. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> too_many_requests (Retry-After header). </td><td>  -  </td></tr>
      </table>
@@ -902,7 +1545,7 @@ public class McpApi {
 
     /**
      * Per-tool authorization for an MCP server (server credential)
-     * Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller&#39;s token.
+     * Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller&#39;s token. With &#x60;tool&#x60; the call decides one tool, writes an audit entry and counts the call against the limit rules for the action &#x60;mcp:&lt;server id&gt;:&lt;tool&gt;&#x60; when an agent makes it; the response header &#x60;Lumo-Action-Id&#x60; names the decision. An assertion of the server key is accepted once on this form. With &#x60;tools&#x60; (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
      * @param orgId  (required)
      * @param serverId  (required)
      * @param mcpServerToolAuthorizeRequest  (required)
@@ -912,10 +1555,11 @@ public class McpApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Allowed. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> invalid_request — malformed subject or tool. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> invalid_token — no valid client-credentials token of this organization. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Denied (allowed&#x3D;false), or insufficient_scope / not an authorizer client of this server. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Allowed (single form), or the decisions (list form). </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request — malformed subject, tool, actor, amount, on_behalf_of or task_id (&#x60;field&#x60; names the member). </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_token / invalid_server_key — no valid credential of this MCP server. assertion_used — the single form received an assertion that was sent before. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Denied (allowed&#x3D;false; with reason limit_exceeded also limit, retry_after, message and the Retry-After header), or insufficient_scope / not an authorizer client of this server. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> temporarily_unavailable — a limit rule could not be counted. Do not run the tool. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> not_found — unknown organization, or unknown / inactive MCP server. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> too_many_requests (Retry-After header). </td><td>  -  </td></tr>
      </table>
@@ -928,7 +1572,7 @@ public class McpApi {
 
     /**
      * Per-tool authorization for an MCP server (server credential) (asynchronously)
-     * Called by the MCP server with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller the server already verified. The server never forwards the caller&#39;s token.
+     * Called by the MCP server as itself: with an assertion signed by its server key, or with its own client-credentials access token (scope mcp:authorize; the client must be listed in the server&#39;s tool_authorizer_client_ids). The body names the caller that the server already verified. The server never forwards the caller&#39;s token. With &#x60;tool&#x60; the call decides one tool, writes an audit entry and counts the call against the limit rules for the action &#x60;mcp:&lt;server id&gt;:&lt;tool&gt;&#x60; when an agent makes it; the response header &#x60;Lumo-Action-Id&#x60; names the decision. An assertion of the server key is accepted once on this form. With &#x60;tools&#x60; (at most 200 names) it decides several for a tool list, counts nothing and writes at most one audit entry in ten minutes about the tools that were left out.
      * @param orgId  (required)
      * @param serverId  (required)
      * @param mcpServerToolAuthorizeRequest  (required)
@@ -939,10 +1583,11 @@ public class McpApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Allowed. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> invalid_request — malformed subject or tool. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> invalid_token — no valid client-credentials token of this organization. </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Denied (allowed&#x3D;false), or insufficient_scope / not an authorizer client of this server. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Allowed (single form), or the decisions (list form). </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> invalid_request — malformed subject, tool, actor, amount, on_behalf_of or task_id (&#x60;field&#x60; names the member). </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> invalid_token / invalid_server_key — no valid credential of this MCP server. assertion_used — the single form received an assertion that was sent before. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Denied (allowed&#x3D;false; with reason limit_exceeded also limit, retry_after, message and the Retry-After header), or insufficient_scope / not an authorizer client of this server. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> temporarily_unavailable — a limit rule could not be counted. Do not run the tool. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> not_found — unknown organization, or unknown / inactive MCP server. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> too_many_requests (Retry-After header). </td><td>  -  </td></tr>
      </table>
@@ -967,7 +1612,7 @@ public class McpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The access token is valid for this MCP server, or the server checks no token. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_scope — the &#x60;scope&#x60; parameter holds a value that is not a scope token (RFC 6749 section 3.3). The value is not repeated. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope when the server includes it). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
+        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope whenever the server has scopes: its basic scopes, or its whole scope list when it names no basic scopes; never offline_access). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the token lacks required scopes (listed in scope and in WWW-Authenticate). </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 404 </td><td> not_found — unknown organization, or unknown / inactive MCP server. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> too_many_requests (Retry-After header). </td><td>  -  </td></tr>
@@ -1048,7 +1693,7 @@ public class McpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The access token is valid for this MCP server, or the server checks no token. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_scope — the &#x60;scope&#x60; parameter holds a value that is not a scope token (RFC 6749 section 3.3). The value is not repeated. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope when the server includes it). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
+        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope whenever the server has scopes: its basic scopes, or its whole scope list when it names no basic scopes; never offline_access). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the token lacks required scopes (listed in scope and in WWW-Authenticate). </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 404 </td><td> not_found — unknown organization, or unknown / inactive MCP server. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> too_many_requests (Retry-After header). </td><td>  -  </td></tr>
@@ -1072,7 +1717,7 @@ public class McpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The access token is valid for this MCP server, or the server checks no token. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_scope — the &#x60;scope&#x60; parameter holds a value that is not a scope token (RFC 6749 section 3.3). The value is not repeated. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope when the server includes it). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
+        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope whenever the server has scopes: its basic scopes, or its whole scope list when it names no basic scopes; never offline_access). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the token lacks required scopes (listed in scope and in WWW-Authenticate). </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 404 </td><td> not_found — unknown organization, or unknown / inactive MCP server. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> too_many_requests (Retry-After header). </td><td>  -  </td></tr>
@@ -1098,7 +1743,7 @@ public class McpApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> The access token is valid for this MCP server, or the server checks no token. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> invalid_scope — the &#x60;scope&#x60; parameter holds a value that is not a scope token (RFC 6749 section 3.3). The value is not repeated. </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope when the server includes it). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
+        <tr><td> 401 </td><td> unauthorized / invalid_token with the MCP WWW-Authenticate challenge (resource_metadata, and scope whenever the server has scopes: its basic scopes, or its whole scope list when it names no basic scopes; never offline_access). A token is also invalid when the account, agent or application it was issued to is no longer active. </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 403 </td><td> insufficient_scope — the token lacks required scopes (listed in scope and in WWW-Authenticate). </td><td>  * WWW-Authenticate -  <br>  </td></tr>
         <tr><td> 404 </td><td> not_found — unknown organization, or unknown / inactive MCP server. </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> too_many_requests (Retry-After header). </td><td>  -  </td></tr>

@@ -12,17 +12,47 @@ import AnyCodable
 
 public struct McpServerToolAuthorizeRequest: Codable, JSONEncodable, Hashable {
 
+    public enum Approval: String, Codable, CaseIterable, CaseIterableDefaultsLast {
+        case verified = "verified"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
+    }
     public var subject: McpServerToolAuthorizeRequestSubject
-    public var tool: String
+    public var tool: String?
+    /** Several tools at once, for filtering a tool list. Use `tool` or `tools`, not both. */
+    public var tools: [String]?
+    /** The MCP server found a person's approval for this call in the caller's token (for a tool whose rule is `ask`). */
+    public var approval: Approval?
+    /** Single form, agent subject: the user whom the agent acts for (the `sub` of a delegated token). Limit rules with the scope `user` count per this user. */
+    public var onBehalfOf: String?
+    public var actor: McpServerToolAuthorizeRequestActor?
+    /** Single form: the amount of the call, for limit rules that sum amounts. With `currency`. */
+    public var amount: String?
+    public var currency: String?
+    /** Single form: the task of the call, for limit rules per task. */
+    public var taskId: String?
 
-    public init(subject: McpServerToolAuthorizeRequestSubject, tool: String) {
+    public init(subject: McpServerToolAuthorizeRequestSubject, tool: String? = nil, tools: [String]? = nil, approval: Approval? = nil, onBehalfOf: String? = nil, actor: McpServerToolAuthorizeRequestActor? = nil, amount: String? = nil, currency: String? = nil, taskId: String? = nil) {
         self.subject = subject
         self.tool = tool
+        self.tools = tools
+        self.approval = approval
+        self.onBehalfOf = onBehalfOf
+        self.actor = actor
+        self.amount = amount
+        self.currency = currency
+        self.taskId = taskId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case subject
         case tool
+        case tools
+        case approval
+        case onBehalfOf = "on_behalf_of"
+        case actor
+        case amount
+        case currency
+        case taskId = "task_id"
     }
 
     // Encodable protocol methods
@@ -30,7 +60,14 @@ public struct McpServerToolAuthorizeRequest: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(subject, forKey: .subject)
-        try container.encode(tool, forKey: .tool)
+        try container.encodeIfPresent(tool, forKey: .tool)
+        try container.encodeIfPresent(tools, forKey: .tools)
+        try container.encodeIfPresent(approval, forKey: .approval)
+        try container.encodeIfPresent(onBehalfOf, forKey: .onBehalfOf)
+        try container.encodeIfPresent(actor, forKey: .actor)
+        try container.encodeIfPresent(amount, forKey: .amount)
+        try container.encodeIfPresent(currency, forKey: .currency)
+        try container.encodeIfPresent(taskId, forKey: .taskId)
     }
 }
 

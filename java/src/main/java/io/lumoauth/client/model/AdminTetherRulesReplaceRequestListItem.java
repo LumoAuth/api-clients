@@ -20,6 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -52,7 +53,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminTetherRulesReplaceRequestListItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class AdminTetherRulesReplaceRequestListItem {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -65,13 +66,15 @@ public class AdminTetherRulesReplaceRequestListItem {
   private String name;
 
   /**
-   * Gets or Sets effect
+   * ask: the action waits until a person answers; without an answer in time it is blocked.
    */
   @JsonAdapter(EffectEnum.Adapter.class)
   public enum EffectEnum {
     ALLOW("allow"),
     
     DENY("deny"),
+    
+    ASK("ask"),
     
     UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
@@ -127,6 +130,136 @@ public class AdminTetherRulesReplaceRequestListItem {
   @SerializedName(SERIALIZED_NAME_ENABLED)
   @javax.annotation.Nullable
   private Boolean enabled = true;
+
+  /**
+   * How serious a match is, for alerts.
+   */
+  @JsonAdapter(SeverityEnum.Adapter.class)
+  public enum SeverityEnum {
+    LOW("low"),
+    
+    MEDIUM("medium"),
+    
+    HIGH("high"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    SeverityEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static SeverityEnum fromValue(String value) {
+      for (SeverityEnum b : SeverityEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<SeverityEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final SeverityEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public SeverityEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return SeverityEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      SeverityEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_SEVERITY = "severity";
+  @SerializedName(SERIALIZED_NAME_SEVERITY)
+  @javax.annotation.Nullable
+  private SeverityEnum severity = SeverityEnum.MEDIUM;
+
+  /**
+   * Deny and Ask rules only. monitor: this rule records what it would have done.
+   */
+  @JsonAdapter(ModeEnum.Adapter.class)
+  public enum ModeEnum {
+    ENFORCE("enforce"),
+    
+    MONITOR("monitor"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    ModeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ModeEnum fromValue(String value) {
+      for (ModeEnum b : ModeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<ModeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ModeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ModeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ModeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ModeEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_MODE = "mode";
+  @SerializedName(SERIALIZED_NAME_MODE)
+  @javax.annotation.Nullable
+  private ModeEnum mode = ModeEnum.ENFORCE;
+
+  public static final String SERIALIZED_NAME_MONITOR_UNTIL = "monitor_until";
+  @SerializedName(SERIALIZED_NAME_MONITOR_UNTIL)
+  @javax.annotation.Nullable
+  private LocalDate monitorUntil;
+
+  public static final String SERIALIZED_NAME_APPROVER = "approver";
+  @SerializedName(SERIALIZED_NAME_APPROVER)
+  @javax.annotation.Nullable
+  private Map<String, Object> approver = new HashMap<>();
 
   public static final String SERIALIZED_NAME_MATCH = "match";
   @SerializedName(SERIALIZED_NAME_MATCH)
@@ -185,7 +318,7 @@ public class AdminTetherRulesReplaceRequestListItem {
   }
 
   /**
-   * Get effect
+   * ask: the action waits until a person answers; without an answer in time it is blocked.
    * @return effect
    */
   @javax.annotation.Nonnull
@@ -214,6 +347,90 @@ public class AdminTetherRulesReplaceRequestListItem {
 
   public void setEnabled(@javax.annotation.Nullable Boolean enabled) {
     this.enabled = enabled;
+  }
+
+
+  public AdminTetherRulesReplaceRequestListItem severity(@javax.annotation.Nullable SeverityEnum severity) {
+    this.severity = severity;
+    return this;
+  }
+
+  /**
+   * How serious a match is, for alerts.
+   * @return severity
+   */
+  @javax.annotation.Nullable
+  public SeverityEnum getSeverity() {
+    return severity;
+  }
+
+  public void setSeverity(@javax.annotation.Nullable SeverityEnum severity) {
+    this.severity = severity;
+  }
+
+
+  public AdminTetherRulesReplaceRequestListItem mode(@javax.annotation.Nullable ModeEnum mode) {
+    this.mode = mode;
+    return this;
+  }
+
+  /**
+   * Deny and Ask rules only. monitor: this rule records what it would have done.
+   * @return mode
+   */
+  @javax.annotation.Nullable
+  public ModeEnum getMode() {
+    return mode;
+  }
+
+  public void setMode(@javax.annotation.Nullable ModeEnum mode) {
+    this.mode = mode;
+  }
+
+
+  public AdminTetherRulesReplaceRequestListItem monitorUntil(@javax.annotation.Nullable LocalDate monitorUntil) {
+    this.monitorUntil = monitorUntil;
+    return this;
+  }
+
+  /**
+   * Deny and Ask rules with mode monitor: the day (UTC) from which the rule enforces by itself.
+   * @return monitorUntil
+   */
+  @javax.annotation.Nullable
+  public LocalDate getMonitorUntil() {
+    return monitorUntil;
+  }
+
+  public void setMonitorUntil(@javax.annotation.Nullable LocalDate monitorUntil) {
+    this.monitorUntil = monitorUntil;
+  }
+
+
+  public AdminTetherRulesReplaceRequestListItem approver(@javax.annotation.Nullable Map<String, Object> approver) {
+    this.approver = approver;
+    return this;
+  }
+
+  public AdminTetherRulesReplaceRequestListItem putApproverItem(String key, Object approverItem) {
+    if (this.approver == null) {
+      this.approver = new HashMap<>();
+    }
+    this.approver.put(key, approverItem);
+    return this;
+  }
+
+  /**
+   * Ask rules only: who answers. &#x60;{\&quot;type\&quot;:\&quot;admins\&quot;}&#x60; (default), &#x60;{\&quot;type\&quot;:\&quot;user\&quot;,\&quot;user_id\&quot;:\&quot;&lt;id of a user of this organization&gt;\&quot;}&#x60; or &#x60;{\&quot;type\&quot;:\&quot;self\&quot;}&#x60; (the developer confirms in the coding tool).
+   * @return approver
+   */
+  @javax.annotation.Nullable
+  public Map<String, Object> getApprover() {
+    return approver;
+  }
+
+  public void setApprover(@javax.annotation.Nullable Map<String, Object> approver) {
+    this.approver = approver;
   }
 
 
@@ -277,6 +494,10 @@ public class AdminTetherRulesReplaceRequestListItem {
         Objects.equals(this.name, adminTetherRulesReplaceRequestListItem.name) &&
         Objects.equals(this.effect, adminTetherRulesReplaceRequestListItem.effect) &&
         Objects.equals(this.enabled, adminTetherRulesReplaceRequestListItem.enabled) &&
+        Objects.equals(this.severity, adminTetherRulesReplaceRequestListItem.severity) &&
+        Objects.equals(this.mode, adminTetherRulesReplaceRequestListItem.mode) &&
+        Objects.equals(this.monitorUntil, adminTetherRulesReplaceRequestListItem.monitorUntil) &&
+        Objects.equals(this.approver, adminTetherRulesReplaceRequestListItem.approver) &&
         Objects.equals(this.match, adminTetherRulesReplaceRequestListItem.match) &&
         Objects.equals(this.message, adminTetherRulesReplaceRequestListItem.message);
   }
@@ -287,7 +508,7 @@ public class AdminTetherRulesReplaceRequestListItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, effect, enabled, match, message);
+    return Objects.hash(id, name, effect, enabled, severity, mode, monitorUntil, approver, match, message);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -305,6 +526,10 @@ public class AdminTetherRulesReplaceRequestListItem {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    effect: ").append(toIndentedString(effect)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
+    sb.append("    severity: ").append(toIndentedString(severity)).append("\n");
+    sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
+    sb.append("    monitorUntil: ").append(toIndentedString(monitorUntil)).append("\n");
+    sb.append("    approver: ").append(toIndentedString(approver)).append("\n");
     sb.append("    match: ").append(toIndentedString(match)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("}");
@@ -328,7 +553,7 @@ public class AdminTetherRulesReplaceRequestListItem {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "effect", "enabled", "match", "message"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "effect", "enabled", "severity", "mode", "monitor_until", "approver", "match", "message"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name", "effect", "match"));
@@ -368,6 +593,20 @@ public class AdminTetherRulesReplaceRequestListItem {
       }
       // validate the required field `effect`
       EffectEnum.validateJsonElement(jsonObj.get("effect"));
+      if ((jsonObj.get("severity") != null && !jsonObj.get("severity").isJsonNull()) && !jsonObj.get("severity").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `severity` to be a primitive type in the JSON string but got `%s`", jsonObj.get("severity").toString()));
+      }
+      // validate the optional field `severity`
+      if (jsonObj.get("severity") != null && !jsonObj.get("severity").isJsonNull()) {
+        SeverityEnum.validateJsonElement(jsonObj.get("severity"));
+      }
+      if ((jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonNull()) && !jsonObj.get("mode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `mode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mode").toString()));
+      }
+      // validate the optional field `mode`
+      if (jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonNull()) {
+        ModeEnum.validateJsonElement(jsonObj.get("mode"));
+      }
       if ((jsonObj.get("message") != null && !jsonObj.get("message").isJsonNull()) && !jsonObj.get("message").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
       }

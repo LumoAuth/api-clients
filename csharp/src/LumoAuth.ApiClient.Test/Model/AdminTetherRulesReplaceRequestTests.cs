@@ -83,6 +83,33 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Mode'
+        /// </summary>
+        [Fact]
+        public void ModeTest()
+        {
+            // TODO unit test for the property 'Mode'
+        }
+
+        /// <summary>
+        /// Test the property 'MonitorUntil'
+        /// </summary>
+        [Fact]
+        public void MonitorUntilTest()
+        {
+            // TODO unit test for the property 'MonitorUntil'
+        }
+
+        /// <summary>
+        /// Test the property 'AskSeconds'
+        /// </summary>
+        [Fact]
+        public void AskSecondsTest()
+        {
+            // TODO unit test for the property 'AskSeconds'
+        }
+
+        /// <summary>
         /// Test the property 'List'
         /// </summary>
         [Fact]

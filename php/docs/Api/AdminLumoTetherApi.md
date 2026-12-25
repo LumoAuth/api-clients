@@ -6,6 +6,8 @@ All URIs are relative to https://app.lumoauth.dev, except if the operation defin
 | ------------- | ------------- | ------------- |
 | [**adminTetherDevicesApprove()**](AdminLumoTetherApi.md#adminTetherDevicesApprove) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve | Approve a Lumo Tether device |
 | [**adminTetherDevicesGet()**](AdminLumoTetherApi.md#adminTetherDevicesGet) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId} | Get a Lumo Tether device |
+| [**adminTetherDevicesInventory()**](AdminLumoTetherApi.md#adminTetherDevicesInventory) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory | List the inventory files of a Lumo Tether device |
+| [**adminTetherDevicesInventoryChanges()**](AdminLumoTetherApi.md#adminTetherDevicesInventoryChanges) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes | List the inventory changes of a Lumo Tether device |
 | [**adminTetherDevicesList()**](AdminLumoTetherApi.md#adminTetherDevicesList) | **GET** /orgs/{orgId}/api/v1/admin/tether/devices | List Lumo Tether devices |
 | [**adminTetherDevicesRevoke()**](AdminLumoTetherApi.md#adminTetherDevicesRevoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke | Revoke a Lumo Tether device |
 | [**adminTetherEventsList()**](AdminLumoTetherApi.md#adminTetherEventsList) | **GET** /orgs/{orgId}/api/v1/admin/tether/events | List coding agent events |
@@ -21,6 +23,7 @@ All URIs are relative to https://app.lumoauth.dev, except if the operation defin
 | [**adminTetherSettingsGet()**](AdminLumoTetherApi.md#adminTetherSettingsGet) | **GET** /orgs/{orgId}/api/v1/admin/tether/settings | Get the Lumo Tether settings |
 | [**adminTetherSettingsUpdate()**](AdminLumoTetherApi.md#adminTetherSettingsUpdate) | **PATCH** /orgs/{orgId}/api/v1/admin/tether/settings | Update the Lumo Tether settings |
 | [**adminTetherTokensCreate()**](AdminLumoTetherApi.md#adminTetherTokensCreate) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | Create a Lumo Tether enrollment token |
+| [**adminTetherTokensDelete()**](AdminLumoTetherApi.md#adminTetherTokensDelete) | **DELETE** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token |
 | [**adminTetherTokensList()**](AdminLumoTetherApi.md#adminTetherTokensList) | **GET** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens |
 | [**adminTetherTokensRevoke()**](AdminLumoTetherApi.md#adminTetherTokensRevoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token |
 
@@ -159,6 +162,148 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `adminTetherDevicesInventory()`
+
+```php
+adminTetherDevicesInventory($orgId, $deviceId, $page, $limit): \LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse
+```
+
+List the inventory files of a Lumo Tether device
+
+The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization's retention period are not returned.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminLumoTetherApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$deviceId = 'deviceId_example'; // string
+$page = 1; // int
+$limit = 25; // int
+
+try {
+    $result = $apiInstance->adminTetherDevicesInventory($orgId, $deviceId, $page, $limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminLumoTetherApi->adminTetherDevicesInventory: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **deviceId** | **string**|  | |
+| **page** | **int**|  | [optional] [default to 1] |
+| **limit** | **int**|  | [optional] [default to 25] |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse**](../Model/AdminTetherDevicesListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `adminTetherDevicesInventoryChanges()`
+
+```php
+adminTetherDevicesInventoryChanges($orgId, $deviceId, $page, $limit): \LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse
+```
+
+List the inventory changes of a Lumo Tether device
+
+What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization's retention period are not returned.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminLumoTetherApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$deviceId = 'deviceId_example'; // string
+$page = 1; // int
+$limit = 25; // int
+
+try {
+    $result = $apiInstance->adminTetherDevicesInventoryChanges($orgId, $deviceId, $page, $limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminLumoTetherApi->adminTetherDevicesInventoryChanges: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **deviceId** | **string**|  | |
+| **page** | **int**|  | [optional] [default to 1] |
+| **limit** | **int**|  | [optional] [default to 25] |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\AdminTetherDevicesListResponse**](../Model/AdminTetherDevicesListResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `adminTetherDevicesList()`
 
 ```php
@@ -240,7 +385,7 @@ adminTetherDevicesRevoke($orgId, $deviceId): \LumoAuth\ApiClient\Model\AdminPopp
 
 Revoke a Lumo Tether device
 
-Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
 
 ### Example
 
@@ -339,7 +484,7 @@ $tool = 'tool_example'; // string
 $kind = 'kind_example'; // string
 $category = 'category_example'; // string
 $risk = 'risk_example'; // string
-$outcome = 'outcome_example'; // string | `blocked`: a rule stopped the action.
+$outcome = 'outcome_example'; // string | `blocked`: a rule stopped the action. `would_block` and `would_ask`: a rule matched and only recorded the action. `asked`: a rule put the action to a person or to the developer (the event carries `approval`).
 $from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 $cursor = 'cursor_example'; // string | `next_cursor` of the previous answer.
@@ -365,7 +510,7 @@ try {
 | **kind** | **string**|  | [optional] |
 | **category** | **string**|  | [optional] |
 | **risk** | **string**|  | [optional] |
-| **outcome** | **string**| &#x60;blocked&#x60;: a rule stopped the action. | [optional] |
+| **outcome** | **string**| &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). | [optional] |
 | **from** | **\DateTime**|  | [optional] |
 | **to** | **\DateTime**|  | [optional] |
 | **cursor** | **string**| &#x60;next_cursor&#x60; of the previous answer. | [optional] |
@@ -428,7 +573,7 @@ $tool = 'tool_example'; // string
 $kind = 'kind_example'; // string
 $category = 'category_example'; // string
 $risk = 'risk_example'; // string
-$outcome = 'outcome_example'; // string
+$outcome = 'outcome_example'; // string | As on the list of events.
 $from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 $cursor = 'cursor_example'; // string
@@ -454,7 +599,7 @@ try {
 | **kind** | **string**|  | [optional] |
 | **category** | **string**|  | [optional] |
 | **risk** | **string**|  | [optional] |
-| **outcome** | **string**|  | [optional] |
+| **outcome** | **string**| As on the list of events. | [optional] |
 | **from** | **\DateTime**|  | [optional] |
 | **to** | **\DateTime**|  | [optional] |
 | **cursor** | **string**|  | [optional] |
@@ -682,7 +827,7 @@ adminTetherRulesReplace($orgId, $adminTetherRulesReplaceRequest): \LumoAuth\ApiC
 
 Replace the Lumo Tether rules
 
-Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
 
 ### Example
 
@@ -1033,7 +1178,7 @@ adminTetherSettingsGet($orgId): \LumoAuth\ApiClient\Model\AdminTetherSettingsGet
 
 Get the Lumo Tether settings
 
-Whether a new device waits for approval, and how long records are kept.
+Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
 
 ### Example
 
@@ -1218,6 +1363,73 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `adminTetherTokensDelete()`
+
+```php
+adminTetherTokensDelete($orgId, $id): \LumoAuth\ApiClient\Model\MessageResponse
+```
+
+Delete a Lumo Tether enrollment token
+
+Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminLumoTetherApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->adminTetherTokensDelete($orgId, $id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminLumoTetherApi->adminTetherTokensDelete: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **id** | **string**|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\MessageResponse**](../Model/MessageResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

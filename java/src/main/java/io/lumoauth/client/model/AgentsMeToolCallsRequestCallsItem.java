@@ -49,7 +49,7 @@ import io.lumoauth.client.JSON;
 /**
  * AgentsMeToolCallsRequestCallsItem
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class AgentsMeToolCallsRequestCallsItem {
   public static final String SERIALIZED_NAME_TOOL = "tool";
   @SerializedName(SERIALIZED_NAME_TOOL)
@@ -213,6 +213,21 @@ public class AgentsMeToolCallsRequestCallsItem {
   @SerializedName(SERIALIZED_NAME_ERROR_CODE)
   @javax.annotation.Nullable
   private String errorCode;
+
+  public static final String SERIALIZED_NAME_ACTION_ID = "action_id";
+  @SerializedName(SERIALIZED_NAME_ACTION_ID)
+  @javax.annotation.Nullable
+  private String actionId;
+
+  public static final String SERIALIZED_NAME_TASK_ID = "task_id";
+  @SerializedName(SERIALIZED_NAME_TASK_ID)
+  @javax.annotation.Nullable
+  private String taskId;
+
+  public static final String SERIALIZED_NAME_TRACEPARENT = "traceparent";
+  @SerializedName(SERIALIZED_NAME_TRACEPARENT)
+  @javax.annotation.Nullable
+  private String traceparent;
 
   public AgentsMeToolCallsRequestCallsItem() {
   }
@@ -390,6 +405,63 @@ public class AgentsMeToolCallsRequestCallsItem {
   }
 
 
+  public AgentsMeToolCallsRequestCallsItem actionId(@javax.annotation.Nullable String actionId) {
+    this.actionId = actionId;
+    return this;
+  }
+
+  /**
+   * The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent.
+   * @return actionId
+   */
+  @javax.annotation.Nullable
+  public String getActionId() {
+    return actionId;
+  }
+
+  public void setActionId(@javax.annotation.Nullable String actionId) {
+    this.actionId = actionId;
+  }
+
+
+  public AgentsMeToolCallsRequestCallsItem taskId(@javax.annotation.Nullable String taskId) {
+    this.taskId = taskId;
+    return this;
+  }
+
+  /**
+   * The task that the call belongs to.
+   * @return taskId
+   */
+  @javax.annotation.Nullable
+  public String getTaskId() {
+    return taskId;
+  }
+
+  public void setTaskId(@javax.annotation.Nullable String taskId) {
+    this.taskId = taskId;
+  }
+
+
+  public AgentsMeToolCallsRequestCallsItem traceparent(@javax.annotation.Nullable String traceparent) {
+    this.traceparent = traceparent;
+    return this;
+  }
+
+  /**
+   * W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used.
+   * @return traceparent
+   */
+  @javax.annotation.Nullable
+  public String getTraceparent() {
+    return traceparent;
+  }
+
+  public void setTraceparent(@javax.annotation.Nullable String traceparent) {
+    this.traceparent = traceparent;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -408,12 +480,15 @@ public class AgentsMeToolCallsRequestCallsItem {
         Objects.equals(this.argumentsSha256, agentsMeToolCallsRequestCallsItem.argumentsSha256) &&
         Objects.equals(this.auditId, agentsMeToolCallsRequestCallsItem.auditId) &&
         Objects.equals(this.occurredAt, agentsMeToolCallsRequestCallsItem.occurredAt) &&
-        Objects.equals(this.errorCode, agentsMeToolCallsRequestCallsItem.errorCode);
+        Objects.equals(this.errorCode, agentsMeToolCallsRequestCallsItem.errorCode) &&
+        Objects.equals(this.actionId, agentsMeToolCallsRequestCallsItem.actionId) &&
+        Objects.equals(this.taskId, agentsMeToolCallsRequestCallsItem.taskId) &&
+        Objects.equals(this.traceparent, agentsMeToolCallsRequestCallsItem.traceparent);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(tool, serverId, decision, outcome, durationMs, argumentsSha256, auditId, occurredAt, errorCode);
+    return Objects.hash(tool, serverId, decision, outcome, durationMs, argumentsSha256, auditId, occurredAt, errorCode, actionId, taskId, traceparent);
   }
 
   @Override
@@ -429,6 +504,9 @@ public class AgentsMeToolCallsRequestCallsItem {
     sb.append("    auditId: ").append(toIndentedString(auditId)).append("\n");
     sb.append("    occurredAt: ").append(toIndentedString(occurredAt)).append("\n");
     sb.append("    errorCode: ").append(toIndentedString(errorCode)).append("\n");
+    sb.append("    actionId: ").append(toIndentedString(actionId)).append("\n");
+    sb.append("    taskId: ").append(toIndentedString(taskId)).append("\n");
+    sb.append("    traceparent: ").append(toIndentedString(traceparent)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -450,7 +528,7 @@ public class AgentsMeToolCallsRequestCallsItem {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("tool", "server_id", "decision", "outcome", "duration_ms", "arguments_sha256", "audit_id", "occurred_at", "error_code"));
+    openapiFields = new HashSet<String>(Arrays.asList("tool", "server_id", "decision", "outcome", "duration_ms", "arguments_sha256", "audit_id", "occurred_at", "error_code", "action_id", "task_id", "traceparent"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("tool", "decision"));
@@ -505,6 +583,15 @@ public class AgentsMeToolCallsRequestCallsItem {
       }
       if ((jsonObj.get("error_code") != null && !jsonObj.get("error_code").isJsonNull()) && !jsonObj.get("error_code").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `error_code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("error_code").toString()));
+      }
+      if ((jsonObj.get("action_id") != null && !jsonObj.get("action_id").isJsonNull()) && !jsonObj.get("action_id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `action_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("action_id").toString()));
+      }
+      if ((jsonObj.get("task_id") != null && !jsonObj.get("task_id").isJsonNull()) && !jsonObj.get("task_id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `task_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("task_id").toString()));
+      }
+      if ((jsonObj.get("traceparent") != null && !jsonObj.get("traceparent").isJsonNull()) && !jsonObj.get("traceparent").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `traceparent` to be a primitive type in the JSON string but got `%s`", jsonObj.get("traceparent").toString()));
       }
   }
 

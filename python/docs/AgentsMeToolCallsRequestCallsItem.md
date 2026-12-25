@@ -14,6 +14,9 @@ Name | Type | Description | Notes
 **audit_id** | **str** | audit_id of the Ask API answer that allowed or denied the call. | [optional] 
 **occurred_at** | **datetime** | When the call ran; within the last 24 hours. | [optional] 
 **error_code** | **str** | A short code for a failed call, never a message. | [optional] 
+**action_id** | **str** | The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent. | [optional] 
+**task_id** | **str** | The task that the call belongs to. | [optional] 
+**traceparent** | **str** | W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used. | [optional] 
 
 ## Example
 

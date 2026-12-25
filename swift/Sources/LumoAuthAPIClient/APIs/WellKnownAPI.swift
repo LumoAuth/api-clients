@@ -166,4 +166,43 @@ open class WellKnownAPI {
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
     }
+
+    /**
+     Client ID Metadata Document of the LumoAuth CLI
+     
+     - parameter orgId: (path)  
+     - returns: OauthCliClientMetadataResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func oauthCliClientMetadata(orgId: String) async throws -> OauthCliClientMetadataResponse {
+        return try await oauthCliClientMetadataWithRequestBuilder(orgId: orgId).execute().body
+    }
+
+    /**
+     Client ID Metadata Document of the LumoAuth CLI
+     - GET /orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json
+     - Public and cacheable. The document that the LumoAuth command line tool names as its `client_id` when it signs a developer in with the authorization code flow on a loopback address (`lumo mcp doctor --interactive`). It identifies a public client with PKCE and grants nothing: the organization treats it like every other metadata-document client (its switch, domain list, loopback policy, scope rules, consent and per-client block apply). The authorization server metadata names this address as `lumoauth_cli_client_id`.
+     - parameter orgId: (path)  
+     - returns: RequestBuilder<OauthCliClientMetadataResponse> 
+     */
+    open class func oauthCliClientMetadataWithRequestBuilder(orgId: String) -> RequestBuilder<OauthCliClientMetadataResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<OauthCliClientMetadataResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
+    }
 }

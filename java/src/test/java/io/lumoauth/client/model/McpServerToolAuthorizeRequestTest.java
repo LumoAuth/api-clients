@@ -18,9 +18,12 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import io.lumoauth.client.model.McpServerToolAuthorizeRequestActor;
 import io.lumoauth.client.model.McpServerToolAuthorizeRequestSubject;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -52,6 +55,62 @@ public class McpServerToolAuthorizeRequestTest {
     @Test
     public void toolTest() {
         // TODO: test tool
+    }
+
+    /**
+     * Test the property 'tools'
+     */
+    @Test
+    public void toolsTest() {
+        // TODO: test tools
+    }
+
+    /**
+     * Test the property 'approval'
+     */
+    @Test
+    public void approvalTest() {
+        // TODO: test approval
+    }
+
+    /**
+     * Test the property 'onBehalfOf'
+     */
+    @Test
+    public void onBehalfOfTest() {
+        // TODO: test onBehalfOf
+    }
+
+    /**
+     * Test the property 'actor'
+     */
+    @Test
+    public void actorTest() {
+        // TODO: test actor
+    }
+
+    /**
+     * Test the property 'amount'
+     */
+    @Test
+    public void amountTest() {
+        // TODO: test amount
+    }
+
+    /**
+     * Test the property 'currency'
+     */
+    @Test
+    public void currencyTest() {
+        // TODO: test currency
+    }
+
+    /**
+     * Test the property 'taskId'
+     */
+    @Test
+    public void taskIdTest() {
+        // TODO: test taskId
     }
 
 }

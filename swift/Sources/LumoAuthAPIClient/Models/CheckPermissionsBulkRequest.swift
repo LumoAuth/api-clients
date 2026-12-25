@@ -15,7 +15,7 @@ public struct CheckPermissionsBulkRequest: Codable, JSONEncodable, Hashable {
     public var permissions: [String]
     /** Optional: resource_id and the slugs of defined environment attributes. */
     public var context: [String: AnyCodable]?
-    /** Optional: the user or agent to ask about ({\"type\": \"user\"|\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller. Another subject needs the authz.check permission or the authz:check scope. */
+    /** Optional: the user or agent to ask about ({\"type\": \"user\"|\"agent\", \"id\": \"<id>\"}). Without it the check is about the caller. Another subject needs the authz:check scope on the access token or API key. */
     public var subject: [String: AnyCodable]?
 
     public init(permissions: [String], context: [String: AnyCodable]? = nil, subject: [String: AnyCodable]? = nil) {

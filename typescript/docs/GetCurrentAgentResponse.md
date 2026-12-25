@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **identity** | [**GetCurrentAgentResponseIdentity**](GetCurrentAgentResponseIdentity.md) |  | [optional] [default to undefined]
 **capabilities** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
+**owner** | [**GetCurrentAgentResponseOwner**](GetCurrentAgentResponseOwner.md) |  | [optional] [default to undefined]
 **workspace** | [**GetCurrentAgentResponseWorkspace**](GetCurrentAgentResponseWorkspace.md) |  | [optional] [default to undefined]
 
 ## Example
@@ -17,6 +18,7 @@ import { GetCurrentAgentResponse } from '@lumoauth/api-client';
 const instance: GetCurrentAgentResponse = {
     identity,
     capabilities,
+    owner,
     workspace,
 };
 ```

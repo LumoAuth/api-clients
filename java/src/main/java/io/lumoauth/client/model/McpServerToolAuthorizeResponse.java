@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -48,12 +49,240 @@ import io.lumoauth.client.JSON;
 /**
  * McpServerToolAuthorizeResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T13:50:25.763421625-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class McpServerToolAuthorizeResponse {
   public static final String SERIALIZED_NAME_ALLOWED = "allowed";
   @SerializedName(SERIALIZED_NAME_ALLOWED)
   @javax.annotation.Nullable
   private Boolean allowed;
+
+  /**
+   * Gets or Sets reason
+   */
+  @JsonAdapter(ReasonEnum.Adapter.class)
+  public enum ReasonEnum {
+    GRANTED("granted"),
+    
+    EVERYONE("everyone"),
+    
+    APPROVED("approved"),
+    
+    NO_MATCHING_GRANT("no_matching_grant"),
+    
+    BLOCKED_BY_POLICY("blocked_by_policy"),
+    
+    APPROVAL_REQUIRED("approval_required"),
+    
+    TOOL_NOT_APPROVED("tool_not_approved"),
+    
+    TOOL_NOT_GRANTABLE("tool_not_grantable"),
+    
+    LIMIT_EXCEEDED("limit_exceeded"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    ReasonEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static ReasonEnum fromValue(String value) {
+      for (ReasonEnum b : ReasonEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<ReasonEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final ReasonEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public ReasonEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return ReasonEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      ReasonEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_REASON = "reason";
+  @SerializedName(SERIALIZED_NAME_REASON)
+  @javax.annotation.Nullable
+  private ReasonEnum reason;
+
+  public static final String SERIALIZED_NAME_MAX_AGE = "max_age";
+  @SerializedName(SERIALIZED_NAME_MAX_AGE)
+  @javax.annotation.Nullable
+  private Integer maxAge;
+
+  public static final String SERIALIZED_NAME_LIMIT = "limit";
+  @SerializedName(SERIALIZED_NAME_LIMIT)
+  @javax.annotation.Nullable
+  private Object limit;
+
+  public static final String SERIALIZED_NAME_RETRY_AFTER = "retry_after";
+  @SerializedName(SERIALIZED_NAME_RETRY_AFTER)
+  @javax.annotation.Nullable
+  private Integer retryAfter;
+
+  public static final String SERIALIZED_NAME_MESSAGE = "message";
+  @SerializedName(SERIALIZED_NAME_MESSAGE)
+  @javax.annotation.Nullable
+  private String message;
+
+  public static final String SERIALIZED_NAME_NEEDS_APPROVAL = "needs_approval";
+  @SerializedName(SERIALIZED_NAME_NEEDS_APPROVAL)
+  @javax.annotation.Nullable
+  private Boolean needsApproval;
+
+  /**
+   * The kind of the tool: one of the six kinds of the LumoAuth Guard.
+   */
+  @JsonAdapter(TierEnum.Adapter.class)
+  public enum TierEnum {
+    READ("read"),
+    
+    WRITE("write"),
+    
+    EXECUTE("execute"),
+    
+    EXTERNAL("external"),
+    
+    DESTRUCTIVE("destructive"),
+    
+    ADMIN("admin"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    TierEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static TierEnum fromValue(String value) {
+      for (TierEnum b : TierEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<TierEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final TierEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public TierEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return TierEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TierEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_TIER = "tier";
+  @SerializedName(SERIALIZED_NAME_TIER)
+  @javax.annotation.Nullable
+  private TierEnum tier;
+
+  /**
+   * Gets or Sets effect
+   */
+  @JsonAdapter(EffectEnum.Adapter.class)
+  public enum EffectEnum {
+    GRANT("grant"),
+    
+    EVERYONE("everyone"),
+    
+    ASK("ask"),
+    
+    BLOCK("block"),
+    
+    UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+    private String value;
+
+    EffectEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static EffectEnum fromValue(String value) {
+      for (EffectEnum b : EffectEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+
+    public static class Adapter extends TypeAdapter<EffectEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final EffectEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public EffectEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return EffectEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      EffectEnum.fromValue(value);
+    }
+  }
+
+  public static final String SERIALIZED_NAME_EFFECT = "effect";
+  @SerializedName(SERIALIZED_NAME_EFFECT)
+  @javax.annotation.Nullable
+  private EffectEnum effect;
 
   public static final String SERIALIZED_NAME_SUBJECT = "subject";
   @SerializedName(SERIALIZED_NAME_SUBJECT)
@@ -64,6 +293,11 @@ public class McpServerToolAuthorizeResponse {
   @SerializedName(SERIALIZED_NAME_RESOURCE)
   @javax.annotation.Nullable
   private Object resource;
+
+  public static final String SERIALIZED_NAME_DECISIONS = "decisions";
+  @SerializedName(SERIALIZED_NAME_DECISIONS)
+  @javax.annotation.Nullable
+  private Object decisions;
 
   public McpServerToolAuthorizeResponse() {
   }
@@ -84,6 +318,158 @@ public class McpServerToolAuthorizeResponse {
 
   public void setAllowed(@javax.annotation.Nullable Boolean allowed) {
     this.allowed = allowed;
+  }
+
+
+  public McpServerToolAuthorizeResponse reason(@javax.annotation.Nullable ReasonEnum reason) {
+    this.reason = reason;
+    return this;
+  }
+
+  /**
+   * Get reason
+   * @return reason
+   */
+  @javax.annotation.Nullable
+  public ReasonEnum getReason() {
+    return reason;
+  }
+
+  public void setReason(@javax.annotation.Nullable ReasonEnum reason) {
+    this.reason = reason;
+  }
+
+
+  public McpServerToolAuthorizeResponse maxAge(@javax.annotation.Nullable Integer maxAge) {
+    this.maxAge = maxAge;
+    return this;
+  }
+
+  /**
+   * Single form, allowed answers: seconds for which the MCP server may reuse this answer. 0 when a limit rule counted the call: ask again for every call.
+   * @return maxAge
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxAge() {
+    return maxAge;
+  }
+
+  public void setMaxAge(@javax.annotation.Nullable Integer maxAge) {
+    this.maxAge = maxAge;
+  }
+
+
+  public McpServerToolAuthorizeResponse limit(@javax.annotation.Nullable Object limit) {
+    this.limit = limit;
+    return this;
+  }
+
+  /**
+   * With reason limit_exceeded: the rule that refused the call (limit_id, rule, reason, action, scope, window, …).
+   * @return limit
+   */
+  @javax.annotation.Nullable
+  public Object getLimit() {
+    return limit;
+  }
+
+  public void setLimit(@javax.annotation.Nullable Object limit) {
+    this.limit = limit;
+  }
+
+
+  public McpServerToolAuthorizeResponse retryAfter(@javax.annotation.Nullable Integer retryAfter) {
+    this.retryAfter = retryAfter;
+    return this;
+  }
+
+  /**
+   * With reason limit_exceeded: seconds until the window of the rule ends.
+   * @return retryAfter
+   */
+  @javax.annotation.Nullable
+  public Integer getRetryAfter() {
+    return retryAfter;
+  }
+
+  public void setRetryAfter(@javax.annotation.Nullable Integer retryAfter) {
+    this.retryAfter = retryAfter;
+  }
+
+
+  public McpServerToolAuthorizeResponse message(@javax.annotation.Nullable String message) {
+    this.message = message;
+    return this;
+  }
+
+  /**
+   * With reason limit_exceeded: one sentence for the caller.
+   * @return message
+   */
+  @javax.annotation.Nullable
+  public String getMessage() {
+    return message;
+  }
+
+  public void setMessage(@javax.annotation.Nullable String message) {
+    this.message = message;
+  }
+
+
+  public McpServerToolAuthorizeResponse needsApproval(@javax.annotation.Nullable Boolean needsApproval) {
+    this.needsApproval = needsApproval;
+    return this;
+  }
+
+  /**
+   * With reason limit_exceeded: the rule sends a call above the ceiling to a person.
+   * @return needsApproval
+   */
+  @javax.annotation.Nullable
+  public Boolean getNeedsApproval() {
+    return needsApproval;
+  }
+
+  public void setNeedsApproval(@javax.annotation.Nullable Boolean needsApproval) {
+    this.needsApproval = needsApproval;
+  }
+
+
+  public McpServerToolAuthorizeResponse tier(@javax.annotation.Nullable TierEnum tier) {
+    this.tier = tier;
+    return this;
+  }
+
+  /**
+   * The kind of the tool: one of the six kinds of the LumoAuth Guard.
+   * @return tier
+   */
+  @javax.annotation.Nullable
+  public TierEnum getTier() {
+    return tier;
+  }
+
+  public void setTier(@javax.annotation.Nullable TierEnum tier) {
+    this.tier = tier;
+  }
+
+
+  public McpServerToolAuthorizeResponse effect(@javax.annotation.Nullable EffectEnum effect) {
+    this.effect = effect;
+    return this;
+  }
+
+  /**
+   * Get effect
+   * @return effect
+   */
+  @javax.annotation.Nullable
+  public EffectEnum getEffect() {
+    return effect;
+  }
+
+  public void setEffect(@javax.annotation.Nullable EffectEnum effect) {
+    this.effect = effect;
   }
 
 
@@ -125,6 +511,25 @@ public class McpServerToolAuthorizeResponse {
   }
 
 
+  public McpServerToolAuthorizeResponse decisions(@javax.annotation.Nullable Object decisions) {
+    this.decisions = decisions;
+    return this;
+  }
+
+  /**
+   * List form only: tool name to {allowed, reason, tier, effect}.
+   * @return decisions
+   */
+  @javax.annotation.Nullable
+  public Object getDecisions() {
+    return decisions;
+  }
+
+  public void setDecisions(@javax.annotation.Nullable Object decisions) {
+    this.decisions = decisions;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -136,13 +541,33 @@ public class McpServerToolAuthorizeResponse {
     }
     McpServerToolAuthorizeResponse mcpServerToolAuthorizeResponse = (McpServerToolAuthorizeResponse) o;
     return Objects.equals(this.allowed, mcpServerToolAuthorizeResponse.allowed) &&
+        Objects.equals(this.reason, mcpServerToolAuthorizeResponse.reason) &&
+        Objects.equals(this.maxAge, mcpServerToolAuthorizeResponse.maxAge) &&
+        Objects.equals(this.limit, mcpServerToolAuthorizeResponse.limit) &&
+        Objects.equals(this.retryAfter, mcpServerToolAuthorizeResponse.retryAfter) &&
+        Objects.equals(this.message, mcpServerToolAuthorizeResponse.message) &&
+        Objects.equals(this.needsApproval, mcpServerToolAuthorizeResponse.needsApproval) &&
+        Objects.equals(this.tier, mcpServerToolAuthorizeResponse.tier) &&
+        Objects.equals(this.effect, mcpServerToolAuthorizeResponse.effect) &&
         Objects.equals(this.subject, mcpServerToolAuthorizeResponse.subject) &&
-        Objects.equals(this.resource, mcpServerToolAuthorizeResponse.resource);
+        Objects.equals(this.resource, mcpServerToolAuthorizeResponse.resource) &&
+        Objects.equals(this.decisions, mcpServerToolAuthorizeResponse.decisions);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(allowed, subject, resource);
+    return Objects.hash(allowed, reason, maxAge, limit, retryAfter, message, needsApproval, tier, effect, subject, resource, decisions);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -150,8 +575,17 @@ public class McpServerToolAuthorizeResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class McpServerToolAuthorizeResponse {\n");
     sb.append("    allowed: ").append(toIndentedString(allowed)).append("\n");
+    sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append("    maxAge: ").append(toIndentedString(maxAge)).append("\n");
+    sb.append("    limit: ").append(toIndentedString(limit)).append("\n");
+    sb.append("    retryAfter: ").append(toIndentedString(retryAfter)).append("\n");
+    sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append("    needsApproval: ").append(toIndentedString(needsApproval)).append("\n");
+    sb.append("    tier: ").append(toIndentedString(tier)).append("\n");
+    sb.append("    effect: ").append(toIndentedString(effect)).append("\n");
     sb.append("    subject: ").append(toIndentedString(subject)).append("\n");
     sb.append("    resource: ").append(toIndentedString(resource)).append("\n");
+    sb.append("    decisions: ").append(toIndentedString(decisions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -173,7 +607,7 @@ public class McpServerToolAuthorizeResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("allowed", "subject", "resource"));
+    openapiFields = new HashSet<String>(Arrays.asList("allowed", "reason", "max_age", "limit", "retry_after", "message", "needs_approval", "tier", "effect", "subject", "resource", "decisions"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -195,6 +629,30 @@ public class McpServerToolAuthorizeResponse {
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
       // Fields that this version does not know are ignored: a newer server can send them.
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("reason") != null && !jsonObj.get("reason").isJsonNull()) && !jsonObj.get("reason").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reason").toString()));
+      }
+      // validate the optional field `reason`
+      if (jsonObj.get("reason") != null && !jsonObj.get("reason").isJsonNull()) {
+        ReasonEnum.validateJsonElement(jsonObj.get("reason"));
+      }
+      if ((jsonObj.get("message") != null && !jsonObj.get("message").isJsonNull()) && !jsonObj.get("message").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
+      }
+      if ((jsonObj.get("tier") != null && !jsonObj.get("tier").isJsonNull()) && !jsonObj.get("tier").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `tier` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tier").toString()));
+      }
+      // validate the optional field `tier`
+      if (jsonObj.get("tier") != null && !jsonObj.get("tier").isJsonNull()) {
+        TierEnum.validateJsonElement(jsonObj.get("tier"));
+      }
+      if ((jsonObj.get("effect") != null && !jsonObj.get("effect").isJsonNull()) && !jsonObj.get("effect").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `effect` to be a primitive type in the JSON string but got `%s`", jsonObj.get("effect").toString()));
+      }
+      // validate the optional field `effect`
+      if (jsonObj.get("effect") != null && !jsonObj.get("effect").isJsonNull()) {
+        EffectEnum.validateJsonElement(jsonObj.get("effect"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

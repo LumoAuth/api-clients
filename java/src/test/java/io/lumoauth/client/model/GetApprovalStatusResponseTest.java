@@ -22,6 +22,7 @@ import io.lumoauth.client.model.GetApprovalStatusResponseApprovedBy;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -93,6 +94,30 @@ public class GetApprovalStatusResponseTest {
     @Test
     public void approvedByTest() {
         // TODO: test approvedBy
+    }
+
+    /**
+     * Test the property 'maxUses'
+     */
+    @Test
+    public void maxUsesTest() {
+        // TODO: test maxUses
+    }
+
+    /**
+     * Test the property 'usesRemaining'
+     */
+    @Test
+    public void usesRemainingTest() {
+        // TODO: test usesRemaining
+    }
+
+    /**
+     * Test the property 'redeemableUntil'
+     */
+    @Test
+    public void redeemableUntilTest() {
+        // TODO: test redeemableUntil
     }
 
 }

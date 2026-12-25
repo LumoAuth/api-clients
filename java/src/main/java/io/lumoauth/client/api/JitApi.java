@@ -36,6 +36,9 @@ import io.lumoauth.client.model.DenyRequestRequest;
 import io.lumoauth.client.model.DenyRequestResponse;
 import io.lumoauth.client.model.GetRequestStatusResponse;
 import io.lumoauth.client.model.GetRequestTokenResponse;
+import io.lumoauth.client.model.JitPendingRequestResponse;
+import io.lumoauth.client.model.JitRedeemRequest;
+import io.lumoauth.client.model.JitRedeemResponse;
 import io.lumoauth.client.model.ListPendingRequestsResponse;
 import io.lumoauth.client.model.RequestPermissionRequest;
 import io.lumoauth.client.model.RequestPermissionResponse;
@@ -1164,6 +1167,319 @@ public class JitApi {
         return localVarCall;
     }
     /**
+     * Build call for jitPendingRequest
+     * @param orgId  (required)
+     * @param requestId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The pending request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The caller belongs to another organization, lacks jit.approve (and the request does not wait for their consent), or is outside the audience of the agent. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Organization or request not found. </td><td>  -  </td></tr>
+        <tr><td> 410 </td><td> request_not_pending: the request was decided, cancelled or has expired. &#x60;status&#x60; names its state. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many review calls. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call jitPendingRequestCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String requestId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/jit/pending/{requestId}"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
+            .replace("{" + "requestId" + "}", localVarApiClient.escapeString(requestId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call jitPendingRequestValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String requestId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling jitPendingRequest(Async)");
+        }
+
+        // verify the required parameter 'requestId' is set
+        if (requestId == null) {
+            throw new ApiException("Missing the required parameter 'requestId' when calling jitPendingRequest(Async)");
+        }
+
+        return jitPendingRequestCall(orgId, requestId, _callback);
+
+    }
+
+    /**
+     * One pending request of the review inbox
+     * Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+     * @param orgId  (required)
+     * @param requestId  (required)
+     * @return JitPendingRequestResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The pending request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The caller belongs to another organization, lacks jit.approve (and the request does not wait for their consent), or is outside the audience of the agent. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Organization or request not found. </td><td>  -  </td></tr>
+        <tr><td> 410 </td><td> request_not_pending: the request was decided, cancelled or has expired. &#x60;status&#x60; names its state. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many review calls. </td><td>  -  </td></tr>
+     </table>
+     */
+    public JitPendingRequestResponse jitPendingRequest(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String requestId) throws ApiException {
+        ApiResponse<JitPendingRequestResponse> localVarResp = jitPendingRequestWithHttpInfo(orgId, requestId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * One pending request of the review inbox
+     * Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+     * @param orgId  (required)
+     * @param requestId  (required)
+     * @return ApiResponse&lt;JitPendingRequestResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The pending request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The caller belongs to another organization, lacks jit.approve (and the request does not wait for their consent), or is outside the audience of the agent. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Organization or request not found. </td><td>  -  </td></tr>
+        <tr><td> 410 </td><td> request_not_pending: the request was decided, cancelled or has expired. &#x60;status&#x60; names its state. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many review calls. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<JitPendingRequestResponse> jitPendingRequestWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String requestId) throws ApiException {
+        okhttp3.Call localVarCall = jitPendingRequestValidateBeforeCall(orgId, requestId, null);
+        Type localVarReturnType = new TypeToken<JitPendingRequestResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * One pending request of the review inbox (asynchronously)
+     * Returns one request that waits for a decision, in the shape of a row of GET /jit/pending. For a reviewer (&#x60;jit.approve&#x60;), and for the user whose own consent the request waits for. &#x60;can_decide&#x60; says whether the caller&#39;s approve or deny would be accepted, and &#x60;reason&#x60; why not.
+     * @param orgId  (required)
+     * @param requestId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The pending request. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The caller belongs to another organization, lacks jit.approve (and the request does not wait for their consent), or is outside the audience of the agent. </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Organization or request not found. </td><td>  -  </td></tr>
+        <tr><td> 410 </td><td> request_not_pending: the request was decided, cancelled or has expired. &#x60;status&#x60; names its state. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many review calls. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call jitPendingRequestAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String requestId, final ApiCallback<JitPendingRequestResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = jitPendingRequestValidateBeforeCall(orgId, requestId, _callback);
+        Type localVarReturnType = new TypeToken<JitPendingRequestResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for jitRedeem
+     * @param orgId  (required)
+     * @param jitRedeemRequest  (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The use is spent. Run the call. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Do not run the call. &#x60;invalid_request&#x60; (malformed JSON or member, see &#x60;field&#x60;), &#x60;call_required&#x60; (the grant is bound to a call and no digest was sent) or &#x60;amount_required&#x60;. The body carries &#x60;redeemed: false&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Invalid or missing token. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Do not run the call. &#x60;call_mismatch&#x60; (the digest is not the approved one), &#x60;amount_mismatch&#x60; (above the approved amount or another currency) or &#x60;grant_used&#x60; (every use is spent). The body carries &#x60;redeemed: false&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 410 </td><td> Do not run the call. &#x60;grant_not_active&#x60;: the grant expired, was revoked, or its task has ended. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Do not run the call. &#x60;limit_exceeded&#x60; (a limit rule of the organization, with &#x60;limit&#x60; and &#x60;Retry-After&#x60;) or &#x60;rate_limit_exceeded&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Do not run the call. The redemption could not be recorded. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call jitRedeemCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable JitRedeemRequest jitRedeemRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = jitRedeemRequest;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/jit/redeem"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call jitRedeemValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable JitRedeemRequest jitRedeemRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling jitRedeem(Async)");
+        }
+
+        return jitRedeemCall(orgId, jitRedeemRequest, _callback);
+
+    }
+
+    /**
+     * Spend one use of a just-in-time grant, for one exact call.
+     * The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+     * @param orgId  (required)
+     * @param jitRedeemRequest  (optional)
+     * @return JitRedeemResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The use is spent. Run the call. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Do not run the call. &#x60;invalid_request&#x60; (malformed JSON or member, see &#x60;field&#x60;), &#x60;call_required&#x60; (the grant is bound to a call and no digest was sent) or &#x60;amount_required&#x60;. The body carries &#x60;redeemed: false&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Invalid or missing token. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Do not run the call. &#x60;call_mismatch&#x60; (the digest is not the approved one), &#x60;amount_mismatch&#x60; (above the approved amount or another currency) or &#x60;grant_used&#x60; (every use is spent). The body carries &#x60;redeemed: false&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 410 </td><td> Do not run the call. &#x60;grant_not_active&#x60;: the grant expired, was revoked, or its task has ended. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Do not run the call. &#x60;limit_exceeded&#x60; (a limit rule of the organization, with &#x60;limit&#x60; and &#x60;Retry-After&#x60;) or &#x60;rate_limit_exceeded&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Do not run the call. The redemption could not be recorded. </td><td>  -  </td></tr>
+     </table>
+     */
+    public JitRedeemResponse jitRedeem(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable JitRedeemRequest jitRedeemRequest) throws ApiException {
+        ApiResponse<JitRedeemResponse> localVarResp = jitRedeemWithHttpInfo(orgId, jitRedeemRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Spend one use of a just-in-time grant, for one exact call.
+     * The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+     * @param orgId  (required)
+     * @param jitRedeemRequest  (optional)
+     * @return ApiResponse&lt;JitRedeemResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The use is spent. Run the call. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Do not run the call. &#x60;invalid_request&#x60; (malformed JSON or member, see &#x60;field&#x60;), &#x60;call_required&#x60; (the grant is bound to a call and no digest was sent) or &#x60;amount_required&#x60;. The body carries &#x60;redeemed: false&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Invalid or missing token. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Do not run the call. &#x60;call_mismatch&#x60; (the digest is not the approved one), &#x60;amount_mismatch&#x60; (above the approved amount or another currency) or &#x60;grant_used&#x60; (every use is spent). The body carries &#x60;redeemed: false&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 410 </td><td> Do not run the call. &#x60;grant_not_active&#x60;: the grant expired, was revoked, or its task has ended. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Do not run the call. &#x60;limit_exceeded&#x60; (a limit rule of the organization, with &#x60;limit&#x60; and &#x60;Retry-After&#x60;) or &#x60;rate_limit_exceeded&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Do not run the call. The redemption could not be recorded. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<JitRedeemResponse> jitRedeemWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable JitRedeemRequest jitRedeemRequest) throws ApiException {
+        okhttp3.Call localVarCall = jitRedeemValidateBeforeCall(orgId, jitRedeemRequest, null);
+        Type localVarReturnType = new TypeToken<JitRedeemResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Spend one use of a just-in-time grant, for one exact call. (asynchronously)
+     * The enforcement point (an MCP server, a proxy, an SDK adapter, your API) calls this BEFORE it runs the call, and runs the call only when the answer is 200 with &#x60;redeemed: true&#x60;.
+     * @param orgId  (required)
+     * @param jitRedeemRequest  (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The use is spent. Run the call. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Do not run the call. &#x60;invalid_request&#x60; (malformed JSON or member, see &#x60;field&#x60;), &#x60;call_required&#x60; (the grant is bound to a call and no digest was sent) or &#x60;amount_required&#x60;. The body carries &#x60;redeemed: false&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Invalid or missing token. </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Do not run the call. &#x60;call_mismatch&#x60; (the digest is not the approved one), &#x60;amount_mismatch&#x60; (above the approved amount or another currency) or &#x60;grant_used&#x60; (every use is spent). The body carries &#x60;redeemed: false&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 410 </td><td> Do not run the call. &#x60;grant_not_active&#x60;: the grant expired, was revoked, or its task has ended. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Do not run the call. &#x60;limit_exceeded&#x60; (a limit rule of the organization, with &#x60;limit&#x60; and &#x60;Retry-After&#x60;) or &#x60;rate_limit_exceeded&#x60;. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Do not run the call. The redemption could not be recorded. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call jitRedeemAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable JitRedeemRequest jitRedeemRequest, final ApiCallback<JitRedeemResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = jitRedeemValidateBeforeCall(orgId, jitRedeemRequest, _callback);
+        Type localVarReturnType = new TypeToken<JitRedeemResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for listPendingRequests
      * @param orgId  (required)
      * @param _callback Callback for upload/download progress
@@ -1173,7 +1489,7 @@ public class JitApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Pending HITL requests the caller may act on. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Pending HITL requests the caller may see. Each row carries &#x60;can_decide&#x60; (whether the caller&#39;s approve or deny would be accepted now) and &#x60;reason&#x60; (why not: &#x60;agent_owner&#x60;, &#x60;on_own_behalf&#x60;, &#x60;outside_agent_audience&#x60;, &#x60;account_inactive&#x60;, &#x60;missing_permission&#x60;; null when &#x60;can_decide&#x60; is true) with &#x60;reason_description&#x60;. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The caller belongs to another organization or lacks jit.approve. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization not found. </td><td>  -  </td></tr>
@@ -1245,7 +1561,7 @@ public class JitApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Pending HITL requests the caller may act on. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Pending HITL requests the caller may see. Each row carries &#x60;can_decide&#x60; (whether the caller&#39;s approve or deny would be accepted now) and &#x60;reason&#x60; (why not: &#x60;agent_owner&#x60;, &#x60;on_own_behalf&#x60;, &#x60;outside_agent_audience&#x60;, &#x60;account_inactive&#x60;, &#x60;missing_permission&#x60;; null when &#x60;can_decide&#x60; is true) with &#x60;reason_description&#x60;. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The caller belongs to another organization or lacks jit.approve. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization not found. </td><td>  -  </td></tr>
@@ -1266,7 +1582,7 @@ public class JitApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Pending HITL requests the caller may act on. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Pending HITL requests the caller may see. Each row carries &#x60;can_decide&#x60; (whether the caller&#39;s approve or deny would be accepted now) and &#x60;reason&#x60; (why not: &#x60;agent_owner&#x60;, &#x60;on_own_behalf&#x60;, &#x60;outside_agent_audience&#x60;, &#x60;account_inactive&#x60;, &#x60;missing_permission&#x60;; null when &#x60;can_decide&#x60; is true) with &#x60;reason_description&#x60;. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The caller belongs to another organization or lacks jit.approve. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization not found. </td><td>  -  </td></tr>
@@ -1289,7 +1605,7 @@ public class JitApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Pending HITL requests the caller may act on. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Pending HITL requests the caller may see. Each row carries &#x60;can_decide&#x60; (whether the caller&#39;s approve or deny would be accepted now) and &#x60;reason&#x60; (why not: &#x60;agent_owner&#x60;, &#x60;on_own_behalf&#x60;, &#x60;outside_agent_audience&#x60;, &#x60;account_inactive&#x60;, &#x60;missing_permission&#x60;; null when &#x60;can_decide&#x60; is true) with &#x60;reason_description&#x60;. </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication required. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The caller belongs to another organization or lacks jit.approve. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> Organization not found. </td><td>  -  </td></tr>

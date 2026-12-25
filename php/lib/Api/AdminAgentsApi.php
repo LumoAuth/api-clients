@@ -75,6 +75,21 @@ class AdminAgentsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'adminAgentLimitsCreate' => [
+            'application/json',
+        ],
+        'adminAgentLimitsDelete' => [
+            'application/json',
+        ],
+        'adminAgentLimitsGet' => [
+            'application/json',
+        ],
+        'adminAgentLimitsList' => [
+            'application/json',
+        ],
+        'adminAgentLimitsUpdate' => [
+            'application/json',
+        ],
         'adminAgentsActivate' => [
             'application/json',
         ],
@@ -172,6 +187,1513 @@ class AdminAgentsApi
     public function getConfig()
     {
         return $this->config;
+    }
+
+    /**
+     * Operation adminAgentLimitsCreate
+     *
+     * Create a limit rule
+     *
+     * @param  string $orgId orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateRequest $adminAgentLimitsCreateRequest adminAgentLimitsCreateRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsCreate'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse
+     */
+    public function adminAgentLimitsCreate($orgId, $adminAgentLimitsCreateRequest, string $contentType = self::contentTypes['adminAgentLimitsCreate'][0])
+    {
+        list($response) = $this->adminAgentLimitsCreateWithHttpInfo($orgId, $adminAgentLimitsCreateRequest, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation adminAgentLimitsCreateWithHttpInfo
+     *
+     * Create a limit rule
+     *
+     * @param  string $orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateRequest $adminAgentLimitsCreateRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsCreate'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function adminAgentLimitsCreateWithHttpInfo($orgId, $adminAgentLimitsCreateRequest, string $contentType = self::contentTypes['adminAgentLimitsCreate'][0])
+    {
+        $request = $this->adminAgentLimitsCreateRequest($orgId, $adminAgentLimitsCreateRequest, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 201:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation adminAgentLimitsCreateAsync
+     *
+     * Create a limit rule
+     *
+     * @param  string $orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateRequest $adminAgentLimitsCreateRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminAgentLimitsCreateAsync($orgId, $adminAgentLimitsCreateRequest, string $contentType = self::contentTypes['adminAgentLimitsCreate'][0])
+    {
+        return $this->adminAgentLimitsCreateAsyncWithHttpInfo($orgId, $adminAgentLimitsCreateRequest, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation adminAgentLimitsCreateAsyncWithHttpInfo
+     *
+     * Create a limit rule
+     *
+     * @param  string $orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateRequest $adminAgentLimitsCreateRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminAgentLimitsCreateAsyncWithHttpInfo($orgId, $adminAgentLimitsCreateRequest, string $contentType = self::contentTypes['adminAgentLimitsCreate'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse';
+        $request = $this->adminAgentLimitsCreateRequest($orgId, $adminAgentLimitsCreateRequest, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'adminAgentLimitsCreate'
+     *
+     * @param  string $orgId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateRequest $adminAgentLimitsCreateRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsCreate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function adminAgentLimitsCreateRequest($orgId, $adminAgentLimitsCreateRequest, string $contentType = self::contentTypes['adminAgentLimitsCreate'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling adminAgentLimitsCreate'
+            );
+        }
+
+        // verify the required parameter 'adminAgentLimitsCreateRequest' is set
+        if ($adminAgentLimitsCreateRequest === null || (is_array($adminAgentLimitsCreateRequest) && count($adminAgentLimitsCreateRequest) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $adminAgentLimitsCreateRequest when calling adminAgentLimitsCreate'
+            );
+        }
+
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/agent-limits';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($adminAgentLimitsCreateRequest)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($adminAgentLimitsCreateRequest));
+            } else {
+                $httpBody = $adminAgentLimitsCreateRequest;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation adminAgentLimitsDelete
+     *
+     * Delete a limit rule
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $limitId limitId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsDelete'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\MessageResponse
+     */
+    public function adminAgentLimitsDelete($orgId, $limitId, string $contentType = self::contentTypes['adminAgentLimitsDelete'][0])
+    {
+        list($response) = $this->adminAgentLimitsDeleteWithHttpInfo($orgId, $limitId, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation adminAgentLimitsDeleteWithHttpInfo
+     *
+     * Delete a limit rule
+     *
+     * @param  string $orgId (required)
+     * @param  string $limitId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsDelete'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\MessageResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function adminAgentLimitsDeleteWithHttpInfo($orgId, $limitId, string $contentType = self::contentTypes['adminAgentLimitsDelete'][0])
+    {
+        $request = $this->adminAgentLimitsDeleteRequest($orgId, $limitId, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\MessageResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\MessageResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\MessageResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation adminAgentLimitsDeleteAsync
+     *
+     * Delete a limit rule
+     *
+     * @param  string $orgId (required)
+     * @param  string $limitId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsDelete'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminAgentLimitsDeleteAsync($orgId, $limitId, string $contentType = self::contentTypes['adminAgentLimitsDelete'][0])
+    {
+        return $this->adminAgentLimitsDeleteAsyncWithHttpInfo($orgId, $limitId, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation adminAgentLimitsDeleteAsyncWithHttpInfo
+     *
+     * Delete a limit rule
+     *
+     * @param  string $orgId (required)
+     * @param  string $limitId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsDelete'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminAgentLimitsDeleteAsyncWithHttpInfo($orgId, $limitId, string $contentType = self::contentTypes['adminAgentLimitsDelete'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\MessageResponse';
+        $request = $this->adminAgentLimitsDeleteRequest($orgId, $limitId, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'adminAgentLimitsDelete'
+     *
+     * @param  string $orgId (required)
+     * @param  string $limitId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsDelete'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function adminAgentLimitsDeleteRequest($orgId, $limitId, string $contentType = self::contentTypes['adminAgentLimitsDelete'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling adminAgentLimitsDelete'
+            );
+        }
+
+        // verify the required parameter 'limitId' is set
+        if ($limitId === null || (is_array($limitId) && count($limitId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $limitId when calling adminAgentLimitsDelete'
+            );
+        }
+        if (!preg_match("/lim_[0-9a-f]{16}/", $limitId)) {
+            throw new \InvalidArgumentException("invalid value for \"limitId\" when calling AdminAgentsApi.adminAgentLimitsDelete, must conform to the pattern /lim_[0-9a-f]{16}/.");
+        }
+        
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($limitId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'limitId' . '}',
+                ObjectSerializer::toPathValue($limitId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation adminAgentLimitsGet
+     *
+     * Get a limit rule
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $limitId limitId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsGet'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse
+     */
+    public function adminAgentLimitsGet($orgId, $limitId, string $contentType = self::contentTypes['adminAgentLimitsGet'][0])
+    {
+        list($response) = $this->adminAgentLimitsGetWithHttpInfo($orgId, $limitId, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation adminAgentLimitsGetWithHttpInfo
+     *
+     * Get a limit rule
+     *
+     * @param  string $orgId (required)
+     * @param  string $limitId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsGet'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function adminAgentLimitsGetWithHttpInfo($orgId, $limitId, string $contentType = self::contentTypes['adminAgentLimitsGet'][0])
+    {
+        $request = $this->adminAgentLimitsGetRequest($orgId, $limitId, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation adminAgentLimitsGetAsync
+     *
+     * Get a limit rule
+     *
+     * @param  string $orgId (required)
+     * @param  string $limitId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsGet'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminAgentLimitsGetAsync($orgId, $limitId, string $contentType = self::contentTypes['adminAgentLimitsGet'][0])
+    {
+        return $this->adminAgentLimitsGetAsyncWithHttpInfo($orgId, $limitId, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation adminAgentLimitsGetAsyncWithHttpInfo
+     *
+     * Get a limit rule
+     *
+     * @param  string $orgId (required)
+     * @param  string $limitId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsGet'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminAgentLimitsGetAsyncWithHttpInfo($orgId, $limitId, string $contentType = self::contentTypes['adminAgentLimitsGet'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse';
+        $request = $this->adminAgentLimitsGetRequest($orgId, $limitId, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'adminAgentLimitsGet'
+     *
+     * @param  string $orgId (required)
+     * @param  string $limitId (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsGet'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function adminAgentLimitsGetRequest($orgId, $limitId, string $contentType = self::contentTypes['adminAgentLimitsGet'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling adminAgentLimitsGet'
+            );
+        }
+
+        // verify the required parameter 'limitId' is set
+        if ($limitId === null || (is_array($limitId) && count($limitId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $limitId when calling adminAgentLimitsGet'
+            );
+        }
+        if (!preg_match("/lim_[0-9a-f]{16}/", $limitId)) {
+            throw new \InvalidArgumentException("invalid value for \"limitId\" when calling AdminAgentsApi.adminAgentLimitsGet, must conform to the pattern /lim_[0-9a-f]{16}/.");
+        }
+        
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($limitId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'limitId' . '}',
+                ObjectSerializer::toPathValue($limitId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation adminAgentLimitsList
+     *
+     * List limit rules
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string|null $agentId Only the rules written for this agent. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsList'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\AdminAgentLimitsListResponse
+     */
+    public function adminAgentLimitsList($orgId, $agentId = null, string $contentType = self::contentTypes['adminAgentLimitsList'][0])
+    {
+        list($response) = $this->adminAgentLimitsListWithHttpInfo($orgId, $agentId, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation adminAgentLimitsListWithHttpInfo
+     *
+     * List limit rules
+     *
+     * @param  string $orgId (required)
+     * @param  string|null $agentId Only the rules written for this agent. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsList'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\AdminAgentLimitsListResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function adminAgentLimitsListWithHttpInfo($orgId, $agentId = null, string $contentType = self::contentTypes['adminAgentLimitsList'][0])
+    {
+        $request = $this->adminAgentLimitsListRequest($orgId, $agentId, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\AdminAgentLimitsListResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\AdminAgentLimitsListResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\AdminAgentLimitsListResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation adminAgentLimitsListAsync
+     *
+     * List limit rules
+     *
+     * @param  string $orgId (required)
+     * @param  string|null $agentId Only the rules written for this agent. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminAgentLimitsListAsync($orgId, $agentId = null, string $contentType = self::contentTypes['adminAgentLimitsList'][0])
+    {
+        return $this->adminAgentLimitsListAsyncWithHttpInfo($orgId, $agentId, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation adminAgentLimitsListAsyncWithHttpInfo
+     *
+     * List limit rules
+     *
+     * @param  string $orgId (required)
+     * @param  string|null $agentId Only the rules written for this agent. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminAgentLimitsListAsyncWithHttpInfo($orgId, $agentId = null, string $contentType = self::contentTypes['adminAgentLimitsList'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\AdminAgentLimitsListResponse';
+        $request = $this->adminAgentLimitsListRequest($orgId, $agentId, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'adminAgentLimitsList'
+     *
+     * @param  string $orgId (required)
+     * @param  string|null $agentId Only the rules written for this agent. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsList'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function adminAgentLimitsListRequest($orgId, $agentId = null, string $contentType = self::contentTypes['adminAgentLimitsList'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling adminAgentLimitsList'
+            );
+        }
+
+
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/agent-limits';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $agentId,
+            'agent_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation adminAgentLimitsUpdate
+     *
+     * Change a limit rule
+     *
+     * @param  string $orgId orgId (required)
+     * @param  string $limitId limitId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminAgentLimitsUpdateRequest $adminAgentLimitsUpdateRequest adminAgentLimitsUpdateRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsUpdate'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse
+     */
+    public function adminAgentLimitsUpdate($orgId, $limitId, $adminAgentLimitsUpdateRequest, string $contentType = self::contentTypes['adminAgentLimitsUpdate'][0])
+    {
+        list($response) = $this->adminAgentLimitsUpdateWithHttpInfo($orgId, $limitId, $adminAgentLimitsUpdateRequest, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation adminAgentLimitsUpdateWithHttpInfo
+     *
+     * Change a limit rule
+     *
+     * @param  string $orgId (required)
+     * @param  string $limitId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminAgentLimitsUpdateRequest $adminAgentLimitsUpdateRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsUpdate'] to see the possible values for this operation
+     *
+     * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function adminAgentLimitsUpdateWithHttpInfo($orgId, $limitId, $adminAgentLimitsUpdateRequest, string $contentType = self::contentTypes['adminAgentLimitsUpdate'][0])
+    {
+        $request = $this->adminAgentLimitsUpdateRequest($orgId, $limitId, $adminAgentLimitsUpdateRequest, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation adminAgentLimitsUpdateAsync
+     *
+     * Change a limit rule
+     *
+     * @param  string $orgId (required)
+     * @param  string $limitId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminAgentLimitsUpdateRequest $adminAgentLimitsUpdateRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsUpdate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminAgentLimitsUpdateAsync($orgId, $limitId, $adminAgentLimitsUpdateRequest, string $contentType = self::contentTypes['adminAgentLimitsUpdate'][0])
+    {
+        return $this->adminAgentLimitsUpdateAsyncWithHttpInfo($orgId, $limitId, $adminAgentLimitsUpdateRequest, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation adminAgentLimitsUpdateAsyncWithHttpInfo
+     *
+     * Change a limit rule
+     *
+     * @param  string $orgId (required)
+     * @param  string $limitId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminAgentLimitsUpdateRequest $adminAgentLimitsUpdateRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsUpdate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function adminAgentLimitsUpdateAsyncWithHttpInfo($orgId, $limitId, $adminAgentLimitsUpdateRequest, string $contentType = self::contentTypes['adminAgentLimitsUpdate'][0])
+    {
+        $returnType = '\LumoAuth\ApiClient\Model\AdminAgentLimitsCreateResponse';
+        $request = $this->adminAgentLimitsUpdateRequest($orgId, $limitId, $adminAgentLimitsUpdateRequest, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'adminAgentLimitsUpdate'
+     *
+     * @param  string $orgId (required)
+     * @param  string $limitId (required)
+     * @param  \LumoAuth\ApiClient\Model\AdminAgentLimitsUpdateRequest $adminAgentLimitsUpdateRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAgentLimitsUpdate'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function adminAgentLimitsUpdateRequest($orgId, $limitId, $adminAgentLimitsUpdateRequest, string $contentType = self::contentTypes['adminAgentLimitsUpdate'][0])
+    {
+
+        // verify the required parameter 'orgId' is set
+        if ($orgId === null || (is_array($orgId) && count($orgId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $orgId when calling adminAgentLimitsUpdate'
+            );
+        }
+
+        // verify the required parameter 'limitId' is set
+        if ($limitId === null || (is_array($limitId) && count($limitId) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $limitId when calling adminAgentLimitsUpdate'
+            );
+        }
+        if (!preg_match("/lim_[0-9a-f]{16}/", $limitId)) {
+            throw new \InvalidArgumentException("invalid value for \"limitId\" when calling AdminAgentsApi.adminAgentLimitsUpdate, must conform to the pattern /lim_[0-9a-f]{16}/.");
+        }
+        
+        // verify the required parameter 'adminAgentLimitsUpdateRequest' is set
+        if ($adminAgentLimitsUpdateRequest === null || (is_array($adminAgentLimitsUpdateRequest) && count($adminAgentLimitsUpdateRequest) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $adminAgentLimitsUpdateRequest when calling adminAgentLimitsUpdate'
+            );
+        }
+
+
+        $resourcePath = '/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($orgId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'orgId' . '}',
+                ObjectSerializer::toPathValue($orgId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($limitId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'limitId' . '}',
+                ObjectSerializer::toPathValue($limitId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($adminAgentLimitsUpdateRequest)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($adminAgentLimitsUpdateRequest));
+            } else {
+                $httpBody = $adminAgentLimitsUpdateRequest;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PATCH',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
     }
 
     /**

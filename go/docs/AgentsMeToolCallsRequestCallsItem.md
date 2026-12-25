@@ -13,6 +13,9 @@ Name | Type | Description | Notes
 **AuditId** | Pointer to **string** | audit_id of the Ask API answer that allowed or denied the call. | [optional] 
 **OccurredAt** | Pointer to **time.Time** | When the call ran; within the last 24 hours. | [optional] 
 **ErrorCode** | Pointer to **string** | A short code for a failed call, never a message. | [optional] 
+**ActionId** | Pointer to **string** | The action_id of the LumoAuth decision that this call followed (Ask API answer, or the Lumo-Action-Id response header). Joins the report to that decision in the action record. It must be a decision recorded for this agent. | [optional] 
+**TaskId** | Pointer to **string** | The task that the call belongs to. | [optional] 
+**Traceparent** | Pointer to **string** | W3C trace context of this call, for a report that is sent later or in a batch. Without it the traceparent header of the report request is used. | [optional] 
 
 ## Methods
 
@@ -247,6 +250,81 @@ SetErrorCode sets ErrorCode field to given value.
 `func (o *AgentsMeToolCallsRequestCallsItem) HasErrorCode() bool`
 
 HasErrorCode returns a boolean if a field has been set.
+
+### GetActionId
+
+`func (o *AgentsMeToolCallsRequestCallsItem) GetActionId() string`
+
+GetActionId returns the ActionId field if non-nil, zero value otherwise.
+
+### GetActionIdOk
+
+`func (o *AgentsMeToolCallsRequestCallsItem) GetActionIdOk() (*string, bool)`
+
+GetActionIdOk returns a tuple with the ActionId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetActionId
+
+`func (o *AgentsMeToolCallsRequestCallsItem) SetActionId(v string)`
+
+SetActionId sets ActionId field to given value.
+
+### HasActionId
+
+`func (o *AgentsMeToolCallsRequestCallsItem) HasActionId() bool`
+
+HasActionId returns a boolean if a field has been set.
+
+### GetTaskId
+
+`func (o *AgentsMeToolCallsRequestCallsItem) GetTaskId() string`
+
+GetTaskId returns the TaskId field if non-nil, zero value otherwise.
+
+### GetTaskIdOk
+
+`func (o *AgentsMeToolCallsRequestCallsItem) GetTaskIdOk() (*string, bool)`
+
+GetTaskIdOk returns a tuple with the TaskId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTaskId
+
+`func (o *AgentsMeToolCallsRequestCallsItem) SetTaskId(v string)`
+
+SetTaskId sets TaskId field to given value.
+
+### HasTaskId
+
+`func (o *AgentsMeToolCallsRequestCallsItem) HasTaskId() bool`
+
+HasTaskId returns a boolean if a field has been set.
+
+### GetTraceparent
+
+`func (o *AgentsMeToolCallsRequestCallsItem) GetTraceparent() string`
+
+GetTraceparent returns the Traceparent field if non-nil, zero value otherwise.
+
+### GetTraceparentOk
+
+`func (o *AgentsMeToolCallsRequestCallsItem) GetTraceparentOk() (*string, bool)`
+
+GetTraceparentOk returns a tuple with the Traceparent field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTraceparent
+
+`func (o *AgentsMeToolCallsRequestCallsItem) SetTraceparent(v string)`
+
+SetTraceparent sets Traceparent field to given value.
+
+### HasTraceparent
+
+`func (o *AgentsMeToolCallsRequestCallsItem) HasTraceparent() bool`
+
+HasTraceparent returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

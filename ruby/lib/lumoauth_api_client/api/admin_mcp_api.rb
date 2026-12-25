@@ -536,6 +536,394 @@ module LumoAuthApiClient
       return data, status_code, headers
     end
 
+    # Create or replace the server key of an MCP server
+    # The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (`server_key`, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With `public_key` it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [AdminMcpServersServerKeyCreateRequest] :admin_mcp_servers_server_key_create_request 
+    # @return [AdminMcpServersServerKeyCreateResponse]
+    def admin_mcp_servers_server_key_create(org_id, server_id, opts = {})
+      data, _status_code, _headers = admin_mcp_servers_server_key_create_with_http_info(org_id, server_id, opts)
+      data
+    end
+
+    # Create or replace the server key of an MCP server
+    # The server key is the credential with which the MCP server asks LumoAuth as itself: for the stop check before a tool runs, for per-tool decisions and to report its tools. Without a body LumoAuth creates an Ed25519 key pair, returns the private half once (&#x60;server_key&#x60;, for the environment value LUMOAUTH_MCP_SERVER_KEY) and stores only the public half. With &#x60;public_key&#x60; it registers a key pair that you created yourself. A key that this call replaces stays valid for 24 hours, so you can deploy the new one without a gap.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [AdminMcpServersServerKeyCreateRequest] :admin_mcp_servers_server_key_create_request 
+    # @return [Array<(AdminMcpServersServerKeyCreateResponse, Integer, Hash)>] AdminMcpServersServerKeyCreateResponse data, response status code and response headers
+    def admin_mcp_servers_server_key_create_with_http_info(org_id, server_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminMcpApi.admin_mcp_servers_server_key_create ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminMcpApi.admin_mcp_servers_server_key_create"
+      end
+      # verify the required parameter 'server_id' is set
+      if @api_client.config.client_side_validation && server_id.nil?
+        fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_server_key_create"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'admin_mcp_servers_server_key_create_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AdminMcpServersServerKeyCreateResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminMcpApi.admin_mcp_servers_server_key_create",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminMcpApi#admin_mcp_servers_server_key_create\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Remove every server key of an MCP server
+    # After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [MessageResponse]
+    def admin_mcp_servers_server_key_revoke(org_id, server_id, opts = {})
+      data, _status_code, _headers = admin_mcp_servers_server_key_revoke_with_http_info(org_id, server_id, opts)
+      data
+    end
+
+    # Remove every server key of an MCP server
+    # After this the MCP server can no longer ask LumoAuth as itself. A server that still runs with the removed key then refuses tool calls until a new key is deployed.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(MessageResponse, Integer, Hash)>] MessageResponse data, response status code and response headers
+    def admin_mcp_servers_server_key_revoke_with_http_info(org_id, server_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminMcpApi.admin_mcp_servers_server_key_revoke ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminMcpApi.admin_mcp_servers_server_key_revoke"
+      end
+      # verify the required parameter 'server_id' is set
+      if @api_client.config.client_side_validation && server_id.nil?
+        fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_server_key_revoke"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MessageResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminMcpApi.admin_mcp_servers_server_key_revoke",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminMcpApi#admin_mcp_servers_server_key_revoke\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Approve tool definitions of an MCP server
+    # Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (`waiting_hash` from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send `\"all\": true` with `waiting_version` from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries `waiting_version` and `waiting` (name and hash of each waiting definition) as they are now.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param admin_mcp_servers_tools_approve_request [AdminMcpServersToolsApproveRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [AdminMcpServersToolsApproveResponse]
+    def admin_mcp_servers_tools_approve(org_id, server_id, admin_mcp_servers_tools_approve_request, opts = {})
+      data, _status_code, _headers = admin_mcp_servers_tools_approve_with_http_info(org_id, server_id, admin_mcp_servers_tools_approve_request, opts)
+      data
+    end
+
+    # Approve tool definitions of an MCP server
+    # Makes a waiting definition the approved one (the pin). Name each tool with the hash that you reviewed (&#x60;waiting_hash&#x60; from the tool list): if the server reported another definition in the meantime the call answers 409 and approves nothing. To approve everything that waits, send &#x60;\&quot;all\&quot;: true&#x60; with &#x60;waiting_version&#x60; from the tool list that you reviewed: if anything was added to, changed in or taken out of the waiting list since then, the call answers 409 and approves nothing. A 409 carries &#x60;waiting_version&#x60; and &#x60;waiting&#x60; (name and hash of each waiting definition) as they are now.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param admin_mcp_servers_tools_approve_request [AdminMcpServersToolsApproveRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(AdminMcpServersToolsApproveResponse, Integer, Hash)>] AdminMcpServersToolsApproveResponse data, response status code and response headers
+    def admin_mcp_servers_tools_approve_with_http_info(org_id, server_id, admin_mcp_servers_tools_approve_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminMcpApi.admin_mcp_servers_tools_approve ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminMcpApi.admin_mcp_servers_tools_approve"
+      end
+      # verify the required parameter 'server_id' is set
+      if @api_client.config.client_side_validation && server_id.nil?
+        fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_tools_approve"
+      end
+      # verify the required parameter 'admin_mcp_servers_tools_approve_request' is set
+      if @api_client.config.client_side_validation && admin_mcp_servers_tools_approve_request.nil?
+        fail ArgumentError, "Missing the required parameter 'admin_mcp_servers_tools_approve_request' when calling AdminMcpApi.admin_mcp_servers_tools_approve"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(admin_mcp_servers_tools_approve_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AdminMcpServersToolsApproveResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminMcpApi.admin_mcp_servers_tools_approve",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminMcpApi#admin_mcp_servers_tools_approve\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set the kind of a tool of an MCP server
+    # The kind (`read`, `write`, `execute`, `external`, `destructive` or `admin`) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. `kind: null` returns to that default. The list of tools shows the kind that they suggest now as `suggested_kind`.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param admin_mcp_servers_tools_kind_request [AdminMcpServersToolsKindRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [MessageResponse]
+    def admin_mcp_servers_tools_kind(org_id, server_id, admin_mcp_servers_tools_kind_request, opts = {})
+      data, _status_code, _headers = admin_mcp_servers_tools_kind_with_http_info(org_id, server_id, admin_mcp_servers_tools_kind_request, opts)
+      data
+    end
+
+    # Set the kind of a tool of an MCP server
+    # The kind (&#x60;read&#x60;, &#x60;write&#x60;, &#x60;execute&#x60;, &#x60;external&#x60;, &#x60;destructive&#x60; or &#x60;admin&#x60;) decides which rule of the per-tool grants applies to the tool. By default it is the kind that the name and the annotations of the tool suggested when its definition was approved. &#x60;kind: null&#x60; returns to that default. The list of tools shows the kind that they suggest now as &#x60;suggested_kind&#x60;.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param admin_mcp_servers_tools_kind_request [AdminMcpServersToolsKindRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(MessageResponse, Integer, Hash)>] MessageResponse data, response status code and response headers
+    def admin_mcp_servers_tools_kind_with_http_info(org_id, server_id, admin_mcp_servers_tools_kind_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminMcpApi.admin_mcp_servers_tools_kind ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminMcpApi.admin_mcp_servers_tools_kind"
+      end
+      # verify the required parameter 'server_id' is set
+      if @api_client.config.client_side_validation && server_id.nil?
+        fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_tools_kind"
+      end
+      # verify the required parameter 'admin_mcp_servers_tools_kind_request' is set
+      if @api_client.config.client_side_validation && admin_mcp_servers_tools_kind_request.nil?
+        fail ArgumentError, "Missing the required parameter 'admin_mcp_servers_tools_kind_request' when calling AdminMcpApi.admin_mcp_servers_tools_kind"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(admin_mcp_servers_tools_kind_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MessageResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminMcpApi.admin_mcp_servers_tools_kind",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminMcpApi#admin_mcp_servers_tools_kind\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List the tools of an MCP server (tool inventory)
+    # The tools that the MCP server reported, each with its state: `approved`, `new` (never approved) or `changed` (a definition that differs from the approved one waits). A tool whose name cannot be granted (`grantable: false`) stays `new`, has no `waiting_hash` and cannot be approved. `include=definitions` adds the approved and the waiting definition of each tool.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :include 
+    # @option opts [String] :state Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed.
+    # @return [AdminMcpServersToolsListResponse]
+    def admin_mcp_servers_tools_list(org_id, server_id, opts = {})
+      data, _status_code, _headers = admin_mcp_servers_tools_list_with_http_info(org_id, server_id, opts)
+      data
+    end
+
+    # List the tools of an MCP server (tool inventory)
+    # The tools that the MCP server reported, each with its state: &#x60;approved&#x60;, &#x60;new&#x60; (never approved) or &#x60;changed&#x60; (a definition that differs from the approved one waits). A tool whose name cannot be granted (&#x60;grantable: false&#x60;) stays &#x60;new&#x60;, has no &#x60;waiting_hash&#x60; and cannot be approved. &#x60;include&#x3D;definitions&#x60; adds the approved and the waiting definition of each tool.
+    # @param org_id [String] 
+    # @param server_id [String] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :include 
+    # @option opts [String] :state Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed.
+    # @return [Array<(AdminMcpServersToolsListResponse, Integer, Hash)>] AdminMcpServersToolsListResponse data, response status code and response headers
+    def admin_mcp_servers_tools_list_with_http_info(org_id, server_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdminMcpApi.admin_mcp_servers_tools_list ...'
+      end
+      # verify the required parameter 'org_id' is set
+      if @api_client.config.client_side_validation && org_id.nil?
+        fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminMcpApi.admin_mcp_servers_tools_list"
+      end
+      # verify the required parameter 'server_id' is set
+      if @api_client.config.client_side_validation && server_id.nil?
+        fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_tools_list"
+      end
+      allowable_values = ["definitions"]
+      if @api_client.config.client_side_validation && opts[:'include'] && !allowable_values.include?(opts[:'include'])
+        fail ArgumentError, "invalid value for \"include\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["approved", "new", "changed", "waiting"]
+      if @api_client.config.client_side_validation && opts[:'state'] && !allowable_values.include?(opts[:'state'])
+        fail ArgumentError, "invalid value for \"state\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'include'] = opts[:'include'] if !opts[:'include'].nil?
+      query_params[:'state'] = opts[:'state'] if !opts[:'state'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AdminMcpServersToolsListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth', 'BearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdminMcpApi.admin_mcp_servers_tools_list",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdminMcpApi#admin_mcp_servers_tools_list\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List the people allowed to call tools of an MCP server
     # One entry per user with a grant of their own. People who are allowed through a group relation are not listed.
     # @param org_id [String] 

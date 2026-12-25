@@ -101,6 +101,15 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'AuthorizationDetails'
+        /// </summary>
+        [Fact]
+        public void AuthorizationDetailsTest()
+        {
+            // TODO unit test for the property 'AuthorizationDetails'
+        }
+
+        /// <summary>
         /// Test the property 'Meta'
         /// </summary>
         [Fact]

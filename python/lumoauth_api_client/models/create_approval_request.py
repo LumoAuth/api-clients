@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from lumoauth_api_client.models.create_approval_request_authorization_details import CreateApprovalRequestAuthorizationDetails
 from lumoauth_api_client.models.create_approval_request_meta import CreateApprovalRequestMeta
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,10 +33,11 @@ class CreateApprovalRequest(BaseModel):
     task_id: Optional[StrictStr] = Field(default=None, description="Agent task identifier (<=128 chars).")
     reason: Optional[StrictStr] = Field(default=None, description="Human-readable action description (<=480 chars).")
     impact: Optional[StrictStr] = Field(default=None, description="One of low, medium, high, critical.")
-    on_behalf_of: Optional[StrictStr] = Field(default=None, description="User id or email the agent acts for (delegation required). When it is the agent's owner, the request also goes to the organization's Slack and Discord approval channels that have agent approvals switched on.")
+    on_behalf_of: Optional[StrictStr] = Field(default=None, description="Leave it out (or send null) to ask the agent's own owner: that form is on every plan, needs no delegation switch, always waits in the owner's approvals inbox in the portal, and counts against the plan's monthly agent approvals. A user id or email asks that user instead and needs \"May act on behalf of users\" on the agent, also when it names the owner. A request for the owner also goes to the owner's LumoAuth app and to the organization's Slack and Discord approval channels that have agent approvals switched on.")
     expires_in: Optional[Annotated[int, Field(le=600, strict=True, ge=60)]] = Field(default=120, description="Seconds the person has to answer (60-600, default 120). An integer outside the range is clamped.")
+    authorization_details: Optional[CreateApprovalRequestAuthorizationDetails] = None
     meta: Optional[CreateApprovalRequestMeta] = None
-    __properties: ClassVar[List[str]] = ["task_id", "reason", "impact", "on_behalf_of", "expires_in", "meta"]
+    __properties: ClassVar[List[str]] = ["task_id", "reason", "impact", "on_behalf_of", "expires_in", "authorization_details", "meta"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -76,9 +78,17 @@ class CreateApprovalRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of authorization_details
+        if self.authorization_details:
+            _dict['authorization_details'] = self.authorization_details.to_dict()
         # override the default output from pydantic by calling `to_dict()` of meta
         if self.meta:
             _dict['meta'] = self.meta.to_dict()
+        # set to None if on_behalf_of (nullable) is None
+        # and model_fields_set contains the field
+        if self.on_behalf_of is None and "on_behalf_of" in self.model_fields_set:
+            _dict['on_behalf_of'] = None
+
         return _dict
 
     @classmethod
@@ -96,6 +106,7 @@ class CreateApprovalRequest(BaseModel):
             "impact": obj.get("impact"),
             "on_behalf_of": obj.get("on_behalf_of"),
             "expires_in": obj.get("expires_in") if obj.get("expires_in") is not None else 120,
+            "authorization_details": CreateApprovalRequestAuthorizationDetails.from_dict(obj["authorization_details"]) if obj.get("authorization_details") is not None else None,
             "meta": CreateApprovalRequestMeta.from_dict(obj["meta"]) if obj.get("meta") is not None else None
         })
         return _obj

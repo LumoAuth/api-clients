@@ -38,11 +38,13 @@ namespace LumoAuth.ApiClient.Model
         /// </summary>
         /// <param name="identity">identity.</param>
         /// <param name="capabilities">capabilities.</param>
+        /// <param name="owner">owner.</param>
         /// <param name="workspace">workspace.</param>
-        public GetCurrentAgentResponse(GetCurrentAgentResponseIdentity identity = default, List<string> capabilities = default, GetCurrentAgentResponseWorkspace workspace = default)
+        public GetCurrentAgentResponse(GetCurrentAgentResponseIdentity identity = default, List<string> capabilities = default, GetCurrentAgentResponseOwner owner = default, GetCurrentAgentResponseWorkspace workspace = default)
         {
             this.Identity = identity;
             this.Capabilities = capabilities;
+            this.Owner = owner;
             this.Workspace = workspace;
         }
 
@@ -57,6 +59,12 @@ namespace LumoAuth.ApiClient.Model
         /// </summary>
         [DataMember(Name = "capabilities", EmitDefaultValue = false)]
         public List<string> Capabilities { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Owner
+        /// </summary>
+        [DataMember(Name = "owner", EmitDefaultValue = true)]
+        public GetCurrentAgentResponseOwner Owner { get; set; }
 
         /// <summary>
         /// Gets or Sets Workspace
@@ -74,6 +82,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("class GetCurrentAgentResponse {\n");
             sb.Append("  Identity: ").Append(Identity).Append("\n");
             sb.Append("  Capabilities: ").Append(Capabilities).Append("\n");
+            sb.Append("  Owner: ").Append(Owner).Append("\n");
             sb.Append("  Workspace: ").Append(Workspace).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

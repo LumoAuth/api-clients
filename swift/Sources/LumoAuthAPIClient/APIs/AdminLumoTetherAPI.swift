@@ -113,6 +113,122 @@ open class AdminLumoTetherAPI {
     }
 
     /**
+     List the inventory files of a Lumo Tether device
+     
+     - parameter orgId: (path)  
+     - parameter deviceId: (path)  
+     - parameter page: (query)  (optional, default to 1)
+     - parameter limit: (query)  (optional, default to 25)
+     - returns: AdminTetherDevicesListResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminTetherDevicesInventory(orgId: String, deviceId: String, page: Int? = nil, limit: Int? = nil) async throws -> AdminTetherDevicesListResponse {
+        return try await adminTetherDevicesInventoryWithRequestBuilder(orgId: orgId, deviceId: deviceId, page: page, limit: limit).execute().body
+    }
+
+    /**
+     List the inventory files of a Lumo Tether device
+     - GET /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory
+     - The instruction, rules, settings, hook, permission and MCP files that the device reported, system-level files first, then by OS account and path. The inventory holds paths, hashes and facts. It never holds the content of a file or the value of a secret: `secret_vars` are the names of the variables, headers or options that hold one. A path is `sha256:<hex>` when the collection policy hashes paths. Files that the device has not reported within the organization's retention period are not returned.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter deviceId: (path)  
+     - parameter page: (query)  (optional, default to 1)
+     - parameter limit: (query)  (optional, default to 25)
+     - returns: RequestBuilder<AdminTetherDevicesListResponse> 
+     */
+    open class func adminTetherDevicesInventoryWithRequestBuilder(orgId: String, deviceId: String, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<AdminTetherDevicesListResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let deviceIdPreEscape = "\(APIHelper.mapValueToPathItem(deviceId))"
+        let deviceIdPostEscape = deviceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{deviceId}", with: deviceIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AdminTetherDevicesListResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     List the inventory changes of a Lumo Tether device
+     
+     - parameter orgId: (path)  
+     - parameter deviceId: (path)  
+     - parameter page: (query)  (optional, default to 1)
+     - parameter limit: (query)  (optional, default to 25)
+     - returns: AdminTetherDevicesListResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminTetherDevicesInventoryChanges(orgId: String, deviceId: String, page: Int? = nil, limit: Int? = nil) async throws -> AdminTetherDevicesListResponse {
+        return try await adminTetherDevicesInventoryChangesWithRequestBuilder(orgId: orgId, deviceId: deviceId, page: page, limit: limit).execute().body
+    }
+
+    /**
+     List the inventory changes of a Lumo Tether device
+     - GET /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes
+     - What differed between two reports of the device, newest first: a new file, a changed file, a removed file, each with its findings (a new hook, a switch to acting without asking, a changed API address, a new or changed MCP server). The first report of a device and OS account is the starting point and lists no change. `alerting` says that a finding of the change raises an alert. Changes older than the organization's retention period are not returned.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter deviceId: (path)  
+     - parameter page: (query)  (optional, default to 1)
+     - parameter limit: (query)  (optional, default to 25)
+     - returns: RequestBuilder<AdminTetherDevicesListResponse> 
+     */
+    open class func adminTetherDevicesInventoryChangesWithRequestBuilder(orgId: String, deviceId: String, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<AdminTetherDevicesListResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let deviceIdPreEscape = "\(APIHelper.mapValueToPathItem(deviceId))"
+        let deviceIdPostEscape = deviceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{deviceId}", with: deviceIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "page": (wrappedValue: page?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AdminTetherDevicesListResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      * enum for parameter status
      */
     public enum Status_adminTetherDevicesList: String, CaseIterable {
@@ -196,7 +312,7 @@ open class AdminLumoTetherAPI {
     /**
      Revoke a Lumo Tether device
      - POST /orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke
-     - Refuses every later request of the device and frees its seat. Its records stay. A device that is already revoked stays as it is.
+     - Refuses every later request of the device. Another device can then enroll in its place. Its records stay. A device that is already revoked stays as it is.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth
@@ -297,6 +413,9 @@ open class AdminLumoTetherAPI {
         case failed = "failed"
         case denied = "denied"
         case blocked = "blocked"
+        case wouldBlock = "would_block"
+        case wouldAsk = "would_ask"
+        case asked = "asked"
     }
 
     /**
@@ -310,7 +429,7 @@ open class AdminLumoTetherAPI {
      - parameter kind: (query)  (optional)
      - parameter category: (query)  (optional)
      - parameter risk: (query)  (optional)
-     - parameter outcome: (query) &#x60;blocked&#x60;: a rule stopped the action. (optional)
+     - parameter outcome: (query) &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)
      - parameter from: (query)  (optional)
      - parameter to: (query)  (optional)
      - parameter cursor: (query) &#x60;next_cursor&#x60; of the previous answer. (optional)
@@ -340,7 +459,7 @@ open class AdminLumoTetherAPI {
      - parameter kind: (query)  (optional)
      - parameter category: (query)  (optional)
      - parameter risk: (query)  (optional)
-     - parameter outcome: (query) &#x60;blocked&#x60;: a rule stopped the action. (optional)
+     - parameter outcome: (query) &#x60;blocked&#x60;: a rule stopped the action. &#x60;would_block&#x60; and &#x60;would_ask&#x60;: a rule matched and only recorded the action. &#x60;asked&#x60;: a rule put the action to a person or to the developer (the event carries &#x60;approval&#x60;). (optional)
      - parameter from: (query)  (optional)
      - parameter to: (query)  (optional)
      - parameter cursor: (query) &#x60;next_cursor&#x60; of the previous answer. (optional)
@@ -448,6 +567,9 @@ open class AdminLumoTetherAPI {
         case failed = "failed"
         case denied = "denied"
         case blocked = "blocked"
+        case wouldBlock = "would_block"
+        case wouldAsk = "would_ask"
+        case asked = "asked"
     }
 
     /**
@@ -461,7 +583,7 @@ open class AdminLumoTetherAPI {
      - parameter kind: (query)  (optional)
      - parameter category: (query)  (optional)
      - parameter risk: (query)  (optional)
-     - parameter outcome: (query)  (optional)
+     - parameter outcome: (query) As on the list of events. (optional)
      - parameter from: (query)  (optional)
      - parameter to: (query)  (optional)
      - parameter cursor: (query)  (optional)
@@ -491,7 +613,7 @@ open class AdminLumoTetherAPI {
      - parameter kind: (query)  (optional)
      - parameter category: (query)  (optional)
      - parameter risk: (query)  (optional)
-     - parameter outcome: (query)  (optional)
+     - parameter outcome: (query) As on the list of events. (optional)
      - parameter from: (query)  (optional)
      - parameter to: (query)  (optional)
      - parameter cursor: (query)  (optional)
@@ -685,7 +807,7 @@ open class AdminLumoTetherAPI {
     /**
      Replace the Lumo Tether rules
      - PUT /orgs/{orgId}/api/v1/admin/tether/rules
-     - Replaces the whole rule set. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. Devices apply the new version at their next sync.
+     - Replaces the whole list of rules. A rule that is not in `list` is deleted. Keep the `id` of a rule to keep its history; a rule without one gets a new ID. A rule that keeps its `id` and its `effect` also keeps `severity`, `mode`, `monitor_until` and `approver` when they are not sent. The settings of the rule set (`fail`, `message`, `mode`, `monitor_until`, `ask_seconds`) keep their stored value when they are not sent. Devices apply the new version at their next sync. Whether a Deny rule blocks an action also depends on the plan and the device seats: see `mode` in the settings.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth
@@ -974,7 +1096,7 @@ open class AdminLumoTetherAPI {
     /**
      Get the Lumo Tether settings
      - GET /orgs/{orgId}/api/v1/admin/tether/settings
-     - Whether a new device waits for approval, and how long records are kept.
+     - Whether a new device waits for approval, how long records are kept, whether rules deny or only record now, and how many devices may enroll. The mode and the device numbers follow the plan and the device seats; they are read-only here.
      - API Key:
        - type: apiKey X-API-Key (HEADER)
        - name: ApiKeyAuth
@@ -1097,6 +1219,56 @@ open class AdminLumoTetherAPI {
         let localVariableRequestBuilder: RequestBuilder<AdminPoppyUpdateResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Delete a Lumo Tether enrollment token
+     
+     - parameter orgId: (path)  
+     - parameter id: (path)  
+     - returns: MessageResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminTetherTokensDelete(orgId: String, id: String) async throws -> MessageResponse {
+        return try await adminTetherTokensDeleteWithRequestBuilder(orgId: orgId, id: id).execute().body
+    }
+
+    /**
+     Delete a Lumo Tether enrollment token
+     - DELETE /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}
+     - Removes a token that was revoked or has expired from the list. A token that can still enroll computers is refused: revoke it first. Computers that the token enrolled stay enrolled.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter id: (path)  
+     - returns: RequestBuilder<MessageResponse> 
+     */
+    open class func adminTetherTokensDeleteWithRequestBuilder(orgId: String, id: String) -> RequestBuilder<MessageResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}"
+        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
+        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<MessageResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
 
     /**
