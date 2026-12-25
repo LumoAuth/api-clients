@@ -51,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * The organization record as returned by the settings endpoints.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T18:01:54.730753536Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class TenantProfile {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
