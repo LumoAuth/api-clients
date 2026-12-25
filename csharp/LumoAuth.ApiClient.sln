@@ -2,7 +2,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
 VisualStudioVersion = 12.0.0.0
 MinimumVisualStudioVersion = 10.0.0.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LumoAuth.ApiClient", "src\LumoAuth.ApiClient\LumoAuth.ApiClient.csproj", "{8D146914-064C-45E7-91C8-C1C982AD20CD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LumoAuth.ApiClient", "src\LumoAuth.ApiClient\LumoAuth.ApiClient.csproj", "{A5D38B00-1735-4C0D-98E2-C4EA25523548}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LumoAuth.ApiClient.Test", "src\LumoAuth.ApiClient.Test\LumoAuth.ApiClient.Test.csproj", "{19F1DEBC-DE5E-4517-8062-F000CD499087}"
 EndProject
@@ -12,10 +12,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{8D146914-064C-45E7-91C8-C1C982AD20CD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{8D146914-064C-45E7-91C8-C1C982AD20CD}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{8D146914-064C-45E7-91C8-C1C982AD20CD}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{8D146914-064C-45E7-91C8-C1C982AD20CD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A5D38B00-1735-4C0D-98E2-C4EA25523548}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A5D38B00-1735-4C0D-98E2-C4EA25523548}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A5D38B00-1735-4C0D-98E2-C4EA25523548}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A5D38B00-1735-4C0D-98E2-C4EA25523548}.Release|Any CPU.Build.0 = Release|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Release|Any CPU.ActiveCfg = Release|Any CPU
