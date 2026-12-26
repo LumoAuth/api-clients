@@ -223,14 +223,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -259,11 +259,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -340,7 +336,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -360,11 +365,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -406,7 +407,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -531,14 +532,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -561,11 +562,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -660,7 +657,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -680,11 +686,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -758,7 +760,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -884,14 +886,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -914,11 +916,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -989,7 +987,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1009,11 +1016,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -1063,7 +1066,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -1183,14 +1186,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -1213,11 +1216,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -1300,7 +1299,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1320,11 +1328,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -1380,7 +1384,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -1500,14 +1504,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -1530,11 +1534,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -1605,7 +1605,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1625,11 +1634,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -1679,7 +1684,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -1687,7 +1692,7 @@ class OAuthApi
         if ($clientId !== null) {
             $resourcePath = str_replace(
                 '{' . 'clientId' . '}',
-                ObjectSerializer::toPathValue($clientId),
+                ObjectSerializer::toPathValue($clientId, 'clientId'),
                 $resourcePath
             );
         }
@@ -1795,14 +1800,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -1831,11 +1836,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -1912,7 +1913,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1932,11 +1942,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -1978,7 +1984,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -2077,14 +2083,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -2107,11 +2113,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -2180,7 +2182,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2200,11 +2211,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -2246,7 +2253,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -2323,7 +2330,7 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\IntrospectResponse
      */
-    public function introspect($orgId, $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['introspect'][0])
+    public function introspect($orgId, #[\SensitiveParameter] $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['introspect'][0])
     {
         list($response) = $this->introspectWithHttpInfo($orgId, $token, $tokenTypeHint, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType);
         return $response;
@@ -2347,7 +2354,7 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\IntrospectResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function introspectWithHttpInfo($orgId, $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['introspect'][0])
+    public function introspectWithHttpInfo($orgId, #[\SensitiveParameter] $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['introspect'][0])
     {
         $request = $this->introspectRequest($orgId, $token, $tokenTypeHint, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType);
 
@@ -2357,14 +2364,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -2387,11 +2394,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -2437,7 +2440,7 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function introspectAsync($orgId, $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['introspect'][0])
+    public function introspectAsync($orgId, #[\SensitiveParameter] $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['introspect'][0])
     {
         return $this->introspectAsyncWithHttpInfo($orgId, $token, $tokenTypeHint, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType)
             ->then(
@@ -2464,7 +2467,7 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function introspectAsyncWithHttpInfo($orgId, $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['introspect'][0])
+    public function introspectAsyncWithHttpInfo($orgId, #[\SensitiveParameter] $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['introspect'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\IntrospectResponse';
         $request = $this->introspectRequest($orgId, $token, $tokenTypeHint, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType);
@@ -2472,7 +2475,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2492,11 +2504,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -2520,7 +2528,7 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function introspectRequest($orgId, $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['introspect'][0])
+    public function introspectRequest($orgId, #[\SensitiveParameter] $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['introspect'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -2556,7 +2564,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -2705,14 +2713,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -2735,11 +2743,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -2840,7 +2844,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2860,11 +2873,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -2938,7 +2947,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -3067,14 +3076,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -3097,11 +3106,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -3172,7 +3177,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3192,11 +3206,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -3246,7 +3256,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -3363,14 +3373,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -3393,11 +3403,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -3468,7 +3474,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3488,11 +3503,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -3542,7 +3553,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -3626,7 +3637,7 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return object
      */
-    public function revoke($orgId, $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['revoke'][0])
+    public function revoke($orgId, #[\SensitiveParameter] $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['revoke'][0])
     {
         list($response) = $this->revokeWithHttpInfo($orgId, $token, $tokenTypeHint, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType);
         return $response;
@@ -3650,7 +3661,7 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return array of object, HTTP status code, HTTP response headers (array of strings)
      */
-    public function revokeWithHttpInfo($orgId, $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['revoke'][0])
+    public function revokeWithHttpInfo($orgId, #[\SensitiveParameter] $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['revoke'][0])
     {
         $request = $this->revokeRequest($orgId, $token, $tokenTypeHint, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType);
 
@@ -3660,14 +3671,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -3690,11 +3701,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -3740,7 +3747,7 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function revokeAsync($orgId, $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['revoke'][0])
+    public function revokeAsync($orgId, #[\SensitiveParameter] $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['revoke'][0])
     {
         return $this->revokeAsyncWithHttpInfo($orgId, $token, $tokenTypeHint, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType)
             ->then(
@@ -3767,7 +3774,7 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function revokeAsyncWithHttpInfo($orgId, $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['revoke'][0])
+    public function revokeAsyncWithHttpInfo($orgId, #[\SensitiveParameter] $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['revoke'][0])
     {
         $returnType = 'object';
         $request = $this->revokeRequest($orgId, $token, $tokenTypeHint, $clientId, $clientSecret, $clientAssertionType, $clientAssertion, $contentType);
@@ -3775,7 +3782,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3795,11 +3811,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -3823,7 +3835,7 @@ class OAuthApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function revokeRequest($orgId, $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['revoke'][0])
+    public function revokeRequest($orgId, #[\SensitiveParameter] $token, $tokenTypeHint = null, $clientId = null, $clientSecret = null, $clientAssertionType = null, $clientAssertion = null, string $contentType = self::contentTypes['revoke'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -3859,7 +3871,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -3977,14 +3989,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -3993,6 +4005,14 @@ class OAuthApi
 
             $statusCode = $response->getStatusCode();
 
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
 
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
@@ -4046,18 +4066,23 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     return [null, $response->getStatusCode(), $response->getHeaders()];
                 },
                 function ($exception) {
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -4107,7 +4132,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -4115,7 +4140,7 @@ class OAuthApi
         if ($provider !== null) {
             $resourcePath = str_replace(
                 '{' . 'provider' . '}',
-                ObjectSerializer::toPathValue($provider),
+                ObjectSerializer::toPathValue($provider, 'provider'),
                 $resourcePath
             );
         }
@@ -4215,14 +4240,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -4231,6 +4256,14 @@ class OAuthApi
 
             $statusCode = $response->getStatusCode();
 
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
 
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
@@ -4284,18 +4317,23 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     return [null, $response->getStatusCode(), $response->getHeaders()];
                 },
                 function ($exception) {
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -4345,7 +4383,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -4353,7 +4391,7 @@ class OAuthApi
         if ($provider !== null) {
             $resourcePath = str_replace(
                 '{' . 'provider' . '}',
-                ObjectSerializer::toPathValue($provider),
+                ObjectSerializer::toPathValue($provider, 'provider'),
                 $resourcePath
             );
         }
@@ -4453,14 +4491,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -4469,6 +4507,14 @@ class OAuthApi
 
             $statusCode = $response->getStatusCode();
 
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
 
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
@@ -4522,18 +4568,23 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     return [null, $response->getStatusCode(), $response->getHeaders()];
                 },
                 function ($exception) {
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -4583,7 +4634,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -4591,7 +4642,7 @@ class OAuthApi
         if ($provider !== null) {
             $resourcePath = str_replace(
                 '{' . 'provider' . '}',
-                ObjectSerializer::toPathValue($provider),
+                ObjectSerializer::toPathValue($provider, 'provider'),
                 $resourcePath
             );
         }
@@ -4690,14 +4741,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -4726,11 +4777,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -4807,7 +4854,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -4827,11 +4883,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -4873,7 +4925,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -4972,14 +5024,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -5008,11 +5060,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -5089,7 +5137,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -5109,11 +5166,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -5155,7 +5208,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -5256,14 +5309,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -5286,11 +5339,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -5361,7 +5410,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -5381,11 +5439,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -5435,7 +5489,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -5541,14 +5595,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -5571,11 +5625,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -5644,7 +5694,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -5664,11 +5723,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -5710,7 +5765,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -5851,14 +5906,14 @@ class OAuthApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -5881,11 +5936,7 @@ class OAuthApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -5996,7 +6047,16 @@ class OAuthApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -6016,11 +6076,7 @@ class OAuthApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -6110,7 +6166,7 @@ class OAuthApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -6210,7 +6266,10 @@ class OAuthApi
      */
     protected function createHttpClientOption()
     {
-        $options = [];
+        $options = [
+            // A redirect could send the credentials and the body to another host.
+            RequestOptions::ALLOW_REDIRECTS => false,
+        ];
         if ($this->config->getDebug()) {
             $options[RequestOptions::DEBUG] = fopen($this->config->getDebugFile(), 'a');
             if (!$options[RequestOptions::DEBUG]) {
@@ -6235,10 +6294,7 @@ class OAuthApi
                     $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                 } catch (\JsonException $exception) {
                     throw new ApiException(
-                        sprintf(
-                            'Error JSON decoding server response (%s)',
-                            $request->getUri()
-                        ),
+                        ApiException::describe($request, $response->getStatusCode(), 'The answer is not JSON'),
                         $response->getStatusCode(),
                         $response->getHeaders(),
                         $content

@@ -53,7 +53,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_org_invitations_create_request' when calling AdminOrganizationsApi.admin_org_invitations_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/invitations'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/invitations'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -125,7 +125,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'organization_id' when calling AdminOrganizationsApi.admin_org_invitations_list"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/invitations'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/invitations'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -203,7 +203,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/invitations/{invId}/resend'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s)).sub('{' + 'invId' + '}', CGI.escape(inv_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/invitations/{invId}/resend'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id)).sub('{' + 'invId' + '}', @api_client.escape_path_param('inv_id', inv_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -281,7 +281,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/invitations/{invId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s)).sub('{' + 'invId' + '}', CGI.escape(inv_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/invitations/{invId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id)).sub('{' + 'invId' + '}', @api_client.escape_path_param('inv_id', inv_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -354,7 +354,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_org_members_add_request' when calling AdminOrganizationsApi.admin_org_members_add"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -450,7 +450,7 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -527,7 +527,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'user_id' when calling AdminOrganizationsApi.admin_org_members_remove"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members/{userId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members/{userId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -600,7 +600,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_org_roles_create_request' when calling AdminOrganizationsApi.admin_org_roles_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/roles'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/roles'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -683,7 +683,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/roles/{roleId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/roles/{roleId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -750,7 +750,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'organization_id' when calling AdminOrganizationsApi.admin_org_roles_list"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/roles'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/roles'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -817,7 +817,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_organizations_create_request' when calling AdminOrganizationsApi.admin_organizations_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -889,7 +889,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'organization_id' when calling AdminOrganizationsApi.admin_organizations_delete"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -956,7 +956,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'organization_id' when calling AdminOrganizationsApi.admin_organizations_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1037,7 +1037,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1120,7 +1120,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_org_members_update_request' when calling AdminOrganizationsApi.patch_admin_org_members_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members/{userId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members/{userId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1209,7 +1209,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_org_roles_update_request' when calling AdminOrganizationsApi.patch_admin_org_roles_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/roles/{roleId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/roles/{roleId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1287,7 +1287,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_organizations_update_request' when calling AdminOrganizationsApi.patch_admin_organizations_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1371,7 +1371,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_org_members_update_request' when calling AdminOrganizationsApi.put_admin_org_members_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members/{userId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/members/{userId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1460,7 +1460,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_org_roles_update_request' when calling AdminOrganizationsApi.put_admin_org_roles_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/roles/{roleId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}/roles/{roleId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1538,7 +1538,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_organizations_update_request' when calling AdminOrganizationsApi.put_admin_organizations_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'organizationId' + '}', CGI.escape(organization_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organizations/{organizationId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'organizationId' + '}', @api_client.escape_path_param('organization_id', organization_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

@@ -311,6 +311,9 @@ func (a *AgentsAPIService) ActionRecordKeysExecute(r ApiActionRecordKeysRequest)
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/.well-known/action-record-keys.json"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -426,7 +429,13 @@ func (a *AgentsAPIService) AgentApprovalRedeemExecute(r ApiAgentApprovalRedeemRe
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.token, "token"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"token"+"}", url.PathEscape(parameterValueToString(r.token, "token")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -552,6 +561,9 @@ func (a *AgentsAPIService) AgentsMeToolCallsExecute(r ApiAgentsMeToolCallsReques
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/me/tool-calls"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -684,6 +696,9 @@ func (a *AgentsAPIService) AskExecute(r ApiAskRequest) (*AskResponse, *http.Resp
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/ask"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -815,7 +830,13 @@ func (a *AgentsAPIService) AttestExecute(r ApiAttestRequest) (*AttestResponse, *
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/{agentId}/attest"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.agentId, "agentId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"agentId"+"}", url.PathEscape(parameterValueToString(r.agentId, "agentId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -955,6 +976,9 @@ func (a *AgentsAPIService) AuthorizeMcpExecute(r ApiAuthorizeMcpRequest) (*Autho
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/me/mcp/authorize"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1081,6 +1105,9 @@ func (a *AgentsAPIService) CreateApprovalExecute(r ApiCreateApprovalRequest) (*C
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/me/approvals"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1206,7 +1233,13 @@ func (a *AgentsAPIService) GetAgentCardExecute(r ApiGetAgentCardRequest) (*Signe
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/{agentId}/agent-card"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.agentId, "agentId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"agentId"+"}", url.PathEscape(parameterValueToString(r.agentId, "agentId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1311,7 +1344,13 @@ func (a *AgentsAPIService) GetApprovalStatusExecute(r ApiGetApprovalStatusReques
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/me/approvals/{token}/status"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.token, "token"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"token"+"}", url.PathEscape(parameterValueToString(r.token, "token")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1429,6 +1468,9 @@ func (a *AgentsAPIService) GetCurrentAgentExecute(r ApiGetCurrentAgentRequest) (
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/me"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1552,6 +1594,9 @@ func (a *AgentsAPIService) PollAgentEnrollmentExecute(r ApiPollAgentEnrollmentRe
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/enrollments/token"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1664,6 +1709,9 @@ func (a *AgentsAPIService) RegisterAgentExecute(r ApiRegisterAgentRequest) (*Reg
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/register"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1792,6 +1840,9 @@ func (a *AgentsAPIService) ReportAgentUsageExecute(r ApiReportAgentUsageRequest)
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/me/usage"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1920,6 +1971,9 @@ func (a *AgentsAPIService) StartAgentEnrollmentExecute(r ApiStartAgentEnrollment
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/enrollments"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2034,6 +2088,9 @@ func (a *AgentsAPIService) VerifyAgentCardExecute(r ApiVerifyAgentCardRequest) (
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/agent-card/verify"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

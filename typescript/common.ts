@@ -16,6 +16,7 @@
 import type { Configuration } from "./configuration";
 import type { RequestArgs } from "./base";
 import type { AxiosInstance, AxiosResponse } from 'axios';
+import { AxiosError } from 'axios';
 import { RequiredError } from "./base";
 
 /**
@@ -33,6 +34,42 @@ export const assertParamExists = function (functionName: string, paramName: stri
     if (paramValue === null || paramValue === undefined) {
         throw new RequiredError(paramName, `Required parameter ${paramName} was null or undefined when calling ${functionName}.`);
     }
+}
+
+/**
+ * Encodes a path parameter. "." and ".." are refused: URL parsers remove such a segment, so the
+ * request would reach another route.
+ *
+ * @throws {RequiredError}
+ * @export
+ */
+export const encodePathParameter = function (paramName: string, paramValue: unknown): string {
+    const value = String(paramValue);
+    if (value === '.' || value === '..') {
+        throw new RequiredError(paramName, `Path parameter ${paramName} must not be "." or "..".`);
+    }
+    return encodeURIComponent(value);
+}
+
+/**
+ * Hides the request from whatever prints or serializes the error: the headers and the URL hold secrets.
+ * The fields can still be read by name.
+ */
+const hideRequest = function (error: any): any {
+    const hide = (target: any, name: string, value: unknown) =>
+        Object.defineProperty(target, name, { value, enumerable: false, configurable: true, writable: true });
+    if (error?.isAxiosError) {
+        const { name, message, code, status, response } = error;
+        for (const target of [error, response]) {
+            for (const field of ['config', 'request']) {
+                if (target?.[field]) hide(target, field, target[field]);
+            }
+        }
+        // The answer of a redirect repeats the URL.
+        if (response && (response.status === 0 || (response.status >= 300 && response.status < 400))) hide(error, 'response', response);
+        hide(error, 'toJSON', () => ({ name, message, code, status }));
+    }
+    return error;
 }
 
 /**
@@ -144,7 +181,17 @@ export const toPathString = function (url: URL) {
  */
 export const createRequestFunction = function (axiosArgs: RequestArgs, globalAxios: AxiosInstance, BASE_PATH: string, configuration?: Configuration) {
     return <T = unknown, R = AxiosResponse<T>>(axios: AxiosInstance = globalAxios, basePath: string = BASE_PATH) => {
-        const axiosRequestArgs = {...axiosArgs.options, url: (axios.defaults.baseURL ? '' : configuration?.basePath ?? basePath) + axiosArgs.url};
-        return axios.request<T, R>(axiosRequestArgs);
+        // Never follow a redirect: it could send the credentials and the body to another host. axios
+        // honours this in Node.js and in its fetch adapter; a browser follows redirects of XMLHttpRequest itself.
+        const axiosRequestArgs = {...axiosArgs.options, maxRedirects: 0, url: (axios.defaults.baseURL ? '' : configuration?.basePath ?? basePath) + axiosArgs.url};
+        return axios.request<T, R>(axiosRequestArgs).then((response) => {
+            // fetch in a browser reports a redirect that it did not follow as status 0.
+            if ((response as any)?.status === 0) {
+                throw new AxiosError('The API answered with a redirect', AxiosError.ERR_BAD_RESPONSE, (response as any).config, (response as any).request, response as any);
+            }
+            return response;
+        }).catch((error) => {
+            throw hideRequest(error);
+        });
     };
 }

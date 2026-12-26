@@ -70,8 +70,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -170,8 +170,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var days = 30;  // int? | Window in days (1-90, default 30). (optional)  (default to 30)
@@ -272,8 +272,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var days = 30;  // int? | Window in days (1-90, default 30). (optional)  (default to 30)
@@ -376,8 +376,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -478,8 +478,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var tokenId = "tokenId_example";  // string | 
@@ -583,8 +583,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -683,8 +683,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -785,8 +785,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -885,8 +885,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -985,8 +985,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -1085,8 +1085,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -1187,8 +1187,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -1287,8 +1287,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -1387,8 +1387,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -1487,8 +1487,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -1587,8 +1587,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -1687,8 +1687,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var putAdminTenantUpdateRequest = new PutAdminTenantUpdateRequest(); // PutAdminTenantUpdateRequest | 
@@ -1792,8 +1792,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var authenticationSettings = new AuthenticationSettings(); // AuthenticationSettings | 
@@ -1897,8 +1897,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var authenticationSettings = new AuthenticationSettings(); // AuthenticationSettings | 
@@ -2002,8 +2002,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var brandingSettings = new BrandingSettings(); // BrandingSettings | 
@@ -2107,8 +2107,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var putAdminSettingsEmailUpdateRequest = new PutAdminSettingsEmailUpdateRequest?(); // PutAdminSettingsEmailUpdateRequest? |  (optional) 
@@ -2213,8 +2213,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var putAdminSettingsGeneralUpdateRequest = new PutAdminSettingsGeneralUpdateRequest?(); // PutAdminSettingsGeneralUpdateRequest? |  (optional) 
@@ -2317,8 +2317,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var scimSettings = new ScimSettings(); // ScimSettings | 
@@ -2419,8 +2419,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var putAdminSettingsSecurityUpdateRequest = new PutAdminSettingsSecurityUpdateRequest(); // PutAdminSettingsSecurityUpdateRequest | Free-form dictionary; keys merge with the stored ones. dpop_require_nonce is the only key that the server reads.
@@ -2521,8 +2521,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var putAdminTenantUpdateRequest = new PutAdminTenantUpdateRequest(); // PutAdminTenantUpdateRequest | 
@@ -2624,8 +2624,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var putAdminTenantUpdateRequest = new PutAdminTenantUpdateRequest(); // PutAdminTenantUpdateRequest | 
@@ -2729,8 +2729,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var authenticationSettings = new AuthenticationSettings(); // AuthenticationSettings | 
@@ -2834,8 +2834,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var authenticationSettings = new AuthenticationSettings(); // AuthenticationSettings | 
@@ -2939,8 +2939,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var brandingSettings = new BrandingSettings(); // BrandingSettings | 
@@ -3044,8 +3044,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var putAdminSettingsEmailUpdateRequest = new PutAdminSettingsEmailUpdateRequest?(); // PutAdminSettingsEmailUpdateRequest? |  (optional) 
@@ -3150,8 +3150,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var putAdminSettingsGeneralUpdateRequest = new PutAdminSettingsGeneralUpdateRequest?(); // PutAdminSettingsGeneralUpdateRequest? |  (optional) 
@@ -3254,8 +3254,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var scimSettings = new ScimSettings(); // ScimSettings | 
@@ -3356,8 +3356,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var putAdminSettingsSecurityUpdateRequest = new PutAdminSettingsSecurityUpdateRequest(); // PutAdminSettingsSecurityUpdateRequest | Free-form dictionary; keys merge with the stored ones. dpop_require_nonce is the only key that the server reads.
@@ -3458,8 +3458,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminSettingsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var putAdminTenantUpdateRequest = new PutAdminTenantUpdateRequest(); // PutAdminTenantUpdateRequest | 

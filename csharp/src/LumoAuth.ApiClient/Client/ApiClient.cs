@@ -240,7 +240,8 @@ namespace LumoAuth.ApiClient.Client
         {
             if (string.IsNullOrEmpty(basePath)) throw new ArgumentException("basePath cannot be empty");
 
-            _httpClientHandler = new HttpClientHandler();
+            // A redirect could send the credentials and the body to another host.
+            _httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
             _httpClient = new HttpClient(_httpClientHandler, true);
             _disposeClient = true;
             _baseUrl = basePath;
@@ -255,6 +256,8 @@ namespace LumoAuth.ApiClient.Client
         /// <remarks>
         /// Some configuration settings will not be applied without passing an HttpClientHandler.
         /// The features affected are: Setting and Retrieving Cookies, Client Certificates, Proxy settings.
+        /// Turn off <c>AllowAutoRedirect</c> in the HttpClient: a redirect could send the credentials and the body to another host.
+        /// When the handler is passed too, this constructor turns it off.
         /// </remarks>
         public ApiClient(HttpClient client, HttpClientHandler handler = null) :
                  this(client, LumoAuth.ApiClient.Client.GlobalConfiguration.Instance.BasePath, handler)
@@ -272,11 +275,25 @@ namespace LumoAuth.ApiClient.Client
         /// <remarks>
         /// Some configuration settings will not be applied without passing an HttpClientHandler.
         /// The features affected are: Setting and Retrieving Cookies, Client Certificates, Proxy settings.
+        /// Turn off <c>AllowAutoRedirect</c> in the HttpClient: a redirect could send the credentials and the body to another host.
+        /// When the handler is passed too, this constructor turns it off.
         /// </remarks>
         public ApiClient(HttpClient client, string basePath, HttpClientHandler handler = null)
         {
             if (client == null) throw new ArgumentNullException("client cannot be null");
             if (string.IsNullOrEmpty(basePath)) throw new ArgumentException("basePath cannot be empty");
+
+            if (handler != null && handler.AllowAutoRedirect)
+            {
+                try
+                {
+                    handler.AllowAutoRedirect = false;
+                }
+                catch (InvalidOperationException e)
+                {
+                    throw new InvalidOperationException("Set HttpClientHandler.AllowAutoRedirect to false before the first request: this client does not follow redirects.", e);
+                }
+            }
 
             _httpClientHandler = handler;
             _httpClient = client;
@@ -560,7 +577,7 @@ namespace LumoAuth.ApiClient.Client
             {
                 if (timeoutTokenSource != null && timeoutTokenSource.IsCancellationRequested)
                 {
-                    throw new TaskCanceledException($"[{req.Method}] {req.RequestUri} was timeout.",
+                    throw new TaskCanceledException($"[{req.Method}] {req.RequestUri.GetLeftPart(UriPartial.Authority)} was timeout.",
                         new TimeoutException(original.Message, original));
                 }
                 throw;

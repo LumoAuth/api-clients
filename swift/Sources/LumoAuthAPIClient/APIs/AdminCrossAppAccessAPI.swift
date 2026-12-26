@@ -37,13 +37,11 @@ open class AdminCrossAppAccessAPI {
      - parameter clientId: (path)  
      - returns: RequestBuilder<AdminCrossAppAccessClientGetResponse> 
      */
-    open class func adminCrossAppAccessClientGetWithRequestBuilder(orgId: String, clientId: String) -> RequestBuilder<AdminCrossAppAccessClientGetResponse> {
+    open class func adminCrossAppAccessClientGetWithRequestBuilder(orgId: String, clientId: String) throws -> RequestBuilder<AdminCrossAppAccessClientGetResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let clientIdPreEscape = "\(APIHelper.mapValueToPathItem(clientId))"
-        let clientIdPostEscape = clientIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let clientIdPostEscape = try APIHelper.escapePathParameter("clientId", clientId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{clientId}", with: clientIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -88,13 +86,11 @@ open class AdminCrossAppAccessAPI {
      - parameter crossAppAccessClientWrite: (body)  
      - returns: RequestBuilder<AdminCrossAppAccessClientUpdateResponse> 
      */
-    open class func adminCrossAppAccessClientUpdateWithRequestBuilder(orgId: String, clientId: String, crossAppAccessClientWrite: CrossAppAccessClientWrite) -> RequestBuilder<AdminCrossAppAccessClientUpdateResponse> {
+    open class func adminCrossAppAccessClientUpdateWithRequestBuilder(orgId: String, clientId: String, crossAppAccessClientWrite: CrossAppAccessClientWrite) throws -> RequestBuilder<AdminCrossAppAccessClientUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let clientIdPreEscape = "\(APIHelper.mapValueToPathItem(clientId))"
-        let clientIdPostEscape = clientIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let clientIdPostEscape = try APIHelper.escapePathParameter("clientId", clientId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{clientId}", with: clientIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: crossAppAccessClientWrite)
@@ -137,10 +133,9 @@ open class AdminCrossAppAccessAPI {
      - parameter crossAppAccessIssuerWrite: (body)  
      - returns: RequestBuilder<AdminCrossAppAccessIssuersCreateResponse> 
      */
-    open class func adminCrossAppAccessIssuersCreateWithRequestBuilder(orgId: String, crossAppAccessIssuerWrite: CrossAppAccessIssuerWrite) -> RequestBuilder<AdminCrossAppAccessIssuersCreateResponse> {
+    open class func adminCrossAppAccessIssuersCreateWithRequestBuilder(orgId: String, crossAppAccessIssuerWrite: CrossAppAccessIssuerWrite) throws -> RequestBuilder<AdminCrossAppAccessIssuersCreateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: crossAppAccessIssuerWrite)
@@ -183,13 +178,11 @@ open class AdminCrossAppAccessAPI {
      - parameter issuerId: (path)  
      - returns: RequestBuilder<MessageResponse> 
      */
-    open class func adminCrossAppAccessIssuersDeleteWithRequestBuilder(orgId: String, issuerId: String) -> RequestBuilder<MessageResponse> {
+    open class func adminCrossAppAccessIssuersDeleteWithRequestBuilder(orgId: String, issuerId: String) throws -> RequestBuilder<MessageResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let issuerIdPreEscape = "\(APIHelper.mapValueToPathItem(issuerId))"
-        let issuerIdPostEscape = issuerIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let issuerIdPostEscape = try APIHelper.escapePathParameter("issuerId", issuerId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{issuerId}", with: issuerIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -232,13 +225,11 @@ open class AdminCrossAppAccessAPI {
      - parameter issuerId: (path)  
      - returns: RequestBuilder<AdminCrossAppAccessIssuersGetResponse> 
      */
-    open class func adminCrossAppAccessIssuersGetWithRequestBuilder(orgId: String, issuerId: String) -> RequestBuilder<AdminCrossAppAccessIssuersGetResponse> {
+    open class func adminCrossAppAccessIssuersGetWithRequestBuilder(orgId: String, issuerId: String) throws -> RequestBuilder<AdminCrossAppAccessIssuersGetResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let issuerIdPreEscape = "\(APIHelper.mapValueToPathItem(issuerId))"
-        let issuerIdPostEscape = issuerIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let issuerIdPostEscape = try APIHelper.escapePathParameter("issuerId", issuerId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{issuerId}", with: issuerIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -280,10 +271,9 @@ open class AdminCrossAppAccessAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminCrossAppAccessIssuersListResponse> 
      */
-    open class func adminCrossAppAccessIssuersListWithRequestBuilder(orgId: String) -> RequestBuilder<AdminCrossAppAccessIssuersListResponse> {
+    open class func adminCrossAppAccessIssuersListWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminCrossAppAccessIssuersListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -328,13 +318,11 @@ open class AdminCrossAppAccessAPI {
      - parameter crossAppAccessIssuerWrite: (body)  
      - returns: RequestBuilder<AdminCrossAppAccessIssuersCreateResponse> 
      */
-    open class func adminCrossAppAccessIssuersUpdateWithRequestBuilder(orgId: String, issuerId: String, crossAppAccessIssuerWrite: CrossAppAccessIssuerWrite) -> RequestBuilder<AdminCrossAppAccessIssuersCreateResponse> {
+    open class func adminCrossAppAccessIssuersUpdateWithRequestBuilder(orgId: String, issuerId: String, crossAppAccessIssuerWrite: CrossAppAccessIssuerWrite) throws -> RequestBuilder<AdminCrossAppAccessIssuersCreateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let issuerIdPreEscape = "\(APIHelper.mapValueToPathItem(issuerId))"
-        let issuerIdPostEscape = issuerIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let issuerIdPostEscape = try APIHelper.escapePathParameter("issuerId", issuerId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{issuerId}", with: issuerIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: crossAppAccessIssuerWrite)
@@ -377,10 +365,9 @@ open class AdminCrossAppAccessAPI {
      - parameter crossAppAccessPolicyWrite: (body)  
      - returns: RequestBuilder<AdminCrossAppAccessPoliciesCreateResponse> 
      */
-    open class func adminCrossAppAccessPoliciesCreateWithRequestBuilder(orgId: String, crossAppAccessPolicyWrite: CrossAppAccessPolicyWrite) -> RequestBuilder<AdminCrossAppAccessPoliciesCreateResponse> {
+    open class func adminCrossAppAccessPoliciesCreateWithRequestBuilder(orgId: String, crossAppAccessPolicyWrite: CrossAppAccessPolicyWrite) throws -> RequestBuilder<AdminCrossAppAccessPoliciesCreateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/cross-app-access/policies"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: crossAppAccessPolicyWrite)
@@ -423,13 +410,11 @@ open class AdminCrossAppAccessAPI {
      - parameter policyId: (path)  
      - returns: RequestBuilder<MessageResponse> 
      */
-    open class func adminCrossAppAccessPoliciesDeleteWithRequestBuilder(orgId: String, policyId: String) -> RequestBuilder<MessageResponse> {
+    open class func adminCrossAppAccessPoliciesDeleteWithRequestBuilder(orgId: String, policyId: String) throws -> RequestBuilder<MessageResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let policyIdPreEscape = "\(APIHelper.mapValueToPathItem(policyId))"
-        let policyIdPostEscape = policyIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let policyIdPostEscape = try APIHelper.escapePathParameter("policyId", policyId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{policyId}", with: policyIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -472,13 +457,11 @@ open class AdminCrossAppAccessAPI {
      - parameter policyId: (path)  
      - returns: RequestBuilder<AdminCrossAppAccessPoliciesGetResponse> 
      */
-    open class func adminCrossAppAccessPoliciesGetWithRequestBuilder(orgId: String, policyId: String) -> RequestBuilder<AdminCrossAppAccessPoliciesGetResponse> {
+    open class func adminCrossAppAccessPoliciesGetWithRequestBuilder(orgId: String, policyId: String) throws -> RequestBuilder<AdminCrossAppAccessPoliciesGetResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let policyIdPreEscape = "\(APIHelper.mapValueToPathItem(policyId))"
-        let policyIdPostEscape = policyIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let policyIdPostEscape = try APIHelper.escapePathParameter("policyId", policyId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{policyId}", with: policyIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -520,10 +503,9 @@ open class AdminCrossAppAccessAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminCrossAppAccessPoliciesListResponse> 
      */
-    open class func adminCrossAppAccessPoliciesListWithRequestBuilder(orgId: String) -> RequestBuilder<AdminCrossAppAccessPoliciesListResponse> {
+    open class func adminCrossAppAccessPoliciesListWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminCrossAppAccessPoliciesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/cross-app-access/policies"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -568,13 +550,11 @@ open class AdminCrossAppAccessAPI {
      - parameter crossAppAccessPolicyWrite: (body)  
      - returns: RequestBuilder<AdminCrossAppAccessPoliciesCreateResponse> 
      */
-    open class func adminCrossAppAccessPoliciesUpdateWithRequestBuilder(orgId: String, policyId: String, crossAppAccessPolicyWrite: CrossAppAccessPolicyWrite) -> RequestBuilder<AdminCrossAppAccessPoliciesCreateResponse> {
+    open class func adminCrossAppAccessPoliciesUpdateWithRequestBuilder(orgId: String, policyId: String, crossAppAccessPolicyWrite: CrossAppAccessPolicyWrite) throws -> RequestBuilder<AdminCrossAppAccessPoliciesCreateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let policyIdPreEscape = "\(APIHelper.mapValueToPathItem(policyId))"
-        let policyIdPostEscape = policyIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let policyIdPostEscape = try APIHelper.escapePathParameter("policyId", policyId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{policyId}", with: policyIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: crossAppAccessPolicyWrite)

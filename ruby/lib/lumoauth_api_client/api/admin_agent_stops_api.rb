@@ -41,7 +41,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminAgentStopsApi.admin_agent_stops_kill_switch_test_last"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-stops/kill-switch-test'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-stops/kill-switch-test'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -104,7 +104,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminAgentStopsApi.admin_agent_stops_kill_switch_test_run"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-stops/kill-switch-test'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-stops/kill-switch-test'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -179,7 +179,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-stops'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-stops'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -255,7 +255,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-stops/{stopId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'stopId' + '}', CGI.escape(stop_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-stops/{stopId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'stopId' + '}', @api_client.escape_path_param('stop_id', stop_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -318,7 +318,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminAgentStopsApi.admin_agent_stops_rules"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-stops/rules'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-stops/rules'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -387,7 +387,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_agent_stops_rules_update_request' when calling AdminAgentStopsApi.admin_agent_stops_rules_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-stops/rules'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-stops/rules'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

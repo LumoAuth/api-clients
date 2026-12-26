@@ -30,10 +30,9 @@ open class WellKnownAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AuthorizationServerMetadata> 
      */
-    open class func getAuthorizationServerMetadataWithRequestBuilder(orgId: String) -> RequestBuilder<AuthorizationServerMetadata> {
+    open class func getAuthorizationServerMetadataWithRequestBuilder(orgId: String) throws -> RequestBuilder<AuthorizationServerMetadata> {
         var localVariablePath = "/orgs/{orgId}/api/v1/.well-known/oauth-authorization-server"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -69,10 +68,9 @@ open class WellKnownAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<JsonWebKeySet> 
      */
-    open class func getJwksWithRequestBuilder(orgId: String) -> RequestBuilder<JsonWebKeySet> {
+    open class func getJwksWithRequestBuilder(orgId: String) throws -> RequestBuilder<JsonWebKeySet> {
         var localVariablePath = "/orgs/{orgId}/api/v1/.well-known/jwks.json"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -108,10 +106,9 @@ open class WellKnownAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<OpenIdConfiguration> 
      */
-    open class func getOpenidConfigurationWithRequestBuilder(orgId: String) -> RequestBuilder<OpenIdConfiguration> {
+    open class func getOpenidConfigurationWithRequestBuilder(orgId: String) throws -> RequestBuilder<OpenIdConfiguration> {
         var localVariablePath = "/orgs/{orgId}/api/v1/.well-known/openid-configuration"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -146,10 +143,9 @@ open class WellKnownAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<GetSsfConfigurationResponse> 
      */
-    open class func getSsfConfigurationWithRequestBuilder(orgId: String) -> RequestBuilder<GetSsfConfigurationResponse> {
+    open class func getSsfConfigurationWithRequestBuilder(orgId: String) throws -> RequestBuilder<GetSsfConfigurationResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/.well-known/ssf-configuration"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -185,10 +181,9 @@ open class WellKnownAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<OauthCliClientMetadataResponse> 
      */
-    open class func oauthCliClientMetadataWithRequestBuilder(orgId: String) -> RequestBuilder<OauthCliClientMetadataResponse> {
+    open class func oauthCliClientMetadataWithRequestBuilder(orgId: String) throws -> RequestBuilder<OauthCliClientMetadataResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

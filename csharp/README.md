@@ -81,7 +81,7 @@ Each ApiClass (properly the ApiClient inside it) will create an instance of Http
 To better manager the connections it's a common practice to reuse the HttpClient and HttpClientHandler (see [here](https://docs.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests#issues-with-the-original-httpclient-class-available-in-net) for details). To use your own HttpClient instance just pass it to the ApiClass constructor.
 
 ```csharp
-HttpClientHandler yourHandler = new HttpClientHandler();
+HttpClientHandler yourHandler = new HttpClientHandler { AllowAutoRedirect = false };
 HttpClient yourHttpClient = new HttpClient(yourHandler);
 var api = new YourApiClass(yourHttpClient, yourHandler);
 ```
@@ -89,7 +89,7 @@ var api = new YourApiClass(yourHttpClient, yourHandler);
 If you want to use an HttpClient and don't have access to the handler, for example in a DI context in Asp.net Core when using IHttpClientFactory.
 
 ```csharp
-HttpClient yourHttpClient = new HttpClient();
+HttpClient yourHttpClient = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
 var api = new YourApiClass(yourHttpClient);
 ```
 You'll loose some configuration settings, the features affected are: Setting and Retrieving Cookies, Client Certificates, Proxy settings. You need to either manually handle those in your setup of the HttpClient or they won't be available.
@@ -98,7 +98,8 @@ Here an example of DI setup in a sample web project:
 
 ```csharp
 services.AddHttpClient<YourApiClass>(httpClient =>
-   new PetApi(httpClient));
+   new YourApiClass(httpClient))
+   .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 ```
 
 
@@ -126,8 +127,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -147,6 +148,23 @@ namespace Example
     }
 }
 ```
+
+## Redirects, path parameters and errors
+
+This client does not follow redirects, because a redirect could send your credentials and the request body to
+another host. An answer with a 3xx status is an API error, also for the endpoints that send a browser to
+another page.
+
+**If you supply an `HttpClient`, turn redirects off in its handler:**
+`new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })`. An `HttpClient` has no such
+setting for one request, so this package cannot do it for you. If you also pass the handler of that
+`HttpClient` to the constructor, the constructor turns redirects off in it.
+
+A path parameter must not be `.` or `..`. URL parsers remove such a segment, so the request would reach another
+route. The client throws an `ApiException` and sends nothing.
+
+The text of an error does not hold the URL path, the credentials or the request body, so you can log it. It can
+hold the answer of the server.
 
 <a id="documentation-for-api-endpoints"></a>
 ## Documentation for API Endpoints

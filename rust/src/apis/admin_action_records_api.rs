@@ -48,7 +48,7 @@ pub async fn admin_action_records_export(configuration: &configuration::Configur
     let p_task_id = task_id;
     let p_trace_id = trace_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/action-records/export", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/action-records/export", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_task_id {
@@ -83,7 +83,7 @@ pub async fn admin_action_records_export(configuration: &configuration::Configur
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -103,7 +103,7 @@ pub async fn admin_action_records_get(configuration: &configuration::Configurati
     let p_org_id = org_id;
     let p_record_id = record_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/action-records/{recordId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), recordId=crate::apis::urlencode(p_record_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/action-records/{recordId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, recordId=crate::apis::encode_path_parameter("recordId", p_record_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -132,7 +132,7 @@ pub async fn admin_action_records_get(configuration: &configuration::Configurati
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -162,7 +162,7 @@ pub async fn admin_action_records_list(configuration: &configuration::Configurat
     let p_limit = limit;
     let p_before = before;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/action-records", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/action-records", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_agent_id {
@@ -224,7 +224,7 @@ pub async fn admin_action_records_list(configuration: &configuration::Configurat
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

@@ -247,7 +247,13 @@ func (a *McpAPIService) GetProtectedResourceMetadataExecute(r ApiGetProtectedRes
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/.well-known/oauth-protected-resource/mcp/{serverId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.serverId, "serverId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -351,6 +357,9 @@ func (a *McpAPIService) GetProtectedResourceMetadataRootExecute(r ApiGetProtecte
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/.well-known/oauth-protected-resource"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -457,7 +466,13 @@ func (a *McpAPIService) GetServerExecute(r ApiGetServerRequest) (*GetServerRespo
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/mcp/servers/{serverId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.serverId, "serverId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -578,7 +593,13 @@ func (a *McpAPIService) GetServerChallengeExecute(r ApiGetServerChallengeRequest
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/mcp/{serverId}/challenge"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.serverId, "serverId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -682,6 +703,9 @@ func (a *McpAPIService) ListServersExecute(r ApiListServersRequest) (*ListServer
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/mcp/servers"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -802,7 +826,13 @@ func (a *McpAPIService) McpServerRuntimeConfigExecute(r ApiMcpServerRuntimeConfi
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.serverId, "serverId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -929,7 +959,13 @@ func (a *McpAPIService) McpServerRuntimeEventsExecute(r ApiMcpServerRuntimeEvent
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.serverId, "serverId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1061,7 +1097,13 @@ func (a *McpAPIService) McpServerRuntimeTokenStatusExecute(r ApiMcpServerRuntime
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.serverId, "serverId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1193,7 +1235,13 @@ func (a *McpAPIService) McpServerRuntimeToolsExecute(r ApiMcpServerRuntimeToolsR
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.serverId, "serverId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1325,7 +1373,13 @@ func (a *McpAPIService) McpServerToolAuthorizeExecute(r ApiMcpServerToolAuthoriz
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/mcp/servers/{serverId}/tools/authorize"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.serverId, "serverId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1451,7 +1505,13 @@ func (a *McpAPIService) PostServerChallengeExecute(r ApiPostServerChallengeReque
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/mcp/{serverId}/challenge"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.serverId, "serverId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

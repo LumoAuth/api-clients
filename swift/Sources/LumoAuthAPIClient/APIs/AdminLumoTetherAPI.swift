@@ -38,13 +38,11 @@ open class AdminLumoTetherAPI {
      - parameter deviceId: (path)  
      - returns: RequestBuilder<AdminPoppyUpdateResponse> 
      */
-    open class func adminTetherDevicesApproveWithRequestBuilder(orgId: String, deviceId: String) -> RequestBuilder<AdminPoppyUpdateResponse> {
+    open class func adminTetherDevicesApproveWithRequestBuilder(orgId: String, deviceId: String) throws -> RequestBuilder<AdminPoppyUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let deviceIdPreEscape = "\(APIHelper.mapValueToPathItem(deviceId))"
-        let deviceIdPostEscape = deviceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let deviceIdPostEscape = try APIHelper.escapePathParameter("deviceId", deviceId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{deviceId}", with: deviceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -88,13 +86,11 @@ open class AdminLumoTetherAPI {
      - parameter deviceId: (path)  
      - returns: RequestBuilder<AdminPoppyUpdateResponse> 
      */
-    open class func adminTetherDevicesGetWithRequestBuilder(orgId: String, deviceId: String) -> RequestBuilder<AdminPoppyUpdateResponse> {
+    open class func adminTetherDevicesGetWithRequestBuilder(orgId: String, deviceId: String) throws -> RequestBuilder<AdminPoppyUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let deviceIdPreEscape = "\(APIHelper.mapValueToPathItem(deviceId))"
-        let deviceIdPostEscape = deviceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let deviceIdPostEscape = try APIHelper.escapePathParameter("deviceId", deviceId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{deviceId}", with: deviceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -142,13 +138,11 @@ open class AdminLumoTetherAPI {
      - parameter limit: (query)  (optional, default to 25)
      - returns: RequestBuilder<AdminTetherDevicesListResponse> 
      */
-    open class func adminTetherDevicesInventoryWithRequestBuilder(orgId: String, deviceId: String, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<AdminTetherDevicesListResponse> {
+    open class func adminTetherDevicesInventoryWithRequestBuilder(orgId: String, deviceId: String, page: Int? = nil, limit: Int? = nil) throws -> RequestBuilder<AdminTetherDevicesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let deviceIdPreEscape = "\(APIHelper.mapValueToPathItem(deviceId))"
-        let deviceIdPostEscape = deviceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let deviceIdPostEscape = try APIHelper.escapePathParameter("deviceId", deviceId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{deviceId}", with: deviceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -200,13 +194,11 @@ open class AdminLumoTetherAPI {
      - parameter limit: (query)  (optional, default to 25)
      - returns: RequestBuilder<AdminTetherDevicesListResponse> 
      */
-    open class func adminTetherDevicesInventoryChangesWithRequestBuilder(orgId: String, deviceId: String, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<AdminTetherDevicesListResponse> {
+    open class func adminTetherDevicesInventoryChangesWithRequestBuilder(orgId: String, deviceId: String, page: Int? = nil, limit: Int? = nil) throws -> RequestBuilder<AdminTetherDevicesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let deviceIdPreEscape = "\(APIHelper.mapValueToPathItem(deviceId))"
-        let deviceIdPostEscape = deviceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let deviceIdPostEscape = try APIHelper.escapePathParameter("deviceId", deviceId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{deviceId}", with: deviceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -270,10 +262,9 @@ open class AdminLumoTetherAPI {
      - parameter limit: (query)  (optional, default to 25)
      - returns: RequestBuilder<AdminTetherDevicesListResponse> 
      */
-    open class func adminTetherDevicesListWithRequestBuilder(orgId: String, status: Status_adminTetherDevicesList? = nil, search: String? = nil, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<AdminTetherDevicesListResponse> {
+    open class func adminTetherDevicesListWithRequestBuilder(orgId: String, status: Status_adminTetherDevicesList? = nil, search: String? = nil, page: Int? = nil, limit: Int? = nil) throws -> RequestBuilder<AdminTetherDevicesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/devices"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -323,13 +314,11 @@ open class AdminLumoTetherAPI {
      - parameter deviceId: (path)  
      - returns: RequestBuilder<AdminPoppyUpdateResponse> 
      */
-    open class func adminTetherDevicesRevokeWithRequestBuilder(orgId: String, deviceId: String) -> RequestBuilder<AdminPoppyUpdateResponse> {
+    open class func adminTetherDevicesRevokeWithRequestBuilder(orgId: String, deviceId: String) throws -> RequestBuilder<AdminPoppyUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let deviceIdPreEscape = "\(APIHelper.mapValueToPathItem(deviceId))"
-        let deviceIdPostEscape = deviceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let deviceIdPostEscape = try APIHelper.escapePathParameter("deviceId", deviceId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{deviceId}", with: deviceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -466,10 +455,9 @@ open class AdminLumoTetherAPI {
      - parameter limit: (query)  (optional, default to 25)
      - returns: RequestBuilder<AdminTetherSessionsEventsResponse> 
      */
-    open class func adminTetherEventsListWithRequestBuilder(orgId: String, person: String? = nil, computer: String? = nil, repo: String? = nil, tool: Tool_adminTetherEventsList? = nil, kind: Kind_adminTetherEventsList? = nil, category: Category_adminTetherEventsList? = nil, risk: Risk_adminTetherEventsList? = nil, outcome: Outcome_adminTetherEventsList? = nil, from: Date? = nil, to: Date? = nil, cursor: String? = nil, limit: Int? = nil) -> RequestBuilder<AdminTetherSessionsEventsResponse> {
+    open class func adminTetherEventsListWithRequestBuilder(orgId: String, person: String? = nil, computer: String? = nil, repo: String? = nil, tool: Tool_adminTetherEventsList? = nil, kind: Kind_adminTetherEventsList? = nil, category: Category_adminTetherEventsList? = nil, risk: Risk_adminTetherEventsList? = nil, outcome: Outcome_adminTetherEventsList? = nil, from: Date? = nil, to: Date? = nil, cursor: String? = nil, limit: Int? = nil) throws -> RequestBuilder<AdminTetherSessionsEventsResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/events"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -620,10 +608,9 @@ open class AdminLumoTetherAPI {
      - parameter limit: (query)  (optional, default to 25)
      - returns: RequestBuilder<AdminTetherSessionsEventsResponse> 
      */
-    open class func adminTetherEventsListContentWithRequestBuilder(orgId: String, person: String? = nil, computer: String? = nil, repo: String? = nil, tool: Tool_adminTetherEventsListContent? = nil, kind: Kind_adminTetherEventsListContent? = nil, category: Category_adminTetherEventsListContent? = nil, risk: Risk_adminTetherEventsListContent? = nil, outcome: Outcome_adminTetherEventsListContent? = nil, from: Date? = nil, to: Date? = nil, cursor: String? = nil, limit: Int? = nil) -> RequestBuilder<AdminTetherSessionsEventsResponse> {
+    open class func adminTetherEventsListContentWithRequestBuilder(orgId: String, person: String? = nil, computer: String? = nil, repo: String? = nil, tool: Tool_adminTetherEventsListContent? = nil, kind: Kind_adminTetherEventsListContent? = nil, category: Category_adminTetherEventsListContent? = nil, risk: Risk_adminTetherEventsListContent? = nil, outcome: Outcome_adminTetherEventsListContent? = nil, from: Date? = nil, to: Date? = nil, cursor: String? = nil, limit: Int? = nil) throws -> RequestBuilder<AdminTetherSessionsEventsResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/events-with-content"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -679,10 +666,9 @@ open class AdminLumoTetherAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminPoppyUpdateResponse> 
      */
-    open class func adminTetherPolicyGetWithRequestBuilder(orgId: String) -> RequestBuilder<AdminPoppyUpdateResponse> {
+    open class func adminTetherPolicyGetWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminPoppyUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/policy"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -726,10 +712,9 @@ open class AdminLumoTetherAPI {
      - parameter adminTetherPolicyUpdateRequest: (body)  
      - returns: RequestBuilder<AdminPoppyUpdateResponse> 
      */
-    open class func adminTetherPolicyUpdateWithRequestBuilder(orgId: String, adminTetherPolicyUpdateRequest: AdminTetherPolicyUpdateRequest) -> RequestBuilder<AdminPoppyUpdateResponse> {
+    open class func adminTetherPolicyUpdateWithRequestBuilder(orgId: String, adminTetherPolicyUpdateRequest: AdminTetherPolicyUpdateRequest) throws -> RequestBuilder<AdminPoppyUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/policy"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminTetherPolicyUpdateRequest)
@@ -771,10 +756,9 @@ open class AdminLumoTetherAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminPoppyUpdateResponse> 
      */
-    open class func adminTetherRulesGetWithRequestBuilder(orgId: String) -> RequestBuilder<AdminPoppyUpdateResponse> {
+    open class func adminTetherRulesGetWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminPoppyUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/rules"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -818,10 +802,9 @@ open class AdminLumoTetherAPI {
      - parameter adminTetherRulesReplaceRequest: (body)  
      - returns: RequestBuilder<AdminPoppyUpdateResponse> 
      */
-    open class func adminTetherRulesReplaceWithRequestBuilder(orgId: String, adminTetherRulesReplaceRequest: AdminTetherRulesReplaceRequest) -> RequestBuilder<AdminPoppyUpdateResponse> {
+    open class func adminTetherRulesReplaceWithRequestBuilder(orgId: String, adminTetherRulesReplaceRequest: AdminTetherRulesReplaceRequest) throws -> RequestBuilder<AdminPoppyUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/rules"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminTetherRulesReplaceRequest)
@@ -867,13 +850,11 @@ open class AdminLumoTetherAPI {
      - parameter cursor: (query) &#x60;next_cursor&#x60; of the previous answer. (optional)
      - returns: RequestBuilder<AdminTetherSessionsEventsResponse> 
      */
-    open class func adminTetherSessionsEventsWithRequestBuilder(orgId: String, id: String, cursor: String? = nil) -> RequestBuilder<AdminTetherSessionsEventsResponse> {
+    open class func adminTetherSessionsEventsWithRequestBuilder(orgId: String, id: String, cursor: String? = nil) throws -> RequestBuilder<AdminTetherSessionsEventsResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -922,13 +903,11 @@ open class AdminLumoTetherAPI {
      - parameter cursor: (query) &#x60;next_cursor&#x60; of the previous answer. (optional)
      - returns: RequestBuilder<AdminTetherSessionsEventsResponse> 
      */
-    open class func adminTetherSessionsEventsContentWithRequestBuilder(orgId: String, id: String, cursor: String? = nil) -> RequestBuilder<AdminTetherSessionsEventsResponse> {
+    open class func adminTetherSessionsEventsContentWithRequestBuilder(orgId: String, id: String, cursor: String? = nil) throws -> RequestBuilder<AdminTetherSessionsEventsResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -974,13 +953,11 @@ open class AdminLumoTetherAPI {
      - parameter id: (path)  
      - returns: RequestBuilder<AdminPoppyUpdateResponse> 
      */
-    open class func adminTetherSessionsGetWithRequestBuilder(orgId: String, id: String) -> RequestBuilder<AdminPoppyUpdateResponse> {
+    open class func adminTetherSessionsGetWithRequestBuilder(orgId: String, id: String) throws -> RequestBuilder<AdminPoppyUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -1051,10 +1028,9 @@ open class AdminLumoTetherAPI {
      - parameter limit: (query)  (optional, default to 25)
      - returns: RequestBuilder<AdminTetherDevicesListResponse> 
      */
-    open class func adminTetherSessionsListWithRequestBuilder(orgId: String, person: String? = nil, computer: String? = nil, repo: String? = nil, tool: Tool_adminTetherSessionsList? = nil, from: Date? = nil, to: Date? = nil, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<AdminTetherDevicesListResponse> {
+    open class func adminTetherSessionsListWithRequestBuilder(orgId: String, person: String? = nil, computer: String? = nil, repo: String? = nil, tool: Tool_adminTetherSessionsList? = nil, from: Date? = nil, to: Date? = nil, page: Int? = nil, limit: Int? = nil) throws -> RequestBuilder<AdminTetherDevicesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/sessions"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -1106,10 +1082,9 @@ open class AdminLumoTetherAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminTetherSettingsGetResponse> 
      */
-    open class func adminTetherSettingsGetWithRequestBuilder(orgId: String) -> RequestBuilder<AdminTetherSettingsGetResponse> {
+    open class func adminTetherSettingsGetWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminTetherSettingsGetResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/settings"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -1153,10 +1128,9 @@ open class AdminLumoTetherAPI {
      - parameter adminTetherSettingsUpdateRequest: (body)  
      - returns: RequestBuilder<AdminPoppyUpdateResponse> 
      */
-    open class func adminTetherSettingsUpdateWithRequestBuilder(orgId: String, adminTetherSettingsUpdateRequest: AdminTetherSettingsUpdateRequest) -> RequestBuilder<AdminPoppyUpdateResponse> {
+    open class func adminTetherSettingsUpdateWithRequestBuilder(orgId: String, adminTetherSettingsUpdateRequest: AdminTetherSettingsUpdateRequest) throws -> RequestBuilder<AdminPoppyUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/settings"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminTetherSettingsUpdateRequest)
@@ -1200,10 +1174,9 @@ open class AdminLumoTetherAPI {
      - parameter adminTetherTokensCreateRequest: (body)  
      - returns: RequestBuilder<AdminPoppyUpdateResponse> 
      */
-    open class func adminTetherTokensCreateWithRequestBuilder(orgId: String, adminTetherTokensCreateRequest: AdminTetherTokensCreateRequest) -> RequestBuilder<AdminPoppyUpdateResponse> {
+    open class func adminTetherTokensCreateWithRequestBuilder(orgId: String, adminTetherTokensCreateRequest: AdminTetherTokensCreateRequest) throws -> RequestBuilder<AdminPoppyUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminTetherTokensCreateRequest)
@@ -1247,13 +1220,11 @@ open class AdminLumoTetherAPI {
      - parameter id: (path)  
      - returns: RequestBuilder<MessageResponse> 
      */
-    open class func adminTetherTokensDeleteWithRequestBuilder(orgId: String, id: String) -> RequestBuilder<MessageResponse> {
+    open class func adminTetherTokensDeleteWithRequestBuilder(orgId: String, id: String) throws -> RequestBuilder<MessageResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -1299,10 +1270,9 @@ open class AdminLumoTetherAPI {
      - parameter limit: (query)  (optional, default to 25)
      - returns: RequestBuilder<AdminTetherDevicesListResponse> 
      */
-    open class func adminTetherTokensListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil) -> RequestBuilder<AdminTetherDevicesListResponse> {
+    open class func adminTetherTokensListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil) throws -> RequestBuilder<AdminTetherDevicesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -1350,13 +1320,11 @@ open class AdminLumoTetherAPI {
      - parameter id: (path)  
      - returns: RequestBuilder<AdminPoppyUpdateResponse> 
      */
-    open class func adminTetherTokensRevokeWithRequestBuilder(orgId: String, id: String) -> RequestBuilder<AdminPoppyUpdateResponse> {
+    open class func adminTetherTokensRevokeWithRequestBuilder(orgId: String, id: String) throws -> RequestBuilder<AdminPoppyUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

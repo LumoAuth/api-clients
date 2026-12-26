@@ -43,7 +43,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling IdentityApi.get_me"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/me'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/me'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

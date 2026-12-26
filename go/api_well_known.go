@@ -143,6 +143,9 @@ func (a *WellKnownAPIService) GetAuthorizationServerMetadataExecute(r ApiGetAuth
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/.well-known/oauth-authorization-server"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -246,6 +249,9 @@ func (a *WellKnownAPIService) GetJwksExecute(r ApiGetJwksRequest) (*JsonWebKeySe
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/.well-known/jwks.json"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -349,6 +355,9 @@ func (a *WellKnownAPIService) GetOpenidConfigurationExecute(r ApiGetOpenidConfig
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/.well-known/openid-configuration"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -450,6 +459,9 @@ func (a *WellKnownAPIService) GetSsfConfigurationExecute(r ApiGetSsfConfiguratio
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/.well-known/ssf-configuration"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -553,6 +565,9 @@ func (a *WellKnownAPIService) OauthCliClientMetadataExecute(r ApiOauthCliClientM
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

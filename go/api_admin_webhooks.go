@@ -334,6 +334,9 @@ func (a *AdminWebhooksAPIService) AdminWebhooksCreateExecute(r ApiAdminWebhooksC
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -457,7 +460,13 @@ func (a *AdminWebhooksAPIService) AdminWebhooksDeleteExecute(r ApiAdminWebhooksD
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.webhookId, "webhookId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookId"+"}", url.PathEscape(parameterValueToString(r.webhookId, "webhookId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -592,7 +601,13 @@ func (a *AdminWebhooksAPIService) AdminWebhooksDeliveriesListExecute(r ApiAdminW
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.webhookId, "webhookId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookId"+"}", url.PathEscape(parameterValueToString(r.webhookId, "webhookId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -725,8 +740,17 @@ func (a *AdminWebhooksAPIService) AdminWebhooksDeliveryReplayExecute(r ApiAdminW
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}/replay"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.webhookId, "webhookId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookId"+"}", url.PathEscape(parameterValueToString(r.webhookId, "webhookId")), -1)
+	if err = checkPathParameter(r.deliveryId, "deliveryId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"deliveryId"+"}", url.PathEscape(parameterValueToString(r.deliveryId, "deliveryId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -850,8 +874,17 @@ func (a *AdminWebhooksAPIService) AdminWebhooksDeliveryShowExecute(r ApiAdminWeb
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.webhookId, "webhookId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookId"+"}", url.PathEscape(parameterValueToString(r.webhookId, "webhookId")), -1)
+	if err = checkPathParameter(r.deliveryId, "deliveryId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"deliveryId"+"}", url.PathEscape(parameterValueToString(r.deliveryId, "deliveryId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -967,6 +1000,9 @@ func (a *AdminWebhooksAPIService) AdminWebhooksEventsExecute(r ApiAdminWebhooksE
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/events"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1085,7 +1121,13 @@ func (a *AdminWebhooksAPIService) AdminWebhooksGetExecute(r ApiAdminWebhooksGetR
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.webhookId, "webhookId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookId"+"}", url.PathEscape(parameterValueToString(r.webhookId, "webhookId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1245,6 +1287,9 @@ func (a *AdminWebhooksAPIService) AdminWebhooksListExecute(r ApiAdminWebhooksLis
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1392,7 +1437,13 @@ func (a *AdminWebhooksAPIService) AdminWebhooksRotateSecretExecute(r ApiAdminWeb
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/rotate-secret"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.webhookId, "webhookId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookId"+"}", url.PathEscape(parameterValueToString(r.webhookId, "webhookId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1513,7 +1564,13 @@ func (a *AdminWebhooksAPIService) AdminWebhooksTestExecute(r ApiAdminWebhooksTes
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/test"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.webhookId, "webhookId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookId"+"}", url.PathEscape(parameterValueToString(r.webhookId, "webhookId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1631,6 +1688,9 @@ func (a *AdminWebhooksAPIService) AdminWebhooksTunnelStartExecute(r ApiAdminWebh
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/tunnel/start"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1751,7 +1811,13 @@ func (a *AdminWebhooksAPIService) AdminWebhooksTunnelStopExecute(r ApiAdminWebho
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stop"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.webhookId, "webhookId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookId"+"}", url.PathEscape(parameterValueToString(r.webhookId, "webhookId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1872,7 +1938,13 @@ func (a *AdminWebhooksAPIService) AdminWebhooksTunnelStreamExecute(r ApiAdminWeb
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stream"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.webhookId, "webhookId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookId"+"}", url.PathEscape(parameterValueToString(r.webhookId, "webhookId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1991,7 +2063,13 @@ func (a *AdminWebhooksAPIService) AdminWebhooksWebhooksDisableExecute(r ApiAdmin
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/disable"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.webhookId, "webhookId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookId"+"}", url.PathEscape(parameterValueToString(r.webhookId, "webhookId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2110,7 +2188,13 @@ func (a *AdminWebhooksAPIService) AdminWebhooksWebhooksEnableExecute(r ApiAdminW
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/enable"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.webhookId, "webhookId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookId"+"}", url.PathEscape(parameterValueToString(r.webhookId, "webhookId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2235,7 +2319,13 @@ func (a *AdminWebhooksAPIService) PatchAdminWebhooksUpdateExecute(r ApiPatchAdmi
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.webhookId, "webhookId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookId"+"}", url.PathEscape(parameterValueToString(r.webhookId, "webhookId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2367,7 +2457,13 @@ func (a *AdminWebhooksAPIService) PutAdminWebhooksUpdateExecute(r ApiPutAdminWeb
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.webhookId, "webhookId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"webhookId"+"}", url.PathEscape(parameterValueToString(r.webhookId, "webhookId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

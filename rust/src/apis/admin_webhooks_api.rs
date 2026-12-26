@@ -162,7 +162,7 @@ pub async fn admin_webhooks_create(configuration: &configuration::Configuration,
     let p_org_id = org_id;
     let p_admin_webhooks_create_request = admin_webhooks_create_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -192,7 +192,7 @@ pub async fn admin_webhooks_create(configuration: &configuration::Configuration,
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -211,7 +211,7 @@ pub async fn admin_webhooks_delete(configuration: &configuration::Configuration,
     let p_org_id = org_id;
     let p_webhook_id = webhook_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, webhookId=crate::apis::encode_path_parameter("webhookId", p_webhook_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -240,7 +240,7 @@ pub async fn admin_webhooks_delete(configuration: &configuration::Configuration,
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -262,7 +262,7 @@ pub async fn admin_webhooks_deliveries_list(configuration: &configuration::Confi
     let p_limit = limit;
     let p_status = status;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, webhookId=crate::apis::encode_path_parameter("webhookId", p_webhook_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_limit {
@@ -297,7 +297,7 @@ pub async fn admin_webhooks_deliveries_list(configuration: &configuration::Confi
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -318,7 +318,7 @@ pub async fn admin_webhooks_delivery_replay(configuration: &configuration::Confi
     let p_webhook_id = webhook_id;
     let p_delivery_id = delivery_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}/replay", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id), deliveryId=crate::apis::urlencode(p_delivery_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}/replay", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, webhookId=crate::apis::encode_path_parameter("webhookId", p_webhook_id)?, deliveryId=crate::apis::encode_path_parameter("deliveryId", p_delivery_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -347,7 +347,7 @@ pub async fn admin_webhooks_delivery_replay(configuration: &configuration::Confi
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -368,7 +368,7 @@ pub async fn admin_webhooks_delivery_show(configuration: &configuration::Configu
     let p_webhook_id = webhook_id;
     let p_delivery_id = delivery_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id), deliveryId=crate::apis::urlencode(p_delivery_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, webhookId=crate::apis::encode_path_parameter("webhookId", p_webhook_id)?, deliveryId=crate::apis::encode_path_parameter("deliveryId", p_delivery_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -397,7 +397,7 @@ pub async fn admin_webhooks_delivery_show(configuration: &configuration::Configu
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -415,7 +415,7 @@ pub async fn admin_webhooks_events(configuration: &configuration::Configuration,
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/events", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/events", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -444,7 +444,7 @@ pub async fn admin_webhooks_events(configuration: &configuration::Configuration,
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -463,7 +463,7 @@ pub async fn admin_webhooks_get(configuration: &configuration::Configuration, or
     let p_org_id = org_id;
     let p_webhook_id = webhook_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, webhookId=crate::apis::encode_path_parameter("webhookId", p_webhook_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -492,7 +492,7 @@ pub async fn admin_webhooks_get(configuration: &configuration::Configuration, or
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -517,7 +517,7 @@ pub async fn admin_webhooks_list(configuration: &configuration::Configuration, o
     let p_sort_by = sort_by;
     let p_sort_dir = sort_dir;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_page {
@@ -564,7 +564,7 @@ pub async fn admin_webhooks_list(configuration: &configuration::Configuration, o
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -584,7 +584,7 @@ pub async fn admin_webhooks_rotate_secret(configuration: &configuration::Configu
     let p_org_id = org_id;
     let p_webhook_id = webhook_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/rotate-secret", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/rotate-secret", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, webhookId=crate::apis::encode_path_parameter("webhookId", p_webhook_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -613,7 +613,7 @@ pub async fn admin_webhooks_rotate_secret(configuration: &configuration::Configu
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -633,7 +633,7 @@ pub async fn admin_webhooks_test(configuration: &configuration::Configuration, o
     let p_org_id = org_id;
     let p_webhook_id = webhook_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/test", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/test", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, webhookId=crate::apis::encode_path_parameter("webhookId", p_webhook_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -662,7 +662,7 @@ pub async fn admin_webhooks_test(configuration: &configuration::Configuration, o
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -681,7 +681,7 @@ pub async fn admin_webhooks_tunnel_start(configuration: &configuration::Configur
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/tunnel/start", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/tunnel/start", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -710,7 +710,7 @@ pub async fn admin_webhooks_tunnel_start(configuration: &configuration::Configur
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -730,7 +730,7 @@ pub async fn admin_webhooks_tunnel_stop(configuration: &configuration::Configura
     let p_org_id = org_id;
     let p_webhook_id = webhook_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stop", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stop", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, webhookId=crate::apis::encode_path_parameter("webhookId", p_webhook_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -759,7 +759,7 @@ pub async fn admin_webhooks_tunnel_stop(configuration: &configuration::Configura
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -779,7 +779,7 @@ pub async fn admin_webhooks_tunnel_stream(configuration: &configuration::Configu
     let p_org_id = org_id;
     let p_webhook_id = webhook_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stream", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stream", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, webhookId=crate::apis::encode_path_parameter("webhookId", p_webhook_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -808,7 +808,7 @@ pub async fn admin_webhooks_tunnel_stream(configuration: &configuration::Configu
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -827,7 +827,7 @@ pub async fn admin_webhooks_webhooks_disable(configuration: &configuration::Conf
     let p_org_id = org_id;
     let p_webhook_id = webhook_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/disable", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/disable", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, webhookId=crate::apis::encode_path_parameter("webhookId", p_webhook_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -856,7 +856,7 @@ pub async fn admin_webhooks_webhooks_disable(configuration: &configuration::Conf
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -875,7 +875,7 @@ pub async fn admin_webhooks_webhooks_enable(configuration: &configuration::Confi
     let p_org_id = org_id;
     let p_webhook_id = webhook_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/enable", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/enable", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, webhookId=crate::apis::encode_path_parameter("webhookId", p_webhook_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -904,7 +904,7 @@ pub async fn admin_webhooks_webhooks_enable(configuration: &configuration::Confi
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -924,7 +924,7 @@ pub async fn patch_admin_webhooks_update(configuration: &configuration::Configur
     let p_webhook_id = webhook_id;
     let p_put_admin_webhooks_update_request = put_admin_webhooks_update_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, webhookId=crate::apis::encode_path_parameter("webhookId", p_webhook_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -954,7 +954,7 @@ pub async fn patch_admin_webhooks_update(configuration: &configuration::Configur
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -975,7 +975,7 @@ pub async fn put_admin_webhooks_update(configuration: &configuration::Configurat
     let p_webhook_id = webhook_id;
     let p_put_admin_webhooks_update_request = put_admin_webhooks_update_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), webhookId=crate::apis::urlencode(p_webhook_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, webhookId=crate::apis::encode_path_parameter("webhookId", p_webhook_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -1005,7 +1005,7 @@ pub async fn put_admin_webhooks_update(configuration: &configuration::Configurat
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

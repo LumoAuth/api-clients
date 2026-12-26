@@ -41,13 +41,11 @@ open class AdminEmailAPI {
      - parameter clientId: (query)  (optional)
      - returns: RequestBuilder<MessageResponse> 
      */
-    open class func adminEmailTemplatesDeleteWithRequestBuilder(orgId: String, type: String, locale: String? = nil, clientId: String? = nil) -> RequestBuilder<MessageResponse> {
+    open class func adminEmailTemplatesDeleteWithRequestBuilder(orgId: String, type: String, locale: String? = nil, clientId: String? = nil) throws -> RequestBuilder<MessageResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/email-templates/{type}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let typePreEscape = "\(APIHelper.mapValueToPathItem(type))"
-        let typePostEscape = typePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let typePostEscape = try APIHelper.escapePathParameter("type", type)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{type}", with: typePostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -99,13 +97,11 @@ open class AdminEmailAPI {
      - parameter clientId: (query) Application variant (OAuth client_id); omit for the variant used by every application (optional)
      - returns: RequestBuilder<EmailTemplate> 
      */
-    open class func adminEmailTemplatesGetWithRequestBuilder(orgId: String, type: String, locale: String? = nil, clientId: String? = nil) -> RequestBuilder<EmailTemplate> {
+    open class func adminEmailTemplatesGetWithRequestBuilder(orgId: String, type: String, locale: String? = nil, clientId: String? = nil) throws -> RequestBuilder<EmailTemplate> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/email-templates/{type}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let typePreEscape = "\(APIHelper.mapValueToPathItem(type))"
-        let typePostEscape = typePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let typePostEscape = try APIHelper.escapePathParameter("type", type)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{type}", with: typePostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -151,10 +147,9 @@ open class AdminEmailAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminEmailTemplatesListResponse> 
      */
-    open class func adminEmailTemplatesListWithRequestBuilder(orgId: String) -> RequestBuilder<AdminEmailTemplatesListResponse> {
+    open class func adminEmailTemplatesListWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminEmailTemplatesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/email-templates"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -199,13 +194,11 @@ open class AdminEmailAPI {
      - parameter adminEmailTemplatesPreviewRequest: (body)  (optional)
      - returns: RequestBuilder<AdminEmailTemplatesPreviewResponse> 
      */
-    open class func adminEmailTemplatesPreviewWithRequestBuilder(orgId: String, type: String, adminEmailTemplatesPreviewRequest: AdminEmailTemplatesPreviewRequest? = nil) -> RequestBuilder<AdminEmailTemplatesPreviewResponse> {
+    open class func adminEmailTemplatesPreviewWithRequestBuilder(orgId: String, type: String, adminEmailTemplatesPreviewRequest: AdminEmailTemplatesPreviewRequest? = nil) throws -> RequestBuilder<AdminEmailTemplatesPreviewResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/email-templates/{type}/preview"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let typePreEscape = "\(APIHelper.mapValueToPathItem(type))"
-        let typePostEscape = typePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let typePostEscape = try APIHelper.escapePathParameter("type", type)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{type}", with: typePostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminEmailTemplatesPreviewRequest)
@@ -251,13 +244,11 @@ open class AdminEmailAPI {
      - parameter adminEmailTemplatesUpsertRequest: (body)  
      - returns: RequestBuilder<EmailTemplate> 
      */
-    open class func adminEmailTemplatesUpsertWithRequestBuilder(orgId: String, type: String, adminEmailTemplatesUpsertRequest: AdminEmailTemplatesUpsertRequest) -> RequestBuilder<EmailTemplate> {
+    open class func adminEmailTemplatesUpsertWithRequestBuilder(orgId: String, type: String, adminEmailTemplatesUpsertRequest: AdminEmailTemplatesUpsertRequest) throws -> RequestBuilder<EmailTemplate> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/email-templates/{type}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let typePreEscape = "\(APIHelper.mapValueToPathItem(type))"
-        let typePostEscape = typePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let typePostEscape = try APIHelper.escapePathParameter("type", type)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{type}", with: typePostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminEmailTemplatesUpsertRequest)
@@ -301,13 +292,11 @@ open class AdminEmailAPI {
      - parameter type: (path)  
      - returns: RequestBuilder<AdminEmailTemplatesVariablesResponse> 
      */
-    open class func adminEmailTemplatesVariablesWithRequestBuilder(orgId: String, type: String) -> RequestBuilder<AdminEmailTemplatesVariablesResponse> {
+    open class func adminEmailTemplatesVariablesWithRequestBuilder(orgId: String, type: String) throws -> RequestBuilder<AdminEmailTemplatesVariablesResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/email-templates/{type}/variables"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let typePreEscape = "\(APIHelper.mapValueToPathItem(type))"
-        let typePostEscape = typePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let typePostEscape = try APIHelper.escapePathParameter("type", type)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{type}", with: typePostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

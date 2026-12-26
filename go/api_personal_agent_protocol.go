@@ -182,6 +182,9 @@ func (a *PersonalAgentProtocolAPIService) EndPoppySessionExecute(r ApiEndPoppySe
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/poppy/sessions/end"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -293,7 +296,13 @@ func (a *PersonalAgentProtocolAPIService) GetPoppyDocumentExecute(r ApiGetPoppyD
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/poppy/documents/{domain}/poppy.json"
+	if err = checkPathParameter(r.domain, "domain"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"domain"+"}", url.PathEscape(parameterValueToString(r.domain, "domain")), -1)
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -400,7 +409,13 @@ func (a *PersonalAgentProtocolAPIService) GetPoppyProtectedResourceMetadataExecu
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/poppy/documents/{domain}/oauth-protected-resource"
+	if err = checkPathParameter(r.domain, "domain"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"domain"+"}", url.PathEscape(parameterValueToString(r.domain, "domain")), -1)
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -510,6 +525,9 @@ func (a *PersonalAgentProtocolAPIService) GetPoppySessionStatusExecute(r ApiGetP
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/poppy/sessions/status"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -631,6 +649,9 @@ func (a *PersonalAgentProtocolAPIService) GetPoppyTasksExecute(r ApiGetPoppyTask
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/poppy/tasks"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -769,6 +790,9 @@ func (a *PersonalAgentProtocolAPIService) SendPoppyFeedbackExecute(r ApiSendPopp
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/poppy/feedback"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -893,6 +917,9 @@ func (a *PersonalAgentProtocolAPIService) VerifyPoppySessionExecute(r ApiVerifyP
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/poppy/sessions/verify"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

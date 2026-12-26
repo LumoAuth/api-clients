@@ -49,8 +49,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var groupId = "groupId_example";  // string | 
@@ -155,8 +155,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var groupId = "groupId_example";  // string | 
@@ -261,8 +261,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var adminGroupsCreateRequest = new AdminGroupsCreateRequest(); // AdminGroupsCreateRequest | 
@@ -363,8 +363,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var groupId = "groupId_example";  // string | 
@@ -465,8 +465,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var groupId = "groupId_example";  // string | 
@@ -567,8 +567,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var groupId = "groupId_example";  // string | 
@@ -673,8 +673,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var groupId = "groupId_example";  // string | 
@@ -775,8 +775,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var page = 1;  // int? | Page number. (optional)  (default to 1)
@@ -885,8 +885,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var groupId = "groupId_example";  // string | 
@@ -989,8 +989,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var groupId = "groupId_example";  // string | 
@@ -1095,8 +1095,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var groupId = "groupId_example";  // string | 
@@ -1199,8 +1199,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var groupId = "groupId_example";  // string | 
@@ -1303,8 +1303,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AdminGroupsApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var groupId = "groupId_example";  // string | 

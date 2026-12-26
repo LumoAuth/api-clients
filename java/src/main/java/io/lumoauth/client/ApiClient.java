@@ -138,6 +138,7 @@ public class ApiClient {
 
     protected void initHttpClient(List<Interceptor> interceptors) {
         OkHttpClient.Builder builder = new OkHttpClient.Builder();
+        builder.followRedirects(false).followSslRedirects(false);
         builder.addNetworkInterceptor(getProgressInterceptor());
         for (Interceptor interceptor: interceptors) {
             builder.addInterceptor(interceptor);
@@ -917,6 +918,22 @@ public class ApiClient {
     }
 
     /**
+     * Escape a path parameter. "." and ".." are refused: URL parsers remove such
+     * a segment, so the request would reach another route.
+     *
+     * @param name Name of the parameter
+     * @param value Value of the parameter
+     * @return Escaped string
+     * @throws io.lumoauth.client.ApiException If the value is "." or ".."
+     */
+    public String escapePathParameter(String name, String value) throws ApiException {
+        if (".".equals(value) || "..".equals(value)) {
+            throw new ApiException("Path parameter '" + name + "' must not be \".\" or \"..\"");
+        }
+        return escapeString(value);
+    }
+
+    /**
      * Deserialize response body to Java object, according to the return type and
      * the Content-Type response header.
      *
@@ -1209,7 +1226,14 @@ public class ApiClient {
     public Call buildCall(String baseUrl, String path, String method, List<Pair> queryParams, List<Pair> collectionQueryParams, Object body, Map<String, String> headerParams, Map<String, String> cookieParams, Map<String, Object> formParams, String[] authNames, ApiCallback callback) throws ApiException {
         Request request = buildRequest(baseUrl, path, method, queryParams, collectionQueryParams, body, headerParams, cookieParams, formParams, authNames, callback);
 
-        return httpClient.newCall(request);
+        // Never follow a redirect: it could send the credentials and the body to
+        // another host. A client that the caller supplies keeps its other settings
+        // and its connection pool.
+        OkHttpClient client = httpClient;
+        if (client.followRedirects()) {
+            client = client.newBuilder().followRedirects(false).followSslRedirects(false).build();
+        }
+        return client.newCall(request);
     }
 
     /**

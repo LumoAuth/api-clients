@@ -49,7 +49,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_agent_limits_create_request' when calling AdminAgentsApi.admin_agent_limits_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-limits'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-limits'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -128,7 +128,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'limitId' + '}', CGI.escape(limit_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'limitId' + '}', @api_client.escape_path_param('limit_id', limit_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -202,7 +202,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'limitId' + '}', CGI.escape(limit_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'limitId' + '}', @api_client.escape_path_param('limit_id', limit_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -267,7 +267,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminAgentsApi.admin_agent_limits_list"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-limits'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-limits'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -348,7 +348,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_agent_limits_update_request' when calling AdminAgentsApi.admin_agent_limits_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'limitId' + '}', CGI.escape(limit_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agent-limits/{limitId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'limitId' + '}', @api_client.escape_path_param('limit_id', limit_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -420,7 +420,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'agent_id' when calling AdminAgentsApi.admin_agents_activate"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/activate'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/activate'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -487,7 +487,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'agent_id' when calling AdminAgentsApi.admin_agents_agents_disable"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/disable'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/disable'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -554,7 +554,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'agent_id' when calling AdminAgentsApi.admin_agents_agents_enable"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/enable'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/enable'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -623,7 +623,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'agent_id' when calling AdminAgentsApi.admin_agents_agents_rotate_key"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/rotate-key'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/rotate-key'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -695,7 +695,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_agents_create_request' when calling AdminAgentsApi.admin_agents_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -767,7 +767,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'agent_id' when calling AdminAgentsApi.admin_agents_deactivate"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/deactivate'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/deactivate'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -834,7 +834,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'agent_id' when calling AdminAgentsApi.admin_agents_delete"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -903,7 +903,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'agent_id' when calling AdminAgentsApi.admin_agents_generate_token"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/token'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/token'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -975,7 +975,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'agent_id' when calling AdminAgentsApi.admin_agents_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1042,7 +1042,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'agent_id' when calling AdminAgentsApi.admin_agents_get_scopes"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/scopes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/scopes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1115,7 +1115,7 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for \"sort_dir\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1192,7 +1192,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_agents_report_usage_request' when calling AdminAgentsApi.admin_agents_report_usage"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/usage'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/usage'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1264,7 +1264,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'agent_id' when calling AdminAgentsApi.admin_agents_revoke_key"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/revoke-key'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/revoke-key'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1333,7 +1333,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'agent_id' when calling AdminAgentsApi.admin_agents_rotate_credentials"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/rotate-credentials'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/rotate-credentials'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1411,7 +1411,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_agents_set_scopes_request' when calling AdminAgentsApi.admin_agents_set_scopes"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/scopes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}/scopes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1489,7 +1489,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_agents_update_request' when calling AdminAgentsApi.patch_admin_agents_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1567,7 +1567,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_agents_update_request' when calling AdminAgentsApi.put_admin_agents_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/agents/{agentId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

@@ -43,7 +43,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling OIDCApi.check_session"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/check_session'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/check_session'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -106,7 +106,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling OIDCApi.logout"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/logout'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/logout'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -169,7 +169,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling OIDCApi.logout_post"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/logout'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/logout'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -232,7 +232,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling OIDCApi.userinfo"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/userinfo'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/userinfo'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -295,7 +295,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling OIDCApi.userinfo_post"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/userinfo'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/userinfo'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

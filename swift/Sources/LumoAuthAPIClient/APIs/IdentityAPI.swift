@@ -36,10 +36,9 @@ open class IdentityAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<GetMeResponse> 
      */
-    open class func getMeWithRequestBuilder(orgId: String) -> RequestBuilder<GetMeResponse> {
+    open class func getMeWithRequestBuilder(orgId: String) throws -> RequestBuilder<GetMeResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/me"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

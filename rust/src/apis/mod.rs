@@ -1,11 +1,23 @@
 use std::error;
 use std::fmt;
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct ResponseContent<T> {
     pub status: reqwest::StatusCode,
     pub content: String,
     pub entity: Option<T>,
+}
+
+impl<T: fmt::Debug> fmt::Debug for ResponseContent<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let mut debug = f.debug_struct("ResponseContent");
+        debug.field("status", &self.status);
+        // The body of a redirect repeats the URL, and a path parameter can be a secret.
+        if self.status.is_redirection() {
+            return debug.finish_non_exhaustive();
+        }
+        debug.field("content", &self.content).field("entity", &self.entity).finish()
+    }
 }
 
 #[derive(Debug)]
@@ -41,7 +53,8 @@ impl <T: fmt::Debug> error::Error for Error<T> {
 
 impl <T> From<reqwest::Error> for Error<T> {
     fn from(e: reqwest::Error) -> Self {
-        Error::Reqwest(e)
+        // Its text names the URL, and a path parameter can be a secret.
+        Error::Reqwest(e.without_url())
     }
 }
 
@@ -59,6 +72,18 @@ impl <T> From<std::io::Error> for Error<T> {
 
 pub fn urlencode<T: AsRef<str>>(s: T) -> String {
     ::url::form_urlencoded::byte_serialize(s.as_ref().as_bytes()).collect()
+}
+
+/// Encodes a path parameter. "." and ".." are refused: URL parsers remove such a segment, so the
+/// request would reach another route.
+pub fn encode_path_parameter<T: AsRef<str>>(name: &str, value: T) -> Result<String, std::io::Error> {
+    match value.as_ref() {
+        "." | ".." => Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            format!("path parameter `{name}` must not be \".\" or \"..\""),
+        )),
+        value => Ok(urlencode(value)),
+    }
 }
 
 pub fn parse_deep_object(prefix: &str, value: &serde_json::Value) -> Vec<(String, String)> {

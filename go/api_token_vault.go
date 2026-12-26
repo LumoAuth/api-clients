@@ -110,7 +110,13 @@ func (a *TokenVaultAPIService) GetConnectionTokenExecute(r ApiGetConnectionToken
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/me/connections/{connectionId}/token"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.connectionId, "connectionId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"connectionId"+"}", url.PathEscape(parameterValueToString(r.connectionId, "connectionId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -230,6 +236,9 @@ func (a *TokenVaultAPIService) ListConnectionsExecute(r ApiListConnectionsReques
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/agents/me/connections"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

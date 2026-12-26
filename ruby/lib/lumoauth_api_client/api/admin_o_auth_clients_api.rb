@@ -49,7 +49,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_clients_cimd_check_request' when calling AdminOAuthClientsApi.admin_clients_cimd_check"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/cimd/check'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/cimd/check'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -123,7 +123,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminOAuthClientsApi.admin_clients_get_branding"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/branding'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/branding'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -190,7 +190,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'authorization_details_type_write' when calling AdminOAuthClientsApi.create_authorization_details_type"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -262,7 +262,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'o_auth_client_write' when calling AdminOAuthClientsApi.create_client"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -341,7 +341,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'typeId' + '}', CGI.escape(type_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'typeId' + '}', @api_client.escape_path_param('type_id', type_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -410,7 +410,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminOAuthClientsApi.delete_client"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -477,7 +477,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminOAuthClientsApi.disable_client"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/disable'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/disable'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -546,7 +546,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminOAuthClientsApi.enable_client"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/enable'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/enable'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -618,7 +618,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'typeId' + '}', CGI.escape(type_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'typeId' + '}', @api_client.escape_path_param('type_id', type_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -685,7 +685,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminOAuthClientsApi.get_client"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -748,7 +748,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminOAuthClientsApi.list_authorization_details_types"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -815,7 +815,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminOAuthClientsApi.list_client_scopes"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -896,7 +896,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -971,7 +971,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminOAuthClientsApi.patch_admin_clients_update_branding"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/branding'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/branding'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1051,7 +1051,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'o_auth_client_write' when calling AdminOAuthClientsApi.patch_client"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1127,7 +1127,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminOAuthClientsApi.put_admin_clients_update_branding"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/branding'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/branding'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1201,7 +1201,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminOAuthClientsApi.rotate_client_secret"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/rotate-secret'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/rotate-secret'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1276,7 +1276,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'set_client_scopes_request' when calling AdminOAuthClientsApi.set_client_scopes"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1359,7 +1359,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'authorization_details_type_write' when calling AdminOAuthClientsApi.update_authorization_details_type"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'typeId' + '}', CGI.escape(type_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'typeId' + '}', @api_client.escape_path_param('type_id', type_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1439,7 +1439,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'o_auth_client_write' when calling AdminOAuthClientsApi.update_client"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

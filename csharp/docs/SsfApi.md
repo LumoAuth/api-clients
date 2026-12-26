@@ -40,8 +40,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new SsfApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var createStreamConfigRequest = new CreateStreamConfigRequest(); // CreateStreamConfigRequest | 
@@ -143,8 +143,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new SsfApi(httpClient, config, httpClientHandler);
             var streamId = "streamId_example";  // string | 
             var orgId = "orgId_example";  // string | 
@@ -245,8 +245,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new SsfApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var streamId = "streamId_example";  // string? |  (optional) 
@@ -350,8 +350,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new SsfApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var verifyStreamRequest = new VerifyStreamRequest?(); // VerifyStreamRequest? |  (optional) 

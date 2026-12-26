@@ -113,8 +113,8 @@ public class AdminEmailApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/email-templates/{type}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "type" + "}", localVarApiClient.escapeString(type.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "type" + "}", localVarApiClient.escapePathParameter("type", type.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -270,8 +270,8 @@ public class AdminEmailApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/email-templates/{type}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "type" + "}", localVarApiClient.escapeString(type.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "type" + "}", localVarApiClient.escapePathParameter("type", type.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -423,7 +423,7 @@ public class AdminEmailApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/email-templates"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -553,8 +553,8 @@ public class AdminEmailApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/email-templates/{type}/preview"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "type" + "}", localVarApiClient.escapeString(type.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "type" + "}", localVarApiClient.escapePathParameter("type", type.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -700,8 +700,8 @@ public class AdminEmailApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/email-templates/{type}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "type" + "}", localVarApiClient.escapeString(type.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "type" + "}", localVarApiClient.escapePathParameter("type", type.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -853,8 +853,8 @@ public class AdminEmailApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/email-templates/{type}/variables"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "type" + "}", localVarApiClient.escapeString(type.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "type" + "}", localVarApiClient.escapePathParameter("type", type.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

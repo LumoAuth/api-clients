@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -48,8 +48,8 @@ export const TokenVaultApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'connectionId' is not null or undefined
             assertParamExists('getConnectionToken', 'connectionId', connectionId)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/me/connections/{connectionId}/token`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"connectionId"}}`, encodeURIComponent(String(connectionId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"connectionId"}}`, encodePathParameter("connectionId", connectionId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -93,7 +93,7 @@ export const TokenVaultApiAxiosParamCreator = function (configuration?: Configur
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('listConnections', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/me/connections`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

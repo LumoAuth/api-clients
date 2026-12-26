@@ -35,10 +35,9 @@ open class AdminAgentStopsAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminAgentStopsKillSwitchTestLastResponse> 
      */
-    open class func adminAgentStopsKillSwitchTestLastWithRequestBuilder(orgId: String) -> RequestBuilder<AdminAgentStopsKillSwitchTestLastResponse> {
+    open class func adminAgentStopsKillSwitchTestLastWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminAgentStopsKillSwitchTestLastResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/agent-stops/kill-switch-test"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -80,10 +79,9 @@ open class AdminAgentStopsAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminAgentStopsKillSwitchTestRunResponse> 
      */
-    open class func adminAgentStopsKillSwitchTestRunWithRequestBuilder(orgId: String) -> RequestBuilder<AdminAgentStopsKillSwitchTestRunResponse> {
+    open class func adminAgentStopsKillSwitchTestRunWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminAgentStopsKillSwitchTestRunResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/agent-stops/kill-switch-test"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -129,10 +127,9 @@ open class AdminAgentStopsAPI {
      - parameter limit: (query)  (optional, default to 20)
      - returns: RequestBuilder<AdminAgentStopsListResponse> 
      */
-    open class func adminAgentStopsListWithRequestBuilder(orgId: String, agentId: String? = nil, limit: Int? = nil) -> RequestBuilder<AdminAgentStopsListResponse> {
+    open class func adminAgentStopsListWithRequestBuilder(orgId: String, agentId: String? = nil, limit: Int? = nil) throws -> RequestBuilder<AdminAgentStopsListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/agent-stops"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -180,13 +177,11 @@ open class AdminAgentStopsAPI {
      - parameter stopId: (path)  
      - returns: RequestBuilder<AdminAgentStopsReportResponse> 
      */
-    open class func adminAgentStopsReportWithRequestBuilder(orgId: String, stopId: String) -> RequestBuilder<AdminAgentStopsReportResponse> {
+    open class func adminAgentStopsReportWithRequestBuilder(orgId: String, stopId: String) throws -> RequestBuilder<AdminAgentStopsReportResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/agent-stops/{stopId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let stopIdPreEscape = "\(APIHelper.mapValueToPathItem(stopId))"
-        let stopIdPostEscape = stopIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let stopIdPostEscape = try APIHelper.escapePathParameter("stopId", stopId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{stopId}", with: stopIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -228,10 +223,9 @@ open class AdminAgentStopsAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminAgentStopsRulesResponse> 
      */
-    open class func adminAgentStopsRulesWithRequestBuilder(orgId: String) -> RequestBuilder<AdminAgentStopsRulesResponse> {
+    open class func adminAgentStopsRulesWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminAgentStopsRulesResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/agent-stops/rules"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -275,10 +269,9 @@ open class AdminAgentStopsAPI {
      - parameter adminAgentStopsRulesUpdateRequest: (body)  
      - returns: RequestBuilder<AdminAgentStopsRulesResponse> 
      */
-    open class func adminAgentStopsRulesUpdateWithRequestBuilder(orgId: String, adminAgentStopsRulesUpdateRequest: AdminAgentStopsRulesUpdateRequest) -> RequestBuilder<AdminAgentStopsRulesResponse> {
+    open class func adminAgentStopsRulesUpdateWithRequestBuilder(orgId: String, adminAgentStopsRulesUpdateRequest: AdminAgentStopsRulesUpdateRequest) throws -> RequestBuilder<AdminAgentStopsRulesResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/agent-stops/rules"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminAgentStopsRulesUpdateRequest)

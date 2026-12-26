@@ -157,6 +157,9 @@ func (a *AdminAgentStopsAPIService) AdminAgentStopsKillSwitchTestLastExecute(r A
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/agent-stops/kill-switch-test"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -274,6 +277,9 @@ func (a *AdminAgentStopsAPIService) AdminAgentStopsKillSwitchTestRunExecute(r Ap
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/agent-stops/kill-switch-test"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -404,6 +410,9 @@ func (a *AdminAgentStopsAPIService) AdminAgentStopsListExecute(r ApiAdminAgentSt
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/agent-stops"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -533,7 +542,13 @@ func (a *AdminAgentStopsAPIService) AdminAgentStopsReportExecute(r ApiAdminAgent
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/agent-stops/{stopId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.stopId, "stopId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"stopId"+"}", url.PathEscape(parameterValueToString(r.stopId, "stopId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -651,6 +666,9 @@ func (a *AdminAgentStopsAPIService) AdminAgentStopsRulesExecute(r ApiAdminAgentS
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/agent-stops/rules"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -774,6 +792,9 @@ func (a *AdminAgentStopsAPIService) AdminAgentStopsRulesUpdateExecute(r ApiAdmin
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/agent-stops/rules"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

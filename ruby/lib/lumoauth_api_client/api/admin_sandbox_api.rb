@@ -47,7 +47,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'sandbox_slug' when calling AdminSandboxApi.admin_sandbox_destroy"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/sandbox/{sandboxSlug}/destroy'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'sandboxSlug' + '}', CGI.escape(sandbox_slug.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/sandbox/{sandboxSlug}/destroy'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'sandboxSlug' + '}', @api_client.escape_path_param('sandbox_slug', sandbox_slug))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -108,7 +108,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSandboxApi.admin_sandbox_list"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/sandbox'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/sandbox'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -173,7 +173,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSandboxApi.admin_sandbox_spawn"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/sandbox/spawn'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/sandbox/spawn'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

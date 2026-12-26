@@ -274,7 +274,13 @@ func (a *AdminSessionsAPIService) AdminClientTokensRevokeAllExecute(r ApiAdminCl
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}/tokens"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -393,7 +399,13 @@ func (a *AdminSessionsAPIService) AdminClientTokensRevokePostExecute(r ApiAdminC
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}/tokens/revoke"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -509,6 +521,9 @@ func (a *AdminSessionsAPIService) AdminSessionsCountExecute(r ApiAdminSessionsCo
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/sessions/count"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -647,6 +662,9 @@ func (a *AdminSessionsAPIService) AdminSessionsListExecute(r ApiAdminSessionsLis
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/sessions"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -780,7 +798,13 @@ func (a *AdminSessionsAPIService) AdminSessionsRevokeExecute(r ApiAdminSessionsR
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/sessions/{sessionId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.sessionId, "sessionId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"sessionId"+"}", url.PathEscape(parameterValueToString(r.sessionId, "sessionId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -904,6 +928,9 @@ func (a *AdminSessionsAPIService) AdminSessionsRevokeAllExecute(r ApiAdminSessio
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/sessions/revoke-all"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1024,6 +1051,9 @@ func (a *AdminSessionsAPIService) AdminSessionsStatsExecute(r ApiAdminSessionsSt
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/sessions/stats"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1176,6 +1206,9 @@ func (a *AdminSessionsAPIService) AdminTokensListExecute(r ApiAdminTokensListReq
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tokens"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1315,7 +1348,13 @@ func (a *AdminSessionsAPIService) AdminTokensRevokeExecute(r ApiAdminTokensRevok
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tokens/{tokenId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.tokenId, "tokenId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"tokenId"+"}", url.PathEscape(parameterValueToString(r.tokenId, "tokenId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1436,7 +1475,13 @@ func (a *AdminSessionsAPIService) AdminUserSessionsListExecute(r ApiAdminUserSes
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/users/{userId}/sessions"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.userId, "userId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1555,7 +1600,13 @@ func (a *AdminSessionsAPIService) AdminUserSessionsRevokeAllExecute(r ApiAdminUs
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/users/{userId}/sessions"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.userId, "userId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1674,7 +1725,13 @@ func (a *AdminSessionsAPIService) AdminUserSessionsRevokePostExecute(r ApiAdminU
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/users/{userId}/sessions/revoke"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.userId, "userId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1795,7 +1852,13 @@ func (a *AdminSessionsAPIService) AdminUserTokensRevokeAllExecute(r ApiAdminUser
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/users/{userId}/tokens"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.userId, "userId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1916,7 +1979,13 @@ func (a *AdminSessionsAPIService) AdminUserTokensRevokePostExecute(r ApiAdminUse
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/users/{userId}/tokens/revoke"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.userId, "userId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

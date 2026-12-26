@@ -41,11 +41,21 @@ impl Default for Configuration {
         Configuration {
             base_path: "https://app.lumoauth.dev".to_owned(),
             user_agent: Some("OpenAPI-Generator/1.0.0/rust".to_owned()),
-            client: reqwest::Client::new(),
+            client: client_without_redirects(),
             basic_auth: None,
             oauth_access_token: None,
             bearer_access_token: None,
             api_key: None,
         }
     }
+}
+
+/// A `reqwest::Client` that does not follow redirects. A redirect could send the credentials
+/// and the body to another host. A client that you build yourself needs the same policy.
+fn client_without_redirects() -> reqwest::Client {
+    let builder = reqwest::Client::builder();
+    // In WebAssembly the browser follows redirects itself; reqwest has no setting for it.
+    #[cfg(not(target_arch = "wasm32"))]
+    let builder = builder.redirect(reqwest::redirect::Policy::none());
+    builder.build().expect("the HTTP client can be built")
 }

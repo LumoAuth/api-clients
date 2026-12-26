@@ -84,7 +84,7 @@ pub async fn admin_permissions_create(configuration: &configuration::Configurati
     let p_org_id = org_id;
     let p_admin_permissions_create_request = admin_permissions_create_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/permissions", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/permissions", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -114,7 +114,7 @@ pub async fn admin_permissions_create(configuration: &configuration::Configurati
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -133,7 +133,7 @@ pub async fn admin_permissions_delete(configuration: &configuration::Configurati
     let p_org_id = org_id;
     let p_permission_id = permission_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/permissions/{permissionId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), permissionId=crate::apis::urlencode(p_permission_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/permissions/{permissionId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, permissionId=crate::apis::encode_path_parameter("permissionId", p_permission_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -162,7 +162,7 @@ pub async fn admin_permissions_delete(configuration: &configuration::Configurati
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -181,7 +181,7 @@ pub async fn admin_permissions_get(configuration: &configuration::Configuration,
     let p_org_id = org_id;
     let p_permission_id = permission_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/permissions/{permissionId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), permissionId=crate::apis::urlencode(p_permission_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/permissions/{permissionId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, permissionId=crate::apis::encode_path_parameter("permissionId", p_permission_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -210,7 +210,7 @@ pub async fn admin_permissions_get(configuration: &configuration::Configuration,
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -234,7 +234,7 @@ pub async fn admin_permissions_list(configuration: &configuration::Configuration
     let p_sort_by = sort_by;
     let p_sort_dir = sort_dir;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/permissions", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/permissions", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_page {
@@ -281,7 +281,7 @@ pub async fn admin_permissions_list(configuration: &configuration::Configuration
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -301,7 +301,7 @@ pub async fn admin_permissions_update(configuration: &configuration::Configurati
     let p_permission_id = permission_id;
     let p_admin_permissions_update_request = admin_permissions_update_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/permissions/{permissionId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), permissionId=crate::apis::urlencode(p_permission_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/permissions/{permissionId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, permissionId=crate::apis::encode_path_parameter("permissionId", p_permission_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -331,7 +331,7 @@ pub async fn admin_permissions_update(configuration: &configuration::Configurati
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -350,7 +350,7 @@ pub async fn admin_permissions_usage(configuration: &configuration::Configuratio
     let p_org_id = org_id;
     let p_permission_id = permission_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/permissions/{permissionId}/usage", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), permissionId=crate::apis::urlencode(p_permission_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/permissions/{permissionId}/usage", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, permissionId=crate::apis::encode_path_parameter("permissionId", p_permission_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -379,7 +379,7 @@ pub async fn admin_permissions_usage(configuration: &configuration::Configuratio
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -398,7 +398,7 @@ pub async fn admin_scopes_create(configuration: &configuration::Configuration, o
     let p_org_id = org_id;
     let p_admin_scopes_create_request = admin_scopes_create_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/scopes", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/scopes", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -428,7 +428,7 @@ pub async fn admin_scopes_create(configuration: &configuration::Configuration, o
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -447,7 +447,7 @@ pub async fn admin_scopes_delete(configuration: &configuration::Configuration, o
     let p_org_id = org_id;
     let p_scope_id = scope_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/scopes/{scopeId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), scopeId=crate::apis::urlencode(p_scope_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/scopes/{scopeId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, scopeId=crate::apis::encode_path_parameter("scopeId", p_scope_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -476,7 +476,7 @@ pub async fn admin_scopes_delete(configuration: &configuration::Configuration, o
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -494,7 +494,7 @@ pub async fn admin_scopes_list(configuration: &configuration::Configuration, org
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/scopes", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/scopes", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -523,7 +523,7 @@ pub async fn admin_scopes_list(configuration: &configuration::Configuration, org
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

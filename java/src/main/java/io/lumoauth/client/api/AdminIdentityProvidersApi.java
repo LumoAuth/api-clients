@@ -110,7 +110,7 @@ public class AdminIdentityProvidersApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/social-providers/available"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -237,7 +237,7 @@ public class AdminIdentityProvidersApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/social-providers/callback-urls"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -366,7 +366,7 @@ public class AdminIdentityProvidersApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/social-providers"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -507,8 +507,8 @@ public class AdminIdentityProvidersApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/social-providers/{providerId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "providerId" + "}", localVarApiClient.escapeString(providerId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "providerId" + "}", localVarApiClient.escapePathParameter("providerId", providerId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -648,8 +648,8 @@ public class AdminIdentityProvidersApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/social-providers/{providerId}/disable"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "providerId" + "}", localVarApiClient.escapeString(providerId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "providerId" + "}", localVarApiClient.escapePathParameter("providerId", providerId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -789,8 +789,8 @@ public class AdminIdentityProvidersApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/social-providers/{providerId}/enable"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "providerId" + "}", localVarApiClient.escapeString(providerId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "providerId" + "}", localVarApiClient.escapePathParameter("providerId", providerId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -930,8 +930,8 @@ public class AdminIdentityProvidersApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/social-providers/{providerId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "providerId" + "}", localVarApiClient.escapeString(providerId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "providerId" + "}", localVarApiClient.escapePathParameter("providerId", providerId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1075,7 +1075,7 @@ public class AdminIdentityProvidersApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/social-providers"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1244,7 +1244,7 @@ public class AdminIdentityProvidersApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/social-providers/types"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1374,8 +1374,8 @@ public class AdminIdentityProvidersApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/social-providers/{providerId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "providerId" + "}", localVarApiClient.escapeString(providerId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "providerId" + "}", localVarApiClient.escapePathParameter("providerId", providerId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1525,8 +1525,8 @@ public class AdminIdentityProvidersApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/social-providers/{providerId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "providerId" + "}", localVarApiClient.escapeString(providerId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "providerId" + "}", localVarApiClient.escapePathParameter("providerId", providerId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

@@ -45,7 +45,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling MfaApi.create_mfa_challenge"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/mfa/challenges'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/mfa/challenges'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -126,7 +126,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/me/authenticators/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/me/authenticators/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -206,7 +206,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/me/authenticators/{type}/enroll'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'type' + '}', CGI.escape(type.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/me/authenticators/{type}/enroll'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'type' + '}', @api_client.escape_path_param('type', type))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -274,7 +274,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling MfaApi.generate_recovery_codes"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/me/recovery-codes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/me/recovery-codes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -343,7 +343,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'id' when calling MfaApi.get_mfa_challenge"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/mfa/challenges/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/mfa/challenges/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -404,7 +404,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling MfaApi.get_recovery_code_status"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/me/recovery-codes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/me/recovery-codes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -467,7 +467,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling MfaApi.list_my_authenticators"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/me/authenticators'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/me/authenticators'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -528,7 +528,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling MfaApi.list_trusted_devices"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/me/trusted-devices'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/me/trusted-devices'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -595,7 +595,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'id' when calling MfaApi.revoke_trusted_device"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/me/trusted-devices/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/me/trusted-devices/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -671,7 +671,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'update_authenticator_request' when calling MfaApi.update_authenticator"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/me/authenticators/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/me/authenticators/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -752,7 +752,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/me/authenticators/{id}/verify'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/me/authenticators/{id}/verify'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -832,7 +832,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'verify_mfa_challenge_request' when calling MfaApi.verify_mfa_challenge"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/mfa/challenges/{id}/verify'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/mfa/challenges/{id}/verify'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}

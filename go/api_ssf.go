@@ -128,6 +128,9 @@ func (a *SsfAPIService) CreateStreamConfigExecute(r ApiCreateStreamConfigRequest
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/ssf/stream"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -252,6 +255,9 @@ func (a *SsfAPIService) DeleteStreamConfigExecute(r ApiDeleteStreamConfigRequest
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/ssf/stream"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -370,6 +376,9 @@ func (a *SsfAPIService) GetStreamConfigExecute(r ApiGetStreamConfigRequest) (*Ge
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/ssf/stream"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -494,6 +503,9 @@ func (a *SsfAPIService) VerifyStreamExecute(r ApiVerifyStreamRequest) (*http.Res
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/ssf/verify"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

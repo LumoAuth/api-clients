@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -49,8 +49,8 @@ export const AdminSandboxApiAxiosParamCreator = function (configuration?: Config
             // verify required parameter 'sandboxSlug' is not null or undefined
             assertParamExists('adminSandboxDestroy', 'sandboxSlug', sandboxSlug)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/sandbox/{sandboxSlug}/destroy`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"sandboxSlug"}}`, encodeURIComponent(String(sandboxSlug)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"sandboxSlug"}}`, encodePathParameter("sandboxSlug", sandboxSlug));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -91,7 +91,7 @@ export const AdminSandboxApiAxiosParamCreator = function (configuration?: Config
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminSandboxList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/sandbox`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -133,7 +133,7 @@ export const AdminSandboxApiAxiosParamCreator = function (configuration?: Config
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminSandboxSpawn', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/sandbox/spawn`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

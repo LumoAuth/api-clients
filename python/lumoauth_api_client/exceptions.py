@@ -166,6 +166,9 @@ class ApiException(OpenApiException):
         """Custom error messages for exception"""
         error_message = "({0})\n"\
                         "Reason: {1}\n".format(self.status, self.reason)
+        # The headers and the body of a redirect repeat the URL, which can hold a secret.
+        if self.status is not None and 300 <= self.status <= 399:
+            return error_message
         if self.headers:
             error_message += "HTTP response headers: {0}\n".format(
                 self.headers)

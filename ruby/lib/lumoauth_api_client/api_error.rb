@@ -49,6 +49,9 @@ module LumoAuthApiClient
       end
 
       msg += "\nHTTP status code: #{code}" if code
+      # The headers and the body of a redirect repeat the URL, which can hold a secret.
+      return msg if code.to_i.between?(300, 399)
+
       msg += "\nResponse headers: #{response_headers}" if response_headers
       msg += "\nResponse body: #{response_body}" if response_body
 

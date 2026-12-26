@@ -147,15 +147,23 @@ class ObjectSerializer
 
     /**
      * Take value and turn it into a string suitable for inclusion in
-     * the path, by url-encoding.
+     * the path, by url-encoding. "." and ".." are refused: URL parsers remove
+     * such a segment, so the request would reach another route.
      *
      * @param string $value a string which will be part of the path
+     * @param string $name  name of the path parameter, for the message
      *
+     * @throws \InvalidArgumentException if the value is "." or ".."
      * @return string the serialized object
      */
-    public static function toPathValue($value)
+    public static function toPathValue(#[\SensitiveParameter] $value, string $name = 'value')
     {
-        return rawurlencode(self::toString($value));
+        $value = self::toString($value);
+        if ($value === '.' || $value === '..') {
+            throw new \InvalidArgumentException(sprintf('The path parameter $%s must not be "." or "..".', $name));
+        }
+
+        return rawurlencode($value);
     }
 
     /**

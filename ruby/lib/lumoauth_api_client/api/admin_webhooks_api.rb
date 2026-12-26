@@ -49,7 +49,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_webhooks_create_request' when calling AdminWebhooksApi.admin_webhooks_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -126,7 +126,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'webhookId' + '}', @api_client.escape_path_param('webhook_id', webhook_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -216,7 +216,7 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for \"status\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'webhookId' + '}', @api_client.escape_path_param('webhook_id', webhook_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -298,7 +298,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'delivery_id' when calling AdminWebhooksApi.admin_webhooks_delivery_replay"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}/replay'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s)).sub('{' + 'deliveryId' + '}', CGI.escape(delivery_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}/replay'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'webhookId' + '}', @api_client.escape_path_param('webhook_id', webhook_id)).sub('{' + 'deliveryId' + '}', @api_client.escape_path_param('delivery_id', delivery_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -378,7 +378,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'delivery_id' when calling AdminWebhooksApi.admin_webhooks_delivery_show"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s)).sub('{' + 'deliveryId' + '}', CGI.escape(delivery_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'webhookId' + '}', @api_client.escape_path_param('webhook_id', webhook_id)).sub('{' + 'deliveryId' + '}', @api_client.escape_path_param('delivery_id', delivery_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -439,7 +439,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminWebhooksApi.admin_webhooks_events"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/events'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/events'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -511,7 +511,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'webhookId' + '}', @api_client.escape_path_param('webhook_id', webhook_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -606,7 +606,7 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for \"sort_dir\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -686,7 +686,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/rotate-secret'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/rotate-secret'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'webhookId' + '}', @api_client.escape_path_param('webhook_id', webhook_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -760,7 +760,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/test'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/test'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'webhookId' + '}', @api_client.escape_path_param('webhook_id', webhook_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -823,7 +823,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminWebhooksApi.admin_webhooks_tunnel_start"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/tunnel/start'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/tunnel/start'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -897,7 +897,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stop'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stop'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'webhookId' + '}', @api_client.escape_path_param('webhook_id', webhook_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -971,7 +971,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stream'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stream'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'webhookId' + '}', @api_client.escape_path_param('webhook_id', webhook_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1043,7 +1043,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/disable'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/disable'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'webhookId' + '}', @api_client.escape_path_param('webhook_id', webhook_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1115,7 +1115,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/enable'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/enable'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'webhookId' + '}', @api_client.escape_path_param('webhook_id', webhook_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1193,7 +1193,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_webhooks_update_request' when calling AdminWebhooksApi.patch_admin_webhooks_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'webhookId' + '}', @api_client.escape_path_param('webhook_id', webhook_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1278,7 +1278,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_webhooks_update_request' when calling AdminWebhooksApi.put_admin_webhooks_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'webhookId' + '}', CGI.escape(webhook_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'webhookId' + '}', @api_client.escape_path_param('webhook_id', webhook_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

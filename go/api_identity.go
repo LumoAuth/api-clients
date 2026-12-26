@@ -85,6 +85,9 @@ func (a *IdentityAPIService) GetMeExecute(r ApiGetMeRequest) (*GetMeResponse, *h
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/me"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

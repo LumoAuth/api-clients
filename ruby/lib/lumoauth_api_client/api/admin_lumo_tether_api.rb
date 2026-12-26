@@ -54,7 +54,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'deviceId' + '}', CGI.escape(device_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'deviceId' + '}', @api_client.escape_path_param('device_id', device_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -128,7 +128,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'deviceId' + '}', CGI.escape(device_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'deviceId' + '}', @api_client.escape_path_param('device_id', device_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -218,7 +218,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'deviceId' + '}', CGI.escape(device_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'deviceId' + '}', @api_client.escape_path_param('device_id', device_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -310,7 +310,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'deviceId' + '}', CGI.escape(device_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'deviceId' + '}', @api_client.escape_path_param('device_id', device_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -403,7 +403,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -481,7 +481,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'deviceId' + '}', CGI.escape(device_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'deviceId' + '}', @api_client.escape_path_param('device_id', device_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -596,7 +596,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/events'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/events'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -723,7 +723,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/events-with-content'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/events-with-content'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -798,7 +798,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminLumoTetherApi.admin_tether_policy_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/policy'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/policy'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -867,7 +867,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_tether_policy_update_request' when calling AdminLumoTetherApi.admin_tether_policy_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/policy'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/policy'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -935,7 +935,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminLumoTetherApi.admin_tether_rules_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/rules'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/rules'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1004,7 +1004,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_tether_rules_replace_request' when calling AdminLumoTetherApi.admin_tether_rules_replace"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/rules'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/rules'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1085,7 +1085,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1162,7 +1162,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1235,7 +1235,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/sessions/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/sessions/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1330,7 +1330,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/sessions'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/sessions'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1401,7 +1401,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminLumoTetherApi.admin_tether_settings_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/settings'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/settings'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1470,7 +1470,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_tether_settings_update_request' when calling AdminLumoTetherApi.admin_tether_settings_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/settings'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/settings'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1544,7 +1544,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_tether_tokens_create_request' when calling AdminLumoTetherApi.admin_tether_tokens_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1623,7 +1623,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1702,7 +1702,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1778,7 +1778,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}

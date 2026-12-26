@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -57,7 +57,7 @@ export const AdminPersonalAgentProtocolApiAxiosParamCreator = function (configur
             // verify required parameter 'adminPoppyDomainCheckRequest' is not null or undefined
             assertParamExists('adminPoppyDomainCheck', 'adminPoppyDomainCheckRequest', adminPoppyDomainCheckRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/personal-agent-protocol/domains/check`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -103,7 +103,7 @@ export const AdminPersonalAgentProtocolApiAxiosParamCreator = function (configur
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminPoppyFeedbackList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/personal-agent-protocol/feedback`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -152,7 +152,7 @@ export const AdminPersonalAgentProtocolApiAxiosParamCreator = function (configur
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminPoppyGet', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/personal-agent-protocol`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -196,8 +196,8 @@ export const AdminPersonalAgentProtocolApiAxiosParamCreator = function (configur
             // verify required parameter 'id' is not null or undefined
             assertParamExists('adminPoppySessionEnd', 'id', id)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/personal-agent-protocol/sessions/{id}/end`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"id"}}`, encodePathParameter("id", id));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -242,7 +242,7 @@ export const AdminPersonalAgentProtocolApiAxiosParamCreator = function (configur
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminPoppySessionsList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/personal-agent-protocol/sessions`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -302,7 +302,7 @@ export const AdminPersonalAgentProtocolApiAxiosParamCreator = function (configur
             // verify required parameter 'adminPoppyUpdateRequest' is not null or undefined
             assertParamExists('adminPoppyUpdate', 'adminPoppyUpdateRequest', adminPoppyUpdateRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/personal-agent-protocol`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

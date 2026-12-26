@@ -411,7 +411,13 @@ func (a *AdminLumoTetherAPIService) AdminTetherDevicesApproveExecute(r ApiAdminT
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.deviceId, "deviceId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"deviceId"+"}", url.PathEscape(parameterValueToString(r.deviceId, "deviceId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -532,7 +538,13 @@ func (a *AdminLumoTetherAPIService) AdminTetherDevicesGetExecute(r ApiAdminTethe
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.deviceId, "deviceId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"deviceId"+"}", url.PathEscape(parameterValueToString(r.deviceId, "deviceId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -665,7 +677,13 @@ func (a *AdminLumoTetherAPIService) AdminTetherDevicesInventoryExecute(r ApiAdmi
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.deviceId, "deviceId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"deviceId"+"}", url.PathEscape(parameterValueToString(r.deviceId, "deviceId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -810,7 +828,13 @@ func (a *AdminLumoTetherAPIService) AdminTetherDevicesInventoryChangesExecute(r 
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.deviceId, "deviceId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"deviceId"+"}", url.PathEscape(parameterValueToString(r.deviceId, "deviceId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -965,6 +989,9 @@ func (a *AdminLumoTetherAPIService) AdminTetherDevicesListExecute(r ApiAdminTeth
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/devices"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1106,7 +1133,13 @@ func (a *AdminLumoTetherAPIService) AdminTetherDevicesRevokeExecute(r ApiAdminTe
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.deviceId, "deviceId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"deviceId"+"}", url.PathEscape(parameterValueToString(r.deviceId, "deviceId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1298,6 +1331,9 @@ func (a *AdminLumoTetherAPIService) AdminTetherEventsListExecute(r ApiAdminTethe
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/events"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1527,6 +1563,9 @@ func (a *AdminLumoTetherAPIService) AdminTetherEventsListContentExecute(r ApiAdm
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/events-with-content"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1683,6 +1722,9 @@ func (a *AdminLumoTetherAPIService) AdminTetherPolicyGetExecute(r ApiAdminTether
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/policy"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1806,6 +1848,9 @@ func (a *AdminLumoTetherAPIService) AdminTetherPolicyUpdateExecute(r ApiAdminTet
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/policy"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1928,6 +1973,9 @@ func (a *AdminLumoTetherAPIService) AdminTetherRulesGetExecute(r ApiAdminTetherR
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/rules"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2051,6 +2099,9 @@ func (a *AdminLumoTetherAPIService) AdminTetherRulesReplaceExecute(r ApiAdminTet
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/rules"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2183,7 +2234,13 @@ func (a *AdminLumoTetherAPIService) AdminTetherSessionsEventsExecute(r ApiAdminT
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.id, "id"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2314,7 +2371,13 @@ func (a *AdminLumoTetherAPIService) AdminTetherSessionsEventsContentExecute(r Ap
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.id, "id"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2436,7 +2499,13 @@ func (a *AdminLumoTetherAPIService) AdminTetherSessionsGetExecute(r ApiAdminTeth
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.id, "id"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2606,6 +2675,9 @@ func (a *AdminLumoTetherAPIService) AdminTetherSessionsListExecute(r ApiAdminTet
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/sessions"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2753,6 +2825,9 @@ func (a *AdminLumoTetherAPIService) AdminTetherSettingsGetExecute(r ApiAdminTeth
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/settings"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2876,6 +2951,9 @@ func (a *AdminLumoTetherAPIService) AdminTetherSettingsUpdateExecute(r ApiAdminT
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/settings"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -3004,6 +3082,9 @@ func (a *AdminLumoTetherAPIService) AdminTetherTokensCreateExecute(r ApiAdminTet
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -3129,7 +3210,13 @@ func (a *AdminLumoTetherAPIService) AdminTetherTokensDeleteExecute(r ApiAdminTet
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.id, "id"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -3259,6 +3346,9 @@ func (a *AdminLumoTetherAPIService) AdminTetherTokensListExecute(r ApiAdminTethe
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -3391,7 +3481,13 @@ func (a *AdminLumoTetherAPIService) AdminTetherTokensRevokeExecute(r ApiAdminTet
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.id, "id"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
 
 	localVarHeaderParams := make(map[string]string)

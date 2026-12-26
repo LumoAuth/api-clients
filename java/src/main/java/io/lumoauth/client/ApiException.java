@@ -161,6 +161,10 @@ public class ApiException extends Exception {
      * @return The exception message
      */
     public String getMessage() {
+        // The headers and the body of a redirect repeat the URL, which can hold a secret.
+        if (code >= 300 && code <= 399) {
+            return String.format("Message: %s%nHTTP response code: %s", super.getMessage(), code);
+        }
         return String.format("Message: %s%nHTTP response code: %s%nHTTP response body: %s%nHTTP response headers: %s",
                 super.getMessage(), this.getCode(), this.getResponseBody(), this.getResponseHeaders());
     }

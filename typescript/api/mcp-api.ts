@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -69,8 +69,8 @@ export const McpApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'serverId' is not null or undefined
             assertParamExists('getProtectedResourceMetadata', 'serverId', serverId)
             const localVarPath = `/orgs/{orgId}/api/v1/.well-known/oauth-protected-resource/mcp/{serverId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"serverId"}}`, encodePathParameter("serverId", serverId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -104,7 +104,7 @@ export const McpApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('getProtectedResourceMetadataRoot', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/.well-known/oauth-protected-resource`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -141,8 +141,8 @@ export const McpApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'serverId' is not null or undefined
             assertParamExists('getServer', 'serverId', serverId)
             const localVarPath = `/orgs/{orgId}/api/v1/mcp/servers/{serverId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"serverId"}}`, encodePathParameter("serverId", serverId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -186,8 +186,8 @@ export const McpApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'serverId' is not null or undefined
             assertParamExists('getServerChallenge', 'serverId', serverId)
             const localVarPath = `/orgs/{orgId}/api/v1/mcp/{serverId}/challenge`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"serverId"}}`, encodePathParameter("serverId", serverId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -225,7 +225,7 @@ export const McpApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('listServers', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/mcp/servers`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -269,8 +269,8 @@ export const McpApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'serverId' is not null or undefined
             assertParamExists('mcpServerRuntimeConfig', 'serverId', serverId)
             const localVarPath = `/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"serverId"}}`, encodePathParameter("serverId", serverId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -317,8 +317,8 @@ export const McpApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'mcpServerRuntimeEventsRequest' is not null or undefined
             assertParamExists('mcpServerRuntimeEvents', 'mcpServerRuntimeEventsRequest', mcpServerRuntimeEventsRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"serverId"}}`, encodePathParameter("serverId", serverId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -368,8 +368,8 @@ export const McpApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'mcpServerRuntimeTokenStatusRequest' is not null or undefined
             assertParamExists('mcpServerRuntimeTokenStatus', 'mcpServerRuntimeTokenStatusRequest', mcpServerRuntimeTokenStatusRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"serverId"}}`, encodePathParameter("serverId", serverId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -419,8 +419,8 @@ export const McpApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'mcpServerRuntimeToolsRequest' is not null or undefined
             assertParamExists('mcpServerRuntimeTools', 'mcpServerRuntimeToolsRequest', mcpServerRuntimeToolsRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"serverId"}}`, encodePathParameter("serverId", serverId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -470,8 +470,8 @@ export const McpApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'mcpServerToolAuthorizeRequest' is not null or undefined
             assertParamExists('mcpServerToolAuthorize', 'mcpServerToolAuthorizeRequest', mcpServerToolAuthorizeRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/mcp/servers/{serverId}/tools/authorize`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"serverId"}}`, encodePathParameter("serverId", serverId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -518,8 +518,8 @@ export const McpApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'serverId' is not null or undefined
             assertParamExists('postServerChallenge', 'serverId', serverId)
             const localVarPath = `/orgs/{orgId}/api/v1/mcp/{serverId}/challenge`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"serverId"}}`, encodeURIComponent(String(serverId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"serverId"}}`, encodePathParameter("serverId", serverId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

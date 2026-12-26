@@ -49,7 +49,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'user_id' when calling AuthorizationApi.abac_user_attributes"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/users/{userId}/attributes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/users/{userId}/attributes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -118,7 +118,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'check_abac_request' when calling AuthorizationApi.check_abac"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/check'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/check'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -192,7 +192,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'check_abac_bulk_request' when calling AuthorizationApi.check_abac_bulk"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/check-bulk'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/check-bulk'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -604,7 +604,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'check_relation_scoped_request' when calling AuthorizationApi.check_relation_scoped"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/zanzibar/check'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/zanzibar/check'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -882,7 +882,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'expand_relation_request' when calling AuthorizationApi.expand_relation_scoped"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/zanzibar/expand'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/zanzibar/expand'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -950,7 +950,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AuthorizationApi.get_my_attributes"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/my-attributes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/my-attributes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1025,7 +1025,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'resource_id' when calling AuthorizationApi.get_resource_attributes"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'resourceType' + '}', CGI.escape(resource_type.to_s)).sub('{' + 'resourceId' + '}', CGI.escape(resource_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'resourceType' + '}', @api_client.escape_path_param('resource_type', resource_type)).sub('{' + 'resourceId' + '}', @api_client.escape_path_param('resource_id', resource_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1094,7 +1094,7 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for \"type\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/attribute-definitions'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/attribute-definitions'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1239,7 +1239,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'set_resource_attribute_request' when calling AuthorizationApi.set_resource_attribute"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes/{attributeSlug}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'resourceType' + '}', CGI.escape(resource_type.to_s)).sub('{' + 'resourceId' + '}', CGI.escape(resource_id.to_s)).sub('{' + 'attributeSlug' + '}', CGI.escape(attribute_slug.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes/{attributeSlug}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'resourceType' + '}', @api_client.escape_path_param('resource_type', resource_type)).sub('{' + 'resourceId' + '}', @api_client.escape_path_param('resource_id', resource_id)).sub('{' + 'attributeSlug' + '}', @api_client.escape_path_param('attribute_slug', attribute_slug))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1325,7 +1325,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'set_resource_attribute_request' when calling AuthorizationApi.set_user_attribute"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/users/{userId}/attributes/{attributeSlug}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s)).sub('{' + 'attributeSlug' + '}', CGI.escape(attribute_slug.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/users/{userId}/attributes/{attributeSlug}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id)).sub('{' + 'attributeSlug' + '}', @api_client.escape_path_param('attribute_slug', attribute_slug))
 
       # query parameters
       query_params = opts[:query_params] || {}

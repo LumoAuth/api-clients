@@ -12,6 +12,7 @@ Generator version: 7.14.0
 
 require 'date'
 require 'json'
+require 'cgi'
 require 'logger'
 require 'tempfile'
 require 'time'
@@ -124,6 +125,18 @@ module LumoAuthApiClient
       request.url url
       request.params = query_params
       request
+    end
+
+    # Encodes a path parameter. "." and ".." are refused: URL parsers remove such a
+    # segment, so the request would reach another route.
+    #
+    # @param [String] name Name of the parameter
+    # @param [Object] value Value of the parameter
+    # @return [String] The encoded value
+    def escape_path_param(name, value)
+      value = value.to_s
+      fail ArgumentError, "The path parameter '#{name}' must not be \".\" or \"..\"" if ['.', '..'].include?(value)
+      CGI.escape(value)
     end
 
     # Builds the HTTP request body

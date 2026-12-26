@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -49,7 +49,7 @@ export const SsfApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'createStreamConfigRequest' is not null or undefined
             assertParamExists('createStreamConfig', 'createStreamConfigRequest', createStreamConfigRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/ssf/stream`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -96,7 +96,7 @@ export const SsfApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('deleteStreamConfig', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/ssf/stream`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -142,7 +142,7 @@ export const SsfApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('getStreamConfig', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/ssf/stream`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -188,7 +188,7 @@ export const SsfApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('verifyStream', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/ssf/verify`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

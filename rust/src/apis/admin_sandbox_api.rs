@@ -46,7 +46,7 @@ pub async fn admin_sandbox_destroy(configuration: &configuration::Configuration,
     let p_org_id = org_id;
     let p_sandbox_slug = sandbox_slug;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sandbox/{sandboxSlug}/destroy", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), sandboxSlug=crate::apis::urlencode(p_sandbox_slug));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sandbox/{sandboxSlug}/destroy", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, sandboxSlug=crate::apis::encode_path_parameter("sandboxSlug", p_sandbox_slug)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -75,7 +75,7 @@ pub async fn admin_sandbox_destroy(configuration: &configuration::Configuration,
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -93,7 +93,7 @@ pub async fn admin_sandbox_list(configuration: &configuration::Configuration, or
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sandbox", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sandbox", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -122,7 +122,7 @@ pub async fn admin_sandbox_list(configuration: &configuration::Configuration, or
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -142,7 +142,7 @@ pub async fn admin_sandbox_spawn(configuration: &configuration::Configuration, o
     let p_org_id = org_id;
     let p_admin_sandbox_spawn_request = admin_sandbox_spawn_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sandbox/spawn", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sandbox/spawn", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -172,7 +172,7 @@ pub async fn admin_sandbox_spawn(configuration: &configuration::Configuration, o
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

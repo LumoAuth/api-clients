@@ -37,10 +37,9 @@ open class AdminAbacAPI {
      - parameter abacAttributesCreateRequest: (body)  
      - returns: RequestBuilder<AbacAttributesCreateResponse> 
      */
-    open class func abacAttributesCreateWithRequestBuilder(orgId: String, abacAttributesCreateRequest: AbacAttributesCreateRequest) -> RequestBuilder<AbacAttributesCreateResponse> {
+    open class func abacAttributesCreateWithRequestBuilder(orgId: String, abacAttributesCreateRequest: AbacAttributesCreateRequest) throws -> RequestBuilder<AbacAttributesCreateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/attributes"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: abacAttributesCreateRequest)
@@ -83,13 +82,11 @@ open class AdminAbacAPI {
      - parameter id: (path)  
      - returns: RequestBuilder<MessageResponse> 
      */
-    open class func abacAttributesDeleteWithRequestBuilder(orgId: String, id: String) -> RequestBuilder<MessageResponse> {
+    open class func abacAttributesDeleteWithRequestBuilder(orgId: String, id: String) throws -> RequestBuilder<MessageResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/attributes/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -132,13 +129,11 @@ open class AdminAbacAPI {
      - parameter id: (path)  
      - returns: RequestBuilder<AbacAttributesGetResponse> 
      */
-    open class func abacAttributesGetWithRequestBuilder(orgId: String, id: String) -> RequestBuilder<AbacAttributesGetResponse> {
+    open class func abacAttributesGetWithRequestBuilder(orgId: String, id: String) throws -> RequestBuilder<AbacAttributesGetResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/attributes/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -196,10 +191,9 @@ open class AdminAbacAPI {
      - parameter search: (query) Attributes whose name, slug or description contains this text (case-sensitive). (optional)
      - returns: RequestBuilder<AbacAttributesListResponse> 
      */
-    open class func abacAttributesListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, type: ModelType_abacAttributesList? = nil, search: String? = nil) -> RequestBuilder<AbacAttributesListResponse> {
+    open class func abacAttributesListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, type: ModelType_abacAttributesList? = nil, search: String? = nil) throws -> RequestBuilder<AbacAttributesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/attributes"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -248,10 +242,9 @@ open class AdminAbacAPI {
      - parameter abacPoliciesCreateRequest: (body)  
      - returns: RequestBuilder<AbacPoliciesCreateResponse> 
      */
-    open class func abacPoliciesCreateWithRequestBuilder(orgId: String, abacPoliciesCreateRequest: AbacPoliciesCreateRequest) -> RequestBuilder<AbacPoliciesCreateResponse> {
+    open class func abacPoliciesCreateWithRequestBuilder(orgId: String, abacPoliciesCreateRequest: AbacPoliciesCreateRequest) throws -> RequestBuilder<AbacPoliciesCreateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/policies"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: abacPoliciesCreateRequest)
@@ -294,13 +287,11 @@ open class AdminAbacAPI {
      - parameter id: (path)  
      - returns: RequestBuilder<MessageResponse> 
      */
-    open class func abacPoliciesDeleteWithRequestBuilder(orgId: String, id: String) -> RequestBuilder<MessageResponse> {
+    open class func abacPoliciesDeleteWithRequestBuilder(orgId: String, id: String) throws -> RequestBuilder<MessageResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/policies/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -343,13 +334,11 @@ open class AdminAbacAPI {
      - parameter id: (path)  
      - returns: RequestBuilder<AbacPoliciesGetResponse> 
      */
-    open class func abacPoliciesGetWithRequestBuilder(orgId: String, id: String) -> RequestBuilder<AbacPoliciesGetResponse> {
+    open class func abacPoliciesGetWithRequestBuilder(orgId: String, id: String) throws -> RequestBuilder<AbacPoliciesGetResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/policies/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -402,10 +391,9 @@ open class AdminAbacAPI {
      - parameter search: (query) Policies whose name, slug or description contains this text (case-sensitive). (optional)
      - returns: RequestBuilder<AbacPoliciesListResponse> 
      */
-    open class func abacPoliciesListWithRequestBuilder(orgId: String, action: String? = nil, page: Int? = nil, limit: Int? = nil, resourceType: String? = nil, isActive: Bool? = nil, search: String? = nil) -> RequestBuilder<AbacPoliciesListResponse> {
+    open class func abacPoliciesListWithRequestBuilder(orgId: String, action: String? = nil, page: Int? = nil, limit: Int? = nil, resourceType: String? = nil, isActive: Bool? = nil, search: String? = nil) throws -> RequestBuilder<AbacPoliciesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/policies"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -456,13 +444,11 @@ open class AdminAbacAPI {
      - parameter id: (path)  
      - returns: RequestBuilder<AbacPoliciesToggleResponse> 
      */
-    open class func abacPoliciesToggleWithRequestBuilder(orgId: String, id: String) -> RequestBuilder<AbacPoliciesToggleResponse> {
+    open class func abacPoliciesToggleWithRequestBuilder(orgId: String, id: String) throws -> RequestBuilder<AbacPoliciesToggleResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/policies/{id}/toggle"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -507,13 +493,11 @@ open class AdminAbacAPI {
      - parameter putAbacAttributesUpdateRequest: (body)  
      - returns: RequestBuilder<PutAbacAttributesUpdateResponse> 
      */
-    open class func patchAbacAttributesUpdateWithRequestBuilder(orgId: String, id: String, putAbacAttributesUpdateRequest: PutAbacAttributesUpdateRequest) -> RequestBuilder<PutAbacAttributesUpdateResponse> {
+    open class func patchAbacAttributesUpdateWithRequestBuilder(orgId: String, id: String, putAbacAttributesUpdateRequest: PutAbacAttributesUpdateRequest) throws -> RequestBuilder<PutAbacAttributesUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/attributes/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: putAbacAttributesUpdateRequest)
@@ -558,13 +542,11 @@ open class AdminAbacAPI {
      - parameter putAbacPoliciesUpdateRequest: (body)  
      - returns: RequestBuilder<PutAbacPoliciesUpdateResponse> 
      */
-    open class func patchAbacPoliciesUpdateWithRequestBuilder(orgId: String, id: String, putAbacPoliciesUpdateRequest: PutAbacPoliciesUpdateRequest) -> RequestBuilder<PutAbacPoliciesUpdateResponse> {
+    open class func patchAbacPoliciesUpdateWithRequestBuilder(orgId: String, id: String, putAbacPoliciesUpdateRequest: PutAbacPoliciesUpdateRequest) throws -> RequestBuilder<PutAbacPoliciesUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/policies/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: putAbacPoliciesUpdateRequest)
@@ -609,13 +591,11 @@ open class AdminAbacAPI {
      - parameter putAbacAttributesUpdateRequest: (body)  
      - returns: RequestBuilder<PutAbacAttributesUpdateResponse> 
      */
-    open class func putAbacAttributesUpdateWithRequestBuilder(orgId: String, id: String, putAbacAttributesUpdateRequest: PutAbacAttributesUpdateRequest) -> RequestBuilder<PutAbacAttributesUpdateResponse> {
+    open class func putAbacAttributesUpdateWithRequestBuilder(orgId: String, id: String, putAbacAttributesUpdateRequest: PutAbacAttributesUpdateRequest) throws -> RequestBuilder<PutAbacAttributesUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/attributes/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: putAbacAttributesUpdateRequest)
@@ -660,13 +640,11 @@ open class AdminAbacAPI {
      - parameter putAbacPoliciesUpdateRequest: (body)  
      - returns: RequestBuilder<PutAbacPoliciesUpdateResponse> 
      */
-    open class func putAbacPoliciesUpdateWithRequestBuilder(orgId: String, id: String, putAbacPoliciesUpdateRequest: PutAbacPoliciesUpdateRequest) -> RequestBuilder<PutAbacPoliciesUpdateResponse> {
+    open class func putAbacPoliciesUpdateWithRequestBuilder(orgId: String, id: String, putAbacPoliciesUpdateRequest: PutAbacPoliciesUpdateRequest) throws -> RequestBuilder<PutAbacPoliciesUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/abac/policies/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: putAbacPoliciesUpdateRequest)

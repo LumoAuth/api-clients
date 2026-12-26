@@ -120,7 +120,7 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -261,8 +261,8 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "webhookId" + "}", localVarApiClient.escapeString(webhookId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "webhookId" + "}", localVarApiClient.escapePathParameter("webhookId", webhookId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -404,8 +404,8 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "webhookId" + "}", localVarApiClient.escapeString(webhookId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "webhookId" + "}", localVarApiClient.escapePathParameter("webhookId", webhookId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -561,9 +561,9 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}/replay"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "webhookId" + "}", localVarApiClient.escapeString(webhookId.toString()))
-            .replace("{" + "deliveryId" + "}", localVarApiClient.escapeString(deliveryId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "webhookId" + "}", localVarApiClient.escapePathParameter("webhookId", webhookId.toString()))
+            .replace("{" + "deliveryId" + "}", localVarApiClient.escapePathParameter("deliveryId", deliveryId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -715,9 +715,9 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "webhookId" + "}", localVarApiClient.escapeString(webhookId.toString()))
-            .replace("{" + "deliveryId" + "}", localVarApiClient.escapeString(deliveryId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "webhookId" + "}", localVarApiClient.escapePathParameter("webhookId", webhookId.toString()))
+            .replace("{" + "deliveryId" + "}", localVarApiClient.escapePathParameter("deliveryId", deliveryId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -863,7 +863,7 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/events"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -992,8 +992,8 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "webhookId" + "}", localVarApiClient.escapeString(webhookId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "webhookId" + "}", localVarApiClient.escapePathParameter("webhookId", webhookId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1137,7 +1137,7 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1308,8 +1308,8 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/rotate-secret"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "webhookId" + "}", localVarApiClient.escapeString(webhookId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "webhookId" + "}", localVarApiClient.escapePathParameter("webhookId", webhookId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1451,8 +1451,8 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/test"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "webhookId" + "}", localVarApiClient.escapeString(webhookId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "webhookId" + "}", localVarApiClient.escapePathParameter("webhookId", webhookId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1597,7 +1597,7 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/tunnel/start"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1730,8 +1730,8 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stop"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "webhookId" + "}", localVarApiClient.escapeString(webhookId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "webhookId" + "}", localVarApiClient.escapePathParameter("webhookId", webhookId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1876,8 +1876,8 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stream"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "webhookId" + "}", localVarApiClient.escapeString(webhookId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "webhookId" + "}", localVarApiClient.escapePathParameter("webhookId", webhookId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2023,8 +2023,8 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/disable"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "webhookId" + "}", localVarApiClient.escapeString(webhookId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "webhookId" + "}", localVarApiClient.escapePathParameter("webhookId", webhookId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2164,8 +2164,8 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/enable"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "webhookId" + "}", localVarApiClient.escapeString(webhookId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "webhookId" + "}", localVarApiClient.escapePathParameter("webhookId", webhookId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2306,8 +2306,8 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "webhookId" + "}", localVarApiClient.escapeString(webhookId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "webhookId" + "}", localVarApiClient.escapePathParameter("webhookId", webhookId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2457,8 +2457,8 @@ public class AdminWebhooksApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "webhookId" + "}", localVarApiClient.escapeString(webhookId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "webhookId" + "}", localVarApiClient.escapePathParameter("webhookId", webhookId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

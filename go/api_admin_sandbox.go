@@ -113,7 +113,13 @@ func (a *AdminSandboxAPIService) AdminSandboxDestroyExecute(r ApiAdminSandboxDes
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/sandbox/{sandboxSlug}/destroy"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.sandboxSlug, "sandboxSlug"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"sandboxSlug"+"}", url.PathEscape(parameterValueToString(r.sandboxSlug, "sandboxSlug")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -229,6 +235,9 @@ func (a *AdminSandboxAPIService) AdminSandboxListExecute(r ApiAdminSandboxListRe
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/sandbox"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -352,6 +361,9 @@ func (a *AdminSandboxAPIService) AdminSandboxSpawnExecute(r ApiAdminSandboxSpawn
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/sandbox/spawn"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

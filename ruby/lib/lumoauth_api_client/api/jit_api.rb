@@ -49,7 +49,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'request_id' when calling JitApi.approve_request"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/jit/approve/{requestId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'requestId' + '}', CGI.escape(request_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/jit/approve/{requestId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'requestId' + '}', @api_client.escape_path_param('request_id', request_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -121,7 +121,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'task_id' when calling JitApi.complete_task"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/jit/task/{taskId}/complete'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'taskId' + '}', CGI.escape(task_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/jit/task/{taskId}/complete'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'taskId' + '}', @api_client.escape_path_param('task_id', task_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -186,7 +186,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling JitApi.create_task"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/jit/task'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/jit/task'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -260,7 +260,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'request_id' when calling JitApi.deny_request"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/jit/deny/{requestId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'requestId' + '}', CGI.escape(request_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/jit/deny/{requestId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'requestId' + '}', @api_client.escape_path_param('request_id', request_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -332,7 +332,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'task_id' when calling JitApi.evaluate_task"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'taskId' + '}', CGI.escape(task_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'taskId' + '}', @api_client.escape_path_param('task_id', task_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -401,7 +401,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'request_id' when calling JitApi.get_request_status"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/jit/request/{requestId}/status'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'requestId' + '}', CGI.escape(request_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/jit/request/{requestId}/status'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'requestId' + '}', @api_client.escape_path_param('request_id', request_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -470,7 +470,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'request_id' when calling JitApi.get_request_token"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/jit/request/{requestId}/token'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'requestId' + '}', CGI.escape(request_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/jit/request/{requestId}/token'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'requestId' + '}', @api_client.escape_path_param('request_id', request_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -539,7 +539,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'request_id' when calling JitApi.jit_pending_request"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/jit/pending/{requestId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'requestId' + '}', CGI.escape(request_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/jit/pending/{requestId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'requestId' + '}', @api_client.escape_path_param('request_id', request_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -604,7 +604,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling JitApi.jit_redeem"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/jit/redeem'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/jit/redeem'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -670,7 +670,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling JitApi.list_pending_requests"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/jit/pending'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/jit/pending'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -739,7 +739,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'request_permission_request' when calling JitApi.request_permission"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/jit/request'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/jit/request'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

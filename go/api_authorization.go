@@ -439,7 +439,13 @@ func (a *AuthorizationAPIService) AbacUserAttributesExecute(r ApiAbacUserAttribu
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/abac/users/{userId}/attributes"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.userId, "userId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -557,6 +563,9 @@ func (a *AuthorizationAPIService) CheckAbacExecute(r ApiCheckAbacRequest) (*Chec
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/abac/check"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -678,6 +687,9 @@ func (a *AuthorizationAPIService) CheckAbacBulkExecute(r ApiCheckAbacBulkRequest
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/abac/check-bulk"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1440,6 +1452,9 @@ func (a *AuthorizationAPIService) CheckRelationScopedExecute(r ApiCheckRelationS
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/zanzibar/check"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1975,6 +1990,9 @@ func (a *AuthorizationAPIService) ExpandRelationScopedExecute(r ApiExpandRelatio
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/zanzibar/expand"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2097,6 +2115,9 @@ func (a *AuthorizationAPIService) GetMyAttributesExecute(r ApiGetMyAttributesReq
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/abac/my-attributes"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2206,8 +2227,17 @@ func (a *AuthorizationAPIService) GetResourceAttributesExecute(r ApiGetResourceA
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.resourceType, "resourceType"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"resourceType"+"}", url.PathEscape(parameterValueToString(r.resourceType, "resourceType")), -1)
+	if err = checkPathParameter(r.resourceId, "resourceId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"resourceId"+"}", url.PathEscape(parameterValueToString(r.resourceId, "resourceId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2318,6 +2348,9 @@ func (a *AuthorizationAPIService) ListAttributeDefinitionsExecute(r ApiListAttri
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/abac/attribute-definitions"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2556,9 +2589,21 @@ func (a *AuthorizationAPIService) SetResourceAttributeExecute(r ApiSetResourceAt
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes/{attributeSlug}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.resourceType, "resourceType"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"resourceType"+"}", url.PathEscape(parameterValueToString(r.resourceType, "resourceType")), -1)
+	if err = checkPathParameter(r.resourceId, "resourceId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"resourceId"+"}", url.PathEscape(parameterValueToString(r.resourceId, "resourceId")), -1)
+	if err = checkPathParameter(r.attributeSlug, "attributeSlug"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"attributeSlug"+"}", url.PathEscape(parameterValueToString(r.attributeSlug, "attributeSlug")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2680,8 +2725,17 @@ func (a *AuthorizationAPIService) SetUserAttributeExecute(r ApiSetUserAttributeR
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/abac/users/{userId}/attributes/{attributeSlug}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.userId, "userId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
+	if err = checkPathParameter(r.attributeSlug, "attributeSlug"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"attributeSlug"+"}", url.PathEscape(parameterValueToString(r.attributeSlug, "attributeSlug")), -1)
 
 	localVarHeaderParams := make(map[string]string)

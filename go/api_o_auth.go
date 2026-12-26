@@ -371,6 +371,9 @@ func (a *OAuthAPIService) AuthorizeExecute(r ApiAuthorizeRequest) (string, *http
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/authorize"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -567,6 +570,9 @@ func (a *OAuthAPIService) BackchannelAuthorizeExecute(r ApiBackchannelAuthorizeR
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/bc-authorize"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -716,6 +722,9 @@ func (a *OAuthAPIService) CheckEmailFirstExecute(r ApiCheckEmailFirstRequest) (*
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/check-email"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -872,6 +881,9 @@ func (a *OAuthAPIService) DeviceAuthorizationExecute(r ApiDeviceAuthorizationReq
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/device_authorization"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -999,7 +1011,13 @@ func (a *OAuthAPIService) GetClientConfigurationExecute(r ApiGetClientConfigurat
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/connect/register/{clientId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1117,6 +1135,9 @@ func (a *OAuthAPIService) GetDeviceVerificationExecute(r ApiGetDeviceVerificatio
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/device"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1230,6 +1251,9 @@ func (a *OAuthAPIService) GetOrgSelectionExecute(r ApiGetOrgSelectionRequest) (s
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/org-select"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1372,6 +1396,9 @@ func (a *OAuthAPIService) IntrospectExecute(r ApiIntrospectRequest) (*Introspect
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/introspect"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1595,6 +1622,9 @@ func (a *OAuthAPIService) ParExecute(r ApiParRequest) (*ParResponse, *http.Respo
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/par"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1753,6 +1783,9 @@ func (a *OAuthAPIService) RegisterClientExecute(r ApiRegisterClientRequest) (*Re
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/connect/register"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1881,6 +1914,9 @@ func (a *OAuthAPIService) RequestMagicLinkExecute(r ApiRequestMagicLinkRequest) 
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/magic-link"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2028,6 +2064,9 @@ func (a *OAuthAPIService) RevokeExecute(r ApiRevokeRequest) (map[string]interfac
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/revoke"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2151,7 +2190,13 @@ func (a *OAuthAPIService) SocialCallbackExecute(r ApiSocialCallbackRequest) (*ht
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/social/{provider}/callback"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.provider, "provider"); err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"provider"+"}", url.PathEscape(parameterValueToString(r.provider, "provider")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2247,7 +2292,13 @@ func (a *OAuthAPIService) SocialCallbackPostExecute(r ApiSocialCallbackPostReque
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/social/{provider}/callback"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.provider, "provider"); err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"provider"+"}", url.PathEscape(parameterValueToString(r.provider, "provider")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2343,7 +2394,13 @@ func (a *OAuthAPIService) SocialLoginExecute(r ApiSocialLoginRequest) (*http.Res
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/social/{provider}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.provider, "provider"); err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"provider"+"}", url.PathEscape(parameterValueToString(r.provider, "provider")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2438,6 +2495,9 @@ func (a *OAuthAPIService) SubmitAuthorizationExecute(r ApiSubmitAuthorizationReq
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/authorize"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2552,6 +2612,9 @@ func (a *OAuthAPIService) SubmitDeviceVerificationExecute(r ApiSubmitDeviceVerif
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/device"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2671,6 +2734,9 @@ func (a *OAuthAPIService) SubmitLoginJsonExecute(r ApiSubmitLoginJsonRequest) (*
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/login/json"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2779,6 +2845,9 @@ func (a *OAuthAPIService) SubmitOrgSelectionExecute(r ApiSubmitOrgSelectionReque
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/org-select"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -3018,6 +3087,9 @@ func (a *OAuthAPIService) TokenExecute(r ApiTokenRequest) (*TokenResponse, *http
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/token"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

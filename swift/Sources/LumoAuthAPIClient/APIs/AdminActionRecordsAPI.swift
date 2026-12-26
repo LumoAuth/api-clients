@@ -40,10 +40,9 @@ open class AdminActionRecordsAPI {
      - parameter traceId: (query)  (optional)
      - returns: RequestBuilder<AdminActionRecordsExportResponse> 
      */
-    open class func adminActionRecordsExportWithRequestBuilder(orgId: String, taskId: String? = nil, traceId: String? = nil) -> RequestBuilder<AdminActionRecordsExportResponse> {
+    open class func adminActionRecordsExportWithRequestBuilder(orgId: String, taskId: String? = nil, traceId: String? = nil) throws -> RequestBuilder<AdminActionRecordsExportResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/action-records/export"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -91,13 +90,11 @@ open class AdminActionRecordsAPI {
      - parameter recordId: (path)  
      - returns: RequestBuilder<AdminActionRecordsGetResponse> 
      */
-    open class func adminActionRecordsGetWithRequestBuilder(orgId: String, recordId: String) -> RequestBuilder<AdminActionRecordsGetResponse> {
+    open class func adminActionRecordsGetWithRequestBuilder(orgId: String, recordId: String) throws -> RequestBuilder<AdminActionRecordsGetResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/action-records/{recordId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let recordIdPreEscape = "\(APIHelper.mapValueToPathItem(recordId))"
-        let recordIdPostEscape = recordIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let recordIdPostEscape = try APIHelper.escapePathParameter("recordId", recordId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{recordId}", with: recordIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -204,10 +201,9 @@ open class AdminActionRecordsAPI {
      - parameter before: (query) Only records with a lower seq. (optional)
      - returns: RequestBuilder<AdminActionRecordsListResponse> 
      */
-    open class func adminActionRecordsListWithRequestBuilder(orgId: String, agentId: String? = nil, event: Event_adminActionRecordsList? = nil, result: Result_adminActionRecordsList? = nil, kind: Kind_adminActionRecordsList? = nil, traceId: String? = nil, taskId: String? = nil, grantId: String? = nil, from: Date? = nil, to: Date? = nil, limit: Int? = nil, before: Int? = nil) -> RequestBuilder<AdminActionRecordsListResponse> {
+    open class func adminActionRecordsListWithRequestBuilder(orgId: String, agentId: String? = nil, event: Event_adminActionRecordsList? = nil, result: Result_adminActionRecordsList? = nil, kind: Kind_adminActionRecordsList? = nil, traceId: String? = nil, taskId: String? = nil, grantId: String? = nil, from: Date? = nil, to: Date? = nil, limit: Int? = nil, before: Int? = nil) throws -> RequestBuilder<AdminActionRecordsListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/action-records"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

@@ -71,7 +71,7 @@ pub async fn admin_email_templates_delete(configuration: &configuration::Configu
     let p_locale = locale;
     let p_client_id = client_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/email-templates/{type}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), type=crate::apis::urlencode(p_type));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/email-templates/{type}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, type=crate::apis::encode_path_parameter("type", p_type)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref param_value) = p_locale {
@@ -106,7 +106,7 @@ pub async fn admin_email_templates_delete(configuration: &configuration::Configu
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -128,7 +128,7 @@ pub async fn admin_email_templates_get(configuration: &configuration::Configurat
     let p_locale = locale;
     let p_client_id = client_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/email-templates/{type}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), type=crate::apis::urlencode(p_type));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/email-templates/{type}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, type=crate::apis::encode_path_parameter("type", p_type)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_locale {
@@ -163,7 +163,7 @@ pub async fn admin_email_templates_get(configuration: &configuration::Configurat
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -182,7 +182,7 @@ pub async fn admin_email_templates_list(configuration: &configuration::Configura
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/email-templates", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/email-templates", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -211,7 +211,7 @@ pub async fn admin_email_templates_list(configuration: &configuration::Configura
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -231,7 +231,7 @@ pub async fn admin_email_templates_preview(configuration: &configuration::Config
     let p_type = r#type;
     let p_admin_email_templates_preview_request = admin_email_templates_preview_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/email-templates/{type}/preview", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), type=crate::apis::urlencode(p_type));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/email-templates/{type}/preview", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, type=crate::apis::encode_path_parameter("type", p_type)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -261,7 +261,7 @@ pub async fn admin_email_templates_preview(configuration: &configuration::Config
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -282,7 +282,7 @@ pub async fn admin_email_templates_upsert(configuration: &configuration::Configu
     let p_type = r#type;
     let p_admin_email_templates_upsert_request = admin_email_templates_upsert_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/email-templates/{type}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), type=crate::apis::urlencode(p_type));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/email-templates/{type}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, type=crate::apis::encode_path_parameter("type", p_type)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -312,7 +312,7 @@ pub async fn admin_email_templates_upsert(configuration: &configuration::Configu
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -332,7 +332,7 @@ pub async fn admin_email_templates_variables(configuration: &configuration::Conf
     let p_org_id = org_id;
     let p_type = r#type;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/email-templates/{type}/variables", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), type=crate::apis::urlencode(p_type));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/email-templates/{type}/variables", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, type=crate::apis::encode_path_parameter("type", p_type)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -361,7 +361,7 @@ pub async fn admin_email_templates_variables(configuration: &configuration::Conf
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

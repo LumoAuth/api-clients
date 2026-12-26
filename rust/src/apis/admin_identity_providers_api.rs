@@ -103,7 +103,7 @@ pub async fn admin_social_providers_available(configuration: &configuration::Con
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/available", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/available", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -132,7 +132,7 @@ pub async fn admin_social_providers_available(configuration: &configuration::Con
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -150,7 +150,7 @@ pub async fn admin_social_providers_callback_urls(configuration: &configuration:
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/callback-urls", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/callback-urls", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -179,7 +179,7 @@ pub async fn admin_social_providers_callback_urls(configuration: &configuration:
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -198,7 +198,7 @@ pub async fn admin_social_providers_create(configuration: &configuration::Config
     let p_org_id = org_id;
     let p_admin_social_providers_create_request = admin_social_providers_create_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -228,7 +228,7 @@ pub async fn admin_social_providers_create(configuration: &configuration::Config
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -247,7 +247,7 @@ pub async fn admin_social_providers_delete(configuration: &configuration::Config
     let p_org_id = org_id;
     let p_provider_id = provider_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/{providerId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), providerId=crate::apis::urlencode(p_provider_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/{providerId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, providerId=crate::apis::encode_path_parameter("providerId", p_provider_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -276,7 +276,7 @@ pub async fn admin_social_providers_delete(configuration: &configuration::Config
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -295,7 +295,7 @@ pub async fn admin_social_providers_disable(configuration: &configuration::Confi
     let p_org_id = org_id;
     let p_provider_id = provider_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/{providerId}/disable", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), providerId=crate::apis::urlencode(p_provider_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/{providerId}/disable", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, providerId=crate::apis::encode_path_parameter("providerId", p_provider_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -324,7 +324,7 @@ pub async fn admin_social_providers_disable(configuration: &configuration::Confi
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -343,7 +343,7 @@ pub async fn admin_social_providers_enable(configuration: &configuration::Config
     let p_org_id = org_id;
     let p_provider_id = provider_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/{providerId}/enable", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), providerId=crate::apis::urlencode(p_provider_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/{providerId}/enable", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, providerId=crate::apis::encode_path_parameter("providerId", p_provider_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -372,7 +372,7 @@ pub async fn admin_social_providers_enable(configuration: &configuration::Config
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -391,7 +391,7 @@ pub async fn admin_social_providers_get(configuration: &configuration::Configura
     let p_org_id = org_id;
     let p_provider_id = provider_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/{providerId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), providerId=crate::apis::urlencode(p_provider_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/{providerId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, providerId=crate::apis::encode_path_parameter("providerId", p_provider_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -420,7 +420,7 @@ pub async fn admin_social_providers_get(configuration: &configuration::Configura
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -444,7 +444,7 @@ pub async fn admin_social_providers_list(configuration: &configuration::Configur
     let p_sort_by = sort_by;
     let p_sort_dir = sort_dir;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_page {
@@ -491,7 +491,7 @@ pub async fn admin_social_providers_list(configuration: &configuration::Configur
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -509,7 +509,7 @@ pub async fn admin_social_providers_types(configuration: &configuration::Configu
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/types", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/types", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -538,7 +538,7 @@ pub async fn admin_social_providers_types(configuration: &configuration::Configu
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -558,7 +558,7 @@ pub async fn patch_admin_social_providers_update(configuration: &configuration::
     let p_provider_id = provider_id;
     let p_put_admin_social_providers_update_request = put_admin_social_providers_update_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/{providerId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), providerId=crate::apis::urlencode(p_provider_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/{providerId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, providerId=crate::apis::encode_path_parameter("providerId", p_provider_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -588,7 +588,7 @@ pub async fn patch_admin_social_providers_update(configuration: &configuration::
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -608,7 +608,7 @@ pub async fn put_admin_social_providers_update(configuration: &configuration::Co
     let p_provider_id = provider_id;
     let p_put_admin_social_providers_update_request = put_admin_social_providers_update_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/{providerId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), providerId=crate::apis::urlencode(p_provider_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/social-providers/{providerId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, providerId=crate::apis::encode_path_parameter("providerId", p_provider_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -638,7 +638,7 @@ pub async fn put_admin_social_providers_update(configuration: &configuration::Co
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

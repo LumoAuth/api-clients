@@ -145,6 +145,9 @@ func (a *OIDCAPIService) CheckSessionExecute(r ApiCheckSessionRequest) (string, 
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/check_session"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -248,6 +251,9 @@ func (a *OIDCAPIService) LogoutExecute(r ApiLogoutRequest) (string, *http.Respon
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/logout"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -351,6 +357,9 @@ func (a *OIDCAPIService) LogoutPostExecute(r ApiLogoutPostRequest) (string, *htt
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/logout"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -454,6 +463,9 @@ func (a *OIDCAPIService) UserinfoExecute(r ApiUserinfoRequest) (*UserinfoRespons
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/userinfo"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -557,6 +569,9 @@ func (a *OIDCAPIService) UserinfoPostExecute(r ApiUserinfoPostRequest) (*Userinf
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/oauth/userinfo"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

@@ -60,7 +60,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/authenticators/{authenticatorId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s)).sub('{' + 'authenticatorId' + '}', CGI.escape(authenticator_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/authenticators/{authenticatorId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id)).sub('{' + 'authenticatorId' + '}', @api_client.escape_path_param('authenticator_id', authenticator_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -123,7 +123,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminMfaApi.get_mfa_coverage_report"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/reports/mfa-coverage'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/reports/mfa-coverage'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -184,7 +184,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminMfaApi.get_mfa_policy"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/policies/mfa'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/policies/mfa'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -259,7 +259,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'issue_temporary_access_code_request' when calling AdminMfaApi.issue_temporary_access_code"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/temporary-access-code'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/temporary-access-code'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -333,7 +333,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'user_id' when calling AdminMfaApi.list_user_authenticators"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/authenticators'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/authenticators'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -402,7 +402,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'mfa_policy' when calling AdminMfaApi.update_mfa_policy"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/policies/mfa'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/policies/mfa'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

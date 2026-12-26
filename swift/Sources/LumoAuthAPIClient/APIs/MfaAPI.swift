@@ -38,10 +38,9 @@ open class MfaAPI {
      - parameter createMfaChallengeRequest: (body)  (optional)
      - returns: RequestBuilder<MfaChallenge> 
      */
-    open class func createMfaChallengeWithRequestBuilder(orgId: String, createMfaChallengeRequest: CreateMfaChallengeRequest? = nil) -> RequestBuilder<MfaChallenge> {
+    open class func createMfaChallengeWithRequestBuilder(orgId: String, createMfaChallengeRequest: CreateMfaChallengeRequest? = nil) throws -> RequestBuilder<MfaChallenge> {
         var localVariablePath = "/orgs/{orgId}/api/v1/mfa/challenges"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createMfaChallengeRequest)
@@ -87,13 +86,11 @@ open class MfaAPI {
      - parameter xMFAChallenge: (header) Id of an approved step_up challenge that this same client started (same session, same sign-in and application for an access token, or same API key) (optional)
      - returns: RequestBuilder<Void> 
      */
-    open class func deleteAuthenticatorWithRequestBuilder(orgId: String, id: String, xMFAChallenge: String? = nil) -> RequestBuilder<Void> {
+    open class func deleteAuthenticatorWithRequestBuilder(orgId: String, id: String, xMFAChallenge: String? = nil) throws -> RequestBuilder<Void> {
         var localVariablePath = "/orgs/{orgId}/api/v1/me/authenticators/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -150,13 +147,11 @@ open class MfaAPI {
      - parameter enrollAuthenticatorRequest: (body)  (optional)
      - returns: RequestBuilder<EnrollAuthenticator201Response> 
      */
-    open class func enrollAuthenticatorWithRequestBuilder(orgId: String, type: ModelType_enrollAuthenticator, enrollAuthenticatorRequest: EnrollAuthenticatorRequest? = nil) -> RequestBuilder<EnrollAuthenticator201Response> {
+    open class func enrollAuthenticatorWithRequestBuilder(orgId: String, type: ModelType_enrollAuthenticator, enrollAuthenticatorRequest: EnrollAuthenticatorRequest? = nil) throws -> RequestBuilder<EnrollAuthenticator201Response> {
         var localVariablePath = "/orgs/{orgId}/api/v1/me/authenticators/{type}/enroll"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let typePreEscape = "\(type.rawValue)"
-        let typePostEscape = typePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let typePostEscape = try APIHelper.escapePathParameter("type", type)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{type}", with: typePostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: enrollAuthenticatorRequest)
@@ -198,10 +193,9 @@ open class MfaAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<GenerateRecoveryCodesResponse> 
      */
-    open class func generateRecoveryCodesWithRequestBuilder(orgId: String) -> RequestBuilder<GenerateRecoveryCodesResponse> {
+    open class func generateRecoveryCodesWithRequestBuilder(orgId: String) throws -> RequestBuilder<GenerateRecoveryCodesResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/me/recovery-codes"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -245,13 +239,11 @@ open class MfaAPI {
      - parameter id: (path)  
      - returns: RequestBuilder<MfaChallenge> 
      */
-    open class func getMfaChallengeWithRequestBuilder(orgId: String, id: String) -> RequestBuilder<MfaChallenge> {
+    open class func getMfaChallengeWithRequestBuilder(orgId: String, id: String) throws -> RequestBuilder<MfaChallenge> {
         var localVariablePath = "/orgs/{orgId}/api/v1/mfa/challenges/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -292,10 +284,9 @@ open class MfaAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<GetRecoveryCodeStatusResponse> 
      */
-    open class func getRecoveryCodeStatusWithRequestBuilder(orgId: String) -> RequestBuilder<GetRecoveryCodeStatusResponse> {
+    open class func getRecoveryCodeStatusWithRequestBuilder(orgId: String) throws -> RequestBuilder<GetRecoveryCodeStatusResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/me/recovery-codes"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -337,10 +328,9 @@ open class MfaAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<ListMyAuthenticatorsResponse> 
      */
-    open class func listMyAuthenticatorsWithRequestBuilder(orgId: String) -> RequestBuilder<ListMyAuthenticatorsResponse> {
+    open class func listMyAuthenticatorsWithRequestBuilder(orgId: String) throws -> RequestBuilder<ListMyAuthenticatorsResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/me/authenticators"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -381,10 +371,9 @@ open class MfaAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<ListTrustedDevicesResponse> 
      */
-    open class func listTrustedDevicesWithRequestBuilder(orgId: String) -> RequestBuilder<ListTrustedDevicesResponse> {
+    open class func listTrustedDevicesWithRequestBuilder(orgId: String) throws -> RequestBuilder<ListTrustedDevicesResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/me/trusted-devices"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -427,13 +416,11 @@ open class MfaAPI {
      - parameter id: (path)  
      - returns: RequestBuilder<Void> 
      */
-    open class func revokeTrustedDeviceWithRequestBuilder(orgId: String, id: String) -> RequestBuilder<Void> {
+    open class func revokeTrustedDeviceWithRequestBuilder(orgId: String, id: String) throws -> RequestBuilder<Void> {
         var localVariablePath = "/orgs/{orgId}/api/v1/me/trusted-devices/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -478,13 +465,11 @@ open class MfaAPI {
      - parameter updateAuthenticatorRequest: (body)  
      - returns: RequestBuilder<MfaAuthenticator> 
      */
-    open class func updateAuthenticatorWithRequestBuilder(orgId: String, id: String, updateAuthenticatorRequest: UpdateAuthenticatorRequest) -> RequestBuilder<MfaAuthenticator> {
+    open class func updateAuthenticatorWithRequestBuilder(orgId: String, id: String, updateAuthenticatorRequest: UpdateAuthenticatorRequest) throws -> RequestBuilder<MfaAuthenticator> {
         var localVariablePath = "/orgs/{orgId}/api/v1/me/authenticators/{id}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateAuthenticatorRequest)
@@ -530,13 +515,11 @@ open class MfaAPI {
      - parameter verifyMfaChallengeRequest: (body)  (optional)
      - returns: RequestBuilder<MfaAuthenticator> 
      */
-    open class func verifyAuthenticatorWithRequestBuilder(orgId: String, id: String, verifyMfaChallengeRequest: VerifyMfaChallengeRequest? = nil) -> RequestBuilder<MfaAuthenticator> {
+    open class func verifyAuthenticatorWithRequestBuilder(orgId: String, id: String, verifyMfaChallengeRequest: VerifyMfaChallengeRequest? = nil) throws -> RequestBuilder<MfaAuthenticator> {
         var localVariablePath = "/orgs/{orgId}/api/v1/me/authenticators/{id}/verify"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: verifyMfaChallengeRequest)
@@ -582,13 +565,11 @@ open class MfaAPI {
      - parameter verifyMfaChallengeRequest: (body)  
      - returns: RequestBuilder<MfaChallenge> 
      */
-    open class func verifyMfaChallengeWithRequestBuilder(orgId: String, id: String, verifyMfaChallengeRequest: VerifyMfaChallengeRequest) -> RequestBuilder<MfaChallenge> {
+    open class func verifyMfaChallengeWithRequestBuilder(orgId: String, id: String, verifyMfaChallengeRequest: VerifyMfaChallengeRequest) throws -> RequestBuilder<MfaChallenge> {
         var localVariablePath = "/orgs/{orgId}/api/v1/mfa/challenges/{id}/verify"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
-        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let idPostEscape = try APIHelper.escapePathParameter("id", id)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: verifyMfaChallengeRequest)

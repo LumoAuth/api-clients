@@ -40,13 +40,11 @@ open class TokenVaultAPI {
      - parameter getConnectionTokenRequest: (body)  (optional)
      - returns: RequestBuilder<GetConnectionTokenResponse> 
      */
-    open class func getConnectionTokenWithRequestBuilder(orgId: String, connectionId: String, getConnectionTokenRequest: GetConnectionTokenRequest? = nil) -> RequestBuilder<GetConnectionTokenResponse> {
+    open class func getConnectionTokenWithRequestBuilder(orgId: String, connectionId: String, getConnectionTokenRequest: GetConnectionTokenRequest? = nil) throws -> RequestBuilder<GetConnectionTokenResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/agents/me/connections/{connectionId}/token"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let connectionIdPreEscape = "\(APIHelper.mapValueToPathItem(connectionId))"
-        let connectionIdPostEscape = connectionIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let connectionIdPostEscape = try APIHelper.escapePathParameter("connectionId", connectionId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{connectionId}", with: connectionIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: getConnectionTokenRequest)
@@ -88,10 +86,9 @@ open class TokenVaultAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<ListConnectionsResponse> 
      */
-    open class func listConnectionsWithRequestBuilder(orgId: String) -> RequestBuilder<ListConnectionsResponse> {
+    open class func listConnectionsWithRequestBuilder(orgId: String) throws -> RequestBuilder<ListConnectionsResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/agents/me/connections"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

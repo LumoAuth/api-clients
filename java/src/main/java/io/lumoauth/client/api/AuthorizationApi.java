@@ -132,8 +132,8 @@ public class AuthorizationApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/abac/users/{userId}/attributes"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "userId" + "}", localVarApiClient.escapeString(userId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "userId" + "}", localVarApiClient.escapePathParameter("userId", userId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -275,7 +275,7 @@ public class AuthorizationApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/abac/check"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -412,7 +412,7 @@ public class AuthorizationApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/abac/check-bulk"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1184,7 +1184,7 @@ public class AuthorizationApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/zanzibar/check"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1712,7 +1712,7 @@ public class AuthorizationApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/zanzibar/expand"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1854,7 +1854,7 @@ public class AuthorizationApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/abac/my-attributes"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1983,9 +1983,9 @@ public class AuthorizationApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "resourceType" + "}", localVarApiClient.escapeString(resourceType.toString()))
-            .replace("{" + "resourceId" + "}", localVarApiClient.escapeString(resourceId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "resourceType" + "}", localVarApiClient.escapePathParameter("resourceType", resourceType.toString()))
+            .replace("{" + "resourceId" + "}", localVarApiClient.escapePathParameter("resourceId", resourceId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2129,7 +2129,7 @@ public class AuthorizationApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/abac/attribute-definitions"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2385,10 +2385,10 @@ public class AuthorizationApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes/{attributeSlug}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "resourceType" + "}", localVarApiClient.escapeString(resourceType.toString()))
-            .replace("{" + "resourceId" + "}", localVarApiClient.escapeString(resourceId.toString()))
-            .replace("{" + "attributeSlug" + "}", localVarApiClient.escapeString(attributeSlug.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "resourceType" + "}", localVarApiClient.escapePathParameter("resourceType", resourceType.toString()))
+            .replace("{" + "resourceId" + "}", localVarApiClient.escapePathParameter("resourceId", resourceId.toString()))
+            .replace("{" + "attributeSlug" + "}", localVarApiClient.escapePathParameter("attributeSlug", attributeSlug.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2555,9 +2555,9 @@ public class AuthorizationApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/abac/users/{userId}/attributes/{attributeSlug}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "userId" + "}", localVarApiClient.escapeString(userId.toString()))
-            .replace("{" + "attributeSlug" + "}", localVarApiClient.escapeString(attributeSlug.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "userId" + "}", localVarApiClient.escapePathParameter("userId", userId.toString()))
+            .replace("{" + "attributeSlug" + "}", localVarApiClient.escapePathParameter("attributeSlug", attributeSlug.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

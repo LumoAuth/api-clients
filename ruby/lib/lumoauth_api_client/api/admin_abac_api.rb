@@ -47,7 +47,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'abac_attributes_create_request' when calling AdminAbacApi.abac_attributes_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/attributes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/attributes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -124,7 +124,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/attributes/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/attributes/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -196,7 +196,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/attributes/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/attributes/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -281,7 +281,7 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for \"type\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/attributes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/attributes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -352,7 +352,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'abac_policies_create_request' when calling AdminAbacApi.abac_policies_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/policies'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/policies'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -429,7 +429,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/policies/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/policies/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -501,7 +501,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/policies/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/policies/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -586,7 +586,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/policies'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/policies'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -664,7 +664,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/policies/{id}/toggle'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/policies/{id}/toggle'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -742,7 +742,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_abac_attributes_update_request' when calling AdminAbacApi.patch_abac_attributes_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/attributes/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/attributes/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -825,7 +825,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_abac_policies_update_request' when calling AdminAbacApi.patch_abac_policies_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/policies/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/policies/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -908,7 +908,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_abac_attributes_update_request' when calling AdminAbacApi.put_abac_attributes_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/attributes/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/attributes/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -991,7 +991,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_abac_policies_update_request' when calling AdminAbacApi.put_abac_policies_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/abac/policies/{id}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/abac/policies/{id}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}

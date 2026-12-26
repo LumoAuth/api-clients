@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -61,7 +61,7 @@ export const AdminPermissionsApiAxiosParamCreator = function (configuration?: Co
             // verify required parameter 'adminPermissionsCreateRequest' is not null or undefined
             assertParamExists('adminPermissionsCreate', 'adminPermissionsCreateRequest', adminPermissionsCreateRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/permissions`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -108,8 +108,8 @@ export const AdminPermissionsApiAxiosParamCreator = function (configuration?: Co
             // verify required parameter 'permissionId' is not null or undefined
             assertParamExists('adminPermissionsDelete', 'permissionId', permissionId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/permissions/{permissionId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"permissionId"}}`, encodeURIComponent(String(permissionId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"permissionId"}}`, encodePathParameter("permissionId", permissionId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -153,8 +153,8 @@ export const AdminPermissionsApiAxiosParamCreator = function (configuration?: Co
             // verify required parameter 'permissionId' is not null or undefined
             assertParamExists('adminPermissionsGet', 'permissionId', permissionId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/permissions/{permissionId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"permissionId"}}`, encodeURIComponent(String(permissionId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"permissionId"}}`, encodePathParameter("permissionId", permissionId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -201,7 +201,7 @@ export const AdminPermissionsApiAxiosParamCreator = function (configuration?: Co
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminPermissionsList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/permissions`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -272,8 +272,8 @@ export const AdminPermissionsApiAxiosParamCreator = function (configuration?: Co
             // verify required parameter 'adminPermissionsUpdateRequest' is not null or undefined
             assertParamExists('adminPermissionsUpdate', 'adminPermissionsUpdateRequest', adminPermissionsUpdateRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/permissions/{permissionId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"permissionId"}}`, encodeURIComponent(String(permissionId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"permissionId"}}`, encodePathParameter("permissionId", permissionId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -320,8 +320,8 @@ export const AdminPermissionsApiAxiosParamCreator = function (configuration?: Co
             // verify required parameter 'permissionId' is not null or undefined
             assertParamExists('adminPermissionsUsage', 'permissionId', permissionId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/permissions/{permissionId}/usage`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"permissionId"}}`, encodeURIComponent(String(permissionId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"permissionId"}}`, encodePathParameter("permissionId", permissionId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -365,7 +365,7 @@ export const AdminPermissionsApiAxiosParamCreator = function (configuration?: Co
             // verify required parameter 'adminScopesCreateRequest' is not null or undefined
             assertParamExists('adminScopesCreate', 'adminScopesCreateRequest', adminScopesCreateRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/scopes`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -412,8 +412,8 @@ export const AdminPermissionsApiAxiosParamCreator = function (configuration?: Co
             // verify required parameter 'scopeId' is not null or undefined
             assertParamExists('adminScopesDelete', 'scopeId', scopeId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/scopes/{scopeId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"scopeId"}}`, encodeURIComponent(String(scopeId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"scopeId"}}`, encodePathParameter("scopeId", scopeId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -454,7 +454,7 @@ export const AdminPermissionsApiAxiosParamCreator = function (configuration?: Co
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminScopesList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/scopes`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

@@ -198,7 +198,7 @@ pub async fn admin_tether_devices_approve(configuration: &configuration::Configu
     let p_org_id = org_id;
     let p_device_id = device_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), deviceId=crate::apis::urlencode(p_device_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, deviceId=crate::apis::encode_path_parameter("deviceId", p_device_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -227,7 +227,7 @@ pub async fn admin_tether_devices_approve(configuration: &configuration::Configu
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -247,7 +247,7 @@ pub async fn admin_tether_devices_get(configuration: &configuration::Configurati
     let p_org_id = org_id;
     let p_device_id = device_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), deviceId=crate::apis::urlencode(p_device_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, deviceId=crate::apis::encode_path_parameter("deviceId", p_device_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -276,7 +276,7 @@ pub async fn admin_tether_devices_get(configuration: &configuration::Configurati
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -298,7 +298,7 @@ pub async fn admin_tether_devices_inventory(configuration: &configuration::Confi
     let p_page = page;
     let p_limit = limit;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), deviceId=crate::apis::urlencode(p_device_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, deviceId=crate::apis::encode_path_parameter("deviceId", p_device_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_page {
@@ -333,7 +333,7 @@ pub async fn admin_tether_devices_inventory(configuration: &configuration::Confi
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -355,7 +355,7 @@ pub async fn admin_tether_devices_inventory_changes(configuration: &configuratio
     let p_page = page;
     let p_limit = limit;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), deviceId=crate::apis::urlencode(p_device_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, deviceId=crate::apis::encode_path_parameter("deviceId", p_device_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_page {
@@ -390,7 +390,7 @@ pub async fn admin_tether_devices_inventory_changes(configuration: &configuratio
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -413,7 +413,7 @@ pub async fn admin_tether_devices_list(configuration: &configuration::Configurat
     let p_page = page;
     let p_limit = limit;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_status {
@@ -454,7 +454,7 @@ pub async fn admin_tether_devices_list(configuration: &configuration::Configurat
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -474,7 +474,7 @@ pub async fn admin_tether_devices_revoke(configuration: &configuration::Configur
     let p_org_id = org_id;
     let p_device_id = device_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), deviceId=crate::apis::urlencode(p_device_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, deviceId=crate::apis::encode_path_parameter("deviceId", p_device_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -503,7 +503,7 @@ pub async fn admin_tether_devices_revoke(configuration: &configuration::Configur
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -534,7 +534,7 @@ pub async fn admin_tether_events_list(configuration: &configuration::Configurati
     let p_cursor = cursor;
     let p_limit = limit;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/events", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/events", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_person {
@@ -599,7 +599,7 @@ pub async fn admin_tether_events_list(configuration: &configuration::Configurati
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -630,7 +630,7 @@ pub async fn admin_tether_events_list_content(configuration: &configuration::Con
     let p_cursor = cursor;
     let p_limit = limit;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/events-with-content", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/events-with-content", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_person {
@@ -695,7 +695,7 @@ pub async fn admin_tether_events_list_content(configuration: &configuration::Con
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -714,7 +714,7 @@ pub async fn admin_tether_policy_get(configuration: &configuration::Configuratio
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/policy", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/policy", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -743,7 +743,7 @@ pub async fn admin_tether_policy_get(configuration: &configuration::Configuratio
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -763,7 +763,7 @@ pub async fn admin_tether_policy_update(configuration: &configuration::Configura
     let p_org_id = org_id;
     let p_admin_tether_policy_update_request = admin_tether_policy_update_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/policy", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/policy", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -793,7 +793,7 @@ pub async fn admin_tether_policy_update(configuration: &configuration::Configura
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -812,7 +812,7 @@ pub async fn admin_tether_rules_get(configuration: &configuration::Configuration
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/rules", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/rules", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -841,7 +841,7 @@ pub async fn admin_tether_rules_get(configuration: &configuration::Configuration
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -861,7 +861,7 @@ pub async fn admin_tether_rules_replace(configuration: &configuration::Configura
     let p_org_id = org_id;
     let p_admin_tether_rules_replace_request = admin_tether_rules_replace_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/rules", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/rules", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -891,7 +891,7 @@ pub async fn admin_tether_rules_replace(configuration: &configuration::Configura
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -912,7 +912,7 @@ pub async fn admin_tether_sessions_events(configuration: &configuration::Configu
     let p_id = id;
     let p_cursor = cursor;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_cursor {
@@ -944,7 +944,7 @@ pub async fn admin_tether_sessions_events(configuration: &configuration::Configu
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -965,7 +965,7 @@ pub async fn admin_tether_sessions_events_content(configuration: &configuration:
     let p_id = id;
     let p_cursor = cursor;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_cursor {
@@ -997,7 +997,7 @@ pub async fn admin_tether_sessions_events_content(configuration: &configuration:
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -1016,7 +1016,7 @@ pub async fn admin_tether_sessions_get(configuration: &configuration::Configurat
     let p_org_id = org_id;
     let p_id = id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/sessions/{id}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/sessions/{id}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -1045,7 +1045,7 @@ pub async fn admin_tether_sessions_get(configuration: &configuration::Configurat
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -1072,7 +1072,7 @@ pub async fn admin_tether_sessions_list(configuration: &configuration::Configura
     let p_page = page;
     let p_limit = limit;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/sessions", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/sessions", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_person {
@@ -1125,7 +1125,7 @@ pub async fn admin_tether_sessions_list(configuration: &configuration::Configura
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -1144,7 +1144,7 @@ pub async fn admin_tether_settings_get(configuration: &configuration::Configurat
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/settings", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/settings", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -1173,7 +1173,7 @@ pub async fn admin_tether_settings_get(configuration: &configuration::Configurat
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -1193,7 +1193,7 @@ pub async fn admin_tether_settings_update(configuration: &configuration::Configu
     let p_org_id = org_id;
     let p_admin_tether_settings_update_request = admin_tether_settings_update_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/settings", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/settings", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -1223,7 +1223,7 @@ pub async fn admin_tether_settings_update(configuration: &configuration::Configu
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -1243,7 +1243,7 @@ pub async fn admin_tether_tokens_create(configuration: &configuration::Configura
     let p_org_id = org_id;
     let p_admin_tether_tokens_create_request = admin_tether_tokens_create_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -1273,7 +1273,7 @@ pub async fn admin_tether_tokens_create(configuration: &configuration::Configura
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -1293,7 +1293,7 @@ pub async fn admin_tether_tokens_delete(configuration: &configuration::Configura
     let p_org_id = org_id;
     let p_id = id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -1322,7 +1322,7 @@ pub async fn admin_tether_tokens_delete(configuration: &configuration::Configura
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -1343,7 +1343,7 @@ pub async fn admin_tether_tokens_list(configuration: &configuration::Configurati
     let p_page = page;
     let p_limit = limit;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_page {
@@ -1378,7 +1378,7 @@ pub async fn admin_tether_tokens_list(configuration: &configuration::Configurati
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -1398,7 +1398,7 @@ pub async fn admin_tether_tokens_revoke(configuration: &configuration::Configura
     let p_org_id = org_id;
     let p_id = id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -1427,7 +1427,7 @@ pub async fn admin_tether_tokens_revoke(configuration: &configuration::Configura
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

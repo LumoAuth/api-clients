@@ -117,7 +117,7 @@ public class PersonalAgentProtocolApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/poppy/sessions/end"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -267,8 +267,8 @@ public class PersonalAgentProtocolApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/poppy/documents/{domain}/poppy.json"
-            .replace("{" + "domain" + "}", localVarApiClient.escapeString(domain.toString()))
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "domain" + "}", localVarApiClient.escapePathParameter("domain", domain.toString()))
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -408,8 +408,8 @@ public class PersonalAgentProtocolApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/poppy/documents/{domain}/oauth-protected-resource"
-            .replace("{" + "domain" + "}", localVarApiClient.escapeString(domain.toString()))
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "domain" + "}", localVarApiClient.escapePathParameter("domain", domain.toString()))
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -552,7 +552,7 @@ public class PersonalAgentProtocolApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/poppy/sessions/status"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -705,7 +705,7 @@ public class PersonalAgentProtocolApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/poppy/tasks"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -874,7 +874,7 @@ public class PersonalAgentProtocolApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/poppy/feedback"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1051,7 +1051,7 @@ public class PersonalAgentProtocolApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/poppy/sessions/verify"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

@@ -34,6 +34,26 @@ Run `carthage update`
 
 Run `pod install`
 
+## Redirects, path parameters and errors
+
+This client does not follow redirects, because a redirect could send your credentials and the request body to
+another host. An answer with a 3xx status is an API error, also for the endpoints that send a browser to
+another page.
+
+This also holds for a `URLSession` that you supply, on iOS 15, macOS 12, tvOS 15, watchOS 8 and later. On older systems,
+implement `urlSession(_:task:willPerformHTTPRedirection:newRequest:completionHandler:)` in the
+delegate of your session and call `completionHandler(nil)`.
+
+The `...WithRequestBuilder` functions check the path parameters, so call them with `try`.
+
+A path parameter must not be `.` or `..`. URL parsers remove such a segment, so the request would reach another
+route. The client throws an `InvalidPathParameterError` and sends nothing.
+
+The text of an error does not hold the URL path, the credentials or the request body, so you can log it. It can
+hold the answer of the server.
+
+The `URLResponse` inside an `ErrorResponse` holds the URL. Do not log it, and do not call `dump` on the error.
+
 ## Documentation for API Endpoints
 
 All URIs are relative to *https://app.lumoauth.dev*

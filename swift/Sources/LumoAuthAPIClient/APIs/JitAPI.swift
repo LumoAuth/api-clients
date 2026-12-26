@@ -36,13 +36,11 @@ open class JitAPI {
      - parameter approveRequestRequest: (body)  (optional)
      - returns: RequestBuilder<ApproveRequestResponse> 
      */
-    open class func approveRequestWithRequestBuilder(orgId: String, requestId: String, approveRequestRequest: ApproveRequestRequest? = nil) -> RequestBuilder<ApproveRequestResponse> {
+    open class func approveRequestWithRequestBuilder(orgId: String, requestId: String, approveRequestRequest: ApproveRequestRequest? = nil) throws -> RequestBuilder<ApproveRequestResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/jit/approve/{requestId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let requestIdPreEscape = "\(APIHelper.mapValueToPathItem(requestId))"
-        let requestIdPostEscape = requestIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let requestIdPostEscape = try APIHelper.escapePathParameter("requestId", requestId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{requestId}", with: requestIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: approveRequestRequest)
@@ -82,13 +80,11 @@ open class JitAPI {
      - parameter taskId: (path)  
      - returns: RequestBuilder<CompleteTaskResponse> 
      */
-    open class func completeTaskWithRequestBuilder(orgId: String, taskId: String) -> RequestBuilder<CompleteTaskResponse> {
+    open class func completeTaskWithRequestBuilder(orgId: String, taskId: String) throws -> RequestBuilder<CompleteTaskResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/jit/task/{taskId}/complete"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let taskIdPreEscape = "\(APIHelper.mapValueToPathItem(taskId))"
-        let taskIdPostEscape = taskIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let taskIdPostEscape = try APIHelper.escapePathParameter("taskId", taskId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{taskId}", with: taskIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -129,10 +125,9 @@ open class JitAPI {
      - parameter createTaskRequest: (body)  (optional)
      - returns: RequestBuilder<CreateTaskResponse> 
      */
-    open class func createTaskWithRequestBuilder(orgId: String, createTaskRequest: CreateTaskRequest? = nil) -> RequestBuilder<CreateTaskResponse> {
+    open class func createTaskWithRequestBuilder(orgId: String, createTaskRequest: CreateTaskRequest? = nil) throws -> RequestBuilder<CreateTaskResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/jit/task"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTaskRequest)
@@ -174,13 +169,11 @@ open class JitAPI {
      - parameter denyRequestRequest: (body)  (optional)
      - returns: RequestBuilder<DenyRequestResponse> 
      */
-    open class func denyRequestWithRequestBuilder(orgId: String, requestId: String, denyRequestRequest: DenyRequestRequest? = nil) -> RequestBuilder<DenyRequestResponse> {
+    open class func denyRequestWithRequestBuilder(orgId: String, requestId: String, denyRequestRequest: DenyRequestRequest? = nil) throws -> RequestBuilder<DenyRequestResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/jit/deny/{requestId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let requestIdPreEscape = "\(APIHelper.mapValueToPathItem(requestId))"
-        let requestIdPostEscape = requestIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let requestIdPostEscape = try APIHelper.escapePathParameter("requestId", requestId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{requestId}", with: requestIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: denyRequestRequest)
@@ -220,13 +213,11 @@ open class JitAPI {
      - parameter taskId: (path)  
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func evaluateTaskWithRequestBuilder(orgId: String, taskId: String) -> RequestBuilder<AnyCodable> {
+    open class func evaluateTaskWithRequestBuilder(orgId: String, taskId: String) throws -> RequestBuilder<AnyCodable> {
         var localVariablePath = "/orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let taskIdPreEscape = "\(APIHelper.mapValueToPathItem(taskId))"
-        let taskIdPostEscape = taskIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let taskIdPostEscape = try APIHelper.escapePathParameter("taskId", taskId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{taskId}", with: taskIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -267,13 +258,11 @@ open class JitAPI {
      - parameter requestId: (path)  
      - returns: RequestBuilder<GetRequestStatusResponse> 
      */
-    open class func getRequestStatusWithRequestBuilder(orgId: String, requestId: String) -> RequestBuilder<GetRequestStatusResponse> {
+    open class func getRequestStatusWithRequestBuilder(orgId: String, requestId: String) throws -> RequestBuilder<GetRequestStatusResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/jit/request/{requestId}/status"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let requestIdPreEscape = "\(APIHelper.mapValueToPathItem(requestId))"
-        let requestIdPostEscape = requestIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let requestIdPostEscape = try APIHelper.escapePathParameter("requestId", requestId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{requestId}", with: requestIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -314,13 +303,11 @@ open class JitAPI {
      - parameter requestId: (path)  
      - returns: RequestBuilder<GetRequestTokenResponse> 
      */
-    open class func getRequestTokenWithRequestBuilder(orgId: String, requestId: String) -> RequestBuilder<GetRequestTokenResponse> {
+    open class func getRequestTokenWithRequestBuilder(orgId: String, requestId: String) throws -> RequestBuilder<GetRequestTokenResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/jit/request/{requestId}/token"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let requestIdPreEscape = "\(APIHelper.mapValueToPathItem(requestId))"
-        let requestIdPostEscape = requestIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let requestIdPostEscape = try APIHelper.escapePathParameter("requestId", requestId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{requestId}", with: requestIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -361,13 +348,11 @@ open class JitAPI {
      - parameter requestId: (path)  
      - returns: RequestBuilder<JitPendingRequestResponse> 
      */
-    open class func jitPendingRequestWithRequestBuilder(orgId: String, requestId: String) -> RequestBuilder<JitPendingRequestResponse> {
+    open class func jitPendingRequestWithRequestBuilder(orgId: String, requestId: String) throws -> RequestBuilder<JitPendingRequestResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/jit/pending/{requestId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let requestIdPreEscape = "\(APIHelper.mapValueToPathItem(requestId))"
-        let requestIdPostEscape = requestIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let requestIdPostEscape = try APIHelper.escapePathParameter("requestId", requestId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{requestId}", with: requestIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -408,10 +393,9 @@ open class JitAPI {
      - parameter jitRedeemRequest: (body)  (optional)
      - returns: RequestBuilder<JitRedeemResponse> 
      */
-    open class func jitRedeemWithRequestBuilder(orgId: String, jitRedeemRequest: JitRedeemRequest? = nil) -> RequestBuilder<JitRedeemResponse> {
+    open class func jitRedeemWithRequestBuilder(orgId: String, jitRedeemRequest: JitRedeemRequest? = nil) throws -> RequestBuilder<JitRedeemResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/jit/redeem"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: jitRedeemRequest)
@@ -449,10 +433,9 @@ open class JitAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<ListPendingRequestsResponse> 
      */
-    open class func listPendingRequestsWithRequestBuilder(orgId: String) -> RequestBuilder<ListPendingRequestsResponse> {
+    open class func listPendingRequestsWithRequestBuilder(orgId: String) throws -> RequestBuilder<ListPendingRequestsResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/jit/pending"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -493,10 +476,9 @@ open class JitAPI {
      - parameter requestPermissionRequest: (body)  
      - returns: RequestBuilder<RequestPermissionResponse> 
      */
-    open class func requestPermissionWithRequestBuilder(orgId: String, requestPermissionRequest: RequestPermissionRequest) -> RequestBuilder<RequestPermissionResponse> {
+    open class func requestPermissionWithRequestBuilder(orgId: String, requestPermissionRequest: RequestPermissionRequest) throws -> RequestBuilder<RequestPermissionResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/jit/request"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: requestPermissionRequest)

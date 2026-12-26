@@ -41,7 +41,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminIdentityProvidersApi.admin_social_providers_available"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/available'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/available'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -102,7 +102,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminIdentityProvidersApi.admin_social_providers_callback_urls"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/callback-urls'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/callback-urls'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -169,7 +169,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_social_providers_create_request' when calling AdminIdentityProvidersApi.admin_social_providers_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -241,7 +241,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'provider_id' when calling AdminIdentityProvidersApi.admin_social_providers_delete"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/{providerId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'providerId' + '}', CGI.escape(provider_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/{providerId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'providerId' + '}', @api_client.escape_path_param('provider_id', provider_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -308,7 +308,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'provider_id' when calling AdminIdentityProvidersApi.admin_social_providers_disable"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/{providerId}/disable'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'providerId' + '}', CGI.escape(provider_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/{providerId}/disable'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'providerId' + '}', @api_client.escape_path_param('provider_id', provider_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -375,7 +375,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'provider_id' when calling AdminIdentityProvidersApi.admin_social_providers_enable"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/{providerId}/enable'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'providerId' + '}', CGI.escape(provider_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/{providerId}/enable'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'providerId' + '}', @api_client.escape_path_param('provider_id', provider_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -442,7 +442,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'provider_id' when calling AdminIdentityProvidersApi.admin_social_providers_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/{providerId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'providerId' + '}', CGI.escape(provider_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/{providerId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'providerId' + '}', @api_client.escape_path_param('provider_id', provider_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -535,7 +535,7 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for \"sort_dir\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -602,7 +602,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminIdentityProvidersApi.admin_social_providers_types"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/types'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/types'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -675,7 +675,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_social_providers_update_request' when calling AdminIdentityProvidersApi.patch_admin_social_providers_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/{providerId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'providerId' + '}', CGI.escape(provider_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/{providerId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'providerId' + '}', @api_client.escape_path_param('provider_id', provider_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -753,7 +753,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_social_providers_update_request' when calling AdminIdentityProvidersApi.put_admin_social_providers_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/{providerId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'providerId' + '}', CGI.escape(provider_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/social-providers/{providerId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'providerId' + '}', @api_client.escape_path_param('provider_id', provider_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

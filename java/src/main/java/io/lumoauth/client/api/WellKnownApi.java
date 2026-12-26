@@ -108,7 +108,7 @@ public class WellKnownApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/.well-known/oauth-authorization-server"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -239,7 +239,7 @@ public class WellKnownApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/.well-known/jwks.json"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -370,7 +370,7 @@ public class WellKnownApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/.well-known/openid-configuration"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -501,7 +501,7 @@ public class WellKnownApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/.well-known/ssf-configuration"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -632,7 +632,7 @@ public class WellKnownApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

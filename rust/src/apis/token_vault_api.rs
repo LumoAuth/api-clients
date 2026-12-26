@@ -45,7 +45,7 @@ pub async fn get_connection_token(configuration: &configuration::Configuration, 
     let p_connection_id = connection_id;
     let p_get_connection_token_request = get_connection_token_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/agents/me/connections/{connectionId}/token", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), connectionId=crate::apis::urlencode(p_connection_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/agents/me/connections/{connectionId}/token", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, connectionId=crate::apis::encode_path_parameter("connectionId", p_connection_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -75,7 +75,7 @@ pub async fn get_connection_token(configuration: &configuration::Configuration, 
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -94,7 +94,7 @@ pub async fn list_connections(configuration: &configuration::Configuration, org_
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/agents/me/connections", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/agents/me/connections", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -123,7 +123,7 @@ pub async fn list_connections(configuration: &configuration::Configuration, org_
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

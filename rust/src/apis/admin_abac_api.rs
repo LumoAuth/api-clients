@@ -134,7 +134,7 @@ pub async fn abac_attributes_create(configuration: &configuration::Configuration
     let p_org_id = org_id;
     let p_abac_attributes_create_request = abac_attributes_create_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/attributes", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/attributes", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -164,7 +164,7 @@ pub async fn abac_attributes_create(configuration: &configuration::Configuration
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -183,7 +183,7 @@ pub async fn abac_attributes_delete(configuration: &configuration::Configuration
     let p_org_id = org_id;
     let p_id = id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/attributes/{id}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/attributes/{id}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -212,7 +212,7 @@ pub async fn abac_attributes_delete(configuration: &configuration::Configuration
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -231,7 +231,7 @@ pub async fn abac_attributes_get(configuration: &configuration::Configuration, o
     let p_org_id = org_id;
     let p_id = id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/attributes/{id}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/attributes/{id}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -260,7 +260,7 @@ pub async fn abac_attributes_get(configuration: &configuration::Configuration, o
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -282,7 +282,7 @@ pub async fn abac_attributes_list(configuration: &configuration::Configuration, 
     let p_type = r#type;
     let p_search = search;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/attributes", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/attributes", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_page {
@@ -323,7 +323,7 @@ pub async fn abac_attributes_list(configuration: &configuration::Configuration, 
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -342,7 +342,7 @@ pub async fn abac_policies_create(configuration: &configuration::Configuration, 
     let p_org_id = org_id;
     let p_abac_policies_create_request = abac_policies_create_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -372,7 +372,7 @@ pub async fn abac_policies_create(configuration: &configuration::Configuration, 
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -391,7 +391,7 @@ pub async fn abac_policies_delete(configuration: &configuration::Configuration, 
     let p_org_id = org_id;
     let p_id = id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies/{id}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies/{id}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -420,7 +420,7 @@ pub async fn abac_policies_delete(configuration: &configuration::Configuration, 
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -439,7 +439,7 @@ pub async fn abac_policies_get(configuration: &configuration::Configuration, org
     let p_org_id = org_id;
     let p_id = id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies/{id}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies/{id}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -468,7 +468,7 @@ pub async fn abac_policies_get(configuration: &configuration::Configuration, org
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -492,7 +492,7 @@ pub async fn abac_policies_list(configuration: &configuration::Configuration, or
     let p_is_active = is_active;
     let p_search = search;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_action {
@@ -539,7 +539,7 @@ pub async fn abac_policies_list(configuration: &configuration::Configuration, or
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -558,7 +558,7 @@ pub async fn abac_policies_toggle(configuration: &configuration::Configuration, 
     let p_org_id = org_id;
     let p_id = id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies/{id}/toggle", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies/{id}/toggle", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -587,7 +587,7 @@ pub async fn abac_policies_toggle(configuration: &configuration::Configuration, 
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -607,7 +607,7 @@ pub async fn patch_abac_attributes_update(configuration: &configuration::Configu
     let p_id = id;
     let p_put_abac_attributes_update_request = put_abac_attributes_update_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/attributes/{id}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/attributes/{id}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -637,7 +637,7 @@ pub async fn patch_abac_attributes_update(configuration: &configuration::Configu
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -657,7 +657,7 @@ pub async fn patch_abac_policies_update(configuration: &configuration::Configura
     let p_id = id;
     let p_put_abac_policies_update_request = put_abac_policies_update_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies/{id}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies/{id}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -687,7 +687,7 @@ pub async fn patch_abac_policies_update(configuration: &configuration::Configura
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -707,7 +707,7 @@ pub async fn put_abac_attributes_update(configuration: &configuration::Configura
     let p_id = id;
     let p_put_abac_attributes_update_request = put_abac_attributes_update_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/attributes/{id}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/attributes/{id}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -737,7 +737,7 @@ pub async fn put_abac_attributes_update(configuration: &configuration::Configura
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -757,7 +757,7 @@ pub async fn put_abac_policies_update(configuration: &configuration::Configurati
     let p_id = id;
     let p_put_abac_policies_update_request = put_abac_policies_update_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies/{id}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), id=crate::apis::urlencode(p_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/abac/policies/{id}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, id=crate::apis::encode_path_parameter("id", p_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -787,7 +787,7 @@ pub async fn put_abac_policies_update(configuration: &configuration::Configurati
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

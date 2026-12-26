@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -61,7 +61,7 @@ export const PersonalAgentProtocolApiAxiosParamCreator = function (configuration
             // verify required parameter 'endPoppySessionRequest' is not null or undefined
             assertParamExists('endPoppySession', 'endPoppySessionRequest', endPoppySessionRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/poppy/sessions/end`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -105,8 +105,8 @@ export const PersonalAgentProtocolApiAxiosParamCreator = function (configuration
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('getPoppyDocument', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/poppy/documents/{domain}/poppy.json`
-                .replace(`{${"domain"}}`, encodeURIComponent(String(domain)))
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"domain"}}`, encodePathParameter("domain", domain))
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -143,8 +143,8 @@ export const PersonalAgentProtocolApiAxiosParamCreator = function (configuration
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('getPoppyProtectedResourceMetadata', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/poppy/documents/{domain}/oauth-protected-resource`
-                .replace(`{${"domain"}}`, encodeURIComponent(String(domain)))
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"domain"}}`, encodePathParameter("domain", domain))
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -181,7 +181,7 @@ export const PersonalAgentProtocolApiAxiosParamCreator = function (configuration
             // verify required parameter 'endPoppySessionRequest' is not null or undefined
             assertParamExists('getPoppySessionStatus', 'endPoppySessionRequest', endPoppySessionRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/poppy/sessions/status`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -228,7 +228,7 @@ export const PersonalAgentProtocolApiAxiosParamCreator = function (configuration
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('getPoppyTasks', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/poppy/tasks`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -281,7 +281,7 @@ export const PersonalAgentProtocolApiAxiosParamCreator = function (configuration
             // verify required parameter 'sendPoppyFeedbackRequest' is not null or undefined
             assertParamExists('sendPoppyFeedback', 'sendPoppyFeedbackRequest', sendPoppyFeedbackRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/poppy/feedback`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -331,7 +331,7 @@ export const PersonalAgentProtocolApiAxiosParamCreator = function (configuration
             // verify required parameter 'poppyVerifyRequest' is not null or undefined
             assertParamExists('verifyPoppySession', 'poppyVerifyRequest', poppyVerifyRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/poppy/sessions/verify`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

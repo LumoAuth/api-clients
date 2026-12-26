@@ -38,10 +38,9 @@ open class AdminWebhooksAPI {
      - parameter adminWebhooksCreateRequest: (body)  
      - returns: RequestBuilder<AdminWebhooksCreateResponse> 
      */
-    open class func adminWebhooksCreateWithRequestBuilder(orgId: String, adminWebhooksCreateRequest: AdminWebhooksCreateRequest) -> RequestBuilder<AdminWebhooksCreateResponse> {
+    open class func adminWebhooksCreateWithRequestBuilder(orgId: String, adminWebhooksCreateRequest: AdminWebhooksCreateRequest) throws -> RequestBuilder<AdminWebhooksCreateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminWebhooksCreateRequest)
@@ -84,13 +83,11 @@ open class AdminWebhooksAPI {
      - parameter webhookId: (path)  
      - returns: RequestBuilder<MessageResponse> 
      */
-    open class func adminWebhooksDeleteWithRequestBuilder(orgId: String, webhookId: String) -> RequestBuilder<MessageResponse> {
+    open class func adminWebhooksDeleteWithRequestBuilder(orgId: String, webhookId: String) throws -> RequestBuilder<MessageResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let webhookIdPreEscape = "\(APIHelper.mapValueToPathItem(webhookId))"
-        let webhookIdPostEscape = webhookIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let webhookIdPostEscape = try APIHelper.escapePathParameter("webhookId", webhookId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{webhookId}", with: webhookIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -148,13 +145,11 @@ open class AdminWebhooksAPI {
      - parameter status: (query) Only deliveries with this status. (optional)
      - returns: RequestBuilder<AdminWebhooksDeliveriesListResponse> 
      */
-    open class func adminWebhooksDeliveriesListWithRequestBuilder(orgId: String, webhookId: String, limit: Int? = nil, status: Status_adminWebhooksDeliveriesList? = nil) -> RequestBuilder<AdminWebhooksDeliveriesListResponse> {
+    open class func adminWebhooksDeliveriesListWithRequestBuilder(orgId: String, webhookId: String, limit: Int? = nil, status: Status_adminWebhooksDeliveriesList? = nil) throws -> RequestBuilder<AdminWebhooksDeliveriesListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let webhookIdPreEscape = "\(APIHelper.mapValueToPathItem(webhookId))"
-        let webhookIdPostEscape = webhookIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let webhookIdPostEscape = try APIHelper.escapePathParameter("webhookId", webhookId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{webhookId}", with: webhookIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -204,16 +199,13 @@ open class AdminWebhooksAPI {
      - parameter deliveryId: (path)  
      - returns: RequestBuilder<AdminWebhooksDeliveryReplayResponse> 
      */
-    open class func adminWebhooksDeliveryReplayWithRequestBuilder(orgId: String, webhookId: String, deliveryId: String) -> RequestBuilder<AdminWebhooksDeliveryReplayResponse> {
+    open class func adminWebhooksDeliveryReplayWithRequestBuilder(orgId: String, webhookId: String, deliveryId: String) throws -> RequestBuilder<AdminWebhooksDeliveryReplayResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}/replay"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let webhookIdPreEscape = "\(APIHelper.mapValueToPathItem(webhookId))"
-        let webhookIdPostEscape = webhookIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let webhookIdPostEscape = try APIHelper.escapePathParameter("webhookId", webhookId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{webhookId}", with: webhookIdPostEscape, options: .literal, range: nil)
-        let deliveryIdPreEscape = "\(APIHelper.mapValueToPathItem(deliveryId))"
-        let deliveryIdPostEscape = deliveryIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let deliveryIdPostEscape = try APIHelper.escapePathParameter("deliveryId", deliveryId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{deliveryId}", with: deliveryIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -259,16 +251,13 @@ open class AdminWebhooksAPI {
      - parameter deliveryId: (path)  
      - returns: RequestBuilder<AdminWebhooksDeliveryShowResponse> 
      */
-    open class func adminWebhooksDeliveryShowWithRequestBuilder(orgId: String, webhookId: String, deliveryId: String) -> RequestBuilder<AdminWebhooksDeliveryShowResponse> {
+    open class func adminWebhooksDeliveryShowWithRequestBuilder(orgId: String, webhookId: String, deliveryId: String) throws -> RequestBuilder<AdminWebhooksDeliveryShowResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let webhookIdPreEscape = "\(APIHelper.mapValueToPathItem(webhookId))"
-        let webhookIdPostEscape = webhookIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let webhookIdPostEscape = try APIHelper.escapePathParameter("webhookId", webhookId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{webhookId}", with: webhookIdPostEscape, options: .literal, range: nil)
-        let deliveryIdPreEscape = "\(APIHelper.mapValueToPathItem(deliveryId))"
-        let deliveryIdPostEscape = deliveryIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let deliveryIdPostEscape = try APIHelper.escapePathParameter("deliveryId", deliveryId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{deliveryId}", with: deliveryIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -309,10 +298,9 @@ open class AdminWebhooksAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminWebhooksEventsResponse> 
      */
-    open class func adminWebhooksEventsWithRequestBuilder(orgId: String) -> RequestBuilder<AdminWebhooksEventsResponse> {
+    open class func adminWebhooksEventsWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminWebhooksEventsResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/events"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -355,13 +343,11 @@ open class AdminWebhooksAPI {
      - parameter webhookId: (path)  
      - returns: RequestBuilder<AdminWebhooksGetResponse> 
      */
-    open class func adminWebhooksGetWithRequestBuilder(orgId: String, webhookId: String) -> RequestBuilder<AdminWebhooksGetResponse> {
+    open class func adminWebhooksGetWithRequestBuilder(orgId: String, webhookId: String) throws -> RequestBuilder<AdminWebhooksGetResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let webhookIdPreEscape = "\(APIHelper.mapValueToPathItem(webhookId))"
-        let webhookIdPostEscape = webhookIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let webhookIdPostEscape = try APIHelper.escapePathParameter("webhookId", webhookId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{webhookId}", with: webhookIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -431,10 +417,9 @@ open class AdminWebhooksAPI {
      - parameter sortDir: (query) Sort direction. Used only together with sortBy. (optional, default to .desc)
      - returns: RequestBuilder<AdminWebhooksListResponse> 
      */
-    open class func adminWebhooksListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, isActive: Bool? = nil, event: String? = nil, sortBy: SortBy_adminWebhooksList? = nil, sortDir: SortDir_adminWebhooksList? = nil) -> RequestBuilder<AdminWebhooksListResponse> {
+    open class func adminWebhooksListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, isActive: Bool? = nil, event: String? = nil, sortBy: SortBy_adminWebhooksList? = nil, sortDir: SortDir_adminWebhooksList? = nil) throws -> RequestBuilder<AdminWebhooksListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -486,13 +471,11 @@ open class AdminWebhooksAPI {
      - parameter webhookId: (path)  
      - returns: RequestBuilder<AdminWebhooksRotateSecretResponse> 
      */
-    open class func adminWebhooksRotateSecretWithRequestBuilder(orgId: String, webhookId: String) -> RequestBuilder<AdminWebhooksRotateSecretResponse> {
+    open class func adminWebhooksRotateSecretWithRequestBuilder(orgId: String, webhookId: String) throws -> RequestBuilder<AdminWebhooksRotateSecretResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/rotate-secret"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let webhookIdPreEscape = "\(APIHelper.mapValueToPathItem(webhookId))"
-        let webhookIdPostEscape = webhookIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let webhookIdPostEscape = try APIHelper.escapePathParameter("webhookId", webhookId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{webhookId}", with: webhookIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -536,13 +519,11 @@ open class AdminWebhooksAPI {
      - parameter webhookId: (path)  
      - returns: RequestBuilder<AdminWebhooksTestResponse> 
      */
-    open class func adminWebhooksTestWithRequestBuilder(orgId: String, webhookId: String) -> RequestBuilder<AdminWebhooksTestResponse> {
+    open class func adminWebhooksTestWithRequestBuilder(orgId: String, webhookId: String) throws -> RequestBuilder<AdminWebhooksTestResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/test"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let webhookIdPreEscape = "\(APIHelper.mapValueToPathItem(webhookId))"
-        let webhookIdPostEscape = webhookIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let webhookIdPostEscape = try APIHelper.escapePathParameter("webhookId", webhookId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{webhookId}", with: webhookIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -584,10 +565,9 @@ open class AdminWebhooksAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminWebhooksTunnelStartResponse> 
      */
-    open class func adminWebhooksTunnelStartWithRequestBuilder(orgId: String) -> RequestBuilder<AdminWebhooksTunnelStartResponse> {
+    open class func adminWebhooksTunnelStartWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminWebhooksTunnelStartResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/tunnel/start"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -631,13 +611,11 @@ open class AdminWebhooksAPI {
      - parameter webhookId: (path)  
      - returns: RequestBuilder<MessageResponse> 
      */
-    open class func adminWebhooksTunnelStopWithRequestBuilder(orgId: String, webhookId: String) -> RequestBuilder<MessageResponse> {
+    open class func adminWebhooksTunnelStopWithRequestBuilder(orgId: String, webhookId: String) throws -> RequestBuilder<MessageResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stop"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let webhookIdPreEscape = "\(APIHelper.mapValueToPathItem(webhookId))"
-        let webhookIdPostEscape = webhookIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let webhookIdPostEscape = try APIHelper.escapePathParameter("webhookId", webhookId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{webhookId}", with: webhookIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -681,13 +659,11 @@ open class AdminWebhooksAPI {
      - parameter webhookId: (path)  
      - returns: RequestBuilder<String> 
      */
-    open class func adminWebhooksTunnelStreamWithRequestBuilder(orgId: String, webhookId: String) -> RequestBuilder<String> {
+    open class func adminWebhooksTunnelStreamWithRequestBuilder(orgId: String, webhookId: String) throws -> RequestBuilder<String> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stream"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let webhookIdPreEscape = "\(APIHelper.mapValueToPathItem(webhookId))"
-        let webhookIdPostEscape = webhookIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let webhookIdPostEscape = try APIHelper.escapePathParameter("webhookId", webhookId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{webhookId}", with: webhookIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -730,13 +706,11 @@ open class AdminWebhooksAPI {
      - parameter webhookId: (path)  
      - returns: RequestBuilder<AdminWebhooksWebhooksDisableResponse> 
      */
-    open class func adminWebhooksWebhooksDisableWithRequestBuilder(orgId: String, webhookId: String) -> RequestBuilder<AdminWebhooksWebhooksDisableResponse> {
+    open class func adminWebhooksWebhooksDisableWithRequestBuilder(orgId: String, webhookId: String) throws -> RequestBuilder<AdminWebhooksWebhooksDisableResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/disable"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let webhookIdPreEscape = "\(APIHelper.mapValueToPathItem(webhookId))"
-        let webhookIdPostEscape = webhookIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let webhookIdPostEscape = try APIHelper.escapePathParameter("webhookId", webhookId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{webhookId}", with: webhookIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -779,13 +753,11 @@ open class AdminWebhooksAPI {
      - parameter webhookId: (path)  
      - returns: RequestBuilder<AdminWebhooksWebhooksEnableResponse> 
      */
-    open class func adminWebhooksWebhooksEnableWithRequestBuilder(orgId: String, webhookId: String) -> RequestBuilder<AdminWebhooksWebhooksEnableResponse> {
+    open class func adminWebhooksWebhooksEnableWithRequestBuilder(orgId: String, webhookId: String) throws -> RequestBuilder<AdminWebhooksWebhooksEnableResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/enable"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let webhookIdPreEscape = "\(APIHelper.mapValueToPathItem(webhookId))"
-        let webhookIdPostEscape = webhookIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let webhookIdPostEscape = try APIHelper.escapePathParameter("webhookId", webhookId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{webhookId}", with: webhookIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -830,13 +802,11 @@ open class AdminWebhooksAPI {
      - parameter putAdminWebhooksUpdateRequest: (body)  
      - returns: RequestBuilder<PutAdminWebhooksUpdateResponse> 
      */
-    open class func patchAdminWebhooksUpdateWithRequestBuilder(orgId: String, webhookId: String, putAdminWebhooksUpdateRequest: PutAdminWebhooksUpdateRequest) -> RequestBuilder<PutAdminWebhooksUpdateResponse> {
+    open class func patchAdminWebhooksUpdateWithRequestBuilder(orgId: String, webhookId: String, putAdminWebhooksUpdateRequest: PutAdminWebhooksUpdateRequest) throws -> RequestBuilder<PutAdminWebhooksUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let webhookIdPreEscape = "\(APIHelper.mapValueToPathItem(webhookId))"
-        let webhookIdPostEscape = webhookIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let webhookIdPostEscape = try APIHelper.escapePathParameter("webhookId", webhookId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{webhookId}", with: webhookIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: putAdminWebhooksUpdateRequest)
@@ -882,13 +852,11 @@ open class AdminWebhooksAPI {
      - parameter putAdminWebhooksUpdateRequest: (body)  
      - returns: RequestBuilder<PutAdminWebhooksUpdateResponse> 
      */
-    open class func putAdminWebhooksUpdateWithRequestBuilder(orgId: String, webhookId: String, putAdminWebhooksUpdateRequest: PutAdminWebhooksUpdateRequest) -> RequestBuilder<PutAdminWebhooksUpdateResponse> {
+    open class func putAdminWebhooksUpdateWithRequestBuilder(orgId: String, webhookId: String, putAdminWebhooksUpdateRequest: PutAdminWebhooksUpdateRequest) throws -> RequestBuilder<PutAdminWebhooksUpdateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let webhookIdPreEscape = "\(APIHelper.mapValueToPathItem(webhookId))"
-        let webhookIdPostEscape = webhookIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let webhookIdPostEscape = try APIHelper.escapePathParameter("webhookId", webhookId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{webhookId}", with: webhookIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: putAdminWebhooksUpdateRequest)

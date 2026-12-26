@@ -35,10 +35,9 @@ open class PersonalAgentProtocolAPI {
      - parameter endPoppySessionRequest: (body)  
      - returns: RequestBuilder<EndPoppySessionResponse> 
      */
-    open class func endPoppySessionWithRequestBuilder(orgId: String, endPoppySessionRequest: EndPoppySessionRequest) -> RequestBuilder<EndPoppySessionResponse> {
+    open class func endPoppySessionWithRequestBuilder(orgId: String, endPoppySessionRequest: EndPoppySessionRequest) throws -> RequestBuilder<EndPoppySessionResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/poppy/sessions/end"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: endPoppySessionRequest)
@@ -76,13 +75,11 @@ open class PersonalAgentProtocolAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<PoppyDocument> 
      */
-    open class func getPoppyDocumentWithRequestBuilder(domain: String, orgId: String) -> RequestBuilder<PoppyDocument> {
+    open class func getPoppyDocumentWithRequestBuilder(domain: String, orgId: String) throws -> RequestBuilder<PoppyDocument> {
         var localVariablePath = "/orgs/{orgId}/api/v1/poppy/documents/{domain}/poppy.json"
-        let domainPreEscape = "\(APIHelper.mapValueToPathItem(domain))"
-        let domainPostEscape = domainPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let domainPostEscape = try APIHelper.escapePathParameter("domain", domain)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{domain}", with: domainPostEscape, options: .literal, range: nil)
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -120,13 +117,11 @@ open class PersonalAgentProtocolAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<PoppyProtectedResourceMetadata> 
      */
-    open class func getPoppyProtectedResourceMetadataWithRequestBuilder(domain: String, orgId: String) -> RequestBuilder<PoppyProtectedResourceMetadata> {
+    open class func getPoppyProtectedResourceMetadataWithRequestBuilder(domain: String, orgId: String) throws -> RequestBuilder<PoppyProtectedResourceMetadata> {
         var localVariablePath = "/orgs/{orgId}/api/v1/poppy/documents/{domain}/oauth-protected-resource"
-        let domainPreEscape = "\(APIHelper.mapValueToPathItem(domain))"
-        let domainPostEscape = domainPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let domainPostEscape = try APIHelper.escapePathParameter("domain", domain)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{domain}", with: domainPostEscape, options: .literal, range: nil)
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -167,10 +162,9 @@ open class PersonalAgentProtocolAPI {
      - parameter endPoppySessionRequest: (body)  
      - returns: RequestBuilder<GetPoppySessionStatusResponse> 
      */
-    open class func getPoppySessionStatusWithRequestBuilder(orgId: String, endPoppySessionRequest: EndPoppySessionRequest) -> RequestBuilder<GetPoppySessionStatusResponse> {
+    open class func getPoppySessionStatusWithRequestBuilder(orgId: String, endPoppySessionRequest: EndPoppySessionRequest) throws -> RequestBuilder<GetPoppySessionStatusResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/poppy/sessions/status"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: endPoppySessionRequest)
@@ -213,10 +207,9 @@ open class PersonalAgentProtocolAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<PoppyTasksResponse> 
      */
-    open class func getPoppyTasksWithRequestBuilder(poppySession: String, poppyVersion: String, orgId: String) -> RequestBuilder<PoppyTasksResponse> {
+    open class func getPoppyTasksWithRequestBuilder(poppySession: String, poppyVersion: String, orgId: String) throws -> RequestBuilder<PoppyTasksResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/poppy/tasks"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -262,10 +255,9 @@ open class PersonalAgentProtocolAPI {
      - parameter sendPoppyFeedbackRequest: (body)  
      - returns: RequestBuilder<Void> 
      */
-    open class func sendPoppyFeedbackWithRequestBuilder(poppySession: String, poppyVersion: String, orgId: String, sendPoppyFeedbackRequest: SendPoppyFeedbackRequest) -> RequestBuilder<Void> {
+    open class func sendPoppyFeedbackWithRequestBuilder(poppySession: String, poppyVersion: String, orgId: String, sendPoppyFeedbackRequest: SendPoppyFeedbackRequest) throws -> RequestBuilder<Void> {
         var localVariablePath = "/orgs/{orgId}/api/v1/poppy/feedback"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: sendPoppyFeedbackRequest)
@@ -308,10 +300,9 @@ open class PersonalAgentProtocolAPI {
      - parameter poppyVerifyRequest: (body)  
      - returns: RequestBuilder<PoppyVerifyResult> 
      */
-    open class func verifyPoppySessionWithRequestBuilder(orgId: String, poppyVerifyRequest: PoppyVerifyRequest) -> RequestBuilder<PoppyVerifyResult> {
+    open class func verifyPoppySessionWithRequestBuilder(orgId: String, poppyVerifyRequest: PoppyVerifyRequest) throws -> RequestBuilder<PoppyVerifyResult> {
         var localVariablePath = "/orgs/{orgId}/api/v1/poppy/sessions/verify"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: poppyVerifyRequest)

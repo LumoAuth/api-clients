@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -59,8 +59,8 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'deviceId' is not null or undefined
             assertParamExists('adminTetherDevicesApprove', 'deviceId', deviceId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"deviceId"}}`, encodeURIComponent(String(deviceId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"deviceId"}}`, encodePathParameter("deviceId", deviceId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -104,8 +104,8 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'deviceId' is not null or undefined
             assertParamExists('adminTetherDevicesGet', 'deviceId', deviceId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"deviceId"}}`, encodeURIComponent(String(deviceId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"deviceId"}}`, encodePathParameter("deviceId", deviceId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -151,8 +151,8 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'deviceId' is not null or undefined
             assertParamExists('adminTetherDevicesInventory', 'deviceId', deviceId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"deviceId"}}`, encodeURIComponent(String(deviceId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"deviceId"}}`, encodePathParameter("deviceId", deviceId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -206,8 +206,8 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'deviceId' is not null or undefined
             assertParamExists('adminTetherDevicesInventoryChanges', 'deviceId', deviceId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"deviceId"}}`, encodeURIComponent(String(deviceId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"deviceId"}}`, encodePathParameter("deviceId", deviceId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -260,7 +260,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminTetherDevicesList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/devices`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -320,8 +320,8 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'deviceId' is not null or undefined
             assertParamExists('adminTetherDevicesRevoke', 'deviceId', deviceId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"deviceId"}}`, encodeURIComponent(String(deviceId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"deviceId"}}`, encodePathParameter("deviceId", deviceId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -374,7 +374,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminTetherEventsList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/events`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -479,7 +479,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminTetherEventsListContent', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/events-with-content`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -572,7 +572,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminTetherPolicyGet', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/policy`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -616,7 +616,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'adminTetherPolicyUpdateRequest' is not null or undefined
             assertParamExists('adminTetherPolicyUpdate', 'adminTetherPolicyUpdateRequest', adminTetherPolicyUpdateRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/policy`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -660,7 +660,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminTetherRulesGet', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/rules`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -704,7 +704,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'adminTetherRulesReplaceRequest' is not null or undefined
             assertParamExists('adminTetherRulesReplace', 'adminTetherRulesReplaceRequest', adminTetherRulesReplaceRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/rules`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -752,8 +752,8 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'id' is not null or undefined
             assertParamExists('adminTetherSessionsEvents', 'id', id)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"id"}}`, encodePathParameter("id", id));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -802,8 +802,8 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'id' is not null or undefined
             assertParamExists('adminTetherSessionsEventsContent', 'id', id)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"id"}}`, encodePathParameter("id", id));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -851,8 +851,8 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'id' is not null or undefined
             assertParamExists('adminTetherSessionsGet', 'id', id)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/sessions/{id}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"id"}}`, encodePathParameter("id", id));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -901,7 +901,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminTetherSessionsList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/sessions`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -978,7 +978,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminTetherSettingsGet', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/settings`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1022,7 +1022,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'adminTetherSettingsUpdateRequest' is not null or undefined
             assertParamExists('adminTetherSettingsUpdate', 'adminTetherSettingsUpdateRequest', adminTetherSettingsUpdateRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/settings`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1069,7 +1069,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'adminTetherTokensCreateRequest' is not null or undefined
             assertParamExists('adminTetherTokensCreate', 'adminTetherTokensCreateRequest', adminTetherTokensCreateRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1116,8 +1116,8 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'id' is not null or undefined
             assertParamExists('adminTetherTokensDelete', 'id', id)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"id"}}`, encodePathParameter("id", id));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1160,7 +1160,7 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminTetherTokensList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1212,8 +1212,8 @@ export const AdminLumoTetherApiAxiosParamCreator = function (configuration?: Con
             // verify required parameter 'id' is not null or undefined
             assertParamExists('adminTetherTokensRevoke', 'id', id)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"id"}}`, encodePathParameter("id", id));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

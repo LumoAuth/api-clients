@@ -71,7 +71,7 @@ pub async fn delete_user_authenticator(configuration: &configuration::Configurat
     let p_user_id = user_id;
     let p_authenticator_id = authenticator_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/authenticators/{authenticatorId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), userId=crate::apis::urlencode(p_user_id), authenticatorId=crate::apis::urlencode(p_authenticator_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/authenticators/{authenticatorId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, userId=crate::apis::encode_path_parameter("userId", p_user_id)?, authenticatorId=crate::apis::encode_path_parameter("authenticatorId", p_authenticator_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -100,7 +100,7 @@ pub async fn delete_user_authenticator(configuration: &configuration::Configurat
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -119,7 +119,7 @@ pub async fn get_mfa_coverage_report(configuration: &configuration::Configuratio
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/reports/mfa-coverage", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/reports/mfa-coverage", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -148,7 +148,7 @@ pub async fn get_mfa_coverage_report(configuration: &configuration::Configuratio
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -166,7 +166,7 @@ pub async fn get_mfa_policy(configuration: &configuration::Configuration, org_id
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/policies/mfa", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/policies/mfa", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -195,7 +195,7 @@ pub async fn get_mfa_policy(configuration: &configuration::Configuration, org_id
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -216,7 +216,7 @@ pub async fn issue_temporary_access_code(configuration: &configuration::Configur
     let p_user_id = user_id;
     let p_issue_temporary_access_code_request = issue_temporary_access_code_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/temporary-access-code", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), userId=crate::apis::urlencode(p_user_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/temporary-access-code", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, userId=crate::apis::encode_path_parameter("userId", p_user_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -246,7 +246,7 @@ pub async fn issue_temporary_access_code(configuration: &configuration::Configur
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -266,7 +266,7 @@ pub async fn list_user_authenticators(configuration: &configuration::Configurati
     let p_org_id = org_id;
     let p_user_id = user_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/authenticators", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), userId=crate::apis::urlencode(p_user_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/authenticators", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, userId=crate::apis::encode_path_parameter("userId", p_user_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -295,7 +295,7 @@ pub async fn list_user_authenticators(configuration: &configuration::Configurati
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -315,7 +315,7 @@ pub async fn update_mfa_policy(configuration: &configuration::Configuration, org
     let p_org_id = org_id;
     let p_mfa_policy = mfa_policy;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/policies/mfa", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/policies/mfa", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -345,7 +345,7 @@ pub async fn update_mfa_policy(configuration: &configuration::Configuration, org
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

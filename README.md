@@ -33,6 +33,29 @@ and `client.api` on the Python `lumoauth` package (lazy-imports
 Ruby, Rust and Swift have no hand-maintained SDK: the generated client is
 all there is for them.
 
+## Redirects, path parameters and errors
+
+No client follows a redirect, because a redirect could send your credentials and the request body to another host.
+An answer with a 3xx status is an API error.
+
+This also holds for an HTTP client that you supply, with these exceptions:
+
+- **C#**: turn off `AllowAutoRedirect` in the handler of an `HttpClient` that you supply.
+- **Rust**: build your own `reqwest::Client` with `redirect(reqwest::redirect::Policy::none())`.
+- **Swift**: on systems older than iOS 15, macOS 12, tvOS 15 and watchOS 8, refuse redirects in the delegate of
+  your own `URLSession`.
+- **TypeScript in a browser**: the browser follows redirects of `XMLHttpRequest` itself. Set
+  `baseOptions: { adapter: 'fetch' }`, and do not use an API key in a browser.
+- **Ruby**: do not add a middleware that follows redirects to the Faraday connection.
+
+A path parameter must not be `.` or `..`. Each client refuses such a value before it sends the request.
+
+The text of an error does not hold the URL path, the credentials or the request body, so you can log it. It can hold
+the answer of the server. In TypeScript, Go and Swift, objects inside the error or beside it still hold data of the
+request. Do not log those objects.
+
+The README of each client has the details.
+
 ## The packages
 
 | Language | Directory | Package | Version | Registry |

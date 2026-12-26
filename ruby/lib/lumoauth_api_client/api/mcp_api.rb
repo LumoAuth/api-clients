@@ -49,7 +49,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'server_id' when calling McpApi.get_protected_resource_metadata"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/.well-known/oauth-protected-resource/mcp/{serverId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/.well-known/oauth-protected-resource/mcp/{serverId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -112,7 +112,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling McpApi.get_protected_resource_metadata_root"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/.well-known/oauth-protected-resource'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/.well-known/oauth-protected-resource'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -181,7 +181,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'server_id' when calling McpApi.get_server"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -250,7 +250,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'server_id' when calling McpApi.get_server_challenge"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/mcp/{serverId}/challenge'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/mcp/{serverId}/challenge'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -313,7 +313,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling McpApi.list_servers"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -382,7 +382,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'server_id' when calling McpApi.mcp_server_runtime_config"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/config'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -457,7 +457,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'mcp_server_runtime_events_request' when calling McpApi.mcp_server_runtime_events"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/events'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -537,7 +537,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'mcp_server_runtime_token_status_request' when calling McpApi.mcp_server_runtime_token_status"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/token-status'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -617,7 +617,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'mcp_server_runtime_tools_request' when calling McpApi.mcp_server_runtime_tools"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/runtime/tools'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -697,7 +697,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'mcp_server_tool_authorize_request' when calling McpApi.mcp_server_tool_authorize"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/tools/authorize'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/mcp/servers/{serverId}/tools/authorize'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -771,7 +771,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'server_id' when calling McpApi.post_server_challenge"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/mcp/{serverId}/challenge'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/mcp/{serverId}/challenge'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

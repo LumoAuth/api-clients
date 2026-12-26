@@ -116,8 +116,8 @@ public class AdminCrossAppAccessApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "clientId" + "}", localVarApiClient.escapeString(clientId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "clientId" + "}", localVarApiClient.escapePathParameter("clientId", clientId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -260,8 +260,8 @@ public class AdminCrossAppAccessApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "clientId" + "}", localVarApiClient.escapeString(clientId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "clientId" + "}", localVarApiClient.escapePathParameter("clientId", clientId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -416,7 +416,7 @@ public class AdminCrossAppAccessApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -557,8 +557,8 @@ public class AdminCrossAppAccessApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "issuerId" + "}", localVarApiClient.escapeString(issuerId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "issuerId" + "}", localVarApiClient.escapePathParameter("issuerId", issuerId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -698,8 +698,8 @@ public class AdminCrossAppAccessApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "issuerId" + "}", localVarApiClient.escapeString(issuerId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "issuerId" + "}", localVarApiClient.escapePathParameter("issuerId", issuerId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -837,7 +837,7 @@ public class AdminCrossAppAccessApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -968,8 +968,8 @@ public class AdminCrossAppAccessApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "issuerId" + "}", localVarApiClient.escapeString(issuerId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "issuerId" + "}", localVarApiClient.escapePathParameter("issuerId", issuerId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1121,7 +1121,7 @@ public class AdminCrossAppAccessApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/cross-app-access/policies"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1262,8 +1262,8 @@ public class AdminCrossAppAccessApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "policyId" + "}", localVarApiClient.escapeString(policyId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "policyId" + "}", localVarApiClient.escapePathParameter("policyId", policyId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1403,8 +1403,8 @@ public class AdminCrossAppAccessApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "policyId" + "}", localVarApiClient.escapeString(policyId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "policyId" + "}", localVarApiClient.escapePathParameter("policyId", policyId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1542,7 +1542,7 @@ public class AdminCrossAppAccessApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/cross-app-access/policies"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1673,8 +1673,8 @@ public class AdminCrossAppAccessApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "policyId" + "}", localVarApiClient.escapeString(policyId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "policyId" + "}", localVarApiClient.escapePathParameter("policyId", policyId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

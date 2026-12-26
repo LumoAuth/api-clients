@@ -55,6 +55,25 @@ _unPublished (not recommended):_
 npm install PATH_TO_GENERATED_PACKAGE --save
 ```
 
+### Redirects, path parameters and errors
+
+This client does not follow redirects, because a redirect could send your credentials and the request body to
+another host. An answer with a 3xx status is an API error, also for the endpoints that send a browser to
+another page.
+
+This also holds for an axios instance that you supply. A browser is the exception: it follows
+redirects of `XMLHttpRequest` itself. Do not use an API key in a browser. For an access token there,
+set `baseOptions: { adapter: 'fetch' }` in the `Configuration`, so that redirects are refused too.
+
+A path parameter must not be `.` or `..`. URL parsers remove such a segment, so the request would reach another
+route. The client throws a `RequiredError` and sends nothing.
+
+The text of an error does not hold the URL path, the credentials or the request body, so you can log it. It can
+hold the answer of the server.
+
+The `config` and the `request` of an axios error hold the credentials, the URL and the body. They are not
+enumerable, so `console.log` and `JSON.stringify` leave them out. Do not log them yourself.
+
 ### Documentation for API Endpoints
 
 All URIs are relative to *https://app.lumoauth.dev*

@@ -168,8 +168,17 @@ func (a *AdminMfaAPIService) DeleteUserAuthenticatorExecute(r ApiDeleteUserAuthe
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/users/{userId}/authenticators/{authenticatorId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.userId, "userId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
+	if err = checkPathParameter(r.authenticatorId, "authenticatorId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"authenticatorId"+"}", url.PathEscape(parameterValueToString(r.authenticatorId, "authenticatorId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -287,6 +296,9 @@ func (a *AdminMfaAPIService) GetMfaCoverageReportExecute(r ApiGetMfaCoverageRepo
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/reports/mfa-coverage"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -402,6 +414,9 @@ func (a *AdminMfaAPIService) GetMfaPolicyExecute(r ApiGetMfaPolicyRequest) (*Get
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/policies/mfa"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -528,7 +543,13 @@ func (a *AdminMfaAPIService) IssueTemporaryAccessCodeExecute(r ApiIssueTemporary
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/users/{userId}/temporary-access-code"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.userId, "userId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -654,7 +675,13 @@ func (a *AdminMfaAPIService) ListUserAuthenticatorsExecute(r ApiListUserAuthenti
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/users/{userId}/authenticators"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.userId, "userId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -778,6 +805,9 @@ func (a *AdminMfaAPIService) UpdateMfaPolicyExecute(r ApiUpdateMfaPolicyRequest)
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/policies/mfa"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

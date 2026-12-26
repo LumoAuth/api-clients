@@ -115,8 +115,8 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/approve"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "deviceId" + "}", localVarApiClient.escapeString(deviceId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "deviceId" + "}", localVarApiClient.escapePathParameter("deviceId", deviceId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -259,8 +259,8 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "deviceId" + "}", localVarApiClient.escapeString(deviceId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "deviceId" + "}", localVarApiClient.escapePathParameter("deviceId", deviceId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -402,8 +402,8 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "deviceId" + "}", localVarApiClient.escapeString(deviceId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "deviceId" + "}", localVarApiClient.escapePathParameter("deviceId", deviceId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -559,8 +559,8 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/inventory/changes"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "deviceId" + "}", localVarApiClient.escapeString(deviceId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "deviceId" + "}", localVarApiClient.escapePathParameter("deviceId", deviceId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -717,7 +717,7 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/devices"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -877,8 +877,8 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/devices/{deviceId}/revoke"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "deviceId" + "}", localVarApiClient.escapeString(deviceId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "deviceId" + "}", localVarApiClient.escapePathParameter("deviceId", deviceId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1029,7 +1029,7 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/events"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1256,7 +1256,7 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/events-with-content"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1470,7 +1470,7 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/policy"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1600,7 +1600,7 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/policy"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1742,7 +1742,7 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/rules"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1872,7 +1872,7 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/rules"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2017,8 +2017,8 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "id" + "}", localVarApiClient.escapePathParameter("id", id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2166,8 +2166,8 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}/events-with-content"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "id" + "}", localVarApiClient.escapePathParameter("id", id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2314,8 +2314,8 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/sessions/{id}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "id" + "}", localVarApiClient.escapePathParameter("id", id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2462,7 +2462,7 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/sessions"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2648,7 +2648,7 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/settings"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2777,7 +2777,7 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/settings"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -2918,7 +2918,7 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -3060,8 +3060,8 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "id" + "}", localVarApiClient.escapePathParameter("id", id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -3204,7 +3204,7 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -3347,8 +3347,8 @@ public class AdminLumoTetherApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "id" + "}", localVarApiClient.escapePathParameter("id", id.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

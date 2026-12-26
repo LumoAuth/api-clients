@@ -35,10 +35,9 @@ open class AdminAuditLogsAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminAuditLogsActionsResponse> 
      */
-    open class func adminAuditLogsActionsWithRequestBuilder(orgId: String) -> RequestBuilder<AdminAuditLogsActionsResponse> {
+    open class func adminAuditLogsActionsWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminAuditLogsActionsResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/audit-logs/actions"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -136,10 +135,9 @@ open class AdminAuditLogsAPI {
      - parameter to: (query) Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
      - returns: RequestBuilder<String> 
      */
-    open class func adminAuditLogsExportWithRequestBuilder(orgId: String, format: Format_adminAuditLogsExport? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsExport? = nil, status: Status_adminAuditLogsExport? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) -> RequestBuilder<String> {
+    open class func adminAuditLogsExportWithRequestBuilder(orgId: String, format: Format_adminAuditLogsExport? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsExport? = nil, status: Status_adminAuditLogsExport? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) throws -> RequestBuilder<String> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/audit-logs/export"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -197,13 +195,11 @@ open class AdminAuditLogsAPI {
      - parameter logId: (path)  
      - returns: RequestBuilder<AdminAuditLogsGetResponse> 
      */
-    open class func adminAuditLogsGetWithRequestBuilder(orgId: String, logId: String) -> RequestBuilder<AdminAuditLogsGetResponse> {
+    open class func adminAuditLogsGetWithRequestBuilder(orgId: String, logId: String) throws -> RequestBuilder<AdminAuditLogsGetResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/audit-logs/{logId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let logIdPreEscape = "\(APIHelper.mapValueToPathItem(logId))"
-        let logIdPostEscape = logIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let logIdPostEscape = try APIHelper.escapePathParameter("logId", logId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{logId}", with: logIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -294,10 +290,9 @@ open class AdminAuditLogsAPI {
      - parameter to: (query) Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
      - returns: RequestBuilder<AdminAuditLogsListResponse> 
      */
-    open class func adminAuditLogsListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsList? = nil, status: Status_adminAuditLogsList? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) -> RequestBuilder<AdminAuditLogsListResponse> {
+    open class func adminAuditLogsListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsList? = nil, status: Status_adminAuditLogsList? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) throws -> RequestBuilder<AdminAuditLogsListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/audit-logs"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -354,10 +349,9 @@ open class AdminAuditLogsAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminAuditLogsRetentionResponse> 
      */
-    open class func adminAuditLogsRetentionWithRequestBuilder(orgId: String) -> RequestBuilder<AdminAuditLogsRetentionResponse> {
+    open class func adminAuditLogsRetentionWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminAuditLogsRetentionResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/audit-logs/retention"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -398,10 +392,9 @@ open class AdminAuditLogsAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminAuditLogsStatsResponse> 
      */
-    open class func adminAuditLogsStatsWithRequestBuilder(orgId: String) -> RequestBuilder<AdminAuditLogsStatsResponse> {
+    open class func adminAuditLogsStatsWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminAuditLogsStatsResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/audit-logs/stats"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -445,10 +438,9 @@ open class AdminAuditLogsAPI {
      - parameter putAdminAuditLogsRetentionUpdateRequest: (body)  
      - returns: RequestBuilder<AdminAuditLogsRetentionResponse> 
      */
-    open class func patchAdminAuditLogsRetentionUpdateWithRequestBuilder(orgId: String, putAdminAuditLogsRetentionUpdateRequest: PutAdminAuditLogsRetentionUpdateRequest) -> RequestBuilder<AdminAuditLogsRetentionResponse> {
+    open class func patchAdminAuditLogsRetentionUpdateWithRequestBuilder(orgId: String, putAdminAuditLogsRetentionUpdateRequest: PutAdminAuditLogsRetentionUpdateRequest) throws -> RequestBuilder<AdminAuditLogsRetentionResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/audit-logs/retention"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: putAdminAuditLogsRetentionUpdateRequest)
@@ -492,10 +484,9 @@ open class AdminAuditLogsAPI {
      - parameter putAdminAuditLogsRetentionUpdateRequest: (body)  
      - returns: RequestBuilder<AdminAuditLogsRetentionResponse> 
      */
-    open class func putAdminAuditLogsRetentionUpdateWithRequestBuilder(orgId: String, putAdminAuditLogsRetentionUpdateRequest: PutAdminAuditLogsRetentionUpdateRequest) -> RequestBuilder<AdminAuditLogsRetentionResponse> {
+    open class func putAdminAuditLogsRetentionUpdateWithRequestBuilder(orgId: String, putAdminAuditLogsRetentionUpdateRequest: PutAdminAuditLogsRetentionUpdateRequest) throws -> RequestBuilder<AdminAuditLogsRetentionResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/audit-logs/retention"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: putAdminAuditLogsRetentionUpdateRequest)

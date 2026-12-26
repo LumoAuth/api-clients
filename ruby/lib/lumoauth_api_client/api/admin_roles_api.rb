@@ -55,7 +55,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_roles_add_permissions_request' when calling AdminRolesApi.admin_roles_add_permissions"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/permissions'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/permissions'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -133,7 +133,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_roles_add_user_request' when calling AdminRolesApi.admin_roles_add_user"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/users'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/users'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -207,7 +207,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_roles_create_request' when calling AdminRolesApi.admin_roles_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/roles'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/roles'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -279,7 +279,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'role_id' when calling AdminRolesApi.admin_roles_delete"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -346,7 +346,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'role_id' when calling AdminRolesApi.admin_roles_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -413,7 +413,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'role_id' when calling AdminRolesApi.admin_roles_get_permissions"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/permissions'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/permissions'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -496,7 +496,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/users'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/users'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -591,7 +591,7 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for \"sort_dir\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/roles'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/roles'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -677,7 +677,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/permissions/{permissionId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s)).sub('{' + 'permissionId' + '}', CGI.escape(permission_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/permissions/{permissionId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id)).sub('{' + 'permissionId' + '}', @api_client.escape_path_param('permission_id', permission_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -750,7 +750,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'user_id' when calling AdminRolesApi.admin_roles_remove_user"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/users/{userId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/users/{userId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -825,7 +825,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_roles_update_permissions_request' when calling AdminRolesApi.admin_roles_update_permissions"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/permissions'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}/permissions'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -903,7 +903,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_org_roles_update_request' when calling AdminRolesApi.patch_admin_roles_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -981,7 +981,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_org_roles_update_request' when calling AdminRolesApi.put_admin_roles_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/roles/{roleId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

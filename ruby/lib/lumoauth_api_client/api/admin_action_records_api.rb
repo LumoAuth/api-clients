@@ -52,7 +52,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/action-records/export'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/action-records/export'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -128,7 +128,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/action-records/{recordId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'recordId' + '}', CGI.escape(record_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/action-records/{recordId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'recordId' + '}', @api_client.escape_path_param('record_id', record_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -246,7 +246,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/action-records'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/action-records'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

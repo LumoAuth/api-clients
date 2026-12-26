@@ -77,6 +77,22 @@ class ApiException extends Exception
     }
 
     /**
+     * Describes a failed request. The message names the method and the host only: the
+     * path can hold a secret, and so can the message of the HTTP library, which names the URL.
+     *
+     * @param \Psr\Http\Message\RequestInterface $request the request
+     * @param int                                $code    HTTP status code, or 0
+     * @param string                             $reason  reason of the failure
+     */
+    public static function describe($request, int $code, string $reason = ''): string
+    {
+        $uri = $request->getUri();
+
+        return sprintf('[%d] Error connecting to the API (%s %s)', $code, $request->getMethod(), $uri->getScheme() . '://' . $uri->getHost() . ($uri->getPort() === null ? '' : ':' . $uri->getPort()))
+            . ($reason === '' ? '' : ': ' . $reason);
+    }
+
+    /**
      * Gets the HTTP response header
      *
      * @return string[][]|null HTTP response header

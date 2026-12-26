@@ -49,7 +49,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'mcp_server_write' when calling AdminMcpApi.admin_mcp_servers_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -121,7 +121,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_delete"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -188,7 +188,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -257,7 +257,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_grants_list"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -331,7 +331,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'agent_id' when calling AdminMcpApi.admin_mcp_servers_grants_remove"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -410,7 +410,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_mcp_servers_grants_set_request' when calling AdminMcpApi.admin_mcp_servers_grants_set"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s)).sub('{' + 'agentId' + '}', CGI.escape(agent_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id)).sub('{' + 'agentId' + '}', @api_client.escape_path_param('agent_id', agent_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -494,7 +494,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -568,7 +568,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_server_key_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -642,7 +642,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_server_key_revoke"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -717,7 +717,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_mcp_servers_tools_approve_request' when calling AdminMcpApi.admin_mcp_servers_tools_approve"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -797,7 +797,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_mcp_servers_tools_kind_request' when calling AdminMcpApi.admin_mcp_servers_tools_kind"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -883,7 +883,7 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for \"state\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -954,7 +954,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'server_id' when calling AdminMcpApi.admin_mcp_servers_user_grants_list"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1027,7 +1027,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'user_id' when calling AdminMcpApi.admin_mcp_servers_user_grants_remove"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1108,7 +1108,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_mcp_servers_grants_set_request' when calling AdminMcpApi.admin_mcp_servers_user_grants_set"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1188,7 +1188,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'mcp_server_write' when calling AdminMcpApi.patch_admin_mcp_servers_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1266,7 +1266,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'mcp_server_write' when calling AdminMcpApi.put_admin_mcp_servers_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'serverId' + '}', CGI.escape(server_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'serverId' + '}', @api_client.escape_path_param('server_id', server_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

@@ -260,14 +260,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -290,11 +290,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -367,7 +363,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -387,11 +392,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -449,7 +450,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -457,7 +458,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -576,14 +577,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -606,11 +607,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -683,7 +680,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -703,11 +709,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -765,7 +767,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -773,7 +775,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -892,14 +894,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -922,11 +924,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -999,7 +997,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1019,11 +1026,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -1081,7 +1084,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -1089,7 +1092,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -1206,14 +1209,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -1236,11 +1239,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -1311,7 +1310,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1331,11 +1339,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -1385,7 +1389,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -1502,14 +1506,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -1532,11 +1536,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -1607,7 +1607,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1627,11 +1636,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -1684,7 +1689,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -1796,14 +1801,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -1826,11 +1831,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -1903,7 +1904,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1923,11 +1933,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -1985,7 +1991,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -1993,7 +1999,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -2110,14 +2116,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -2140,11 +2146,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -2215,7 +2217,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2235,11 +2246,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -2289,7 +2296,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -2297,7 +2304,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -2409,14 +2416,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -2439,11 +2446,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -2516,7 +2519,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2536,11 +2548,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -2598,7 +2606,7 @@ class AdminUsersApi
         if ($type !== null) {
             $resourcePath = str_replace(
                 '{' . 'type' . '}',
-                ObjectSerializer::toPathValue($type),
+                ObjectSerializer::toPathValue($type, 'type'),
                 $resourcePath
             );
         }
@@ -2606,7 +2614,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -2614,7 +2622,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -2724,14 +2732,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -2754,11 +2762,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -2829,7 +2833,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2849,11 +2862,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -2903,7 +2912,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -2911,7 +2920,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -3021,14 +3030,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -3051,11 +3060,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -3126,7 +3131,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3146,11 +3160,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -3200,7 +3210,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -3208,7 +3218,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -3318,14 +3328,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -3348,11 +3358,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -3423,7 +3429,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3443,11 +3458,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -3497,7 +3508,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -3614,14 +3625,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -3644,11 +3655,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -3719,7 +3726,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3739,11 +3755,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -3793,7 +3805,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -3801,7 +3813,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -3911,14 +3923,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -3941,11 +3953,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -4016,7 +4024,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -4036,11 +4053,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -4090,7 +4103,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -4098,7 +4111,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -4208,14 +4221,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -4238,11 +4251,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -4313,7 +4322,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -4333,11 +4351,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -4387,7 +4401,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -4395,7 +4409,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -4505,14 +4519,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -4535,11 +4549,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -4610,7 +4620,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -4630,11 +4649,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -4684,7 +4699,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -4692,7 +4707,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -4802,14 +4817,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -4832,11 +4847,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -4907,7 +4918,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -4927,11 +4947,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -4981,7 +4997,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -4989,7 +5005,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -5121,14 +5137,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -5151,11 +5167,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -5248,7 +5260,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -5268,11 +5289,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -5455,7 +5472,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -5565,14 +5582,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -5595,11 +5612,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -5670,7 +5683,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -5690,11 +5712,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -5744,7 +5762,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -5752,7 +5770,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -5864,14 +5882,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -5894,11 +5912,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -5971,7 +5985,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -5991,11 +6014,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -6053,7 +6072,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -6061,7 +6080,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -6180,14 +6199,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -6210,11 +6229,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -6287,7 +6302,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -6307,11 +6331,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -6372,7 +6392,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -6380,7 +6400,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -6388,7 +6408,7 @@ class AdminUsersApi
         if ($groupId !== null) {
             $resourcePath = str_replace(
                 '{' . 'groupId' . '}',
-                ObjectSerializer::toPathValue($groupId),
+                ObjectSerializer::toPathValue($groupId, 'groupId'),
                 $resourcePath
             );
         }
@@ -6500,14 +6520,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -6530,11 +6550,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -6607,7 +6623,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -6627,11 +6652,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -6692,7 +6713,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -6700,7 +6721,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -6708,7 +6729,7 @@ class AdminUsersApi
         if ($permissionId !== null) {
             $resourcePath = str_replace(
                 '{' . 'permissionId' . '}',
-                ObjectSerializer::toPathValue($permissionId),
+                ObjectSerializer::toPathValue($permissionId, 'permissionId'),
                 $resourcePath
             );
         }
@@ -6820,14 +6841,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -6850,11 +6871,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -6927,7 +6944,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -6947,11 +6973,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -7012,7 +7034,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -7020,7 +7042,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -7028,7 +7050,7 @@ class AdminUsersApi
         if ($roleId !== null) {
             $resourcePath = str_replace(
                 '{' . 'roleId' . '}',
-                ObjectSerializer::toPathValue($roleId),
+                ObjectSerializer::toPathValue($roleId, 'roleId'),
                 $resourcePath
             );
         }
@@ -7139,14 +7161,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -7155,6 +7177,14 @@ class AdminUsersApi
 
             $statusCode = $response->getStatusCode();
 
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
 
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
@@ -7210,18 +7240,23 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     return [null, $response->getStatusCode(), $response->getHeaders()];
                 },
                 function ($exception) {
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -7272,7 +7307,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -7280,7 +7315,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -7390,14 +7425,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -7420,11 +7455,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -7495,7 +7526,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -7515,11 +7555,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -7569,7 +7605,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -7577,7 +7613,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -7689,14 +7725,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -7719,11 +7755,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -7796,7 +7828,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -7816,11 +7857,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -7878,7 +7915,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -7886,7 +7923,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -8005,14 +8042,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -8035,11 +8072,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -8112,7 +8145,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -8132,11 +8174,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -8194,7 +8232,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -8202,7 +8240,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -8319,14 +8357,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -8349,11 +8387,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -8424,7 +8458,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -8444,11 +8487,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -8498,7 +8537,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -8506,7 +8545,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -8616,14 +8655,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -8646,11 +8685,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -8721,7 +8756,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -8741,11 +8785,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -8795,7 +8835,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -8803,7 +8843,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -8915,14 +8955,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -8945,11 +8985,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -9022,7 +9058,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -9042,11 +9087,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -9104,7 +9145,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -9112,7 +9153,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -9231,14 +9272,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -9261,11 +9302,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -9338,7 +9375,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -9358,11 +9404,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -9420,7 +9462,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -9428,7 +9470,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -9547,14 +9589,14 @@ class AdminUsersApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -9577,11 +9619,7 @@ class AdminUsersApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -9654,7 +9692,16 @@ class AdminUsersApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -9674,11 +9721,7 @@ class AdminUsersApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -9736,7 +9779,7 @@ class AdminUsersApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -9744,7 +9787,7 @@ class AdminUsersApi
         if ($userId !== null) {
             $resourcePath = str_replace(
                 '{' . 'userId' . '}',
-                ObjectSerializer::toPathValue($userId),
+                ObjectSerializer::toPathValue($userId, 'userId'),
                 $resourcePath
             );
         }
@@ -9827,7 +9870,10 @@ class AdminUsersApi
      */
     protected function createHttpClientOption()
     {
-        $options = [];
+        $options = [
+            // A redirect could send the credentials and the body to another host.
+            RequestOptions::ALLOW_REDIRECTS => false,
+        ];
         if ($this->config->getDebug()) {
             $options[RequestOptions::DEBUG] = fopen($this->config->getDebugFile(), 'a');
             if (!$options[RequestOptions::DEBUG]) {
@@ -9852,10 +9898,7 @@ class AdminUsersApi
                     $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                 } catch (\JsonException $exception) {
                     throw new ApiException(
-                        sprintf(
-                            'Error JSON decoding server response (%s)',
-                            $request->getUri()
-                        ),
+                        ApiException::describe($request, $response->getStatusCode(), 'The answer is not JSON'),
                         $response->getStatusCode(),
                         $response->getHeaders(),
                         $content

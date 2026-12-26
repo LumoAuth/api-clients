@@ -93,6 +93,20 @@ end
 
 ```
 
+## Redirects, path parameters and errors
+
+This client does not follow redirects, because a redirect could send your credentials and the request body to
+another host. An answer with a 3xx status is an API error, also for the endpoints that send a browser to
+another page.
+
+Do not add a middleware that follows redirects to the Faraday connection.
+
+A path parameter must not be `.` or `..`. URL parsers remove such a segment, so the request would reach another
+route. The client raises an `ArgumentError` and sends nothing.
+
+The text of an error does not hold the URL path, the credentials or the request body, so you can log it. It can
+hold the answer of the server.
+
 ## Documentation for API Endpoints
 
 All URIs are relative to *https://app.lumoauth.dev*

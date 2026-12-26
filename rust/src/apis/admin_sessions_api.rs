@@ -135,7 +135,7 @@ pub async fn admin_client_tokens_revoke_all(configuration: &configuration::Confi
     let p_org_id = org_id;
     let p_client_id = client_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/clients/{clientId}/tokens", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), clientId=crate::apis::urlencode(p_client_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/clients/{clientId}/tokens", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, clientId=crate::apis::encode_path_parameter("clientId", p_client_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -164,7 +164,7 @@ pub async fn admin_client_tokens_revoke_all(configuration: &configuration::Confi
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -183,7 +183,7 @@ pub async fn admin_client_tokens_revoke_post(configuration: &configuration::Conf
     let p_org_id = org_id;
     let p_client_id = client_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/clients/{clientId}/tokens/revoke", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), clientId=crate::apis::urlencode(p_client_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/clients/{clientId}/tokens/revoke", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, clientId=crate::apis::encode_path_parameter("clientId", p_client_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -212,7 +212,7 @@ pub async fn admin_client_tokens_revoke_post(configuration: &configuration::Conf
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -230,7 +230,7 @@ pub async fn admin_sessions_count(configuration: &configuration::Configuration, 
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sessions/count", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sessions/count", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -259,7 +259,7 @@ pub async fn admin_sessions_count(configuration: &configuration::Configuration, 
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -281,7 +281,7 @@ pub async fn admin_sessions_list(configuration: &configuration::Configuration, o
     let p_limit = limit;
     let p_user_id = user_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sessions", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sessions", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_page {
@@ -319,7 +319,7 @@ pub async fn admin_sessions_list(configuration: &configuration::Configuration, o
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -338,7 +338,7 @@ pub async fn admin_sessions_revoke(configuration: &configuration::Configuration,
     let p_org_id = org_id;
     let p_session_id = session_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sessions/{sessionId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), sessionId=crate::apis::urlencode(p_session_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sessions/{sessionId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, sessionId=crate::apis::encode_path_parameter("sessionId", p_session_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -367,7 +367,7 @@ pub async fn admin_sessions_revoke(configuration: &configuration::Configuration,
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -387,7 +387,7 @@ pub async fn admin_sessions_revoke_all(configuration: &configuration::Configurat
     let p_org_id = org_id;
     let p_admin_sessions_revoke_all_request = admin_sessions_revoke_all_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sessions/revoke-all", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sessions/revoke-all", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -417,7 +417,7 @@ pub async fn admin_sessions_revoke_all(configuration: &configuration::Configurat
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -435,7 +435,7 @@ pub async fn admin_sessions_stats(configuration: &configuration::Configuration, 
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sessions/stats", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/sessions/stats", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -464,7 +464,7 @@ pub async fn admin_sessions_stats(configuration: &configuration::Configuration, 
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -488,7 +488,7 @@ pub async fn admin_tokens_list(configuration: &configuration::Configuration, org
     let p_client_id = client_id;
     let p_user_id = user_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tokens", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tokens", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_page {
@@ -532,7 +532,7 @@ pub async fn admin_tokens_list(configuration: &configuration::Configuration, org
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -551,7 +551,7 @@ pub async fn admin_tokens_revoke(configuration: &configuration::Configuration, o
     let p_org_id = org_id;
     let p_token_id = token_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tokens/{tokenId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), tokenId=crate::apis::urlencode(p_token_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/tokens/{tokenId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, tokenId=crate::apis::encode_path_parameter("tokenId", p_token_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -580,7 +580,7 @@ pub async fn admin_tokens_revoke(configuration: &configuration::Configuration, o
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -600,7 +600,7 @@ pub async fn admin_user_sessions_list(configuration: &configuration::Configurati
     let p_org_id = org_id;
     let p_user_id = user_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/sessions", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), userId=crate::apis::urlencode(p_user_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/sessions", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, userId=crate::apis::encode_path_parameter("userId", p_user_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -629,7 +629,7 @@ pub async fn admin_user_sessions_list(configuration: &configuration::Configurati
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -648,7 +648,7 @@ pub async fn admin_user_sessions_revoke_all(configuration: &configuration::Confi
     let p_org_id = org_id;
     let p_user_id = user_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/sessions", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), userId=crate::apis::urlencode(p_user_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/sessions", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, userId=crate::apis::encode_path_parameter("userId", p_user_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -677,7 +677,7 @@ pub async fn admin_user_sessions_revoke_all(configuration: &configuration::Confi
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -696,7 +696,7 @@ pub async fn admin_user_sessions_revoke_post(configuration: &configuration::Conf
     let p_org_id = org_id;
     let p_user_id = user_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/sessions/revoke", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), userId=crate::apis::urlencode(p_user_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/sessions/revoke", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, userId=crate::apis::encode_path_parameter("userId", p_user_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -725,7 +725,7 @@ pub async fn admin_user_sessions_revoke_post(configuration: &configuration::Conf
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -745,7 +745,7 @@ pub async fn admin_user_tokens_revoke_all(configuration: &configuration::Configu
     let p_org_id = org_id;
     let p_user_id = user_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/tokens", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), userId=crate::apis::urlencode(p_user_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/tokens", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, userId=crate::apis::encode_path_parameter("userId", p_user_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -774,7 +774,7 @@ pub async fn admin_user_tokens_revoke_all(configuration: &configuration::Configu
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -794,7 +794,7 @@ pub async fn admin_user_tokens_revoke_post(configuration: &configuration::Config
     let p_org_id = org_id;
     let p_user_id = user_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/tokens/revoke", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), userId=crate::apis::urlencode(p_user_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/tokens/revoke", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, userId=crate::apis::encode_path_parameter("userId", p_user_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -823,7 +823,7 @@ pub async fn admin_user_tokens_revoke_post(configuration: &configuration::Config
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

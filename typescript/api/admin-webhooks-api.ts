@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -73,7 +73,7 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'adminWebhooksCreateRequest' is not null or undefined
             assertParamExists('adminWebhooksCreate', 'adminWebhooksCreateRequest', adminWebhooksCreateRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -120,8 +120,8 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'webhookId' is not null or undefined
             assertParamExists('adminWebhooksDelete', 'webhookId', webhookId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"webhookId"}}`, encodePathParameter("webhookId", webhookId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -167,8 +167,8 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'webhookId' is not null or undefined
             assertParamExists('adminWebhooksDeliveriesList', 'webhookId', webhookId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"webhookId"}}`, encodePathParameter("webhookId", webhookId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -223,9 +223,9 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'deliveryId' is not null or undefined
             assertParamExists('adminWebhooksDeliveryReplay', 'deliveryId', deliveryId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}/replay`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)))
-                .replace(`{${"deliveryId"}}`, encodeURIComponent(String(deliveryId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"webhookId"}}`, encodePathParameter("webhookId", webhookId))
+                .replace(`{${"deliveryId"}}`, encodePathParameter("deliveryId", deliveryId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -272,9 +272,9 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'deliveryId' is not null or undefined
             assertParamExists('adminWebhooksDeliveryShow', 'deliveryId', deliveryId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/deliveries/{deliveryId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)))
-                .replace(`{${"deliveryId"}}`, encodeURIComponent(String(deliveryId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"webhookId"}}`, encodePathParameter("webhookId", webhookId))
+                .replace(`{${"deliveryId"}}`, encodePathParameter("deliveryId", deliveryId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -315,7 +315,7 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminWebhooksEvents', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/events`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -359,8 +359,8 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'webhookId' is not null or undefined
             assertParamExists('adminWebhooksGet', 'webhookId', webhookId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"webhookId"}}`, encodePathParameter("webhookId", webhookId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -407,7 +407,7 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminWebhooksList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -475,8 +475,8 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'webhookId' is not null or undefined
             assertParamExists('adminWebhooksRotateSecret', 'webhookId', webhookId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/rotate-secret`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"webhookId"}}`, encodePathParameter("webhookId", webhookId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -520,8 +520,8 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'webhookId' is not null or undefined
             assertParamExists('adminWebhooksTest', 'webhookId', webhookId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/test`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"webhookId"}}`, encodePathParameter("webhookId", webhookId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -562,7 +562,7 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminWebhooksTunnelStart', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/tunnel/start`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -606,8 +606,8 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'webhookId' is not null or undefined
             assertParamExists('adminWebhooksTunnelStop', 'webhookId', webhookId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stop`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"webhookId"}}`, encodePathParameter("webhookId", webhookId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -651,8 +651,8 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'webhookId' is not null or undefined
             assertParamExists('adminWebhooksTunnelStream', 'webhookId', webhookId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/tunnel/{webhookId}/stream`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"webhookId"}}`, encodePathParameter("webhookId", webhookId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -696,8 +696,8 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'webhookId' is not null or undefined
             assertParamExists('adminWebhooksWebhooksDisable', 'webhookId', webhookId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/disable`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"webhookId"}}`, encodePathParameter("webhookId", webhookId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -741,8 +741,8 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'webhookId' is not null or undefined
             assertParamExists('adminWebhooksWebhooksEnable', 'webhookId', webhookId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}/enable`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"webhookId"}}`, encodePathParameter("webhookId", webhookId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -789,8 +789,8 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'putAdminWebhooksUpdateRequest' is not null or undefined
             assertParamExists('patchAdminWebhooksUpdate', 'putAdminWebhooksUpdateRequest', putAdminWebhooksUpdateRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"webhookId"}}`, encodePathParameter("webhookId", webhookId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -840,8 +840,8 @@ export const AdminWebhooksApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'putAdminWebhooksUpdateRequest' is not null or undefined
             assertParamExists('putAdminWebhooksUpdate', 'putAdminWebhooksUpdateRequest', putAdminWebhooksUpdateRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/webhooks/{webhookId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"webhookId"}}`, encodeURIComponent(String(webhookId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"webhookId"}}`, encodePathParameter("webhookId", webhookId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

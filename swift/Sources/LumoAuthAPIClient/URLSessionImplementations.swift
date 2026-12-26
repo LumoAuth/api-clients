@@ -37,7 +37,17 @@ public protocol URLSessionProtocol {
 extension URLSession: URLSessionProtocol {
   // Passthrough to URLSession.dataTask(with:completionHandler) since URLSessionDataTask conforms to URLSessionDataTaskProtocol and fetches the network data.
   public func dataTaskFromProtocol(with request: URLRequest, completionHandler: @escaping @Sendable (Data?, URLResponse?, (any Error)?) -> Void) -> any URLSessionDataTaskProtocol {
-    return dataTask(with: request, completionHandler: completionHandler)
+    let task = dataTask(with: request, completionHandler: completionHandler)
+    // The session of this package refuses redirects in its delegate. A session that the caller
+    // supplies gets a delegate for this one task, where the system has such delegates.
+    if !(delegate is SessionDelegate) {
+        #if !canImport(FoundationNetworking) || compiler(>=6.0)
+        if #available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *) {
+            task.delegate = redirectRefuser
+        }
+        #endif
+    }
+    return task
   }
 }
 
@@ -371,7 +381,32 @@ open class URLSessionDecodableRequestBuilder<T: Decodable>: URLSessionRequestBui
     }
 }
 
+/// Answers every redirect with "do not follow": it could send the credentials and the body to another host.
+private final class RedirectRefuser: NSObject, URLSessionTaskDelegate {
+    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+        completionHandler(nil)
+    }
+
+    #if canImport(FoundationNetworking)
+    // On Linux a task delegate replaces the delegate of the session, so pass the challenges on.
+    func urlSession(_ session: URLSession, task: URLSessionTask, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+        if let delegate = session.delegate as? URLSessionTaskDelegate {
+            delegate.urlSession(session, task: task, didReceive: challenge, completionHandler: completionHandler)
+        } else {
+            completionHandler(.performDefaultHandling, nil)
+        }
+    }
+    #endif
+}
+
+private let redirectRefuser = RedirectRefuser()
+
 private class SessionDelegate: NSObject, URLSessionTaskDelegate {
+    // Never follow a redirect: it could send the credentials and the body to another host.
+    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+        completionHandler(nil)
+    }
+
     func urlSession(_ session: URLSession, task: URLSessionTask, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
 
         var disposition: URLSession.AuthChallengeDisposition = .performDefaultHandling

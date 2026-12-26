@@ -108,8 +108,8 @@ public class AdminSandboxApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/sandbox/{sandboxSlug}/destroy"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "sandboxSlug" + "}", localVarApiClient.escapeString(sandboxSlug.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "sandboxSlug" + "}", localVarApiClient.escapePathParameter("sandboxSlug", sandboxSlug.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -247,7 +247,7 @@ public class AdminSandboxApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/sandbox"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -378,7 +378,7 @@ public class AdminSandboxApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/sandbox/spawn"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

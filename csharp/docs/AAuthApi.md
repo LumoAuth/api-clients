@@ -50,8 +50,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -140,8 +140,8 @@ namespace Example
             Configuration config = new Configuration();
             config.BasePath = "https://app.lumoauth.dev";
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var agentId = "agentId_example";  // string | 
@@ -236,8 +236,8 @@ namespace Example
             Configuration config = new Configuration();
             config.BasePath = "https://app.lumoauth.dev";
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -329,8 +329,8 @@ namespace Example
             Configuration config = new Configuration();
             config.BasePath = "https://app.lumoauth.dev";
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var agentId = "agentId_example";  // string | 
@@ -425,8 +425,8 @@ namespace Example
             Configuration config = new Configuration();
             config.BasePath = "https://app.lumoauth.dev";
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -518,8 +518,8 @@ namespace Example
             Configuration config = new Configuration();
             config.BasePath = "https://app.lumoauth.dev";
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -611,8 +611,8 @@ namespace Example
             Configuration config = new Configuration();
             config.BasePath = "https://app.lumoauth.dev";
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var resourceId = "resourceId_example";  // string | 
@@ -707,8 +707,8 @@ namespace Example
             Configuration config = new Configuration();
             config.BasePath = "https://app.lumoauth.dev";
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
 
@@ -800,8 +800,8 @@ namespace Example
             Configuration config = new Configuration();
             config.BasePath = "https://app.lumoauth.dev";
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var resourceId = "resourceId_example";  // string | 
@@ -901,8 +901,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var issueAgentTokenRequest = new IssueAgentTokenRequest(); // IssueAgentTokenRequest | 
@@ -1004,8 +1004,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var issueDelegateTokenRequest = new IssueDelegateTokenRequest(); // IssueDelegateTokenRequest | 
@@ -1105,8 +1105,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var issuePlatformTokenRequest = new IssuePlatformTokenRequest(); // IssuePlatformTokenRequest | 
@@ -1207,8 +1207,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var issueResourceTokenRequest = new IssueResourceTokenRequest(); // IssueResourceTokenRequest | 
@@ -1308,8 +1308,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var revokeAgentTokenRequest = new RevokeAgentTokenRequest(); // RevokeAgentTokenRequest | 
@@ -1411,8 +1411,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var verifyAuthTokenRequest = new VerifyAuthTokenRequest(); // VerifyAuthTokenRequest | 
@@ -1515,8 +1515,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new AAuthApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var verifyResourceTokenRequest = new VerifyResourceTokenRequest(); // VerifyResourceTokenRequest | 

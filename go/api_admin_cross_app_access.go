@@ -239,7 +239,13 @@ func (a *AdminCrossAppAccessAPIService) AdminCrossAppAccessClientGetExecute(r Ap
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -364,7 +370,13 @@ func (a *AdminCrossAppAccessAPIService) AdminCrossAppAccessClientUpdateExecute(r
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -491,6 +503,9 @@ func (a *AdminCrossAppAccessAPIService) AdminCrossAppAccessIssuersCreateExecute(
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -614,7 +629,13 @@ func (a *AdminCrossAppAccessAPIService) AdminCrossAppAccessIssuersDeleteExecute(
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.issuerId, "issuerId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"issuerId"+"}", url.PathEscape(parameterValueToString(r.issuerId, "issuerId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -733,7 +754,13 @@ func (a *AdminCrossAppAccessAPIService) AdminCrossAppAccessIssuersGetExecute(r A
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.issuerId, "issuerId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"issuerId"+"}", url.PathEscape(parameterValueToString(r.issuerId, "issuerId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -851,6 +878,9 @@ func (a *AdminCrossAppAccessAPIService) AdminCrossAppAccessIssuersListExecute(r 
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -975,7 +1005,13 @@ func (a *AdminCrossAppAccessAPIService) AdminCrossAppAccessIssuersUpdateExecute(
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.issuerId, "issuerId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"issuerId"+"}", url.PathEscape(parameterValueToString(r.issuerId, "issuerId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1102,6 +1138,9 @@ func (a *AdminCrossAppAccessAPIService) AdminCrossAppAccessPoliciesCreateExecute
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/cross-app-access/policies"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1225,7 +1264,13 @@ func (a *AdminCrossAppAccessAPIService) AdminCrossAppAccessPoliciesDeleteExecute
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.policyId, "policyId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"policyId"+"}", url.PathEscape(parameterValueToString(r.policyId, "policyId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1344,7 +1389,13 @@ func (a *AdminCrossAppAccessAPIService) AdminCrossAppAccessPoliciesGetExecute(r 
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.policyId, "policyId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"policyId"+"}", url.PathEscape(parameterValueToString(r.policyId, "policyId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1462,6 +1513,9 @@ func (a *AdminCrossAppAccessAPIService) AdminCrossAppAccessPoliciesListExecute(r
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/cross-app-access/policies"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1586,7 +1640,13 @@ func (a *AdminCrossAppAccessAPIService) AdminCrossAppAccessPoliciesUpdateExecute
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.policyId, "policyId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"policyId"+"}", url.PathEscape(parameterValueToString(r.policyId, "policyId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

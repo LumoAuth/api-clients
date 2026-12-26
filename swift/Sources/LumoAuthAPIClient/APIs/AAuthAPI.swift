@@ -33,10 +33,9 @@ open class AAuthAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<Void> 
      */
-    open class func authorizeAgentWithRequestBuilder(orgId: String) -> RequestBuilder<Void> {
+    open class func authorizeAgentWithRequestBuilder(orgId: String) throws -> RequestBuilder<Void> {
         var localVariablePath = "/orgs/{orgId}/api/v1/aauth/agent/auth"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -73,13 +72,11 @@ open class AAuthAPI {
      - parameter agentId: (path)  
      - returns: RequestBuilder<JwksResponse> 
      */
-    open class func getAgentJwksWithRequestBuilder(orgId: String, agentId: String) -> RequestBuilder<JwksResponse> {
+    open class func getAgentJwksWithRequestBuilder(orgId: String, agentId: String) throws -> RequestBuilder<JwksResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/aauth/agents/{agentId}/jwks.json"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let agentIdPreEscape = "\(APIHelper.mapValueToPathItem(agentId))"
-        let agentIdPostEscape = agentIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let agentIdPostEscape = try APIHelper.escapePathParameter("agentId", agentId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{agentId}", with: agentIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -114,10 +111,9 @@ open class AAuthAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<[AnyCodable]> 
      */
-    open class func getAgentMetadataWithRequestBuilder(orgId: String) -> RequestBuilder<[AnyCodable]> {
+    open class func getAgentMetadataWithRequestBuilder(orgId: String) throws -> RequestBuilder<[AnyCodable]> {
         var localVariablePath = "/orgs/{orgId}/api/v1/.well-known/aauth-agent"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -154,13 +150,11 @@ open class AAuthAPI {
      - parameter agentId: (path)  
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func getAgentMetadataByIdWithRequestBuilder(orgId: String, agentId: String) -> RequestBuilder<AnyCodable> {
+    open class func getAgentMetadataByIdWithRequestBuilder(orgId: String, agentId: String) throws -> RequestBuilder<AnyCodable> {
         var localVariablePath = "/orgs/{orgId}/api/v1/aauth/agents/{agentId}/metadata"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let agentIdPreEscape = "\(APIHelper.mapValueToPathItem(agentId))"
-        let agentIdPostEscape = agentIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let agentIdPostEscape = try APIHelper.escapePathParameter("agentId", agentId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{agentId}", with: agentIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -195,10 +189,9 @@ open class AAuthAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<JwksResponse> 
      */
-    open class func getIssuerJwksWithRequestBuilder(orgId: String) -> RequestBuilder<JwksResponse> {
+    open class func getIssuerJwksWithRequestBuilder(orgId: String) throws -> RequestBuilder<JwksResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/aauth/jwks.json"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -233,10 +226,9 @@ open class AAuthAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<GetIssuerMetadataResponse> 
      */
-    open class func getIssuerMetadataWithRequestBuilder(orgId: String) -> RequestBuilder<GetIssuerMetadataResponse> {
+    open class func getIssuerMetadataWithRequestBuilder(orgId: String) throws -> RequestBuilder<GetIssuerMetadataResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/.well-known/aauth-issuer"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -273,13 +265,11 @@ open class AAuthAPI {
      - parameter resourceId: (path)  
      - returns: RequestBuilder<JwksResponse> 
      */
-    open class func getResourceJwksWithRequestBuilder(orgId: String, resourceId: String) -> RequestBuilder<JwksResponse> {
+    open class func getResourceJwksWithRequestBuilder(orgId: String, resourceId: String) throws -> RequestBuilder<JwksResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/aauth/resources/{resourceId}/jwks.json"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let resourceIdPreEscape = "\(APIHelper.mapValueToPathItem(resourceId))"
-        let resourceIdPostEscape = resourceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let resourceIdPostEscape = try APIHelper.escapePathParameter("resourceId", resourceId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{resourceId}", with: resourceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -314,10 +304,9 @@ open class AAuthAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<[AnyCodable]> 
      */
-    open class func getResourceMetadataWithRequestBuilder(orgId: String) -> RequestBuilder<[AnyCodable]> {
+    open class func getResourceMetadataWithRequestBuilder(orgId: String) throws -> RequestBuilder<[AnyCodable]> {
         var localVariablePath = "/orgs/{orgId}/api/v1/.well-known/aauth-resource"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -354,13 +343,11 @@ open class AAuthAPI {
      - parameter resourceId: (path)  
      - returns: RequestBuilder<AnyCodable> 
      */
-    open class func getResourceMetadataByIdWithRequestBuilder(orgId: String, resourceId: String) -> RequestBuilder<AnyCodable> {
+    open class func getResourceMetadataByIdWithRequestBuilder(orgId: String, resourceId: String) throws -> RequestBuilder<AnyCodable> {
         var localVariablePath = "/orgs/{orgId}/api/v1/aauth/resources/{resourceId}/metadata"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let resourceIdPreEscape = "\(APIHelper.mapValueToPathItem(resourceId))"
-        let resourceIdPostEscape = resourceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let resourceIdPostEscape = try APIHelper.escapePathParameter("resourceId", resourceId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{resourceId}", with: resourceIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -401,10 +388,9 @@ open class AAuthAPI {
      - parameter issueAgentTokenRequest: (body)  
      - returns: RequestBuilder<IssueAgentTokenResponse> 
      */
-    open class func issueAgentTokenWithRequestBuilder(orgId: String, issueAgentTokenRequest: IssueAgentTokenRequest) -> RequestBuilder<IssueAgentTokenResponse> {
+    open class func issueAgentTokenWithRequestBuilder(orgId: String, issueAgentTokenRequest: IssueAgentTokenRequest) throws -> RequestBuilder<IssueAgentTokenResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/aauth/agent/token"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: issueAgentTokenRequest)
@@ -445,10 +431,9 @@ open class AAuthAPI {
      - parameter issueDelegateTokenRequest: (body)  
      - returns: RequestBuilder<IssueDelegateTokenResponse> 
      */
-    open class func issueDelegateTokenWithRequestBuilder(orgId: String, issueDelegateTokenRequest: IssueDelegateTokenRequest) -> RequestBuilder<IssueDelegateTokenResponse> {
+    open class func issueDelegateTokenWithRequestBuilder(orgId: String, issueDelegateTokenRequest: IssueDelegateTokenRequest) throws -> RequestBuilder<IssueDelegateTokenResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/aauth/agent/issue"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: issueDelegateTokenRequest)
@@ -486,10 +471,9 @@ open class AAuthAPI {
      - parameter issuePlatformTokenRequest: (body)  
      - returns: RequestBuilder<IssuePlatformTokenResponse> 
      */
-    open class func issuePlatformTokenWithRequestBuilder(orgId: String, issuePlatformTokenRequest: IssuePlatformTokenRequest) -> RequestBuilder<IssuePlatformTokenResponse> {
+    open class func issuePlatformTokenWithRequestBuilder(orgId: String, issuePlatformTokenRequest: IssuePlatformTokenRequest) throws -> RequestBuilder<IssuePlatformTokenResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/aauth/agent/platform-token"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: issuePlatformTokenRequest)
@@ -530,10 +514,9 @@ open class AAuthAPI {
      - parameter issueResourceTokenRequest: (body)  
      - returns: RequestBuilder<IssueResourceTokenResponse> 
      */
-    open class func issueResourceTokenWithRequestBuilder(orgId: String, issueResourceTokenRequest: IssueResourceTokenRequest) -> RequestBuilder<IssueResourceTokenResponse> {
+    open class func issueResourceTokenWithRequestBuilder(orgId: String, issueResourceTokenRequest: IssueResourceTokenRequest) throws -> RequestBuilder<IssueResourceTokenResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/aauth/resource/token"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: issueResourceTokenRequest)
@@ -573,10 +556,9 @@ open class AAuthAPI {
      - parameter revokeAgentTokenRequest: (body)  
      - returns: RequestBuilder<RevokeAgentTokenResponse> 
      */
-    open class func revokeAgentTokenWithRequestBuilder(orgId: String, revokeAgentTokenRequest: RevokeAgentTokenRequest) -> RequestBuilder<RevokeAgentTokenResponse> {
+    open class func revokeAgentTokenWithRequestBuilder(orgId: String, revokeAgentTokenRequest: RevokeAgentTokenRequest) throws -> RequestBuilder<RevokeAgentTokenResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/aauth/token/revoke"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: revokeAgentTokenRequest)
@@ -617,10 +599,9 @@ open class AAuthAPI {
      - parameter verifyAuthTokenRequest: (body)  
      - returns: RequestBuilder<VerifyAuthTokenResponse> 
      */
-    open class func verifyAuthTokenWithRequestBuilder(orgId: String, verifyAuthTokenRequest: VerifyAuthTokenRequest) -> RequestBuilder<VerifyAuthTokenResponse> {
+    open class func verifyAuthTokenWithRequestBuilder(orgId: String, verifyAuthTokenRequest: VerifyAuthTokenRequest) throws -> RequestBuilder<VerifyAuthTokenResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/aauth/auth/token/verify"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: verifyAuthTokenRequest)
@@ -661,10 +642,9 @@ open class AAuthAPI {
      - parameter verifyResourceTokenRequest: (body)  
      - returns: RequestBuilder<VerifyResourceTokenResponse> 
      */
-    open class func verifyResourceTokenWithRequestBuilder(orgId: String, verifyResourceTokenRequest: VerifyResourceTokenRequest) -> RequestBuilder<VerifyResourceTokenResponse> {
+    open class func verifyResourceTokenWithRequestBuilder(orgId: String, verifyResourceTokenRequest: VerifyResourceTokenRequest) throws -> RequestBuilder<VerifyResourceTokenResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/aauth/resource/token/verify"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: verifyResourceTokenRequest)

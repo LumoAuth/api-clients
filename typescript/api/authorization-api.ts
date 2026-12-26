@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -95,8 +95,8 @@ export const AuthorizationApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'userId' is not null or undefined
             assertParamExists('abacUserAttributes', 'userId', userId)
             const localVarPath = `/orgs/{orgId}/api/v1/abac/users/{userId}/attributes`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"userId"}}`, encodePathParameter("userId", userId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -137,7 +137,7 @@ export const AuthorizationApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'checkAbacRequest' is not null or undefined
             assertParamExists('checkAbac', 'checkAbacRequest', checkAbacRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/abac/check`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -181,7 +181,7 @@ export const AuthorizationApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'checkAbacBulkRequest' is not null or undefined
             assertParamExists('checkAbacBulk', 'checkAbacBulkRequest', checkAbacBulkRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/abac/check-bulk`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -440,7 +440,7 @@ export const AuthorizationApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'checkRelationScopedRequest' is not null or undefined
             assertParamExists('checkRelationScoped', 'checkRelationScopedRequest', checkRelationScopedRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/zanzibar/check`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -616,7 +616,7 @@ export const AuthorizationApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'expandRelationRequest' is not null or undefined
             assertParamExists('expandRelationScoped', 'expandRelationRequest', expandRelationRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/zanzibar/expand`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -660,7 +660,7 @@ export const AuthorizationApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('getMyAttributes', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/abac/my-attributes`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -704,9 +704,9 @@ export const AuthorizationApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'resourceId' is not null or undefined
             assertParamExists('getResourceAttributes', 'resourceId', resourceId)
             const localVarPath = `/orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"resourceType"}}`, encodeURIComponent(String(resourceType)))
-                .replace(`{${"resourceId"}}`, encodeURIComponent(String(resourceId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"resourceType"}}`, encodePathParameter("resourceType", resourceType))
+                .replace(`{${"resourceId"}}`, encodePathParameter("resourceId", resourceId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -745,7 +745,7 @@ export const AuthorizationApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('listAttributeDefinitions', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/abac/attribute-definitions`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -836,10 +836,10 @@ export const AuthorizationApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'setResourceAttributeRequest' is not null or undefined
             assertParamExists('setResourceAttribute', 'setResourceAttributeRequest', setResourceAttributeRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/abac/resources/{resourceType}/{resourceId}/attributes/{attributeSlug}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"resourceType"}}`, encodeURIComponent(String(resourceType)))
-                .replace(`{${"resourceId"}}`, encodeURIComponent(String(resourceId)))
-                .replace(`{${"attributeSlug"}}`, encodeURIComponent(String(attributeSlug)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"resourceType"}}`, encodePathParameter("resourceType", resourceType))
+                .replace(`{${"resourceId"}}`, encodePathParameter("resourceId", resourceId))
+                .replace(`{${"attributeSlug"}}`, encodePathParameter("attributeSlug", attributeSlug));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -889,9 +889,9 @@ export const AuthorizationApiAxiosParamCreator = function (configuration?: Confi
             // verify required parameter 'setResourceAttributeRequest' is not null or undefined
             assertParamExists('setUserAttribute', 'setResourceAttributeRequest', setResourceAttributeRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/abac/users/{userId}/attributes/{attributeSlug}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"userId"}}`, encodeURIComponent(String(userId)))
-                .replace(`{${"attributeSlug"}}`, encodeURIComponent(String(attributeSlug)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"userId"}}`, encodePathParameter("userId", userId))
+                .replace(`{${"attributeSlug"}}`, encodePathParameter("attributeSlug", attributeSlug));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

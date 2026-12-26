@@ -41,7 +41,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminAuditLogsApi.admin_audit_logs_actions"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/actions'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/actions'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -147,7 +147,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/export'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/export'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -232,7 +232,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/{logId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'logId' + '}', CGI.escape(log_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/{logId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'logId' + '}', @api_client.escape_path_param('log_id', log_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -346,7 +346,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -421,7 +421,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminAuditLogsApi.admin_audit_logs_retention"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/retention'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/retention'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -482,7 +482,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminAuditLogsApi.admin_audit_logs_stats"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/stats'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/stats'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -551,7 +551,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_audit_logs_retention_update_request' when calling AdminAuditLogsApi.patch_admin_audit_logs_retention_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/retention'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/retention'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -625,7 +625,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_audit_logs_retention_update_request' when calling AdminAuditLogsApi.put_admin_audit_logs_retention_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/retention'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/audit-logs/retention'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

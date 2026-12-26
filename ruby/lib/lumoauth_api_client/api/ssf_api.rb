@@ -47,7 +47,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'create_stream_config_request' when calling SsfApi.create_stream_config"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/ssf/stream'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/ssf/stream'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -119,7 +119,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling SsfApi.delete_stream_config"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/ssf/stream'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/ssf/stream'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -183,7 +183,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling SsfApi.get_stream_config"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/ssf/stream'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/ssf/stream'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -249,7 +249,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling SsfApi.verify_stream"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/ssf/verify'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/ssf/verify'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -72,8 +72,8 @@ export const JitApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'requestId' is not null or undefined
             assertParamExists('approveRequest', 'requestId', requestId)
             const localVarPath = `/orgs/{orgId}/api/v1/jit/approve/{requestId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"requestId"}}`, encodeURIComponent(String(requestId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"requestId"}}`, encodePathParameter("requestId", requestId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -117,8 +117,8 @@ export const JitApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'taskId' is not null or undefined
             assertParamExists('completeTask', 'taskId', taskId)
             const localVarPath = `/orgs/{orgId}/api/v1/jit/task/{taskId}/complete`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"taskId"}}`, encodeURIComponent(String(taskId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"taskId"}}`, encodePathParameter("taskId", taskId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -157,7 +157,7 @@ export const JitApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('createTask', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/jit/task`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -202,8 +202,8 @@ export const JitApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'requestId' is not null or undefined
             assertParamExists('denyRequest', 'requestId', requestId)
             const localVarPath = `/orgs/{orgId}/api/v1/jit/deny/{requestId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"requestId"}}`, encodeURIComponent(String(requestId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"requestId"}}`, encodePathParameter("requestId", requestId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -247,8 +247,8 @@ export const JitApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'taskId' is not null or undefined
             assertParamExists('evaluateTask', 'taskId', taskId)
             const localVarPath = `/orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"taskId"}}`, encodeURIComponent(String(taskId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"taskId"}}`, encodePathParameter("taskId", taskId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -289,8 +289,8 @@ export const JitApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'requestId' is not null or undefined
             assertParamExists('getRequestStatus', 'requestId', requestId)
             const localVarPath = `/orgs/{orgId}/api/v1/jit/request/{requestId}/status`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"requestId"}}`, encodeURIComponent(String(requestId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"requestId"}}`, encodePathParameter("requestId", requestId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -331,8 +331,8 @@ export const JitApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'requestId' is not null or undefined
             assertParamExists('getRequestToken', 'requestId', requestId)
             const localVarPath = `/orgs/{orgId}/api/v1/jit/request/{requestId}/token`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"requestId"}}`, encodeURIComponent(String(requestId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"requestId"}}`, encodePathParameter("requestId", requestId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -373,8 +373,8 @@ export const JitApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'requestId' is not null or undefined
             assertParamExists('jitPendingRequest', 'requestId', requestId)
             const localVarPath = `/orgs/{orgId}/api/v1/jit/pending/{requestId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"requestId"}}`, encodeURIComponent(String(requestId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"requestId"}}`, encodePathParameter("requestId", requestId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -413,7 +413,7 @@ export const JitApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('jitRedeem', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/jit/redeem`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -454,7 +454,7 @@ export const JitApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('listPendingRequests', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/jit/pending`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -495,7 +495,7 @@ export const JitApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'requestPermissionRequest' is not null or undefined
             assertParamExists('requestPermission', 'requestPermissionRequest', requestPermissionRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/jit/request`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

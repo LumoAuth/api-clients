@@ -52,7 +52,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -130,7 +130,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'cross_app_access_client_write' when calling AdminCrossAppAccessApi.admin_cross_app_access_client_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -202,7 +202,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'cross_app_access_issuer_write' when calling AdminCrossAppAccessApi.admin_cross_app_access_issuers_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -279,7 +279,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'issuerId' + '}', CGI.escape(issuer_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'issuerId' + '}', @api_client.escape_path_param('issuer_id', issuer_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -351,7 +351,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'issuerId' + '}', CGI.escape(issuer_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'issuerId' + '}', @api_client.escape_path_param('issuer_id', issuer_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -414,7 +414,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminCrossAppAccessApi.admin_cross_app_access_issuers_list"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -492,7 +492,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'cross_app_access_issuer_write' when calling AdminCrossAppAccessApi.admin_cross_app_access_issuers_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'issuerId' + '}', CGI.escape(issuer_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'issuerId' + '}', @api_client.escape_path_param('issuer_id', issuer_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -564,7 +564,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'cross_app_access_policy_write' when calling AdminCrossAppAccessApi.admin_cross_app_access_policies_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/policies'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/policies'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -641,7 +641,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'policyId' + '}', CGI.escape(policy_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'policyId' + '}', @api_client.escape_path_param('policy_id', policy_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -713,7 +713,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'policyId' + '}', CGI.escape(policy_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'policyId' + '}', @api_client.escape_path_param('policy_id', policy_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -776,7 +776,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminCrossAppAccessApi.admin_cross_app_access_policies_list"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/policies'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/policies'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -854,7 +854,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'cross_app_access_policy_write' when calling AdminCrossAppAccessApi.admin_cross_app_access_policies_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'policyId' + '}', CGI.escape(policy_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'policyId' + '}', @api_client.escape_path_param('policy_id', policy_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

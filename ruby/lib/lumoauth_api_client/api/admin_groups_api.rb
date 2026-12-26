@@ -53,7 +53,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_groups_add_members_request' when calling AdminGroupsApi.admin_groups_add_members"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/members'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'groupId' + '}', CGI.escape(group_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/members'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'groupId' + '}', @api_client.escape_path_param('group_id', group_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -133,7 +133,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_groups_add_role_request' when calling AdminGroupsApi.admin_groups_add_role"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/roles'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'groupId' + '}', CGI.escape(group_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/roles'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'groupId' + '}', @api_client.escape_path_param('group_id', group_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -207,7 +207,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_groups_create_request' when calling AdminGroupsApi.admin_groups_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/groups'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/groups'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -279,7 +279,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'group_id' when calling AdminGroupsApi.admin_groups_delete"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'groupId' + '}', CGI.escape(group_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'groupId' + '}', @api_client.escape_path_param('group_id', group_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -346,7 +346,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'group_id' when calling AdminGroupsApi.admin_groups_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'groupId' + '}', CGI.escape(group_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'groupId' + '}', @api_client.escape_path_param('group_id', group_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -429,7 +429,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/members'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'groupId' + '}', CGI.escape(group_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/members'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'groupId' + '}', @api_client.escape_path_param('group_id', group_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -498,7 +498,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'group_id' when calling AdminGroupsApi.admin_groups_groups_get_roles"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/roles'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'groupId' + '}', CGI.escape(group_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/roles'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'groupId' + '}', @api_client.escape_path_param('group_id', group_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -589,7 +589,7 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for \"sort_dir\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/groups'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/groups'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -667,7 +667,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'user_id' when calling AdminGroupsApi.admin_groups_remove_member"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/members/{userId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'groupId' + '}', CGI.escape(group_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/members/{userId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'groupId' + '}', @api_client.escape_path_param('group_id', group_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -745,7 +745,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/roles/{roleId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'groupId' + '}', CGI.escape(group_id.to_s)).sub('{' + 'roleId' + '}', CGI.escape(role_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/roles/{roleId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'groupId' + '}', @api_client.escape_path_param('group_id', group_id)).sub('{' + 'roleId' + '}', @api_client.escape_path_param('role_id', role_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -820,7 +820,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_groups_update_roles_request' when calling AdminGroupsApi.admin_groups_update_roles"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/roles'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'groupId' + '}', CGI.escape(group_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}/roles'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'groupId' + '}', @api_client.escape_path_param('group_id', group_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -898,7 +898,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_groups_update_request' when calling AdminGroupsApi.patch_admin_groups_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'groupId' + '}', CGI.escape(group_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'groupId' + '}', @api_client.escape_path_param('group_id', group_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -976,7 +976,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_groups_update_request' when calling AdminGroupsApi.put_admin_groups_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'groupId' + '}', CGI.escape(group_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/groups/{groupId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'groupId' + '}', @api_client.escape_path_param('group_id', group_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

@@ -375,6 +375,9 @@ func (a *AdminOAuthClientsAPIService) AdminClientsCimdCheckExecute(r ApiAdminCli
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/cimd/check"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -500,7 +503,13 @@ func (a *AdminOAuthClientsAPIService) AdminClientsGetBrandingExecute(r ApiAdminC
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}/branding"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -622,6 +631,9 @@ func (a *AdminOAuthClientsAPIService) CreateAuthorizationDetailsTypeExecute(r Ap
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/authorization-details-types"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -748,6 +760,9 @@ func (a *AdminOAuthClientsAPIService) CreateClientExecute(r ApiCreateClientReque
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -873,7 +888,13 @@ func (a *AdminOAuthClientsAPIService) DeleteAuthorizationDetailsTypeExecute(r Ap
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.typeId, "typeId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"typeId"+"}", url.PathEscape(parameterValueToString(r.typeId, "typeId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -994,7 +1015,13 @@ func (a *AdminOAuthClientsAPIService) DeleteClientExecute(r ApiDeleteClientReque
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1113,7 +1140,13 @@ func (a *AdminOAuthClientsAPIService) DisableClientExecute(r ApiDisableClientReq
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}/disable"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1234,7 +1267,13 @@ func (a *AdminOAuthClientsAPIService) EnableClientExecute(r ApiEnableClientReque
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}/enable"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1353,7 +1392,13 @@ func (a *AdminOAuthClientsAPIService) GetAuthorizationDetailsTypeExecute(r ApiGe
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.typeId, "typeId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"typeId"+"}", url.PathEscape(parameterValueToString(r.typeId, "typeId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1472,7 +1517,13 @@ func (a *AdminOAuthClientsAPIService) GetClientExecute(r ApiGetClientRequest) (*
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1590,6 +1641,9 @@ func (a *AdminOAuthClientsAPIService) ListAuthorizationDetailsTypesExecute(r Api
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/authorization-details-types"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1708,7 +1762,13 @@ func (a *AdminOAuthClientsAPIService) ListClientScopesExecute(r ApiListClientSco
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1852,6 +1912,9 @@ func (a *AdminOAuthClientsAPIService) ListClientsExecute(r ApiListClientsRequest
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1996,7 +2059,13 @@ func (a *AdminOAuthClientsAPIService) PatchAdminClientsUpdateBrandingExecute(r A
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}/branding"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2125,7 +2194,13 @@ func (a *AdminOAuthClientsAPIService) PatchClientExecute(r ApiPatchClientRequest
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2257,7 +2332,13 @@ func (a *AdminOAuthClientsAPIService) PutAdminClientsUpdateBrandingExecute(r Api
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}/branding"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2380,7 +2461,13 @@ func (a *AdminOAuthClientsAPIService) RotateClientSecretExecute(r ApiRotateClien
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}/rotate-secret"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2507,7 +2594,13 @@ func (a *AdminOAuthClientsAPIService) SetClientScopesExecute(r ApiSetClientScope
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}/scopes"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2637,7 +2730,13 @@ func (a *AdminOAuthClientsAPIService) UpdateAuthorizationDetailsTypeExecute(r Ap
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/authorization-details-types/{typeId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.typeId, "typeId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"typeId"+"}", url.PathEscape(parameterValueToString(r.typeId, "typeId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2769,7 +2868,13 @@ func (a *AdminOAuthClientsAPIService) UpdateClientExecute(r ApiUpdateClientReque
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/clients/{clientId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.clientId, "clientId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"clientId"+"}", url.PathEscape(parameterValueToString(r.clientId, "clientId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

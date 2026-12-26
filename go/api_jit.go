@@ -265,7 +265,13 @@ func (a *JitAPIService) ApproveRequestExecute(r ApiApproveRequestRequest) (*Appr
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/jit/approve/{requestId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.requestId, "requestId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"requestId"+"}", url.PathEscape(parameterValueToString(r.requestId, "requestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -372,7 +378,13 @@ func (a *JitAPIService) CompleteTaskExecute(r ApiCompleteTaskRequest) (*Complete
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/jit/task/{taskId}/complete"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.taskId, "taskId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"taskId"+"}", url.PathEscape(parameterValueToString(r.taskId, "taskId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -491,6 +503,9 @@ func (a *JitAPIService) CreateTaskExecute(r ApiCreateTaskRequest) (*CreateTaskRe
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/jit/task"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -603,7 +618,13 @@ func (a *JitAPIService) DenyRequestExecute(r ApiDenyRequestRequest) (*DenyReques
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/jit/deny/{requestId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.requestId, "requestId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"requestId"+"}", url.PathEscape(parameterValueToString(r.requestId, "requestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -710,7 +731,13 @@ func (a *JitAPIService) EvaluateTaskExecute(r ApiEvaluateTaskRequest) (map[strin
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.taskId, "taskId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"taskId"+"}", url.PathEscape(parameterValueToString(r.taskId, "taskId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -817,7 +844,13 @@ func (a *JitAPIService) GetRequestStatusExecute(r ApiGetRequestStatusRequest) (*
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/jit/request/{requestId}/status"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.requestId, "requestId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"requestId"+"}", url.PathEscape(parameterValueToString(r.requestId, "requestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -924,7 +957,13 @@ func (a *JitAPIService) GetRequestTokenExecute(r ApiGetRequestTokenRequest) (*Ge
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/jit/request/{requestId}/token"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.requestId, "requestId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"requestId"+"}", url.PathEscape(parameterValueToString(r.requestId, "requestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1031,7 +1070,13 @@ func (a *JitAPIService) JitPendingRequestExecute(r ApiJitPendingRequestRequest) 
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/jit/pending/{requestId}"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.requestId, "requestId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"requestId"+"}", url.PathEscape(parameterValueToString(r.requestId, "requestId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1143,6 +1188,9 @@ func (a *JitAPIService) JitRedeemExecute(r ApiJitRedeemRequest) (*JitRedeemRespo
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/jit/redeem"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1246,6 +1294,9 @@ func (a *JitAPIService) ListPendingRequestsExecute(r ApiListPendingRequestsReque
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/jit/pending"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1370,6 +1421,9 @@ func (a *JitAPIService) RequestPermissionExecute(r ApiRequestPermissionRequest) 
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/jit/request"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

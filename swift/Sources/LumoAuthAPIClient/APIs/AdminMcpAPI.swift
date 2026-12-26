@@ -38,10 +38,9 @@ open class AdminMcpAPI {
      - parameter mcpServerWrite: (body)  
      - returns: RequestBuilder<AdminMcpServersCreateResponse> 
      */
-    open class func adminMcpServersCreateWithRequestBuilder(orgId: String, mcpServerWrite: McpServerWrite) -> RequestBuilder<AdminMcpServersCreateResponse> {
+    open class func adminMcpServersCreateWithRequestBuilder(orgId: String, mcpServerWrite: McpServerWrite) throws -> RequestBuilder<AdminMcpServersCreateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: mcpServerWrite)
@@ -84,13 +83,11 @@ open class AdminMcpAPI {
      - parameter serverId: (path)  
      - returns: RequestBuilder<MessageResponse> 
      */
-    open class func adminMcpServersDeleteWithRequestBuilder(orgId: String, serverId: String) -> RequestBuilder<MessageResponse> {
+    open class func adminMcpServersDeleteWithRequestBuilder(orgId: String, serverId: String) throws -> RequestBuilder<MessageResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -133,13 +130,11 @@ open class AdminMcpAPI {
      - parameter serverId: (path)  
      - returns: RequestBuilder<AdminMcpServersGetResponse> 
      */
-    open class func adminMcpServersGetWithRequestBuilder(orgId: String, serverId: String) -> RequestBuilder<AdminMcpServersGetResponse> {
+    open class func adminMcpServersGetWithRequestBuilder(orgId: String, serverId: String) throws -> RequestBuilder<AdminMcpServersGetResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -184,13 +179,11 @@ open class AdminMcpAPI {
      - parameter agentId: (query) Only the grants of this agent (agentId or numeric id). (optional)
      - returns: RequestBuilder<AdminMcpServersGrantsListResponse> 
      */
-    open class func adminMcpServersGrantsListWithRequestBuilder(orgId: String, serverId: String, agentId: String? = nil) -> RequestBuilder<AdminMcpServersGrantsListResponse> {
+    open class func adminMcpServersGrantsListWithRequestBuilder(orgId: String, serverId: String, agentId: String? = nil) throws -> RequestBuilder<AdminMcpServersGrantsListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -238,16 +231,13 @@ open class AdminMcpAPI {
      - parameter agentId: (path)  
      - returns: RequestBuilder<AdminMcpServersGrantsRemoveResponse> 
      */
-    open class func adminMcpServersGrantsRemoveWithRequestBuilder(orgId: String, serverId: String, agentId: String) -> RequestBuilder<AdminMcpServersGrantsRemoveResponse> {
+    open class func adminMcpServersGrantsRemoveWithRequestBuilder(orgId: String, serverId: String, agentId: String) throws -> RequestBuilder<AdminMcpServersGrantsRemoveResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
-        let agentIdPreEscape = "\(APIHelper.mapValueToPathItem(agentId))"
-        let agentIdPostEscape = agentIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let agentIdPostEscape = try APIHelper.escapePathParameter("agentId", agentId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{agentId}", with: agentIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -294,16 +284,13 @@ open class AdminMcpAPI {
      - parameter adminMcpServersGrantsSetRequest: (body)  
      - returns: RequestBuilder<AdminMcpServersGrantsSetResponse> 
      */
-    open class func adminMcpServersGrantsSetWithRequestBuilder(orgId: String, serverId: String, agentId: String, adminMcpServersGrantsSetRequest: AdminMcpServersGrantsSetRequest) -> RequestBuilder<AdminMcpServersGrantsSetResponse> {
+    open class func adminMcpServersGrantsSetWithRequestBuilder(orgId: String, serverId: String, agentId: String, adminMcpServersGrantsSetRequest: AdminMcpServersGrantsSetRequest) throws -> RequestBuilder<AdminMcpServersGrantsSetResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/{agentId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
-        let agentIdPreEscape = "\(APIHelper.mapValueToPathItem(agentId))"
-        let agentIdPostEscape = agentIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let agentIdPostEscape = try APIHelper.escapePathParameter("agentId", agentId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{agentId}", with: agentIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminMcpServersGrantsSetRequest)
@@ -350,10 +337,9 @@ open class AdminMcpAPI {
      - parameter search: (query) MCP servers whose name, server ID or resource URI contains this text (case-sensitive). (optional)
      - returns: RequestBuilder<AdminMcpServersListResponse> 
      */
-    open class func adminMcpServersListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil) -> RequestBuilder<AdminMcpServersListResponse> {
+    open class func adminMcpServersListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, search: String? = nil) throws -> RequestBuilder<AdminMcpServersListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -404,13 +390,11 @@ open class AdminMcpAPI {
      - parameter adminMcpServersServerKeyCreateRequest: (body)  (optional)
      - returns: RequestBuilder<AdminMcpServersServerKeyCreateResponse> 
      */
-    open class func adminMcpServersServerKeyCreateWithRequestBuilder(orgId: String, serverId: String, adminMcpServersServerKeyCreateRequest: AdminMcpServersServerKeyCreateRequest? = nil) -> RequestBuilder<AdminMcpServersServerKeyCreateResponse> {
+    open class func adminMcpServersServerKeyCreateWithRequestBuilder(orgId: String, serverId: String, adminMcpServersServerKeyCreateRequest: AdminMcpServersServerKeyCreateRequest? = nil) throws -> RequestBuilder<AdminMcpServersServerKeyCreateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminMcpServersServerKeyCreateRequest)
@@ -454,13 +438,11 @@ open class AdminMcpAPI {
      - parameter serverId: (path)  
      - returns: RequestBuilder<MessageResponse> 
      */
-    open class func adminMcpServersServerKeyRevokeWithRequestBuilder(orgId: String, serverId: String) -> RequestBuilder<MessageResponse> {
+    open class func adminMcpServersServerKeyRevokeWithRequestBuilder(orgId: String, serverId: String) throws -> RequestBuilder<MessageResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/server-key"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -506,13 +488,11 @@ open class AdminMcpAPI {
      - parameter adminMcpServersToolsApproveRequest: (body)  
      - returns: RequestBuilder<AdminMcpServersToolsApproveResponse> 
      */
-    open class func adminMcpServersToolsApproveWithRequestBuilder(orgId: String, serverId: String, adminMcpServersToolsApproveRequest: AdminMcpServersToolsApproveRequest) -> RequestBuilder<AdminMcpServersToolsApproveResponse> {
+    open class func adminMcpServersToolsApproveWithRequestBuilder(orgId: String, serverId: String, adminMcpServersToolsApproveRequest: AdminMcpServersToolsApproveRequest) throws -> RequestBuilder<AdminMcpServersToolsApproveResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/approve"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminMcpServersToolsApproveRequest)
@@ -558,13 +538,11 @@ open class AdminMcpAPI {
      - parameter adminMcpServersToolsKindRequest: (body)  
      - returns: RequestBuilder<MessageResponse> 
      */
-    open class func adminMcpServersToolsKindWithRequestBuilder(orgId: String, serverId: String, adminMcpServersToolsKindRequest: AdminMcpServersToolsKindRequest) -> RequestBuilder<MessageResponse> {
+    open class func adminMcpServersToolsKindWithRequestBuilder(orgId: String, serverId: String, adminMcpServersToolsKindRequest: AdminMcpServersToolsKindRequest) throws -> RequestBuilder<MessageResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools/kind"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminMcpServersToolsKindRequest)
@@ -629,13 +607,11 @@ open class AdminMcpAPI {
      - parameter state: (query) Only tools in this state. &#x60;waiting&#x60; &#x3D; new or changed. (optional)
      - returns: RequestBuilder<AdminMcpServersToolsListResponse> 
      */
-    open class func adminMcpServersToolsListWithRequestBuilder(orgId: String, serverId: String, include: Include_adminMcpServersToolsList? = nil, state: State_adminMcpServersToolsList? = nil) -> RequestBuilder<AdminMcpServersToolsListResponse> {
+    open class func adminMcpServersToolsListWithRequestBuilder(orgId: String, serverId: String, include: Include_adminMcpServersToolsList? = nil, state: State_adminMcpServersToolsList? = nil) throws -> RequestBuilder<AdminMcpServersToolsListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/tools"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -683,13 +659,11 @@ open class AdminMcpAPI {
      - parameter serverId: (path)  
      - returns: RequestBuilder<AdminMcpServersUserGrantsListResponse> 
      */
-    open class func adminMcpServersUserGrantsListWithRequestBuilder(orgId: String, serverId: String) -> RequestBuilder<AdminMcpServersUserGrantsListResponse> {
+    open class func adminMcpServersUserGrantsListWithRequestBuilder(orgId: String, serverId: String) throws -> RequestBuilder<AdminMcpServersUserGrantsListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -734,16 +708,13 @@ open class AdminMcpAPI {
      - parameter userId: (path)  
      - returns: RequestBuilder<AdminMcpServersUserGrantsRemoveResponse> 
      */
-    open class func adminMcpServersUserGrantsRemoveWithRequestBuilder(orgId: String, serverId: String, userId: String) -> RequestBuilder<AdminMcpServersUserGrantsRemoveResponse> {
+    open class func adminMcpServersUserGrantsRemoveWithRequestBuilder(orgId: String, serverId: String, userId: String) throws -> RequestBuilder<AdminMcpServersUserGrantsRemoveResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
-        let userIdPreEscape = "\(APIHelper.mapValueToPathItem(userId))"
-        let userIdPostEscape = userIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let userIdPostEscape = try APIHelper.escapePathParameter("userId", userId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{userId}", with: userIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -791,16 +762,13 @@ open class AdminMcpAPI {
      - parameter adminMcpServersGrantsSetRequest: (body)  
      - returns: RequestBuilder<AdminMcpServersUserGrantsSetResponse> 
      */
-    open class func adminMcpServersUserGrantsSetWithRequestBuilder(orgId: String, serverId: String, userId: String, adminMcpServersGrantsSetRequest: AdminMcpServersGrantsSetRequest) -> RequestBuilder<AdminMcpServersUserGrantsSetResponse> {
+    open class func adminMcpServersUserGrantsSetWithRequestBuilder(orgId: String, serverId: String, userId: String, adminMcpServersGrantsSetRequest: AdminMcpServersGrantsSetRequest) throws -> RequestBuilder<AdminMcpServersUserGrantsSetResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
-        let userIdPreEscape = "\(APIHelper.mapValueToPathItem(userId))"
-        let userIdPostEscape = userIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let userIdPostEscape = try APIHelper.escapePathParameter("userId", userId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{userId}", with: userIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminMcpServersGrantsSetRequest)
@@ -846,13 +814,11 @@ open class AdminMcpAPI {
      - parameter mcpServerWrite: (body)  
      - returns: RequestBuilder<AdminMcpServersCreateResponse> 
      */
-    open class func patchAdminMcpServersUpdateWithRequestBuilder(orgId: String, serverId: String, mcpServerWrite: McpServerWrite) -> RequestBuilder<AdminMcpServersCreateResponse> {
+    open class func patchAdminMcpServersUpdateWithRequestBuilder(orgId: String, serverId: String, mcpServerWrite: McpServerWrite) throws -> RequestBuilder<AdminMcpServersCreateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: mcpServerWrite)
@@ -897,13 +863,11 @@ open class AdminMcpAPI {
      - parameter mcpServerWrite: (body)  
      - returns: RequestBuilder<AdminMcpServersCreateResponse> 
      */
-    open class func putAdminMcpServersUpdateWithRequestBuilder(orgId: String, serverId: String, mcpServerWrite: McpServerWrite) -> RequestBuilder<AdminMcpServersCreateResponse> {
+    open class func putAdminMcpServersUpdateWithRequestBuilder(orgId: String, serverId: String, mcpServerWrite: McpServerWrite) throws -> RequestBuilder<AdminMcpServersCreateResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let serverIdPreEscape = "\(APIHelper.mapValueToPathItem(serverId))"
-        let serverIdPostEscape = serverIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let serverIdPostEscape = try APIHelper.escapePathParameter("serverId", serverId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{serverId}", with: serverIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: mcpServerWrite)

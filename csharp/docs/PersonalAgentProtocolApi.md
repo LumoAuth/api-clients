@@ -42,8 +42,8 @@ namespace Example
             config.Password = "YOUR_PASSWORD";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new PersonalAgentProtocolApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var endPoppySessionRequest = new EndPoppySessionRequest(); // EndPoppySessionRequest | 
@@ -143,8 +143,8 @@ namespace Example
             Configuration config = new Configuration();
             config.BasePath = "https://app.lumoauth.dev";
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new PersonalAgentProtocolApi(httpClient, config, httpClientHandler);
             var domain = "domain_example";  // string | A Company domain of the organization, such as example.com.
             var orgId = "orgId_example";  // string | 
@@ -241,8 +241,8 @@ namespace Example
             Configuration config = new Configuration();
             config.BasePath = "https://app.lumoauth.dev";
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new PersonalAgentProtocolApi(httpClient, config, httpClientHandler);
             var domain = "domain_example";  // string | 
             var orgId = "orgId_example";  // string | 
@@ -343,8 +343,8 @@ namespace Example
             config.Password = "YOUR_PASSWORD";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new PersonalAgentProtocolApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var endPoppySessionRequest = new EndPoppySessionRequest(); // EndPoppySessionRequest | 
@@ -447,8 +447,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new PersonalAgentProtocolApi(httpClient, config, httpClientHandler);
             var poppySession = "poppySession_example";  // string | The Session JWT of this request (specification 5.2).
             var poppyVersion = 1.0;  // string | 
@@ -552,8 +552,8 @@ namespace Example
             config.AccessToken = "YOUR_BEARER_TOKEN";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new PersonalAgentProtocolApi(httpClient, config, httpClientHandler);
             var poppySession = "poppySession_example";  // string | 
             var poppyVersion = 1.0;  // string | 
@@ -657,8 +657,8 @@ namespace Example
             config.Password = "YOUR_PASSWORD";
 
             // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
+            HttpClientHandler httpClientHandler = new HttpClientHandler { AllowAutoRedirect = false };
+            HttpClient httpClient = new HttpClient(httpClientHandler);
             var apiInstance = new PersonalAgentProtocolApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var poppyVerifyRequest = new PoppyVerifyRequest(); // PoppyVerifyRequest | 

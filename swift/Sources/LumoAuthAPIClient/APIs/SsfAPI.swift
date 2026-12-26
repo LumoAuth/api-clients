@@ -37,10 +37,9 @@ open class SsfAPI {
      - parameter createStreamConfigRequest: (body)  
      - returns: RequestBuilder<SsfStream> 
      */
-    open class func createStreamConfigWithRequestBuilder(orgId: String, createStreamConfigRequest: CreateStreamConfigRequest) -> RequestBuilder<SsfStream> {
+    open class func createStreamConfigWithRequestBuilder(orgId: String, createStreamConfigRequest: CreateStreamConfigRequest) throws -> RequestBuilder<SsfStream> {
         var localVariablePath = "/orgs/{orgId}/api/v1/ssf/stream"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createStreamConfigRequest)
@@ -83,10 +82,9 @@ open class SsfAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<Void> 
      */
-    open class func deleteStreamConfigWithRequestBuilder(streamId: String, orgId: String) -> RequestBuilder<Void> {
+    open class func deleteStreamConfigWithRequestBuilder(streamId: String, orgId: String) throws -> RequestBuilder<Void> {
         var localVariablePath = "/orgs/{orgId}/api/v1/ssf/stream"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -133,10 +131,9 @@ open class SsfAPI {
      - parameter streamId: (query)  (optional)
      - returns: RequestBuilder<GetStreamConfig200Response> 
      */
-    open class func getStreamConfigWithRequestBuilder(orgId: String, streamId: String? = nil) -> RequestBuilder<GetStreamConfig200Response> {
+    open class func getStreamConfigWithRequestBuilder(orgId: String, streamId: String? = nil) throws -> RequestBuilder<GetStreamConfig200Response> {
         var localVariablePath = "/orgs/{orgId}/api/v1/ssf/stream"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -183,10 +180,9 @@ open class SsfAPI {
      - parameter verifyStreamRequest: (body)  (optional)
      - returns: RequestBuilder<Void> 
      */
-    open class func verifyStreamWithRequestBuilder(orgId: String, verifyStreamRequest: VerifyStreamRequest? = nil) -> RequestBuilder<Void> {
+    open class func verifyStreamWithRequestBuilder(orgId: String, verifyStreamRequest: VerifyStreamRequest? = nil) throws -> RequestBuilder<Void> {
         var localVariablePath = "/orgs/{orgId}/api/v1/ssf/verify"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: verifyStreamRequest)

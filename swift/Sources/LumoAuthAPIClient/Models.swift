@@ -69,6 +69,19 @@ public enum ErrorResponse: Error {
     case error(Int, Data?, URLResponse?, Error)
 }
 
+/// The text of the error names neither the URL nor the headers: a path parameter can be a secret.
+extension ErrorResponse: CustomStringConvertible, CustomDebugStringConvertible {
+    public var description: String {
+        guard case let .error(code, _, _, error) = self else { return "ErrorResponse" }
+        let cause = error as NSError
+        // The description of an error of URLSession names the URL.
+        let reason = cause.domain == NSURLErrorDomain ? "\(cause.domain) \(cause.code)" : "\(error)"
+        return "ErrorResponse \(code): \(reason)"
+    }
+
+    public var debugDescription: String { return description }
+}
+
 public enum DownloadException: Error {
     case responseDataMissing
     case responseFailed

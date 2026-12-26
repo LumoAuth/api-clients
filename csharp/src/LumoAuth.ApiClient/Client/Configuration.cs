@@ -53,6 +53,14 @@ namespace LumoAuth.ApiClient.Client
         public static readonly ExceptionFactory DefaultExceptionFactory = (methodName, response) =>
         {
             var status = (int)response.StatusCode;
+            // A 3xx is an error too: redirects are not followed. The body of the answer repeats the
+            // URL, which can hold a secret, so the message leaves it out.
+            if (status >= 300 && status < 400)
+            {
+                return new ApiException(status,
+                    string.Format("Error calling {0}: the API answered with a redirect", methodName),
+                    response.RawContent, response.Headers);
+            }
             if (status >= 400)
             {
                 return new ApiException(status,

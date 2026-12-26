@@ -43,7 +43,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling WellKnownApi.get_authorization_server_metadata"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/.well-known/oauth-authorization-server'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/.well-known/oauth-authorization-server'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -106,7 +106,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling WellKnownApi.get_jwks"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/.well-known/jwks.json'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/.well-known/jwks.json'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -169,7 +169,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling WellKnownApi.get_openid_configuration"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/.well-known/openid-configuration'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/.well-known/openid-configuration'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -230,7 +230,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling WellKnownApi.get_ssf_configuration"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/.well-known/ssf-configuration'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/.well-known/ssf-configuration'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -293,7 +293,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling WellKnownApi.oauth_cli_client_metadata"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/.well-known/lumoauth-cli.json'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

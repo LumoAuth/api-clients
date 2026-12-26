@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -40,7 +40,7 @@ export const OIDCApiAxiosParamCreator = function (configuration?: Configuration)
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('checkSession', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/oauth/check_session`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -74,7 +74,7 @@ export const OIDCApiAxiosParamCreator = function (configuration?: Configuration)
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('logout', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/oauth/logout`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -108,7 +108,7 @@ export const OIDCApiAxiosParamCreator = function (configuration?: Configuration)
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('logoutPost', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/oauth/logout`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -142,7 +142,7 @@ export const OIDCApiAxiosParamCreator = function (configuration?: Configuration)
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('userinfo', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/oauth/userinfo`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -180,7 +180,7 @@ export const OIDCApiAxiosParamCreator = function (configuration?: Configuration)
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('userinfoPost', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/oauth/userinfo`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

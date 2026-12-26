@@ -43,7 +43,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling OAuthApi.authorize"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/authorize'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/authorize'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -136,7 +136,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'scope' when calling OAuthApi.backchannel_authorize"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/bc-authorize'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/bc-authorize'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -223,7 +223,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'check_email_first_request' when calling OAuthApi.check_email_first"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/check-email'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/check-email'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -305,7 +305,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling OAuthApi.device_authorization"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/device_authorization'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/device_authorization'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -386,7 +386,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'client_id' when calling OAuthApi.get_client_configuration"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/connect/register/{clientId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/connect/register/{clientId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -449,7 +449,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling OAuthApi.get_device_verification"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/device'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/device'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -512,7 +512,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling OAuthApi.get_org_selection"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/org-select'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/org-select'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -595,7 +595,7 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for \"token_type_hint\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/introspect'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/introspect'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -701,7 +701,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling OAuthApi.par"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/par'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/par'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -791,7 +791,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'register_client_request' when calling OAuthApi.register_client"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/connect/register'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/connect/register'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -865,7 +865,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'request_magic_link_request' when calling OAuthApi.request_magic_link"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/magic-link'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/magic-link'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -953,7 +953,7 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for \"token_type_hint\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/revoke'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/revoke'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1033,7 +1033,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'provider' when calling OAuthApi.social_callback"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/social/{provider}/callback'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'provider' + '}', CGI.escape(provider.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/social/{provider}/callback'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'provider' + '}', @api_client.escape_path_param('provider', provider))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1100,7 +1100,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'provider' when calling OAuthApi.social_callback_post"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/social/{provider}/callback'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'provider' + '}', CGI.escape(provider.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/social/{provider}/callback'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'provider' + '}', @api_client.escape_path_param('provider', provider))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1167,7 +1167,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'provider' when calling OAuthApi.social_login"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/social/{provider}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'provider' + '}', CGI.escape(provider.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/social/{provider}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'provider' + '}', @api_client.escape_path_param('provider', provider))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1228,7 +1228,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling OAuthApi.submit_authorization"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/authorize'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/authorize'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1291,7 +1291,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling OAuthApi.submit_device_verification"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/device'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/device'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1360,7 +1360,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'submit_login_json_request' when calling OAuthApi.submit_login_json"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/login/json'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/login/json'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1428,7 +1428,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling OAuthApi.submit_org_selection"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/org-select'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/org-select'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1537,7 +1537,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'grant_type' when calling OAuthApi.token"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/oauth/token'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/oauth/token'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

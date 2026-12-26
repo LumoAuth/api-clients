@@ -56,7 +56,7 @@ pub async fn create_stream_config(configuration: &configuration::Configuration, 
     let p_org_id = org_id;
     let p_create_stream_config_request = create_stream_config_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/ssf/stream", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/ssf/stream", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -86,7 +86,7 @@ pub async fn create_stream_config(configuration: &configuration::Configuration, 
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -105,7 +105,7 @@ pub async fn delete_stream_config(configuration: &configuration::Configuration, 
     let p_stream_id = stream_id;
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/ssf/stream", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/ssf/stream", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     req_builder = req_builder.query(&[("stream_id", &p_stream_id.to_string())]);
@@ -129,7 +129,7 @@ pub async fn delete_stream_config(configuration: &configuration::Configuration, 
 
     let status = resp.status();
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         Ok(())
     } else {
         let content = resp.text().await?;
@@ -144,7 +144,7 @@ pub async fn get_stream_config(configuration: &configuration::Configuration, org
     let p_org_id = org_id;
     let p_stream_id = stream_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/ssf/stream", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/ssf/stream", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_stream_id {
@@ -176,7 +176,7 @@ pub async fn get_stream_config(configuration: &configuration::Configuration, org
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -196,7 +196,7 @@ pub async fn verify_stream(configuration: &configuration::Configuration, org_id:
     let p_org_id = org_id;
     let p_verify_stream_request = verify_stream_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/ssf/verify", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/ssf/verify", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -220,7 +220,7 @@ pub async fn verify_stream(configuration: &configuration::Configuration, org_id:
 
     let status = resp.status();
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         Ok(())
     } else {
         let content = resp.text().await?;

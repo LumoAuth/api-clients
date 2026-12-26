@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -61,7 +61,7 @@ export const MfaApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('createMfaChallenge', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/mfa/challenges`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -109,8 +109,8 @@ export const MfaApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'id' is not null or undefined
             assertParamExists('deleteAuthenticator', 'id', id)
             const localVarPath = `/orgs/{orgId}/api/v1/me/authenticators/{id}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"id"}}`, encodePathParameter("id", id));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -158,8 +158,8 @@ export const MfaApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'type' is not null or undefined
             assertParamExists('enrollAuthenticator', 'type', type)
             const localVarPath = `/orgs/{orgId}/api/v1/me/authenticators/{type}/enroll`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"type"}}`, encodeURIComponent(String(type)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"type"}}`, encodePathParameter("type", type));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -203,7 +203,7 @@ export const MfaApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('generateRecoveryCodes', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/me/recovery-codes`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -247,8 +247,8 @@ export const MfaApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'id' is not null or undefined
             assertParamExists('getMfaChallenge', 'id', id)
             const localVarPath = `/orgs/{orgId}/api/v1/mfa/challenges/{id}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"id"}}`, encodePathParameter("id", id));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -289,7 +289,7 @@ export const MfaApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('getRecoveryCodeStatus', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/me/recovery-codes`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -330,7 +330,7 @@ export const MfaApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('listMyAuthenticators', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/me/authenticators`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -371,7 +371,7 @@ export const MfaApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('listTrustedDevices', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/me/trusted-devices`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -415,8 +415,8 @@ export const MfaApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'id' is not null or undefined
             assertParamExists('revokeTrustedDevice', 'id', id)
             const localVarPath = `/orgs/{orgId}/api/v1/me/trusted-devices/{id}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"id"}}`, encodePathParameter("id", id));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -463,8 +463,8 @@ export const MfaApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'updateAuthenticatorRequest' is not null or undefined
             assertParamExists('updateAuthenticator', 'updateAuthenticatorRequest', updateAuthenticatorRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/me/authenticators/{id}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"id"}}`, encodePathParameter("id", id));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -512,8 +512,8 @@ export const MfaApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'id' is not null or undefined
             assertParamExists('verifyAuthenticator', 'id', id)
             const localVarPath = `/orgs/{orgId}/api/v1/me/authenticators/{id}/verify`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"id"}}`, encodePathParameter("id", id));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -563,8 +563,8 @@ export const MfaApiAxiosParamCreator = function (configuration?: Configuration) 
             // verify required parameter 'verifyMfaChallengeRequest' is not null or undefined
             assertParamExists('verifyMfaChallenge', 'verifyMfaChallengeRequest', verifyMfaChallengeRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/mfa/challenges/{id}/verify`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"id"}}`, encodePathParameter("id", id));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

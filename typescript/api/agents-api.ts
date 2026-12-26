@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -90,7 +90,7 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('actionRecordKeys', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/.well-known/action-record-keys.json`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -128,8 +128,8 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'token' is not null or undefined
             assertParamExists('agentApprovalRedeem', 'token', token)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/me/approvals/{token}/redeem`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"token"}}`, encodeURIComponent(String(token)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"token"}}`, encodePathParameter("token", token));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -176,7 +176,7 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'agentsMeToolCallsRequest' is not null or undefined
             assertParamExists('agentsMeToolCalls', 'agentsMeToolCallsRequest', agentsMeToolCallsRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/me/tool-calls`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -223,7 +223,7 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'askRequest' is not null or undefined
             assertParamExists('ask', 'askRequest', askRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/ask`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -273,8 +273,8 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'attestRequest' is not null or undefined
             assertParamExists('attest', 'attestRequest', attestRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/{agentId}/attest`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"agentId"}}`, encodeURIComponent(String(agentId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"agentId"}}`, encodePathParameter("agentId", agentId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -321,7 +321,7 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'authorizeMcpRequest' is not null or undefined
             assertParamExists('authorizeMcp', 'authorizeMcpRequest', authorizeMcpRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/me/mcp/authorize`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -367,7 +367,7 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'createApprovalRequest' is not null or undefined
             assertParamExists('createApproval', 'createApprovalRequest', createApprovalRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/me/approvals`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -414,8 +414,8 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'agentId' is not null or undefined
             assertParamExists('getAgentCard', 'agentId', agentId)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/{agentId}/agent-card`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"agentId"}}`, encodeURIComponent(String(agentId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"agentId"}}`, encodePathParameter("agentId", agentId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -451,8 +451,8 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'token' is not null or undefined
             assertParamExists('getApprovalStatus', 'token', token)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/me/approvals/{token}/status`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"token"}}`, encodeURIComponent(String(token)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"token"}}`, encodePathParameter("token", token));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -493,7 +493,7 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('getCurrentAgent', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/me`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -537,7 +537,7 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'pollAgentEnrollmentRequest' is not null or undefined
             assertParamExists('pollAgentEnrollment', 'pollAgentEnrollmentRequest', pollAgentEnrollmentRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/enrollments/token`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -577,7 +577,7 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'registerAgentRequest' is not null or undefined
             assertParamExists('registerAgent', 'registerAgentRequest', registerAgentRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/register`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -624,7 +624,7 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'adminAgentsReportUsageRequest' is not null or undefined
             assertParamExists('reportAgentUsage', 'adminAgentsReportUsageRequest', adminAgentsReportUsageRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/me/usage`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -671,7 +671,7 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'startAgentEnrollmentRequest' is not null or undefined
             assertParamExists('startAgentEnrollment', 'startAgentEnrollmentRequest', startAgentEnrollmentRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/enrollments`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -711,7 +711,7 @@ export const AgentsApiAxiosParamCreator = function (configuration?: Configuratio
             // verify required parameter 'requestBody' is not null or undefined
             assertParamExists('verifyAgentCard', 'requestBody', requestBody)
             const localVarPath = `/orgs/{orgId}/api/v1/agents/agent-card/verify`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

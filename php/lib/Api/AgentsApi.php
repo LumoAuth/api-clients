@@ -208,14 +208,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -238,11 +238,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -311,7 +307,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -331,11 +336,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -377,7 +378,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -450,7 +451,7 @@ class AgentsApi
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AgentApprovalRedeemResponse
      */
-    public function agentApprovalRedeem($orgId, $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
+    public function agentApprovalRedeem($orgId, #[\SensitiveParameter] $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
     {
         list($response) = $this->agentApprovalRedeemWithHttpInfo($orgId, $token, $agentApprovalRedeemRequest, $contentType);
         return $response;
@@ -470,7 +471,7 @@ class AgentsApi
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AgentApprovalRedeemResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function agentApprovalRedeemWithHttpInfo($orgId, $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
+    public function agentApprovalRedeemWithHttpInfo($orgId, #[\SensitiveParameter] $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
     {
         $request = $this->agentApprovalRedeemRequest($orgId, $token, $agentApprovalRedeemRequest, $contentType);
 
@@ -480,14 +481,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -510,11 +511,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -556,7 +553,7 @@ class AgentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function agentApprovalRedeemAsync($orgId, $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
+    public function agentApprovalRedeemAsync($orgId, #[\SensitiveParameter] $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
     {
         return $this->agentApprovalRedeemAsyncWithHttpInfo($orgId, $token, $agentApprovalRedeemRequest, $contentType)
             ->then(
@@ -579,7 +576,7 @@ class AgentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function agentApprovalRedeemAsyncWithHttpInfo($orgId, $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
+    public function agentApprovalRedeemAsyncWithHttpInfo($orgId, #[\SensitiveParameter] $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AgentApprovalRedeemResponse';
         $request = $this->agentApprovalRedeemRequest($orgId, $token, $agentApprovalRedeemRequest, $contentType);
@@ -587,7 +584,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -607,11 +613,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -631,7 +633,7 @@ class AgentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function agentApprovalRedeemRequest($orgId, $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
+    public function agentApprovalRedeemRequest($orgId, #[\SensitiveParameter] $token, $agentApprovalRedeemRequest = null, string $contentType = self::contentTypes['agentApprovalRedeem'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -663,7 +665,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -671,7 +673,7 @@ class AgentsApi
         if ($token !== null) {
             $resourcePath = str_replace(
                 '{' . 'token' . '}',
-                ObjectSerializer::toPathValue($token),
+                ObjectSerializer::toPathValue($token, 'token'),
                 $resourcePath
             );
         }
@@ -788,14 +790,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -818,11 +820,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -893,7 +891,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -913,11 +920,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -967,7 +970,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -1084,14 +1087,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -1114,11 +1117,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -1189,7 +1188,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1209,11 +1217,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -1263,7 +1267,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -1382,14 +1386,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -1412,11 +1416,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -1489,7 +1489,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1509,11 +1518,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -1571,7 +1576,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -1579,7 +1584,7 @@ class AgentsApi
         if ($agentId !== null) {
             $resourcePath = str_replace(
                 '{' . 'agentId' . '}',
-                ObjectSerializer::toPathValue($agentId),
+                ObjectSerializer::toPathValue($agentId, 'agentId'),
                 $resourcePath
             );
         }
@@ -1696,14 +1701,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -1726,11 +1731,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -1801,7 +1802,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -1821,11 +1831,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -1875,7 +1881,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -1988,14 +1994,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -2024,11 +2030,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -2103,7 +2105,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2123,11 +2134,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -2177,7 +2184,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -2294,14 +2301,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -2324,11 +2331,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -2399,7 +2402,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2419,11 +2431,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -2473,7 +2481,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -2481,7 +2489,7 @@ class AgentsApi
         if ($agentId !== null) {
             $resourcePath = str_replace(
                 '{' . 'agentId' . '}',
-                ObjectSerializer::toPathValue($agentId),
+                ObjectSerializer::toPathValue($agentId, 'agentId'),
                 $resourcePath
             );
         }
@@ -2551,7 +2559,7 @@ class AgentsApi
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\GetApprovalStatusResponse
      */
-    public function getApprovalStatus($orgId, $token, string $contentType = self::contentTypes['getApprovalStatus'][0])
+    public function getApprovalStatus($orgId, #[\SensitiveParameter] $token, string $contentType = self::contentTypes['getApprovalStatus'][0])
     {
         list($response) = $this->getApprovalStatusWithHttpInfo($orgId, $token, $contentType);
         return $response;
@@ -2568,7 +2576,7 @@ class AgentsApi
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\GetApprovalStatusResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getApprovalStatusWithHttpInfo($orgId, $token, string $contentType = self::contentTypes['getApprovalStatus'][0])
+    public function getApprovalStatusWithHttpInfo($orgId, #[\SensitiveParameter] $token, string $contentType = self::contentTypes['getApprovalStatus'][0])
     {
         $request = $this->getApprovalStatusRequest($orgId, $token, $contentType);
 
@@ -2578,14 +2586,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -2608,11 +2616,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -2651,7 +2655,7 @@ class AgentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getApprovalStatusAsync($orgId, $token, string $contentType = self::contentTypes['getApprovalStatus'][0])
+    public function getApprovalStatusAsync($orgId, #[\SensitiveParameter] $token, string $contentType = self::contentTypes['getApprovalStatus'][0])
     {
         return $this->getApprovalStatusAsyncWithHttpInfo($orgId, $token, $contentType)
             ->then(
@@ -2671,7 +2675,7 @@ class AgentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getApprovalStatusAsyncWithHttpInfo($orgId, $token, string $contentType = self::contentTypes['getApprovalStatus'][0])
+    public function getApprovalStatusAsyncWithHttpInfo($orgId, #[\SensitiveParameter] $token, string $contentType = self::contentTypes['getApprovalStatus'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\GetApprovalStatusResponse';
         $request = $this->getApprovalStatusRequest($orgId, $token, $contentType);
@@ -2679,7 +2683,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2699,11 +2712,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -2722,7 +2731,7 @@ class AgentsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getApprovalStatusRequest($orgId, $token, string $contentType = self::contentTypes['getApprovalStatus'][0])
+    public function getApprovalStatusRequest($orgId, #[\SensitiveParameter] $token, string $contentType = self::contentTypes['getApprovalStatus'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -2753,7 +2762,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -2761,7 +2770,7 @@ class AgentsApi
         if ($token !== null) {
             $resourcePath = str_replace(
                 '{' . 'token' . '}',
-                ObjectSerializer::toPathValue($token),
+                ObjectSerializer::toPathValue($token, 'token'),
                 $resourcePath
             );
         }
@@ -2869,14 +2878,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -2899,11 +2908,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -2972,7 +2977,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -2992,11 +3006,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -3038,7 +3048,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -3148,14 +3158,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -3178,11 +3188,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -3253,7 +3259,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3273,11 +3288,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -3327,7 +3338,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -3435,14 +3446,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -3465,11 +3476,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -3540,7 +3547,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3560,11 +3576,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -3614,7 +3626,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -3731,14 +3743,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -3761,11 +3773,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -3836,7 +3844,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -3856,11 +3873,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -3910,7 +3923,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -4027,14 +4040,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -4057,11 +4070,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -4132,7 +4141,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -4152,11 +4170,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -4206,7 +4220,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -4314,14 +4328,14 @@ class AgentsApi
                 $response = $this->client->send($request, $options);
             } catch (RequestException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     $e->getResponse() ? $e->getResponse()->getHeaders() : null,
                     $e->getResponse() ? (string) $e->getResponse()->getBody() : null
                 );
             } catch (ConnectException $e) {
                 throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
+                    ApiException::describe($request, (int) $e->getCode(), (string) ($e->getHandlerContext()['error'] ?? '')),
                     (int) $e->getCode(),
                     null,
                     null
@@ -4344,11 +4358,7 @@ class AgentsApi
 
             if ($statusCode < 200 || $statusCode > 299) {
                 throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
+                    ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
                     $statusCode,
                     $response->getHeaders(),
                     (string) $response->getBody()
@@ -4419,7 +4429,16 @@ class AgentsApi
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
             ->then(
-                function ($response) use ($returnType) {
+                function ($response) use ($returnType, $request) {
+                    $statusCode = $response->getStatusCode();
+                    if ($statusCode < 200 || $statusCode > 299) {
+                        throw new ApiException(
+                            ApiException::describe($request, $statusCode, $response->getReasonPhrase()),
+                            $statusCode,
+                            $response->getHeaders(),
+                            (string) $response->getBody()
+                        );
+                    }
                     if ($returnType === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
@@ -4439,11 +4458,7 @@ class AgentsApi
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
+                        ApiException::describe($exception->getRequest(), $statusCode, $response->getReasonPhrase()),
                         $statusCode,
                         $response->getHeaders(),
                         (string) $response->getBody()
@@ -4493,7 +4508,7 @@ class AgentsApi
         if ($orgId !== null) {
             $resourcePath = str_replace(
                 '{' . 'orgId' . '}',
-                ObjectSerializer::toPathValue($orgId),
+                ObjectSerializer::toPathValue($orgId, 'orgId'),
                 $resourcePath
             );
         }
@@ -4576,7 +4591,10 @@ class AgentsApi
      */
     protected function createHttpClientOption()
     {
-        $options = [];
+        $options = [
+            // A redirect could send the credentials and the body to another host.
+            RequestOptions::ALLOW_REDIRECTS => false,
+        ];
         if ($this->config->getDebug()) {
             $options[RequestOptions::DEBUG] = fopen($this->config->getDebugFile(), 'a');
             if (!$options[RequestOptions::DEBUG]) {
@@ -4601,10 +4619,7 @@ class AgentsApi
                     $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                 } catch (\JsonException $exception) {
                     throw new ApiException(
-                        sprintf(
-                            'Error JSON decoding server response (%s)',
-                            $request->getUri()
-                        ),
+                        ApiException::describe($request, $response->getStatusCode(), 'The answer is not JSON'),
                         $response->getStatusCode(),
                         $response->getHeaders(),
                         $content

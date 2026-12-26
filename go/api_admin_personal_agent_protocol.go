@@ -167,6 +167,9 @@ func (a *AdminPersonalAgentProtocolAPIService) AdminPoppyDomainCheckExecute(r Ap
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/personal-agent-protocol/domains/check"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -301,6 +304,9 @@ func (a *AdminPersonalAgentProtocolAPIService) AdminPoppyFeedbackListExecute(r A
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/personal-agent-protocol/feedback"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -424,6 +430,9 @@ func (a *AdminPersonalAgentProtocolAPIService) AdminPoppyGetExecute(r ApiAdminPo
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/personal-agent-protocol"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -544,7 +553,13 @@ func (a *AdminPersonalAgentProtocolAPIService) AdminPoppySessionEndExecute(r Api
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/personal-agent-protocol/sessions/{id}/end"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+	if err = checkPathParameter(r.id, "id"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -687,6 +702,9 @@ func (a *AdminPersonalAgentProtocolAPIService) AdminPoppySessionsListExecute(r A
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/personal-agent-protocol/sessions"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -822,6 +840,9 @@ func (a *AdminPersonalAgentProtocolAPIService) AdminPoppyUpdateExecute(r ApiAdmi
 	}
 
 	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/personal-agent-protocol"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
 	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
 
 	localVarHeaderParams := make(map[string]string)

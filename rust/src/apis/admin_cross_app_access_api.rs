@@ -119,7 +119,7 @@ pub async fn admin_cross_app_access_client_get(configuration: &configuration::Co
     let p_org_id = org_id;
     let p_client_id = client_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), clientId=crate::apis::urlencode(p_client_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, clientId=crate::apis::encode_path_parameter("clientId", p_client_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -148,7 +148,7 @@ pub async fn admin_cross_app_access_client_get(configuration: &configuration::Co
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -168,7 +168,7 @@ pub async fn admin_cross_app_access_client_update(configuration: &configuration:
     let p_client_id = client_id;
     let p_cross_app_access_client_write = cross_app_access_client_write;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), clientId=crate::apis::urlencode(p_client_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, clientId=crate::apis::encode_path_parameter("clientId", p_client_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -198,7 +198,7 @@ pub async fn admin_cross_app_access_client_update(configuration: &configuration:
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -217,7 +217,7 @@ pub async fn admin_cross_app_access_issuers_create(configuration: &configuration
     let p_org_id = org_id;
     let p_cross_app_access_issuer_write = cross_app_access_issuer_write;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -247,7 +247,7 @@ pub async fn admin_cross_app_access_issuers_create(configuration: &configuration
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -266,7 +266,7 @@ pub async fn admin_cross_app_access_issuers_delete(configuration: &configuration
     let p_org_id = org_id;
     let p_issuer_id = issuer_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), issuerId=crate::apis::urlencode(p_issuer_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, issuerId=crate::apis::encode_path_parameter("issuerId", p_issuer_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -295,7 +295,7 @@ pub async fn admin_cross_app_access_issuers_delete(configuration: &configuration
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -314,7 +314,7 @@ pub async fn admin_cross_app_access_issuers_get(configuration: &configuration::C
     let p_org_id = org_id;
     let p_issuer_id = issuer_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), issuerId=crate::apis::urlencode(p_issuer_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, issuerId=crate::apis::encode_path_parameter("issuerId", p_issuer_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -343,7 +343,7 @@ pub async fn admin_cross_app_access_issuers_get(configuration: &configuration::C
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -362,7 +362,7 @@ pub async fn admin_cross_app_access_issuers_list(configuration: &configuration::
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -391,7 +391,7 @@ pub async fn admin_cross_app_access_issuers_list(configuration: &configuration::
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -411,7 +411,7 @@ pub async fn admin_cross_app_access_issuers_update(configuration: &configuration
     let p_issuer_id = issuer_id;
     let p_cross_app_access_issuer_write = cross_app_access_issuer_write;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), issuerId=crate::apis::urlencode(p_issuer_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, issuerId=crate::apis::encode_path_parameter("issuerId", p_issuer_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -441,7 +441,7 @@ pub async fn admin_cross_app_access_issuers_update(configuration: &configuration
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -460,7 +460,7 @@ pub async fn admin_cross_app_access_policies_create(configuration: &configuratio
     let p_org_id = org_id;
     let p_cross_app_access_policy_write = cross_app_access_policy_write;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/policies", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/policies", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -490,7 +490,7 @@ pub async fn admin_cross_app_access_policies_create(configuration: &configuratio
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -509,7 +509,7 @@ pub async fn admin_cross_app_access_policies_delete(configuration: &configuratio
     let p_org_id = org_id;
     let p_policy_id = policy_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), policyId=crate::apis::urlencode(p_policy_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, policyId=crate::apis::encode_path_parameter("policyId", p_policy_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -538,7 +538,7 @@ pub async fn admin_cross_app_access_policies_delete(configuration: &configuratio
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -557,7 +557,7 @@ pub async fn admin_cross_app_access_policies_get(configuration: &configuration::
     let p_org_id = org_id;
     let p_policy_id = policy_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), policyId=crate::apis::urlencode(p_policy_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, policyId=crate::apis::encode_path_parameter("policyId", p_policy_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -586,7 +586,7 @@ pub async fn admin_cross_app_access_policies_get(configuration: &configuration::
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -605,7 +605,7 @@ pub async fn admin_cross_app_access_policies_list(configuration: &configuration:
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/policies", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/policies", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -634,7 +634,7 @@ pub async fn admin_cross_app_access_policies_list(configuration: &configuration:
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -654,7 +654,7 @@ pub async fn admin_cross_app_access_policies_update(configuration: &configuratio
     let p_policy_id = policy_id;
     let p_cross_app_access_policy_write = cross_app_access_policy_write;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), policyId=crate::apis::urlencode(p_policy_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, policyId=crate::apis::encode_path_parameter("policyId", p_policy_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -684,7 +684,7 @@ pub async fn admin_cross_app_access_policies_update(configuration: &configuratio
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

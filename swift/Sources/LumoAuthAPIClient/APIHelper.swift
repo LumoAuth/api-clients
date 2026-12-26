@@ -6,7 +6,25 @@
 
 import Foundation
 
+/// A path parameter is "." or "..". URL parsers remove such a segment, so the request would reach another route.
+public struct InvalidPathParameterError: Error, LocalizedError {
+    public let parameter: String
+
+    public var errorDescription: String? {
+        return "Path parameter '\(parameter)' must not be \".\" or \"..\""
+    }
+}
+
 public struct APIHelper {
+    /// Encodes a path parameter as one segment: a "/" in the value does not start another one.
+    public static func escapePathParameter(_ name: String, _ source: Any) throws -> String {
+        let value = "\(mapValueToPathItem(source))"
+        if value == "." || value == ".." {
+            throw InvalidPathParameterError(parameter: name)
+        }
+        return value.addingPercentEncoding(withAllowedCharacters: CharacterSet.urlPathAllowed.subtracting(CharacterSet(charactersIn: "/"))) ?? ""
+    }
+
     public static func rejectNil(_ source: [String: Any?]) -> [String: Any]? {
         let destination = source.reduce(into: [String: Any]()) { result, item in
             if let value = item.value {

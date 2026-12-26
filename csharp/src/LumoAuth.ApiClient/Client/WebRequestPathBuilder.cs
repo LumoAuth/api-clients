@@ -31,6 +31,12 @@ namespace LumoAuth.ApiClient.Client
             {
                 foreach (var parameter in parameters)
                 {
+                    // URL parsers remove such a segment: the request would reach another route.
+                    if (parameter.Value == "." || parameter.Value == "..")
+                    {
+                        throw new ApiException(400, "Path parameter '" + parameter.Key + "' must not be \".\" or \"..\"");
+                    }
+
                     _path = _path.Replace("{" + parameter.Key + "}", Uri.EscapeDataString(parameter.Value));
                 }
             }

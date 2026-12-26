@@ -77,6 +77,20 @@ try {
 
 ```
 
+## Redirects, path parameters and errors
+
+This client does not follow redirects, because a redirect could send your credentials and the request body to
+another host. An answer with a 3xx status is an API error, also for the endpoints that send a browser to
+another page.
+
+This also holds for a Guzzle client that you supply.
+
+A path parameter must not be `.` or `..`. URL parsers remove such a segment, so the request would reach another
+route. The client throws an `\InvalidArgumentException` and sends nothing.
+
+The text of an error does not hold the URL path, the credentials or the request body, so you can log it. It can
+hold the answer of the server.
+
 ## API Endpoints
 
 All URIs are relative to *https://app.lumoauth.dev*

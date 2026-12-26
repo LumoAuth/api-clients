@@ -110,7 +110,7 @@ public class AdminActionRecordsApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/action-records/export"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -259,8 +259,8 @@ public class AdminActionRecordsApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/action-records/{recordId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "recordId" + "}", localVarApiClient.escapeString(recordId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "recordId" + "}", localVarApiClient.escapePathParameter("recordId", recordId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -410,7 +410,7 @@ public class AdminActionRecordsApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/action-records"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

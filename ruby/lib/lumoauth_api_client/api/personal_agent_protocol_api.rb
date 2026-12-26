@@ -49,7 +49,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'end_poppy_session_request' when calling PersonalAgentProtocolApi.end_poppy_session"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/poppy/sessions/end'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/poppy/sessions/end'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -128,7 +128,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling PersonalAgentProtocolApi.get_poppy_document"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/poppy/documents/{domain}/poppy.json'.sub('{' + 'domain' + '}', CGI.escape(domain.to_s)).sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/poppy/documents/{domain}/poppy.json'.sub('{' + 'domain' + '}', @api_client.escape_path_param('domain', domain)).sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -202,7 +202,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling PersonalAgentProtocolApi.get_poppy_protected_resource_metadata"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/poppy/documents/{domain}/oauth-protected-resource'.sub('{' + 'domain' + '}', CGI.escape(domain.to_s)).sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/poppy/documents/{domain}/oauth-protected-resource'.sub('{' + 'domain' + '}', @api_client.escape_path_param('domain', domain)).sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -271,7 +271,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'end_poppy_session_request' when calling PersonalAgentProtocolApi.get_poppy_session_status"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/poppy/sessions/status'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/poppy/sessions/status'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -351,7 +351,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling PersonalAgentProtocolApi.get_poppy_tasks"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/poppy/tasks'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/poppy/tasks'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -434,7 +434,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'send_poppy_feedback_request' when calling PersonalAgentProtocolApi.send_poppy_feedback"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/poppy/feedback'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/poppy/feedback'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -510,7 +510,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'poppy_verify_request' when calling PersonalAgentProtocolApi.verify_poppy_session"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/poppy/sessions/verify'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/poppy/sessions/verify'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

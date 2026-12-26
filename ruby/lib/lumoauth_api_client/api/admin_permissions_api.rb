@@ -47,7 +47,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_permissions_create_request' when calling AdminPermissionsApi.admin_permissions_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/permissions'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/permissions'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -119,7 +119,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'permission_id' when calling AdminPermissionsApi.admin_permissions_delete"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/permissions/{permissionId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'permissionId' + '}', CGI.escape(permission_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/permissions/{permissionId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'permissionId' + '}', @api_client.escape_path_param('permission_id', permission_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -186,7 +186,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'permission_id' when calling AdminPermissionsApi.admin_permissions_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/permissions/{permissionId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'permissionId' + '}', CGI.escape(permission_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/permissions/{permissionId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'permissionId' + '}', @api_client.escape_path_param('permission_id', permission_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -279,7 +279,7 @@ module LumoAuthApiClient
         fail ArgumentError, "invalid value for \"sort_dir\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/permissions'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/permissions'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -358,7 +358,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_permissions_update_request' when calling AdminPermissionsApi.admin_permissions_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/permissions/{permissionId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'permissionId' + '}', CGI.escape(permission_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/permissions/{permissionId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'permissionId' + '}', @api_client.escape_path_param('permission_id', permission_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -430,7 +430,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'permission_id' when calling AdminPermissionsApi.admin_permissions_usage"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/permissions/{permissionId}/usage'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'permissionId' + '}', CGI.escape(permission_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/permissions/{permissionId}/usage'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'permissionId' + '}', @api_client.escape_path_param('permission_id', permission_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -497,7 +497,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_scopes_create_request' when calling AdminPermissionsApi.admin_scopes_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/scopes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/scopes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -574,7 +574,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/scopes/{scopeId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'scopeId' + '}', CGI.escape(scope_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/scopes/{scopeId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'scopeId' + '}', @api_client.escape_path_param('scope_id', scope_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -635,7 +635,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminPermissionsApi.admin_scopes_list"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/scopes'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/scopes'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

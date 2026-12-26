@@ -247,6 +247,15 @@ func parameterValueToString( obj interface{}, key string ) string {
 	return fmt.Sprintf("%v", dataMap[key])
 }
 
+// checkPathParameter refuses a path parameter that is "." or "..": URL parsers
+// remove such a segment, so the request would reach another route.
+func checkPathParameter(obj interface{}, key string) error {
+	if value := parameterValueToString(obj, key); value == "." || value == ".." {
+		return reportError("path parameter %s must not be \".\" or \"..\"", key)
+	}
+	return nil
+}
+
 // parameterAddToHeaderOrQuery adds the provided object to the request header or url query
 // supporting deep object syntax
 func parameterAddToHeaderOrQuery(headerOrQueryParams interface{}, keyPrefix string, obj interface{}, style string, collectionType string) {
@@ -357,7 +366,18 @@ func (c *APIClient) callAPI(request *http.Request) (*http.Response, error) {
 		log.Printf("\n%s\n", string(dump))
 	}
 
-	resp, err := c.cfg.HTTPClient.Do(request)
+	// Never follow a redirect: it could send the credentials and the body to
+	// another host. The copy keeps every other setting of the caller's client.
+	httpClient := *c.cfg.HTTPClient
+	httpClient.CheckRedirect = func(*http.Request, []*http.Request) error {
+		return http.ErrUseLastResponse
+	}
+	resp, err := httpClient.Do(request)
+	// The error names the host only: the path can hold a secret.
+	var urlError *url.Error
+	if errors.As(err, &urlError) {
+		err = &url.Error{Op: urlError.Op, URL: request.URL.Scheme + "://" + request.URL.Host, Err: urlError.Err}
+	}
 	if err != nil {
 		return resp, err
 	}

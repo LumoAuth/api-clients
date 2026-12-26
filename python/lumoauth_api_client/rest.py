@@ -13,8 +13,11 @@
 """  # noqa: E501
 
 
+import contextvars
+import functools
 import io
 import json
+import logging
 import re
 import ssl
 
@@ -24,6 +27,44 @@ from lumoauth_api_client.exceptions import ApiException, ApiValueError
 
 SUPPORTED_SOCKS_PROXIES = {"socks5", "socks5h", "socks4", "socks4a"}
 RESTResponseType = urllib3.HTTPResponse
+
+_hides_url = contextvars.ContextVar('lumoauth_api_client_hides_url', default=False)
+
+
+class _HideUrlFilter(logging.Filter):
+    """Takes the URL out of the log records of urllib3 during a request of this
+    client: a path parameter can be a secret."""
+
+    def filter(self, record):
+        if _hides_url.get() and isinstance(record.args, tuple):
+            record.args = tuple(
+                '(hidden)' if isinstance(arg, str) and (arg.startswith('/') or '://' in arg) else arg
+                for arg in record.args
+            )
+        return True
+
+
+for _name in ('urllib3.connectionpool', 'urllib3.util.retry'):
+    logging.getLogger(_name).addFilter(_HideUrlFilter())
+
+
+def _hide_url(request):
+    """Keeps the URL of a request out of the logs and of the error."""
+
+    @functools.wraps(request)
+    def wrapper(*args, **kwargs):
+        token = _hides_url.set(True)
+        try:
+            return request(*args, **kwargs)
+        except urllib3.exceptions.MaxRetryError as e:
+            error = urllib3.exceptions.MaxRetryError(e.pool, '(hidden)', e.reason)
+        finally:
+            _hides_url.reset(token)
+        # outside of the handler: the original error is not chained
+        raise error from error.reason
+
+    return wrapper
+
 
 
 def is_socks_proxy_url(url):
@@ -113,6 +154,7 @@ class RESTClientObject:
         else:
             self.pool_manager = urllib3.PoolManager(**pool_args)
 
+    @_hide_url
     def request(
         self,
         method,
@@ -184,6 +226,8 @@ class RESTClientObject:
                     r = self.pool_manager.request(
                         method,
                         url,
+                        # a redirect could send the credentials and the body to another host
+                        redirect=False,
                         body=request_body,
                         timeout=timeout,
                         headers=headers,
@@ -193,6 +237,8 @@ class RESTClientObject:
                     r = self.pool_manager.request(
                         method,
                         url,
+                        # a redirect could send the credentials and the body to another host
+                        redirect=False,
                         fields=post_params,
                         encode_multipart=False,
                         timeout=timeout,
@@ -209,6 +255,8 @@ class RESTClientObject:
                     r = self.pool_manager.request(
                         method,
                         url,
+                        # a redirect could send the credentials and the body to another host
+                        redirect=False,
                         fields=post_params,
                         encode_multipart=True,
                         timeout=timeout,
@@ -222,6 +270,8 @@ class RESTClientObject:
                     r = self.pool_manager.request(
                         method,
                         url,
+                        # a redirect could send the credentials and the body to another host
+                        redirect=False,
                         body=body,
                         timeout=timeout,
                         headers=headers,
@@ -232,6 +282,8 @@ class RESTClientObject:
                     r = self.pool_manager.request(
                         method,
                         url,
+                        # a redirect could send the credentials and the body to another host
+                        redirect=False,
                         body=request_body,
                         preload_content=False,
                         timeout=timeout,
@@ -247,6 +299,8 @@ class RESTClientObject:
                 r = self.pool_manager.request(
                     method,
                     url,
+                    # a redirect could send the credentials and the body to another host
+                    redirect=False,
                     fields={},
                     timeout=timeout,
                     headers=headers,

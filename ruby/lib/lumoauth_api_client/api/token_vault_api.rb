@@ -51,7 +51,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'connection_id' when calling TokenVaultApi.get_connection_token"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/agents/me/connections/{connectionId}/token'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'connectionId' + '}', CGI.escape(connection_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/agents/me/connections/{connectionId}/token'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'connectionId' + '}', @api_client.escape_path_param('connection_id', connection_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -119,7 +119,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling TokenVaultApi.list_connections"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/agents/me/connections'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/agents/me/connections'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

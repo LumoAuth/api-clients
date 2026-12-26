@@ -94,7 +94,7 @@ pub async fn end_poppy_session(configuration: &configuration::Configuration, org
     let p_org_id = org_id;
     let p_end_poppy_session_request = end_poppy_session_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/sessions/end", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/sessions/end", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -116,7 +116,7 @@ pub async fn end_poppy_session(configuration: &configuration::Configuration, org
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -136,7 +136,7 @@ pub async fn get_poppy_document(configuration: &configuration::Configuration, do
     let p_domain = domain;
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/documents/{domain}/poppy.json", configuration.base_path, domain=crate::apis::urlencode(p_domain), orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/documents/{domain}/poppy.json", configuration.base_path, domain=crate::apis::encode_path_parameter("domain", p_domain)?, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -154,7 +154,7 @@ pub async fn get_poppy_document(configuration: &configuration::Configuration, do
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -174,7 +174,7 @@ pub async fn get_poppy_protected_resource_metadata(configuration: &configuration
     let p_domain = domain;
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/documents/{domain}/oauth-protected-resource", configuration.base_path, domain=crate::apis::urlencode(p_domain), orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/documents/{domain}/oauth-protected-resource", configuration.base_path, domain=crate::apis::encode_path_parameter("domain", p_domain)?, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -192,7 +192,7 @@ pub async fn get_poppy_protected_resource_metadata(configuration: &configuration
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -212,7 +212,7 @@ pub async fn get_poppy_session_status(configuration: &configuration::Configurati
     let p_org_id = org_id;
     let p_end_poppy_session_request = end_poppy_session_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/sessions/status", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/sessions/status", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -234,7 +234,7 @@ pub async fn get_poppy_session_status(configuration: &configuration::Configurati
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -255,7 +255,7 @@ pub async fn get_poppy_tasks(configuration: &configuration::Configuration, poppy
     let p_poppy_version = poppy_version;
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/tasks", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/tasks", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -278,7 +278,7 @@ pub async fn get_poppy_tasks(configuration: &configuration::Configuration, poppy
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -300,7 +300,7 @@ pub async fn send_poppy_feedback(configuration: &configuration::Configuration, p
     let p_org_id = org_id;
     let p_send_poppy_feedback_request = send_poppy_feedback_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/feedback", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/feedback", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -318,7 +318,7 @@ pub async fn send_poppy_feedback(configuration: &configuration::Configuration, p
 
     let status = resp.status();
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         Ok(())
     } else {
         let content = resp.text().await?;
@@ -333,7 +333,7 @@ pub async fn verify_poppy_session(configuration: &configuration::Configuration, 
     let p_org_id = org_id;
     let p_poppy_verify_request = poppy_verify_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/sessions/verify", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/poppy/sessions/verify", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -355,7 +355,7 @@ pub async fn verify_poppy_session(configuration: &configuration::Configuration, 
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

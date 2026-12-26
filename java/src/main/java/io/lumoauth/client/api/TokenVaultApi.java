@@ -113,8 +113,8 @@ public class TokenVaultApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/agents/me/connections/{connectionId}/token"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "connectionId" + "}", localVarApiClient.escapeString(connectionId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "connectionId" + "}", localVarApiClient.escapePathParameter("connectionId", connectionId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -273,7 +273,7 @@ public class TokenVaultApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/agents/me/connections"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

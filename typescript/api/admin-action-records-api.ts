@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -46,7 +46,7 @@ export const AdminActionRecordsApiAxiosParamCreator = function (configuration?: 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminActionRecordsExport', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/action-records/export`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -98,8 +98,8 @@ export const AdminActionRecordsApiAxiosParamCreator = function (configuration?: 
             // verify required parameter 'recordId' is not null or undefined
             assertParamExists('adminActionRecordsGet', 'recordId', recordId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/action-records/{recordId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"recordId"}}`, encodeURIComponent(String(recordId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"recordId"}}`, encodePathParameter("recordId", recordId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -151,7 +151,7 @@ export const AdminActionRecordsApiAxiosParamCreator = function (configuration?: 
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminActionRecordsList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/action-records`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

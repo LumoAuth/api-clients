@@ -37,13 +37,11 @@ open class AdminSandboxAPI {
      - parameter sandboxSlug: (path)  
      - returns: RequestBuilder<MessageResponse> 
      */
-    open class func adminSandboxDestroyWithRequestBuilder(orgId: String, sandboxSlug: String) -> RequestBuilder<MessageResponse> {
+    open class func adminSandboxDestroyWithRequestBuilder(orgId: String, sandboxSlug: String) throws -> RequestBuilder<MessageResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/sandbox/{sandboxSlug}/destroy"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
-        let sandboxSlugPreEscape = "\(APIHelper.mapValueToPathItem(sandboxSlug))"
-        let sandboxSlugPostEscape = sandboxSlugPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let sandboxSlugPostEscape = try APIHelper.escapePathParameter("sandboxSlug", sandboxSlug)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{sandboxSlug}", with: sandboxSlugPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -84,10 +82,9 @@ open class AdminSandboxAPI {
      - parameter orgId: (path)  
      - returns: RequestBuilder<AdminSandboxListResponse> 
      */
-    open class func adminSandboxListWithRequestBuilder(orgId: String) -> RequestBuilder<AdminSandboxListResponse> {
+    open class func adminSandboxListWithRequestBuilder(orgId: String) throws -> RequestBuilder<AdminSandboxListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/sandbox"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -131,10 +128,9 @@ open class AdminSandboxAPI {
      - parameter adminSandboxSpawnRequest: (body)  (optional)
      - returns: RequestBuilder<AdminSandboxSpawnResponse> 
      */
-    open class func adminSandboxSpawnWithRequestBuilder(orgId: String, adminSandboxSpawnRequest: AdminSandboxSpawnRequest? = nil) -> RequestBuilder<AdminSandboxSpawnResponse> {
+    open class func adminSandboxSpawnWithRequestBuilder(orgId: String, adminSandboxSpawnRequest: AdminSandboxSpawnRequest? = nil) throws -> RequestBuilder<AdminSandboxSpawnResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/sandbox/spawn"
-        let orgIdPreEscape = "\(APIHelper.mapValueToPathItem(orgId))"
-        let orgIdPostEscape = orgIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminSandboxSpawnRequest)

@@ -197,6 +197,12 @@ class ApiClient:
                 collection_formats
             )
             for k, v in path_params:
+                # URL parsers remove such a segment: the request would
+                # reach another route
+                if str(v) in ('.', '..'):
+                    raise ApiValueError(
+                        'Path parameter `%s` must not be "." or "..".' % k
+                    )
                 # specified safe chars, encode everything
                 resource_path = resource_path.replace(
                     '{%s}' % k,

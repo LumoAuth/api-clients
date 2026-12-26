@@ -207,7 +207,7 @@ pub async fn authorize(configuration: &configuration::Configuration, org_id: &st
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/authorize", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/authorize", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -225,7 +225,7 @@ pub async fn authorize(configuration: &configuration::Configuration, org_id: &st
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -257,7 +257,7 @@ pub async fn backchannel_authorize(configuration: &configuration::Configuration,
     let p_client_assertion_type = client_assertion_type;
     let p_client_assertion = client_assertion;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/bc-authorize", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/bc-authorize", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -317,7 +317,7 @@ pub async fn backchannel_authorize(configuration: &configuration::Configuration,
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -337,7 +337,7 @@ pub async fn check_email_first(configuration: &configuration::Configuration, org
     let p_org_id = org_id;
     let p_check_email_first_request = check_email_first_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/check-email", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/check-email", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -356,7 +356,7 @@ pub async fn check_email_first(configuration: &configuration::Configuration, org
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -382,7 +382,7 @@ pub async fn device_authorization(configuration: &configuration::Configuration, 
     let p_resource = resource;
     let p_authorization_details = authorization_details;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/device_authorization", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/device_authorization", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -426,7 +426,7 @@ pub async fn device_authorization(configuration: &configuration::Configuration, 
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -446,7 +446,7 @@ pub async fn get_client_configuration(configuration: &configuration::Configurati
     let p_org_id = org_id;
     let p_client_id = client_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/connect/register/{clientId}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), clientId=crate::apis::urlencode(p_client_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/connect/register/{clientId}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, clientId=crate::apis::encode_path_parameter("clientId", p_client_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -475,7 +475,7 @@ pub async fn get_client_configuration(configuration: &configuration::Configurati
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -494,7 +494,7 @@ pub async fn get_device_verification(configuration: &configuration::Configuratio
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/device", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/device", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -512,7 +512,7 @@ pub async fn get_device_verification(configuration: &configuration::Configuratio
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -531,7 +531,7 @@ pub async fn get_org_selection(configuration: &configuration::Configuration, org
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/org-select", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/org-select", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -549,7 +549,7 @@ pub async fn get_org_selection(configuration: &configuration::Configuration, org
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -574,7 +574,7 @@ pub async fn introspect(configuration: &configuration::Configuration, org_id: &s
     let p_client_assertion_type = client_assertion_type;
     let p_client_assertion = client_assertion;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/introspect", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/introspect", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -613,7 +613,7 @@ pub async fn introspect(configuration: &configuration::Configuration, org_id: &s
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -648,7 +648,7 @@ pub async fn par(configuration: &configuration::Configuration, org_id: &str, res
     let p_client_assertion_type = client_assertion_type;
     let p_client_assertion = client_assertion;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/par", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/par", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -719,7 +719,7 @@ pub async fn par(configuration: &configuration::Configuration, org_id: &str, res
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -739,7 +739,7 @@ pub async fn register_client(configuration: &configuration::Configuration, org_i
     let p_org_id = org_id;
     let p_register_client_request = register_client_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/connect/register", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/connect/register", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -769,7 +769,7 @@ pub async fn register_client(configuration: &configuration::Configuration, org_i
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -789,7 +789,7 @@ pub async fn request_magic_link(configuration: &configuration::Configuration, or
     let p_org_id = org_id;
     let p_request_magic_link_request = request_magic_link_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/magic-link", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/magic-link", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -808,7 +808,7 @@ pub async fn request_magic_link(configuration: &configuration::Configuration, or
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -833,7 +833,7 @@ pub async fn revoke(configuration: &configuration::Configuration, org_id: &str, 
     let p_client_assertion_type = client_assertion_type;
     let p_client_assertion = client_assertion;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/revoke", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/revoke", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -872,7 +872,7 @@ pub async fn revoke(configuration: &configuration::Configuration, org_id: &str, 
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -892,7 +892,7 @@ pub async fn social_callback(configuration: &configuration::Configuration, org_i
     let p_org_id = org_id;
     let p_provider = provider;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/social/{provider}/callback", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), provider=crate::apis::urlencode(p_provider));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/social/{provider}/callback", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, provider=crate::apis::encode_path_parameter("provider", p_provider)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -904,7 +904,7 @@ pub async fn social_callback(configuration: &configuration::Configuration, org_i
 
     let status = resp.status();
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         Ok(())
     } else {
         let content = resp.text().await?;
@@ -919,7 +919,7 @@ pub async fn social_callback_post(configuration: &configuration::Configuration, 
     let p_org_id = org_id;
     let p_provider = provider;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/social/{provider}/callback", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), provider=crate::apis::urlencode(p_provider));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/social/{provider}/callback", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, provider=crate::apis::encode_path_parameter("provider", p_provider)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -931,7 +931,7 @@ pub async fn social_callback_post(configuration: &configuration::Configuration, 
 
     let status = resp.status();
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         Ok(())
     } else {
         let content = resp.text().await?;
@@ -946,7 +946,7 @@ pub async fn social_login(configuration: &configuration::Configuration, org_id: 
     let p_org_id = org_id;
     let p_provider = provider;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/social/{provider}", configuration.base_path, orgId=crate::apis::urlencode(p_org_id), provider=crate::apis::urlencode(p_provider));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/social/{provider}", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, provider=crate::apis::encode_path_parameter("provider", p_provider)?);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -958,7 +958,7 @@ pub async fn social_login(configuration: &configuration::Configuration, org_id: 
 
     let status = resp.status();
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         Ok(())
     } else {
         let content = resp.text().await?;
@@ -972,7 +972,7 @@ pub async fn submit_authorization(configuration: &configuration::Configuration, 
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/authorize", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/authorize", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -990,7 +990,7 @@ pub async fn submit_authorization(configuration: &configuration::Configuration, 
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -1009,7 +1009,7 @@ pub async fn submit_device_verification(configuration: &configuration::Configura
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/device", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/device", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -1027,7 +1027,7 @@ pub async fn submit_device_verification(configuration: &configuration::Configura
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -1047,7 +1047,7 @@ pub async fn submit_login_json(configuration: &configuration::Configuration, org
     let p_org_id = org_id;
     let p_submit_login_json_request = submit_login_json_request;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/login/json", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/login/json", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -1066,7 +1066,7 @@ pub async fn submit_login_json(configuration: &configuration::Configuration, org
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -1085,7 +1085,7 @@ pub async fn submit_org_selection(configuration: &configuration::Configuration, 
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/org-select", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/org-select", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -1103,7 +1103,7 @@ pub async fn submit_org_selection(configuration: &configuration::Configuration, 
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
@@ -1143,7 +1143,7 @@ pub async fn token(configuration: &configuration::Configuration, org_id: &str, g
     let p_client_assertion_type = client_assertion_type;
     let p_client_assertion = client_assertion;
 
-    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/token", configuration.base_path, orgId=crate::apis::urlencode(p_org_id));
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/oauth/token", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -1227,7 +1227,7 @@ pub async fn token(configuration: &configuration::Configuration, org_id: &str, g
         .unwrap_or("application/octet-stream");
     let content_type = super::ContentType::from(content_type);
 
-    if !status.is_client_error() && !status.is_server_error() {
+    if status.is_success() {
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),

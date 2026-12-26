@@ -123,8 +123,8 @@ public class JitApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/jit/approve/{requestId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "requestId" + "}", localVarApiClient.escapeString(requestId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "requestId" + "}", localVarApiClient.escapePathParameter("requestId", requestId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -280,8 +280,8 @@ public class JitApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/jit/task/{taskId}/complete"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "taskId" + "}", localVarApiClient.escapeString(taskId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "taskId" + "}", localVarApiClient.escapePathParameter("taskId", taskId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -434,7 +434,7 @@ public class JitApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/jit/task"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -586,8 +586,8 @@ public class JitApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/jit/deny/{requestId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "requestId" + "}", localVarApiClient.escapeString(requestId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "requestId" + "}", localVarApiClient.escapePathParameter("requestId", requestId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -743,8 +743,8 @@ public class JitApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/jit/task/{taskId}/evaluate"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "taskId" + "}", localVarApiClient.escapeString(taskId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "taskId" + "}", localVarApiClient.escapePathParameter("taskId", taskId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -896,8 +896,8 @@ public class JitApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/jit/request/{requestId}/status"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "requestId" + "}", localVarApiClient.escapeString(requestId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "requestId" + "}", localVarApiClient.escapePathParameter("requestId", requestId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1049,8 +1049,8 @@ public class JitApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/jit/request/{requestId}/token"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "requestId" + "}", localVarApiClient.escapeString(requestId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "requestId" + "}", localVarApiClient.escapePathParameter("requestId", requestId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1203,8 +1203,8 @@ public class JitApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/jit/pending/{requestId}"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()))
-            .replace("{" + "requestId" + "}", localVarApiClient.escapeString(requestId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()))
+            .replace("{" + "requestId" + "}", localVarApiClient.escapePathParameter("requestId", requestId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1361,7 +1361,7 @@ public class JitApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/jit/redeem"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1513,7 +1513,7 @@ public class JitApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/jit/pending"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1655,7 +1655,7 @@ public class JitApi {
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/jit/request"
-            .replace("{" + "orgId" + "}", localVarApiClient.escapeString(orgId.toString()));
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();

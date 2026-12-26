@@ -41,7 +41,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.admin_analytics_dashboard"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/analytics/dashboard'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/analytics/dashboard'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -112,7 +112,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/analytics/logins'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/analytics/logins'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -184,7 +184,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/analytics/users'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/analytics/users'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -248,7 +248,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.admin_initial_access_tokens_create"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/authentication/initial-access-tokens'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/authentication/initial-access-tokens'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -322,7 +322,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/authentication/initial-access-tokens/{tokenId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'tokenId' + '}', CGI.escape(token_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/authentication/initial-access-tokens/{tokenId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'tokenId' + '}', @api_client.escape_path_param('token_id', token_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -385,7 +385,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.admin_initial_access_tokens_list"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/authentication/initial-access-tokens'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/authentication/initial-access-tokens'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -446,7 +446,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.admin_organization_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organization'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organization'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -509,7 +509,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.admin_settings_all"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -570,7 +570,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.admin_settings_auth_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/auth'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/auth'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -631,7 +631,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.admin_settings_authentication_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/authentication'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/authentication'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -692,7 +692,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.admin_settings_branding_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/branding'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/branding'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -755,7 +755,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.admin_settings_email_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/email'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/email'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -816,7 +816,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.admin_settings_general_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/general'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/general'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -877,7 +877,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.admin_settings_scim_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/scim'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/scim'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -938,7 +938,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.admin_settings_security_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/security'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/security'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -999,7 +999,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.admin_tenant_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tenant'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tenant'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1066,7 +1066,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_tenant_update_request' when calling AdminSettingsApi.patch_admin_organization_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organization'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organization'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1140,7 +1140,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'authentication_settings' when calling AdminSettingsApi.patch_admin_settings_auth_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/auth'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/auth'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1214,7 +1214,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'authentication_settings' when calling AdminSettingsApi.patch_admin_settings_authentication_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/authentication'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/authentication'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1288,7 +1288,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'branding_settings' when calling AdminSettingsApi.patch_admin_settings_branding_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/branding'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/branding'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1358,7 +1358,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.patch_admin_settings_email_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/email'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/email'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1428,7 +1428,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.patch_admin_settings_general_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/general'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/general'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1500,7 +1500,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'scim_settings' when calling AdminSettingsApi.patch_admin_settings_scim_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/scim'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/scim'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1572,7 +1572,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_settings_security_update_request' when calling AdminSettingsApi.patch_admin_settings_security_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/security'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/security'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1644,7 +1644,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_tenant_update_request' when calling AdminSettingsApi.patch_admin_tenant_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tenant'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tenant'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1716,7 +1716,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_tenant_update_request' when calling AdminSettingsApi.put_admin_organization_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/organization'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/organization'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1790,7 +1790,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'authentication_settings' when calling AdminSettingsApi.put_admin_settings_auth_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/auth'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/auth'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1864,7 +1864,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'authentication_settings' when calling AdminSettingsApi.put_admin_settings_authentication_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/authentication'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/authentication'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -1938,7 +1938,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'branding_settings' when calling AdminSettingsApi.put_admin_settings_branding_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/branding'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/branding'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -2008,7 +2008,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.put_admin_settings_email_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/email'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/email'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -2078,7 +2078,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSettingsApi.put_admin_settings_general_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/general'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/general'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -2150,7 +2150,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'scim_settings' when calling AdminSettingsApi.put_admin_settings_scim_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/scim'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/scim'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -2222,7 +2222,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_settings_security_update_request' when calling AdminSettingsApi.put_admin_settings_security_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/security'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/settings/security'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -2294,7 +2294,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'put_admin_tenant_update_request' when calling AdminSettingsApi.put_admin_tenant_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tenant'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tenant'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

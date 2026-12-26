@@ -51,7 +51,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'type' when calling AdminEmailApi.admin_email_templates_delete"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/email-templates/{type}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'type' + '}', CGI.escape(type.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/email-templates/{type}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'type' + '}', @api_client.escape_path_param('type', type))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -126,7 +126,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'type' when calling AdminEmailApi.admin_email_templates_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/email-templates/{type}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'type' + '}', CGI.escape(type.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/email-templates/{type}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'type' + '}', @api_client.escape_path_param('type', type))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -191,7 +191,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminEmailApi.admin_email_templates_list"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/email-templates'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/email-templates'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -260,7 +260,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'type' when calling AdminEmailApi.admin_email_templates_preview"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/email-templates/{type}/preview'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'type' + '}', CGI.escape(type.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/email-templates/{type}/preview'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'type' + '}', @api_client.escape_path_param('type', type))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -340,7 +340,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_email_templates_upsert_request' when calling AdminEmailApi.admin_email_templates_upsert"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/email-templates/{type}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'type' + '}', CGI.escape(type.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/email-templates/{type}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'type' + '}', @api_client.escape_path_param('type', type))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -414,7 +414,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'type' when calling AdminEmailApi.admin_email_templates_variables"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/email-templates/{type}/variables'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'type' + '}', CGI.escape(type.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/email-templates/{type}/variables'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'type' + '}', @api_client.escape_path_param('type', type))
 
       # query parameters
       query_params = opts[:query_params] || {}

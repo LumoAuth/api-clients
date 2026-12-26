@@ -18,7 +18,7 @@ import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
 import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
-import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
+import { DUMMY_BASE_URL, assertParamExists, encodePathParameter, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from '../common';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError, operationServerMap } from '../base';
 // @ts-ignore
@@ -65,8 +65,8 @@ export const AdminCrossAppAccessApiAxiosParamCreator = function (configuration?:
             // verify required parameter 'clientId' is not null or undefined
             assertParamExists('adminCrossAppAccessClientGet', 'clientId', clientId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"clientId"}}`, encodeURIComponent(String(clientId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"clientId"}}`, encodePathParameter("clientId", clientId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -113,8 +113,8 @@ export const AdminCrossAppAccessApiAxiosParamCreator = function (configuration?:
             // verify required parameter 'crossAppAccessClientWrite' is not null or undefined
             assertParamExists('adminCrossAppAccessClientUpdate', 'crossAppAccessClientWrite', crossAppAccessClientWrite)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/cross-app-access/clients/{clientId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"clientId"}}`, encodeURIComponent(String(clientId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"clientId"}}`, encodePathParameter("clientId", clientId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -161,7 +161,7 @@ export const AdminCrossAppAccessApiAxiosParamCreator = function (configuration?:
             // verify required parameter 'crossAppAccessIssuerWrite' is not null or undefined
             assertParamExists('adminCrossAppAccessIssuersCreate', 'crossAppAccessIssuerWrite', crossAppAccessIssuerWrite)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -208,8 +208,8 @@ export const AdminCrossAppAccessApiAxiosParamCreator = function (configuration?:
             // verify required parameter 'issuerId' is not null or undefined
             assertParamExists('adminCrossAppAccessIssuersDelete', 'issuerId', issuerId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"issuerId"}}`, encodeURIComponent(String(issuerId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"issuerId"}}`, encodePathParameter("issuerId", issuerId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -253,8 +253,8 @@ export const AdminCrossAppAccessApiAxiosParamCreator = function (configuration?:
             // verify required parameter 'issuerId' is not null or undefined
             assertParamExists('adminCrossAppAccessIssuersGet', 'issuerId', issuerId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"issuerId"}}`, encodeURIComponent(String(issuerId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"issuerId"}}`, encodePathParameter("issuerId", issuerId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -295,7 +295,7 @@ export const AdminCrossAppAccessApiAxiosParamCreator = function (configuration?:
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminCrossAppAccessIssuersList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -342,8 +342,8 @@ export const AdminCrossAppAccessApiAxiosParamCreator = function (configuration?:
             // verify required parameter 'crossAppAccessIssuerWrite' is not null or undefined
             assertParamExists('adminCrossAppAccessIssuersUpdate', 'crossAppAccessIssuerWrite', crossAppAccessIssuerWrite)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/cross-app-access/trusted-issuers/{issuerId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"issuerId"}}`, encodeURIComponent(String(issuerId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"issuerId"}}`, encodePathParameter("issuerId", issuerId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -390,7 +390,7 @@ export const AdminCrossAppAccessApiAxiosParamCreator = function (configuration?:
             // verify required parameter 'crossAppAccessPolicyWrite' is not null or undefined
             assertParamExists('adminCrossAppAccessPoliciesCreate', 'crossAppAccessPolicyWrite', crossAppAccessPolicyWrite)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/cross-app-access/policies`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -437,8 +437,8 @@ export const AdminCrossAppAccessApiAxiosParamCreator = function (configuration?:
             // verify required parameter 'policyId' is not null or undefined
             assertParamExists('adminCrossAppAccessPoliciesDelete', 'policyId', policyId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"policyId"}}`, encodeURIComponent(String(policyId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"policyId"}}`, encodePathParameter("policyId", policyId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -482,8 +482,8 @@ export const AdminCrossAppAccessApiAxiosParamCreator = function (configuration?:
             // verify required parameter 'policyId' is not null or undefined
             assertParamExists('adminCrossAppAccessPoliciesGet', 'policyId', policyId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"policyId"}}`, encodeURIComponent(String(policyId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"policyId"}}`, encodePathParameter("policyId", policyId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -524,7 +524,7 @@ export const AdminCrossAppAccessApiAxiosParamCreator = function (configuration?:
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminCrossAppAccessPoliciesList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/cross-app-access/policies`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -571,8 +571,8 @@ export const AdminCrossAppAccessApiAxiosParamCreator = function (configuration?:
             // verify required parameter 'crossAppAccessPolicyWrite' is not null or undefined
             assertParamExists('adminCrossAppAccessPoliciesUpdate', 'crossAppAccessPolicyWrite', crossAppAccessPolicyWrite)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/cross-app-access/policies/{policyId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)))
-                .replace(`{${"policyId"}}`, encodeURIComponent(String(policyId)));
+                .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
+                .replace(`{${"policyId"}}`, encodePathParameter("policyId", policyId));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;

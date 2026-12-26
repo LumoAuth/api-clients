@@ -49,7 +49,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_poppy_domain_check_request' when calling AdminPersonalAgentProtocolApi.admin_poppy_domain_check"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/personal-agent-protocol/domains/check'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/personal-agent-protocol/domains/check'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -133,7 +133,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/personal-agent-protocol/feedback'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/personal-agent-protocol/feedback'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -198,7 +198,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminPersonalAgentProtocolApi.admin_poppy_get"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/personal-agent-protocol'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/personal-agent-protocol'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -272,7 +272,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/personal-agent-protocol/sessions/{id}/end'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/personal-agent-protocol/sessions/{id}/end'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'id' + '}', @api_client.escape_path_param('id', id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -359,7 +359,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/personal-agent-protocol/sessions'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/personal-agent-protocol/sessions'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -432,7 +432,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_poppy_update_request' when calling AdminPersonalAgentProtocolApi.admin_poppy_update"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/personal-agent-protocol'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/personal-agent-protocol'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}

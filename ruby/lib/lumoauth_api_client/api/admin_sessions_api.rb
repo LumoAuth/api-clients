@@ -47,7 +47,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminSessionsApi.admin_client_tokens_revoke_all"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/tokens'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/tokens'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -114,7 +114,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'client_id' when calling AdminSessionsApi.admin_client_tokens_revoke_post"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/tokens/revoke'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'clientId' + '}', CGI.escape(client_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/clients/{clientId}/tokens/revoke'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'clientId' + '}', @api_client.escape_path_param('client_id', client_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -175,7 +175,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSessionsApi.admin_sessions_count"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/sessions/count'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/sessions/count'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -256,7 +256,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/sessions'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/sessions'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -331,7 +331,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/sessions/{sessionId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'sessionId' + '}', CGI.escape(session_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/sessions/{sessionId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'sessionId' + '}', @api_client.escape_path_param('session_id', session_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -400,7 +400,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'admin_sessions_revoke_all_request' when calling AdminSessionsApi.admin_sessions_revoke_all"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/sessions/revoke-all'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/sessions/revoke-all'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -466,7 +466,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'org_id' when calling AdminSessionsApi.admin_sessions_stats"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/sessions/stats'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/sessions/stats'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -551,7 +551,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tokens'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tokens'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -628,7 +628,7 @@ module LumoAuthApiClient
       end
 
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/tokens/{tokenId}'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'tokenId' + '}', CGI.escape(token_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/tokens/{tokenId}'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'tokenId' + '}', @api_client.escape_path_param('token_id', token_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -697,7 +697,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'user_id' when calling AdminSessionsApi.admin_user_sessions_list"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/sessions'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/sessions'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -764,7 +764,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'user_id' when calling AdminSessionsApi.admin_user_sessions_revoke_all"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/sessions'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/sessions'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -831,7 +831,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'user_id' when calling AdminSessionsApi.admin_user_sessions_revoke_post"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/sessions/revoke'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/sessions/revoke'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -900,7 +900,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'user_id' when calling AdminSessionsApi.admin_user_tokens_revoke_all"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/tokens'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/tokens'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -969,7 +969,7 @@ module LumoAuthApiClient
         fail ArgumentError, "Missing the required parameter 'user_id' when calling AdminSessionsApi.admin_user_tokens_revoke_post"
       end
       # resource path
-      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/tokens/revoke'.sub('{' + 'orgId' + '}', CGI.escape(org_id.to_s)).sub('{' + 'userId' + '}', CGI.escape(user_id.to_s))
+      local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/tokens/revoke'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
 
       # query parameters
       query_params = opts[:query_params] || {}
