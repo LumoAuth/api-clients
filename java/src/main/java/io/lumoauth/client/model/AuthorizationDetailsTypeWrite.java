@@ -51,7 +51,7 @@ import io.lumoauth.client.JSON;
 /**
  * Fields of POST /admin/authorization-details-types (type and name are required there) and PATCH /admin/authorization-details-types/{typeId} (only the fields that are sent change; type cannot change).
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T06:52:51.530253104Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AuthorizationDetailsTypeWrite {
   public static final String SERIALIZED_NAME_TYPE = "type";
   @SerializedName(SERIALIZED_NAME_TYPE)

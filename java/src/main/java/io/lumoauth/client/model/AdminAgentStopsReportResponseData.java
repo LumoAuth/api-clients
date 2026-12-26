@@ -54,7 +54,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminAgentStopsReportResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T06:52:51.530253104Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AdminAgentStopsReportResponseData {
   public static final String SERIALIZED_NAME_STOP = "stop";
   @SerializedName(SERIALIZED_NAME_STOP)
