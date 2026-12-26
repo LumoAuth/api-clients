@@ -48,7 +48,7 @@ import io.lumoauth.client.JSON;
 /**
  * Single form, user subject: the agent that acts for the user (&#x60;act.sub&#x60; of the token), when the question is about the user. Limit rules are then counted for this agent, with the subject as the user.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T06:52:51.530253104Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class McpServerToolAuthorizeRequestActor {
   /**
    * Gets or Sets type
