@@ -27,9 +27,9 @@ class AdminOrganizationsCreateRequest(BaseModel):
     """
     AdminOrganizationsCreateRequest
     """ # noqa: E501
-    name: StrictStr = Field(description="At most 100 characters.")
+    name: StrictStr = Field(description="At most 64 characters, without a link.")
     slug: Optional[StrictStr] = Field(default=None, description="Optional; derived from the name when left out. Lowercase letters, digits and hyphens.")
-    display_name: Optional[StrictStr] = Field(default=None, description="At most 255 characters.", alias="displayName")
+    display_name: Optional[StrictStr] = Field(default=None, description="At most 64 characters, without a link.", alias="displayName")
     description: Optional[StrictStr] = None
     logo_url: Optional[StrictStr] = Field(default=None, description="Absolute https URL.", alias="logoUrl")
     metadata: Optional[Dict[str, Any]] = None

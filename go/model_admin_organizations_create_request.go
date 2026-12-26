@@ -22,11 +22,11 @@ var _ MappedNullable = &AdminOrganizationsCreateRequest{}
 
 // AdminOrganizationsCreateRequest struct for AdminOrganizationsCreateRequest
 type AdminOrganizationsCreateRequest struct {
-	// At most 100 characters.
+	// At most 64 characters, without a link.
 	Name string `json:"name"`
 	// Optional; derived from the name when left out. Lowercase letters, digits and hyphens.
 	Slug *string `json:"slug,omitempty"`
-	// At most 255 characters.
+	// At most 64 characters, without a link.
 	DisplayName NullableString `json:"displayName,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	// Absolute https URL.

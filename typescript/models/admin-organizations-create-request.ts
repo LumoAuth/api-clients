@@ -21,7 +21,7 @@
  */
 export interface AdminOrganizationsCreateRequest {
     /**
-     * At most 100 characters.
+     * At most 64 characters, without a link.
      * @type {string}
      * @memberof AdminOrganizationsCreateRequest
      */
@@ -33,7 +33,7 @@ export interface AdminOrganizationsCreateRequest {
      */
     'slug'?: string;
     /**
-     * At most 255 characters.
+     * At most 64 characters, without a link.
      * @type {string}
      * @memberof AdminOrganizationsCreateRequest
      */
