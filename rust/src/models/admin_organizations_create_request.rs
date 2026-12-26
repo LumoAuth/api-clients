@@ -13,13 +13,13 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AdminOrganizationsCreateRequest {
-    /// At most 100 characters.
+    /// At most 64 characters, without a link.
     #[serde(rename = "name")]
     pub name: String,
     /// Optional; derived from the name when left out. Lowercase letters, digits and hyphens.
     #[serde(rename = "slug", skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
-    /// At most 255 characters.
+    /// At most 64 characters, without a link.
     #[serde(rename = "displayName", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub display_name: Option<Option<String>>,
     #[serde(rename = "description", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

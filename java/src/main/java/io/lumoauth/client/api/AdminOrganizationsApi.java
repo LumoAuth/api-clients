@@ -1653,7 +1653,7 @@ public class AdminOrganizationsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Organization created </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> name missing, empty or over 100 characters; a slug that does not fit the rule; displayName over 255 characters; logoUrl not an absolute https URL </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> name missing or empty; name or displayName over 64 characters or with a link; a slug that does not fit the rule; logoUrl not an absolute https URL </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> plan_limit_reached: the plan allows no further customer organization </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> The slug is taken </td><td>  -  </td></tr>
      </table>
@@ -1732,7 +1732,7 @@ public class AdminOrganizationsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Organization created </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> name missing, empty or over 100 characters; a slug that does not fit the rule; displayName over 255 characters; logoUrl not an absolute https URL </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> name missing or empty; name or displayName over 64 characters or with a link; a slug that does not fit the rule; logoUrl not an absolute https URL </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> plan_limit_reached: the plan allows no further customer organization </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> The slug is taken </td><td>  -  </td></tr>
      </table>
@@ -1754,7 +1754,7 @@ public class AdminOrganizationsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Organization created </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> name missing, empty or over 100 characters; a slug that does not fit the rule; displayName over 255 characters; logoUrl not an absolute https URL </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> name missing or empty; name or displayName over 64 characters or with a link; a slug that does not fit the rule; logoUrl not an absolute https URL </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> plan_limit_reached: the plan allows no further customer organization </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> The slug is taken </td><td>  -  </td></tr>
      </table>
@@ -1778,7 +1778,7 @@ public class AdminOrganizationsApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 201 </td><td> Organization created </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> name missing, empty or over 100 characters; a slug that does not fit the rule; displayName over 255 characters; logoUrl not an absolute https URL </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> name missing or empty; name or displayName over 64 characters or with a link; a slug that does not fit the rule; logoUrl not an absolute https URL </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> plan_limit_reached: the plan allows no further customer organization </td><td>  -  </td></tr>
         <tr><td> 409 </td><td> The slug is taken </td><td>  -  </td></tr>
      </table>

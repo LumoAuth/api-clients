@@ -7015,9 +7015,9 @@ paths:
                 $ref: "#/components/schemas/AdminOrganizationsCreateResponse"
           description: Organization created
         "400":
-          description: "name missing, empty or over 100 characters; a slug that does\
-            \ not fit the rule; displayName over 255 characters; logoUrl not an absolute\
-            \ https URL"
+          description: name missing or empty; name or displayName over 64 characters
+            or with a link; a slug that does not fit the rule; logoUrl not an absolute
+            https URL
         "403":
           description: "plan_limit_reached: the plan allows no further customer organization"
         "409":
@@ -28037,7 +28037,7 @@ components:
         logoUrl: https://openapi-generator.tech
       properties:
         name:
-          description: At most 100 characters.
+          description: "At most 64 characters, without a link."
           example: Northwind Traders
           type: string
         slug:
@@ -28045,7 +28045,7 @@ components:
             \ digits and hyphens."
           type: string
         displayName:
-          description: At most 255 characters.
+          description: "At most 64 characters, without a link."
           nullable: true
           type: string
         description:
@@ -30291,8 +30291,8 @@ components:
         locale: en
       properties:
         name:
-          description: "Name of the organization: one line, 1 to 255 characters, without\
-            \ \"<\" or \">\". Aliases: tenantName, display_name, displayName."
+          description: "Name of the organization: one line, 1 to 64 characters, without\
+            \ \"<\", \">\" or a link. Aliases: tenantName, display_name, displayName."
           maxLength: 255
           type: string
         locale:

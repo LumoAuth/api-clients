@@ -348,7 +348,7 @@ class AdminOrganizationsCreateRequest implements ModelInterface, ArrayAccess, \J
     /**
      * Sets name
      *
-     * @param string $name At most 100 characters.
+     * @param string $name At most 64 characters, without a link.
      *
      * @return self
      */
@@ -402,7 +402,7 @@ class AdminOrganizationsCreateRequest implements ModelInterface, ArrayAccess, \J
     /**
      * Sets displayName
      *
-     * @param string|null $displayName At most 255 characters.
+     * @param string|null $displayName At most 64 characters, without a link.
      *
      * @return self
      */

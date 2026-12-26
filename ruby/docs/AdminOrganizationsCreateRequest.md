@@ -4,9 +4,9 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **name** | **String** | At most 100 characters. |  |
+| **name** | **String** | At most 64 characters, without a link. |  |
 | **slug** | **String** | Optional; derived from the name when left out. Lowercase letters, digits and hyphens. | [optional] |
-| **display_name** | **String** | At most 255 characters. | [optional] |
+| **display_name** | **String** | At most 64 characters, without a link. | [optional] |
 | **description** | **String** |  | [optional] |
 | **logo_url** | **String** | Absolute https URL. | [optional] |
 | **metadata** | **Hash&lt;String, Object&gt;** |  | [optional] |
