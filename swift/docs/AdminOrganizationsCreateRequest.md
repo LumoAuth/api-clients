@@ -3,9 +3,9 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **String** | At most 100 characters. | 
+**name** | **String** | At most 64 characters, without a link. | 
 **slug** | **String** | Optional; derived from the name when left out. Lowercase letters, digits and hyphens. | [optional] 
-**displayName** | **String** | At most 255 characters. | [optional] 
+**displayName** | **String** | At most 64 characters, without a link. | [optional] 
 **description** | **String** |  | [optional] 
 **logoUrl** | **String** | Absolute https URL. | [optional] 
 **metadata** | **[String: AnyCodable]** |  | [optional] 

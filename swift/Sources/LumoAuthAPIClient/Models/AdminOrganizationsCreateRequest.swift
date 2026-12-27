@@ -12,11 +12,11 @@ import AnyCodable
 
 public struct AdminOrganizationsCreateRequest: Codable, JSONEncodable, Hashable {
 
-    /** At most 100 characters. */
+    /** At most 64 characters, without a link. */
     public var name: String
     /** Optional; derived from the name when left out. Lowercase letters, digits and hyphens. */
     public var slug: String?
-    /** At most 255 characters. */
+    /** At most 64 characters, without a link. */
     public var displayName: String?
     public var description: String?
     /** Absolute https URL. */

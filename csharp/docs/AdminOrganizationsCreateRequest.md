@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | At most 100 characters. | 
+**Name** | **string** | At most 64 characters, without a link. | 
 **Slug** | **string** | Optional; derived from the name when left out. Lowercase letters, digits and hyphens. | [optional] 
-**DisplayName** | **string** | At most 255 characters. | [optional] 
+**DisplayName** | **string** | At most 64 characters, without a link. | [optional] 
 **Description** | **string** |  | [optional] 
 **LogoUrl** | **string** | Absolute https URL. | [optional] 
 **Metadata** | **Dictionary&lt;string, Object&gt;** |  | [optional] 
