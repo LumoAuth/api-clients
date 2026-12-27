@@ -35,7 +35,6 @@ import io.lumoauth.client.model.AddUserRoleRequest;
 import io.lumoauth.client.model.AddUserRoleResponse;
 import io.lumoauth.client.model.AdminAgentsGetResponse;
 import io.lumoauth.client.model.AdminGroupsGroupsGetRolesResponse;
-import io.lumoauth.client.model.AdminGroupsUpdateRolesRequest;
 import io.lumoauth.client.model.AdminIdentitiesLegacySamlRelinkRequest;
 import io.lumoauth.client.model.AdminIdentitiesLegacySamlRelinkResponse;
 import io.lumoauth.client.model.AdminIdentitiesLegacySamlReportResponse;
@@ -62,6 +61,7 @@ import io.lumoauth.client.model.UpdateUserGroupsRequest;
 import io.lumoauth.client.model.UpdateUserGroupsResponse;
 import io.lumoauth.client.model.UpdateUserRequest;
 import io.lumoauth.client.model.UpdateUserResponse;
+import io.lumoauth.client.model.UpdateUserRolesRequest;
 import io.lumoauth.client.model.UpdateUserRolesResponse;
 
 import java.lang.reflect.Type;
@@ -4543,7 +4543,7 @@ public class AdminUsersApi {
      * Build call for updateUserRoles
      * @param orgId  (required)
      * @param userId  (required)
-     * @param adminGroupsUpdateRolesRequest  (required)
+     * @param updateUserRolesRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -4554,7 +4554,7 @@ public class AdminUsersApi {
         <tr><td> 200 </td><td> User with updated roles </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateUserRolesCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call updateUserRolesCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull UpdateUserRolesRequest updateUserRolesRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -4568,7 +4568,7 @@ public class AdminUsersApi {
             basePath = null;
         }
 
-        Object localVarPostBody = adminGroupsUpdateRolesRequest;
+        Object localVarPostBody = updateUserRolesRequest;
 
         // create path and map variables
         String localVarPath = "/orgs/{orgId}/api/v1/admin/users/{userId}/roles"
@@ -4602,7 +4602,7 @@ public class AdminUsersApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call updateUserRolesValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call updateUserRolesValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull UpdateUserRolesRequest updateUserRolesRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling updateUserRoles(Async)");
@@ -4613,12 +4613,12 @@ public class AdminUsersApi {
             throw new ApiException("Missing the required parameter 'userId' when calling updateUserRoles(Async)");
         }
 
-        // verify the required parameter 'adminGroupsUpdateRolesRequest' is set
-        if (adminGroupsUpdateRolesRequest == null) {
-            throw new ApiException("Missing the required parameter 'adminGroupsUpdateRolesRequest' when calling updateUserRoles(Async)");
+        // verify the required parameter 'updateUserRolesRequest' is set
+        if (updateUserRolesRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateUserRolesRequest' when calling updateUserRoles(Async)");
         }
 
-        return updateUserRolesCall(orgId, userId, adminGroupsUpdateRolesRequest, _callback);
+        return updateUserRolesCall(orgId, userId, updateUserRolesRequest, _callback);
 
     }
 
@@ -4627,7 +4627,7 @@ public class AdminUsersApi {
      * 
      * @param orgId  (required)
      * @param userId  (required)
-     * @param adminGroupsUpdateRolesRequest  (required)
+     * @param updateUserRolesRequest  (required)
      * @return UpdateUserRolesResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -4637,8 +4637,8 @@ public class AdminUsersApi {
         <tr><td> 200 </td><td> User with updated roles </td><td>  -  </td></tr>
      </table>
      */
-    public UpdateUserRolesResponse updateUserRoles(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest) throws ApiException {
-        ApiResponse<UpdateUserRolesResponse> localVarResp = updateUserRolesWithHttpInfo(orgId, userId, adminGroupsUpdateRolesRequest);
+    public UpdateUserRolesResponse updateUserRoles(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull UpdateUserRolesRequest updateUserRolesRequest) throws ApiException {
+        ApiResponse<UpdateUserRolesResponse> localVarResp = updateUserRolesWithHttpInfo(orgId, userId, updateUserRolesRequest);
         return localVarResp.getData();
     }
 
@@ -4647,7 +4647,7 @@ public class AdminUsersApi {
      * 
      * @param orgId  (required)
      * @param userId  (required)
-     * @param adminGroupsUpdateRolesRequest  (required)
+     * @param updateUserRolesRequest  (required)
      * @return ApiResponse&lt;UpdateUserRolesResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -4657,8 +4657,8 @@ public class AdminUsersApi {
         <tr><td> 200 </td><td> User with updated roles </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<UpdateUserRolesResponse> updateUserRolesWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest) throws ApiException {
-        okhttp3.Call localVarCall = updateUserRolesValidateBeforeCall(orgId, userId, adminGroupsUpdateRolesRequest, null);
+    public ApiResponse<UpdateUserRolesResponse> updateUserRolesWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull UpdateUserRolesRequest updateUserRolesRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateUserRolesValidateBeforeCall(orgId, userId, updateUserRolesRequest, null);
         Type localVarReturnType = new TypeToken<UpdateUserRolesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -4668,7 +4668,7 @@ public class AdminUsersApi {
      * 
      * @param orgId  (required)
      * @param userId  (required)
-     * @param adminGroupsUpdateRolesRequest  (required)
+     * @param updateUserRolesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -4679,9 +4679,9 @@ public class AdminUsersApi {
         <tr><td> 200 </td><td> User with updated roles </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call updateUserRolesAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest, final ApiCallback<UpdateUserRolesResponse> _callback) throws ApiException {
+    public okhttp3.Call updateUserRolesAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull String userId, @javax.annotation.Nonnull UpdateUserRolesRequest updateUserRolesRequest, final ApiCallback<UpdateUserRolesResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = updateUserRolesValidateBeforeCall(orgId, userId, adminGroupsUpdateRolesRequest, _callback);
+        okhttp3.Call localVarCall = updateUserRolesValidateBeforeCall(orgId, userId, updateUserRolesRequest, _callback);
         Type localVarReturnType = new TypeToken<UpdateUserRolesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

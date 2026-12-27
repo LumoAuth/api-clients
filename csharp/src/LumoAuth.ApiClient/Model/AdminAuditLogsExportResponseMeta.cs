@@ -37,10 +37,12 @@ namespace LumoAuth.ApiClient.Model
         /// Initializes a new instance of the <see cref="AdminAuditLogsExportResponseMeta" /> class.
         /// </summary>
         /// <param name="total">total.</param>
+        /// <param name="truncated">True when older entries match too and are not in the export..</param>
         /// <param name="exportedAt">exportedAt.</param>
-        public AdminAuditLogsExportResponseMeta(int total = default, DateTime exportedAt = default)
+        public AdminAuditLogsExportResponseMeta(int total = default, bool truncated = default, DateTime exportedAt = default)
         {
             this.Total = total;
+            this.Truncated = truncated;
             this.ExportedAt = exportedAt;
         }
 
@@ -49,6 +51,13 @@ namespace LumoAuth.ApiClient.Model
         /// </summary>
         [DataMember(Name = "total", EmitDefaultValue = false)]
         public int Total { get; set; }
+
+        /// <summary>
+        /// True when older entries match too and are not in the export.
+        /// </summary>
+        /// <value>True when older entries match too and are not in the export.</value>
+        [DataMember(Name = "truncated", EmitDefaultValue = true)]
+        public bool Truncated { get; set; }
 
         /// <summary>
         /// Gets or Sets ExportedAt
@@ -65,6 +74,7 @@ namespace LumoAuth.ApiClient.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class AdminAuditLogsExportResponseMeta {\n");
             sb.Append("  Total: ").Append(Total).Append("\n");
+            sb.Append("  Truncated: ").Append(Truncated).Append("\n");
             sb.Append("  ExportedAt: ").Append(ExportedAt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

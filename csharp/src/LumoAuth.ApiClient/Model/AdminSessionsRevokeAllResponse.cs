@@ -37,9 +37,15 @@ namespace LumoAuth.ApiClient.Model
         /// Initializes a new instance of the <see cref="AdminSessionsRevokeAllResponse" /> class.
         /// </summary>
         /// <param name="message">message.</param>
-        public AdminSessionsRevokeAllResponse(string message = default)
+        /// <param name="revokedSessions">revokedSessions.</param>
+        /// <param name="skippedUserCount">Users who stay signed in, because they hold a permission that the caller does not hold..</param>
+        /// <param name="skippedUserIds">Ids of these users, at most 100..</param>
+        public AdminSessionsRevokeAllResponse(string message = default, int revokedSessions = default, int skippedUserCount = default, List<Guid> skippedUserIds = default)
         {
             this.Message = message;
+            this.RevokedSessions = revokedSessions;
+            this.SkippedUserCount = skippedUserCount;
+            this.SkippedUserIds = skippedUserIds;
         }
 
         /// <summary>
@@ -52,6 +58,32 @@ namespace LumoAuth.ApiClient.Model
         public string Message { get; set; }
 
         /// <summary>
+        /// Gets or Sets RevokedSessions
+        /// </summary>
+        /*
+        <example>42</example>
+        */
+        [DataMember(Name = "revokedSessions", EmitDefaultValue = false)]
+        public int RevokedSessions { get; set; }
+
+        /// <summary>
+        /// Users who stay signed in, because they hold a permission that the caller does not hold.
+        /// </summary>
+        /// <value>Users who stay signed in, because they hold a permission that the caller does not hold.</value>
+        /*
+        <example>0</example>
+        */
+        [DataMember(Name = "skippedUserCount", EmitDefaultValue = false)]
+        public int SkippedUserCount { get; set; }
+
+        /// <summary>
+        /// Ids of these users, at most 100.
+        /// </summary>
+        /// <value>Ids of these users, at most 100.</value>
+        [DataMember(Name = "skippedUserIds", EmitDefaultValue = false)]
+        public List<Guid> SkippedUserIds { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -60,6 +92,9 @@ namespace LumoAuth.ApiClient.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class AdminSessionsRevokeAllResponse {\n");
             sb.Append("  Message: ").Append(Message).Append("\n");
+            sb.Append("  RevokedSessions: ").Append(RevokedSessions).Append("\n");
+            sb.Append("  SkippedUserCount: ").Append(SkippedUserCount).Append("\n");
+            sb.Append("  SkippedUserIds: ").Append(SkippedUserIds).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

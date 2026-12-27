@@ -12,7 +12,7 @@ import AnyCodable
 
 public struct SetResourceAttributeRequest: Codable, JSONEncodable, Hashable {
 
-    /** A value of the attribute's data type. */
+    /** A value of the attribute's data type. Null clears the stored value; the default of the definition then applies. */
     public var value: AnyCodable?
 
     public init(value: AnyCodable?) {

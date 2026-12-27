@@ -161,8 +161,8 @@ namespace Example
             var ipAddress = "ipAddress_example";  // string? |  (optional) 
             var search = "search_example";  // string? | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional) 
             var traceId = "traceId_example";  // string? | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional) 
-            var from = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Entries at or after this time (ISO 8601). Also accepted as startDate. (optional) 
-            var to = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Entries at or before this time (ISO 8601). Also accepted as endDate. (optional) 
+            var from = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional) 
+            var to = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional) 
 
             try
             {
@@ -217,8 +217,8 @@ catch (ApiException e)
 | **ipAddress** | **string?** |  | [optional]  |
 | **search** | **string?** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional]  |
 | **traceId** | **string?** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional]  |
-| **from** | **DateTime?** | Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional]  |
-| **to** | **DateTime?** | Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional]  |
+| **from** | **DateTime?** | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. | [optional]  |
+| **to** | **DateTime?** | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. | [optional]  |
 
 ### Return type
 
@@ -237,7 +237,7 @@ catch (ApiException e)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows. |  -  |
+| **200** | Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows, the newest first. When more entries match, &#x60;X-Export-Truncated&#x60; is &#x60;true&#x60;, &#x60;meta.truncated&#x60; is true (JSON) and the file name ends in &#x60;_newest_10000_only&#x60;. |  * X-Export-Truncated - &#x60;true&#x60; when older entries match too and are not in the file. <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -391,8 +391,8 @@ namespace Example
             var ipAddress = "ipAddress_example";  // string? |  (optional) 
             var search = "search_example";  // string? | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional) 
             var traceId = "traceId_example";  // string? | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional) 
-            var from = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Entries at or after this time (ISO 8601). Also accepted as startDate. (optional) 
-            var to = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Entries at or before this time (ISO 8601). Also accepted as endDate. (optional) 
+            var from = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional) 
+            var to = DateTime.Parse("2013-10-20T19:20:30+01:00");  // DateTime? | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional) 
 
             try
             {
@@ -448,8 +448,8 @@ catch (ApiException e)
 | **ipAddress** | **string?** |  | [optional]  |
 | **search** | **string?** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional]  |
 | **traceId** | **string?** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional]  |
-| **from** | **DateTime?** | Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional]  |
-| **to** | **DateTime?** | Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional]  |
+| **from** | **DateTime?** | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. | [optional]  |
+| **to** | **DateTime?** | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. | [optional]  |
 
 ### Return type
 

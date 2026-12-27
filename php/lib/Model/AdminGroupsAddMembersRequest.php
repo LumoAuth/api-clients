@@ -337,7 +337,7 @@ class AdminGroupsAddMembersRequest implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets userIds
      *
-     * @param string[]|null $userIds Several users.
+     * @param string[]|null $userIds Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody.
      *
      * @return self
      */

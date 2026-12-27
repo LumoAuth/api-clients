@@ -87,6 +87,18 @@ export interface OAuthClientWrite {
      */
     'backchannelLogoutUri'?: string | null;
     /**
+     * https address that receives a POST request when the data of a user of this client was erased, corrected or restricted (GDPR Article 19). The notice names the user id only. Sent only to public addresses.
+     * @type {string}
+     * @memberof OAuthClientWrite
+     */
+    'gdprWebhookUrl'?: string | null;
+    /**
+     * Mailbox for the same notices, used when gdprWebhookUrl is not set.
+     * @type {string}
+     * @memberof OAuthClientWrite
+     */
+    'gdprContactEmail'?: string | null;
+    /**
      * Format of the access tokens that the client receives.
      * @type {string}
      * @memberof OAuthClientWrite

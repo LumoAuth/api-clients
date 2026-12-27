@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **post_logout_redirect_uris** | Option<**Vec<String>**> | Addresses that the end-session endpoint may return to (post_logout_redirect_uri). Same schemes as redirectUris. | [optional]
 **frontchannel_logout_uri** | Option<**String**> | OIDC Front-Channel Logout 1.0: scheme, host and port of a redirect URI, no fragment. | [optional]
 **backchannel_logout_uri** | Option<**String**> | OIDC Back-Channel Logout 1.0: an https address without a fragment. Logout tokens are sent only to public addresses. | [optional]
+**gdpr_webhook_url** | Option<**String**> | https address that receives a POST request when the data of a user of this client was erased, corrected or restricted (GDPR Article 19). The notice names the user id only. Sent only to public addresses. | [optional]
+**gdpr_contact_email** | Option<**String**> | Mailbox for the same notices, used when gdprWebhookUrl is not set. | [optional]
 **access_token_format** | Option<**String**> | Format of the access tokens that the client receives. | [optional]
 **token_endpoint_auth_method** | Option<**String**> | How the client authenticates at the token endpoint. client_secret_post is stored as client_secret_basic (both are accepted). A public client cannot use private_key_jwt; with a secret method it is stored as none. private_key_jwt needs jwksUri or jwks. | [optional]
 **jwks_uri** | Option<**String**> | https address of the client's public keys. | [optional]

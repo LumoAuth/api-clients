@@ -179,6 +179,7 @@ pub enum SubmitLoginJsonError {
     Status403(),
     Status404(),
     Status429(),
+    Status503(),
     UnknownValue(serde_json::Value),
 }
 

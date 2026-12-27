@@ -55,6 +55,12 @@ module LumoAuthApiClient
     # Detailed responses only. OIDC Back-Channel Logout address.
     attr_accessor :backchannel_logout_uri
 
+    # Detailed responses only. Address that receives the notices about privacy requests of the client's users.
+    attr_accessor :gdpr_webhook_url
+
+    # Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set.
+    attr_accessor :gdpr_contact_email
+
     # Detailed responses only. Format of the access tokens that the client receives.
     attr_accessor :access_token_format
 
@@ -135,6 +141,8 @@ module LumoAuthApiClient
         :'post_logout_redirect_uris' => :'postLogoutRedirectUris',
         :'frontchannel_logout_uri' => :'frontchannelLogoutUri',
         :'backchannel_logout_uri' => :'backchannelLogoutUri',
+        :'gdpr_webhook_url' => :'gdprWebhookUrl',
+        :'gdpr_contact_email' => :'gdprContactEmail',
         :'access_token_format' => :'accessTokenFormat',
         :'token_endpoint_auth_method' => :'tokenEndpointAuthMethod',
         :'jwks_uri' => :'jwksUri',
@@ -180,6 +188,8 @@ module LumoAuthApiClient
         :'post_logout_redirect_uris' => :'Array<String>',
         :'frontchannel_logout_uri' => :'String',
         :'backchannel_logout_uri' => :'String',
+        :'gdpr_webhook_url' => :'String',
+        :'gdpr_contact_email' => :'String',
         :'access_token_format' => :'String',
         :'token_endpoint_auth_method' => :'String',
         :'jwks_uri' => :'String',
@@ -201,6 +211,8 @@ module LumoAuthApiClient
       Set.new([
         :'frontchannel_logout_uri',
         :'backchannel_logout_uri',
+        :'gdpr_webhook_url',
+        :'gdpr_contact_email',
         :'jwks_uri',
         :'jwks',
         :'attester_issuer',
@@ -312,6 +324,14 @@ module LumoAuthApiClient
 
       if attributes.key?(:'backchannel_logout_uri')
         self.backchannel_logout_uri = attributes[:'backchannel_logout_uri']
+      end
+
+      if attributes.key?(:'gdpr_webhook_url')
+        self.gdpr_webhook_url = attributes[:'gdpr_webhook_url']
+      end
+
+      if attributes.key?(:'gdpr_contact_email')
+        self.gdpr_contact_email = attributes[:'gdpr_contact_email']
       end
 
       if attributes.key?(:'access_token_format')
@@ -556,6 +576,8 @@ module LumoAuthApiClient
           post_logout_redirect_uris == o.post_logout_redirect_uris &&
           frontchannel_logout_uri == o.frontchannel_logout_uri &&
           backchannel_logout_uri == o.backchannel_logout_uri &&
+          gdpr_webhook_url == o.gdpr_webhook_url &&
+          gdpr_contact_email == o.gdpr_contact_email &&
           access_token_format == o.access_token_format &&
           token_endpoint_auth_method == o.token_endpoint_auth_method &&
           jwks_uri == o.jwks_uri &&
@@ -580,7 +602,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, client_id, name, is_confidential, is_public, is_active, requires_pkce, created_at, redirect_uris, scopes, grant_types, ciba_enabled, allowed_origins, post_logout_redirect_uris, frontchannel_logout_uri, backchannel_logout_uri, access_token_format, token_endpoint_auth_method, jwks_uri, jwks, fapi_mode, require_par, dpop_bound_access_tokens, attestation_based_auth_enabled, attester_issuer, attester_jwks_uri, token_exchange_enabled, audience_uris, authorization_details_types].hash
+      [id, client_id, name, is_confidential, is_public, is_active, requires_pkce, created_at, redirect_uris, scopes, grant_types, ciba_enabled, allowed_origins, post_logout_redirect_uris, frontchannel_logout_uri, backchannel_logout_uri, gdpr_webhook_url, gdpr_contact_email, access_token_format, token_endpoint_auth_method, jwks_uri, jwks, fapi_mode, require_par, dpop_bound_access_tokens, attestation_based_auth_enabled, attester_issuer, attester_jwks_uri, token_exchange_enabled, audience_uris, authorization_details_types].hash
     end
 
     # Builds the object from hash

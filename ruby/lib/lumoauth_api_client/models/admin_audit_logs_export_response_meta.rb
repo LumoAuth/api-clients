@@ -17,12 +17,16 @@ module LumoAuthApiClient
   class AdminAuditLogsExportResponseMeta
     attr_accessor :total
 
+    # True when older entries match too and are not in the export.
+    attr_accessor :truncated
+
     attr_accessor :exported_at
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'total' => :'total',
+        :'truncated' => :'truncated',
         :'exported_at' => :'exportedAt'
       }
     end
@@ -41,6 +45,7 @@ module LumoAuthApiClient
     def self.openapi_types
       {
         :'total' => :'Integer',
+        :'truncated' => :'Boolean',
         :'exported_at' => :'Time'
       }
     end
@@ -71,6 +76,10 @@ module LumoAuthApiClient
         self.total = attributes[:'total']
       end
 
+      if attributes.key?(:'truncated')
+        self.truncated = attributes[:'truncated']
+      end
+
       if attributes.key?(:'exported_at')
         self.exported_at = attributes[:'exported_at']
       end
@@ -97,6 +106,7 @@ module LumoAuthApiClient
       return true if self.equal?(o)
       self.class == o.class &&
           total == o.total &&
+          truncated == o.truncated &&
           exported_at == o.exported_at
     end
 
@@ -109,7 +119,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [total, exported_at].hash
+      [total, truncated, exported_at].hash
     end
 
     # Builds the object from hash

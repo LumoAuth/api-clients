@@ -37,7 +37,7 @@ namespace LumoAuth.ApiClient.Model
         /// Initializes a new instance of the <see cref="AdminGroupsAddMembersRequest" /> class.
         /// </summary>
         /// <param name="userId">One user (or use userIds)..</param>
-        /// <param name="userIds">Several users..</param>
+        /// <param name="userIds">Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody..</param>
         public AdminGroupsAddMembersRequest(Guid userId = default, List<string> userIds = default)
         {
             this.UserId = userId;
@@ -52,9 +52,9 @@ namespace LumoAuth.ApiClient.Model
         public Guid UserId { get; set; }
 
         /// <summary>
-        /// Several users.
+        /// Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody.
         /// </summary>
-        /// <value>Several users.</value>
+        /// <value>Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody.</value>
         [DataMember(Name = "userIds", EmitDefaultValue = false)]
         public List<string> UserIds { get; set; }
 

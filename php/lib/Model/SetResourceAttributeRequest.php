@@ -306,7 +306,7 @@ class SetResourceAttributeRequest implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets value
      *
-     * @param mixed $value A value of the attribute's data type.
+     * @param mixed $value A value of the attribute's data type. Null clears the stored value; the default of the definition then applies.
      *
      * @return self
      */

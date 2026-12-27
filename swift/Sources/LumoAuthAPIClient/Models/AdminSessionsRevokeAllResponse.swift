@@ -13,13 +13,24 @@ import AnyCodable
 public struct AdminSessionsRevokeAllResponse: Codable, JSONEncodable, Hashable {
 
     public var message: String?
+    public var revokedSessions: Int?
+    /** Users who stay signed in, because they hold a permission that the caller does not hold. */
+    public var skippedUserCount: Int?
+    /** Ids of these users, at most 100. */
+    public var skippedUserIds: [UUID]?
 
-    public init(message: String? = nil) {
+    public init(message: String? = nil, revokedSessions: Int? = nil, skippedUserCount: Int? = nil, skippedUserIds: [UUID]? = nil) {
         self.message = message
+        self.revokedSessions = revokedSessions
+        self.skippedUserCount = skippedUserCount
+        self.skippedUserIds = skippedUserIds
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case message
+        case revokedSessions
+        case skippedUserCount
+        case skippedUserIds
     }
 
     // Encodable protocol methods
@@ -27,6 +38,9 @@ public struct AdminSessionsRevokeAllResponse: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(message, forKey: .message)
+        try container.encodeIfPresent(revokedSessions, forKey: .revokedSessions)
+        try container.encodeIfPresent(skippedUserCount, forKey: .skippedUserCount)
+        try container.encodeIfPresent(skippedUserIds, forKey: .skippedUserIds)
     }
 }
 

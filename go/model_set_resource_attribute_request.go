@@ -22,7 +22,7 @@ var _ MappedNullable = &SetResourceAttributeRequest{}
 
 // SetResourceAttributeRequest struct for SetResourceAttributeRequest
 type SetResourceAttributeRequest struct {
-	// A value of the attribute's data type.
+	// A value of the attribute's data type. Null clears the stored value; the default of the definition then applies.
 	Value interface{} `json:"value"`
 }
 

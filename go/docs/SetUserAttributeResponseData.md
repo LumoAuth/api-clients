@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **UserId** | Pointer to **string** |  | [optional] 
 **AttributeSlug** | Pointer to **string** |  | [optional] 
 **Value** | Pointer to **interface{}** | The stored value (any JSON type) | [optional] 
+**Defined** | Pointer to **bool** | Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as &#x60;user.trait_&lt;slug&gt;&#x60;. | [optional] 
 
 ## Methods
 
@@ -112,6 +113,31 @@ HasValue returns a boolean if a field has been set.
 `func (o *SetUserAttributeResponseData) UnsetValue()`
 
 UnsetValue ensures that no value is present for Value, not even an explicit nil
+### GetDefined
+
+`func (o *SetUserAttributeResponseData) GetDefined() bool`
+
+GetDefined returns the Defined field if non-nil, zero value otherwise.
+
+### GetDefinedOk
+
+`func (o *SetUserAttributeResponseData) GetDefinedOk() (*bool, bool)`
+
+GetDefinedOk returns a tuple with the Defined field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDefined
+
+`func (o *SetUserAttributeResponseData) SetDefined(v bool)`
+
+SetDefined sets Defined field to given value.
+
+### HasDefined
+
+`func (o *SetUserAttributeResponseData) HasDefined() bool`
+
+HasDefined returns a boolean if a field has been set.
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

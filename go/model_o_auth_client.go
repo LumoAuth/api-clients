@@ -47,6 +47,10 @@ type OAuthClient struct {
 	FrontchannelLogoutUri NullableString `json:"frontchannelLogoutUri,omitempty"`
 	// Detailed responses only. OIDC Back-Channel Logout address.
 	BackchannelLogoutUri NullableString `json:"backchannelLogoutUri,omitempty"`
+	// Detailed responses only. Address that receives the notices about privacy requests of the client's users.
+	GdprWebhookUrl NullableString `json:"gdprWebhookUrl,omitempty"`
+	// Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set.
+	GdprContactEmail NullableString `json:"gdprContactEmail,omitempty"`
 	// Detailed responses only. Format of the access tokens that the client receives.
 	AccessTokenFormat *string `json:"accessTokenFormat,omitempty"`
 	// Detailed responses only.
@@ -570,6 +574,90 @@ func (o *OAuthClient) UnsetBackchannelLogoutUri() {
 	o.BackchannelLogoutUri.Unset()
 }
 
+// GetGdprWebhookUrl returns the GdprWebhookUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OAuthClient) GetGdprWebhookUrl() string {
+	if o == nil || IsNil(o.GdprWebhookUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.GdprWebhookUrl.Get()
+}
+
+// GetGdprWebhookUrlOk returns a tuple with the GdprWebhookUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OAuthClient) GetGdprWebhookUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GdprWebhookUrl.Get(), o.GdprWebhookUrl.IsSet()
+}
+
+// HasGdprWebhookUrl returns a boolean if a field has been set.
+func (o *OAuthClient) HasGdprWebhookUrl() bool {
+	if o != nil && o.GdprWebhookUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGdprWebhookUrl gets a reference to the given NullableString and assigns it to the GdprWebhookUrl field.
+func (o *OAuthClient) SetGdprWebhookUrl(v string) {
+	o.GdprWebhookUrl.Set(&v)
+}
+// SetGdprWebhookUrlNil sets the value for GdprWebhookUrl to be an explicit nil
+func (o *OAuthClient) SetGdprWebhookUrlNil() {
+	o.GdprWebhookUrl.Set(nil)
+}
+
+// UnsetGdprWebhookUrl ensures that no value is present for GdprWebhookUrl, not even an explicit nil
+func (o *OAuthClient) UnsetGdprWebhookUrl() {
+	o.GdprWebhookUrl.Unset()
+}
+
+// GetGdprContactEmail returns the GdprContactEmail field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OAuthClient) GetGdprContactEmail() string {
+	if o == nil || IsNil(o.GdprContactEmail.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.GdprContactEmail.Get()
+}
+
+// GetGdprContactEmailOk returns a tuple with the GdprContactEmail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OAuthClient) GetGdprContactEmailOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GdprContactEmail.Get(), o.GdprContactEmail.IsSet()
+}
+
+// HasGdprContactEmail returns a boolean if a field has been set.
+func (o *OAuthClient) HasGdprContactEmail() bool {
+	if o != nil && o.GdprContactEmail.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGdprContactEmail gets a reference to the given NullableString and assigns it to the GdprContactEmail field.
+func (o *OAuthClient) SetGdprContactEmail(v string) {
+	o.GdprContactEmail.Set(&v)
+}
+// SetGdprContactEmailNil sets the value for GdprContactEmail to be an explicit nil
+func (o *OAuthClient) SetGdprContactEmailNil() {
+	o.GdprContactEmail.Set(nil)
+}
+
+// UnsetGdprContactEmail ensures that no value is present for GdprContactEmail, not even an explicit nil
+func (o *OAuthClient) UnsetGdprContactEmail() {
+	o.GdprContactEmail.Unset()
+}
+
 // GetAccessTokenFormat returns the AccessTokenFormat field value if set, zero value otherwise.
 func (o *OAuthClient) GetAccessTokenFormat() string {
 	if o == nil || IsNil(o.AccessTokenFormat) {
@@ -1058,6 +1146,12 @@ func (o OAuthClient) ToMap() (map[string]interface{}, error) {
 	}
 	if o.BackchannelLogoutUri.IsSet() {
 		toSerialize["backchannelLogoutUri"] = o.BackchannelLogoutUri.Get()
+	}
+	if o.GdprWebhookUrl.IsSet() {
+		toSerialize["gdprWebhookUrl"] = o.GdprWebhookUrl.Get()
+	}
+	if o.GdprContactEmail.IsSet() {
+		toSerialize["gdprContactEmail"] = o.GdprContactEmail.Get()
 	}
 	if !IsNil(o.AccessTokenFormat) {
 		toSerialize["accessTokenFormat"] = o.AccessTokenFormat

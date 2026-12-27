@@ -27,7 +27,7 @@ export interface AdminGroupsAddMembersRequest {
      */
     'userId'?: string;
     /**
-     * Several users.
+     * Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody.
      * @type {Array<string>}
      * @memberof AdminGroupsAddMembersRequest
      */

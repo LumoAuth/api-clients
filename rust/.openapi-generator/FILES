@@ -669,6 +669,7 @@ docs/UpdateUserGroupsRequest.md
 docs/UpdateUserGroupsResponse.md
 docs/UpdateUserRequest.md
 docs/UpdateUserResponse.md
+docs/UpdateUserRolesRequest.md
 docs/UpdateUserRolesResponse.md
 docs/User.md
 docs/UserRef.md
@@ -1361,6 +1362,7 @@ src/models/update_user_groups_request.rs
 src/models/update_user_groups_response.rs
 src/models/update_user_request.rs
 src/models/update_user_response.rs
+src/models/update_user_roles_request.rs
 src/models/update_user_roles_response.rs
 src/models/user.rs
 src/models/user_ref.rs

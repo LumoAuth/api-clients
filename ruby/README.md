@@ -1185,6 +1185,7 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::UpdateUserGroupsResponse](docs/UpdateUserGroupsResponse.md)
  - [LumoAuthApiClient::UpdateUserRequest](docs/UpdateUserRequest.md)
  - [LumoAuthApiClient::UpdateUserResponse](docs/UpdateUserResponse.md)
+ - [LumoAuthApiClient::UpdateUserRolesRequest](docs/UpdateUserRolesRequest.md)
  - [LumoAuthApiClient::UpdateUserRolesResponse](docs/UpdateUserRolesResponse.md)
  - [LumoAuthApiClient::User](docs/User.md)
  - [LumoAuthApiClient::UserRef](docs/UserRef.md)

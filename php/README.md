@@ -1168,6 +1168,7 @@ Class | Method | HTTP request | Description
 - [UpdateUserGroupsResponse](docs/Model/UpdateUserGroupsResponse.md)
 - [UpdateUserRequest](docs/Model/UpdateUserRequest.md)
 - [UpdateUserResponse](docs/Model/UpdateUserResponse.md)
+- [UpdateUserRolesRequest](docs/Model/UpdateUserRolesRequest.md)
 - [UpdateUserRolesResponse](docs/Model/UpdateUserRolesResponse.md)
 - [User](docs/Model/User.md)
 - [UserRef](docs/Model/UserRef.md)

@@ -9552,16 +9552,16 @@ class AdminUsersApi
      *
      * @param  string $orgId orgId (required)
      * @param  string $userId userId (required)
-     * @param  \LumoAuth\ApiClient\Model\AdminGroupsUpdateRolesRequest $adminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest (required)
+     * @param  \LumoAuth\ApiClient\Model\UpdateUserRolesRequest $updateUserRolesRequest updateUserRolesRequest (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserRoles'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\UpdateUserRolesResponse
      */
-    public function updateUserRoles($orgId, $userId, $adminGroupsUpdateRolesRequest, string $contentType = self::contentTypes['updateUserRoles'][0])
+    public function updateUserRoles($orgId, $userId, $updateUserRolesRequest, string $contentType = self::contentTypes['updateUserRoles'][0])
     {
-        list($response) = $this->updateUserRolesWithHttpInfo($orgId, $userId, $adminGroupsUpdateRolesRequest, $contentType);
+        list($response) = $this->updateUserRolesWithHttpInfo($orgId, $userId, $updateUserRolesRequest, $contentType);
         return $response;
     }
 
@@ -9572,16 +9572,16 @@ class AdminUsersApi
      *
      * @param  string $orgId (required)
      * @param  string $userId (required)
-     * @param  \LumoAuth\ApiClient\Model\AdminGroupsUpdateRolesRequest $adminGroupsUpdateRolesRequest (required)
+     * @param  \LumoAuth\ApiClient\Model\UpdateUserRolesRequest $updateUserRolesRequest (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserRoles'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\UpdateUserRolesResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateUserRolesWithHttpInfo($orgId, $userId, $adminGroupsUpdateRolesRequest, string $contentType = self::contentTypes['updateUserRoles'][0])
+    public function updateUserRolesWithHttpInfo($orgId, $userId, $updateUserRolesRequest, string $contentType = self::contentTypes['updateUserRoles'][0])
     {
-        $request = $this->updateUserRolesRequest($orgId, $userId, $adminGroupsUpdateRolesRequest, $contentType);
+        $request = $this->updateUserRolesRequest($orgId, $userId, $updateUserRolesRequest, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9655,15 +9655,15 @@ class AdminUsersApi
      *
      * @param  string $orgId (required)
      * @param  string $userId (required)
-     * @param  \LumoAuth\ApiClient\Model\AdminGroupsUpdateRolesRequest $adminGroupsUpdateRolesRequest (required)
+     * @param  \LumoAuth\ApiClient\Model\UpdateUserRolesRequest $updateUserRolesRequest (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserRoles'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateUserRolesAsync($orgId, $userId, $adminGroupsUpdateRolesRequest, string $contentType = self::contentTypes['updateUserRoles'][0])
+    public function updateUserRolesAsync($orgId, $userId, $updateUserRolesRequest, string $contentType = self::contentTypes['updateUserRoles'][0])
     {
-        return $this->updateUserRolesAsyncWithHttpInfo($orgId, $userId, $adminGroupsUpdateRolesRequest, $contentType)
+        return $this->updateUserRolesAsyncWithHttpInfo($orgId, $userId, $updateUserRolesRequest, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9678,16 +9678,16 @@ class AdminUsersApi
      *
      * @param  string $orgId (required)
      * @param  string $userId (required)
-     * @param  \LumoAuth\ApiClient\Model\AdminGroupsUpdateRolesRequest $adminGroupsUpdateRolesRequest (required)
+     * @param  \LumoAuth\ApiClient\Model\UpdateUserRolesRequest $updateUserRolesRequest (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserRoles'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateUserRolesAsyncWithHttpInfo($orgId, $userId, $adminGroupsUpdateRolesRequest, string $contentType = self::contentTypes['updateUserRoles'][0])
+    public function updateUserRolesAsyncWithHttpInfo($orgId, $userId, $updateUserRolesRequest, string $contentType = self::contentTypes['updateUserRoles'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\UpdateUserRolesResponse';
-        $request = $this->updateUserRolesRequest($orgId, $userId, $adminGroupsUpdateRolesRequest, $contentType);
+        $request = $this->updateUserRolesRequest($orgId, $userId, $updateUserRolesRequest, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9735,13 +9735,13 @@ class AdminUsersApi
      *
      * @param  string $orgId (required)
      * @param  string $userId (required)
-     * @param  \LumoAuth\ApiClient\Model\AdminGroupsUpdateRolesRequest $adminGroupsUpdateRolesRequest (required)
+     * @param  \LumoAuth\ApiClient\Model\UpdateUserRolesRequest $updateUserRolesRequest (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateUserRoles'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateUserRolesRequest($orgId, $userId, $adminGroupsUpdateRolesRequest, string $contentType = self::contentTypes['updateUserRoles'][0])
+    public function updateUserRolesRequest($orgId, $userId, $updateUserRolesRequest, string $contentType = self::contentTypes['updateUserRoles'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -9758,10 +9758,10 @@ class AdminUsersApi
             );
         }
 
-        // verify the required parameter 'adminGroupsUpdateRolesRequest' is set
-        if ($adminGroupsUpdateRolesRequest === null || (is_array($adminGroupsUpdateRolesRequest) && count($adminGroupsUpdateRolesRequest) === 0)) {
+        // verify the required parameter 'updateUserRolesRequest' is set
+        if ($updateUserRolesRequest === null || (is_array($updateUserRolesRequest) && count($updateUserRolesRequest) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $adminGroupsUpdateRolesRequest when calling updateUserRoles'
+                'Missing the required parameter $updateUserRolesRequest when calling updateUserRoles'
             );
         }
 
@@ -9800,12 +9800,12 @@ class AdminUsersApi
         );
 
         // for model (json/xml)
-        if (isset($adminGroupsUpdateRolesRequest)) {
+        if (isset($updateUserRolesRequest)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($adminGroupsUpdateRolesRequest));
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($updateUserRolesRequest));
             } else {
-                $httpBody = $adminGroupsUpdateRolesRequest;
+                $httpBody = $updateUserRolesRequest;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

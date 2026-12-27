@@ -4522,11 +4522,11 @@ type ApiUpdateUserRolesRequest struct {
 	ApiService AdminUsersAPI
 	orgId string
 	userId string
-	adminGroupsUpdateRolesRequest *AdminGroupsUpdateRolesRequest
+	updateUserRolesRequest *UpdateUserRolesRequest
 }
 
-func (r ApiUpdateUserRolesRequest) AdminGroupsUpdateRolesRequest(adminGroupsUpdateRolesRequest AdminGroupsUpdateRolesRequest) ApiUpdateUserRolesRequest {
-	r.adminGroupsUpdateRolesRequest = &adminGroupsUpdateRolesRequest
+func (r ApiUpdateUserRolesRequest) UpdateUserRolesRequest(updateUserRolesRequest UpdateUserRolesRequest) ApiUpdateUserRolesRequest {
+	r.updateUserRolesRequest = &updateUserRolesRequest
 	return r
 }
 
@@ -4579,8 +4579,8 @@ func (a *AdminUsersAPIService) UpdateUserRolesExecute(r ApiUpdateUserRolesReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.adminGroupsUpdateRolesRequest == nil {
-		return localVarReturnValue, nil, reportError("adminGroupsUpdateRolesRequest is required and must be specified")
+	if r.updateUserRolesRequest == nil {
+		return localVarReturnValue, nil, reportError("updateUserRolesRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -4601,7 +4601,7 @@ func (a *AdminUsersAPIService) UpdateUserRolesExecute(r ApiUpdateUserRolesReques
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.adminGroupsUpdateRolesRequest
+	localVarPostBody = r.updateUserRolesRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

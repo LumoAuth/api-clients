@@ -6,6 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **message** | **str** |  | [optional] 
+**revoked_sessions** | **int** |  | [optional] 
+**skipped_user_count** | **int** | Users who stay signed in, because they hold a permission that the caller does not hold. | [optional] 
+**skipped_user_ids** | **List[str]** | Ids of these users, at most 100. | [optional] 
 
 ## Example
 

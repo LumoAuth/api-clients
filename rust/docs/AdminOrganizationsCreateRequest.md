@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **String** | At most 100 characters. | 
+**name** | **String** | At most 64 characters, without a link. | 
 **slug** | Option<**String**> | Optional; derived from the name when left out. Lowercase letters, digits and hyphens. | [optional]
-**display_name** | Option<**String**> | At most 255 characters. | [optional]
+**display_name** | Option<**String**> | At most 64 characters, without a link. | [optional]
 **description** | Option<**String**> |  | [optional]
 **logo_url** | Option<**String**> | Absolute https URL. | [optional]
 **metadata** | Option<[**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md)> |  | [optional]

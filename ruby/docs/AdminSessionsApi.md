@@ -402,7 +402,7 @@ end
 
 Revoke every session in the organization
 
-Signs out all users. Requires `confirm: true` in the body.
+Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires `confirm: true` in the body, as a JSON boolean.
 
 ### Examples
 

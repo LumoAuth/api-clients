@@ -3,7 +3,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**groups** | **[String]** | The full list of group slugs. | 
+**groups** | **[String]** | The full list of group slugs. A slug that is no group of the organization refuses the request (400) and changes nothing. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

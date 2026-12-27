@@ -100,8 +100,8 @@ open class AdminAuditLogsAPI {
      - parameter ipAddress: (query)  (optional)
      - parameter search: (query) Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      - parameter traceId: (query) Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     - parameter from: (query) Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     - parameter to: (query) Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     - parameter from: (query) Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     - parameter to: (query) Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      - returns: String
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
@@ -119,6 +119,7 @@ open class AdminAuditLogsAPI {
      - Bearer Token:
        - type: http
        - name: BearerAuth
+     - responseHeaders: [X-Export-Truncated(String)]
      - parameter orgId: (path)  
      - parameter format: (query) csv (default) or json. (optional, default to .csv)
      - parameter eventType: (query) Exact event type, for example user.login. (optional)
@@ -131,8 +132,8 @@ open class AdminAuditLogsAPI {
      - parameter ipAddress: (query)  (optional)
      - parameter search: (query) Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      - parameter traceId: (query) Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     - parameter from: (query) Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     - parameter to: (query) Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     - parameter from: (query) Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     - parameter to: (query) Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      - returns: RequestBuilder<String> 
      */
     open class func adminAuditLogsExportWithRequestBuilder(orgId: String, format: Format_adminAuditLogsExport? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsExport? = nil, status: Status_adminAuditLogsExport? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) throws -> RequestBuilder<String> {
@@ -255,8 +256,8 @@ open class AdminAuditLogsAPI {
      - parameter ipAddress: (query)  (optional)
      - parameter search: (query) Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      - parameter traceId: (query) Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     - parameter from: (query) Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     - parameter to: (query) Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     - parameter from: (query) Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     - parameter to: (query) Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      - returns: AdminAuditLogsListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
@@ -286,8 +287,8 @@ open class AdminAuditLogsAPI {
      - parameter ipAddress: (query)  (optional)
      - parameter search: (query) Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      - parameter traceId: (query) Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     - parameter from: (query) Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     - parameter to: (query) Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     - parameter from: (query) Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     - parameter to: (query) Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      - returns: RequestBuilder<AdminAuditLogsListResponse> 
      */
     open class func adminAuditLogsListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsList? = nil, status: Status_adminAuditLogsList? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) throws -> RequestBuilder<AdminAuditLogsListResponse> {

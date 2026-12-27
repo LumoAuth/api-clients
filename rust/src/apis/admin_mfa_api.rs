@@ -209,7 +209,7 @@ pub async fn get_mfa_policy(configuration: &configuration::Configuration, org_id
     }
 }
 
-/// Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token).
+/// Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token). Organization API keys are not subject to this check.
 pub async fn issue_temporary_access_code(configuration: &configuration::Configuration, org_id: &str, user_id: &str, issue_temporary_access_code_request: models::IssueTemporaryAccessCodeRequest) -> Result<models::IssueTemporaryAccessCodeResponse, Error<IssueTemporaryAccessCodeError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;

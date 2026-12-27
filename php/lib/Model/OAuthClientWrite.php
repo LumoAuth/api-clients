@@ -70,6 +70,8 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         'postLogoutRedirectUris' => 'string[]',
         'frontchannelLogoutUri' => 'string',
         'backchannelLogoutUri' => 'string',
+        'gdprWebhookUrl' => 'string',
+        'gdprContactEmail' => 'string',
         'accessTokenFormat' => 'string',
         'tokenEndpointAuthMethod' => 'string',
         'jwksUri' => 'string',
@@ -104,6 +106,8 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         'postLogoutRedirectUris' => null,
         'frontchannelLogoutUri' => null,
         'backchannelLogoutUri' => null,
+        'gdprWebhookUrl' => null,
+        'gdprContactEmail' => 'email',
         'accessTokenFormat' => null,
         'tokenEndpointAuthMethod' => null,
         'jwksUri' => null,
@@ -136,6 +140,8 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         'postLogoutRedirectUris' => true,
         'frontchannelLogoutUri' => true,
         'backchannelLogoutUri' => true,
+        'gdprWebhookUrl' => true,
+        'gdprContactEmail' => true,
         'accessTokenFormat' => false,
         'tokenEndpointAuthMethod' => false,
         'jwksUri' => true,
@@ -248,6 +254,8 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         'postLogoutRedirectUris' => 'postLogoutRedirectUris',
         'frontchannelLogoutUri' => 'frontchannelLogoutUri',
         'backchannelLogoutUri' => 'backchannelLogoutUri',
+        'gdprWebhookUrl' => 'gdprWebhookUrl',
+        'gdprContactEmail' => 'gdprContactEmail',
         'accessTokenFormat' => 'accessTokenFormat',
         'tokenEndpointAuthMethod' => 'tokenEndpointAuthMethod',
         'jwksUri' => 'jwksUri',
@@ -280,6 +288,8 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         'postLogoutRedirectUris' => 'setPostLogoutRedirectUris',
         'frontchannelLogoutUri' => 'setFrontchannelLogoutUri',
         'backchannelLogoutUri' => 'setBackchannelLogoutUri',
+        'gdprWebhookUrl' => 'setGdprWebhookUrl',
+        'gdprContactEmail' => 'setGdprContactEmail',
         'accessTokenFormat' => 'setAccessTokenFormat',
         'tokenEndpointAuthMethod' => 'setTokenEndpointAuthMethod',
         'jwksUri' => 'setJwksUri',
@@ -312,6 +322,8 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         'postLogoutRedirectUris' => 'getPostLogoutRedirectUris',
         'frontchannelLogoutUri' => 'getFrontchannelLogoutUri',
         'backchannelLogoutUri' => 'getBackchannelLogoutUri',
+        'gdprWebhookUrl' => 'getGdprWebhookUrl',
+        'gdprContactEmail' => 'getGdprContactEmail',
         'accessTokenFormat' => 'getAccessTokenFormat',
         'tokenEndpointAuthMethod' => 'getTokenEndpointAuthMethod',
         'jwksUri' => 'getJwksUri',
@@ -446,6 +458,8 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('postLogoutRedirectUris', $data ?? [], null);
         $this->setIfExists('frontchannelLogoutUri', $data ?? [], null);
         $this->setIfExists('backchannelLogoutUri', $data ?? [], null);
+        $this->setIfExists('gdprWebhookUrl', $data ?? [], null);
+        $this->setIfExists('gdprContactEmail', $data ?? [], null);
         $this->setIfExists('accessTokenFormat', $data ?? [], null);
         $this->setIfExists('tokenEndpointAuthMethod', $data ?? [], null);
         $this->setIfExists('jwksUri', $data ?? [], null);
@@ -487,6 +501,14 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        if (!is_null($this->container['gdprWebhookUrl']) && (mb_strlen($this->container['gdprWebhookUrl']) > 500)) {
+            $invalidProperties[] = "invalid value for 'gdprWebhookUrl', the character length must be smaller than or equal to 500.";
+        }
+
+        if (!is_null($this->container['gdprContactEmail']) && (mb_strlen($this->container['gdprContactEmail']) > 255)) {
+            $invalidProperties[] = "invalid value for 'gdprContactEmail', the character length must be smaller than or equal to 255.";
+        }
 
         $allowedValues = $this->getAccessTokenFormatAllowableValues();
         if (!is_null($this->container['accessTokenFormat']) && !in_array($this->container['accessTokenFormat'], $allowedValues, true)) {
@@ -855,6 +877,82 @@ class OAuthClientWrite implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['backchannelLogoutUri'] = $backchannelLogoutUri;
+
+        return $this;
+    }
+
+    /**
+     * Gets gdprWebhookUrl
+     *
+     * @return string|null
+     */
+    public function getGdprWebhookUrl()
+    {
+        return $this->container['gdprWebhookUrl'];
+    }
+
+    /**
+     * Sets gdprWebhookUrl
+     *
+     * @param string|null $gdprWebhookUrl https address that receives a POST request when the data of a user of this client was erased, corrected or restricted (GDPR Article 19). The notice names the user id only. Sent only to public addresses.
+     *
+     * @return self
+     */
+    public function setGdprWebhookUrl($gdprWebhookUrl)
+    {
+        if (is_null($gdprWebhookUrl)) {
+            array_push($this->openAPINullablesSetToNull, 'gdprWebhookUrl');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('gdprWebhookUrl', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($gdprWebhookUrl) && (mb_strlen($gdprWebhookUrl) > 500)) {
+            throw new \InvalidArgumentException('invalid length for $gdprWebhookUrl when calling OAuthClientWrite., must be smaller than or equal to 500.');
+        }
+
+        $this->container['gdprWebhookUrl'] = $gdprWebhookUrl;
+
+        return $this;
+    }
+
+    /**
+     * Gets gdprContactEmail
+     *
+     * @return string|null
+     */
+    public function getGdprContactEmail()
+    {
+        return $this->container['gdprContactEmail'];
+    }
+
+    /**
+     * Sets gdprContactEmail
+     *
+     * @param string|null $gdprContactEmail Mailbox for the same notices, used when gdprWebhookUrl is not set.
+     *
+     * @return self
+     */
+    public function setGdprContactEmail($gdprContactEmail)
+    {
+        if (is_null($gdprContactEmail)) {
+            array_push($this->openAPINullablesSetToNull, 'gdprContactEmail');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('gdprContactEmail', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($gdprContactEmail) && (mb_strlen($gdprContactEmail) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $gdprContactEmail when calling OAuthClientWrite., must be smaller than or equal to 255.');
+        }
+
+        $this->container['gdprContactEmail'] = $gdprContactEmail;
 
         return $this;
     }

@@ -720,9 +720,9 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="userId"></param>
-        /// <param name="adminGroupsUpdateRolesRequest"></param>
+        /// <param name="updateUserRolesRequest"></param>
         /// <returns>UpdateUserRolesResponse</returns>
-        UpdateUserRolesResponse UpdateUserRoles(string orgId, string userId, AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest);
+        UpdateUserRolesResponse UpdateUserRoles(string orgId, string userId, UpdateUserRolesRequest updateUserRolesRequest);
 
         /// <summary>
         /// Replace a user&#39;s roles
@@ -733,9 +733,9 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="userId"></param>
-        /// <param name="adminGroupsUpdateRolesRequest"></param>
+        /// <param name="updateUserRolesRequest"></param>
         /// <returns>ApiResponse of UpdateUserRolesResponse</returns>
-        ApiResponse<UpdateUserRolesResponse> UpdateUserRolesWithHttpInfo(string orgId, string userId, AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest);
+        ApiResponse<UpdateUserRolesResponse> UpdateUserRolesWithHttpInfo(string orgId, string userId, UpdateUserRolesRequest updateUserRolesRequest);
         #endregion Synchronous Operations
     }
 
@@ -1554,10 +1554,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="userId"></param>
-        /// <param name="adminGroupsUpdateRolesRequest"></param>
+        /// <param name="updateUserRolesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of UpdateUserRolesResponse</returns>
-        System.Threading.Tasks.Task<UpdateUserRolesResponse> UpdateUserRolesAsync(string orgId, string userId, AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<UpdateUserRolesResponse> UpdateUserRolesAsync(string orgId, string userId, UpdateUserRolesRequest updateUserRolesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Replace a user&#39;s roles
@@ -1568,10 +1568,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="userId"></param>
-        /// <param name="adminGroupsUpdateRolesRequest"></param>
+        /// <param name="updateUserRolesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (UpdateUserRolesResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<UpdateUserRolesResponse>> UpdateUserRolesWithHttpInfoAsync(string orgId, string userId, AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<UpdateUserRolesResponse>> UpdateUserRolesWithHttpInfoAsync(string orgId, string userId, UpdateUserRolesRequest updateUserRolesRequest, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -6653,11 +6653,11 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="userId"></param>
-        /// <param name="adminGroupsUpdateRolesRequest"></param>
+        /// <param name="updateUserRolesRequest"></param>
         /// <returns>UpdateUserRolesResponse</returns>
-        public UpdateUserRolesResponse UpdateUserRoles(string orgId, string userId, AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest)
+        public UpdateUserRolesResponse UpdateUserRoles(string orgId, string userId, UpdateUserRolesRequest updateUserRolesRequest)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<UpdateUserRolesResponse> localVarResponse = UpdateUserRolesWithHttpInfo(orgId, userId, adminGroupsUpdateRolesRequest);
+            LumoAuth.ApiClient.Client.ApiResponse<UpdateUserRolesResponse> localVarResponse = UpdateUserRolesWithHttpInfo(orgId, userId, updateUserRolesRequest);
             return localVarResponse.Data;
         }
 
@@ -6667,9 +6667,9 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="userId"></param>
-        /// <param name="adminGroupsUpdateRolesRequest"></param>
+        /// <param name="updateUserRolesRequest"></param>
         /// <returns>ApiResponse of UpdateUserRolesResponse</returns>
-        public LumoAuth.ApiClient.Client.ApiResponse<UpdateUserRolesResponse> UpdateUserRolesWithHttpInfo(string orgId, string userId, AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest)
+        public LumoAuth.ApiClient.Client.ApiResponse<UpdateUserRolesResponse> UpdateUserRolesWithHttpInfo(string orgId, string userId, UpdateUserRolesRequest updateUserRolesRequest)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -6679,9 +6679,9 @@ namespace LumoAuth.ApiClient.Api
             if (userId == null)
                 throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'userId' when calling AdminUsersApi->UpdateUserRoles");
 
-            // verify the required parameter 'adminGroupsUpdateRolesRequest' is set
-            if (adminGroupsUpdateRolesRequest == null)
-                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminGroupsUpdateRolesRequest' when calling AdminUsersApi->UpdateUserRoles");
+            // verify the required parameter 'updateUserRolesRequest' is set
+            if (updateUserRolesRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'updateUserRolesRequest' when calling AdminUsersApi->UpdateUserRoles");
 
             LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
 
@@ -6702,7 +6702,7 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("userId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(userId)); // path parameter
-            localVarRequestOptions.Data = adminGroupsUpdateRolesRequest;
+            localVarRequestOptions.Data = updateUserRolesRequest;
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
@@ -6734,12 +6734,12 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="userId"></param>
-        /// <param name="adminGroupsUpdateRolesRequest"></param>
+        /// <param name="updateUserRolesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of UpdateUserRolesResponse</returns>
-        public async System.Threading.Tasks.Task<UpdateUserRolesResponse> UpdateUserRolesAsync(string orgId, string userId, AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<UpdateUserRolesResponse> UpdateUserRolesAsync(string orgId, string userId, UpdateUserRolesRequest updateUserRolesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            LumoAuth.ApiClient.Client.ApiResponse<UpdateUserRolesResponse> localVarResponse = await UpdateUserRolesWithHttpInfoAsync(orgId, userId, adminGroupsUpdateRolesRequest, cancellationToken).ConfigureAwait(false);
+            LumoAuth.ApiClient.Client.ApiResponse<UpdateUserRolesResponse> localVarResponse = await UpdateUserRolesWithHttpInfoAsync(orgId, userId, updateUserRolesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -6749,10 +6749,10 @@ namespace LumoAuth.ApiClient.Api
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
         /// <param name="userId"></param>
-        /// <param name="adminGroupsUpdateRolesRequest"></param>
+        /// <param name="updateUserRolesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (UpdateUserRolesResponse)</returns>
-        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<UpdateUserRolesResponse>> UpdateUserRolesWithHttpInfoAsync(string orgId, string userId, AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<UpdateUserRolesResponse>> UpdateUserRolesWithHttpInfoAsync(string orgId, string userId, UpdateUserRolesRequest updateUserRolesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'orgId' is set
             if (orgId == null)
@@ -6762,9 +6762,9 @@ namespace LumoAuth.ApiClient.Api
             if (userId == null)
                 throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'userId' when calling AdminUsersApi->UpdateUserRoles");
 
-            // verify the required parameter 'adminGroupsUpdateRolesRequest' is set
-            if (adminGroupsUpdateRolesRequest == null)
-                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminGroupsUpdateRolesRequest' when calling AdminUsersApi->UpdateUserRoles");
+            // verify the required parameter 'updateUserRolesRequest' is set
+            if (updateUserRolesRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'updateUserRolesRequest' when calling AdminUsersApi->UpdateUserRoles");
 
 
             LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
@@ -6787,7 +6787,7 @@ namespace LumoAuth.ApiClient.Api
 
             localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
             localVarRequestOptions.PathParameters.Add("userId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(userId)); // path parameter
-            localVarRequestOptions.Data = adminGroupsUpdateRolesRequest;
+            localVarRequestOptions.Data = updateUserRolesRequest;
 
             // authentication (ApiKeyAuth) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))

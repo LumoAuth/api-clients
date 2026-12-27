@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **userId** | **string** | One user (or use userIds). | [optional] [default to undefined]
-**userIds** | **Array&lt;string&gt;** | Several users. | [optional] [default to undefined]
+**userIds** | **Array&lt;string&gt;** | Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody. | [optional] [default to undefined]
 
 ## Example
 

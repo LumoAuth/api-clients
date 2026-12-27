@@ -2334,7 +2334,7 @@ end
 
 ## update_user_roles
 
-> <UpdateUserRolesResponse> update_user_roles(org_id, user_id, admin_groups_update_roles_request)
+> <UpdateUserRolesResponse> update_user_roles(org_id, user_id, update_user_roles_request)
 
 Replace a user's roles
 
@@ -2357,11 +2357,11 @@ end
 api_instance = LumoAuthApiClient::AdminUsersApi.new
 org_id = 'org_id_example' # String | 
 user_id = 'user_id_example' # String | 
-admin_groups_update_roles_request = LumoAuthApiClient::AdminGroupsUpdateRolesRequest.new({roles: ['roles_example']}) # AdminGroupsUpdateRolesRequest | 
+update_user_roles_request = LumoAuthApiClient::UpdateUserRolesRequest.new({roles: ['roles_example']}) # UpdateUserRolesRequest | 
 
 begin
   # Replace a user's roles
-  result = api_instance.update_user_roles(org_id, user_id, admin_groups_update_roles_request)
+  result = api_instance.update_user_roles(org_id, user_id, update_user_roles_request)
   p result
 rescue LumoAuthApiClient::ApiError => e
   puts "Error when calling AdminUsersApi->update_user_roles: #{e}"
@@ -2372,12 +2372,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateUserRolesResponse>, Integer, Hash)> update_user_roles_with_http_info(org_id, user_id, admin_groups_update_roles_request)
+> <Array(<UpdateUserRolesResponse>, Integer, Hash)> update_user_roles_with_http_info(org_id, user_id, update_user_roles_request)
 
 ```ruby
 begin
   # Replace a user's roles
-  data, status_code, headers = api_instance.update_user_roles_with_http_info(org_id, user_id, admin_groups_update_roles_request)
+  data, status_code, headers = api_instance.update_user_roles_with_http_info(org_id, user_id, update_user_roles_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <UpdateUserRolesResponse>
@@ -2392,7 +2392,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **org_id** | **String** |  |  |
 | **user_id** | **String** |  |  |
-| **admin_groups_update_roles_request** | [**AdminGroupsUpdateRolesRequest**](AdminGroupsUpdateRolesRequest.md) |  |  |
+| **update_user_roles_request** | [**UpdateUserRolesRequest**](UpdateUserRolesRequest.md) |  |  |
 
 ### Return type
 

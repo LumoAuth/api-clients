@@ -2240,7 +2240,7 @@ Name | Type | Description  | Notes
 
 ## UpdateUserRoles
 
-> UpdateUserRolesResponse UpdateUserRoles(ctx, orgId, userId).AdminGroupsUpdateRolesRequest(adminGroupsUpdateRolesRequest).Execute()
+> UpdateUserRolesResponse UpdateUserRoles(ctx, orgId, userId).UpdateUserRolesRequest(updateUserRolesRequest).Execute()
 
 Replace a user's roles
 
@@ -2259,11 +2259,11 @@ import (
 func main() {
 	orgId := "orgId_example" // string | 
 	userId := "userId_example" // string | 
-	adminGroupsUpdateRolesRequest := *openapiclient.NewAdminGroupsUpdateRolesRequest([]string{"Roles_example"}) // AdminGroupsUpdateRolesRequest | 
+	updateUserRolesRequest := *openapiclient.NewUpdateUserRolesRequest([]string{"Roles_example"}) // UpdateUserRolesRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminUsersAPI.UpdateUserRoles(context.Background(), orgId, userId).AdminGroupsUpdateRolesRequest(adminGroupsUpdateRolesRequest).Execute()
+	resp, r, err := apiClient.AdminUsersAPI.UpdateUserRoles(context.Background(), orgId, userId).UpdateUserRolesRequest(updateUserRolesRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminUsersAPI.UpdateUserRoles``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2291,7 +2291,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **adminGroupsUpdateRolesRequest** | [**AdminGroupsUpdateRolesRequest**](AdminGroupsUpdateRolesRequest.md) |  | 
+ **updateUserRolesRequest** | [**UpdateUserRolesRequest**](UpdateUserRolesRequest.md) |  | 
 
 ### Return type
 

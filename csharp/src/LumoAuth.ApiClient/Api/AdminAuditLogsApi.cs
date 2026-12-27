@@ -65,8 +65,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <returns>string</returns>
         string AdminAuditLogsExport(string orgId, string? format = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default);
 
@@ -89,8 +89,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <returns>ApiResponse of string</returns>
         ApiResponse<string> AdminAuditLogsExportWithHttpInfo(string orgId, string? format = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default);
         /// <summary>
@@ -130,8 +130,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <returns>AdminAuditLogsListResponse</returns>
         AdminAuditLogsListResponse AdminAuditLogsList(string orgId, int? page = default, int? limit = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default);
 
@@ -155,8 +155,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <returns>ApiResponse of AdminAuditLogsListResponse</returns>
         ApiResponse<AdminAuditLogsListResponse> AdminAuditLogsListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default);
         /// <summary>
@@ -292,8 +292,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of string</returns>
         System.Threading.Tasks.Task<string> AdminAuditLogsExportAsync(string orgId, string? format = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default, System.Threading.CancellationToken cancellationToken = default);
@@ -317,8 +317,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (string)</returns>
         System.Threading.Tasks.Task<ApiResponse<string>> AdminAuditLogsExportWithHttpInfoAsync(string orgId, string? format = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default, System.Threading.CancellationToken cancellationToken = default);
@@ -367,8 +367,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminAuditLogsListResponse</returns>
         System.Threading.Tasks.Task<AdminAuditLogsListResponse> AdminAuditLogsListAsync(string orgId, int? page = default, int? limit = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default, System.Threading.CancellationToken cancellationToken = default);
@@ -393,8 +393,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminAuditLogsListResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<AdminAuditLogsListResponse>> AdminAuditLogsListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default, System.Threading.CancellationToken cancellationToken = default);
@@ -860,8 +860,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <returns>string</returns>
         public string AdminAuditLogsExport(string orgId, string? format = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default)
         {
@@ -885,8 +885,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <returns>ApiResponse of string</returns>
         public LumoAuth.ApiClient.Client.ApiResponse<string> AdminAuditLogsExportWithHttpInfo(string orgId, string? format = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default)
         {
@@ -1005,8 +1005,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of string</returns>
         public async System.Threading.Tasks.Task<string> AdminAuditLogsExportAsync(string orgId, string? format = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default, System.Threading.CancellationToken cancellationToken = default)
@@ -1031,8 +1031,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (string)</returns>
         public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<string>> AdminAuditLogsExportWithHttpInfoAsync(string orgId, string? format = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default, System.Threading.CancellationToken cancellationToken = default)
@@ -1307,8 +1307,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <returns>AdminAuditLogsListResponse</returns>
         public AdminAuditLogsListResponse AdminAuditLogsList(string orgId, int? page = default, int? limit = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default)
         {
@@ -1333,8 +1333,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <returns>ApiResponse of AdminAuditLogsListResponse</returns>
         public LumoAuth.ApiClient.Client.ApiResponse<AdminAuditLogsListResponse> AdminAuditLogsListWithHttpInfo(string orgId, int? page = default, int? limit = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default)
         {
@@ -1457,8 +1457,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AdminAuditLogsListResponse</returns>
         public async System.Threading.Tasks.Task<AdminAuditLogsListResponse> AdminAuditLogsListAsync(string orgId, int? page = default, int? limit = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default, System.Threading.CancellationToken cancellationToken = default)
@@ -1484,8 +1484,8 @@ namespace LumoAuth.ApiClient.Api
         /// <param name="ipAddress"> (optional)</param>
         /// <param name="search">Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)</param>
         /// <param name="traceId">Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)</param>
-        /// <param name="from">Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)</param>
-        /// <param name="to">Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)</param>
+        /// <param name="from">Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)</param>
+        /// <param name="to">Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AdminAuditLogsListResponse)</returns>
         public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminAuditLogsListResponse>> AdminAuditLogsListWithHttpInfoAsync(string orgId, int? page = default, int? limit = default, string? eventType = default, string? action = default, string? actorId = default, string? targetType = default, string? targetId = default, string? severity = default, string? status = default, string? ipAddress = default, string? search = default, string? traceId = default, DateTime? from = default, DateTime? to = default, System.Threading.CancellationToken cancellationToken = default)

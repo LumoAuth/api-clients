@@ -124,8 +124,8 @@ opts = {
   ip_address: 'ip_address_example', # String | 
   search: 'search_example', # String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
   trace_id: 'trace_id_example', # String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-  from: Time.parse('2013-10-20T19:20:30+01:00'), # Time | Entries at or after this time (ISO 8601). Also accepted as startDate.
-  to: Time.parse('2013-10-20T19:20:30+01:00') # Time | Entries at or before this time (ISO 8601). Also accepted as endDate.
+  from: Time.parse('2013-10-20T19:20:30+01:00'), # Time | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+  to: Time.parse('2013-10-20T19:20:30+01:00') # Time | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
 }
 
 begin
@@ -171,8 +171,8 @@ end
 | **ip_address** | **String** |  | [optional] |
 | **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **trace_id** | **String** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |
-| **from** | **Time** | Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] |
-| **to** | **Time** | Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] |
+| **from** | **Time** | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. | [optional] |
+| **to** | **Time** | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. | [optional] |
 
 ### Return type
 
@@ -299,8 +299,8 @@ opts = {
   ip_address: 'ip_address_example', # String | 
   search: 'search_example', # String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
   trace_id: 'trace_id_example', # String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-  from: Time.parse('2013-10-20T19:20:30+01:00'), # Time | Entries at or after this time (ISO 8601). Also accepted as startDate.
-  to: Time.parse('2013-10-20T19:20:30+01:00') # Time | Entries at or before this time (ISO 8601). Also accepted as endDate.
+  from: Time.parse('2013-10-20T19:20:30+01:00'), # Time | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+  to: Time.parse('2013-10-20T19:20:30+01:00') # Time | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
 }
 
 begin
@@ -347,8 +347,8 @@ end
 | **ip_address** | **String** |  | [optional] |
 | **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **trace_id** | **String** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |
-| **from** | **Time** | Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] |
-| **to** | **Time** | Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] |
+| **from** | **Time** | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. | [optional] |
+| **to** | **Time** | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. | [optional] |
 
 ### Return type
 

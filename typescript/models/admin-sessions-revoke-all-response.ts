@@ -26,5 +26,23 @@ export interface AdminSessionsRevokeAllResponse {
      * @memberof AdminSessionsRevokeAllResponse
      */
     'message'?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof AdminSessionsRevokeAllResponse
+     */
+    'revokedSessions'?: number;
+    /**
+     * Users who stay signed in, because they hold a permission that the caller does not hold.
+     * @type {number}
+     * @memberof AdminSessionsRevokeAllResponse
+     */
+    'skippedUserCount'?: number;
+    /**
+     * Ids of these users, at most 100.
+     * @type {Array<string>}
+     * @memberof AdminSessionsRevokeAllResponse
+     */
+    'skippedUserIds'?: Array<string>;
 }
 

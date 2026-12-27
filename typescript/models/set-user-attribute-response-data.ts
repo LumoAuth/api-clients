@@ -38,5 +38,11 @@ export interface SetUserAttributeResponseData {
      * @memberof SetUserAttributeResponseData
      */
     'value'?: any;
+    /**
+     * Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as `user.trait_<slug>`.
+     * @type {boolean}
+     * @memberof SetUserAttributeResponseData
+     */
+    'defined'?: boolean;
 }
 

@@ -41,7 +41,7 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SetResourceAttributeRequest" /> class.
         /// </summary>
-        /// <param name="value">A value of the attribute&#39;s data type. (required).</param>
+        /// <param name="value">A value of the attribute&#39;s data type. Null clears the stored value; the default of the definition then applies. (required).</param>
         public SetResourceAttributeRequest(Object value = default)
         {
             // to ensure "value" is required (not null)
@@ -53,9 +53,9 @@ namespace LumoAuth.ApiClient.Model
         }
 
         /// <summary>
-        /// A value of the attribute&#39;s data type.
+        /// A value of the attribute&#39;s data type. Null clears the stored value; the default of the definition then applies.
         /// </summary>
-        /// <value>A value of the attribute&#39;s data type.</value>
+        /// <value>A value of the attribute&#39;s data type. Null clears the stored value; the default of the definition then applies.</value>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public Object Value { get; set; }
 

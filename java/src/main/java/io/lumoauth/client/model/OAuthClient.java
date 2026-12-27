@@ -54,7 +54,7 @@ import io.lumoauth.client.JSON;
 /**
  * OAuthClient
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class OAuthClient {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -135,6 +135,16 @@ public class OAuthClient {
   @SerializedName(SERIALIZED_NAME_BACKCHANNEL_LOGOUT_URI)
   @javax.annotation.Nullable
   private String backchannelLogoutUri;
+
+  public static final String SERIALIZED_NAME_GDPR_WEBHOOK_URL = "gdprWebhookUrl";
+  @SerializedName(SERIALIZED_NAME_GDPR_WEBHOOK_URL)
+  @javax.annotation.Nullable
+  private String gdprWebhookUrl;
+
+  public static final String SERIALIZED_NAME_GDPR_CONTACT_EMAIL = "gdprContactEmail";
+  @SerializedName(SERIALIZED_NAME_GDPR_CONTACT_EMAIL)
+  @javax.annotation.Nullable
+  private String gdprContactEmail;
 
   /**
    * Detailed responses only. Format of the access tokens that the client receives.
@@ -716,6 +726,44 @@ public class OAuthClient {
   }
 
 
+  public OAuthClient gdprWebhookUrl(@javax.annotation.Nullable String gdprWebhookUrl) {
+    this.gdprWebhookUrl = gdprWebhookUrl;
+    return this;
+  }
+
+  /**
+   * Detailed responses only. Address that receives the notices about privacy requests of the client&#39;s users.
+   * @return gdprWebhookUrl
+   */
+  @javax.annotation.Nullable
+  public String getGdprWebhookUrl() {
+    return gdprWebhookUrl;
+  }
+
+  public void setGdprWebhookUrl(@javax.annotation.Nullable String gdprWebhookUrl) {
+    this.gdprWebhookUrl = gdprWebhookUrl;
+  }
+
+
+  public OAuthClient gdprContactEmail(@javax.annotation.Nullable String gdprContactEmail) {
+    this.gdprContactEmail = gdprContactEmail;
+    return this;
+  }
+
+  /**
+   * Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set.
+   * @return gdprContactEmail
+   */
+  @javax.annotation.Nullable
+  public String getGdprContactEmail() {
+    return gdprContactEmail;
+  }
+
+  public void setGdprContactEmail(@javax.annotation.Nullable String gdprContactEmail) {
+    this.gdprContactEmail = gdprContactEmail;
+  }
+
+
   public OAuthClient accessTokenFormat(@javax.annotation.Nullable AccessTokenFormatEnum accessTokenFormat) {
     this.accessTokenFormat = accessTokenFormat;
     return this;
@@ -1013,6 +1061,8 @@ public class OAuthClient {
         Objects.equals(this.postLogoutRedirectUris, oauthClient.postLogoutRedirectUris) &&
         Objects.equals(this.frontchannelLogoutUri, oauthClient.frontchannelLogoutUri) &&
         Objects.equals(this.backchannelLogoutUri, oauthClient.backchannelLogoutUri) &&
+        Objects.equals(this.gdprWebhookUrl, oauthClient.gdprWebhookUrl) &&
+        Objects.equals(this.gdprContactEmail, oauthClient.gdprContactEmail) &&
         Objects.equals(this.accessTokenFormat, oauthClient.accessTokenFormat) &&
         Objects.equals(this.tokenEndpointAuthMethod, oauthClient.tokenEndpointAuthMethod) &&
         Objects.equals(this.jwksUri, oauthClient.jwksUri) &&
@@ -1034,7 +1084,7 @@ public class OAuthClient {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, clientId, name, isConfidential, isPublic, isActive, requiresPkce, createdAt, redirectUris, scopes, grantTypes, cibaEnabled, allowedOrigins, postLogoutRedirectUris, frontchannelLogoutUri, backchannelLogoutUri, accessTokenFormat, tokenEndpointAuthMethod, jwksUri, jwks, fapiMode, requirePar, dpopBoundAccessTokens, attestationBasedAuthEnabled, attesterIssuer, attesterJwksUri, tokenExchangeEnabled, audienceUris, authorizationDetailsTypes);
+    return Objects.hash(id, clientId, name, isConfidential, isPublic, isActive, requiresPkce, createdAt, redirectUris, scopes, grantTypes, cibaEnabled, allowedOrigins, postLogoutRedirectUris, frontchannelLogoutUri, backchannelLogoutUri, gdprWebhookUrl, gdprContactEmail, accessTokenFormat, tokenEndpointAuthMethod, jwksUri, jwks, fapiMode, requirePar, dpopBoundAccessTokens, attestationBasedAuthEnabled, attesterIssuer, attesterJwksUri, tokenExchangeEnabled, audienceUris, authorizationDetailsTypes);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1064,6 +1114,8 @@ public class OAuthClient {
     sb.append("    postLogoutRedirectUris: ").append(toIndentedString(postLogoutRedirectUris)).append("\n");
     sb.append("    frontchannelLogoutUri: ").append(toIndentedString(frontchannelLogoutUri)).append("\n");
     sb.append("    backchannelLogoutUri: ").append(toIndentedString(backchannelLogoutUri)).append("\n");
+    sb.append("    gdprWebhookUrl: ").append(toIndentedString(gdprWebhookUrl)).append("\n");
+    sb.append("    gdprContactEmail: ").append(toIndentedString(gdprContactEmail)).append("\n");
     sb.append("    accessTokenFormat: ").append(toIndentedString(accessTokenFormat)).append("\n");
     sb.append("    tokenEndpointAuthMethod: ").append(toIndentedString(tokenEndpointAuthMethod)).append("\n");
     sb.append("    jwksUri: ").append(toIndentedString(jwksUri)).append("\n");
@@ -1098,7 +1150,7 @@ public class OAuthClient {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "clientId", "name", "isConfidential", "isPublic", "isActive", "requiresPkce", "createdAt", "redirectUris", "scopes", "grantTypes", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "audienceUris", "authorizationDetailsTypes"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "clientId", "name", "isConfidential", "isPublic", "isActive", "requiresPkce", "createdAt", "redirectUris", "scopes", "grantTypes", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "gdprWebhookUrl", "gdprContactEmail", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "audienceUris", "authorizationDetailsTypes"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "clientId", "name", "isConfidential", "isPublic", "isActive", "requiresPkce", "createdAt"));
@@ -1158,6 +1210,12 @@ public class OAuthClient {
       }
       if ((jsonObj.get("backchannelLogoutUri") != null && !jsonObj.get("backchannelLogoutUri").isJsonNull()) && !jsonObj.get("backchannelLogoutUri").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `backchannelLogoutUri` to be a primitive type in the JSON string but got `%s`", jsonObj.get("backchannelLogoutUri").toString()));
+      }
+      if ((jsonObj.get("gdprWebhookUrl") != null && !jsonObj.get("gdprWebhookUrl").isJsonNull()) && !jsonObj.get("gdprWebhookUrl").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `gdprWebhookUrl` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gdprWebhookUrl").toString()));
+      }
+      if ((jsonObj.get("gdprContactEmail") != null && !jsonObj.get("gdprContactEmail").isJsonNull()) && !jsonObj.get("gdprContactEmail").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `gdprContactEmail` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gdprContactEmail").toString()));
       }
       if ((jsonObj.get("accessTokenFormat") != null && !jsonObj.get("accessTokenFormat").isJsonNull()) && !jsonObj.get("accessTokenFormat").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `accessTokenFormat` to be a primitive type in the JSON string but got `%s`", jsonObj.get("accessTokenFormat").toString()));

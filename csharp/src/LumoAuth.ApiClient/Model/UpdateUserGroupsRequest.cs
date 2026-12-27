@@ -41,7 +41,7 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateUserGroupsRequest" /> class.
         /// </summary>
-        /// <param name="groups">The full list of group slugs. (required).</param>
+        /// <param name="groups">The full list of group slugs. A slug that is no group of the organization refuses the request (400) and changes nothing. (required).</param>
         public UpdateUserGroupsRequest(List<string> groups = default)
         {
             // to ensure "groups" is required (not null)
@@ -53,9 +53,9 @@ namespace LumoAuth.ApiClient.Model
         }
 
         /// <summary>
-        /// The full list of group slugs.
+        /// The full list of group slugs. A slug that is no group of the organization refuses the request (400) and changes nothing.
         /// </summary>
-        /// <value>The full list of group slugs.</value>
+        /// <value>The full list of group slugs. A slug that is no group of the organization refuses the request (400) and changes nothing.</value>
         [DataMember(Name = "groups", IsRequired = true, EmitDefaultValue = true)]
         public List<string> Groups { get; set; }
 

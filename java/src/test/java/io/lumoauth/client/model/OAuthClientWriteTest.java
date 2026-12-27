@@ -131,6 +131,22 @@ public class OAuthClientWriteTest {
     }
 
     /**
+     * Test the property 'gdprWebhookUrl'
+     */
+    @Test
+    public void gdprWebhookUrlTest() {
+        // TODO: test gdprWebhookUrl
+    }
+
+    /**
+     * Test the property 'gdprContactEmail'
+     */
+    @Test
+    public void gdprContactEmailTest() {
+        // TODO: test gdprContactEmail
+    }
+
+    /**
      * Test the property 'accessTokenFormat'
      */
     @Test

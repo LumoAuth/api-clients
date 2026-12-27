@@ -38,8 +38,6 @@ import type { AdminAgentsGetResponse } from '../models';
 // @ts-ignore
 import type { AdminGroupsGroupsGetRolesResponse } from '../models';
 // @ts-ignore
-import type { AdminGroupsUpdateRolesRequest } from '../models';
-// @ts-ignore
 import type { AdminIdentitiesLegacySamlRelinkRequest } from '../models';
 // @ts-ignore
 import type { AdminIdentitiesLegacySamlRelinkResponse } from '../models';
@@ -91,6 +89,8 @@ import type { UpdateUserGroupsResponse } from '../models';
 import type { UpdateUserRequest } from '../models';
 // @ts-ignore
 import type { UpdateUserResponse } from '../models';
+// @ts-ignore
+import type { UpdateUserRolesRequest } from '../models';
 // @ts-ignore
 import type { UpdateUserRolesResponse } from '../models';
 /**
@@ -1586,17 +1586,17 @@ export const AdminUsersApiAxiosParamCreator = function (configuration?: Configur
          * @summary Replace a user\'s roles
          * @param {string} orgId 
          * @param {string} userId 
-         * @param {AdminGroupsUpdateRolesRequest} adminGroupsUpdateRolesRequest 
+         * @param {UpdateUserRolesRequest} updateUserRolesRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateUserRoles: async (orgId: string, userId: string, adminGroupsUpdateRolesRequest: AdminGroupsUpdateRolesRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateUserRoles: async (orgId: string, userId: string, updateUserRolesRequest: UpdateUserRolesRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('updateUserRoles', 'orgId', orgId)
             // verify required parameter 'userId' is not null or undefined
             assertParamExists('updateUserRoles', 'userId', userId)
-            // verify required parameter 'adminGroupsUpdateRolesRequest' is not null or undefined
-            assertParamExists('updateUserRoles', 'adminGroupsUpdateRolesRequest', adminGroupsUpdateRolesRequest)
+            // verify required parameter 'updateUserRolesRequest' is not null or undefined
+            assertParamExists('updateUserRoles', 'updateUserRolesRequest', updateUserRolesRequest)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/users/{userId}/roles`
                 .replace(`{${"orgId"}}`, encodePathParameter("orgId", orgId))
                 .replace(`{${"userId"}}`, encodePathParameter("userId", userId));
@@ -1625,7 +1625,7 @@ export const AdminUsersApiAxiosParamCreator = function (configuration?: Configur
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(adminGroupsUpdateRolesRequest, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(updateUserRolesRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -2092,12 +2092,12 @@ export const AdminUsersApiFp = function(configuration?: Configuration) {
          * @summary Replace a user\'s roles
          * @param {string} orgId 
          * @param {string} userId 
-         * @param {AdminGroupsUpdateRolesRequest} adminGroupsUpdateRolesRequest 
+         * @param {UpdateUserRolesRequest} updateUserRolesRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateUserRoles(orgId: string, userId: string, adminGroupsUpdateRolesRequest: AdminGroupsUpdateRolesRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateUserRolesResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateUserRoles(orgId, userId, adminGroupsUpdateRolesRequest, options);
+        async updateUserRoles(orgId: string, userId: string, updateUserRolesRequest: UpdateUserRolesRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateUserRolesResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateUserRoles(orgId, userId, updateUserRolesRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminUsersApi.updateUserRoles']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -2421,7 +2421,7 @@ export const AdminUsersApiFactory = function (configuration?: Configuration, bas
          * @throws {RequiredError}
          */
         updateUserRoles(requestParameters: AdminUsersApiUpdateUserRolesRequest, options?: RawAxiosRequestConfig): AxiosPromise<UpdateUserRolesResponse> {
-            return localVarFp.updateUserRoles(requestParameters.orgId, requestParameters.userId, requestParameters.adminGroupsUpdateRolesRequest, options).then((request) => request(axios, basePath));
+            return localVarFp.updateUserRoles(requestParameters.orgId, requestParameters.userId, requestParameters.updateUserRolesRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -3565,10 +3565,10 @@ export interface AdminUsersApiUpdateUserRolesRequest {
 
     /**
      * 
-     * @type {AdminGroupsUpdateRolesRequest}
+     * @type {UpdateUserRolesRequest}
      * @memberof AdminUsersApiUpdateUserRoles
      */
-    readonly adminGroupsUpdateRolesRequest: AdminGroupsUpdateRolesRequest
+    readonly updateUserRolesRequest: UpdateUserRolesRequest
 }
 
 /**
@@ -3948,7 +3948,7 @@ export class AdminUsersApi extends BaseAPI implements AdminUsersApiInterface {
      * @memberof AdminUsersApi
      */
     public updateUserRoles(requestParameters: AdminUsersApiUpdateUserRolesRequest, options?: RawAxiosRequestConfig) {
-        return AdminUsersApiFp(this.configuration).updateUserRoles(requestParameters.orgId, requestParameters.userId, requestParameters.adminGroupsUpdateRolesRequest, options).then((request) => request(this.axios, this.basePath));
+        return AdminUsersApiFp(this.configuration).updateUserRoles(requestParameters.orgId, requestParameters.userId, requestParameters.updateUserRolesRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

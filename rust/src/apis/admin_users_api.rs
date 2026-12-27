@@ -1775,11 +1775,11 @@ pub async fn update_user_groups(configuration: &configuration::Configuration, or
     }
 }
 
-pub async fn update_user_roles(configuration: &configuration::Configuration, org_id: &str, user_id: &str, admin_groups_update_roles_request: models::AdminGroupsUpdateRolesRequest) -> Result<models::UpdateUserRolesResponse, Error<UpdateUserRolesError>> {
+pub async fn update_user_roles(configuration: &configuration::Configuration, org_id: &str, user_id: &str, update_user_roles_request: models::UpdateUserRolesRequest) -> Result<models::UpdateUserRolesResponse, Error<UpdateUserRolesError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;
     let p_user_id = user_id;
-    let p_admin_groups_update_roles_request = admin_groups_update_roles_request;
+    let p_update_user_roles_request = update_user_roles_request;
 
     let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/users/{userId}/roles", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?, userId=crate::apis::encode_path_parameter("userId", p_user_id)?);
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
@@ -1798,7 +1798,7 @@ pub async fn update_user_roles(configuration: &configuration::Configuration, org
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
     };
-    req_builder = req_builder.json(&p_admin_groups_update_roles_request);
+    req_builder = req_builder.json(&p_update_user_roles_request);
 
     let req = req_builder.build()?;
     let resp = configuration.client.execute(req).await?;

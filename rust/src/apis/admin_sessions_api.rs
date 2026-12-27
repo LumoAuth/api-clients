@@ -381,7 +381,7 @@ pub async fn admin_sessions_revoke(configuration: &configuration::Configuration,
     }
 }
 
-/// Signs out all users. Requires `confirm: true` in the body.
+/// Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires `confirm: true` in the body, as a JSON boolean.
 pub async fn admin_sessions_revoke_all(configuration: &configuration::Configuration, org_id: &str, admin_sessions_revoke_all_request: models::AdminSessionsRevokeAllRequest) -> Result<models::AdminSessionsRevokeAllResponse, Error<AdminSessionsRevokeAllError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_org_id = org_id;

@@ -15,6 +15,9 @@ use serde::{Deserialize, Serialize};
 pub struct AdminAuditLogsExportResponseMeta {
     #[serde(rename = "total", skip_serializing_if = "Option::is_none")]
     pub total: Option<i32>,
+    /// True when older entries match too and are not in the export.
+    #[serde(rename = "truncated", skip_serializing_if = "Option::is_none")]
+    pub truncated: Option<bool>,
     #[serde(rename = "exportedAt", skip_serializing_if = "Option::is_none")]
     pub exported_at: Option<String>,
 }
@@ -23,6 +26,7 @@ impl AdminAuditLogsExportResponseMeta {
     pub fn new() -> AdminAuditLogsExportResponseMeta {
         AdminAuditLogsExportResponseMeta {
             total: None,
+            truncated: None,
             exported_at: None,
         }
     }

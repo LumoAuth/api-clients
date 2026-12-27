@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import java.util.UUID;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -48,12 +51,27 @@ import io.lumoauth.client.JSON;
 /**
  * AdminSessionsRevokeAllResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class AdminSessionsRevokeAllResponse {
   public static final String SERIALIZED_NAME_MESSAGE = "message";
   @SerializedName(SERIALIZED_NAME_MESSAGE)
   @javax.annotation.Nullable
   private String message;
+
+  public static final String SERIALIZED_NAME_REVOKED_SESSIONS = "revokedSessions";
+  @SerializedName(SERIALIZED_NAME_REVOKED_SESSIONS)
+  @javax.annotation.Nullable
+  private Integer revokedSessions;
+
+  public static final String SERIALIZED_NAME_SKIPPED_USER_COUNT = "skippedUserCount";
+  @SerializedName(SERIALIZED_NAME_SKIPPED_USER_COUNT)
+  @javax.annotation.Nullable
+  private Integer skippedUserCount;
+
+  public static final String SERIALIZED_NAME_SKIPPED_USER_IDS = "skippedUserIds";
+  @SerializedName(SERIALIZED_NAME_SKIPPED_USER_IDS)
+  @javax.annotation.Nullable
+  private List<UUID> skippedUserIds = new ArrayList<>();
 
   public AdminSessionsRevokeAllResponse() {
   }
@@ -77,6 +95,71 @@ public class AdminSessionsRevokeAllResponse {
   }
 
 
+  public AdminSessionsRevokeAllResponse revokedSessions(@javax.annotation.Nullable Integer revokedSessions) {
+    this.revokedSessions = revokedSessions;
+    return this;
+  }
+
+  /**
+   * Get revokedSessions
+   * @return revokedSessions
+   */
+  @javax.annotation.Nullable
+  public Integer getRevokedSessions() {
+    return revokedSessions;
+  }
+
+  public void setRevokedSessions(@javax.annotation.Nullable Integer revokedSessions) {
+    this.revokedSessions = revokedSessions;
+  }
+
+
+  public AdminSessionsRevokeAllResponse skippedUserCount(@javax.annotation.Nullable Integer skippedUserCount) {
+    this.skippedUserCount = skippedUserCount;
+    return this;
+  }
+
+  /**
+   * Users who stay signed in, because they hold a permission that the caller does not hold.
+   * @return skippedUserCount
+   */
+  @javax.annotation.Nullable
+  public Integer getSkippedUserCount() {
+    return skippedUserCount;
+  }
+
+  public void setSkippedUserCount(@javax.annotation.Nullable Integer skippedUserCount) {
+    this.skippedUserCount = skippedUserCount;
+  }
+
+
+  public AdminSessionsRevokeAllResponse skippedUserIds(@javax.annotation.Nullable List<UUID> skippedUserIds) {
+    this.skippedUserIds = skippedUserIds;
+    return this;
+  }
+
+  public AdminSessionsRevokeAllResponse addSkippedUserIdsItem(UUID skippedUserIdsItem) {
+    if (this.skippedUserIds == null) {
+      this.skippedUserIds = new ArrayList<>();
+    }
+    this.skippedUserIds.add(skippedUserIdsItem);
+    return this;
+  }
+
+  /**
+   * Ids of these users, at most 100.
+   * @return skippedUserIds
+   */
+  @javax.annotation.Nullable
+  public List<UUID> getSkippedUserIds() {
+    return skippedUserIds;
+  }
+
+  public void setSkippedUserIds(@javax.annotation.Nullable List<UUID> skippedUserIds) {
+    this.skippedUserIds = skippedUserIds;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -87,12 +170,15 @@ public class AdminSessionsRevokeAllResponse {
       return false;
     }
     AdminSessionsRevokeAllResponse adminSessionsRevokeAllResponse = (AdminSessionsRevokeAllResponse) o;
-    return Objects.equals(this.message, adminSessionsRevokeAllResponse.message);
+    return Objects.equals(this.message, adminSessionsRevokeAllResponse.message) &&
+        Objects.equals(this.revokedSessions, adminSessionsRevokeAllResponse.revokedSessions) &&
+        Objects.equals(this.skippedUserCount, adminSessionsRevokeAllResponse.skippedUserCount) &&
+        Objects.equals(this.skippedUserIds, adminSessionsRevokeAllResponse.skippedUserIds);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(message);
+    return Objects.hash(message, revokedSessions, skippedUserCount, skippedUserIds);
   }
 
   @Override
@@ -100,6 +186,9 @@ public class AdminSessionsRevokeAllResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class AdminSessionsRevokeAllResponse {\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append("    revokedSessions: ").append(toIndentedString(revokedSessions)).append("\n");
+    sb.append("    skippedUserCount: ").append(toIndentedString(skippedUserCount)).append("\n");
+    sb.append("    skippedUserIds: ").append(toIndentedString(skippedUserIds)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -121,7 +210,7 @@ public class AdminSessionsRevokeAllResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("message"));
+    openapiFields = new HashSet<String>(Arrays.asList("message", "revokedSessions", "skippedUserCount", "skippedUserIds"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -145,6 +234,10 @@ public class AdminSessionsRevokeAllResponse {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("message") != null && !jsonObj.get("message").isJsonNull()) && !jsonObj.get("message").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("skippedUserIds") != null && !jsonObj.get("skippedUserIds").isJsonNull() && !jsonObj.get("skippedUserIds").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `skippedUserIds` to be an array in the JSON string but got `%s`", jsonObj.get("skippedUserIds").toString()));
       }
   }
 

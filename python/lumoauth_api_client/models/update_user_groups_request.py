@@ -27,7 +27,7 @@ class UpdateUserGroupsRequest(BaseModel):
     """
     UpdateUserGroupsRequest
     """ # noqa: E501
-    groups: List[StrictStr] = Field(description="The full list of group slugs.")
+    groups: List[StrictStr] = Field(description="The full list of group slugs. A slug that is no group of the organization refuses the request (400) and changes nothing.")
     __properties: ClassVar[List[str]] = ["groups"]
 
     model_config = ConfigDict(

@@ -88,8 +88,8 @@ let status = "status_example" // String | Result of the event. (optional)
 let ipAddress = "ipAddress_example" // String |  (optional)
 let search = "search_example" // String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
 let traceId = "traceId_example" // String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-let from = Date() // Date | Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-let to = Date() // Date | Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+let from = Date() // Date | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+let to = Date() // Date | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
 
 // Export audit logs as CSV (default) or JSON
 AdminAuditLogsAPI.adminAuditLogsExport(orgId: orgId, format: format, eventType: eventType, action: action, actorId: actorId, targetType: targetType, targetId: targetId, severity: severity, status: status, ipAddress: ipAddress, search: search, traceId: traceId, from: from, to: to) { (response, error) in
@@ -120,8 +120,8 @@ Name | Type | Description  | Notes
  **ipAddress** | **String** |  | [optional] 
  **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] 
  **traceId** | **String** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] 
- **from** | **Date** | Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] 
- **to** | **Date** | Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] 
+ **from** | **Date** | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. | [optional] 
+ **to** | **Date** | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. | [optional] 
 
 ### Return type
 
@@ -213,8 +213,8 @@ let status = "status_example" // String | Result of the event. (optional)
 let ipAddress = "ipAddress_example" // String |  (optional)
 let search = "search_example" // String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
 let traceId = "traceId_example" // String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-let from = Date() // Date | Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-let to = Date() // Date | Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+let from = Date() // Date | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+let to = Date() // Date | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
 
 // List audit log entries
 AdminAuditLogsAPI.adminAuditLogsList(orgId: orgId, page: page, limit: limit, eventType: eventType, action: action, actorId: actorId, targetType: targetType, targetId: targetId, severity: severity, status: status, ipAddress: ipAddress, search: search, traceId: traceId, from: from, to: to) { (response, error) in
@@ -246,8 +246,8 @@ Name | Type | Description  | Notes
  **ipAddress** | **String** |  | [optional] 
  **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] 
  **traceId** | **String** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] 
- **from** | **Date** | Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] 
- **to** | **Date** | Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] 
+ **from** | **Date** | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. | [optional] 
+ **to** | **Date** | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. | [optional] 
 
 ### Return type
 

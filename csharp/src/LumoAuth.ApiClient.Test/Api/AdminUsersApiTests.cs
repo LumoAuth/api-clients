@@ -476,8 +476,8 @@ namespace LumoAuth.ApiClient.Test.Api
             // TODO uncomment below to test the method and replace null with proper value
             //string orgId = null;
             //string userId = null;
-            //AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest = null;
-            //var response = instance.UpdateUserRoles(orgId, userId, adminGroupsUpdateRolesRequest);
+            //UpdateUserRolesRequest updateUserRolesRequest = null;
+            //var response = instance.UpdateUserRoles(orgId, userId, updateUserRolesRequest);
             //Assert.IsType<UpdateUserRolesResponse>(response);
         }
     }

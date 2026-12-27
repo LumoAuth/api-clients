@@ -27,7 +27,7 @@ class SetResourceAttributeRequest(BaseModel):
     """
     SetResourceAttributeRequest
     """ # noqa: E501
-    value: Optional[Any] = Field(description="A value of the attribute's data type.")
+    value: Optional[Any] = Field(description="A value of the attribute's data type. Null clears the stored value; the default of the definition then applies.")
     __properties: ClassVar[List[str]] = ["value"]
 
     model_config = ConfigDict(

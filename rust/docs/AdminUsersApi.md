@@ -958,7 +958,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_user_roles
 
-> models::UpdateUserRolesResponse update_user_roles(org_id, user_id, admin_groups_update_roles_request)
+> models::UpdateUserRolesResponse update_user_roles(org_id, user_id, update_user_roles_request)
 Replace a user's roles
 
 ### Parameters
@@ -968,7 +968,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
 **user_id** | **String** |  | [required] |
-**admin_groups_update_roles_request** | [**AdminGroupsUpdateRolesRequest**](AdminGroupsUpdateRolesRequest.md) |  | [required] |
+**update_user_roles_request** | [**UpdateUserRolesRequest**](UpdateUserRolesRequest.md) |  | [required] |
 
 ### Return type
 

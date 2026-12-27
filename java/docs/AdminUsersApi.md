@@ -2326,7 +2326,7 @@ public class Example {
 
 <a id="updateUserRoles"></a>
 # **updateUserRoles**
-> UpdateUserRolesResponse updateUserRoles(orgId, userId, adminGroupsUpdateRolesRequest)
+> UpdateUserRolesResponse updateUserRoles(orgId, userId, updateUserRolesRequest)
 
 Replace a user&#39;s roles
 
@@ -2358,9 +2358,9 @@ public class Example {
     AdminUsersApi apiInstance = new AdminUsersApi(defaultClient);
     String orgId = "orgId_example"; // String | 
     String userId = "userId_example"; // String | 
-    AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest = new AdminGroupsUpdateRolesRequest(); // AdminGroupsUpdateRolesRequest | 
+    UpdateUserRolesRequest updateUserRolesRequest = new UpdateUserRolesRequest(); // UpdateUserRolesRequest | 
     try {
-      UpdateUserRolesResponse result = apiInstance.updateUserRoles(orgId, userId, adminGroupsUpdateRolesRequest);
+      UpdateUserRolesResponse result = apiInstance.updateUserRoles(orgId, userId, updateUserRolesRequest);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminUsersApi#updateUserRoles");
@@ -2379,7 +2379,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **orgId** | **String**|  | |
 | **userId** | **String**|  | |
-| **adminGroupsUpdateRolesRequest** | [**AdminGroupsUpdateRolesRequest**](AdminGroupsUpdateRolesRequest.md)|  | |
+| **updateUserRolesRequest** | [**UpdateUserRolesRequest**](UpdateUserRolesRequest.md)|  | |
 
 ### Return type
 

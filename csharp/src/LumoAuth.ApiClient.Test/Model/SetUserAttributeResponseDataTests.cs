@@ -81,5 +81,14 @@ namespace LumoAuth.ApiClient.Test.Model
         {
             // TODO unit test for the property 'Value'
         }
+
+        /// <summary>
+        /// Test the property 'Defined'
+        /// </summary>
+        [Fact]
+        public void DefinedTest()
+        {
+            // TODO unit test for the property 'Defined'
+        }
     }
 }

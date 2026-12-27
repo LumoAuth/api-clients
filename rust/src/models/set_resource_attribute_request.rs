@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SetResourceAttributeRequest {
-    /// A value of the attribute's data type.
+    /// A value of the attribute's data type. Null clears the stored value; the default of the definition then applies.
     #[serde(rename = "value", deserialize_with = "Option::deserialize")]
     pub value: Option<serde_json::Value>,
 }

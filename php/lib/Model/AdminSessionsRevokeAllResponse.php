@@ -58,7 +58,10 @@ class AdminSessionsRevokeAllResponse implements ModelInterface, ArrayAccess, \Js
       * @var string[]
       */
     protected static $openAPITypes = [
-        'message' => 'string'
+        'message' => 'string',
+        'revokedSessions' => 'int',
+        'skippedUserCount' => 'int',
+        'skippedUserIds' => 'string[]'
     ];
 
     /**
@@ -69,7 +72,10 @@ class AdminSessionsRevokeAllResponse implements ModelInterface, ArrayAccess, \Js
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'message' => null
+        'message' => null,
+        'revokedSessions' => null,
+        'skippedUserCount' => null,
+        'skippedUserIds' => 'uuid'
     ];
 
     /**
@@ -78,7 +84,10 @@ class AdminSessionsRevokeAllResponse implements ModelInterface, ArrayAccess, \Js
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'message' => false
+        'message' => false,
+        'revokedSessions' => false,
+        'skippedUserCount' => false,
+        'skippedUserIds' => false
     ];
 
     /**
@@ -167,7 +176,10 @@ class AdminSessionsRevokeAllResponse implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $attributeMap = [
-        'message' => 'message'
+        'message' => 'message',
+        'revokedSessions' => 'revokedSessions',
+        'skippedUserCount' => 'skippedUserCount',
+        'skippedUserIds' => 'skippedUserIds'
     ];
 
     /**
@@ -176,7 +188,10 @@ class AdminSessionsRevokeAllResponse implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $setters = [
-        'message' => 'setMessage'
+        'message' => 'setMessage',
+        'revokedSessions' => 'setRevokedSessions',
+        'skippedUserCount' => 'setSkippedUserCount',
+        'skippedUserIds' => 'setSkippedUserIds'
     ];
 
     /**
@@ -185,7 +200,10 @@ class AdminSessionsRevokeAllResponse implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $getters = [
-        'message' => 'getMessage'
+        'message' => 'getMessage',
+        'revokedSessions' => 'getRevokedSessions',
+        'skippedUserCount' => 'getSkippedUserCount',
+        'skippedUserIds' => 'getSkippedUserIds'
     ];
 
     /**
@@ -246,6 +264,9 @@ class AdminSessionsRevokeAllResponse implements ModelInterface, ArrayAccess, \Js
     public function __construct(?array $data = null)
     {
         $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('revokedSessions', $data ?? [], null);
+        $this->setIfExists('skippedUserCount', $data ?? [], null);
+        $this->setIfExists('skippedUserIds', $data ?? [], null);
     }
 
     /**
@@ -313,6 +334,87 @@ class AdminSessionsRevokeAllResponse implements ModelInterface, ArrayAccess, \Js
             throw new \InvalidArgumentException('non-nullable message cannot be null');
         }
         $this->container['message'] = $message;
+
+        return $this;
+    }
+
+    /**
+     * Gets revokedSessions
+     *
+     * @return int|null
+     */
+    public function getRevokedSessions()
+    {
+        return $this->container['revokedSessions'];
+    }
+
+    /**
+     * Sets revokedSessions
+     *
+     * @param int|null $revokedSessions revokedSessions
+     *
+     * @return self
+     */
+    public function setRevokedSessions($revokedSessions)
+    {
+        if (is_null($revokedSessions)) {
+            throw new \InvalidArgumentException('non-nullable revokedSessions cannot be null');
+        }
+        $this->container['revokedSessions'] = $revokedSessions;
+
+        return $this;
+    }
+
+    /**
+     * Gets skippedUserCount
+     *
+     * @return int|null
+     */
+    public function getSkippedUserCount()
+    {
+        return $this->container['skippedUserCount'];
+    }
+
+    /**
+     * Sets skippedUserCount
+     *
+     * @param int|null $skippedUserCount Users who stay signed in, because they hold a permission that the caller does not hold.
+     *
+     * @return self
+     */
+    public function setSkippedUserCount($skippedUserCount)
+    {
+        if (is_null($skippedUserCount)) {
+            throw new \InvalidArgumentException('non-nullable skippedUserCount cannot be null');
+        }
+        $this->container['skippedUserCount'] = $skippedUserCount;
+
+        return $this;
+    }
+
+    /**
+     * Gets skippedUserIds
+     *
+     * @return string[]|null
+     */
+    public function getSkippedUserIds()
+    {
+        return $this->container['skippedUserIds'];
+    }
+
+    /**
+     * Sets skippedUserIds
+     *
+     * @param string[]|null $skippedUserIds Ids of these users, at most 100.
+     *
+     * @return self
+     */
+    public function setSkippedUserIds($skippedUserIds)
+    {
+        if (is_null($skippedUserIds)) {
+            throw new \InvalidArgumentException('non-nullable skippedUserIds cannot be null');
+        }
+        $this->container['skippedUserIds'] = $skippedUserIds;
 
         return $this;
     }

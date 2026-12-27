@@ -131,8 +131,8 @@ public class Example {
     String ipAddress = "ipAddress_example"; // String | 
     String search = "search_example"; // String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     String traceId = "traceId_example"; // String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-    OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | Entries at or after this time (ISO 8601). Also accepted as startDate.
-    OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | Entries at or before this time (ISO 8601). Also accepted as endDate.
+    OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+    OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
     try {
       String result = apiInstance.adminAuditLogsExport(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
       System.out.println(result);
@@ -163,8 +163,8 @@ public class Example {
 | **ipAddress** | **String**|  | [optional] |
 | **search** | **String**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **traceId** | **String**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |
-| **from** | **OffsetDateTime**| Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] |
-| **to** | **OffsetDateTime**| Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] |
+| **from** | **OffsetDateTime**| Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. | [optional] |
+| **to** | **OffsetDateTime**| Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. | [optional] |
 
 ### Return type
 
@@ -182,7 +182,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows. |  -  |
+| **200** | Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows, the newest first. When more entries match, &#x60;X-Export-Truncated&#x60; is &#x60;true&#x60;, &#x60;meta.truncated&#x60; is true (JSON) and the file name ends in &#x60;_newest_10000_only&#x60;. |  * X-Export-Truncated - &#x60;true&#x60; when older entries match too and are not in the file. <br>  |
 
 <a id="adminAuditLogsGet"></a>
 # **adminAuditLogsGet**
@@ -303,8 +303,8 @@ public class Example {
     String ipAddress = "ipAddress_example"; // String | 
     String search = "search_example"; // String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     String traceId = "traceId_example"; // String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-    OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | Entries at or after this time (ISO 8601). Also accepted as startDate.
-    OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | Entries at or before this time (ISO 8601). Also accepted as endDate.
+    OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+    OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
     try {
       AdminAuditLogsListResponse result = apiInstance.adminAuditLogsList(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
       System.out.println(result);
@@ -336,8 +336,8 @@ public class Example {
 | **ipAddress** | **String**|  | [optional] |
 | **search** | **String**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **traceId** | **String**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |
-| **from** | **OffsetDateTime**| Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] |
-| **to** | **OffsetDateTime**| Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] |
+| **from** | **OffsetDateTime**| Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. | [optional] |
+| **to** | **OffsetDateTime**| Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. | [optional] |
 
 ### Return type
 

@@ -164,6 +164,8 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="postLogoutRedirectUris">Addresses that the end-session endpoint may return to (post_logout_redirect_uri). Same schemes as redirectUris..</param>
         /// <param name="frontchannelLogoutUri">OIDC Front-Channel Logout 1.0: scheme, host and port of a redirect URI, no fragment..</param>
         /// <param name="backchannelLogoutUri">OIDC Back-Channel Logout 1.0: an https address without a fragment. Logout tokens are sent only to public addresses..</param>
+        /// <param name="gdprWebhookUrl">https address that receives a POST request when the data of a user of this client was erased, corrected or restricted (GDPR Article 19). The notice names the user id only. Sent only to public addresses..</param>
+        /// <param name="gdprContactEmail">Mailbox for the same notices, used when gdprWebhookUrl is not set..</param>
         /// <param name="accessTokenFormat">Format of the access tokens that the client receives..</param>
         /// <param name="tokenEndpointAuthMethod">How the client authenticates at the token endpoint. client_secret_post is stored as client_secret_basic (both are accepted). A public client cannot use private_key_jwt; with a secret method it is stored as none. private_key_jwt needs jwksUri or jwks..</param>
         /// <param name="jwksUri">https address of the client&#39;s public keys..</param>
@@ -177,7 +179,7 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="tokenExchangeEnabled">Allow token exchange (RFC 8693) for this client..</param>
         /// <param name="audienceUris">Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] &#x3D; any..</param>
         /// <param name="authorizationDetailsTypes">The organization&#39;s authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] &#x3D; none..</param>
-        public OAuthClientWrite(string name = default, List<string> redirectUris = default, List<string> scopes = default, List<string> grantTypes = default, bool isConfidential = default, bool requiresPkce = default, bool cibaEnabled = default, List<string> allowedOrigins = default, List<string> postLogoutRedirectUris = default, string frontchannelLogoutUri = default, string backchannelLogoutUri = default, AccessTokenFormatEnum? accessTokenFormat = default, TokenEndpointAuthMethodEnum? tokenEndpointAuthMethod = default, string jwksUri = default, Dictionary<string, Object> jwks = default, FapiModeEnum? fapiMode = default, bool requirePar = default, bool dpopBoundAccessTokens = default, bool attestationBasedAuthEnabled = default, string attesterIssuer = default, string attesterJwksUri = default, bool tokenExchangeEnabled = default, List<string> audienceUris = default, List<string> authorizationDetailsTypes = default)
+        public OAuthClientWrite(string name = default, List<string> redirectUris = default, List<string> scopes = default, List<string> grantTypes = default, bool isConfidential = default, bool requiresPkce = default, bool cibaEnabled = default, List<string> allowedOrigins = default, List<string> postLogoutRedirectUris = default, string frontchannelLogoutUri = default, string backchannelLogoutUri = default, string gdprWebhookUrl = default, string gdprContactEmail = default, AccessTokenFormatEnum? accessTokenFormat = default, TokenEndpointAuthMethodEnum? tokenEndpointAuthMethod = default, string jwksUri = default, Dictionary<string, Object> jwks = default, FapiModeEnum? fapiMode = default, bool requirePar = default, bool dpopBoundAccessTokens = default, bool attestationBasedAuthEnabled = default, string attesterIssuer = default, string attesterJwksUri = default, bool tokenExchangeEnabled = default, List<string> audienceUris = default, List<string> authorizationDetailsTypes = default)
         {
             this.Name = name;
             this.RedirectUris = redirectUris;
@@ -190,6 +192,8 @@ namespace LumoAuth.ApiClient.Model
             this.PostLogoutRedirectUris = postLogoutRedirectUris;
             this.FrontchannelLogoutUri = frontchannelLogoutUri;
             this.BackchannelLogoutUri = backchannelLogoutUri;
+            this.GdprWebhookUrl = gdprWebhookUrl;
+            this.GdprContactEmail = gdprContactEmail;
             this.AccessTokenFormat = accessTokenFormat;
             this.TokenEndpointAuthMethod = tokenEndpointAuthMethod;
             this.JwksUri = jwksUri;
@@ -304,6 +308,26 @@ namespace LumoAuth.ApiClient.Model
         public string BackchannelLogoutUri { get; set; }
 
         /// <summary>
+        /// https address that receives a POST request when the data of a user of this client was erased, corrected or restricted (GDPR Article 19). The notice names the user id only. Sent only to public addresses.
+        /// </summary>
+        /// <value>https address that receives a POST request when the data of a user of this client was erased, corrected or restricted (GDPR Article 19). The notice names the user id only. Sent only to public addresses.</value>
+        /*
+        <example>https://shop.example.com/privacy/notices</example>
+        */
+        [DataMember(Name = "gdprWebhookUrl", EmitDefaultValue = true)]
+        public string GdprWebhookUrl { get; set; }
+
+        /// <summary>
+        /// Mailbox for the same notices, used when gdprWebhookUrl is not set.
+        /// </summary>
+        /// <value>Mailbox for the same notices, used when gdprWebhookUrl is not set.</value>
+        /*
+        <example>privacy@shop.example.com</example>
+        */
+        [DataMember(Name = "gdprContactEmail", EmitDefaultValue = true)]
+        public string GdprContactEmail { get; set; }
+
+        /// <summary>
         /// https address of the client&#39;s public keys.
         /// </summary>
         /// <value>https address of the client&#39;s public keys.</value>
@@ -397,6 +421,8 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  PostLogoutRedirectUris: ").Append(PostLogoutRedirectUris).Append("\n");
             sb.Append("  FrontchannelLogoutUri: ").Append(FrontchannelLogoutUri).Append("\n");
             sb.Append("  BackchannelLogoutUri: ").Append(BackchannelLogoutUri).Append("\n");
+            sb.Append("  GdprWebhookUrl: ").Append(GdprWebhookUrl).Append("\n");
+            sb.Append("  GdprContactEmail: ").Append(GdprContactEmail).Append("\n");
             sb.Append("  AccessTokenFormat: ").Append(AccessTokenFormat).Append("\n");
             sb.Append("  TokenEndpointAuthMethod: ").Append(TokenEndpointAuthMethod).Append("\n");
             sb.Append("  JwksUri: ").Append(JwksUri).Append("\n");
@@ -430,6 +456,18 @@ namespace LumoAuth.ApiClient.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // GdprWebhookUrl (string) maxLength
+            if (this.GdprWebhookUrl != null && this.GdprWebhookUrl.Length > 500)
+            {
+                yield return new ValidationResult("Invalid value for GdprWebhookUrl, length must be less than 500.", new [] { "GdprWebhookUrl" });
+            }
+
+            // GdprContactEmail (string) maxLength
+            if (this.GdprContactEmail != null && this.GdprContactEmail.Length > 255)
+            {
+                yield return new ValidationResult("Invalid value for GdprContactEmail, length must be less than 255.", new [] { "GdprContactEmail" });
+            }
+
             yield break;
         }
     }

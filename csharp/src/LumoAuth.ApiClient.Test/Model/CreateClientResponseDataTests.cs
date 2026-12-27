@@ -200,6 +200,24 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'GdprWebhookUrl'
+        /// </summary>
+        [Fact]
+        public void GdprWebhookUrlTest()
+        {
+            // TODO unit test for the property 'GdprWebhookUrl'
+        }
+
+        /// <summary>
+        /// Test the property 'GdprContactEmail'
+        /// </summary>
+        [Fact]
+        public void GdprContactEmailTest()
+        {
+            // TODO unit test for the property 'GdprContactEmail'
+        }
+
+        /// <summary>
         /// Test the property 'AccessTokenFormat'
         /// </summary>
         [Fact]

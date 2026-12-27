@@ -672,6 +672,7 @@ docs/UpdateUserGroupsRequest.md
 docs/UpdateUserGroupsResponse.md
 docs/UpdateUserRequest.md
 docs/UpdateUserResponse.md
+docs/UpdateUserRolesRequest.md
 docs/UpdateUserRolesResponse.md
 docs/User.md
 docs/UserRef.md
@@ -1364,6 +1365,7 @@ lib/lumoauth_api_client/models/update_user_groups_request.rb
 lib/lumoauth_api_client/models/update_user_groups_response.rb
 lib/lumoauth_api_client/models/update_user_request.rb
 lib/lumoauth_api_client/models/update_user_response.rb
+lib/lumoauth_api_client/models/update_user_roles_request.rb
 lib/lumoauth_api_client/models/update_user_roles_response.rb
 lib/lumoauth_api_client/models/user.rb
 lib/lumoauth_api_client/models/user_ref.rb

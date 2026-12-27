@@ -638,6 +638,7 @@ export * from './update-user-groups-request';
 export * from './update-user-groups-response';
 export * from './update-user-request';
 export * from './update-user-response';
+export * from './update-user-roles-request';
 export * from './update-user-roles-response';
 export * from './user';
 export * from './user-ref';

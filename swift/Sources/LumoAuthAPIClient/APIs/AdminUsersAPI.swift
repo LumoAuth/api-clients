@@ -1535,12 +1535,12 @@ open class AdminUsersAPI {
      
      - parameter orgId: (path)  
      - parameter userId: (path)  
-     - parameter adminGroupsUpdateRolesRequest: (body)  
+     - parameter updateUserRolesRequest: (body)  
      - returns: UpdateUserRolesResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func updateUserRoles(orgId: String, userId: String, adminGroupsUpdateRolesRequest: AdminGroupsUpdateRolesRequest) async throws -> UpdateUserRolesResponse {
-        return try await updateUserRolesWithRequestBuilder(orgId: orgId, userId: userId, adminGroupsUpdateRolesRequest: adminGroupsUpdateRolesRequest).execute().body
+    open class func updateUserRoles(orgId: String, userId: String, updateUserRolesRequest: UpdateUserRolesRequest) async throws -> UpdateUserRolesResponse {
+        return try await updateUserRolesWithRequestBuilder(orgId: orgId, userId: userId, updateUserRolesRequest: updateUserRolesRequest).execute().body
     }
 
     /**
@@ -1554,17 +1554,17 @@ open class AdminUsersAPI {
        - name: BearerAuth
      - parameter orgId: (path)  
      - parameter userId: (path)  
-     - parameter adminGroupsUpdateRolesRequest: (body)  
+     - parameter updateUserRolesRequest: (body)  
      - returns: RequestBuilder<UpdateUserRolesResponse> 
      */
-    open class func updateUserRolesWithRequestBuilder(orgId: String, userId: String, adminGroupsUpdateRolesRequest: AdminGroupsUpdateRolesRequest) throws -> RequestBuilder<UpdateUserRolesResponse> {
+    open class func updateUserRolesWithRequestBuilder(orgId: String, userId: String, updateUserRolesRequest: UpdateUserRolesRequest) throws -> RequestBuilder<UpdateUserRolesResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/users/{userId}/roles"
         let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
         let userIdPostEscape = try APIHelper.escapePathParameter("userId", userId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{userId}", with: userIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminGroupsUpdateRolesRequest)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateUserRolesRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

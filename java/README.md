@@ -12,7 +12,7 @@
 
 LumoAuth API
 - API version: 1.0.0
-  - Build date: 2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]
+  - Build date: 2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]
   - Generator version: 7.14.0
 
 LumoAuth REST API — authentication, authorization, agent registry,
@@ -1219,6 +1219,7 @@ Class | Method | HTTP request | Description
  - [UpdateUserGroupsResponse](docs/UpdateUserGroupsResponse.md)
  - [UpdateUserRequest](docs/UpdateUserRequest.md)
  - [UpdateUserResponse](docs/UpdateUserResponse.md)
+ - [UpdateUserRolesRequest](docs/UpdateUserRolesRequest.md)
  - [UpdateUserRolesResponse](docs/UpdateUserRolesResponse.md)
  - [User](docs/User.md)
  - [UserRef](docs/UserRef.md)

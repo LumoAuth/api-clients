@@ -20,6 +20,8 @@
 | **post_logout_redirect_uris** | **Array&lt;String&gt;** | Detailed responses only. Addresses that the end-session endpoint may return to. | [optional] |
 | **frontchannel_logout_uri** | **String** | Detailed responses only. OIDC Front-Channel Logout address. | [optional] |
 | **backchannel_logout_uri** | **String** | Detailed responses only. OIDC Back-Channel Logout address. | [optional] |
+| **gdpr_webhook_url** | **String** | Detailed responses only. Address that receives the notices about privacy requests of the client&#39;s users. | [optional] |
+| **gdpr_contact_email** | **String** | Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set. | [optional] |
 | **access_token_format** | **String** | Detailed responses only. Format of the access tokens that the client receives. | [optional] |
 | **token_endpoint_auth_method** | **String** | Detailed responses only. | [optional] |
 | **jwks_uri** | **String** | Detailed responses only. https address of the client&#39;s public keys. | [optional] |
@@ -58,6 +60,8 @@ instance = LumoAuthApiClient::CreateClientResponseData.new(
   post_logout_redirect_uris: null,
   frontchannel_logout_uri: null,
   backchannel_logout_uri: null,
+  gdpr_webhook_url: null,
+  gdpr_contact_email: null,
   access_token_format: null,
   token_endpoint_auth_method: null,
   jwks_uri: null,

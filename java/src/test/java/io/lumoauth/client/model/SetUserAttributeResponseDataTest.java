@@ -63,4 +63,12 @@ public class SetUserAttributeResponseDataTest {
         // TODO: test value
     }
 
+    /**
+     * Test the property 'defined'
+     */
+    @Test
+    public void definedTest() {
+        // TODO: test defined
+    }
+
 }

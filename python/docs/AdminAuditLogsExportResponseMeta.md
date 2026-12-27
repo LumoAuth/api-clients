@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **total** | **int** |  | [optional] 
+**truncated** | **bool** | True when older entries match too and are not in the export. | [optional] 
 **exported_at** | **datetime** |  | [optional] 
 
 ## Example

@@ -65,6 +65,15 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Truncated'
+        /// </summary>
+        [Fact]
+        public void TruncatedTest()
+        {
+            // TODO unit test for the property 'Truncated'
+        }
+
+        /// <summary>
         /// Test the property 'ExportedAt'
         /// </summary>
         [Fact]

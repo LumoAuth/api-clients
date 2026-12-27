@@ -21,6 +21,8 @@ Name | Type | Description | Notes
 **postLogoutRedirectUris** | **Array&lt;string&gt;** | Detailed responses only. Addresses that the end-session endpoint may return to. | [optional] [default to undefined]
 **frontchannelLogoutUri** | **string** | Detailed responses only. OIDC Front-Channel Logout address. | [optional] [default to undefined]
 **backchannelLogoutUri** | **string** | Detailed responses only. OIDC Back-Channel Logout address. | [optional] [default to undefined]
+**gdprWebhookUrl** | **string** | Detailed responses only. Address that receives the notices about privacy requests of the client\&#39;s users. | [optional] [default to undefined]
+**gdprContactEmail** | **string** | Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set. | [optional] [default to undefined]
 **accessTokenFormat** | **string** | Detailed responses only. Format of the access tokens that the client receives. | [optional] [default to undefined]
 **tokenEndpointAuthMethod** | **string** | Detailed responses only. | [optional] [default to undefined]
 **jwksUri** | **string** | Detailed responses only. https address of the client\&#39;s public keys. | [optional] [default to undefined]
@@ -59,6 +61,8 @@ const instance: CreateClientResponseData = {
     postLogoutRedirectUris,
     frontchannelLogoutUri,
     backchannelLogoutUri,
+    gdprWebhookUrl,
+    gdprContactEmail,
     accessTokenFormat,
     tokenEndpointAuthMethod,
     jwksUri,

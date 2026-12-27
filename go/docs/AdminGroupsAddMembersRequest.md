@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **UserId** | Pointer to **string** | One user (or use userIds). | [optional] 
-**UserIds** | Pointer to **[]string** | Several users. | [optional] 
+**UserIds** | Pointer to **[]string** | Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody. | [optional] 
 
 ## Methods
 

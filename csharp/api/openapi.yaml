@@ -1030,6 +1030,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/SetResourceAttributeResponse"
           description: Stored attribute
+        "400":
+          description: "VALIDATION_ERROR: no resource attribute has this slug, the\
+            \ body has no `value`, or the definition does not accept the value. `error`\
+            \ says which."
         "403":
           description: "The caller lacks abac.manage, or an active policy for this\
             \ resource type (or for `*`) reads the attribute and covers permissions\
@@ -1123,6 +1127,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/SetUserAttributeResponse"
           description: Stored attribute
+        "400":
+          description: "VALIDATION_ERROR: the body has no `value`, or the definition\
+            \ does not accept the value. `error` says which."
         "403":
           description: "The caller lacks abac.manage or users.edit, sets an attribute\
             \ on their own account without being a full administrator, does not hold\
@@ -3068,7 +3075,8 @@ paths:
           pattern: "^[0-9a-fA-F]{32}$"
           type: string
         style: form
-      - description: Entries at or after this time (ISO 8601). Also accepted as startDate.
+      - description: Entries at or after this time (ISO 8601). A value that is not
+          a date answers 400. Also accepted as startDate.
         explode: true
         in: query
         name: from
@@ -3077,7 +3085,8 @@ paths:
           format: date-time
           type: string
         style: form
-      - description: Entries at or before this time (ISO 8601). Also accepted as endDate.
+      - description: Entries at or before this time (ISO 8601). A value that is not
+          a date answers 400. Also accepted as endDate.
         explode: true
         in: query
         name: to
@@ -3376,7 +3385,8 @@ paths:
           pattern: "^[0-9a-fA-F]{32}$"
           type: string
         style: form
-      - description: Entries at or after this time (ISO 8601). Also accepted as startDate.
+      - description: Entries at or after this time (ISO 8601). A value that is not
+          a date answers 400. Also accepted as startDate.
         explode: true
         in: query
         name: from
@@ -3385,7 +3395,8 @@ paths:
           format: date-time
           type: string
         style: form
-      - description: Entries at or before this time (ISO 8601). Also accepted as endDate.
+      - description: Entries at or before this time (ISO 8601). A value that is not
+          a date answers 400. Also accepted as endDate.
         explode: true
         in: query
         name: to
@@ -3411,7 +3422,20 @@ paths:
               schema:
                 $ref: "#/components/schemas/AdminAuditLogsExportResponse"
           description: "Download (Content-Disposition: attachment). JSON when ?format=json,\
-            \ otherwise CSV; at most 10000 rows."
+            \ otherwise CSV; at most 10000 rows, the newest first. When more entries\
+            \ match, `X-Export-Truncated` is `true`, `meta.truncated` is true (JSON)\
+            \ and the file name ends in `_newest_10000_only`."
+          headers:
+            X-Export-Truncated:
+              description: '`true` when older entries match too and are not in the
+                file.'
+              explode: false
+              schema:
+                enum:
+                - "true"
+                - "false"
+                type: string
+              style: simple
       summary: Export audit logs as CSV (default) or JSON
       tags:
       - "Admin: Audit Logs"
@@ -6431,7 +6455,8 @@ paths:
         factor once (or until it expires) and only lets the user enroll new factors.
         Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in
         admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with
-        an approved step-up challenge when calling with a user token).
+        an approved step-up challenge when calling with a user token). Organization
+        API keys are not subject to this check.
       operationId: issueTemporaryAccessCode
       parameters:
       - explode: false
@@ -6630,9 +6655,9 @@ paths:
                 $ref: "#/components/schemas/AdminOrganizationsCreateResponse"
           description: Organization created
         "400":
-          description: "name missing, empty or over 100 characters; a slug that does\
-            \ not fit the rule; displayName over 255 characters; logoUrl not an absolute\
-            \ https URL"
+          description: name missing or empty; name or displayName over 64 characters
+            or with a link; a slug that does not fit the rule; logoUrl not an absolute
+            https URL
         "403":
           description: "plan_limit_reached: the plan allows no further customer organization"
         "409":
@@ -8924,7 +8949,10 @@ paths:
       x-symfony-route: api_admin_user_sessions_revoke_post
   /orgs/{orgId}/api/v1/admin/sessions/revoke-all:
     post:
-      description: "Signs out all users. Requires `confirm: true` in the body."
+      description: "Signs out all users whose permissions the caller also holds, and\
+        \ tells the applications that they signed in to (back-channel logout). The\
+        \ others stay signed in and are reported. Requires `confirm: true` in the\
+        \ body, as a JSON boolean."
       operationId: adminSessionsRevokeAll
       parameters:
       - explode: false
@@ -12250,7 +12278,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AdminGroupsUpdateRolesRequest"
+              $ref: "#/components/schemas/UpdateUserRolesRequest"
         required: true
       responses:
         "200":
@@ -16179,7 +16207,11 @@ paths:
         "404":
           description: "{\"status\":\"not_found\"} — unknown or inactive organization."
         "429":
-          description: "{\"status\":\"rate_limited\"}."
+          description: "{\"status\":\"rate_limited\"}; with a message when the limit\
+            \ of CAPTCHA checks was reached."
+        "503":
+          description: "{\"status\":\"captcha_unavailable\",\"message\":…}: the CAPTCHA\
+            \ provider could not be reached and the organization blocks sign-in then."
       security: []
       summary: Programmatic (JSON) login for the authorization flow
       tags:
@@ -19444,10 +19476,12 @@ components:
         allowedOrigins:
         - allowedOrigins
         - allowedOrigins
+        gdprWebhookUrl: gdprWebhookUrl
         requiresPkce: true
         postLogoutRedirectUris:
         - postLogoutRedirectUris
         - postLogoutRedirectUris
+        gdprContactEmail: gdprContactEmail
         isPublic: true
         id: 0
         clientId: clientId
@@ -19525,6 +19559,16 @@ components:
           type: string
         backchannelLogoutUri:
           description: Detailed responses only. OIDC Back-Channel Logout address.
+          nullable: true
+          type: string
+        gdprWebhookUrl:
+          description: Detailed responses only. Address that receives the notices
+            about privacy requests of the client's users.
+          nullable: true
+          type: string
+        gdprContactEmail:
+          description: "Detailed responses only. Mailbox for the same notices, used\
+            \ when gdprWebhookUrl is not set."
           nullable: true
           type: string
         accessTokenFormat:
@@ -19715,33 +19759,35 @@ components:
       example:
         cibaEnabled: true
         accessTokenFormat: opaque
-        isConfidential: true
         jwks:
           key: ""
-        backchannelLogoutUri: https://shop.example.com/logout/backchannel
         fapiMode: disabled
         requirePar: true
         jwksUri: jwksUri
-        audienceUris:
-        - https://api.example.com/
         authorizationDetailsTypes:
         - payment_initiation
         tokenExchangeEnabled: true
+        attesterIssuer: attesterIssuer
+        allowedOrigins:
+        - https://shop.example.com
+        gdprWebhookUrl: https://shop.example.com/privacy/notices
+        requiresPkce: true
+        postLogoutRedirectUris:
+        - https://shop.example.com/
+        gdprContactEmail: privacy@shop.example.com
+        isConfidential: true
+        backchannelLogoutUri: https://shop.example.com/logout/backchannel
+        audienceUris:
+        - https://api.example.com/
         redirectUris:
         - https://shop.example.com/callback
         attestationBasedAuthEnabled: true
-        attesterIssuer: attesterIssuer
         grantTypes:
         - authorization_code
         - refresh_token
-        allowedOrigins:
-        - https://shop.example.com
         dpopBoundAccessTokens: true
-        requiresPkce: true
         frontchannelLogoutUri: https://shop.example.com/logout/frontchannel
         tokenEndpointAuthMethod: client_secret_basic
-        postLogoutRedirectUris:
-        - https://shop.example.com/
         name: Acme Shop
         scopes:
         - openid
@@ -19814,6 +19860,22 @@ components:
           description: "OIDC Back-Channel Logout 1.0: an https address without a fragment.\
             \ Logout tokens are sent only to public addresses."
           example: https://shop.example.com/logout/backchannel
+          nullable: true
+          type: string
+        gdprWebhookUrl:
+          description: "https address that receives a POST request when the data of\
+            \ a user of this client was erased, corrected or restricted (GDPR Article\
+            \ 19). The notice names the user id only. Sent only to public addresses."
+          example: https://shop.example.com/privacy/notices
+          maxLength: 500
+          nullable: true
+          type: string
+        gdprContactEmail:
+          description: "Mailbox for the same notices, used when gdprWebhookUrl is\
+            \ not set."
+          example: privacy@shop.example.com
+          format: email
+          maxLength: 255
           nullable: true
           type: string
         accessTokenFormat:
@@ -22114,7 +22176,8 @@ components:
         value: ""
       properties:
         value:
-          description: A value of the attribute's data type.
+          description: A value of the attribute's data type. Null clears the stored
+            value; the default of the definition then applies.
       required:
       - value
       type: object
@@ -22155,6 +22218,7 @@ components:
         attributeSlug: attributeSlug
         userId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         value: ""
+        defined: true
       properties:
         userId:
           format: uuid
@@ -22163,6 +22227,10 @@ components:
           type: string
         value:
           description: The stored value (any JSON type)
+        defined:
+          description: "Whether a user attribute with this slug is defined. When false,\
+            \ the value is stored as a trait that policies read only as `user.trait_<slug>`."
+          type: boolean
       type: object
     SetUserAttributeResponse:
       example:
@@ -22170,6 +22238,7 @@ components:
           attributeSlug: attributeSlug
           userId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           value: ""
+          defined: true
         message: User attribute set successfully
       properties:
         message:
@@ -24126,6 +24195,9 @@ components:
       properties:
         total:
           type: integer
+        truncated:
+          description: True when older entries match too and are not in the export.
+          type: boolean
         exportedAt:
           format: date-time
           type: string
@@ -24406,10 +24478,12 @@ components:
           allowedOrigins:
           - allowedOrigins
           - allowedOrigins
+          gdprWebhookUrl: gdprWebhookUrl
           requiresPkce: true
           postLogoutRedirectUris:
           - postLogoutRedirectUris
           - postLogoutRedirectUris
+          gdprContactEmail: gdprContactEmail
           isPublic: true
           id: 0
           clientId: clientId
@@ -24450,10 +24524,12 @@ components:
           allowedOrigins:
           - allowedOrigins
           - allowedOrigins
+          gdprWebhookUrl: gdprWebhookUrl
           requiresPkce: true
           postLogoutRedirectUris:
           - postLogoutRedirectUris
           - postLogoutRedirectUris
+          gdprContactEmail: gdprContactEmail
           isPublic: true
           id: 0
           clientId: clientId
@@ -24529,10 +24605,12 @@ components:
           allowedOrigins:
           - allowedOrigins
           - allowedOrigins
+          gdprWebhookUrl: gdprWebhookUrl
           requiresPkce: true
           postLogoutRedirectUris:
           - postLogoutRedirectUris
           - postLogoutRedirectUris
+          gdprContactEmail: gdprContactEmail
           isPublic: true
           id: 0
           clientId: clientId
@@ -24594,10 +24672,12 @@ components:
           allowedOrigins:
           - allowedOrigins
           - allowedOrigins
+          gdprWebhookUrl: gdprWebhookUrl
           requiresPkce: true
           postLogoutRedirectUris:
           - postLogoutRedirectUris
           - postLogoutRedirectUris
+          gdprContactEmail: gdprContactEmail
           isPublic: true
           id: 0
           clientId: clientId
@@ -24645,10 +24725,12 @@ components:
           allowedOrigins:
           - allowedOrigins
           - allowedOrigins
+          gdprWebhookUrl: gdprWebhookUrl
           requiresPkce: true
           postLogoutRedirectUris:
           - postLogoutRedirectUris
           - postLogoutRedirectUris
+          gdprContactEmail: gdprContactEmail
           isPublic: true
           id: 0
           clientId: clientId
@@ -24709,10 +24791,12 @@ components:
           allowedOrigins:
           - allowedOrigins
           - allowedOrigins
+          gdprWebhookUrl: gdprWebhookUrl
           requiresPkce: true
           postLogoutRedirectUris:
           - postLogoutRedirectUris
           - postLogoutRedirectUris
+          gdprContactEmail: gdprContactEmail
           isPublic: true
           id: 0
           clientId: clientId
@@ -25371,7 +25455,8 @@ components:
           format: uuid
           type: string
         userIds:
-          description: Several users.
+          description: "Several users, by id or email. One that is no user of the\
+            \ organization refuses the request (400) and adds nobody."
           items:
             type: string
           type: array
@@ -26991,7 +27076,7 @@ components:
         logoUrl: https://openapi-generator.tech
       properties:
         name:
-          description: At most 100 characters.
+          description: "At most 64 characters, without a link."
           example: Northwind Traders
           type: string
         slug:
@@ -26999,7 +27084,7 @@ components:
             \ digits and hyphens."
           type: string
         displayName:
-          description: At most 255 characters.
+          description: "At most 64 characters, without a link."
           nullable: true
           type: string
         description:
@@ -28850,11 +28935,30 @@ components:
       type: object
     AdminSessionsRevokeAllResponse:
       example:
+        skippedUserIds:
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        - 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         message: 42 session(s) revoked for all users
+        revokedSessions: 42
+        skippedUserCount: 0
       properties:
         message:
           example: 42 session(s) revoked for all users
           type: string
+        revokedSessions:
+          example: 42
+          type: integer
+        skippedUserCount:
+          description: "Users who stay signed in, because they hold a permission that\
+            \ the caller does not hold."
+          example: 0
+          type: integer
+        skippedUserIds:
+          description: "Ids of these users, at most 100."
+          items:
+            format: uuid
+            type: string
+          type: array
       type: object
     AdminUserTokensRevokePostResponse:
       example:
@@ -29245,8 +29349,8 @@ components:
         locale: en
       properties:
         name:
-          description: "Name of the organization: one line, 1 to 255 characters, without\
-            \ \"<\" or \">\". Aliases: tenantName, display_name, displayName."
+          description: "Name of the organization: one line, 1 to 64 characters, without\
+            \ \"<\", \">\" or a link. Aliases: tenantName, display_name, displayName."
           maxLength: 255
           type: string
         locale:
@@ -31566,6 +31670,21 @@ components:
           example: Role assigned to user
           type: string
       type: object
+    UpdateUserRolesRequest:
+      example:
+        roles:
+        - roles
+        - roles
+      properties:
+        roles:
+          description: The full list of role slugs. A slug that is no role of the
+            organization refuses the request (400) and changes nothing.
+          items:
+            type: string
+          type: array
+      required:
+      - roles
+      type: object
     UpdateUserRolesResponse:
       example:
         data:
@@ -31740,7 +31859,8 @@ components:
         - groups
       properties:
         groups:
-          description: The full list of group slugs.
+          description: The full list of group slugs. A slug that is no group of the
+            organization refuses the request (400) and changes nothing.
           items:
             type: string
           type: array
@@ -39159,10 +39279,12 @@ components:
         allowedOrigins:
         - allowedOrigins
         - allowedOrigins
+        gdprWebhookUrl: gdprWebhookUrl
         requiresPkce: true
         postLogoutRedirectUris:
         - postLogoutRedirectUris
         - postLogoutRedirectUris
+        gdprContactEmail: gdprContactEmail
         isPublic: true
         id: 0
         clientId: clientId

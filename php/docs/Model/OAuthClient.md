@@ -20,6 +20,8 @@ Name | Type | Description | Notes
 **postLogoutRedirectUris** | **string[]** | Detailed responses only. Addresses that the end-session endpoint may return to. | [optional]
 **frontchannelLogoutUri** | **string** | Detailed responses only. OIDC Front-Channel Logout address. | [optional]
 **backchannelLogoutUri** | **string** | Detailed responses only. OIDC Back-Channel Logout address. | [optional]
+**gdprWebhookUrl** | **string** | Detailed responses only. Address that receives the notices about privacy requests of the client&#39;s users. | [optional]
+**gdprContactEmail** | **string** | Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set. | [optional]
 **accessTokenFormat** | **string** | Detailed responses only. Format of the access tokens that the client receives. | [optional]
 **tokenEndpointAuthMethod** | **string** | Detailed responses only. | [optional]
 **jwksUri** | **string** | Detailed responses only. https address of the client&#39;s public keys. | [optional]

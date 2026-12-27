@@ -22,7 +22,7 @@ var _ MappedNullable = &UpdateUserGroupsRequest{}
 
 // UpdateUserGroupsRequest struct for UpdateUserGroupsRequest
 type UpdateUserGroupsRequest struct {
-	// The full list of group slugs.
+	// The full list of group slugs. A slug that is no group of the organization refuses the request (400) and changes nothing.
 	Groups []string `json:"groups"`
 }
 

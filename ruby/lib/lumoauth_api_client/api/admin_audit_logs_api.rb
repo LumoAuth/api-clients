@@ -95,8 +95,8 @@ module LumoAuthApiClient
     # @option opts [String] :ip_address 
     # @option opts [String] :search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     # @option opts [String] :trace_id Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-    # @option opts [Time] :from Entries at or after this time (ISO 8601). Also accepted as startDate.
-    # @option opts [Time] :to Entries at or before this time (ISO 8601). Also accepted as endDate.
+    # @option opts [Time] :from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+    # @option opts [Time] :to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
     # @return [String]
     def admin_audit_logs_export(org_id, opts = {})
       data, _status_code, _headers = admin_audit_logs_export_with_http_info(org_id, opts)
@@ -118,8 +118,8 @@ module LumoAuthApiClient
     # @option opts [String] :ip_address 
     # @option opts [String] :search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     # @option opts [String] :trace_id Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-    # @option opts [Time] :from Entries at or after this time (ISO 8601). Also accepted as startDate.
-    # @option opts [Time] :to Entries at or before this time (ISO 8601). Also accepted as endDate.
+    # @option opts [Time] :from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+    # @option opts [Time] :to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
     # @return [Array<(String, Integer, Hash)>] String data, response status code and response headers
     def admin_audit_logs_export_with_http_info(org_id, opts = {})
       if @api_client.config.debugging
@@ -286,8 +286,8 @@ module LumoAuthApiClient
     # @option opts [String] :ip_address 
     # @option opts [String] :search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     # @option opts [String] :trace_id Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-    # @option opts [Time] :from Entries at or after this time (ISO 8601). Also accepted as startDate.
-    # @option opts [Time] :to Entries at or before this time (ISO 8601). Also accepted as endDate.
+    # @option opts [Time] :from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+    # @option opts [Time] :to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
     # @return [AdminAuditLogsListResponse]
     def admin_audit_logs_list(org_id, opts = {})
       data, _status_code, _headers = admin_audit_logs_list_with_http_info(org_id, opts)
@@ -309,8 +309,8 @@ module LumoAuthApiClient
     # @option opts [String] :ip_address 
     # @option opts [String] :search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     # @option opts [String] :trace_id Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-    # @option opts [Time] :from Entries at or after this time (ISO 8601). Also accepted as startDate.
-    # @option opts [Time] :to Entries at or before this time (ISO 8601). Also accepted as endDate.
+    # @option opts [Time] :from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+    # @option opts [Time] :to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
     # @return [Array<(AdminAuditLogsListResponse, Integer, Hash)>] AdminAuditLogsListResponse data, response status code and response headers
     def admin_audit_logs_list_with_http_info(org_id, opts = {})
       if @api_client.config.debugging

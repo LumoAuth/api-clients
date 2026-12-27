@@ -220,8 +220,8 @@ public class AdminAuditLogsApi {
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -229,7 +229,7 @@ public class AdminAuditLogsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows, the newest first. When more entries match, &#x60;X-Export-Truncated&#x60; is &#x60;true&#x60;, &#x60;meta.truncated&#x60; is true (JSON) and the file name ends in &#x60;_newest_10000_only&#x60;. </td><td>  * X-Export-Truncated - &#x60;true&#x60; when older entries match too and are not in the file. <br>  </td></tr>
      </table>
      */
     public okhttp3.Call adminAuditLogsExportCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback _callback) throws ApiException {
@@ -356,15 +356,15 @@ public class AdminAuditLogsApi {
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @return String
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows, the newest first. When more entries match, &#x60;X-Export-Truncated&#x60; is &#x60;true&#x60;, &#x60;meta.truncated&#x60; is true (JSON) and the file name ends in &#x60;_newest_10000_only&#x60;. </td><td>  * X-Export-Truncated - &#x60;true&#x60; when older entries match too and are not in the file. <br>  </td></tr>
      </table>
      */
     public String adminAuditLogsExport(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
@@ -387,15 +387,15 @@ public class AdminAuditLogsApi {
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @return ApiResponse&lt;String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows, the newest first. When more entries match, &#x60;X-Export-Truncated&#x60; is &#x60;true&#x60;, &#x60;meta.truncated&#x60; is true (JSON) and the file name ends in &#x60;_newest_10000_only&#x60;. </td><td>  * X-Export-Truncated - &#x60;true&#x60; when older entries match too and are not in the file. <br>  </td></tr>
      </table>
      */
     public ApiResponse<String> adminAuditLogsExportWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
@@ -419,8 +419,8 @@ public class AdminAuditLogsApi {
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -428,7 +428,7 @@ public class AdminAuditLogsApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows, the newest first. When more entries match, &#x60;X-Export-Truncated&#x60; is &#x60;true&#x60;, &#x60;meta.truncated&#x60; is true (JSON) and the file name ends in &#x60;_newest_10000_only&#x60;. </td><td>  * X-Export-Truncated - &#x60;true&#x60; when older entries match too and are not in the file. <br>  </td></tr>
      </table>
      */
     public okhttp3.Call adminAuditLogsExportAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback<String> _callback) throws ApiException {
@@ -594,8 +594,8 @@ public class AdminAuditLogsApi {
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -734,8 +734,8 @@ public class AdminAuditLogsApi {
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @return AdminAuditLogsListResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -766,8 +766,8 @@ public class AdminAuditLogsApi {
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @return ApiResponse&lt;AdminAuditLogsListResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -799,8 +799,8 @@ public class AdminAuditLogsApi {
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

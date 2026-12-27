@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,7 +30,8 @@ class SetUserAttributeResponseData(BaseModel):
     user_id: Optional[StrictStr] = Field(default=None, alias="userId")
     attribute_slug: Optional[StrictStr] = Field(default=None, alias="attributeSlug")
     value: Optional[Any] = Field(default=None, description="The stored value (any JSON type)")
-    __properties: ClassVar[List[str]] = ["userId", "attributeSlug", "value"]
+    defined: Optional[StrictBool] = Field(default=None, description="Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as `user.trait_<slug>`.")
+    __properties: ClassVar[List[str]] = ["userId", "attributeSlug", "value", "defined"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -90,7 +91,8 @@ class SetUserAttributeResponseData(BaseModel):
         _obj = cls.model_validate({
             "userId": obj.get("userId"),
             "attributeSlug": obj.get("attributeSlug"),
-            "value": obj.get("value")
+            "value": obj.get("value"),
+            "defined": obj.get("defined")
         })
         return _obj
 

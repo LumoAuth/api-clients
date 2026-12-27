@@ -59,6 +59,7 @@ class AdminAuditLogsExportResponseMeta implements ModelInterface, ArrayAccess, \
       */
     protected static $openAPITypes = [
         'total' => 'int',
+        'truncated' => 'bool',
         'exportedAt' => '\DateTime'
     ];
 
@@ -71,6 +72,7 @@ class AdminAuditLogsExportResponseMeta implements ModelInterface, ArrayAccess, \
       */
     protected static $openAPIFormats = [
         'total' => null,
+        'truncated' => null,
         'exportedAt' => 'date-time'
     ];
 
@@ -81,6 +83,7 @@ class AdminAuditLogsExportResponseMeta implements ModelInterface, ArrayAccess, \
       */
     protected static array $openAPINullables = [
         'total' => false,
+        'truncated' => false,
         'exportedAt' => false
     ];
 
@@ -171,6 +174,7 @@ class AdminAuditLogsExportResponseMeta implements ModelInterface, ArrayAccess, \
      */
     protected static $attributeMap = [
         'total' => 'total',
+        'truncated' => 'truncated',
         'exportedAt' => 'exportedAt'
     ];
 
@@ -181,6 +185,7 @@ class AdminAuditLogsExportResponseMeta implements ModelInterface, ArrayAccess, \
      */
     protected static $setters = [
         'total' => 'setTotal',
+        'truncated' => 'setTruncated',
         'exportedAt' => 'setExportedAt'
     ];
 
@@ -191,6 +196,7 @@ class AdminAuditLogsExportResponseMeta implements ModelInterface, ArrayAccess, \
      */
     protected static $getters = [
         'total' => 'getTotal',
+        'truncated' => 'getTruncated',
         'exportedAt' => 'getExportedAt'
     ];
 
@@ -252,6 +258,7 @@ class AdminAuditLogsExportResponseMeta implements ModelInterface, ArrayAccess, \
     public function __construct(?array $data = null)
     {
         $this->setIfExists('total', $data ?? [], null);
+        $this->setIfExists('truncated', $data ?? [], null);
         $this->setIfExists('exportedAt', $data ?? [], null);
     }
 
@@ -320,6 +327,33 @@ class AdminAuditLogsExportResponseMeta implements ModelInterface, ArrayAccess, \
             throw new \InvalidArgumentException('non-nullable total cannot be null');
         }
         $this->container['total'] = $total;
+
+        return $this;
+    }
+
+    /**
+     * Gets truncated
+     *
+     * @return bool|null
+     */
+    public function getTruncated()
+    {
+        return $this->container['truncated'];
+    }
+
+    /**
+     * Sets truncated
+     *
+     * @param bool|null $truncated True when older entries match too and are not in the export.
+     *
+     * @return self
+     */
+    public function setTruncated($truncated)
+    {
+        if (is_null($truncated)) {
+            throw new \InvalidArgumentException('non-nullable truncated cannot be null');
+        }
+        $this->container['truncated'] = $truncated;
 
         return $this;
     }

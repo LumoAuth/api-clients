@@ -174,6 +174,8 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="postLogoutRedirectUris">Detailed responses only. Addresses that the end-session endpoint may return to..</param>
         /// <param name="frontchannelLogoutUri">Detailed responses only. OIDC Front-Channel Logout address..</param>
         /// <param name="backchannelLogoutUri">Detailed responses only. OIDC Back-Channel Logout address..</param>
+        /// <param name="gdprWebhookUrl">Detailed responses only. Address that receives the notices about privacy requests of the client&#39;s users..</param>
+        /// <param name="gdprContactEmail">Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set..</param>
         /// <param name="accessTokenFormat">Detailed responses only. Format of the access tokens that the client receives..</param>
         /// <param name="tokenEndpointAuthMethod">Detailed responses only..</param>
         /// <param name="jwksUri">Detailed responses only. https address of the client&#39;s public keys..</param>
@@ -189,7 +191,7 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="authorizationDetailsTypes">Detailed responses only. The organization&#39;s authorization details types that the client may request (RFC 9396 authorization_details_types)..</param>
         /// <param name="secret">Plaintext client secret — returned only once, never retrievable again. Absent for a public client.</param>
         /// <param name="note">note.</param>
-        public CreateClientResponseData(int id = default, string clientId = default, string name = default, bool isConfidential = default, bool isPublic = default, bool isActive = default, bool requiresPkce = default, DateTime createdAt = default, List<string> redirectUris = default, List<string> scopes = default, List<string> grantTypes = default, bool cibaEnabled = default, List<string> allowedOrigins = default, List<string> postLogoutRedirectUris = default, string frontchannelLogoutUri = default, string backchannelLogoutUri = default, AccessTokenFormatEnum? accessTokenFormat = default, TokenEndpointAuthMethodEnum? tokenEndpointAuthMethod = default, string jwksUri = default, Dictionary<string, Object> jwks = default, FapiModeEnum? fapiMode = default, bool requirePar = default, bool dpopBoundAccessTokens = default, bool attestationBasedAuthEnabled = default, string attesterIssuer = default, string attesterJwksUri = default, bool tokenExchangeEnabled = default, List<string> audienceUris = default, List<string> authorizationDetailsTypes = default, string secret = default, string note = default)
+        public CreateClientResponseData(int id = default, string clientId = default, string name = default, bool isConfidential = default, bool isPublic = default, bool isActive = default, bool requiresPkce = default, DateTime createdAt = default, List<string> redirectUris = default, List<string> scopes = default, List<string> grantTypes = default, bool cibaEnabled = default, List<string> allowedOrigins = default, List<string> postLogoutRedirectUris = default, string frontchannelLogoutUri = default, string backchannelLogoutUri = default, string gdprWebhookUrl = default, string gdprContactEmail = default, AccessTokenFormatEnum? accessTokenFormat = default, TokenEndpointAuthMethodEnum? tokenEndpointAuthMethod = default, string jwksUri = default, Dictionary<string, Object> jwks = default, FapiModeEnum? fapiMode = default, bool requirePar = default, bool dpopBoundAccessTokens = default, bool attestationBasedAuthEnabled = default, string attesterIssuer = default, string attesterJwksUri = default, bool tokenExchangeEnabled = default, List<string> audienceUris = default, List<string> authorizationDetailsTypes = default, string secret = default, string note = default)
         {
             this.Id = id;
             // to ensure "clientId" is required (not null)
@@ -217,6 +219,8 @@ namespace LumoAuth.ApiClient.Model
             this.PostLogoutRedirectUris = postLogoutRedirectUris;
             this.FrontchannelLogoutUri = frontchannelLogoutUri;
             this.BackchannelLogoutUri = backchannelLogoutUri;
+            this.GdprWebhookUrl = gdprWebhookUrl;
+            this.GdprContactEmail = gdprContactEmail;
             this.AccessTokenFormat = accessTokenFormat;
             this.TokenEndpointAuthMethod = tokenEndpointAuthMethod;
             this.JwksUri = jwksUri;
@@ -339,6 +343,20 @@ namespace LumoAuth.ApiClient.Model
         public string BackchannelLogoutUri { get; set; }
 
         /// <summary>
+        /// Detailed responses only. Address that receives the notices about privacy requests of the client&#39;s users.
+        /// </summary>
+        /// <value>Detailed responses only. Address that receives the notices about privacy requests of the client&#39;s users.</value>
+        [DataMember(Name = "gdprWebhookUrl", EmitDefaultValue = true)]
+        public string GdprWebhookUrl { get; set; }
+
+        /// <summary>
+        /// Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set.
+        /// </summary>
+        /// <value>Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set.</value>
+        [DataMember(Name = "gdprContactEmail", EmitDefaultValue = true)]
+        public string GdprContactEmail { get; set; }
+
+        /// <summary>
         /// Detailed responses only. https address of the client&#39;s public keys.
         /// </summary>
         /// <value>Detailed responses only. https address of the client&#39;s public keys.</value>
@@ -448,6 +466,8 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  PostLogoutRedirectUris: ").Append(PostLogoutRedirectUris).Append("\n");
             sb.Append("  FrontchannelLogoutUri: ").Append(FrontchannelLogoutUri).Append("\n");
             sb.Append("  BackchannelLogoutUri: ").Append(BackchannelLogoutUri).Append("\n");
+            sb.Append("  GdprWebhookUrl: ").Append(GdprWebhookUrl).Append("\n");
+            sb.Append("  GdprContactEmail: ").Append(GdprContactEmail).Append("\n");
             sb.Append("  AccessTokenFormat: ").Append(AccessTokenFormat).Append("\n");
             sb.Append("  TokenEndpointAuthMethod: ").Append(TokenEndpointAuthMethod).Append("\n");
             sb.Append("  JwksUri: ").Append(JwksUri).Append("\n");

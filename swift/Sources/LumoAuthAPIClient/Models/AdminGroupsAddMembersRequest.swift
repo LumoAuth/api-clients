@@ -14,7 +14,7 @@ public struct AdminGroupsAddMembersRequest: Codable, JSONEncodable, Hashable {
 
     /** One user (or use userIds). */
     public var userId: UUID?
-    /** Several users. */
+    /** Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody. */
     public var userIds: [String]?
 
     public init(userId: UUID? = nil, userIds: [String]? = nil) {

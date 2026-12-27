@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,7 +28,10 @@ class AdminSessionsRevokeAllResponse(BaseModel):
     AdminSessionsRevokeAllResponse
     """ # noqa: E501
     message: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["message"]
+    revoked_sessions: Optional[StrictInt] = Field(default=None, alias="revokedSessions")
+    skipped_user_count: Optional[StrictInt] = Field(default=None, description="Users who stay signed in, because they hold a permission that the caller does not hold.", alias="skippedUserCount")
+    skipped_user_ids: Optional[List[StrictStr]] = Field(default=None, description="Ids of these users, at most 100.", alias="skippedUserIds")
+    __properties: ClassVar[List[str]] = ["message", "revokedSessions", "skippedUserCount", "skippedUserIds"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -81,7 +84,10 @@ class AdminSessionsRevokeAllResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "message": obj.get("message")
+            "message": obj.get("message"),
+            "revokedSessions": obj.get("revokedSessions"),
+            "skippedUserCount": obj.get("skippedUserCount"),
+            "skippedUserIds": obj.get("skippedUserIds")
         })
         return _obj
 

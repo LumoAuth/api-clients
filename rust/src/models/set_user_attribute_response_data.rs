@@ -20,6 +20,9 @@ pub struct SetUserAttributeResponseData {
     /// The stored value (any JSON type)
     #[serde(rename = "value", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub value: Option<Option<serde_json::Value>>,
+    /// Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as `user.trait_<slug>`.
+    #[serde(rename = "defined", skip_serializing_if = "Option::is_none")]
+    pub defined: Option<bool>,
 }
 
 impl SetUserAttributeResponseData {
@@ -28,6 +31,7 @@ impl SetUserAttributeResponseData {
             user_id: None,
             attribute_slug: None,
             value: None,
+            defined: None,
         }
     }
 }

@@ -28,7 +28,6 @@ from lumoauth_api_client.models.add_user_role_request import AddUserRoleRequest
 from lumoauth_api_client.models.add_user_role_response import AddUserRoleResponse
 from lumoauth_api_client.models.admin_agents_get_response import AdminAgentsGetResponse
 from lumoauth_api_client.models.admin_groups_groups_get_roles_response import AdminGroupsGroupsGetRolesResponse
-from lumoauth_api_client.models.admin_groups_update_roles_request import AdminGroupsUpdateRolesRequest
 from lumoauth_api_client.models.admin_identities_legacy_saml_relink_request import AdminIdentitiesLegacySamlRelinkRequest
 from lumoauth_api_client.models.admin_identities_legacy_saml_relink_response import AdminIdentitiesLegacySamlRelinkResponse
 from lumoauth_api_client.models.admin_identities_legacy_saml_report_response import AdminIdentitiesLegacySamlReportResponse
@@ -55,6 +54,7 @@ from lumoauth_api_client.models.update_user_groups_request import UpdateUserGrou
 from lumoauth_api_client.models.update_user_groups_response import UpdateUserGroupsResponse
 from lumoauth_api_client.models.update_user_request import UpdateUserRequest
 from lumoauth_api_client.models.update_user_response import UpdateUserResponse
+from lumoauth_api_client.models.update_user_roles_request import UpdateUserRolesRequest
 from lumoauth_api_client.models.update_user_roles_response import UpdateUserRolesResponse
 
 from lumoauth_api_client.api_client import ApiClient, RequestSerialized
@@ -8939,7 +8939,7 @@ class AdminUsersApi:
         self,
         org_id: StrictStr,
         user_id: StrictStr,
-        admin_groups_update_roles_request: AdminGroupsUpdateRolesRequest,
+        update_user_roles_request: UpdateUserRolesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8960,8 +8960,8 @@ class AdminUsersApi:
         :type org_id: str
         :param user_id: (required)
         :type user_id: str
-        :param admin_groups_update_roles_request: (required)
-        :type admin_groups_update_roles_request: AdminGroupsUpdateRolesRequest
+        :param update_user_roles_request: (required)
+        :type update_user_roles_request: UpdateUserRolesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8987,7 +8987,7 @@ class AdminUsersApi:
         _param = self._update_user_roles_serialize(
             org_id=org_id,
             user_id=user_id,
-            admin_groups_update_roles_request=admin_groups_update_roles_request,
+            update_user_roles_request=update_user_roles_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -9013,7 +9013,7 @@ class AdminUsersApi:
         self,
         org_id: StrictStr,
         user_id: StrictStr,
-        admin_groups_update_roles_request: AdminGroupsUpdateRolesRequest,
+        update_user_roles_request: UpdateUserRolesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -9034,8 +9034,8 @@ class AdminUsersApi:
         :type org_id: str
         :param user_id: (required)
         :type user_id: str
-        :param admin_groups_update_roles_request: (required)
-        :type admin_groups_update_roles_request: AdminGroupsUpdateRolesRequest
+        :param update_user_roles_request: (required)
+        :type update_user_roles_request: UpdateUserRolesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -9061,7 +9061,7 @@ class AdminUsersApi:
         _param = self._update_user_roles_serialize(
             org_id=org_id,
             user_id=user_id,
-            admin_groups_update_roles_request=admin_groups_update_roles_request,
+            update_user_roles_request=update_user_roles_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -9087,7 +9087,7 @@ class AdminUsersApi:
         self,
         org_id: StrictStr,
         user_id: StrictStr,
-        admin_groups_update_roles_request: AdminGroupsUpdateRolesRequest,
+        update_user_roles_request: UpdateUserRolesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -9108,8 +9108,8 @@ class AdminUsersApi:
         :type org_id: str
         :param user_id: (required)
         :type user_id: str
-        :param admin_groups_update_roles_request: (required)
-        :type admin_groups_update_roles_request: AdminGroupsUpdateRolesRequest
+        :param update_user_roles_request: (required)
+        :type update_user_roles_request: UpdateUserRolesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -9135,7 +9135,7 @@ class AdminUsersApi:
         _param = self._update_user_roles_serialize(
             org_id=org_id,
             user_id=user_id,
-            admin_groups_update_roles_request=admin_groups_update_roles_request,
+            update_user_roles_request=update_user_roles_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -9156,7 +9156,7 @@ class AdminUsersApi:
         self,
         org_id,
         user_id,
-        admin_groups_update_roles_request,
+        update_user_roles_request,
         _request_auth,
         _content_type,
         _headers,
@@ -9186,8 +9186,8 @@ class AdminUsersApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if admin_groups_update_roles_request is not None:
-            _body_params = admin_groups_update_roles_request
+        if update_user_roles_request is not None:
+            _body_params = update_user_roles_request
 
 
         # set the HTTP header `Accept`

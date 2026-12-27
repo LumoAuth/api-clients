@@ -649,6 +649,7 @@ from lumoauth_api_client.models.update_user_groups_request import UpdateUserGrou
 from lumoauth_api_client.models.update_user_groups_response import UpdateUserGroupsResponse
 from lumoauth_api_client.models.update_user_request import UpdateUserRequest
 from lumoauth_api_client.models.update_user_response import UpdateUserResponse
+from lumoauth_api_client.models.update_user_roles_request import UpdateUserRolesRequest
 from lumoauth_api_client.models.update_user_roles_response import UpdateUserRolesResponse
 from lumoauth_api_client.models.user import User
 from lumoauth_api_client.models.user_ref import UserRef

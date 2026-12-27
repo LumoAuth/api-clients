@@ -117,8 +117,8 @@ func main() {
 	ipAddress := "ipAddress_example" // string |  (optional)
 	search := "search_example" // string | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
 	traceId := "traceId_example" // string | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-	from := time.Now() // time.Time | Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-	to := time.Now() // time.Time | Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+	from := time.Now() // time.Time | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+	to := time.Now() // time.Time | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -159,8 +159,8 @@ Name | Type | Description  | Notes
  **ipAddress** | **string** |  | 
  **search** | **string** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | 
  **traceId** | **string** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | 
- **from** | **time.Time** | Entries at or after this time (ISO 8601). Also accepted as startDate. | 
- **to** | **time.Time** | Entries at or before this time (ISO 8601). Also accepted as endDate. | 
+ **from** | **time.Time** | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. | 
+ **to** | **time.Time** | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. | 
 
 ### Return type
 
@@ -284,8 +284,8 @@ func main() {
 	ipAddress := "ipAddress_example" // string |  (optional)
 	search := "search_example" // string | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
 	traceId := "traceId_example" // string | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-	from := time.Now() // time.Time | Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-	to := time.Now() // time.Time | Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+	from := time.Now() // time.Time | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+	to := time.Now() // time.Time | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -327,8 +327,8 @@ Name | Type | Description  | Notes
  **ipAddress** | **string** |  | 
  **search** | **string** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | 
  **traceId** | **string** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | 
- **from** | **time.Time** | Entries at or after this time (ISO 8601). Also accepted as startDate. | 
- **to** | **time.Time** | Entries at or before this time (ISO 8601). Also accepted as endDate. | 
+ **from** | **time.Time** | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. | 
+ **to** | **time.Time** | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. | 
 
 ### Return type
 

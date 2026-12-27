@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **total** | **number** |  | [optional] [default to undefined]
+**truncated** | **boolean** | True when older entries match too and are not in the export. | [optional] [default to undefined]
 **exportedAt** | **string** |  | [optional] [default to undefined]
 
 ## Example
@@ -15,6 +16,7 @@ import { AdminAuditLogsExportResponseMeta } from '@lumoauth/api-client';
 
 const instance: AdminAuditLogsExportResponseMeta = {
     total,
+    truncated,
     exportedAt,
 };
 ```

@@ -3192,7 +3192,7 @@ catch (ApiException e)
 
 <a id="updateuserroles"></a>
 # **UpdateUserRoles**
-> UpdateUserRolesResponse UpdateUserRoles (string orgId, string userId, AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest)
+> UpdateUserRolesResponse UpdateUserRoles (string orgId, string userId, UpdateUserRolesRequest updateUserRolesRequest)
 
 Replace a user's roles
 
@@ -3226,12 +3226,12 @@ namespace Example
             var apiInstance = new AdminUsersApi(httpClient, config, httpClientHandler);
             var orgId = "orgId_example";  // string | 
             var userId = "userId_example";  // string | 
-            var adminGroupsUpdateRolesRequest = new AdminGroupsUpdateRolesRequest(); // AdminGroupsUpdateRolesRequest | 
+            var updateUserRolesRequest = new UpdateUserRolesRequest(); // UpdateUserRolesRequest | 
 
             try
             {
                 // Replace a user's roles
-                UpdateUserRolesResponse result = apiInstance.UpdateUserRoles(orgId, userId, adminGroupsUpdateRolesRequest);
+                UpdateUserRolesResponse result = apiInstance.UpdateUserRoles(orgId, userId, updateUserRolesRequest);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -3252,7 +3252,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Replace a user's roles
-    ApiResponse<UpdateUserRolesResponse> response = apiInstance.UpdateUserRolesWithHttpInfo(orgId, userId, adminGroupsUpdateRolesRequest);
+    ApiResponse<UpdateUserRolesResponse> response = apiInstance.UpdateUserRolesWithHttpInfo(orgId, userId, updateUserRolesRequest);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -3271,7 +3271,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **orgId** | **string** |  |  |
 | **userId** | **string** |  |  |
-| **adminGroupsUpdateRolesRequest** | [**AdminGroupsUpdateRolesRequest**](AdminGroupsUpdateRolesRequest.md) |  |  |
+| **updateUserRolesRequest** | [**UpdateUserRolesRequest**](UpdateUserRolesRequest.md) |  |  |
 
 ### Return type
 

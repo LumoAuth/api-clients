@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **user_id** | **str** | One user (or use userIds). | [optional] 
-**user_ids** | **List[str]** | Several users. | [optional] 
+**user_ids** | **List[str]** | Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody. | [optional] 
 
 ## Example
 

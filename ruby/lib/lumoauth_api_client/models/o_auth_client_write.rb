@@ -46,6 +46,12 @@ module LumoAuthApiClient
     # OIDC Back-Channel Logout 1.0: an https address without a fragment. Logout tokens are sent only to public addresses.
     attr_accessor :backchannel_logout_uri
 
+    # https address that receives a POST request when the data of a user of this client was erased, corrected or restricted (GDPR Article 19). The notice names the user id only. Sent only to public addresses.
+    attr_accessor :gdpr_webhook_url
+
+    # Mailbox for the same notices, used when gdprWebhookUrl is not set.
+    attr_accessor :gdpr_contact_email
+
     # Format of the access tokens that the client receives.
     attr_accessor :access_token_format
 
@@ -120,6 +126,8 @@ module LumoAuthApiClient
         :'post_logout_redirect_uris' => :'postLogoutRedirectUris',
         :'frontchannel_logout_uri' => :'frontchannelLogoutUri',
         :'backchannel_logout_uri' => :'backchannelLogoutUri',
+        :'gdpr_webhook_url' => :'gdprWebhookUrl',
+        :'gdpr_contact_email' => :'gdprContactEmail',
         :'access_token_format' => :'accessTokenFormat',
         :'token_endpoint_auth_method' => :'tokenEndpointAuthMethod',
         :'jwks_uri' => :'jwksUri',
@@ -160,6 +168,8 @@ module LumoAuthApiClient
         :'post_logout_redirect_uris' => :'Array<String>',
         :'frontchannel_logout_uri' => :'String',
         :'backchannel_logout_uri' => :'String',
+        :'gdpr_webhook_url' => :'String',
+        :'gdpr_contact_email' => :'String',
         :'access_token_format' => :'String',
         :'token_endpoint_auth_method' => :'String',
         :'jwks_uri' => :'String',
@@ -183,6 +193,8 @@ module LumoAuthApiClient
         :'post_logout_redirect_uris',
         :'frontchannel_logout_uri',
         :'backchannel_logout_uri',
+        :'gdpr_webhook_url',
+        :'gdpr_contact_email',
         :'jwks_uri',
         :'jwks',
         :'attester_issuer',
@@ -262,6 +274,14 @@ module LumoAuthApiClient
         self.backchannel_logout_uri = attributes[:'backchannel_logout_uri']
       end
 
+      if attributes.key?(:'gdpr_webhook_url')
+        self.gdpr_webhook_url = attributes[:'gdpr_webhook_url']
+      end
+
+      if attributes.key?(:'gdpr_contact_email')
+        self.gdpr_contact_email = attributes[:'gdpr_contact_email']
+      end
+
       if attributes.key?(:'access_token_format')
         self.access_token_format = attributes[:'access_token_format']
       end
@@ -326,6 +346,14 @@ module LumoAuthApiClient
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@gdpr_webhook_url.nil? && @gdpr_webhook_url.to_s.length > 500
+        invalid_properties.push('invalid value for "gdpr_webhook_url", the character length must be smaller than or equal to 500.')
+      end
+
+      if !@gdpr_contact_email.nil? && @gdpr_contact_email.to_s.length > 255
+        invalid_properties.push('invalid value for "gdpr_contact_email", the character length must be smaller than or equal to 255.')
+      end
+
       if !@audience_uris.nil? && @audience_uris.length > 20
         invalid_properties.push('invalid value for "audience_uris", number of items must be less than or equal to 20.')
       end
@@ -337,6 +365,8 @@ module LumoAuthApiClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@gdpr_webhook_url.nil? && @gdpr_webhook_url.to_s.length > 500
+      return false if !@gdpr_contact_email.nil? && @gdpr_contact_email.to_s.length > 255
       access_token_format_validator = EnumAttributeValidator.new('String', ["opaque", "jwt"])
       return false unless access_token_format_validator.valid?(@access_token_format)
       token_endpoint_auth_method_validator = EnumAttributeValidator.new('String', ["client_secret_basic", "client_secret_post", "private_key_jwt", "none"])
@@ -345,6 +375,26 @@ module LumoAuthApiClient
       return false unless fapi_mode_validator.valid?(@fapi_mode)
       return false if !@audience_uris.nil? && @audience_uris.length > 20
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] gdpr_webhook_url Value to be assigned
+    def gdpr_webhook_url=(gdpr_webhook_url)
+      if !gdpr_webhook_url.nil? && gdpr_webhook_url.to_s.length > 500
+        fail ArgumentError, 'invalid value for "gdpr_webhook_url", the character length must be smaller than or equal to 500.'
+      end
+
+      @gdpr_webhook_url = gdpr_webhook_url
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] gdpr_contact_email Value to be assigned
+    def gdpr_contact_email=(gdpr_contact_email)
+      if !gdpr_contact_email.nil? && gdpr_contact_email.to_s.length > 255
+        fail ArgumentError, 'invalid value for "gdpr_contact_email", the character length must be smaller than or equal to 255.'
+      end
+
+      @gdpr_contact_email = gdpr_contact_email
     end
 
     # Custom attribute writer method of an enum. A value outside the list is kept:
@@ -394,6 +444,8 @@ module LumoAuthApiClient
           post_logout_redirect_uris == o.post_logout_redirect_uris &&
           frontchannel_logout_uri == o.frontchannel_logout_uri &&
           backchannel_logout_uri == o.backchannel_logout_uri &&
+          gdpr_webhook_url == o.gdpr_webhook_url &&
+          gdpr_contact_email == o.gdpr_contact_email &&
           access_token_format == o.access_token_format &&
           token_endpoint_auth_method == o.token_endpoint_auth_method &&
           jwks_uri == o.jwks_uri &&
@@ -418,7 +470,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, redirect_uris, scopes, grant_types, is_confidential, requires_pkce, ciba_enabled, allowed_origins, post_logout_redirect_uris, frontchannel_logout_uri, backchannel_logout_uri, access_token_format, token_endpoint_auth_method, jwks_uri, jwks, fapi_mode, require_par, dpop_bound_access_tokens, attestation_based_auth_enabled, attester_issuer, attester_jwks_uri, token_exchange_enabled, audience_uris, authorization_details_types].hash
+      [name, redirect_uris, scopes, grant_types, is_confidential, requires_pkce, ciba_enabled, allowed_origins, post_logout_redirect_uris, frontchannel_logout_uri, backchannel_logout_uri, gdpr_webhook_url, gdpr_contact_email, access_token_format, token_endpoint_auth_method, jwks_uri, jwks, fapi_mode, require_par, dpop_bound_access_tokens, attestation_based_auth_enabled, attester_issuer, attester_jwks_uri, token_exchange_enabled, audience_uris, authorization_details_types].hash
     end
 
     # Builds the object from hash

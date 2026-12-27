@@ -31,6 +31,8 @@ public struct OAuthClientWrite: Codable, JSONEncodable, Hashable {
         case fapi2Advanced = "fapi2_advanced"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
+    public static let gdprWebhookUrlRule = StringRule(minLength: nil, maxLength: 500, pattern: nil)
+    public static let gdprContactEmailRule = StringRule(minLength: nil, maxLength: 255, pattern: nil)
     public static let audienceUrisRule = ArrayRule(minItems: nil, maxItems: 20, uniqueItems: false)
     public var name: String?
     /** https, an http loopback address, or a custom native scheme. */
@@ -51,6 +53,10 @@ public struct OAuthClientWrite: Codable, JSONEncodable, Hashable {
     public var frontchannelLogoutUri: String?
     /** OIDC Back-Channel Logout 1.0: an https address without a fragment. Logout tokens are sent only to public addresses. */
     public var backchannelLogoutUri: String?
+    /** https address that receives a POST request when the data of a user of this client was erased, corrected or restricted (GDPR Article 19). The notice names the user id only. Sent only to public addresses. */
+    public var gdprWebhookUrl: String?
+    /** Mailbox for the same notices, used when gdprWebhookUrl is not set. */
+    public var gdprContactEmail: String?
     /** Format of the access tokens that the client receives. */
     public var accessTokenFormat: AccessTokenFormat?
     /** How the client authenticates at the token endpoint. client_secret_post is stored as client_secret_basic (both are accepted). A public client cannot use private_key_jwt; with a secret method it is stored as none. private_key_jwt needs jwksUri or jwks. */
@@ -77,7 +83,7 @@ public struct OAuthClientWrite: Codable, JSONEncodable, Hashable {
     /** The organization's authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] = none. */
     public var authorizationDetailsTypes: [String]?
 
-    public init(name: String? = nil, redirectUris: [String]? = nil, scopes: [String]? = nil, grantTypes: [String]? = nil, isConfidential: Bool? = nil, requiresPkce: Bool? = nil, cibaEnabled: Bool? = nil, allowedOrigins: [String]? = nil, postLogoutRedirectUris: [String]? = nil, frontchannelLogoutUri: String? = nil, backchannelLogoutUri: String? = nil, accessTokenFormat: AccessTokenFormat? = nil, tokenEndpointAuthMethod: TokenEndpointAuthMethod? = nil, jwksUri: String? = nil, jwks: [String: AnyCodable]? = nil, fapiMode: FapiMode? = nil, requirePar: Bool? = nil, dpopBoundAccessTokens: Bool? = nil, attestationBasedAuthEnabled: Bool? = nil, attesterIssuer: String? = nil, attesterJwksUri: String? = nil, tokenExchangeEnabled: Bool? = nil, audienceUris: [String]? = nil, authorizationDetailsTypes: [String]? = nil) {
+    public init(name: String? = nil, redirectUris: [String]? = nil, scopes: [String]? = nil, grantTypes: [String]? = nil, isConfidential: Bool? = nil, requiresPkce: Bool? = nil, cibaEnabled: Bool? = nil, allowedOrigins: [String]? = nil, postLogoutRedirectUris: [String]? = nil, frontchannelLogoutUri: String? = nil, backchannelLogoutUri: String? = nil, gdprWebhookUrl: String? = nil, gdprContactEmail: String? = nil, accessTokenFormat: AccessTokenFormat? = nil, tokenEndpointAuthMethod: TokenEndpointAuthMethod? = nil, jwksUri: String? = nil, jwks: [String: AnyCodable]? = nil, fapiMode: FapiMode? = nil, requirePar: Bool? = nil, dpopBoundAccessTokens: Bool? = nil, attestationBasedAuthEnabled: Bool? = nil, attesterIssuer: String? = nil, attesterJwksUri: String? = nil, tokenExchangeEnabled: Bool? = nil, audienceUris: [String]? = nil, authorizationDetailsTypes: [String]? = nil) {
         self.name = name
         self.redirectUris = redirectUris
         self.scopes = scopes
@@ -89,6 +95,8 @@ public struct OAuthClientWrite: Codable, JSONEncodable, Hashable {
         self.postLogoutRedirectUris = postLogoutRedirectUris
         self.frontchannelLogoutUri = frontchannelLogoutUri
         self.backchannelLogoutUri = backchannelLogoutUri
+        self.gdprWebhookUrl = gdprWebhookUrl
+        self.gdprContactEmail = gdprContactEmail
         self.accessTokenFormat = accessTokenFormat
         self.tokenEndpointAuthMethod = tokenEndpointAuthMethod
         self.jwksUri = jwksUri
@@ -116,6 +124,8 @@ public struct OAuthClientWrite: Codable, JSONEncodable, Hashable {
         case postLogoutRedirectUris
         case frontchannelLogoutUri
         case backchannelLogoutUri
+        case gdprWebhookUrl
+        case gdprContactEmail
         case accessTokenFormat
         case tokenEndpointAuthMethod
         case jwksUri
@@ -146,6 +156,8 @@ public struct OAuthClientWrite: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(postLogoutRedirectUris, forKey: .postLogoutRedirectUris)
         try container.encodeIfPresent(frontchannelLogoutUri, forKey: .frontchannelLogoutUri)
         try container.encodeIfPresent(backchannelLogoutUri, forKey: .backchannelLogoutUri)
+        try container.encodeIfPresent(gdprWebhookUrl, forKey: .gdprWebhookUrl)
+        try container.encodeIfPresent(gdprContactEmail, forKey: .gdprContactEmail)
         try container.encodeIfPresent(accessTokenFormat, forKey: .accessTokenFormat)
         try container.encodeIfPresent(tokenEndpointAuthMethod, forKey: .tokenEndpointAuthMethod)
         try container.encodeIfPresent(jwksUri, forKey: .jwksUri)

@@ -670,6 +670,7 @@ docs/Model/UpdateUserGroupsRequest.md
 docs/Model/UpdateUserGroupsResponse.md
 docs/Model/UpdateUserRequest.md
 docs/Model/UpdateUserResponse.md
+docs/Model/UpdateUserRolesRequest.md
 docs/Model/UpdateUserRolesResponse.md
 docs/Model/User.md
 docs/Model/UserRef.md
@@ -1362,6 +1363,7 @@ lib/Model/UpdateUserGroupsRequest.php
 lib/Model/UpdateUserGroupsResponse.php
 lib/Model/UpdateUserRequest.php
 lib/Model/UpdateUserResponse.php
+lib/Model/UpdateUserRolesRequest.php
 lib/Model/UpdateUserRolesResponse.php
 lib/Model/User.php
 lib/Model/UserRef.php

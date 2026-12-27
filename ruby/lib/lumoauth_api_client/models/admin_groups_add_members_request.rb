@@ -18,7 +18,7 @@ module LumoAuthApiClient
     # One user (or use userIds).
     attr_accessor :user_id
 
-    # Several users.
+    # Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody.
     attr_accessor :user_ids
 
     # Attribute mapping from ruby-style variable name to JSON key.

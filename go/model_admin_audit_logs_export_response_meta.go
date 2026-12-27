@@ -22,6 +22,8 @@ var _ MappedNullable = &AdminAuditLogsExportResponseMeta{}
 // AdminAuditLogsExportResponseMeta struct for AdminAuditLogsExportResponseMeta
 type AdminAuditLogsExportResponseMeta struct {
 	Total *int32 `json:"total,omitempty"`
+	// True when older entries match too and are not in the export.
+	Truncated *bool `json:"truncated,omitempty"`
 	ExportedAt *time.Time `json:"exportedAt,omitempty"`
 }
 
@@ -74,6 +76,38 @@ func (o *AdminAuditLogsExportResponseMeta) SetTotal(v int32) {
 	o.Total = &v
 }
 
+// GetTruncated returns the Truncated field value if set, zero value otherwise.
+func (o *AdminAuditLogsExportResponseMeta) GetTruncated() bool {
+	if o == nil || IsNil(o.Truncated) {
+		var ret bool
+		return ret
+	}
+	return *o.Truncated
+}
+
+// GetTruncatedOk returns a tuple with the Truncated field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminAuditLogsExportResponseMeta) GetTruncatedOk() (*bool, bool) {
+	if o == nil || IsNil(o.Truncated) {
+		return nil, false
+	}
+	return o.Truncated, true
+}
+
+// HasTruncated returns a boolean if a field has been set.
+func (o *AdminAuditLogsExportResponseMeta) HasTruncated() bool {
+	if o != nil && !IsNil(o.Truncated) {
+		return true
+	}
+
+	return false
+}
+
+// SetTruncated gets a reference to the given bool and assigns it to the Truncated field.
+func (o *AdminAuditLogsExportResponseMeta) SetTruncated(v bool) {
+	o.Truncated = &v
+}
+
 // GetExportedAt returns the ExportedAt field value if set, zero value otherwise.
 func (o *AdminAuditLogsExportResponseMeta) GetExportedAt() time.Time {
 	if o == nil || IsNil(o.ExportedAt) {
@@ -118,6 +152,9 @@ func (o AdminAuditLogsExportResponseMeta) ToMap() (map[string]interface{}, error
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Total) {
 		toSerialize["total"] = o.Total
+	}
+	if !IsNil(o.Truncated) {
+		toSerialize["truncated"] = o.Truncated
 	}
 	if !IsNil(o.ExportedAt) {
 		toSerialize["exportedAt"] = o.ExportedAt

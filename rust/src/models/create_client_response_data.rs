@@ -53,6 +53,12 @@ pub struct CreateClientResponseData {
     /// Detailed responses only. OIDC Back-Channel Logout address.
     #[serde(rename = "backchannelLogoutUri", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub backchannel_logout_uri: Option<Option<String>>,
+    /// Detailed responses only. Address that receives the notices about privacy requests of the client's users.
+    #[serde(rename = "gdprWebhookUrl", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub gdpr_webhook_url: Option<Option<String>>,
+    /// Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set.
+    #[serde(rename = "gdprContactEmail", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub gdpr_contact_email: Option<Option<String>>,
     /// Detailed responses only. Format of the access tokens that the client receives.
     #[serde(rename = "accessTokenFormat", skip_serializing_if = "Option::is_none")]
     pub access_token_format: Option<AccessTokenFormat>,
@@ -118,6 +124,8 @@ impl CreateClientResponseData {
             post_logout_redirect_uris: None,
             frontchannel_logout_uri: None,
             backchannel_logout_uri: None,
+            gdpr_webhook_url: None,
+            gdpr_contact_email: None,
             access_token_format: None,
             token_endpoint_auth_method: None,
             jwks_uri: None,

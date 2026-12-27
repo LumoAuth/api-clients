@@ -681,6 +681,7 @@ Sources/LumoAuthAPIClient/Models/UpdateUserGroupsRequest.swift
 Sources/LumoAuthAPIClient/Models/UpdateUserGroupsResponse.swift
 Sources/LumoAuthAPIClient/Models/UpdateUserRequest.swift
 Sources/LumoAuthAPIClient/Models/UpdateUserResponse.swift
+Sources/LumoAuthAPIClient/Models/UpdateUserRolesRequest.swift
 Sources/LumoAuthAPIClient/Models/UpdateUserRolesResponse.swift
 Sources/LumoAuthAPIClient/Models/User.swift
 Sources/LumoAuthAPIClient/Models/UserRef.swift
@@ -1371,6 +1372,7 @@ docs/UpdateUserGroupsRequest.md
 docs/UpdateUserGroupsResponse.md
 docs/UpdateUserRequest.md
 docs/UpdateUserResponse.md
+docs/UpdateUserRolesRequest.md
 docs/UpdateUserRolesResponse.md
 docs/User.md
 docs/UserRef.md

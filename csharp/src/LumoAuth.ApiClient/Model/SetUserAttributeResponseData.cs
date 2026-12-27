@@ -39,11 +39,13 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="userId">userId.</param>
         /// <param name="attributeSlug">attributeSlug.</param>
         /// <param name="value">The stored value (any JSON type).</param>
-        public SetUserAttributeResponseData(Guid userId = default, string attributeSlug = default, Object value = default)
+        /// <param name="defined">Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as &#x60;user.trait_&lt;slug&gt;&#x60;..</param>
+        public SetUserAttributeResponseData(Guid userId = default, string attributeSlug = default, Object value = default, bool defined = default)
         {
             this.UserId = userId;
             this.AttributeSlug = attributeSlug;
             this.Value = value;
+            this.Defined = defined;
         }
 
         /// <summary>
@@ -66,6 +68,13 @@ namespace LumoAuth.ApiClient.Model
         public Object Value { get; set; }
 
         /// <summary>
+        /// Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as &#x60;user.trait_&lt;slug&gt;&#x60;.
+        /// </summary>
+        /// <value>Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as &#x60;user.trait_&lt;slug&gt;&#x60;.</value>
+        [DataMember(Name = "defined", EmitDefaultValue = true)]
+        public bool Defined { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -76,6 +85,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  UserId: ").Append(UserId).Append("\n");
             sb.Append("  AttributeSlug: ").Append(AttributeSlug).Append("\n");
             sb.Append("  Value: ").Append(Value).Append("\n");
+            sb.Append("  Defined: ").Append(Defined).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

@@ -15,7 +15,7 @@ require 'time'
 
 module LumoAuthApiClient
   class SetResourceAttributeRequest
-    # A value of the attribute's data type.
+    # A value of the attribute's data type. Null clears the stored value; the default of the definition then applies.
     attr_accessor :value
 
     # Attribute mapping from ruby-style variable name to JSON key.

@@ -47,6 +47,14 @@ public class AdminAuditLogsExportResponseMetaTest {
     }
 
     /**
+     * Test the property 'truncated'
+     */
+    @Test
+    public void truncatedTest() {
+        // TODO: test truncated
+    }
+
+    /**
      * Test the property 'exportedAt'
      */
     @Test

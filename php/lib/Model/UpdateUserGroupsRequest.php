@@ -306,7 +306,7 @@ class UpdateUserGroupsRequest implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets groups
      *
-     * @param string[] $groups The full list of group slugs.
+     * @param string[] $groups The full list of group slugs. A slug that is no group of the organization refuses the request (400) and changes nothing.
      *
      * @return self
      */

@@ -5583,6 +5583,7 @@ class OAuthApi:
             '403': None,
             '404': None,
             '429': None,
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5659,6 +5660,7 @@ class OAuthApi:
             '403': None,
             '404': None,
             '429': None,
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5735,6 +5737,7 @@ class OAuthApi:
             '403': None,
             '404': None,
             '429': None,
+            '503': None,
         }
         response_data = self.api_client.call_api(
             *_param,

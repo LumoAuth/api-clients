@@ -137,7 +137,7 @@ namespace LumoAuth.ApiClient.Api
         /// Revoke every session in the organization
         /// </summary>
         /// <remarks>
-        /// Signs out all users. Requires &#x60;confirm: true&#x60; in the body.
+        /// Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires &#x60;confirm: true&#x60; in the body, as a JSON boolean.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -149,7 +149,7 @@ namespace LumoAuth.ApiClient.Api
         /// Revoke every session in the organization
         /// </summary>
         /// <remarks>
-        /// Signs out all users. Requires &#x60;confirm: true&#x60; in the body.
+        /// Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires &#x60;confirm: true&#x60; in the body, as a JSON boolean.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -474,7 +474,7 @@ namespace LumoAuth.ApiClient.Api
         /// Revoke every session in the organization
         /// </summary>
         /// <remarks>
-        /// Signs out all users. Requires &#x60;confirm: true&#x60; in the body.
+        /// Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires &#x60;confirm: true&#x60; in the body, as a JSON boolean.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -487,7 +487,7 @@ namespace LumoAuth.ApiClient.Api
         /// Revoke every session in the organization
         /// </summary>
         /// <remarks>
-        /// Signs out all users. Requires &#x60;confirm: true&#x60; in the body.
+        /// Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires &#x60;confirm: true&#x60; in the body, as a JSON boolean.
         /// </remarks>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1678,7 +1678,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Revoke every session in the organization Signs out all users. Requires &#x60;confirm: true&#x60; in the body.
+        /// Revoke every session in the organization Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires &#x60;confirm: true&#x60; in the body, as a JSON boolean.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1691,7 +1691,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Revoke every session in the organization Signs out all users. Requires &#x60;confirm: true&#x60; in the body.
+        /// Revoke every session in the organization Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires &#x60;confirm: true&#x60; in the body, as a JSON boolean.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1752,7 +1752,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Revoke every session in the organization Signs out all users. Requires &#x60;confirm: true&#x60; in the body.
+        /// Revoke every session in the organization Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires &#x60;confirm: true&#x60; in the body, as a JSON boolean.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>
@@ -1766,7 +1766,7 @@ namespace LumoAuth.ApiClient.Api
         }
 
         /// <summary>
-        /// Revoke every session in the organization Signs out all users. Requires &#x60;confirm: true&#x60; in the body.
+        /// Revoke every session in the organization Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires &#x60;confirm: true&#x60; in the body, as a JSON boolean.
         /// </summary>
         /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orgId"></param>

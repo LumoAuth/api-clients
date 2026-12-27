@@ -60,7 +60,8 @@ class SetUserAttributeResponseData implements ModelInterface, ArrayAccess, \Json
     protected static $openAPITypes = [
         'userId' => 'string',
         'attributeSlug' => 'string',
-        'value' => 'mixed'
+        'value' => 'mixed',
+        'defined' => 'bool'
     ];
 
     /**
@@ -73,7 +74,8 @@ class SetUserAttributeResponseData implements ModelInterface, ArrayAccess, \Json
     protected static $openAPIFormats = [
         'userId' => 'uuid',
         'attributeSlug' => null,
-        'value' => null
+        'value' => null,
+        'defined' => null
     ];
 
     /**
@@ -84,7 +86,8 @@ class SetUserAttributeResponseData implements ModelInterface, ArrayAccess, \Json
     protected static array $openAPINullables = [
         'userId' => false,
         'attributeSlug' => false,
-        'value' => true
+        'value' => true,
+        'defined' => false
     ];
 
     /**
@@ -175,7 +178,8 @@ class SetUserAttributeResponseData implements ModelInterface, ArrayAccess, \Json
     protected static $attributeMap = [
         'userId' => 'userId',
         'attributeSlug' => 'attributeSlug',
-        'value' => 'value'
+        'value' => 'value',
+        'defined' => 'defined'
     ];
 
     /**
@@ -186,7 +190,8 @@ class SetUserAttributeResponseData implements ModelInterface, ArrayAccess, \Json
     protected static $setters = [
         'userId' => 'setUserId',
         'attributeSlug' => 'setAttributeSlug',
-        'value' => 'setValue'
+        'value' => 'setValue',
+        'defined' => 'setDefined'
     ];
 
     /**
@@ -197,7 +202,8 @@ class SetUserAttributeResponseData implements ModelInterface, ArrayAccess, \Json
     protected static $getters = [
         'userId' => 'getUserId',
         'attributeSlug' => 'getAttributeSlug',
-        'value' => 'getValue'
+        'value' => 'getValue',
+        'defined' => 'getDefined'
     ];
 
     /**
@@ -260,6 +266,7 @@ class SetUserAttributeResponseData implements ModelInterface, ArrayAccess, \Json
         $this->setIfExists('userId', $data ?? [], null);
         $this->setIfExists('attributeSlug', $data ?? [], null);
         $this->setIfExists('value', $data ?? [], null);
+        $this->setIfExists('defined', $data ?? [], null);
     }
 
     /**
@@ -388,6 +395,33 @@ class SetUserAttributeResponseData implements ModelInterface, ArrayAccess, \Json
             }
         }
         $this->container['value'] = $value;
+
+        return $this;
+    }
+
+    /**
+     * Gets defined
+     *
+     * @return bool|null
+     */
+    public function getDefined()
+    {
+        return $this->container['defined'];
+    }
+
+    /**
+     * Sets defined
+     *
+     * @param bool|null $defined Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as `user.trait_<slug>`.
+     *
+     * @return self
+     */
+    public function setDefined($defined)
+    {
+        if (is_null($defined)) {
+            throw new \InvalidArgumentException('non-nullable defined cannot be null');
+        }
+        $this->container['defined'] = $defined;
 
         return $this;
     }

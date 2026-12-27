@@ -15,13 +15,13 @@ require 'time'
 
 module LumoAuthApiClient
   class AdminOrganizationsCreateRequest
-    # At most 100 characters.
+    # At most 64 characters, without a link.
     attr_accessor :name
 
     # Optional; derived from the name when left out. Lowercase letters, digits and hyphens.
     attr_accessor :slug
 
-    # At most 255 characters.
+    # At most 64 characters, without a link.
     attr_accessor :display_name
 
     attr_accessor :description

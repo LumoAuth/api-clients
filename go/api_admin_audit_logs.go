@@ -340,13 +340,13 @@ func (r ApiAdminAuditLogsExportRequest) TraceId(traceId string) ApiAdminAuditLog
 	return r
 }
 
-// Entries at or after this time (ISO 8601). Also accepted as startDate.
+// Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
 func (r ApiAdminAuditLogsExportRequest) From(from time.Time) ApiAdminAuditLogsExportRequest {
 	r.from = &from
 	return r
 }
 
-// Entries at or before this time (ISO 8601). Also accepted as endDate.
+// Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
 func (r ApiAdminAuditLogsExportRequest) To(to time.Time) ApiAdminAuditLogsExportRequest {
 	r.to = &to
 	return r
@@ -721,13 +721,13 @@ func (r ApiAdminAuditLogsListRequest) TraceId(traceId string) ApiAdminAuditLogsL
 	return r
 }
 
-// Entries at or after this time (ISO 8601). Also accepted as startDate.
+// Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
 func (r ApiAdminAuditLogsListRequest) From(from time.Time) ApiAdminAuditLogsListRequest {
 	r.from = &from
 	return r
 }
 
-// Entries at or before this time (ISO 8601). Also accepted as endDate.
+// Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
 func (r ApiAdminAuditLogsListRequest) To(to time.Time) ApiAdminAuditLogsListRequest {
 	r.to = &to
 	return r

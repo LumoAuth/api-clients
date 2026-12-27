@@ -15,7 +15,7 @@ require 'time'
 
 module LumoAuthApiClient
   class UpdateUserGroupsRequest
-    # The full list of group slugs.
+    # The full list of group slugs. A slug that is no group of the organization refuses the request (400) and changes nothing.
     attr_accessor :groups
 
     # Attribute mapping from ruby-style variable name to JSON key.

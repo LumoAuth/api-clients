@@ -121,8 +121,8 @@ $status = 'status_example'; // string | Result of the event.
 $ipAddress = 'ipAddress_example'; // string
 $search = 'search_example'; // string | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
 $traceId = 'traceId_example'; // string | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-$from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Entries at or after this time (ISO 8601). Also accepted as startDate.
-$to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Entries at or before this time (ISO 8601). Also accepted as endDate.
+$from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+$to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
 
 try {
     $result = $apiInstance->adminAuditLogsExport($orgId, $format, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to);
@@ -148,8 +148,8 @@ try {
 | **ipAddress** | **string**|  | [optional] |
 | **search** | **string**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **traceId** | **string**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |
-| **from** | **\DateTime**| Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] |
-| **to** | **\DateTime**| Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] |
+| **from** | **\DateTime**| Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. | [optional] |
+| **to** | **\DateTime**| Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. | [optional] |
 
 ### Return type
 
@@ -276,8 +276,8 @@ $status = 'status_example'; // string | Result of the event.
 $ipAddress = 'ipAddress_example'; // string
 $search = 'search_example'; // string | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
 $traceId = 'traceId_example'; // string | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-$from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Entries at or after this time (ISO 8601). Also accepted as startDate.
-$to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Entries at or before this time (ISO 8601). Also accepted as endDate.
+$from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+$to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
 
 try {
     $result = $apiInstance->adminAuditLogsList($orgId, $page, $limit, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to);
@@ -304,8 +304,8 @@ try {
 | **ipAddress** | **string**|  | [optional] |
 | **search** | **string**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **traceId** | **string**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |
-| **from** | **\DateTime**| Entries at or after this time (ISO 8601). Also accepted as startDate. | [optional] |
-| **to** | **\DateTime**| Entries at or before this time (ISO 8601). Also accepted as endDate. | [optional] |
+| **from** | **\DateTime**| Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. | [optional] |
+| **to** | **\DateTime**| Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. | [optional] |
 
 ### Return type
 

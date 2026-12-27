@@ -288,7 +288,7 @@ export const AdminSessionsApiAxiosParamCreator = function (configuration?: Confi
             };
         },
         /**
-         * Signs out all users. Requires `confirm: true` in the body.
+         * Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires `confirm: true` in the body, as a JSON boolean.
          * @summary Revoke every session in the organization
          * @param {string} orgId 
          * @param {AdminSessionsRevokeAllRequest} adminSessionsRevokeAllRequest 
@@ -793,7 +793,7 @@ export const AdminSessionsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Signs out all users. Requires `confirm: true` in the body.
+         * Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires `confirm: true` in the body, as a JSON boolean.
          * @summary Revoke every session in the organization
          * @param {string} orgId 
          * @param {AdminSessionsRevokeAllRequest} adminSessionsRevokeAllRequest 
@@ -982,7 +982,7 @@ export const AdminSessionsApiFactory = function (configuration?: Configuration, 
             return localVarFp.adminSessionsRevoke(requestParameters.orgId, requestParameters.sessionId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Signs out all users. Requires `confirm: true` in the body.
+         * Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires `confirm: true` in the body, as a JSON boolean.
          * @summary Revoke every session in the organization
          * @param {AdminSessionsApiAdminSessionsRevokeAllRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1131,7 +1131,7 @@ export interface AdminSessionsApiInterface {
     adminSessionsRevoke(requestParameters: AdminSessionsApiAdminSessionsRevokeRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminSessionsRevokeResponse>;
 
     /**
-     * Signs out all users. Requires `confirm: true` in the body.
+     * Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires `confirm: true` in the body, as a JSON boolean.
      * @summary Revoke every session in the organization
      * @param {AdminSessionsApiAdminSessionsRevokeAllRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -1612,7 +1612,7 @@ export class AdminSessionsApi extends BaseAPI implements AdminSessionsApiInterfa
     }
 
     /**
-     * Signs out all users. Requires `confirm: true` in the body.
+     * Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires `confirm: true` in the body, as a JSON boolean.
      * @summary Revoke every session in the organization
      * @param {AdminSessionsApiAdminSessionsRevokeAllRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

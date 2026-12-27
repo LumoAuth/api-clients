@@ -44,6 +44,8 @@ class CreateClientResponseData(BaseModel):
     post_logout_redirect_uris: Optional[List[StrictStr]] = Field(default=None, description="Detailed responses only. Addresses that the end-session endpoint may return to.", alias="postLogoutRedirectUris")
     frontchannel_logout_uri: Optional[StrictStr] = Field(default=None, description="Detailed responses only. OIDC Front-Channel Logout address.", alias="frontchannelLogoutUri")
     backchannel_logout_uri: Optional[StrictStr] = Field(default=None, description="Detailed responses only. OIDC Back-Channel Logout address.", alias="backchannelLogoutUri")
+    gdpr_webhook_url: Optional[StrictStr] = Field(default=None, description="Detailed responses only. Address that receives the notices about privacy requests of the client's users.", alias="gdprWebhookUrl")
+    gdpr_contact_email: Optional[StrictStr] = Field(default=None, description="Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set.", alias="gdprContactEmail")
     access_token_format: Optional[StrictStr] = Field(default=None, description="Detailed responses only. Format of the access tokens that the client receives.", alias="accessTokenFormat")
     token_endpoint_auth_method: Optional[StrictStr] = Field(default=None, description="Detailed responses only.", alias="tokenEndpointAuthMethod")
     jwks_uri: Optional[StrictStr] = Field(default=None, description="Detailed responses only. https address of the client's public keys.", alias="jwksUri")
@@ -59,7 +61,7 @@ class CreateClientResponseData(BaseModel):
     authorization_details_types: Optional[List[StrictStr]] = Field(default=None, description="Detailed responses only. The organization's authorization details types that the client may request (RFC 9396 authorization_details_types).", alias="authorizationDetailsTypes")
     secret: Optional[StrictStr] = Field(default=None, description="Plaintext client secret — returned only once, never retrievable again. Absent for a public client")
     note: Optional[StrictStr] = Field(default=None, alias="_note")
-    __properties: ClassVar[List[str]] = ["id", "clientId", "name", "isConfidential", "isPublic", "isActive", "requiresPkce", "createdAt", "redirectUris", "scopes", "grantTypes", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "audienceUris", "authorizationDetailsTypes", "secret", "_note"]
+    __properties: ClassVar[List[str]] = ["id", "clientId", "name", "isConfidential", "isPublic", "isActive", "requiresPkce", "createdAt", "redirectUris", "scopes", "grantTypes", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "gdprWebhookUrl", "gdprContactEmail", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "audienceUris", "authorizationDetailsTypes", "secret", "_note"]
 
     # `access_token_format` is one of: 'opaque', 'jwt'. Another value is kept as it is: a newer server can send it.
 
@@ -116,6 +118,16 @@ class CreateClientResponseData(BaseModel):
         if self.backchannel_logout_uri is None and "backchannel_logout_uri" in self.model_fields_set:
             _dict['backchannelLogoutUri'] = None
 
+        # set to None if gdpr_webhook_url (nullable) is None
+        # and model_fields_set contains the field
+        if self.gdpr_webhook_url is None and "gdpr_webhook_url" in self.model_fields_set:
+            _dict['gdprWebhookUrl'] = None
+
+        # set to None if gdpr_contact_email (nullable) is None
+        # and model_fields_set contains the field
+        if self.gdpr_contact_email is None and "gdpr_contact_email" in self.model_fields_set:
+            _dict['gdprContactEmail'] = None
+
         # set to None if jwks_uri (nullable) is None
         # and model_fields_set contains the field
         if self.jwks_uri is None and "jwks_uri" in self.model_fields_set:
@@ -164,6 +176,8 @@ class CreateClientResponseData(BaseModel):
             "postLogoutRedirectUris": obj.get("postLogoutRedirectUris"),
             "frontchannelLogoutUri": obj.get("frontchannelLogoutUri"),
             "backchannelLogoutUri": obj.get("backchannelLogoutUri"),
+            "gdprWebhookUrl": obj.get("gdprWebhookUrl"),
+            "gdprContactEmail": obj.get("gdprContactEmail"),
             "accessTokenFormat": obj.get("accessTokenFormat"),
             "tokenEndpointAuthMethod": obj.get("tokenEndpointAuthMethod"),
             "jwksUri": obj.get("jwksUri"),

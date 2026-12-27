@@ -1266,6 +1266,8 @@ pub mod update_user_request;
 pub use self::update_user_request::UpdateUserRequest;
 pub mod update_user_response;
 pub use self::update_user_response::UpdateUserResponse;
+pub mod update_user_roles_request;
+pub use self::update_user_roles_request::UpdateUserRolesRequest;
 pub mod update_user_roles_response;
 pub use self::update_user_roles_response::UpdateUserRolesResponse;
 pub mod user;

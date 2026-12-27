@@ -21,7 +21,7 @@
  */
 export interface SetResourceAttributeRequest {
     /**
-     * A value of the attribute\'s data type.
+     * A value of the attribute\'s data type. Null clears the stored value; the default of the definition then applies.
      * @type {any}
      * @memberof SetResourceAttributeRequest
      */

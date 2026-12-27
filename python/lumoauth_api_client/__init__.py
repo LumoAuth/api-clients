@@ -697,6 +697,7 @@ __all__ = [
     "UpdateUserGroupsResponse",
     "UpdateUserRequest",
     "UpdateUserResponse",
+    "UpdateUserRolesRequest",
     "UpdateUserRolesResponse",
     "User",
     "UserRef",
@@ -1400,6 +1401,7 @@ from lumoauth_api_client.models.update_user_groups_request import UpdateUserGrou
 from lumoauth_api_client.models.update_user_groups_response import UpdateUserGroupsResponse as UpdateUserGroupsResponse
 from lumoauth_api_client.models.update_user_request import UpdateUserRequest as UpdateUserRequest
 from lumoauth_api_client.models.update_user_response import UpdateUserResponse as UpdateUserResponse
+from lumoauth_api_client.models.update_user_roles_request import UpdateUserRolesRequest as UpdateUserRolesRequest
 from lumoauth_api_client.models.update_user_roles_response import UpdateUserRolesResponse as UpdateUserRolesResponse
 from lumoauth_api_client.models.user import User as User
 from lumoauth_api_client.models.user_ref import UserRef as UserRef

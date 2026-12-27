@@ -2892,7 +2892,8 @@ public class OAuthApi {
         <tr><td> 401 </td><td> {\&quot;status\&quot;:\&quot;invalid_credentials\&quot;}. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> {\&quot;status\&quot;:\&quot;blocked\&quot;} or {\&quot;status\&quot;:\&quot;inactive\&quot;}; {\&quot;status\&quot;:\&quot;sso_required\&quot;,\&quot;redirect_url\&quot;:…} for an administrator of an organization that requires single sign-on for administrators. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> {\&quot;status\&quot;:\&quot;not_found\&quot;} — unknown or inactive organization. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> {\&quot;status\&quot;:\&quot;rate_limited\&quot;}. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> {\&quot;status\&quot;:\&quot;rate_limited\&quot;}; with a message when the limit of CAPTCHA checks was reached. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> {\&quot;status\&quot;:\&quot;captcha_unavailable\&quot;,\&quot;message\&quot;:…}: the CAPTCHA provider could not be reached and the organization blocks sign-in then. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call submitLoginJsonCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull SubmitLoginJsonRequest submitLoginJsonRequest, final ApiCallback _callback) throws ApiException {
@@ -2973,7 +2974,8 @@ public class OAuthApi {
         <tr><td> 401 </td><td> {\&quot;status\&quot;:\&quot;invalid_credentials\&quot;}. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> {\&quot;status\&quot;:\&quot;blocked\&quot;} or {\&quot;status\&quot;:\&quot;inactive\&quot;}; {\&quot;status\&quot;:\&quot;sso_required\&quot;,\&quot;redirect_url\&quot;:…} for an administrator of an organization that requires single sign-on for administrators. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> {\&quot;status\&quot;:\&quot;not_found\&quot;} — unknown or inactive organization. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> {\&quot;status\&quot;:\&quot;rate_limited\&quot;}. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> {\&quot;status\&quot;:\&quot;rate_limited\&quot;}; with a message when the limit of CAPTCHA checks was reached. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> {\&quot;status\&quot;:\&quot;captcha_unavailable\&quot;,\&quot;message\&quot;:…}: the CAPTCHA provider could not be reached and the organization blocks sign-in then. </td><td>  -  </td></tr>
      </table>
      */
     public SubmitLoginJsonResponse submitLoginJson(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull SubmitLoginJsonRequest submitLoginJsonRequest) throws ApiException {
@@ -2997,7 +2999,8 @@ public class OAuthApi {
         <tr><td> 401 </td><td> {\&quot;status\&quot;:\&quot;invalid_credentials\&quot;}. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> {\&quot;status\&quot;:\&quot;blocked\&quot;} or {\&quot;status\&quot;:\&quot;inactive\&quot;}; {\&quot;status\&quot;:\&quot;sso_required\&quot;,\&quot;redirect_url\&quot;:…} for an administrator of an organization that requires single sign-on for administrators. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> {\&quot;status\&quot;:\&quot;not_found\&quot;} — unknown or inactive organization. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> {\&quot;status\&quot;:\&quot;rate_limited\&quot;}. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> {\&quot;status\&quot;:\&quot;rate_limited\&quot;}; with a message when the limit of CAPTCHA checks was reached. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> {\&quot;status\&quot;:\&quot;captcha_unavailable\&quot;,\&quot;message\&quot;:…}: the CAPTCHA provider could not be reached and the organization blocks sign-in then. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<SubmitLoginJsonResponse> submitLoginJsonWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull SubmitLoginJsonRequest submitLoginJsonRequest) throws ApiException {
@@ -3023,7 +3026,8 @@ public class OAuthApi {
         <tr><td> 401 </td><td> {\&quot;status\&quot;:\&quot;invalid_credentials\&quot;}. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> {\&quot;status\&quot;:\&quot;blocked\&quot;} or {\&quot;status\&quot;:\&quot;inactive\&quot;}; {\&quot;status\&quot;:\&quot;sso_required\&quot;,\&quot;redirect_url\&quot;:…} for an administrator of an organization that requires single sign-on for administrators. </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> {\&quot;status\&quot;:\&quot;not_found\&quot;} — unknown or inactive organization. </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> {\&quot;status\&quot;:\&quot;rate_limited\&quot;}. </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> {\&quot;status\&quot;:\&quot;rate_limited\&quot;}; with a message when the limit of CAPTCHA checks was reached. </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> {\&quot;status\&quot;:\&quot;captcha_unavailable\&quot;,\&quot;message\&quot;:…}: the CAPTCHA provider could not be reached and the organization blocks sign-in then. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call submitLoginJsonAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull SubmitLoginJsonRequest submitLoginJsonRequest, final ApiCallback<SubmitLoginJsonResponse> _callback) throws ApiException {

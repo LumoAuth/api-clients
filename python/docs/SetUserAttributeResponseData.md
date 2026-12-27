@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **user_id** | **str** |  | [optional] 
 **attribute_slug** | **str** |  | [optional] 
 **value** | **object** | The stored value (any JSON type) | [optional] 
+**defined** | **bool** | Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as &#x60;user.trait_&lt;slug&gt;&#x60;. | [optional] 
 
 ## Example
 

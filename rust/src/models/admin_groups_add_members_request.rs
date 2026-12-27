@@ -16,7 +16,7 @@ pub struct AdminGroupsAddMembersRequest {
     /// One user (or use userIds).
     #[serde(rename = "userId", skip_serializing_if = "Option::is_none")]
     pub user_id: Option<uuid::Uuid>,
-    /// Several users.
+    /// Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody.
     #[serde(rename = "userIds", skip_serializing_if = "Option::is_none")]
     pub user_ids: Option<Vec<String>>,
 }

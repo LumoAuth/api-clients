@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**groups** | **Array&lt;string&gt;** | The full list of group slugs. | [default to undefined]
+**groups** | **Array&lt;string&gt;** | The full list of group slugs. A slug that is no group of the organization refuses the request (400) and changes nothing. | [default to undefined]
 
 ## Example
 

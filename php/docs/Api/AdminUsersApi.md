@@ -2061,7 +2061,7 @@ try {
 ## `updateUserRoles()`
 
 ```php
-updateUserRoles($orgId, $userId, $adminGroupsUpdateRolesRequest): \LumoAuth\ApiClient\Model\UpdateUserRolesResponse
+updateUserRoles($orgId, $userId, $updateUserRolesRequest): \LumoAuth\ApiClient\Model\UpdateUserRolesResponse
 ```
 
 Replace a user's roles
@@ -2090,10 +2090,10 @@ $apiInstance = new LumoAuth\ApiClient\Api\AdminUsersApi(
 );
 $orgId = 'orgId_example'; // string
 $userId = 'userId_example'; // string
-$adminGroupsUpdateRolesRequest = new \LumoAuth\ApiClient\Model\AdminGroupsUpdateRolesRequest(); // \LumoAuth\ApiClient\Model\AdminGroupsUpdateRolesRequest
+$updateUserRolesRequest = new \LumoAuth\ApiClient\Model\UpdateUserRolesRequest(); // \LumoAuth\ApiClient\Model\UpdateUserRolesRequest
 
 try {
-    $result = $apiInstance->updateUserRoles($orgId, $userId, $adminGroupsUpdateRolesRequest);
+    $result = $apiInstance->updateUserRoles($orgId, $userId, $updateUserRolesRequest);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminUsersApi->updateUserRoles: ', $e->getMessage(), PHP_EOL;
@@ -2106,7 +2106,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **orgId** | **string**|  | |
 | **userId** | **string**|  | |
-| **adminGroupsUpdateRolesRequest** | [**\LumoAuth\ApiClient\Model\AdminGroupsUpdateRolesRequest**](../Model/AdminGroupsUpdateRolesRequest.md)|  | |
+| **updateUserRolesRequest** | [**\LumoAuth\ApiClient\Model\UpdateUserRolesRequest**](../Model/UpdateUserRolesRequest.md)|  | |
 
 ### Return type
 

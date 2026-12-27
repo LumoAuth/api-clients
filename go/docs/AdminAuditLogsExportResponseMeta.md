@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Total** | Pointer to **int32** |  | [optional] 
+**Truncated** | Pointer to **bool** | True when older entries match too and are not in the export. | [optional] 
 **ExportedAt** | Pointer to **time.Time** |  | [optional] 
 
 ## Methods
@@ -50,6 +51,31 @@ SetTotal sets Total field to given value.
 `func (o *AdminAuditLogsExportResponseMeta) HasTotal() bool`
 
 HasTotal returns a boolean if a field has been set.
+
+### GetTruncated
+
+`func (o *AdminAuditLogsExportResponseMeta) GetTruncated() bool`
+
+GetTruncated returns the Truncated field if non-nil, zero value otherwise.
+
+### GetTruncatedOk
+
+`func (o *AdminAuditLogsExportResponseMeta) GetTruncatedOk() (*bool, bool)`
+
+GetTruncatedOk returns a tuple with the Truncated field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTruncated
+
+`func (o *AdminAuditLogsExportResponseMeta) SetTruncated(v bool)`
+
+SetTruncated sets Truncated field to given value.
+
+### HasTruncated
+
+`func (o *AdminAuditLogsExportResponseMeta) HasTruncated() bool`
+
+HasTruncated returns a boolean if a field has been set.
 
 ### GetExportedAt
 

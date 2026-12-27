@@ -320,8 +320,8 @@ class AdminAuditLogsApi:
         ip_address: Optional[StrictStr] = None,
         search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
-        var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). Also accepted as startDate.")] = None,
-        to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). Also accepted as endDate.")] = None,
+        var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.")] = None,
+        to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -363,9 +363,9 @@ class AdminAuditLogsApi:
         :type search: str
         :param trace_id: Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
         :type trace_id: str
-        :param var_from: Entries at or after this time (ISO 8601). Also accepted as startDate.
+        :param var_from: Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
         :type var_from: datetime
-        :param to: Entries at or before this time (ISO 8601). Also accepted as endDate.
+        :param to: Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
         :type to: datetime
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -439,8 +439,8 @@ class AdminAuditLogsApi:
         ip_address: Optional[StrictStr] = None,
         search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
-        var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). Also accepted as startDate.")] = None,
-        to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). Also accepted as endDate.")] = None,
+        var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.")] = None,
+        to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -482,9 +482,9 @@ class AdminAuditLogsApi:
         :type search: str
         :param trace_id: Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
         :type trace_id: str
-        :param var_from: Entries at or after this time (ISO 8601). Also accepted as startDate.
+        :param var_from: Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
         :type var_from: datetime
-        :param to: Entries at or before this time (ISO 8601). Also accepted as endDate.
+        :param to: Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
         :type to: datetime
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -558,8 +558,8 @@ class AdminAuditLogsApi:
         ip_address: Optional[StrictStr] = None,
         search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
-        var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). Also accepted as startDate.")] = None,
-        to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). Also accepted as endDate.")] = None,
+        var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.")] = None,
+        to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -601,9 +601,9 @@ class AdminAuditLogsApi:
         :type search: str
         :param trace_id: Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
         :type trace_id: str
-        :param var_from: Entries at or after this time (ISO 8601). Also accepted as startDate.
+        :param var_from: Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
         :type var_from: datetime
-        :param to: Entries at or before this time (ISO 8601). Also accepted as endDate.
+        :param to: Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
         :type to: datetime
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1100,8 +1100,8 @@ class AdminAuditLogsApi:
         ip_address: Optional[StrictStr] = None,
         search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
-        var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). Also accepted as startDate.")] = None,
-        to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). Also accepted as endDate.")] = None,
+        var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.")] = None,
+        to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1144,9 +1144,9 @@ class AdminAuditLogsApi:
         :type search: str
         :param trace_id: Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
         :type trace_id: str
-        :param var_from: Entries at or after this time (ISO 8601). Also accepted as startDate.
+        :param var_from: Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
         :type var_from: datetime
-        :param to: Entries at or before this time (ISO 8601). Also accepted as endDate.
+        :param to: Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
         :type to: datetime
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1222,8 +1222,8 @@ class AdminAuditLogsApi:
         ip_address: Optional[StrictStr] = None,
         search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
-        var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). Also accepted as startDate.")] = None,
-        to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). Also accepted as endDate.")] = None,
+        var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.")] = None,
+        to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1266,9 +1266,9 @@ class AdminAuditLogsApi:
         :type search: str
         :param trace_id: Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
         :type trace_id: str
-        :param var_from: Entries at or after this time (ISO 8601). Also accepted as startDate.
+        :param var_from: Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
         :type var_from: datetime
-        :param to: Entries at or before this time (ISO 8601). Also accepted as endDate.
+        :param to: Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
         :type to: datetime
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1344,8 +1344,8 @@ class AdminAuditLogsApi:
         ip_address: Optional[StrictStr] = None,
         search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
-        var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). Also accepted as startDate.")] = None,
-        to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). Also accepted as endDate.")] = None,
+        var_from: Annotated[Optional[datetime], Field(description="Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.")] = None,
+        to: Annotated[Optional[datetime], Field(description="Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1388,9 +1388,9 @@ class AdminAuditLogsApi:
         :type search: str
         :param trace_id: Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
         :type trace_id: str
-        :param var_from: Entries at or after this time (ISO 8601). Also accepted as startDate.
+        :param var_from: Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
         :type var_from: datetime
-        :param to: Entries at or before this time (ISO 8601). Also accepted as endDate.
+        :param to: Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
         :type to: datetime
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

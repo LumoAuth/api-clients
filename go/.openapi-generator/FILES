@@ -706,6 +706,7 @@ docs/UpdateUserGroupsRequest.md
 docs/UpdateUserGroupsResponse.md
 docs/UpdateUserRequest.md
 docs/UpdateUserResponse.md
+docs/UpdateUserRolesRequest.md
 docs/UpdateUserRolesResponse.md
 docs/User.md
 docs/UserRef.md
@@ -1361,6 +1362,7 @@ model_update_user_groups_request.go
 model_update_user_groups_response.go
 model_update_user_request.go
 model_update_user_response.go
+model_update_user_roles_request.go
 model_update_user_roles_response.go
 model_user.go
 model_user_ref.go

@@ -28,7 +28,7 @@ class AdminGroupsAddMembersRequest(BaseModel):
     AdminGroupsAddMembersRequest
     """ # noqa: E501
     user_id: Optional[StrictStr] = Field(default=None, description="One user (or use userIds).", alias="userId")
-    user_ids: Optional[List[StrictStr]] = Field(default=None, description="Several users.", alias="userIds")
+    user_ids: Optional[List[StrictStr]] = Field(default=None, description="Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody.", alias="userIds")
     __properties: ClassVar[List[str]] = ["userId", "userIds"]
 
     model_config = ConfigDict(

@@ -17,10 +17,21 @@ module LumoAuthApiClient
   class AdminSessionsRevokeAllResponse
     attr_accessor :message
 
+    attr_accessor :revoked_sessions
+
+    # Users who stay signed in, because they hold a permission that the caller does not hold.
+    attr_accessor :skipped_user_count
+
+    # Ids of these users, at most 100.
+    attr_accessor :skipped_user_ids
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'message' => :'message'
+        :'message' => :'message',
+        :'revoked_sessions' => :'revokedSessions',
+        :'skipped_user_count' => :'skippedUserCount',
+        :'skipped_user_ids' => :'skippedUserIds'
       }
     end
 
@@ -37,7 +48,10 @@ module LumoAuthApiClient
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'message' => :'String'
+        :'message' => :'String',
+        :'revoked_sessions' => :'Integer',
+        :'skipped_user_count' => :'Integer',
+        :'skipped_user_ids' => :'Array<String>'
       }
     end
 
@@ -66,6 +80,20 @@ module LumoAuthApiClient
       if attributes.key?(:'message')
         self.message = attributes[:'message']
       end
+
+      if attributes.key?(:'revoked_sessions')
+        self.revoked_sessions = attributes[:'revoked_sessions']
+      end
+
+      if attributes.key?(:'skipped_user_count')
+        self.skipped_user_count = attributes[:'skipped_user_count']
+      end
+
+      if attributes.key?(:'skipped_user_ids')
+        if (value = attributes[:'skipped_user_ids']).is_a?(Array)
+          self.skipped_user_ids = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -88,7 +116,10 @@ module LumoAuthApiClient
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          message == o.message
+          message == o.message &&
+          revoked_sessions == o.revoked_sessions &&
+          skipped_user_count == o.skipped_user_count &&
+          skipped_user_ids == o.skipped_user_ids
     end
 
     # @see the `==` method
@@ -100,7 +131,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [message].hash
+      [message, revoked_sessions, skipped_user_count, skipped_user_ids].hash
     end
 
     # Builds the object from hash

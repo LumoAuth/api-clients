@@ -49,12 +49,17 @@ import io.lumoauth.client.JSON;
 /**
  * AdminAuditLogsExportResponseMeta
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class AdminAuditLogsExportResponseMeta {
   public static final String SERIALIZED_NAME_TOTAL = "total";
   @SerializedName(SERIALIZED_NAME_TOTAL)
   @javax.annotation.Nullable
   private Integer total;
+
+  public static final String SERIALIZED_NAME_TRUNCATED = "truncated";
+  @SerializedName(SERIALIZED_NAME_TRUNCATED)
+  @javax.annotation.Nullable
+  private Boolean truncated;
 
   public static final String SERIALIZED_NAME_EXPORTED_AT = "exportedAt";
   @SerializedName(SERIALIZED_NAME_EXPORTED_AT)
@@ -80,6 +85,25 @@ public class AdminAuditLogsExportResponseMeta {
 
   public void setTotal(@javax.annotation.Nullable Integer total) {
     this.total = total;
+  }
+
+
+  public AdminAuditLogsExportResponseMeta truncated(@javax.annotation.Nullable Boolean truncated) {
+    this.truncated = truncated;
+    return this;
+  }
+
+  /**
+   * True when older entries match too and are not in the export.
+   * @return truncated
+   */
+  @javax.annotation.Nullable
+  public Boolean getTruncated() {
+    return truncated;
+  }
+
+  public void setTruncated(@javax.annotation.Nullable Boolean truncated) {
+    this.truncated = truncated;
   }
 
 
@@ -113,12 +137,13 @@ public class AdminAuditLogsExportResponseMeta {
     }
     AdminAuditLogsExportResponseMeta adminAuditLogsExportResponseMeta = (AdminAuditLogsExportResponseMeta) o;
     return Objects.equals(this.total, adminAuditLogsExportResponseMeta.total) &&
+        Objects.equals(this.truncated, adminAuditLogsExportResponseMeta.truncated) &&
         Objects.equals(this.exportedAt, adminAuditLogsExportResponseMeta.exportedAt);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(total, exportedAt);
+    return Objects.hash(total, truncated, exportedAt);
   }
 
   @Override
@@ -126,6 +151,7 @@ public class AdminAuditLogsExportResponseMeta {
     StringBuilder sb = new StringBuilder();
     sb.append("class AdminAuditLogsExportResponseMeta {\n");
     sb.append("    total: ").append(toIndentedString(total)).append("\n");
+    sb.append("    truncated: ").append(toIndentedString(truncated)).append("\n");
     sb.append("    exportedAt: ").append(toIndentedString(exportedAt)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -148,7 +174,7 @@ public class AdminAuditLogsExportResponseMeta {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("total", "exportedAt"));
+    openapiFields = new HashSet<String>(Arrays.asList("total", "truncated", "exportedAt"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

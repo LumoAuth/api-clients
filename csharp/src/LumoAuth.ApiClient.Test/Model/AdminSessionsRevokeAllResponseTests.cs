@@ -63,5 +63,32 @@ namespace LumoAuth.ApiClient.Test.Model
         {
             // TODO unit test for the property 'Message'
         }
+
+        /// <summary>
+        /// Test the property 'RevokedSessions'
+        /// </summary>
+        [Fact]
+        public void RevokedSessionsTest()
+        {
+            // TODO unit test for the property 'RevokedSessions'
+        }
+
+        /// <summary>
+        /// Test the property 'SkippedUserCount'
+        /// </summary>
+        [Fact]
+        public void SkippedUserCountTest()
+        {
+            // TODO unit test for the property 'SkippedUserCount'
+        }
+
+        /// <summary>
+        /// Test the property 'SkippedUserIds'
+        /// </summary>
+        [Fact]
+        public void SkippedUserIdsTest()
+        {
+            // TODO unit test for the property 'SkippedUserIds'
+        }
     }
 }

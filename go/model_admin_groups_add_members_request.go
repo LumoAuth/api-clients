@@ -22,7 +22,7 @@ var _ MappedNullable = &AdminGroupsAddMembersRequest{}
 type AdminGroupsAddMembersRequest struct {
 	// One user (or use userIds).
 	UserId *string `json:"userId,omitempty"`
-	// Several users.
+	// Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody.
 	UserIds []string `json:"userIds,omitempty"`
 }
 

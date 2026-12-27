@@ -22,7 +22,6 @@ import io.lumoauth.client.model.AddUserRoleRequest;
 import io.lumoauth.client.model.AddUserRoleResponse;
 import io.lumoauth.client.model.AdminAgentsGetResponse;
 import io.lumoauth.client.model.AdminGroupsGroupsGetRolesResponse;
-import io.lumoauth.client.model.AdminGroupsUpdateRolesRequest;
 import io.lumoauth.client.model.AdminIdentitiesLegacySamlRelinkRequest;
 import io.lumoauth.client.model.AdminIdentitiesLegacySamlRelinkResponse;
 import io.lumoauth.client.model.AdminIdentitiesLegacySamlReportResponse;
@@ -49,6 +48,7 @@ import io.lumoauth.client.model.UpdateUserGroupsRequest;
 import io.lumoauth.client.model.UpdateUserGroupsResponse;
 import io.lumoauth.client.model.UpdateUserRequest;
 import io.lumoauth.client.model.UpdateUserResponse;
+import io.lumoauth.client.model.UpdateUserRolesRequest;
 import io.lumoauth.client.model.UpdateUserRolesResponse;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -513,8 +513,8 @@ public class AdminUsersApiTest {
     public void updateUserRolesTest() throws ApiException {
         String orgId = null;
         String userId = null;
-        AdminGroupsUpdateRolesRequest adminGroupsUpdateRolesRequest = null;
-        UpdateUserRolesResponse response = api.updateUserRoles(orgId, userId, adminGroupsUpdateRolesRequest);
+        UpdateUserRolesRequest updateUserRolesRequest = null;
+        UpdateUserRolesResponse response = api.updateUserRoles(orgId, userId, updateUserRolesRequest);
         // TODO: test validations
     }
 

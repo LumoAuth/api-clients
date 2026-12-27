@@ -15,12 +15,23 @@ use serde::{Deserialize, Serialize};
 pub struct AdminSessionsRevokeAllResponse {
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
+    #[serde(rename = "revokedSessions", skip_serializing_if = "Option::is_none")]
+    pub revoked_sessions: Option<i32>,
+    /// Users who stay signed in, because they hold a permission that the caller does not hold.
+    #[serde(rename = "skippedUserCount", skip_serializing_if = "Option::is_none")]
+    pub skipped_user_count: Option<i32>,
+    /// Ids of these users, at most 100.
+    #[serde(rename = "skippedUserIds", skip_serializing_if = "Option::is_none")]
+    pub skipped_user_ids: Option<Vec<uuid::Uuid>>,
 }
 
 impl AdminSessionsRevokeAllResponse {
     pub fn new() -> AdminSessionsRevokeAllResponse {
         AdminSessionsRevokeAllResponse {
             message: None,
+            revoked_sessions: None,
+            skipped_user_count: None,
+            skipped_user_ids: None,
         }
     }
 }

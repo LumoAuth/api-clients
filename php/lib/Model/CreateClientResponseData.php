@@ -74,6 +74,8 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'postLogoutRedirectUris' => 'string[]',
         'frontchannelLogoutUri' => 'string',
         'backchannelLogoutUri' => 'string',
+        'gdprWebhookUrl' => 'string',
+        'gdprContactEmail' => 'string',
         'accessTokenFormat' => 'string',
         'tokenEndpointAuthMethod' => 'string',
         'jwksUri' => 'string',
@@ -115,6 +117,8 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'postLogoutRedirectUris' => null,
         'frontchannelLogoutUri' => null,
         'backchannelLogoutUri' => null,
+        'gdprWebhookUrl' => null,
+        'gdprContactEmail' => null,
         'accessTokenFormat' => null,
         'tokenEndpointAuthMethod' => null,
         'jwksUri' => null,
@@ -154,6 +158,8 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'postLogoutRedirectUris' => false,
         'frontchannelLogoutUri' => true,
         'backchannelLogoutUri' => true,
+        'gdprWebhookUrl' => true,
+        'gdprContactEmail' => true,
         'accessTokenFormat' => false,
         'tokenEndpointAuthMethod' => false,
         'jwksUri' => true,
@@ -273,6 +279,8 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'postLogoutRedirectUris' => 'postLogoutRedirectUris',
         'frontchannelLogoutUri' => 'frontchannelLogoutUri',
         'backchannelLogoutUri' => 'backchannelLogoutUri',
+        'gdprWebhookUrl' => 'gdprWebhookUrl',
+        'gdprContactEmail' => 'gdprContactEmail',
         'accessTokenFormat' => 'accessTokenFormat',
         'tokenEndpointAuthMethod' => 'tokenEndpointAuthMethod',
         'jwksUri' => 'jwksUri',
@@ -312,6 +320,8 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'postLogoutRedirectUris' => 'setPostLogoutRedirectUris',
         'frontchannelLogoutUri' => 'setFrontchannelLogoutUri',
         'backchannelLogoutUri' => 'setBackchannelLogoutUri',
+        'gdprWebhookUrl' => 'setGdprWebhookUrl',
+        'gdprContactEmail' => 'setGdprContactEmail',
         'accessTokenFormat' => 'setAccessTokenFormat',
         'tokenEndpointAuthMethod' => 'setTokenEndpointAuthMethod',
         'jwksUri' => 'setJwksUri',
@@ -351,6 +361,8 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'postLogoutRedirectUris' => 'getPostLogoutRedirectUris',
         'frontchannelLogoutUri' => 'getFrontchannelLogoutUri',
         'backchannelLogoutUri' => 'getBackchannelLogoutUri',
+        'gdprWebhookUrl' => 'getGdprWebhookUrl',
+        'gdprContactEmail' => 'getGdprContactEmail',
         'accessTokenFormat' => 'getAccessTokenFormat',
         'tokenEndpointAuthMethod' => 'getTokenEndpointAuthMethod',
         'jwksUri' => 'getJwksUri',
@@ -492,6 +504,8 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('postLogoutRedirectUris', $data ?? [], null);
         $this->setIfExists('frontchannelLogoutUri', $data ?? [], null);
         $this->setIfExists('backchannelLogoutUri', $data ?? [], null);
+        $this->setIfExists('gdprWebhookUrl', $data ?? [], null);
+        $this->setIfExists('gdprContactEmail', $data ?? [], null);
         $this->setIfExists('accessTokenFormat', $data ?? [], null);
         $this->setIfExists('tokenEndpointAuthMethod', $data ?? [], null);
         $this->setIfExists('jwksUri', $data ?? [], null);
@@ -1044,6 +1058,74 @@ class CreateClientResponseData implements ModelInterface, ArrayAccess, \JsonSeri
             }
         }
         $this->container['backchannelLogoutUri'] = $backchannelLogoutUri;
+
+        return $this;
+    }
+
+    /**
+     * Gets gdprWebhookUrl
+     *
+     * @return string|null
+     */
+    public function getGdprWebhookUrl()
+    {
+        return $this->container['gdprWebhookUrl'];
+    }
+
+    /**
+     * Sets gdprWebhookUrl
+     *
+     * @param string|null $gdprWebhookUrl Detailed responses only. Address that receives the notices about privacy requests of the client's users.
+     *
+     * @return self
+     */
+    public function setGdprWebhookUrl($gdprWebhookUrl)
+    {
+        if (is_null($gdprWebhookUrl)) {
+            array_push($this->openAPINullablesSetToNull, 'gdprWebhookUrl');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('gdprWebhookUrl', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['gdprWebhookUrl'] = $gdprWebhookUrl;
+
+        return $this;
+    }
+
+    /**
+     * Gets gdprContactEmail
+     *
+     * @return string|null
+     */
+    public function getGdprContactEmail()
+    {
+        return $this->container['gdprContactEmail'];
+    }
+
+    /**
+     * Sets gdprContactEmail
+     *
+     * @param string|null $gdprContactEmail Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set.
+     *
+     * @return self
+     */
+    public function setGdprContactEmail($gdprContactEmail)
+    {
+        if (is_null($gdprContactEmail)) {
+            array_push($this->openAPINullablesSetToNull, 'gdprContactEmail');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('gdprContactEmail', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['gdprContactEmail'] = $gdprContactEmail;
 
         return $this;
     }

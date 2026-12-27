@@ -2694,7 +2694,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_user_roles**
-> UpdateUserRolesResponse update_user_roles(org_id, user_id, admin_groups_update_roles_request)
+> UpdateUserRolesResponse update_user_roles(org_id, user_id, update_user_roles_request)
 
 Replace a user's roles
 
@@ -2705,7 +2705,7 @@ Replace a user's roles
 
 ```python
 import lumoauth_api_client
-from lumoauth_api_client.models.admin_groups_update_roles_request import AdminGroupsUpdateRolesRequest
+from lumoauth_api_client.models.update_user_roles_request import UpdateUserRolesRequest
 from lumoauth_api_client.models.update_user_roles_response import UpdateUserRolesResponse
 from lumoauth_api_client.rest import ApiException
 from pprint import pprint
@@ -2738,11 +2738,11 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     api_instance = lumoauth_api_client.AdminUsersApi(api_client)
     org_id = 'org_id_example' # str | 
     user_id = 'user_id_example' # str | 
-    admin_groups_update_roles_request = lumoauth_api_client.AdminGroupsUpdateRolesRequest() # AdminGroupsUpdateRolesRequest | 
+    update_user_roles_request = lumoauth_api_client.UpdateUserRolesRequest() # UpdateUserRolesRequest | 
 
     try:
         # Replace a user's roles
-        api_response = api_instance.update_user_roles(org_id, user_id, admin_groups_update_roles_request)
+        api_response = api_instance.update_user_roles(org_id, user_id, update_user_roles_request)
         print("The response of AdminUsersApi->update_user_roles:\n")
         pprint(api_response)
     except Exception as e:
@@ -2758,7 +2758,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org_id** | **str**|  | 
  **user_id** | **str**|  | 
- **admin_groups_update_roles_request** | [**AdminGroupsUpdateRolesRequest**](AdminGroupsUpdateRolesRequest.md)|  | 
+ **update_user_roles_request** | [**UpdateUserRolesRequest**](UpdateUserRolesRequest.md)|  | 
 
 ### Return type
 

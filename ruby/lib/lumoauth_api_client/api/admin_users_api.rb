@@ -2254,21 +2254,21 @@ module LumoAuthApiClient
     # Replace a user's roles
     # @param org_id [String] 
     # @param user_id [String] 
-    # @param admin_groups_update_roles_request [AdminGroupsUpdateRolesRequest] 
+    # @param update_user_roles_request [UpdateUserRolesRequest] 
     # @param [Hash] opts the optional parameters
     # @return [UpdateUserRolesResponse]
-    def update_user_roles(org_id, user_id, admin_groups_update_roles_request, opts = {})
-      data, _status_code, _headers = update_user_roles_with_http_info(org_id, user_id, admin_groups_update_roles_request, opts)
+    def update_user_roles(org_id, user_id, update_user_roles_request, opts = {})
+      data, _status_code, _headers = update_user_roles_with_http_info(org_id, user_id, update_user_roles_request, opts)
       data
     end
 
     # Replace a user&#39;s roles
     # @param org_id [String] 
     # @param user_id [String] 
-    # @param admin_groups_update_roles_request [AdminGroupsUpdateRolesRequest] 
+    # @param update_user_roles_request [UpdateUserRolesRequest] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(UpdateUserRolesResponse, Integer, Hash)>] UpdateUserRolesResponse data, response status code and response headers
-    def update_user_roles_with_http_info(org_id, user_id, admin_groups_update_roles_request, opts = {})
+    def update_user_roles_with_http_info(org_id, user_id, update_user_roles_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: AdminUsersApi.update_user_roles ...'
       end
@@ -2280,9 +2280,9 @@ module LumoAuthApiClient
       if @api_client.config.client_side_validation && user_id.nil?
         fail ArgumentError, "Missing the required parameter 'user_id' when calling AdminUsersApi.update_user_roles"
       end
-      # verify the required parameter 'admin_groups_update_roles_request' is set
-      if @api_client.config.client_side_validation && admin_groups_update_roles_request.nil?
-        fail ArgumentError, "Missing the required parameter 'admin_groups_update_roles_request' when calling AdminUsersApi.update_user_roles"
+      # verify the required parameter 'update_user_roles_request' is set
+      if @api_client.config.client_side_validation && update_user_roles_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_user_roles_request' when calling AdminUsersApi.update_user_roles"
       end
       # resource path
       local_var_path = '/orgs/{orgId}/api/v1/admin/users/{userId}/roles'.sub('{' + 'orgId' + '}', @api_client.escape_path_param('org_id', org_id)).sub('{' + 'userId' + '}', @api_client.escape_path_param('user_id', user_id))
@@ -2304,7 +2304,7 @@ module LumoAuthApiClient
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(admin_groups_update_roles_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_user_roles_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'UpdateUserRolesResponse'

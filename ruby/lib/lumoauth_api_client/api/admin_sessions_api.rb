@@ -371,7 +371,7 @@ module LumoAuthApiClient
     end
 
     # Revoke every session in the organization
-    # Signs out all users. Requires `confirm: true` in the body.
+    # Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires `confirm: true` in the body, as a JSON boolean.
     # @param org_id [String] 
     # @param admin_sessions_revoke_all_request [AdminSessionsRevokeAllRequest] 
     # @param [Hash] opts the optional parameters
@@ -382,7 +382,7 @@ module LumoAuthApiClient
     end
 
     # Revoke every session in the organization
-    # Signs out all users. Requires &#x60;confirm: true&#x60; in the body.
+    # Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires &#x60;confirm: true&#x60; in the body, as a JSON boolean.
     # @param org_id [String] 
     # @param admin_sessions_revoke_all_request [AdminSessionsRevokeAllRequest] 
     # @param [Hash] opts the optional parameters

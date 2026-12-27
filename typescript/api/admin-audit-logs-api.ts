@@ -97,8 +97,8 @@ export const AdminAuditLogsApiAxiosParamCreator = function (configuration?: Conf
          * @param {string} [ipAddress] 
          * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
          * @param {string} [traceId] Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-         * @param {string} [from] Entries at or after this time (ISO 8601). Also accepted as startDate.
-         * @param {string} [to] Entries at or before this time (ISO 8601). Also accepted as endDate.
+         * @param {string} [from] Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+         * @param {string} [to] Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -253,8 +253,8 @@ export const AdminAuditLogsApiAxiosParamCreator = function (configuration?: Conf
          * @param {string} [ipAddress] 
          * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
          * @param {string} [traceId] Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-         * @param {string} [from] Entries at or after this time (ISO 8601). Also accepted as startDate.
-         * @param {string} [to] Entries at or before this time (ISO 8601). Also accepted as endDate.
+         * @param {string} [from] Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+         * @param {string} [to] Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -566,8 +566,8 @@ export const AdminAuditLogsApiFp = function(configuration?: Configuration) {
          * @param {string} [ipAddress] 
          * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
          * @param {string} [traceId] Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-         * @param {string} [from] Entries at or after this time (ISO 8601). Also accepted as startDate.
-         * @param {string} [to] Entries at or before this time (ISO 8601). Also accepted as endDate.
+         * @param {string} [from] Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+         * @param {string} [to] Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -607,8 +607,8 @@ export const AdminAuditLogsApiFp = function(configuration?: Configuration) {
          * @param {string} [ipAddress] 
          * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
          * @param {string} [traceId] Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
-         * @param {string} [from] Entries at or after this time (ISO 8601). Also accepted as startDate.
-         * @param {string} [to] Entries at or before this time (ISO 8601). Also accepted as endDate.
+         * @param {string} [from] Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
+         * @param {string} [to] Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -958,14 +958,14 @@ export interface AdminAuditLogsApiAdminAuditLogsExportRequest {
     readonly traceId?: string
 
     /**
-     * Entries at or after this time (ISO 8601). Also accepted as startDate.
+     * Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
      * @type {string}
      * @memberof AdminAuditLogsApiAdminAuditLogsExport
      */
     readonly from?: string
 
     /**
-     * Entries at or before this time (ISO 8601). Also accepted as endDate.
+     * Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
      * @type {string}
      * @memberof AdminAuditLogsApiAdminAuditLogsExport
      */
@@ -1091,14 +1091,14 @@ export interface AdminAuditLogsApiAdminAuditLogsListRequest {
     readonly traceId?: string
 
     /**
-     * Entries at or after this time (ISO 8601). Also accepted as startDate.
+     * Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
      * @type {string}
      * @memberof AdminAuditLogsApiAdminAuditLogsList
      */
     readonly from?: string
 
     /**
-     * Entries at or before this time (ISO 8601). Also accepted as endDate.
+     * Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
      * @type {string}
      * @memberof AdminAuditLogsApiAdminAuditLogsList
      */

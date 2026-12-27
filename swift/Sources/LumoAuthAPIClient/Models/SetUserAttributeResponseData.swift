@@ -16,17 +16,21 @@ public struct SetUserAttributeResponseData: Codable, JSONEncodable, Hashable {
     public var attributeSlug: String?
     /** The stored value (any JSON type) */
     public var value: AnyCodable?
+    /** Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as `user.trait_<slug>`. */
+    public var defined: Bool?
 
-    public init(userId: UUID? = nil, attributeSlug: String? = nil, value: AnyCodable? = nil) {
+    public init(userId: UUID? = nil, attributeSlug: String? = nil, value: AnyCodable? = nil, defined: Bool? = nil) {
         self.userId = userId
         self.attributeSlug = attributeSlug
         self.value = value
+        self.defined = defined
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case userId
         case attributeSlug
         case value
+        case defined
     }
 
     // Encodable protocol methods
@@ -36,6 +40,7 @@ public struct SetUserAttributeResponseData: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(userId, forKey: .userId)
         try container.encodeIfPresent(attributeSlug, forKey: .attributeSlug)
         try container.encodeIfPresent(value, forKey: .value)
+        try container.encodeIfPresent(defined, forKey: .defined)
     }
 }
 

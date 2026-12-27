@@ -117,6 +117,18 @@ export interface OAuthClient {
      */
     'backchannelLogoutUri'?: string | null;
     /**
+     * Detailed responses only. Address that receives the notices about privacy requests of the client\'s users.
+     * @type {string}
+     * @memberof OAuthClient
+     */
+    'gdprWebhookUrl'?: string | null;
+    /**
+     * Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set.
+     * @type {string}
+     * @memberof OAuthClient
+     */
+    'gdprContactEmail'?: string | null;
+    /**
      * Detailed responses only. Format of the access tokens that the client receives.
      * @type {string}
      * @memberof OAuthClient

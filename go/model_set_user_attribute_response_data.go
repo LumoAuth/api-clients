@@ -24,6 +24,8 @@ type SetUserAttributeResponseData struct {
 	AttributeSlug *string `json:"attributeSlug,omitempty"`
 	// The stored value (any JSON type)
 	Value interface{} `json:"value,omitempty"`
+	// Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as `user.trait_<slug>`.
+	Defined *bool `json:"defined,omitempty"`
 }
 
 // NewSetUserAttributeResponseData instantiates a new SetUserAttributeResponseData object
@@ -140,6 +142,38 @@ func (o *SetUserAttributeResponseData) SetValue(v interface{}) {
 	o.Value = v
 }
 
+// GetDefined returns the Defined field value if set, zero value otherwise.
+func (o *SetUserAttributeResponseData) GetDefined() bool {
+	if o == nil || IsNil(o.Defined) {
+		var ret bool
+		return ret
+	}
+	return *o.Defined
+}
+
+// GetDefinedOk returns a tuple with the Defined field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SetUserAttributeResponseData) GetDefinedOk() (*bool, bool) {
+	if o == nil || IsNil(o.Defined) {
+		return nil, false
+	}
+	return o.Defined, true
+}
+
+// HasDefined returns a boolean if a field has been set.
+func (o *SetUserAttributeResponseData) HasDefined() bool {
+	if o != nil && !IsNil(o.Defined) {
+		return true
+	}
+
+	return false
+}
+
+// SetDefined gets a reference to the given bool and assigns it to the Defined field.
+func (o *SetUserAttributeResponseData) SetDefined(v bool) {
+	o.Defined = &v
+}
+
 func (o SetUserAttributeResponseData) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -158,6 +192,9 @@ func (o SetUserAttributeResponseData) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Value != nil {
 		toSerialize["value"] = o.Value
+	}
+	if !IsNil(o.Defined) {
+		toSerialize["defined"] = o.Defined
 	}
 	return toSerialize, nil
 }

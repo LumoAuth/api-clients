@@ -668,6 +668,7 @@ docs/UpdateUserGroupsRequest.md
 docs/UpdateUserGroupsResponse.md
 docs/UpdateUserRequest.md
 docs/UpdateUserResponse.md
+docs/UpdateUserRolesRequest.md
 docs/UpdateUserRolesResponse.md
 docs/User.md
 docs/UserRef.md
@@ -1363,6 +1364,7 @@ lumoauth_api_client/models/update_user_groups_request.py
 lumoauth_api_client/models/update_user_groups_response.py
 lumoauth_api_client/models/update_user_request.py
 lumoauth_api_client/models/update_user_response.py
+lumoauth_api_client/models/update_user_roles_request.py
 lumoauth_api_client/models/update_user_roles_response.py
 lumoauth_api_client/models/user.py
 lumoauth_api_client/models/user_ref.py

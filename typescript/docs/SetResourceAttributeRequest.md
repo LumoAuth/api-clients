@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**value** | **any** | A value of the attribute\&#39;s data type. | [default to undefined]
+**value** | **any** | A value of the attribute\&#39;s data type. Null clears the stored value; the default of the definition then applies. | [default to undefined]
 
 ## Example
 

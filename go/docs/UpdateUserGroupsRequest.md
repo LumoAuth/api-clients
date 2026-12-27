@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Groups** | **[]string** | The full list of group slugs. | 
+**Groups** | **[]string** | The full list of group slugs. A slug that is no group of the organization refuses the request (400) and changes nothing. | 
 
 ## Methods
 

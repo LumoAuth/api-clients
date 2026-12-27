@@ -1211,6 +1211,9 @@
                             }
                         }
                     },
+                    "400": {
+                        "description": "VALIDATION_ERROR: no resource attribute has this slug, the body has no `value`, or the definition does not accept the value. `error` says which."
+                    },
                     "403": {
                         "description": "The caller lacks abac.manage, or an active policy for this resource type (or for `*`) reads the attribute and covers permissions that the caller does not hold: then only a full administrator, or an administrator who holds `<resourceType>.<action>` for each action of that policy, can set the value."
                     }
@@ -1327,6 +1330,9 @@
                                 }
                             }
                         }
+                    },
+                    "400": {
+                        "description": "VALIDATION_ERROR: the body has no `value`, or the definition does not accept the value. `error` says which."
                     },
                     "403": {
                         "description": "The caller lacks abac.manage or users.edit, sets an attribute on their own account without being a full administrator, does not hold every permission of the target account, or an active policy reads the attribute and covers permissions that the caller does not hold."
@@ -3736,7 +3742,7 @@
                     {
                         "name": "from",
                         "in": "query",
-                        "description": "Entries at or after this time (ISO 8601). Also accepted as startDate.",
+                        "description": "Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.",
                         "required": false,
                         "schema": {
                             "type": "string",
@@ -3746,7 +3752,7 @@
                     {
                         "name": "to",
                         "in": "query",
-                        "description": "Entries at or before this time (ISO 8601). Also accepted as endDate.",
+                        "description": "Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.",
                         "required": false,
                         "schema": {
                             "type": "string",
@@ -4121,7 +4127,7 @@
                     {
                         "name": "from",
                         "in": "query",
-                        "description": "Entries at or after this time (ISO 8601). Also accepted as startDate.",
+                        "description": "Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.",
                         "required": false,
                         "schema": {
                             "type": "string",
@@ -4131,7 +4137,7 @@
                     {
                         "name": "to",
                         "in": "query",
-                        "description": "Entries at or before this time (ISO 8601). Also accepted as endDate.",
+                        "description": "Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.",
                         "required": false,
                         "schema": {
                             "type": "string",
@@ -4149,7 +4155,19 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Download (Content-Disposition: attachment). JSON when ?format=json, otherwise CSV; at most 10000 rows.",
+                        "description": "Download (Content-Disposition: attachment). JSON when ?format=json, otherwise CSV; at most 10000 rows, the newest first. When more entries match, `X-Export-Truncated` is `true`, `meta.truncated` is true (JSON) and the file name ends in `_newest_10000_only`.",
+                        "headers": {
+                            "X-Export-Truncated": {
+                                "description": "`true` when older entries match too and are not in the file.",
+                                "schema": {
+                                    "type": "string",
+                                    "enum": [
+                                        "true",
+                                        "false"
+                                    ]
+                                }
+                            }
+                        },
                         "content": {
                             "text/csv": {
                                 "schema": {
@@ -7952,7 +7970,7 @@
                     "Admin: Mfa"
                 ],
                 "summary": "Issue a temporary access code",
-                "description": "Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token).",
+                "description": "Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token). Organization API keys are not subject to this check.",
                 "operationId": "issueTemporaryAccessCode",
                 "parameters": [
                     {
@@ -8214,7 +8232,7 @@
                         }
                     },
                     "400": {
-                        "description": "name missing, empty or over 100 characters; a slug that does not fit the rule; displayName over 255 characters; logoUrl not an absolute https URL"
+                        "description": "name missing or empty; name or displayName over 64 characters or with a link; a slug that does not fit the rule; logoUrl not an absolute https URL"
                     },
                     "403": {
                         "description": "plan_limit_reached: the plan allows no further customer organization"
@@ -11132,7 +11150,7 @@
                     "Admin: Sessions"
                 ],
                 "summary": "Revoke every session in the organization",
-                "description": "Signs out all users. Requires `confirm: true` in the body.",
+                "description": "Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires `confirm: true` in the body, as a JSON boolean.",
                 "operationId": "adminSessionsRevokeAll",
                 "parameters": [
                     {
@@ -15222,7 +15240,7 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/AdminGroupsUpdateRolesRequest"
+                                "$ref": "#/components/schemas/UpdateUserRolesRequest"
                             }
                         }
                     }
@@ -20021,7 +20039,10 @@
                         "description": "{\"status\":\"not_found\"} — unknown or inactive organization."
                     },
                     "429": {
-                        "description": "{\"status\":\"rate_limited\"}."
+                        "description": "{\"status\":\"rate_limited\"}; with a message when the limit of CAPTCHA checks was reached."
+                    },
+                    "503": {
+                        "description": "{\"status\":\"captcha_unavailable\",\"message\":…}: the CAPTCHA provider could not be reached and the organization blocks sign-in then."
                     }
                 },
                 "security": []
@@ -24142,6 +24163,16 @@
                         "type": "string",
                         "nullable": true
                     },
+                    "gdprWebhookUrl": {
+                        "description": "Detailed responses only. Address that receives the notices about privacy requests of the client's users.",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "gdprContactEmail": {
+                        "description": "Detailed responses only. Mailbox for the same notices, used when gdprWebhookUrl is not set.",
+                        "type": "string",
+                        "nullable": true
+                    },
                     "accessTokenFormat": {
                         "description": "Detailed responses only. Format of the access tokens that the client receives.",
                         "type": "string",
@@ -24423,6 +24454,21 @@
                         "type": "string",
                         "example": "https://shop.example.com/logout/backchannel",
                         "nullable": true
+                    },
+                    "gdprWebhookUrl": {
+                        "description": "https address that receives a POST request when the data of a user of this client was erased, corrected or restricted (GDPR Article 19). The notice names the user id only. Sent only to public addresses.",
+                        "type": "string",
+                        "example": "https://shop.example.com/privacy/notices",
+                        "nullable": true,
+                        "maxLength": 500
+                    },
+                    "gdprContactEmail": {
+                        "description": "Mailbox for the same notices, used when gdprWebhookUrl is not set.",
+                        "type": "string",
+                        "format": "email",
+                        "example": "privacy@shop.example.com",
+                        "nullable": true,
+                        "maxLength": 255
                     },
                     "accessTokenFormat": {
                         "description": "Format of the access tokens that the client receives.",
@@ -26704,7 +26750,7 @@
                 ],
                 "properties": {
                     "value": {
-                        "description": "A value of the attribute's data type."
+                        "description": "A value of the attribute's data type. Null clears the stored value; the default of the definition then applies."
                     }
                 },
                 "type": "object"
@@ -26745,6 +26791,10 @@
                     },
                     "value": {
                         "description": "The stored value (any JSON type)"
+                    },
+                    "defined": {
+                        "description": "Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as `user.trait_<slug>`.",
+                        "type": "boolean"
                     }
                 },
                 "type": "object"
@@ -28100,6 +28150,10 @@
                     "total": {
                         "type": "integer"
                     },
+                    "truncated": {
+                        "description": "True when older entries match too and are not in the export.",
+                        "type": "boolean"
+                    },
                     "exportedAt": {
                         "type": "string",
                         "format": "date-time"
@@ -28739,7 +28793,7 @@
                         "format": "uuid"
                     },
                     "userIds": {
-                        "description": "Several users.",
+                        "description": "Several users, by id or email. One that is no user of the organization refuses the request (400) and adds nobody.",
                         "type": "array",
                         "items": {
                             "type": "string"
@@ -29822,7 +29876,7 @@
                 ],
                 "properties": {
                     "name": {
-                        "description": "At most 100 characters.",
+                        "description": "At most 64 characters, without a link.",
                         "type": "string",
                         "example": "Northwind Traders"
                     },
@@ -29831,7 +29885,7 @@
                         "type": "string"
                     },
                     "displayName": {
-                        "description": "At most 255 characters.",
+                        "description": "At most 64 characters, without a link.",
                         "type": "string",
                         "nullable": true
                     },
@@ -31150,6 +31204,23 @@
                     "message": {
                         "type": "string",
                         "example": "42 session(s) revoked for all users"
+                    },
+                    "revokedSessions": {
+                        "type": "integer",
+                        "example": 42
+                    },
+                    "skippedUserCount": {
+                        "description": "Users who stay signed in, because they hold a permission that the caller does not hold.",
+                        "type": "integer",
+                        "example": 0
+                    },
+                    "skippedUserIds": {
+                        "description": "Ids of these users, at most 100.",
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
                     }
                 },
                 "type": "object"
@@ -31296,7 +31367,7 @@
             "PutAdminSettingsGeneralUpdateRequest": {
                 "properties": {
                     "name": {
-                        "description": "Name of the organization: one line, 1 to 255 characters, without \"<\" or \">\". Aliases: tenantName, display_name, displayName.",
+                        "description": "Name of the organization: one line, 1 to 64 characters, without \"<\", \">\" or a link. Aliases: tenantName, display_name, displayName.",
                         "type": "string",
                         "maxLength": 255
                     },
@@ -32590,6 +32661,21 @@
                 },
                 "type": "object"
             },
+            "UpdateUserRolesRequest": {
+                "required": [
+                    "roles"
+                ],
+                "properties": {
+                    "roles": {
+                        "description": "The full list of role slugs. A slug that is no role of the organization refuses the request (400) and changes nothing.",
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "type": "object"
+            },
             "UpdateUserRolesResponse": {
                 "properties": {
                     "data": {
@@ -32644,7 +32730,7 @@
                 ],
                 "properties": {
                     "groups": {
-                        "description": "The full list of group slugs.",
+                        "description": "The full list of group slugs. A slug that is no group of the organization refuses the request (400) and changes nothing.",
                         "type": "array",
                         "items": {
                             "type": "string"

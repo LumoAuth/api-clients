@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **string** | At most 100 characters. | [default to undefined]
+**name** | **string** | At most 64 characters, without a link. | [default to undefined]
 **slug** | **string** | Optional; derived from the name when left out. Lowercase letters, digits and hyphens. | [optional] [default to undefined]
-**displayName** | **string** | At most 255 characters. | [optional] [default to undefined]
+**displayName** | **string** | At most 64 characters, without a link. | [optional] [default to undefined]
 **description** | **string** |  | [optional] [default to undefined]
 **logoUrl** | **string** | Absolute https URL. | [optional] [default to undefined]
 **metadata** | **{ [key: string]: any; }** |  | [optional] [default to undefined]

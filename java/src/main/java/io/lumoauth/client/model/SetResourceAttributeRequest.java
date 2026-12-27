@@ -48,7 +48,7 @@ import io.lumoauth.client.JSON;
 /**
  * SetResourceAttributeRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class SetResourceAttributeRequest {
   public static final String SERIALIZED_NAME_VALUE = "value";
   @SerializedName(SERIALIZED_NAME_VALUE)
@@ -64,7 +64,7 @@ public class SetResourceAttributeRequest {
   }
 
   /**
-   * A value of the attribute&#39;s data type.
+   * A value of the attribute&#39;s data type. Null clears the stored value; the default of the definition then applies.
    * @return value
    */
   @javax.annotation.Nullable

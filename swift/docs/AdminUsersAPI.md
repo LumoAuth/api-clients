@@ -1611,7 +1611,7 @@ Name | Type | Description  | Notes
 
 # **updateUserRoles**
 ```swift
-    open class func updateUserRoles(orgId: String, userId: String, adminGroupsUpdateRolesRequest: AdminGroupsUpdateRolesRequest, completion: @escaping (_ data: UpdateUserRolesResponse?, _ error: Error?) -> Void)
+    open class func updateUserRoles(orgId: String, userId: String, updateUserRolesRequest: UpdateUserRolesRequest, completion: @escaping (_ data: UpdateUserRolesResponse?, _ error: Error?) -> Void)
 ```
 
 Replace a user's roles
@@ -1623,10 +1623,10 @@ import LumoAuthAPIClient
 
 let orgId = "orgId_example" // String | 
 let userId = "userId_example" // String | 
-let adminGroupsUpdateRolesRequest = AdminGroupsUpdateRolesRequest(roles: ["roles_example"]) // AdminGroupsUpdateRolesRequest | 
+let updateUserRolesRequest = UpdateUserRolesRequest(roles: ["roles_example"]) // UpdateUserRolesRequest | 
 
 // Replace a user's roles
-AdminUsersAPI.updateUserRoles(orgId: orgId, userId: userId, adminGroupsUpdateRolesRequest: adminGroupsUpdateRolesRequest) { (response, error) in
+AdminUsersAPI.updateUserRoles(orgId: orgId, userId: userId, updateUserRolesRequest: updateUserRolesRequest) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -1644,7 +1644,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orgId** | **String** |  | 
  **userId** | **String** |  | 
- **adminGroupsUpdateRolesRequest** | [**AdminGroupsUpdateRolesRequest**](AdminGroupsUpdateRolesRequest.md) |  | 
+ **updateUserRolesRequest** | [**UpdateUserRolesRequest**](UpdateUserRolesRequest.md) |  | 
 
 ### Return type
 

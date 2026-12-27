@@ -22,12 +22,16 @@ module LumoAuthApiClient
     # The stored value (any JSON type)
     attr_accessor :value
 
+    # Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as `user.trait_<slug>`.
+    attr_accessor :defined
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'user_id' => :'userId',
         :'attribute_slug' => :'attributeSlug',
-        :'value' => :'value'
+        :'value' => :'value',
+        :'defined' => :'defined'
       }
     end
 
@@ -46,14 +50,15 @@ module LumoAuthApiClient
       {
         :'user_id' => :'String',
         :'attribute_slug' => :'String',
-        :'value' => :'Object'
+        :'value' => :'Object',
+        :'defined' => :'Boolean'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'value'
+        :'value',
       ])
     end
 
@@ -84,6 +89,10 @@ module LumoAuthApiClient
       if attributes.key?(:'value')
         self.value = attributes[:'value']
       end
+
+      if attributes.key?(:'defined')
+        self.defined = attributes[:'defined']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -108,7 +117,8 @@ module LumoAuthApiClient
       self.class == o.class &&
           user_id == o.user_id &&
           attribute_slug == o.attribute_slug &&
-          value == o.value
+          value == o.value &&
+          defined == o.defined
     end
 
     # @see the `==` method
@@ -120,7 +130,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [user_id, attribute_slug, value].hash
+      [user_id, attribute_slug, value, defined].hash
     end
 
     # Builds the object from hash

@@ -13,15 +13,19 @@ import AnyCodable
 public struct AdminAuditLogsExportResponseMeta: Codable, JSONEncodable, Hashable {
 
     public var total: Int?
+    /** True when older entries match too and are not in the export. */
+    public var truncated: Bool?
     public var exportedAt: Date?
 
-    public init(total: Int? = nil, exportedAt: Date? = nil) {
+    public init(total: Int? = nil, truncated: Bool? = nil, exportedAt: Date? = nil) {
         self.total = total
+        self.truncated = truncated
         self.exportedAt = exportedAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case total
+        case truncated
         case exportedAt
     }
 
@@ -30,6 +34,7 @@ public struct AdminAuditLogsExportResponseMeta: Codable, JSONEncodable, Hashable
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(total, forKey: .total)
+        try container.encodeIfPresent(truncated, forKey: .truncated)
         try container.encodeIfPresent(exportedAt, forKey: .exportedAt)
     }
 }

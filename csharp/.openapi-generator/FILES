@@ -670,6 +670,7 @@ docs/UpdateUserGroupsRequest.md
 docs/UpdateUserGroupsResponse.md
 docs/UpdateUserRequest.md
 docs/UpdateUserResponse.md
+docs/UpdateUserRolesRequest.md
 docs/UpdateUserRolesResponse.md
 docs/User.md
 docs/UserRef.md
@@ -1359,6 +1360,7 @@ src/LumoAuth.ApiClient.Test/Model/UpdateUserGroupsRequestTests.cs
 src/LumoAuth.ApiClient.Test/Model/UpdateUserGroupsResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/UpdateUserRequestTests.cs
 src/LumoAuth.ApiClient.Test/Model/UpdateUserResponseTests.cs
+src/LumoAuth.ApiClient.Test/Model/UpdateUserRolesRequestTests.cs
 src/LumoAuth.ApiClient.Test/Model/UpdateUserRolesResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/UserRefTests.cs
 src/LumoAuth.ApiClient.Test/Model/UserSessionTests.cs
@@ -2065,6 +2067,7 @@ src/LumoAuth.ApiClient/Model/UpdateUserGroupsRequest.cs
 src/LumoAuth.ApiClient/Model/UpdateUserGroupsResponse.cs
 src/LumoAuth.ApiClient/Model/UpdateUserRequest.cs
 src/LumoAuth.ApiClient/Model/UpdateUserResponse.cs
+src/LumoAuth.ApiClient/Model/UpdateUserRolesRequest.cs
 src/LumoAuth.ApiClient/Model/UpdateUserRolesResponse.cs
 src/LumoAuth.ApiClient/Model/User.cs
 src/LumoAuth.ApiClient/Model/UserRef.cs

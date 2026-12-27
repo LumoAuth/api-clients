@@ -442,8 +442,8 @@ class AdminAuditLogsApi
      * @param  string|null $ipAddress ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAuditLogsExport'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
@@ -473,8 +473,8 @@ class AdminAuditLogsApi
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAuditLogsExport'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
@@ -567,8 +567,8 @@ class AdminAuditLogsApi
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAuditLogsExport'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -601,8 +601,8 @@ class AdminAuditLogsApi
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAuditLogsExport'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -669,8 +669,8 @@ class AdminAuditLogsApi
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAuditLogsExport'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1220,8 +1220,8 @@ class AdminAuditLogsApi
      * @param  string|null $ipAddress ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAuditLogsList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1252,8 +1252,8 @@ class AdminAuditLogsApi
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAuditLogsList'] to see the possible values for this operation
      *
      * @throws \LumoAuth\ApiClient\ApiException on non-2xx response or if the response body is not in the expected format
@@ -1347,8 +1347,8 @@ class AdminAuditLogsApi
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAuditLogsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1382,8 +1382,8 @@ class AdminAuditLogsApi
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAuditLogsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -1451,8 +1451,8 @@ class AdminAuditLogsApi
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
-     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). Also accepted as startDate. (optional)
-     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). Also accepted as endDate. (optional)
+     * @param  \DateTime|null $from Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate. (optional)
+     * @param  \DateTime|null $to Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['adminAuditLogsList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

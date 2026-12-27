@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **PostLogoutRedirectUris** | Pointer to **[]string** | Addresses that the end-session endpoint may return to (post_logout_redirect_uri). Same schemes as redirectUris. | [optional] 
 **FrontchannelLogoutUri** | Pointer to **NullableString** | OIDC Front-Channel Logout 1.0: scheme, host and port of a redirect URI, no fragment. | [optional] 
 **BackchannelLogoutUri** | Pointer to **NullableString** | OIDC Back-Channel Logout 1.0: an https address without a fragment. Logout tokens are sent only to public addresses. | [optional] 
+**GdprWebhookUrl** | Pointer to **NullableString** | https address that receives a POST request when the data of a user of this client was erased, corrected or restricted (GDPR Article 19). The notice names the user id only. Sent only to public addresses. | [optional] 
+**GdprContactEmail** | Pointer to **NullableString** | Mailbox for the same notices, used when gdprWebhookUrl is not set. | [optional] 
 **AccessTokenFormat** | Pointer to **string** | Format of the access tokens that the client receives. | [optional] 
 **TokenEndpointAuthMethod** | Pointer to **string** | How the client authenticates at the token endpoint. client_secret_post is stored as client_secret_basic (both are accepted). A public client cannot use private_key_jwt; with a secret method it is stored as none. private_key_jwt needs jwksUri or jwks. | [optional] 
 **JwksUri** | Pointer to **NullableString** | https address of the client&#39;s public keys. | [optional] 
@@ -363,6 +365,76 @@ HasBackchannelLogoutUri returns a boolean if a field has been set.
 `func (o *OAuthClientWrite) UnsetBackchannelLogoutUri()`
 
 UnsetBackchannelLogoutUri ensures that no value is present for BackchannelLogoutUri, not even an explicit nil
+### GetGdprWebhookUrl
+
+`func (o *OAuthClientWrite) GetGdprWebhookUrl() string`
+
+GetGdprWebhookUrl returns the GdprWebhookUrl field if non-nil, zero value otherwise.
+
+### GetGdprWebhookUrlOk
+
+`func (o *OAuthClientWrite) GetGdprWebhookUrlOk() (*string, bool)`
+
+GetGdprWebhookUrlOk returns a tuple with the GdprWebhookUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGdprWebhookUrl
+
+`func (o *OAuthClientWrite) SetGdprWebhookUrl(v string)`
+
+SetGdprWebhookUrl sets GdprWebhookUrl field to given value.
+
+### HasGdprWebhookUrl
+
+`func (o *OAuthClientWrite) HasGdprWebhookUrl() bool`
+
+HasGdprWebhookUrl returns a boolean if a field has been set.
+
+### SetGdprWebhookUrlNil
+
+`func (o *OAuthClientWrite) SetGdprWebhookUrlNil(b bool)`
+
+ SetGdprWebhookUrlNil sets the value for GdprWebhookUrl to be an explicit nil
+
+### UnsetGdprWebhookUrl
+`func (o *OAuthClientWrite) UnsetGdprWebhookUrl()`
+
+UnsetGdprWebhookUrl ensures that no value is present for GdprWebhookUrl, not even an explicit nil
+### GetGdprContactEmail
+
+`func (o *OAuthClientWrite) GetGdprContactEmail() string`
+
+GetGdprContactEmail returns the GdprContactEmail field if non-nil, zero value otherwise.
+
+### GetGdprContactEmailOk
+
+`func (o *OAuthClientWrite) GetGdprContactEmailOk() (*string, bool)`
+
+GetGdprContactEmailOk returns a tuple with the GdprContactEmail field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGdprContactEmail
+
+`func (o *OAuthClientWrite) SetGdprContactEmail(v string)`
+
+SetGdprContactEmail sets GdprContactEmail field to given value.
+
+### HasGdprContactEmail
+
+`func (o *OAuthClientWrite) HasGdprContactEmail() bool`
+
+HasGdprContactEmail returns a boolean if a field has been set.
+
+### SetGdprContactEmailNil
+
+`func (o *OAuthClientWrite) SetGdprContactEmailNil(b bool)`
+
+ SetGdprContactEmailNil sets the value for GdprContactEmail to be an explicit nil
+
+### UnsetGdprContactEmail
+`func (o *OAuthClientWrite) UnsetGdprContactEmail()`
+
+UnsetGdprContactEmail ensures that no value is present for GdprContactEmail, not even an explicit nil
 ### GetAccessTokenFormat
 
 `func (o *OAuthClientWrite) GetAccessTokenFormat() string`

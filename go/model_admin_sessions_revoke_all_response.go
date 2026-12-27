@@ -21,6 +21,11 @@ var _ MappedNullable = &AdminSessionsRevokeAllResponse{}
 // AdminSessionsRevokeAllResponse struct for AdminSessionsRevokeAllResponse
 type AdminSessionsRevokeAllResponse struct {
 	Message *string `json:"message,omitempty"`
+	RevokedSessions *int32 `json:"revokedSessions,omitempty"`
+	// Users who stay signed in, because they hold a permission that the caller does not hold.
+	SkippedUserCount *int32 `json:"skippedUserCount,omitempty"`
+	// Ids of these users, at most 100.
+	SkippedUserIds []string `json:"skippedUserIds,omitempty"`
 }
 
 // NewAdminSessionsRevokeAllResponse instantiates a new AdminSessionsRevokeAllResponse object
@@ -72,6 +77,102 @@ func (o *AdminSessionsRevokeAllResponse) SetMessage(v string) {
 	o.Message = &v
 }
 
+// GetRevokedSessions returns the RevokedSessions field value if set, zero value otherwise.
+func (o *AdminSessionsRevokeAllResponse) GetRevokedSessions() int32 {
+	if o == nil || IsNil(o.RevokedSessions) {
+		var ret int32
+		return ret
+	}
+	return *o.RevokedSessions
+}
+
+// GetRevokedSessionsOk returns a tuple with the RevokedSessions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminSessionsRevokeAllResponse) GetRevokedSessionsOk() (*int32, bool) {
+	if o == nil || IsNil(o.RevokedSessions) {
+		return nil, false
+	}
+	return o.RevokedSessions, true
+}
+
+// HasRevokedSessions returns a boolean if a field has been set.
+func (o *AdminSessionsRevokeAllResponse) HasRevokedSessions() bool {
+	if o != nil && !IsNil(o.RevokedSessions) {
+		return true
+	}
+
+	return false
+}
+
+// SetRevokedSessions gets a reference to the given int32 and assigns it to the RevokedSessions field.
+func (o *AdminSessionsRevokeAllResponse) SetRevokedSessions(v int32) {
+	o.RevokedSessions = &v
+}
+
+// GetSkippedUserCount returns the SkippedUserCount field value if set, zero value otherwise.
+func (o *AdminSessionsRevokeAllResponse) GetSkippedUserCount() int32 {
+	if o == nil || IsNil(o.SkippedUserCount) {
+		var ret int32
+		return ret
+	}
+	return *o.SkippedUserCount
+}
+
+// GetSkippedUserCountOk returns a tuple with the SkippedUserCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminSessionsRevokeAllResponse) GetSkippedUserCountOk() (*int32, bool) {
+	if o == nil || IsNil(o.SkippedUserCount) {
+		return nil, false
+	}
+	return o.SkippedUserCount, true
+}
+
+// HasSkippedUserCount returns a boolean if a field has been set.
+func (o *AdminSessionsRevokeAllResponse) HasSkippedUserCount() bool {
+	if o != nil && !IsNil(o.SkippedUserCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetSkippedUserCount gets a reference to the given int32 and assigns it to the SkippedUserCount field.
+func (o *AdminSessionsRevokeAllResponse) SetSkippedUserCount(v int32) {
+	o.SkippedUserCount = &v
+}
+
+// GetSkippedUserIds returns the SkippedUserIds field value if set, zero value otherwise.
+func (o *AdminSessionsRevokeAllResponse) GetSkippedUserIds() []string {
+	if o == nil || IsNil(o.SkippedUserIds) {
+		var ret []string
+		return ret
+	}
+	return o.SkippedUserIds
+}
+
+// GetSkippedUserIdsOk returns a tuple with the SkippedUserIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdminSessionsRevokeAllResponse) GetSkippedUserIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.SkippedUserIds) {
+		return nil, false
+	}
+	return o.SkippedUserIds, true
+}
+
+// HasSkippedUserIds returns a boolean if a field has been set.
+func (o *AdminSessionsRevokeAllResponse) HasSkippedUserIds() bool {
+	if o != nil && !IsNil(o.SkippedUserIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetSkippedUserIds gets a reference to the given []string and assigns it to the SkippedUserIds field.
+func (o *AdminSessionsRevokeAllResponse) SetSkippedUserIds(v []string) {
+	o.SkippedUserIds = v
+}
+
 func (o AdminSessionsRevokeAllResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -84,6 +185,15 @@ func (o AdminSessionsRevokeAllResponse) ToMap() (map[string]interface{}, error) 
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Message) {
 		toSerialize["message"] = o.Message
+	}
+	if !IsNil(o.RevokedSessions) {
+		toSerialize["revokedSessions"] = o.RevokedSessions
+	}
+	if !IsNil(o.SkippedUserCount) {
+		toSerialize["skippedUserCount"] = o.SkippedUserCount
+	}
+	if !IsNil(o.SkippedUserIds) {
+		toSerialize["skippedUserIds"] = o.SkippedUserIds
 	}
 	return toSerialize, nil
 }

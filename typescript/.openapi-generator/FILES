@@ -714,6 +714,7 @@ docs/UpdateUserGroupsRequest.md
 docs/UpdateUserGroupsResponse.md
 docs/UpdateUserRequest.md
 docs/UpdateUserResponse.md
+docs/UpdateUserRolesRequest.md
 docs/UpdateUserRolesResponse.md
 docs/User.md
 docs/UserRef.md
@@ -1375,6 +1376,7 @@ models/update-user-groups-request.ts
 models/update-user-groups-response.ts
 models/update-user-request.ts
 models/update-user-response.ts
+models/update-user-roles-request.ts
 models/update-user-roles-response.ts
 models/user-ref.ts
 models/user-session.ts

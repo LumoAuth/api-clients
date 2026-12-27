@@ -39,6 +39,8 @@ class OAuthClientWrite(BaseModel):
     post_logout_redirect_uris: Optional[List[StrictStr]] = Field(default=None, description="Addresses that the end-session endpoint may return to (post_logout_redirect_uri). Same schemes as redirectUris.", alias="postLogoutRedirectUris")
     frontchannel_logout_uri: Optional[StrictStr] = Field(default=None, description="OIDC Front-Channel Logout 1.0: scheme, host and port of a redirect URI, no fragment.", alias="frontchannelLogoutUri")
     backchannel_logout_uri: Optional[StrictStr] = Field(default=None, description="OIDC Back-Channel Logout 1.0: an https address without a fragment. Logout tokens are sent only to public addresses.", alias="backchannelLogoutUri")
+    gdpr_webhook_url: Optional[Annotated[str, Field(strict=True, max_length=500)]] = Field(default=None, description="https address that receives a POST request when the data of a user of this client was erased, corrected or restricted (GDPR Article 19). The notice names the user id only. Sent only to public addresses.", alias="gdprWebhookUrl")
+    gdpr_contact_email: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Mailbox for the same notices, used when gdprWebhookUrl is not set.", alias="gdprContactEmail")
     access_token_format: Optional[StrictStr] = Field(default=None, description="Format of the access tokens that the client receives.", alias="accessTokenFormat")
     token_endpoint_auth_method: Optional[StrictStr] = Field(default=None, description="How the client authenticates at the token endpoint. client_secret_post is stored as client_secret_basic (both are accepted). A public client cannot use private_key_jwt; with a secret method it is stored as none. private_key_jwt needs jwksUri or jwks.", alias="tokenEndpointAuthMethod")
     jwks_uri: Optional[StrictStr] = Field(default=None, description="https address of the client's public keys.", alias="jwksUri")
@@ -52,7 +54,7 @@ class OAuthClientWrite(BaseModel):
     token_exchange_enabled: Optional[StrictBool] = Field(default=None, description="Allow token exchange (RFC 8693) for this client.", alias="tokenExchangeEnabled")
     audience_uris: Optional[Annotated[List[Annotated[str, Field(strict=True, max_length=2048)]], Field(max_length=20)]] = Field(default=None, description="Resource indicators (RFC 8707) that the client may request with resource: https (http for localhost and private networks), no fragment. An entry that ends with / also allows the addresses below it. null or [] = any.", alias="audienceUris")
     authorization_details_types: Optional[List[StrictStr]] = Field(default=None, description="The organization's authorization details types (RFC 9396) that the client may request with authorization_details in a user sign-in. Only types that the organization defined; null or [] = none.", alias="authorizationDetailsTypes")
-    __properties: ClassVar[List[str]] = ["name", "redirectUris", "scopes", "grantTypes", "isConfidential", "requiresPkce", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "audienceUris", "authorizationDetailsTypes"]
+    __properties: ClassVar[List[str]] = ["name", "redirectUris", "scopes", "grantTypes", "isConfidential", "requiresPkce", "cibaEnabled", "allowedOrigins", "postLogoutRedirectUris", "frontchannelLogoutUri", "backchannelLogoutUri", "gdprWebhookUrl", "gdprContactEmail", "accessTokenFormat", "tokenEndpointAuthMethod", "jwksUri", "jwks", "fapiMode", "requirePar", "dpopBoundAccessTokens", "attestationBasedAuthEnabled", "attesterIssuer", "attesterJwksUri", "tokenExchangeEnabled", "audienceUris", "authorizationDetailsTypes"]
 
     # `access_token_format` is one of: 'opaque', 'jwt'. Another value is kept as it is: a newer server can send it.
 
@@ -119,6 +121,16 @@ class OAuthClientWrite(BaseModel):
         if self.backchannel_logout_uri is None and "backchannel_logout_uri" in self.model_fields_set:
             _dict['backchannelLogoutUri'] = None
 
+        # set to None if gdpr_webhook_url (nullable) is None
+        # and model_fields_set contains the field
+        if self.gdpr_webhook_url is None and "gdpr_webhook_url" in self.model_fields_set:
+            _dict['gdprWebhookUrl'] = None
+
+        # set to None if gdpr_contact_email (nullable) is None
+        # and model_fields_set contains the field
+        if self.gdpr_contact_email is None and "gdpr_contact_email" in self.model_fields_set:
+            _dict['gdprContactEmail'] = None
+
         # set to None if jwks_uri (nullable) is None
         # and model_fields_set contains the field
         if self.jwks_uri is None and "jwks_uri" in self.model_fields_set:
@@ -172,6 +184,8 @@ class OAuthClientWrite(BaseModel):
             "postLogoutRedirectUris": obj.get("postLogoutRedirectUris"),
             "frontchannelLogoutUri": obj.get("frontchannelLogoutUri"),
             "backchannelLogoutUri": obj.get("backchannelLogoutUri"),
+            "gdprWebhookUrl": obj.get("gdprWebhookUrl"),
+            "gdprContactEmail": obj.get("gdprContactEmail"),
             "accessTokenFormat": obj.get("accessTokenFormat"),
             "tokenEndpointAuthMethod": obj.get("tokenEndpointAuthMethod"),
             "jwksUri": obj.get("jwksUri"),

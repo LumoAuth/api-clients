@@ -869,7 +869,7 @@ public class AdminSessionsApi {
 
     /**
      * Revoke every session in the organization
-     * Signs out all users. Requires &#x60;confirm: true&#x60; in the body.
+     * Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires &#x60;confirm: true&#x60; in the body, as a JSON boolean.
      * @param orgId  (required)
      * @param adminSessionsRevokeAllRequest  (required)
      * @return AdminSessionsRevokeAllResponse
@@ -889,7 +889,7 @@ public class AdminSessionsApi {
 
     /**
      * Revoke every session in the organization
-     * Signs out all users. Requires &#x60;confirm: true&#x60; in the body.
+     * Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires &#x60;confirm: true&#x60; in the body, as a JSON boolean.
      * @param orgId  (required)
      * @param adminSessionsRevokeAllRequest  (required)
      * @return ApiResponse&lt;AdminSessionsRevokeAllResponse&gt;
@@ -910,7 +910,7 @@ public class AdminSessionsApi {
 
     /**
      * Revoke every session in the organization (asynchronously)
-     * Signs out all users. Requires &#x60;confirm: true&#x60; in the body.
+     * Signs out all users whose permissions the caller also holds, and tells the applications that they signed in to (back-channel logout). The others stay signed in and are reported. Requires &#x60;confirm: true&#x60; in the body, as a JSON boolean.
      * @param orgId  (required)
      * @param adminSessionsRevokeAllRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

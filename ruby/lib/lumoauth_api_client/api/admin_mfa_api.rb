@@ -224,7 +224,7 @@ module LumoAuthApiClient
     end
 
     # Issue a temporary access code
-    # Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token).
+    # Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token). Organization API keys are not subject to this check.
     # @param org_id [String] 
     # @param user_id [String] 
     # @param issue_temporary_access_code_request [IssueTemporaryAccessCodeRequest] 
@@ -236,7 +236,7 @@ module LumoAuthApiClient
     end
 
     # Issue a temporary access code
-    # Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token).
+    # Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token). Organization API keys are not subject to this check.
     # @param org_id [String] 
     # @param user_id [String] 
     # @param issue_temporary_access_code_request [IssueTemporaryAccessCodeRequest] 

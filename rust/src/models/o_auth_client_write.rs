@@ -44,6 +44,12 @@ pub struct OAuthClientWrite {
     /// OIDC Back-Channel Logout 1.0: an https address without a fragment. Logout tokens are sent only to public addresses.
     #[serde(rename = "backchannelLogoutUri", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub backchannel_logout_uri: Option<Option<String>>,
+    /// https address that receives a POST request when the data of a user of this client was erased, corrected or restricted (GDPR Article 19). The notice names the user id only. Sent only to public addresses.
+    #[serde(rename = "gdprWebhookUrl", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub gdpr_webhook_url: Option<Option<String>>,
+    /// Mailbox for the same notices, used when gdprWebhookUrl is not set.
+    #[serde(rename = "gdprContactEmail", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub gdpr_contact_email: Option<Option<String>>,
     /// Format of the access tokens that the client receives.
     #[serde(rename = "accessTokenFormat", skip_serializing_if = "Option::is_none")]
     pub access_token_format: Option<AccessTokenFormat>,
@@ -99,6 +105,8 @@ impl OAuthClientWrite {
             post_logout_redirect_uris: None,
             frontchannel_logout_uri: None,
             backchannel_logout_uri: None,
+            gdpr_webhook_url: None,
+            gdpr_contact_email: None,
             access_token_format: None,
             token_endpoint_auth_method: None,
             jwks_uri: None,

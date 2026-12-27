@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,8 +29,9 @@ class AdminAuditLogsExportResponseMeta(BaseModel):
     AdminAuditLogsExportResponseMeta
     """ # noqa: E501
     total: Optional[StrictInt] = None
+    truncated: Optional[StrictBool] = Field(default=None, description="True when older entries match too and are not in the export.")
     exported_at: Optional[datetime] = Field(default=None, alias="exportedAt")
-    __properties: ClassVar[List[str]] = ["total", "exportedAt"]
+    __properties: ClassVar[List[str]] = ["total", "truncated", "exportedAt"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -84,6 +85,7 @@ class AdminAuditLogsExportResponseMeta(BaseModel):
 
         _obj = cls.model_validate({
             "total": obj.get("total"),
+            "truncated": obj.get("truncated"),
             "exportedAt": obj.get("exportedAt")
         })
         return _obj

@@ -175,7 +175,7 @@ export const AdminMfaApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token).
+         * Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token). Organization API keys are not subject to this check.
          * @summary Issue a temporary access code
          * @param {string} orgId 
          * @param {string} userId 
@@ -369,7 +369,7 @@ export const AdminMfaApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token).
+         * Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token). Organization API keys are not subject to this check.
          * @summary Issue a temporary access code
          * @param {string} orgId 
          * @param {string} userId 
@@ -452,7 +452,7 @@ export const AdminMfaApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.getMfaPolicy(requestParameters.orgId, options).then((request) => request(axios, basePath));
         },
         /**
-         * Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token).
+         * Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token). Organization API keys are not subject to this check.
          * @summary Issue a temporary access code
          * @param {AdminMfaApiIssueTemporaryAccessCodeRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -521,7 +521,7 @@ export interface AdminMfaApiInterface {
     getMfaPolicy(requestParameters: AdminMfaApiGetMfaPolicyRequest, options?: RawAxiosRequestConfig): AxiosPromise<GetMfaPolicyResponse>;
 
     /**
-     * Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token).
+     * Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token). Organization API keys are not subject to this check.
      * @summary Issue a temporary access code
      * @param {AdminMfaApiIssueTemporaryAccessCodeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -722,7 +722,7 @@ export class AdminMfaApi extends BaseAPI implements AdminMfaApiInterface {
     }
 
     /**
-     * Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token).
+     * Admin-assisted recovery (REC-006/007). The code satisfies the second factor once (or until it expires) and only lets the user enroll new factors. Requires a reason; audited as mfa.tap.issued and notified to the user. Signed-in admins must have passed MFA in the last 10 minutes (send X-MFA-Challenge with an approved step-up challenge when calling with a user token). Organization API keys are not subject to this check.
      * @summary Issue a temporary access code
      * @param {AdminMfaApiIssueTemporaryAccessCodeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

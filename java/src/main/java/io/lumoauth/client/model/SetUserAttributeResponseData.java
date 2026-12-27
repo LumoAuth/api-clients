@@ -50,7 +50,7 @@ import io.lumoauth.client.JSON;
 /**
  * SetUserAttributeResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
 public class SetUserAttributeResponseData {
   public static final String SERIALIZED_NAME_USER_ID = "userId";
   @SerializedName(SERIALIZED_NAME_USER_ID)
@@ -66,6 +66,11 @@ public class SetUserAttributeResponseData {
   @SerializedName(SERIALIZED_NAME_VALUE)
   @javax.annotation.Nullable
   private Object value = null;
+
+  public static final String SERIALIZED_NAME_DEFINED = "defined";
+  @SerializedName(SERIALIZED_NAME_DEFINED)
+  @javax.annotation.Nullable
+  private Boolean defined;
 
   public SetUserAttributeResponseData() {
   }
@@ -127,6 +132,25 @@ public class SetUserAttributeResponseData {
   }
 
 
+  public SetUserAttributeResponseData defined(@javax.annotation.Nullable Boolean defined) {
+    this.defined = defined;
+    return this;
+  }
+
+  /**
+   * Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as &#x60;user.trait_&lt;slug&gt;&#x60;.
+   * @return defined
+   */
+  @javax.annotation.Nullable
+  public Boolean getDefined() {
+    return defined;
+  }
+
+  public void setDefined(@javax.annotation.Nullable Boolean defined) {
+    this.defined = defined;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -139,7 +163,8 @@ public class SetUserAttributeResponseData {
     SetUserAttributeResponseData setUserAttributeResponseData = (SetUserAttributeResponseData) o;
     return Objects.equals(this.userId, setUserAttributeResponseData.userId) &&
         Objects.equals(this.attributeSlug, setUserAttributeResponseData.attributeSlug) &&
-        Objects.equals(this.value, setUserAttributeResponseData.value);
+        Objects.equals(this.value, setUserAttributeResponseData.value) &&
+        Objects.equals(this.defined, setUserAttributeResponseData.defined);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -148,7 +173,7 @@ public class SetUserAttributeResponseData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(userId, attributeSlug, value);
+    return Objects.hash(userId, attributeSlug, value, defined);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -165,6 +190,7 @@ public class SetUserAttributeResponseData {
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    attributeSlug: ").append(toIndentedString(attributeSlug)).append("\n");
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
+    sb.append("    defined: ").append(toIndentedString(defined)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -186,7 +212,7 @@ public class SetUserAttributeResponseData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("userId", "attributeSlug", "value"));
+    openapiFields = new HashSet<String>(Arrays.asList("userId", "attributeSlug", "value", "defined"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

@@ -27,6 +27,12 @@ export interface AdminAuditLogsExportResponseMeta {
      */
     'total'?: number;
     /**
+     * True when older entries match too and are not in the export.
+     * @type {boolean}
+     * @memberof AdminAuditLogsExportResponseMeta
+     */
+    'truncated'?: boolean;
+    /**
      * 
      * @type {string}
      * @memberof AdminAuditLogsExportResponseMeta

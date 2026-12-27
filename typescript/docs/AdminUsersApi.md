@@ -1748,7 +1748,7 @@ const { status, data } = await apiInstance.updateUserGroups(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateUserRoles**
-> UpdateUserRolesResponse updateUserRoles(adminGroupsUpdateRolesRequest)
+> UpdateUserRolesResponse updateUserRoles(updateUserRolesRequest)
 
 
 ### Example
@@ -1757,7 +1757,7 @@ const { status, data } = await apiInstance.updateUserGroups(
 import {
     AdminUsersApi,
     Configuration,
-    AdminGroupsUpdateRolesRequest
+    UpdateUserRolesRequest
 } from '@lumoauth/api-client';
 
 const configuration = new Configuration();
@@ -1765,12 +1765,12 @@ const apiInstance = new AdminUsersApi(configuration);
 
 let orgId: string; // (default to undefined)
 let userId: string; // (default to undefined)
-let adminGroupsUpdateRolesRequest: AdminGroupsUpdateRolesRequest; //
+let updateUserRolesRequest: UpdateUserRolesRequest; //
 
 const { status, data } = await apiInstance.updateUserRoles(
     orgId,
     userId,
-    adminGroupsUpdateRolesRequest
+    updateUserRolesRequest
 );
 ```
 
@@ -1778,7 +1778,7 @@ const { status, data } = await apiInstance.updateUserRoles(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **adminGroupsUpdateRolesRequest** | **AdminGroupsUpdateRolesRequest**|  | |
+| **updateUserRolesRequest** | **UpdateUserRolesRequest**|  | |
 | **orgId** | [**string**] |  | defaults to undefined|
 | **userId** | [**string**] |  | defaults to undefined|
 

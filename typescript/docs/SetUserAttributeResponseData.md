@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **userId** | **string** |  | [optional] [default to undefined]
 **attributeSlug** | **string** |  | [optional] [default to undefined]
 **value** | **any** | The stored value (any JSON type) | [optional] [default to undefined]
+**defined** | **boolean** | Whether a user attribute with this slug is defined. When false, the value is stored as a trait that policies read only as &#x60;user.trait_&lt;slug&gt;&#x60;. | [optional] [default to undefined]
 
 ## Example
 
@@ -18,6 +19,7 @@ const instance: SetUserAttributeResponseData = {
     userId,
     attributeSlug,
     value,
+    defined,
 };
 ```
 

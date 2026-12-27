@@ -671,6 +671,7 @@ docs/UpdateUserGroupsRequest.md
 docs/UpdateUserGroupsResponse.md
 docs/UpdateUserRequest.md
 docs/UpdateUserResponse.md
+docs/UpdateUserRolesRequest.md
 docs/UpdateUserRolesResponse.md
 docs/User.md
 docs/UserRef.md
@@ -1385,6 +1386,7 @@ src/main/java/io/lumoauth/client/model/UpdateUserGroupsRequest.java
 src/main/java/io/lumoauth/client/model/UpdateUserGroupsResponse.java
 src/main/java/io/lumoauth/client/model/UpdateUserRequest.java
 src/main/java/io/lumoauth/client/model/UpdateUserResponse.java
+src/main/java/io/lumoauth/client/model/UpdateUserRolesRequest.java
 src/main/java/io/lumoauth/client/model/UpdateUserRolesResponse.java
 src/main/java/io/lumoauth/client/model/User.java
 src/main/java/io/lumoauth/client/model/UserRef.java
@@ -2072,6 +2074,7 @@ src/test/java/io/lumoauth/client/model/UpdateUserGroupsRequestTest.java
 src/test/java/io/lumoauth/client/model/UpdateUserGroupsResponseTest.java
 src/test/java/io/lumoauth/client/model/UpdateUserRequestTest.java
 src/test/java/io/lumoauth/client/model/UpdateUserResponseTest.java
+src/test/java/io/lumoauth/client/model/UpdateUserRolesRequestTest.java
 src/test/java/io/lumoauth/client/model/UpdateUserRolesResponseTest.java
 src/test/java/io/lumoauth/client/model/UserRefTest.java
 src/test/java/io/lumoauth/client/model/UserSessionTest.java
