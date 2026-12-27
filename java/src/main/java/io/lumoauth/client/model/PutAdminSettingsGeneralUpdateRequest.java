@@ -48,7 +48,7 @@ import io.lumoauth.client.JSON;
 /**
  * PutAdminSettingsGeneralUpdateRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T02:24:57.957997949-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T07:56:58.662519420Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class PutAdminSettingsGeneralUpdateRequest {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -69,7 +69,7 @@ public class PutAdminSettingsGeneralUpdateRequest {
   }
 
   /**
-   * Name of the organization: one line, 1 to 255 characters, without \&quot;&lt;\&quot; or \&quot;&gt;\&quot;. Aliases: tenantName, display_name, displayName.
+   * Name of the organization: one line, 1 to 64 characters, without \&quot;&lt;\&quot;, \&quot;&gt;\&quot; or a link. Aliases: tenantName, display_name, displayName.
    * @return name
    */
   @javax.annotation.Nullable

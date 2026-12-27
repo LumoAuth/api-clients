@@ -662,7 +662,7 @@ const { status, data } = await apiInstance.adminOrganizationsCreate(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**201** | Organization created |  -  |
-|**400** | name missing, empty or over 100 characters; a slug that does not fit the rule; displayName over 255 characters; logoUrl not an absolute https URL |  -  |
+|**400** | name missing or empty; name or displayName over 64 characters or with a link; a slug that does not fit the rule; logoUrl not an absolute https URL |  -  |
 |**403** | plan_limit_reached: the plan allows no further customer organization |  -  |
 |**409** | The slug is taken |  -  |
 

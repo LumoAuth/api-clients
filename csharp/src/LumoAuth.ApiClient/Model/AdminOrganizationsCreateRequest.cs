@@ -41,9 +41,9 @@ namespace LumoAuth.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AdminOrganizationsCreateRequest" /> class.
         /// </summary>
-        /// <param name="name">At most 100 characters. (required).</param>
+        /// <param name="name">At most 64 characters, without a link. (required).</param>
         /// <param name="slug">Optional; derived from the name when left out. Lowercase letters, digits and hyphens..</param>
-        /// <param name="displayName">At most 255 characters..</param>
+        /// <param name="displayName">At most 64 characters, without a link..</param>
         /// <param name="description">description.</param>
         /// <param name="logoUrl">Absolute https URL..</param>
         /// <param name="metadata">metadata.</param>
@@ -65,9 +65,9 @@ namespace LumoAuth.ApiClient.Model
         }
 
         /// <summary>
-        /// At most 100 characters.
+        /// At most 64 characters, without a link.
         /// </summary>
-        /// <value>At most 100 characters.</value>
+        /// <value>At most 64 characters, without a link.</value>
         /*
         <example>Northwind Traders</example>
         */
@@ -82,9 +82,9 @@ namespace LumoAuth.ApiClient.Model
         public string Slug { get; set; }
 
         /// <summary>
-        /// At most 255 characters.
+        /// At most 64 characters, without a link.
         /// </summary>
-        /// <value>At most 255 characters.</value>
+        /// <value>At most 64 characters, without a link.</value>
         [DataMember(Name = "displayName", EmitDefaultValue = true)]
         public string DisplayName { get; set; }
 

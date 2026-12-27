@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | At most 100 characters. | 
+**Name** | **string** | At most 64 characters, without a link. | 
 **Slug** | Pointer to **string** | Optional; derived from the name when left out. Lowercase letters, digits and hyphens. | [optional] 
-**DisplayName** | Pointer to **NullableString** | At most 255 characters. | [optional] 
+**DisplayName** | Pointer to **NullableString** | At most 64 characters, without a link. | [optional] 
 **Description** | Pointer to **NullableString** |  | [optional] 
 **LogoUrl** | Pointer to **NullableString** | Absolute https URL. | [optional] 
 **Metadata** | Pointer to **map[string]interface{}** |  | [optional] 
