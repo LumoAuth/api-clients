@@ -50,7 +50,7 @@ import io.lumoauth.client.JSON;
 /**
  * AdminAgentStopsKillSwitchTestLastResponseData
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T00:50:41.098244100Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AdminAgentStopsKillSwitchTestLastResponseData {
   public static final String SERIALIZED_NAME_AT = "at";
   @SerializedName(SERIALIZED_NAME_AT)
