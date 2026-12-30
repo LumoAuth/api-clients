@@ -49,7 +49,7 @@ import io.lumoauth.client.JSON;
 /**
  * PoppyVerifyResultSession
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T09:32:03.180250516Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class PoppyVerifyResultSession {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
