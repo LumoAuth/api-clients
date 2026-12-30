@@ -4,6 +4,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**admin_mcp_local_servers_ready**](AdminMcpApi.md#admin_mcp_local_servers_ready) | **POST** /orgs/{orgId}/api/v1/admin/mcp/local-servers | Register an MCP server on localhost, or get a new key for it |
 | [**admin_mcp_servers_create**](AdminMcpApi.md#admin_mcp_servers_create) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server |
 | [**admin_mcp_servers_delete**](AdminMcpApi.md#admin_mcp_servers_delete) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Delete an MCP server |
 | [**admin_mcp_servers_get**](AdminMcpApi.md#admin_mcp_servers_get) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Get an MCP server |
@@ -21,6 +22,82 @@ All URIs are relative to *https://app.lumoauth.dev*
 | [**admin_mcp_servers_user_grants_set**](AdminMcpApi.md#admin_mcp_servers_user_grants_set) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Set the tools of an MCP server that a user may call |
 | [**patch_admin_mcp_servers_update**](AdminMcpApi.md#patch_admin_mcp_servers_update) | **PATCH** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server |
 | [**put_admin_mcp_servers_update**](AdminMcpApi.md#put_admin_mcp_servers_update) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server (same as PATCH: only the fields that are sent change) |
+
+
+## admin_mcp_local_servers_ready
+
+> <AdminMcpLocalServersReadyResponse> admin_mcp_local_servers_ready(org_id, admin_mcp_local_servers_ready_request)
+
+Register an MCP server on localhost, or get a new key for it
+
+Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. `npx lumoauth dev` uses this call. A public address is registered with POST /admin/mcp/servers.
+
+### Examples
+
+```ruby
+require 'time'
+require 'lumoauth_api_client'
+# setup authorization
+LumoAuthApiClient.configure do |config|
+  # Configure API key authorization: ApiKeyAuth
+  config.api_key['X-API-Key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-API-Key'] = 'Bearer'
+
+  # Configure Bearer authorization (JWT): BearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = LumoAuthApiClient::AdminMcpApi.new
+org_id = 'org_id_example' # String | 
+admin_mcp_local_servers_ready_request = LumoAuthApiClient::AdminMcpLocalServersReadyRequest.new({resource_uri: 'http://localhost:8080/mcp'}) # AdminMcpLocalServersReadyRequest | 
+
+begin
+  # Register an MCP server on localhost, or get a new key for it
+  result = api_instance.admin_mcp_local_servers_ready(org_id, admin_mcp_local_servers_ready_request)
+  p result
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminMcpApi->admin_mcp_local_servers_ready: #{e}"
+end
+```
+
+#### Using the admin_mcp_local_servers_ready_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AdminMcpLocalServersReadyResponse>, Integer, Hash)> admin_mcp_local_servers_ready_with_http_info(org_id, admin_mcp_local_servers_ready_request)
+
+```ruby
+begin
+  # Register an MCP server on localhost, or get a new key for it
+  data, status_code, headers = api_instance.admin_mcp_local_servers_ready_with_http_info(org_id, admin_mcp_local_servers_ready_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AdminMcpLocalServersReadyResponse>
+rescue LumoAuthApiClient::ApiError => e
+  puts "Error when calling AdminMcpApi->admin_mcp_local_servers_ready_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **org_id** | **String** |  |  |
+| **admin_mcp_local_servers_ready_request** | [**AdminMcpLocalServersReadyRequest**](AdminMcpLocalServersReadyRequest.md) |  |  |
+
+### Return type
+
+[**AdminMcpLocalServersReadyResponse**](AdminMcpLocalServersReadyResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 
 ## admin_mcp_servers_create

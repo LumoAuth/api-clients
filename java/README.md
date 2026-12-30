@@ -12,7 +12,7 @@
 
 LumoAuth API
 - API version: 1.0.0
-  - Build date: 2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]
+  - Build date: 2026-12-30T18:19:36.207672523Z[Etc/UTC]
   - Generator version: 7.14.0
 
 LumoAuth REST API — authentication, authorization, agent registry,
@@ -279,6 +279,7 @@ Class | Method | HTTP request | Description
 *AdminLumoTetherApi* | [**adminTetherTokensDelete**](docs/AdminLumoTetherApi.md#adminTetherTokensDelete) | **DELETE** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token
 *AdminLumoTetherApi* | [**adminTetherTokensList**](docs/AdminLumoTetherApi.md#adminTetherTokensList) | **GET** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens
 *AdminLumoTetherApi* | [**adminTetherTokensRevoke**](docs/AdminLumoTetherApi.md#adminTetherTokensRevoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token
+*AdminMcpApi* | [**adminMcpLocalServersReady**](docs/AdminMcpApi.md#adminMcpLocalServersReady) | **POST** /orgs/{orgId}/api/v1/admin/mcp/local-servers | Register an MCP server on localhost, or get a new key for it
 *AdminMcpApi* | [**adminMcpServersCreate**](docs/AdminMcpApi.md#adminMcpServersCreate) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server
 *AdminMcpApi* | [**adminMcpServersDelete**](docs/AdminMcpApi.md#adminMcpServersDelete) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Delete an MCP server
 *AdminMcpApi* | [**adminMcpServersGet**](docs/AdminMcpApi.md#adminMcpServersGet) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Get an MCP server
@@ -724,6 +725,9 @@ Class | Method | HTTP request | Description
  - [AdminInitialAccessTokensCreateResponseData](docs/AdminInitialAccessTokensCreateResponseData.md)
  - [AdminInitialAccessTokensListResponse](docs/AdminInitialAccessTokensListResponse.md)
  - [AdminInitialAccessTokensListResponseDataItem](docs/AdminInitialAccessTokensListResponseDataItem.md)
+ - [AdminMcpLocalServersReadyRequest](docs/AdminMcpLocalServersReadyRequest.md)
+ - [AdminMcpLocalServersReadyResponse](docs/AdminMcpLocalServersReadyResponse.md)
+ - [AdminMcpLocalServersReadyResponseData](docs/AdminMcpLocalServersReadyResponseData.md)
  - [AdminMcpServersCreateResponse](docs/AdminMcpServersCreateResponse.md)
  - [AdminMcpServersGetResponse](docs/AdminMcpServersGetResponse.md)
  - [AdminMcpServersGrantsListResponse](docs/AdminMcpServersGrantsListResponse.md)

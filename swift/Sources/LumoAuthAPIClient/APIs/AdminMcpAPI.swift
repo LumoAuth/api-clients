@@ -13,6 +13,52 @@ import AnyCodable
 open class AdminMcpAPI {
 
     /**
+     Register an MCP server on localhost, or get a new key for it
+     
+     - parameter orgId: (path)  
+     - parameter adminMcpLocalServersReadyRequest: (body)  
+     - returns: AdminMcpLocalServersReadyResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func adminMcpLocalServersReady(orgId: String, adminMcpLocalServersReadyRequest: AdminMcpLocalServersReadyRequest) async throws -> AdminMcpLocalServersReadyResponse {
+        return try await adminMcpLocalServersReadyWithRequestBuilder(orgId: orgId, adminMcpLocalServersReadyRequest: adminMcpLocalServersReadyRequest).execute().body
+    }
+
+    /**
+     Register an MCP server on localhost, or get a new key for it
+     - POST /orgs/{orgId}/api/v1/admin/mcp/local-servers
+     - Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. `npx lumoauth dev` uses this call. A public address is registered with POST /admin/mcp/servers.
+     - API Key:
+       - type: apiKey X-API-Key (HEADER)
+       - name: ApiKeyAuth
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - parameter orgId: (path)  
+     - parameter adminMcpLocalServersReadyRequest: (body)  
+     - returns: RequestBuilder<AdminMcpLocalServersReadyResponse> 
+     */
+    open class func adminMcpLocalServersReadyWithRequestBuilder(orgId: String, adminMcpLocalServersReadyRequest: AdminMcpLocalServersReadyRequest) throws -> RequestBuilder<AdminMcpLocalServersReadyResponse> {
+        var localVariablePath = "/orgs/{orgId}/api/v1/admin/mcp/local-servers"
+        let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = LumoAuthAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminMcpLocalServersReadyRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AdminMcpLocalServersReadyResponse>.Type = LumoAuthAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Register an MCP server
      
      - parameter orgId: (path)  

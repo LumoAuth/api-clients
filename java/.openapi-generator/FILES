@@ -154,6 +154,9 @@ docs/AdminInitialAccessTokensListResponse.md
 docs/AdminInitialAccessTokensListResponseDataItem.md
 docs/AdminLumoTetherApi.md
 docs/AdminMcpApi.md
+docs/AdminMcpLocalServersReadyRequest.md
+docs/AdminMcpLocalServersReadyResponse.md
+docs/AdminMcpLocalServersReadyResponseData.md
 docs/AdminMcpServersCreateResponse.md
 docs/AdminMcpServersGetResponse.md
 docs/AdminMcpServersGrantsListResponse.md
@@ -891,6 +894,9 @@ src/main/java/io/lumoauth/client/model/AdminInitialAccessTokensCreateResponse.ja
 src/main/java/io/lumoauth/client/model/AdminInitialAccessTokensCreateResponseData.java
 src/main/java/io/lumoauth/client/model/AdminInitialAccessTokensListResponse.java
 src/main/java/io/lumoauth/client/model/AdminInitialAccessTokensListResponseDataItem.java
+src/main/java/io/lumoauth/client/model/AdminMcpLocalServersReadyRequest.java
+src/main/java/io/lumoauth/client/model/AdminMcpLocalServersReadyResponse.java
+src/main/java/io/lumoauth/client/model/AdminMcpLocalServersReadyResponseData.java
 src/main/java/io/lumoauth/client/model/AdminMcpServersCreateResponse.java
 src/main/java/io/lumoauth/client/model/AdminMcpServersGetResponse.java
 src/main/java/io/lumoauth/client/model/AdminMcpServersGrantsListResponse.java
@@ -1579,6 +1585,9 @@ src/test/java/io/lumoauth/client/model/AdminInitialAccessTokensCreateResponseDat
 src/test/java/io/lumoauth/client/model/AdminInitialAccessTokensCreateResponseTest.java
 src/test/java/io/lumoauth/client/model/AdminInitialAccessTokensListResponseDataItemTest.java
 src/test/java/io/lumoauth/client/model/AdminInitialAccessTokensListResponseTest.java
+src/test/java/io/lumoauth/client/model/AdminMcpLocalServersReadyRequestTest.java
+src/test/java/io/lumoauth/client/model/AdminMcpLocalServersReadyResponseDataTest.java
+src/test/java/io/lumoauth/client/model/AdminMcpLocalServersReadyResponseTest.java
 src/test/java/io/lumoauth/client/model/AdminMcpServersCreateResponseTest.java
 src/test/java/io/lumoauth/client/model/AdminMcpServersGetResponseTest.java
 src/test/java/io/lumoauth/client/model/AdminMcpServersGrantsListResponseDataItemTest.java

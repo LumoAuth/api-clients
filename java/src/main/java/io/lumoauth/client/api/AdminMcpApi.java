@@ -27,6 +27,8 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import io.lumoauth.client.model.AdminMcpLocalServersReadyRequest;
+import io.lumoauth.client.model.AdminMcpLocalServersReadyResponse;
 import io.lumoauth.client.model.AdminMcpServersCreateResponse;
 import io.lumoauth.client.model.AdminMcpServersGetResponse;
 import io.lumoauth.client.model.AdminMcpServersGrantsListResponse;
@@ -89,6 +91,155 @@ public class AdminMcpApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for adminMcpLocalServersReady
+     * @param orgId  (required)
+     * @param adminMcpLocalServersReadyRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The server existed; new key </td><td>  -  </td></tr>
+        <tr><td> 201 </td><td> Server registered </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> resource_uri is not a loopback address, or an unknown preset </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The address belongs to a server that is not in local development mode </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpLocalServersReadyCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = adminMcpLocalServersReadyRequest;
+
+        // create path and map variables
+        String localVarPath = "/orgs/{orgId}/api/v1/admin/mcp/local-servers"
+            .replace("{" + "orgId" + "}", localVarApiClient.escapePathParameter("orgId", orgId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "ApiKeyAuth", "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call adminMcpLocalServersReadyValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'orgId' is set
+        if (orgId == null) {
+            throw new ApiException("Missing the required parameter 'orgId' when calling adminMcpLocalServersReady(Async)");
+        }
+
+        // verify the required parameter 'adminMcpLocalServersReadyRequest' is set
+        if (adminMcpLocalServersReadyRequest == null) {
+            throw new ApiException("Missing the required parameter 'adminMcpLocalServersReadyRequest' when calling adminMcpLocalServersReady(Async)");
+        }
+
+        return adminMcpLocalServersReadyCall(orgId, adminMcpLocalServersReadyRequest, _callback);
+
+    }
+
+    /**
+     * Register an MCP server on localhost, or get a new key for it
+     * Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. &#x60;npx lumoauth dev&#x60; uses this call. A public address is registered with POST /admin/mcp/servers.
+     * @param orgId  (required)
+     * @param adminMcpLocalServersReadyRequest  (required)
+     * @return AdminMcpLocalServersReadyResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The server existed; new key </td><td>  -  </td></tr>
+        <tr><td> 201 </td><td> Server registered </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> resource_uri is not a loopback address, or an unknown preset </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The address belongs to a server that is not in local development mode </td><td>  -  </td></tr>
+     </table>
+     */
+    public AdminMcpLocalServersReadyResponse adminMcpLocalServersReady(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest) throws ApiException {
+        ApiResponse<AdminMcpLocalServersReadyResponse> localVarResp = adminMcpLocalServersReadyWithHttpInfo(orgId, adminMcpLocalServersReadyRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Register an MCP server on localhost, or get a new key for it
+     * Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. &#x60;npx lumoauth dev&#x60; uses this call. A public address is registered with POST /admin/mcp/servers.
+     * @param orgId  (required)
+     * @param adminMcpLocalServersReadyRequest  (required)
+     * @return ApiResponse&lt;AdminMcpLocalServersReadyResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The server existed; new key </td><td>  -  </td></tr>
+        <tr><td> 201 </td><td> Server registered </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> resource_uri is not a loopback address, or an unknown preset </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The address belongs to a server that is not in local development mode </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AdminMcpLocalServersReadyResponse> adminMcpLocalServersReadyWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest) throws ApiException {
+        okhttp3.Call localVarCall = adminMcpLocalServersReadyValidateBeforeCall(orgId, adminMcpLocalServersReadyRequest, null);
+        Type localVarReturnType = new TypeToken<AdminMcpLocalServersReadyResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Register an MCP server on localhost, or get a new key for it (asynchronously)
+     * Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. &#x60;npx lumoauth dev&#x60; uses this call. A public address is registered with POST /admin/mcp/servers.
+     * @param orgId  (required)
+     * @param adminMcpLocalServersReadyRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The server existed; new key </td><td>  -  </td></tr>
+        <tr><td> 201 </td><td> Server registered </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> resource_uri is not a loopback address, or an unknown preset </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The address belongs to a server that is not in local development mode </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call adminMcpLocalServersReadyAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nonnull AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest, final ApiCallback<AdminMcpLocalServersReadyResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = adminMcpLocalServersReadyValidateBeforeCall(orgId, adminMcpLocalServersReadyRequest, _callback);
+        Type localVarReturnType = new TypeToken<AdminMcpLocalServersReadyResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for adminMcpServersCreate
      * @param orgId  (required)

@@ -4,6 +4,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**adminMcpLocalServersReady**](AdminMcpAPI.md#adminmcplocalserversready) | **POST** /orgs/{orgId}/api/v1/admin/mcp/local-servers | Register an MCP server on localhost, or get a new key for it
 [**adminMcpServersCreate**](AdminMcpAPI.md#adminmcpserverscreate) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server
 [**adminMcpServersDelete**](AdminMcpAPI.md#adminmcpserversdelete) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Delete an MCP server
 [**adminMcpServersGet**](AdminMcpAPI.md#adminmcpserversget) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Get an MCP server
@@ -22,6 +23,58 @@ Method | HTTP request | Description
 [**patchAdminMcpServersUpdate**](AdminMcpAPI.md#patchadminmcpserversupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server
 [**putAdminMcpServersUpdate**](AdminMcpAPI.md#putadminmcpserversupdate) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server (same as PATCH: only the fields that are sent change)
 
+
+# **adminMcpLocalServersReady**
+```swift
+    open class func adminMcpLocalServersReady(orgId: String, adminMcpLocalServersReadyRequest: AdminMcpLocalServersReadyRequest, completion: @escaping (_ data: AdminMcpLocalServersReadyResponse?, _ error: Error?) -> Void)
+```
+
+Register an MCP server on localhost, or get a new key for it
+
+Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. `npx lumoauth dev` uses this call. A public address is registered with POST /admin/mcp/servers.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import LumoAuthAPIClient
+
+let orgId = "orgId_example" // String | 
+let adminMcpLocalServersReadyRequest = AdminMcpLocalServersReadyRequest(resourceUri: "resourceUri_example", name: "name_example", toolPolicyPresets: ["toolPolicyPresets_example"]) // AdminMcpLocalServersReadyRequest | 
+
+// Register an MCP server on localhost, or get a new key for it
+AdminMcpAPI.adminMcpLocalServersReady(orgId: orgId, adminMcpLocalServersReadyRequest: adminMcpLocalServersReadyRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **String** |  | 
+ **adminMcpLocalServersReadyRequest** | [**AdminMcpLocalServersReadyRequest**](AdminMcpLocalServersReadyRequest.md) |  | 
+
+### Return type
+
+[**AdminMcpLocalServersReadyResponse**](AdminMcpLocalServersReadyResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **adminMcpServersCreate**
 ```swift

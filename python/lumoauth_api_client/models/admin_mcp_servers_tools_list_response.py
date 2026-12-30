@@ -38,7 +38,7 @@ class AdminMcpServersToolsListResponse(BaseModel):
     hash_form: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["data", "server_id", "pinning_mode", "kinds", "baseline_at", "hash_form"]
 
-    # `pinning_mode` is one of: 'enforce', 'record'. Another value is kept as it is: a newer server can send it.
+    # `pinning_mode` is one of: 'enforce', 'record', 'develop'. Another value is kept as it is: a newer server can send it.
 
     model_config = ConfigDict(
         populate_by_name=True,

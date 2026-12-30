@@ -245,6 +245,7 @@ Class | Method | HTTP request | Description
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_tokens_delete**](docs/AdminLumoTetherApi.md#admin_tether_tokens_delete) | **DELETE** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_tokens_list**](docs/AdminLumoTetherApi.md#admin_tether_tokens_list) | **GET** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_tokens_revoke**](docs/AdminLumoTetherApi.md#admin_tether_tokens_revoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token
+*LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_local_servers_ready**](docs/AdminMcpApi.md#admin_mcp_local_servers_ready) | **POST** /orgs/{orgId}/api/v1/admin/mcp/local-servers | Register an MCP server on localhost, or get a new key for it
 *LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_create**](docs/AdminMcpApi.md#admin_mcp_servers_create) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server
 *LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_delete**](docs/AdminMcpApi.md#admin_mcp_servers_delete) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Delete an MCP server
 *LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_get**](docs/AdminMcpApi.md#admin_mcp_servers_get) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Get an MCP server
@@ -690,6 +691,9 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::AdminInitialAccessTokensCreateResponseData](docs/AdminInitialAccessTokensCreateResponseData.md)
  - [LumoAuthApiClient::AdminInitialAccessTokensListResponse](docs/AdminInitialAccessTokensListResponse.md)
  - [LumoAuthApiClient::AdminInitialAccessTokensListResponseDataItem](docs/AdminInitialAccessTokensListResponseDataItem.md)
+ - [LumoAuthApiClient::AdminMcpLocalServersReadyRequest](docs/AdminMcpLocalServersReadyRequest.md)
+ - [LumoAuthApiClient::AdminMcpLocalServersReadyResponse](docs/AdminMcpLocalServersReadyResponse.md)
+ - [LumoAuthApiClient::AdminMcpLocalServersReadyResponseData](docs/AdminMcpLocalServersReadyResponseData.md)
  - [LumoAuthApiClient::AdminMcpServersCreateResponse](docs/AdminMcpServersCreateResponse.md)
  - [LumoAuthApiClient::AdminMcpServersGetResponse](docs/AdminMcpServersGetResponse.md)
  - [LumoAuthApiClient::AdminMcpServersGrantsListResponse](docs/AdminMcpServersGrantsListResponse.md)

@@ -50,7 +50,7 @@ import io.lumoauth.client.JSON;
 /**
  * Optional structured details shown on the approval card. Only the keys below are kept (others are dropped); every string is cleaned and shortened.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T18:19:36.207672523Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class CreateApprovalRequestMeta {
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)

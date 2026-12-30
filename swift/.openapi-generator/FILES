@@ -186,6 +186,9 @@ Sources/LumoAuthAPIClient/Models/AdminInitialAccessTokensCreateResponse.swift
 Sources/LumoAuthAPIClient/Models/AdminInitialAccessTokensCreateResponseData.swift
 Sources/LumoAuthAPIClient/Models/AdminInitialAccessTokensListResponse.swift
 Sources/LumoAuthAPIClient/Models/AdminInitialAccessTokensListResponseDataItem.swift
+Sources/LumoAuthAPIClient/Models/AdminMcpLocalServersReadyRequest.swift
+Sources/LumoAuthAPIClient/Models/AdminMcpLocalServersReadyResponse.swift
+Sources/LumoAuthAPIClient/Models/AdminMcpLocalServersReadyResponseData.swift
 Sources/LumoAuthAPIClient/Models/AdminMcpServersCreateResponse.swift
 Sources/LumoAuthAPIClient/Models/AdminMcpServersGetResponse.swift
 Sources/LumoAuthAPIClient/Models/AdminMcpServersGrantsListResponse.swift
@@ -855,6 +858,9 @@ docs/AdminInitialAccessTokensListResponse.md
 docs/AdminInitialAccessTokensListResponseDataItem.md
 docs/AdminLumoTetherAPI.md
 docs/AdminMcpAPI.md
+docs/AdminMcpLocalServersReadyRequest.md
+docs/AdminMcpLocalServersReadyResponse.md
+docs/AdminMcpLocalServersReadyResponseData.md
 docs/AdminMcpServersCreateResponse.md
 docs/AdminMcpServersGetResponse.md
 docs/AdminMcpServersGrantsListResponse.md

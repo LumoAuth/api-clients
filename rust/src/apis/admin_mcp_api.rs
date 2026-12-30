@@ -15,6 +15,15 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
+/// struct for typed errors of method [`admin_mcp_local_servers_ready`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AdminMcpLocalServersReadyError {
+    Status400(),
+    Status409(),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`admin_mcp_servers_create`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -163,6 +172,56 @@ pub enum PutAdminMcpServersUpdateError {
     UnknownValue(serde_json::Value),
 }
 
+
+/// Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. `npx lumoauth dev` uses this call. A public address is registered with POST /admin/mcp/servers.
+pub async fn admin_mcp_local_servers_ready(configuration: &configuration::Configuration, org_id: &str, admin_mcp_local_servers_ready_request: models::AdminMcpLocalServersReadyRequest) -> Result<models::AdminMcpLocalServersReadyResponse, Error<AdminMcpLocalServersReadyError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_org_id = org_id;
+    let p_admin_mcp_local_servers_ready_request = admin_mcp_local_servers_ready_request;
+
+    let uri_str = format!("{}/orgs/{orgId}/api/v1/admin/mcp/local-servers", configuration.base_path, orgId=crate::apis::encode_path_parameter("orgId", p_org_id)?);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("X-API-Key", value);
+    };
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_admin_mcp_local_servers_ready_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if status.is_success() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AdminMcpLocalServersReadyResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::AdminMcpLocalServersReadyResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<AdminMcpLocalServersReadyError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
 
 /// The `resource_uri` is stored and returned in canonical form: lower-case scheme and host, no default port, no trailing slash, no dot segments. Token requests match it in any equivalent spelling.
 pub async fn admin_mcp_servers_create(configuration: &configuration::Configuration, org_id: &str, mcp_server_write: models::McpServerWrite) -> Result<models::AdminMcpServersCreateResponse, Error<AdminMcpServersCreateError>> {
