@@ -48,7 +48,7 @@ import io.lumoauth.client.JSON;
 /**
  * The password rules that apply. A write is merged with the stored object. A named template sets its own rules; rules sent without a template make the policy custom.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T18:19:36.207672523Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AuthenticationSettingsPasswordPolicy {
   /**
    * Gets or Sets template

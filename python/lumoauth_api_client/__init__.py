@@ -202,6 +202,9 @@ __all__ = [
     "AdminInitialAccessTokensCreateResponseData",
     "AdminInitialAccessTokensListResponse",
     "AdminInitialAccessTokensListResponseDataItem",
+    "AdminMcpLocalServersReadyRequest",
+    "AdminMcpLocalServersReadyResponse",
+    "AdminMcpLocalServersReadyResponseData",
     "AdminMcpServersCreateResponse",
     "AdminMcpServersGetResponse",
     "AdminMcpServersGrantsListResponse",
@@ -906,6 +909,9 @@ from lumoauth_api_client.models.admin_initial_access_tokens_create_response impo
 from lumoauth_api_client.models.admin_initial_access_tokens_create_response_data import AdminInitialAccessTokensCreateResponseData as AdminInitialAccessTokensCreateResponseData
 from lumoauth_api_client.models.admin_initial_access_tokens_list_response import AdminInitialAccessTokensListResponse as AdminInitialAccessTokensListResponse
 from lumoauth_api_client.models.admin_initial_access_tokens_list_response_data_item import AdminInitialAccessTokensListResponseDataItem as AdminInitialAccessTokensListResponseDataItem
+from lumoauth_api_client.models.admin_mcp_local_servers_ready_request import AdminMcpLocalServersReadyRequest as AdminMcpLocalServersReadyRequest
+from lumoauth_api_client.models.admin_mcp_local_servers_ready_response import AdminMcpLocalServersReadyResponse as AdminMcpLocalServersReadyResponse
+from lumoauth_api_client.models.admin_mcp_local_servers_ready_response_data import AdminMcpLocalServersReadyResponseData as AdminMcpLocalServersReadyResponseData
 from lumoauth_api_client.models.admin_mcp_servers_create_response import AdminMcpServersCreateResponse as AdminMcpServersCreateResponse
 from lumoauth_api_client.models.admin_mcp_servers_get_response import AdminMcpServersGetResponse as AdminMcpServersGetResponse
 from lumoauth_api_client.models.admin_mcp_servers_grants_list_response import AdminMcpServersGrantsListResponse as AdminMcpServersGrantsListResponse

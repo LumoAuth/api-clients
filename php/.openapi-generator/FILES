@@ -175,6 +175,9 @@ docs/Model/AdminInitialAccessTokensCreateResponse.md
 docs/Model/AdminInitialAccessTokensCreateResponseData.md
 docs/Model/AdminInitialAccessTokensListResponse.md
 docs/Model/AdminInitialAccessTokensListResponseDataItem.md
+docs/Model/AdminMcpLocalServersReadyRequest.md
+docs/Model/AdminMcpLocalServersReadyResponse.md
+docs/Model/AdminMcpLocalServersReadyResponseData.md
 docs/Model/AdminMcpServersCreateResponse.md
 docs/Model/AdminMcpServersGetResponse.md
 docs/Model/AdminMcpServersGrantsListResponse.md
@@ -867,6 +870,9 @@ lib/Model/AdminInitialAccessTokensCreateResponse.php
 lib/Model/AdminInitialAccessTokensCreateResponseData.php
 lib/Model/AdminInitialAccessTokensListResponse.php
 lib/Model/AdminInitialAccessTokensListResponseDataItem.php
+lib/Model/AdminMcpLocalServersReadyRequest.php
+lib/Model/AdminMcpLocalServersReadyResponse.php
+lib/Model/AdminMcpLocalServersReadyResponseData.php
 lib/Model/AdminMcpServersCreateResponse.php
 lib/Model/AdminMcpServersGetResponse.php
 lib/Model/AdminMcpServersGrantsListResponse.php

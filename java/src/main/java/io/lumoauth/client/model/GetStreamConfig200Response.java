@@ -63,7 +63,7 @@ import com.google.gson.JsonParseException;
 
 import io.lumoauth.client.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T18:19:36.207672523Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class GetStreamConfig200Response extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(GetStreamConfig200Response.class.getName());
 

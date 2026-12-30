@@ -152,6 +152,9 @@ docs/AdminInitialAccessTokensListResponse.md
 docs/AdminInitialAccessTokensListResponseDataItem.md
 docs/AdminLumoTetherApi.md
 docs/AdminMcpApi.md
+docs/AdminMcpLocalServersReadyRequest.md
+docs/AdminMcpLocalServersReadyResponse.md
+docs/AdminMcpLocalServersReadyResponseData.md
 docs/AdminMcpServersCreateResponse.md
 docs/AdminMcpServersGetResponse.md
 docs/AdminMcpServersGrantsListResponse.md
@@ -866,6 +869,9 @@ src/models/admin_initial_access_tokens_create_response.rs
 src/models/admin_initial_access_tokens_create_response_data.rs
 src/models/admin_initial_access_tokens_list_response.rs
 src/models/admin_initial_access_tokens_list_response_data_item.rs
+src/models/admin_mcp_local_servers_ready_request.rs
+src/models/admin_mcp_local_servers_ready_response.rs
+src/models/admin_mcp_local_servers_ready_response_data.rs
 src/models/admin_mcp_servers_create_response.rs
 src/models/admin_mcp_servers_get_response.rs
 src/models/admin_mcp_servers_grants_list_response.rs

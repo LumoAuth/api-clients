@@ -5643,6 +5643,51 @@ paths:
       tags:
       - "Admin: Settings"
       x-symfony-route: api_admin_initial_access_tokens_delete
+  /orgs/{orgId}/api/v1/admin/mcp/local-servers:
+    post:
+      description: "Registers an MCP server whose Resource URI is a loopback address\
+        \ in local development mode, and returns its server key once. When the address\
+        \ is registered already and the server is in local development mode, the call\
+        \ changes no setting and returns a new key; the earlier key stays valid for\
+        \ 24 hours. `npx lumoauth dev` uses this call. A public address is registered\
+        \ with POST /admin/mcp/servers."
+      operationId: adminMcpLocalServersReady
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminMcpLocalServersReadyRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminMcpLocalServersReadyResponse"
+          description: The server existed; new key
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminMcpLocalServersReadyResponse"
+          description: Server registered
+        "400":
+          description: "resource_uri is not a loopback address, or an unknown preset"
+        "409":
+          description: The address belongs to a server that is not in local development
+            mode
+      summary: "Register an MCP server on localhost, or get a new key for it"
+      tags:
+      - "Admin: Mcp"
+      x-symfony-route: api_admin_mcp_local_servers_ready
   /orgs/{orgId}/api/v1/admin/mcp/servers:
     get:
       operationId: adminMcpServersList
@@ -25857,6 +25902,71 @@ components:
         data:
           $ref: "#/components/schemas/AdminInitialAccessTokensCreateResponseData"
       type: object
+    AdminMcpLocalServersReadyRequest:
+      example:
+        resource_uri: http://localhost:8080/mcp
+        name: Invoices
+        tool_policy_presets:
+        - read_everyone
+        - read_everyone
+      properties:
+        resource_uri:
+          description: "A loopback address: localhost, 127.0.0.1 or [::1]."
+          example: http://localhost:8080/mcp
+          format: uri
+          type: string
+        name:
+          description: Name of a new server. Ignored when the address is registered
+            already.
+          example: Invoices
+          type: string
+        tool_policy_presets:
+          description: "Rules of a new server. Without it, tools that only read are\
+            \ open to everyone who can sign in. Ignored when the address is registered\
+            \ already."
+          items:
+            enum:
+            - read_everyone
+            - writes_ask
+            - block_destructive
+            - block_admin
+            type: string
+          type: array
+      required:
+      - resource_uri
+      type: object
+    AdminMcpLocalServersReadyResponseData:
+      example:
+        created: true
+        resource_uri: resource_uri
+        name: name
+        server_id: server_id
+      properties:
+        server_id:
+          type: string
+        name:
+          type: string
+        resource_uri:
+          type: string
+        created:
+          description: false when the address was registered already
+          type: boolean
+      type: object
+    AdminMcpLocalServersReadyResponse:
+      example:
+        data:
+          created: true
+          resource_uri: resource_uri
+          name: name
+          server_id: server_id
+        server_key: server_key
+      properties:
+        data:
+          $ref: "#/components/schemas/AdminMcpLocalServersReadyResponseData"
+        server_key:
+          description: "lmsk_…: shown once. Set it as LUMOAUTH_MCP_SERVER_KEY."
+          type: string
+      type: object
     AdminMcpServersListResponse:
       example:
         pagination:
@@ -26690,6 +26800,7 @@ components:
           enum:
           - enforce
           - record
+          - develop
           type: string
         kinds:
           description: "The six kinds in the order of the LumoAuth Guard, with its\

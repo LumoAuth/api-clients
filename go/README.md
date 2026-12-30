@@ -240,6 +240,7 @@ Class | Method | HTTP request | Description
 *AdminLumoTetherAPI* | [**AdminTetherTokensDelete**](docs/AdminLumoTetherAPI.md#admintethertokensdelete) | **Delete** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token
 *AdminLumoTetherAPI* | [**AdminTetherTokensList**](docs/AdminLumoTetherAPI.md#admintethertokenslist) | **Get** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens
 *AdminLumoTetherAPI* | [**AdminTetherTokensRevoke**](docs/AdminLumoTetherAPI.md#admintethertokensrevoke) | **Post** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token
+*AdminMcpAPI* | [**AdminMcpLocalServersReady**](docs/AdminMcpAPI.md#adminmcplocalserversready) | **Post** /orgs/{orgId}/api/v1/admin/mcp/local-servers | Register an MCP server on localhost, or get a new key for it
 *AdminMcpAPI* | [**AdminMcpServersCreate**](docs/AdminMcpAPI.md#adminmcpserverscreate) | **Post** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server
 *AdminMcpAPI* | [**AdminMcpServersDelete**](docs/AdminMcpAPI.md#adminmcpserversdelete) | **Delete** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Delete an MCP server
 *AdminMcpAPI* | [**AdminMcpServersGet**](docs/AdminMcpAPI.md#adminmcpserversget) | **Get** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Get an MCP server
@@ -685,6 +686,9 @@ Class | Method | HTTP request | Description
  - [AdminInitialAccessTokensCreateResponseData](docs/AdminInitialAccessTokensCreateResponseData.md)
  - [AdminInitialAccessTokensListResponse](docs/AdminInitialAccessTokensListResponse.md)
  - [AdminInitialAccessTokensListResponseDataItem](docs/AdminInitialAccessTokensListResponseDataItem.md)
+ - [AdminMcpLocalServersReadyRequest](docs/AdminMcpLocalServersReadyRequest.md)
+ - [AdminMcpLocalServersReadyResponse](docs/AdminMcpLocalServersReadyResponse.md)
+ - [AdminMcpLocalServersReadyResponseData](docs/AdminMcpLocalServersReadyResponseData.md)
  - [AdminMcpServersCreateResponse](docs/AdminMcpServersCreateResponse.md)
  - [AdminMcpServersGetResponse](docs/AdminMcpServersGetResponse.md)
  - [AdminMcpServersGrantsListResponse](docs/AdminMcpServersGrantsListResponse.md)

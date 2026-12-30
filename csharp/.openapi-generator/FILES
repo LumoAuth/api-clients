@@ -153,6 +153,9 @@ docs/AdminInitialAccessTokensListResponse.md
 docs/AdminInitialAccessTokensListResponseDataItem.md
 docs/AdminLumoTetherApi.md
 docs/AdminMcpApi.md
+docs/AdminMcpLocalServersReadyRequest.md
+docs/AdminMcpLocalServersReadyResponse.md
+docs/AdminMcpLocalServersReadyResponseData.md
 docs/AdminMcpServersCreateResponse.md
 docs/AdminMcpServersGetResponse.md
 docs/AdminMcpServersGrantsListResponse.md
@@ -865,6 +868,9 @@ src/LumoAuth.ApiClient.Test/Model/AdminInitialAccessTokensCreateResponseDataTest
 src/LumoAuth.ApiClient.Test/Model/AdminInitialAccessTokensCreateResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/AdminInitialAccessTokensListResponseDataItemTests.cs
 src/LumoAuth.ApiClient.Test/Model/AdminInitialAccessTokensListResponseTests.cs
+src/LumoAuth.ApiClient.Test/Model/AdminMcpLocalServersReadyRequestTests.cs
+src/LumoAuth.ApiClient.Test/Model/AdminMcpLocalServersReadyResponseDataTests.cs
+src/LumoAuth.ApiClient.Test/Model/AdminMcpLocalServersReadyResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/AdminMcpServersCreateResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/AdminMcpServersGetResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/AdminMcpServersGrantsListResponseDataItemTests.cs
@@ -1572,6 +1578,9 @@ src/LumoAuth.ApiClient/Model/AdminInitialAccessTokensCreateResponse.cs
 src/LumoAuth.ApiClient/Model/AdminInitialAccessTokensCreateResponseData.cs
 src/LumoAuth.ApiClient/Model/AdminInitialAccessTokensListResponse.cs
 src/LumoAuth.ApiClient/Model/AdminInitialAccessTokensListResponseDataItem.cs
+src/LumoAuth.ApiClient/Model/AdminMcpLocalServersReadyRequest.cs
+src/LumoAuth.ApiClient/Model/AdminMcpLocalServersReadyResponse.cs
+src/LumoAuth.ApiClient/Model/AdminMcpLocalServersReadyResponseData.cs
 src/LumoAuth.ApiClient/Model/AdminMcpServersCreateResponse.cs
 src/LumoAuth.ApiClient/Model/AdminMcpServersGetResponse.cs
 src/LumoAuth.ApiClient/Model/AdminMcpServersGrantsListResponse.cs

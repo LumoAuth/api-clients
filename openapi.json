@@ -6955,6 +6955,64 @@
                 }
             }
         },
+        "/orgs/{orgId}/api/v1/admin/mcp/local-servers": {
+            "post": {
+                "tags": [
+                    "Admin: Mcp"
+                ],
+                "summary": "Register an MCP server on localhost, or get a new key for it",
+                "description": "Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. `npx lumoauth dev` uses this call. A public address is registered with POST /admin/mcp/servers.",
+                "operationId": "adminMcpLocalServersReady",
+                "parameters": [
+                    {
+                        "name": "orgId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminMcpLocalServersReadyRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The server existed; new key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminMcpLocalServersReadyResponse"
+                                }
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Server registered",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AdminMcpLocalServersReadyResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "resource_uri is not a loopback address, or an unknown preset"
+                    },
+                    "409": {
+                        "description": "The address belongs to a server that is not in local development mode"
+                    }
+                }
+            }
+        },
         "/orgs/{orgId}/api/v1/admin/mcp/servers": {
             "get": {
                 "tags": [
@@ -29124,6 +29182,68 @@
                 },
                 "type": "object"
             },
+            "AdminMcpLocalServersReadyRequest": {
+                "required": [
+                    "resource_uri"
+                ],
+                "properties": {
+                    "resource_uri": {
+                        "description": "A loopback address: localhost, 127.0.0.1 or [::1].",
+                        "type": "string",
+                        "format": "uri",
+                        "example": "http://localhost:8080/mcp"
+                    },
+                    "name": {
+                        "description": "Name of a new server. Ignored when the address is registered already.",
+                        "type": "string",
+                        "example": "Invoices"
+                    },
+                    "tool_policy_presets": {
+                        "description": "Rules of a new server. Without it, tools that only read are open to everyone who can sign in. Ignored when the address is registered already.",
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "read_everyone",
+                                "writes_ask",
+                                "block_destructive",
+                                "block_admin"
+                            ]
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "AdminMcpLocalServersReadyResponseData": {
+                "properties": {
+                    "server_id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "resource_uri": {
+                        "type": "string"
+                    },
+                    "created": {
+                        "description": "false when the address was registered already",
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "AdminMcpLocalServersReadyResponse": {
+                "properties": {
+                    "data": {
+                        "$ref": "#/components/schemas/AdminMcpLocalServersReadyResponseData"
+                    },
+                    "server_key": {
+                        "description": "lmsk_…: shown once. Set it as LUMOAUTH_MCP_SERVER_KEY.",
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
             "AdminMcpServersListResponse": {
                 "properties": {
                     "data": {
@@ -29632,7 +29752,8 @@
                         "type": "string",
                         "enum": [
                             "enforce",
-                            "record"
+                            "record",
+                            "develop"
                         ]
                     },
                     "kinds": {
