@@ -73,6 +73,9 @@ module LumoAuthApiClient
     # Result of the event: success, failure, pending or partial
     attr_accessor :status
 
+    # Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none
+    attr_accessor :error_code
+
     # Detailed responses only
     attr_accessor :status_reason
 
@@ -115,6 +118,7 @@ module LumoAuthApiClient
         :'session_id' => :'sessionId',
         :'request_id' => :'requestId',
         :'status' => :'status',
+        :'error_code' => :'errorCode',
         :'status_reason' => :'statusReason',
         :'old_value' => :'oldValue',
         :'new_value' => :'newValue',
@@ -160,6 +164,7 @@ module LumoAuthApiClient
         :'session_id' => :'String',
         :'request_id' => :'String',
         :'status' => :'String',
+        :'error_code' => :'String',
         :'status_reason' => :'String',
         :'old_value' => :'Hash<String, Object>',
         :'new_value' => :'Hash<String, Object>',
@@ -193,6 +198,7 @@ module LumoAuthApiClient
         :'session_id',
         :'request_id',
         :'status',
+        :'error_code',
         :'status_reason',
         :'old_value',
         :'new_value',
@@ -319,6 +325,10 @@ module LumoAuthApiClient
         self.status = attributes[:'status']
       end
 
+      if attributes.key?(:'error_code')
+        self.error_code = attributes[:'error_code']
+      end
+
       if attributes.key?(:'status_reason')
         self.status_reason = attributes[:'status_reason']
       end
@@ -422,6 +432,7 @@ module LumoAuthApiClient
           session_id == o.session_id &&
           request_id == o.request_id &&
           status == o.status &&
+          error_code == o.error_code &&
           status_reason == o.status_reason &&
           old_value == o.old_value &&
           new_value == o.new_value &&
@@ -438,7 +449,7 @@ module LumoAuthApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, created_at, event_type, action, severity, message, actor_id, actor_name, actor_type, auth_method, target_type, target_id, target_name, ip_address, trace_id, event_time, duration_ms, initiated_by, client_id, user_agent, geo_location, session_id, request_id, status, status_reason, old_value, new_value, changes, context].hash
+      [id, created_at, event_type, action, severity, message, actor_id, actor_name, actor_type, auth_method, target_type, target_id, target_name, ip_address, trace_id, event_time, duration_ms, initiated_by, client_id, user_agent, geo_location, session_id, request_id, status, error_code, status_reason, old_value, new_value, changes, context].hash
     end
 
     # Builds the object from hash

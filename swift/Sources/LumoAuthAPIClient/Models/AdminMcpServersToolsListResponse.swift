@@ -15,6 +15,7 @@ public struct AdminMcpServersToolsListResponse: Codable, JSONEncodable, Hashable
     public enum PinningMode: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case enforce = "enforce"
         case record = "record"
+        case develop = "develop"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var data: [AdminMcpServersToolsListResponseDataItem]?

@@ -52,12 +52,13 @@ class AuditLogEntry(BaseModel):
     session_id: Optional[StrictStr] = Field(default=None, description="Detailed responses only", alias="sessionId")
     request_id: Optional[StrictStr] = Field(default=None, description="Detailed responses only", alias="requestId")
     status: Optional[StrictStr] = Field(default=None, description="Result of the event: success, failure, pending or partial")
+    error_code: Optional[StrictStr] = Field(default=None, description="Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none", alias="errorCode")
     status_reason: Optional[StrictStr] = Field(default=None, description="Detailed responses only", alias="statusReason")
     old_value: Optional[Dict[str, Any]] = Field(default=None, description="Detailed responses only", alias="oldValue")
     new_value: Optional[Dict[str, Any]] = Field(default=None, description="Detailed responses only", alias="newValue")
     changes: Optional[Dict[str, Any]] = Field(default=None, description="Detailed responses only")
     context: Optional[Dict[str, Any]] = Field(default=None, description="Detailed responses only")
-    __properties: ClassVar[List[str]] = ["id", "createdAt", "eventType", "action", "severity", "message", "actorId", "actorName", "actorType", "authMethod", "targetType", "targetId", "targetName", "ipAddress", "traceId", "eventTime", "durationMs", "initiatedBy", "clientId", "userAgent", "geoLocation", "sessionId", "requestId", "status", "statusReason", "oldValue", "newValue", "changes", "context"]
+    __properties: ClassVar[List[str]] = ["id", "createdAt", "eventType", "action", "severity", "message", "actorId", "actorName", "actorType", "authMethod", "targetType", "targetId", "targetName", "ipAddress", "traceId", "eventTime", "durationMs", "initiatedBy", "clientId", "userAgent", "geoLocation", "sessionId", "requestId", "status", "errorCode", "statusReason", "oldValue", "newValue", "changes", "context"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -208,6 +209,11 @@ class AuditLogEntry(BaseModel):
         if self.status is None and "status" in self.model_fields_set:
             _dict['status'] = None
 
+        # set to None if error_code (nullable) is None
+        # and model_fields_set contains the field
+        if self.error_code is None and "error_code" in self.model_fields_set:
+            _dict['errorCode'] = None
+
         # set to None if status_reason (nullable) is None
         # and model_fields_set contains the field
         if self.status_reason is None and "status_reason" in self.model_fields_set:
@@ -269,6 +275,7 @@ class AuditLogEntry(BaseModel):
             "sessionId": obj.get("sessionId"),
             "requestId": obj.get("requestId"),
             "status": obj.get("status"),
+            "errorCode": obj.get("errorCode"),
             "statusReason": obj.get("statusReason"),
             "oldValue": obj.get("oldValue"),
             "newValue": obj.get("newValue"),

@@ -217,6 +217,7 @@ public class AdminAuditLogsApi {
      * @param targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param severity  (optional)
      * @param status Result of the event. (optional)
+     * @param errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -232,7 +233,7 @@ public class AdminAuditLogsApi {
         <tr><td> 200 </td><td> Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows, the newest first. When more entries match, &#x60;X-Export-Truncated&#x60; is &#x60;true&#x60;, &#x60;meta.truncated&#x60; is true (JSON) and the file name ends in &#x60;_newest_10000_only&#x60;. </td><td>  * X-Export-Truncated - &#x60;true&#x60; when older entries match too and are not in the file. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call adminAuditLogsExportCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminAuditLogsExportCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String errorCode, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -290,6 +291,10 @@ public class AdminAuditLogsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
         }
 
+        if (errorCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("errorCode", errorCode));
+        }
+
         if (ipAddress != null) {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("ipAddress", ipAddress));
         }
@@ -331,13 +336,13 @@ public class AdminAuditLogsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminAuditLogsExportValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminAuditLogsExportValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String errorCode, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminAuditLogsExport(Async)");
         }
 
-        return adminAuditLogsExportCall(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to, _callback);
+        return adminAuditLogsExportCall(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to, _callback);
 
     }
 
@@ -353,6 +358,7 @@ public class AdminAuditLogsApi {
      * @param targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param severity  (optional)
      * @param status Result of the event. (optional)
+     * @param errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -367,8 +373,8 @@ public class AdminAuditLogsApi {
         <tr><td> 200 </td><td> Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows, the newest first. When more entries match, &#x60;X-Export-Truncated&#x60; is &#x60;true&#x60;, &#x60;meta.truncated&#x60; is true (JSON) and the file name ends in &#x60;_newest_10000_only&#x60;. </td><td>  * X-Export-Truncated - &#x60;true&#x60; when older entries match too and are not in the file. <br>  </td></tr>
      </table>
      */
-    public String adminAuditLogsExport(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
-        ApiResponse<String> localVarResp = adminAuditLogsExportWithHttpInfo(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
+    public String adminAuditLogsExport(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String errorCode, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
+        ApiResponse<String> localVarResp = adminAuditLogsExportWithHttpInfo(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to);
         return localVarResp.getData();
     }
 
@@ -384,6 +390,7 @@ public class AdminAuditLogsApi {
      * @param targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param severity  (optional)
      * @param status Result of the event. (optional)
+     * @param errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -398,8 +405,8 @@ public class AdminAuditLogsApi {
         <tr><td> 200 </td><td> Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows, the newest first. When more entries match, &#x60;X-Export-Truncated&#x60; is &#x60;true&#x60;, &#x60;meta.truncated&#x60; is true (JSON) and the file name ends in &#x60;_newest_10000_only&#x60;. </td><td>  * X-Export-Truncated - &#x60;true&#x60; when older entries match too and are not in the file. <br>  </td></tr>
      </table>
      */
-    public ApiResponse<String> adminAuditLogsExportWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
-        okhttp3.Call localVarCall = adminAuditLogsExportValidateBeforeCall(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to, null);
+    public ApiResponse<String> adminAuditLogsExportWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String errorCode, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
+        okhttp3.Call localVarCall = adminAuditLogsExportValidateBeforeCall(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to, null);
         Type localVarReturnType = new TypeToken<String>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -416,6 +423,7 @@ public class AdminAuditLogsApi {
      * @param targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param severity  (optional)
      * @param status Result of the event. (optional)
+     * @param errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -431,9 +439,9 @@ public class AdminAuditLogsApi {
         <tr><td> 200 </td><td> Download (Content-Disposition: attachment). JSON when ?format&#x3D;json, otherwise CSV; at most 10000 rows, the newest first. When more entries match, &#x60;X-Export-Truncated&#x60; is &#x60;true&#x60;, &#x60;meta.truncated&#x60; is true (JSON) and the file name ends in &#x60;_newest_10000_only&#x60;. </td><td>  * X-Export-Truncated - &#x60;true&#x60; when older entries match too and are not in the file. <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call adminAuditLogsExportAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback<String> _callback) throws ApiException {
+    public okhttp3.Call adminAuditLogsExportAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable String format, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String errorCode, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback<String> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminAuditLogsExportValidateBeforeCall(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to, _callback);
+        okhttp3.Call localVarCall = adminAuditLogsExportValidateBeforeCall(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to, _callback);
         Type localVarReturnType = new TypeToken<String>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -591,6 +599,7 @@ public class AdminAuditLogsApi {
      * @param targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param severity  (optional)
      * @param status Result of the event. (optional)
+     * @param errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -606,7 +615,7 @@ public class AdminAuditLogsApi {
         <tr><td> 200 </td><td> Audit log entries (summary fields only) </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminAuditLogsListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adminAuditLogsListCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String errorCode, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -668,6 +677,10 @@ public class AdminAuditLogsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("status", status));
         }
 
+        if (errorCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("errorCode", errorCode));
+        }
+
         if (ipAddress != null) {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("ipAddress", ipAddress));
         }
@@ -708,13 +721,13 @@ public class AdminAuditLogsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adminAuditLogsListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call adminAuditLogsListValidateBeforeCall(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String errorCode, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'orgId' is set
         if (orgId == null) {
             throw new ApiException("Missing the required parameter 'orgId' when calling adminAuditLogsList(Async)");
         }
 
-        return adminAuditLogsListCall(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to, _callback);
+        return adminAuditLogsListCall(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to, _callback);
 
     }
 
@@ -731,6 +744,7 @@ public class AdminAuditLogsApi {
      * @param targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param severity  (optional)
      * @param status Result of the event. (optional)
+     * @param errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -745,8 +759,8 @@ public class AdminAuditLogsApi {
         <tr><td> 200 </td><td> Audit log entries (summary fields only) </td><td>  -  </td></tr>
      </table>
      */
-    public AdminAuditLogsListResponse adminAuditLogsList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
-        ApiResponse<AdminAuditLogsListResponse> localVarResp = adminAuditLogsListWithHttpInfo(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
+    public AdminAuditLogsListResponse adminAuditLogsList(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String errorCode, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
+        ApiResponse<AdminAuditLogsListResponse> localVarResp = adminAuditLogsListWithHttpInfo(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to);
         return localVarResp.getData();
     }
 
@@ -763,6 +777,7 @@ public class AdminAuditLogsApi {
      * @param targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param severity  (optional)
      * @param status Result of the event. (optional)
+     * @param errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -777,8 +792,8 @@ public class AdminAuditLogsApi {
         <tr><td> 200 </td><td> Audit log entries (summary fields only) </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AdminAuditLogsListResponse> adminAuditLogsListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
-        okhttp3.Call localVarCall = adminAuditLogsListValidateBeforeCall(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to, null);
+    public ApiResponse<AdminAuditLogsListResponse> adminAuditLogsListWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String errorCode, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to) throws ApiException {
+        okhttp3.Call localVarCall = adminAuditLogsListValidateBeforeCall(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to, null);
         Type localVarReturnType = new TypeToken<AdminAuditLogsListResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -796,6 +811,7 @@ public class AdminAuditLogsApi {
      * @param targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param severity  (optional)
      * @param status Result of the event. (optional)
+     * @param errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param ipAddress  (optional)
      * @param search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -811,9 +827,9 @@ public class AdminAuditLogsApi {
         <tr><td> 200 </td><td> Audit log entries (summary fields only) </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adminAuditLogsListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback<AdminAuditLogsListResponse> _callback) throws ApiException {
+    public okhttp3.Call adminAuditLogsListAsync(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String eventType, @javax.annotation.Nullable String action, @javax.annotation.Nullable String actorId, @javax.annotation.Nullable String targetType, @javax.annotation.Nullable String targetId, @javax.annotation.Nullable String severity, @javax.annotation.Nullable String status, @javax.annotation.Nullable String errorCode, @javax.annotation.Nullable String ipAddress, @javax.annotation.Nullable String search, @javax.annotation.Nullable String traceId, @javax.annotation.Nullable OffsetDateTime from, @javax.annotation.Nullable OffsetDateTime to, final ApiCallback<AdminAuditLogsListResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adminAuditLogsListValidateBeforeCall(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to, _callback);
+        okhttp3.Call localVarCall = adminAuditLogsListValidateBeforeCall(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to, _callback);
         Type localVarReturnType = new TypeToken<AdminAuditLogsListResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

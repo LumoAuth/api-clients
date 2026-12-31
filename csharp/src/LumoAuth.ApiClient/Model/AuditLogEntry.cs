@@ -65,12 +65,13 @@ namespace LumoAuth.ApiClient.Model
         /// <param name="sessionId">Detailed responses only.</param>
         /// <param name="requestId">Detailed responses only.</param>
         /// <param name="status">Result of the event: success, failure, pending or partial.</param>
+        /// <param name="errorCode">Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none.</param>
         /// <param name="statusReason">Detailed responses only.</param>
         /// <param name="oldValue">Detailed responses only.</param>
         /// <param name="newValue">Detailed responses only.</param>
         /// <param name="changes">Detailed responses only.</param>
         /// <param name="context">Detailed responses only.</param>
-        public AuditLogEntry(int id = default, DateTime createdAt = default, string eventType = default, string action = default, string severity = default, string message = default, string actorId = default, string actorName = default, string actorType = default, string authMethod = default, string targetType = default, string targetId = default, string targetName = default, string ipAddress = default, string traceId = default, DateTime? eventTime = default, int? durationMs = default, string initiatedBy = default, string clientId = default, string userAgent = default, Dictionary<string, Object> geoLocation = default, string sessionId = default, string requestId = default, string status = default, string statusReason = default, Dictionary<string, Object> oldValue = default, Dictionary<string, Object> newValue = default, Dictionary<string, Object> changes = default, Dictionary<string, Object> context = default)
+        public AuditLogEntry(int id = default, DateTime createdAt = default, string eventType = default, string action = default, string severity = default, string message = default, string actorId = default, string actorName = default, string actorType = default, string authMethod = default, string targetType = default, string targetId = default, string targetName = default, string ipAddress = default, string traceId = default, DateTime? eventTime = default, int? durationMs = default, string initiatedBy = default, string clientId = default, string userAgent = default, Dictionary<string, Object> geoLocation = default, string sessionId = default, string requestId = default, string status = default, string errorCode = default, string statusReason = default, Dictionary<string, Object> oldValue = default, Dictionary<string, Object> newValue = default, Dictionary<string, Object> changes = default, Dictionary<string, Object> context = default)
         {
             this.Id = id;
             this.CreatedAt = createdAt;
@@ -96,6 +97,7 @@ namespace LumoAuth.ApiClient.Model
             this.SessionId = sessionId;
             this.RequestId = requestId;
             this.Status = status;
+            this.ErrorCode = errorCode;
             this.StatusReason = statusReason;
             this.OldValue = oldValue;
             this.NewValue = newValue;
@@ -258,6 +260,13 @@ namespace LumoAuth.ApiClient.Model
         public string Status { get; set; }
 
         /// <summary>
+        /// Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none
+        /// </summary>
+        /// <value>Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none</value>
+        [DataMember(Name = "errorCode", EmitDefaultValue = true)]
+        public string ErrorCode { get; set; }
+
+        /// <summary>
         /// Detailed responses only
         /// </summary>
         /// <value>Detailed responses only</value>
@@ -324,6 +333,7 @@ namespace LumoAuth.ApiClient.Model
             sb.Append("  SessionId: ").Append(SessionId).Append("\n");
             sb.Append("  RequestId: ").Append(RequestId).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  ErrorCode: ").Append(ErrorCode).Append("\n");
             sb.Append("  StatusReason: ").Append(StatusReason).Append("\n");
             sb.Append("  OldValue: ").Append(OldValue).Append("\n");
             sb.Append("  NewValue: ").Append(NewValue).Append("\n");

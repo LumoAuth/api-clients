@@ -261,6 +261,7 @@ class AdminMcpServersToolsListResponse implements ModelInterface, ArrayAccess, \
 
     public const PINNING_MODE_ENFORCE = 'enforce';
     public const PINNING_MODE_RECORD = 'record';
+    public const PINNING_MODE_DEVELOP = 'develop';
 
     /**
      * Gets allowable values of the enum
@@ -272,6 +273,7 @@ class AdminMcpServersToolsListResponse implements ModelInterface, ArrayAccess, \
         return [
             self::PINNING_MODE_ENFORCE,
             self::PINNING_MODE_RECORD,
+            self::PINNING_MODE_DEVELOP,
         ];
     }
 

@@ -71,6 +71,9 @@ pub struct AuditLogEntry {
     /// Result of the event: success, failure, pending or partial
     #[serde(rename = "status", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub status: Option<Option<String>>,
+    /// Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none
+    #[serde(rename = "errorCode", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub error_code: Option<Option<String>>,
     /// Detailed responses only
     #[serde(rename = "statusReason", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub status_reason: Option<Option<String>>,
@@ -115,6 +118,7 @@ impl AuditLogEntry {
             session_id: None,
             request_id: None,
             status: None,
+            error_code: None,
             status_reason: None,
             old_value: None,
             new_value: None,

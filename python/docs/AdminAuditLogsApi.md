@@ -98,7 +98,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_audit_logs_export**
-> str admin_audit_logs_export(org_id, format=format, event_type=event_type, action=action, actor_id=actor_id, target_type=target_type, target_id=target_id, severity=severity, status=status, ip_address=ip_address, search=search, trace_id=trace_id, var_from=var_from, to=to)
+> str admin_audit_logs_export(org_id, format=format, event_type=event_type, action=action, actor_id=actor_id, target_type=target_type, target_id=target_id, severity=severity, status=status, error_code=error_code, ip_address=ip_address, search=search, trace_id=trace_id, var_from=var_from, to=to)
 
 Export audit logs as CSV (default) or JSON
 
@@ -149,6 +149,7 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     target_id = 'target_id_example' # str | The subject of the event, for example the user of a login.failed entry. (optional)
     severity = 'severity_example' # str |  (optional)
     status = 'status_example' # str | Result of the event. (optional)
+    error_code = 'error_code_example' # str | Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
     ip_address = 'ip_address_example' # str |  (optional)
     search = 'search_example' # str | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
     trace_id = 'trace_id_example' # str | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -157,7 +158,7 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
 
     try:
         # Export audit logs as CSV (default) or JSON
-        api_response = api_instance.admin_audit_logs_export(org_id, format=format, event_type=event_type, action=action, actor_id=actor_id, target_type=target_type, target_id=target_id, severity=severity, status=status, ip_address=ip_address, search=search, trace_id=trace_id, var_from=var_from, to=to)
+        api_response = api_instance.admin_audit_logs_export(org_id, format=format, event_type=event_type, action=action, actor_id=actor_id, target_type=target_type, target_id=target_id, severity=severity, status=status, error_code=error_code, ip_address=ip_address, search=search, trace_id=trace_id, var_from=var_from, to=to)
         print("The response of AdminAuditLogsApi->admin_audit_logs_export:\n")
         pprint(api_response)
     except Exception as e:
@@ -180,6 +181,7 @@ Name | Type | Description  | Notes
  **target_id** | **str**| The subject of the event, for example the user of a login.failed entry. | [optional] 
  **severity** | **str**|  | [optional] 
  **status** | **str**| Result of the event. | [optional] 
+ **error_code** | **str**| Exact cause code of a refused request, for example redirect_uri_mismatch. | [optional] 
  **ip_address** | **str**|  | [optional] 
  **search** | **str**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] 
  **trace_id** | **str**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] 
@@ -294,7 +296,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_audit_logs_list**
-> AdminAuditLogsListResponse admin_audit_logs_list(org_id, page=page, limit=limit, event_type=event_type, action=action, actor_id=actor_id, target_type=target_type, target_id=target_id, severity=severity, status=status, ip_address=ip_address, search=search, trace_id=trace_id, var_from=var_from, to=to)
+> AdminAuditLogsListResponse admin_audit_logs_list(org_id, page=page, limit=limit, event_type=event_type, action=action, actor_id=actor_id, target_type=target_type, target_id=target_id, severity=severity, status=status, error_code=error_code, ip_address=ip_address, search=search, trace_id=trace_id, var_from=var_from, to=to)
 
 List audit log entries
 
@@ -345,6 +347,7 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
     target_id = 'target_id_example' # str | The subject of the event, for example the user of a login.failed entry. (optional)
     severity = 'severity_example' # str |  (optional)
     status = 'status_example' # str | Result of the event. (optional)
+    error_code = 'error_code_example' # str | Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
     ip_address = 'ip_address_example' # str |  (optional)
     search = 'search_example' # str | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
     trace_id = 'trace_id_example' # str | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -353,7 +356,7 @@ with lumoauth_api_client.ApiClient(configuration) as api_client:
 
     try:
         # List audit log entries
-        api_response = api_instance.admin_audit_logs_list(org_id, page=page, limit=limit, event_type=event_type, action=action, actor_id=actor_id, target_type=target_type, target_id=target_id, severity=severity, status=status, ip_address=ip_address, search=search, trace_id=trace_id, var_from=var_from, to=to)
+        api_response = api_instance.admin_audit_logs_list(org_id, page=page, limit=limit, event_type=event_type, action=action, actor_id=actor_id, target_type=target_type, target_id=target_id, severity=severity, status=status, error_code=error_code, ip_address=ip_address, search=search, trace_id=trace_id, var_from=var_from, to=to)
         print("The response of AdminAuditLogsApi->admin_audit_logs_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -377,6 +380,7 @@ Name | Type | Description  | Notes
  **target_id** | **str**| The subject of the event, for example the user of a login.failed entry. | [optional] 
  **severity** | **str**|  | [optional] 
  **status** | **str**| Result of the event. | [optional] 
+ **error_code** | **str**| Exact cause code of a refused request, for example redirect_uri_mismatch. | [optional] 
  **ip_address** | **str**|  | [optional] 
  **search** | **str**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] 
  **trace_id** | **str**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] 

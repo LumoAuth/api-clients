@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **session_id** | Option<**String**> | Detailed responses only | [optional]
 **request_id** | Option<**String**> | Detailed responses only | [optional]
 **status** | Option<**String**> | Result of the event: success, failure, pending or partial | [optional]
+**error_code** | Option<**String**> | Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none | [optional]
 **status_reason** | Option<**String**> | Detailed responses only | [optional]
 **old_value** | Option<[**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md)> | Detailed responses only | [optional]
 **new_value** | Option<[**std::collections::HashMap<String, serde_json::Value>**](serde_json::Value.md)> | Detailed responses only | [optional]

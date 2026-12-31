@@ -145,6 +145,7 @@ pub mod admin_audit_logs_api;
 pub mod admin_cross_app_access_api;
 pub mod admin_email_api;
 pub mod admin_groups_api;
+pub mod admin_guidance_api;
 pub mod admin_identity_providers_api;
 pub mod admin_lumo_tether_api;
 pub mod admin_mcp_api;

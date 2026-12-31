@@ -439,6 +439,7 @@ class AdminAuditLogsApi
      * @param  string|null $targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param  string|null $severity severity (optional)
      * @param  string|null $status Result of the event. (optional)
+     * @param  string|null $errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param  string|null $ipAddress ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -450,9 +451,9 @@ class AdminAuditLogsApi
      * @throws \InvalidArgumentException
      * @return string
      */
-    public function adminAuditLogsExport($orgId, $format = 'csv', $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsExport'][0])
+    public function adminAuditLogsExport($orgId, $format = 'csv', $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $errorCode = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsExport'][0])
     {
-        list($response) = $this->adminAuditLogsExportWithHttpInfo($orgId, $format, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to, $contentType);
+        list($response) = $this->adminAuditLogsExportWithHttpInfo($orgId, $format, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $errorCode, $ipAddress, $search, $traceId, $from, $to, $contentType);
         return $response;
     }
 
@@ -470,6 +471,7 @@ class AdminAuditLogsApi
      * @param  string|null $targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param  string|null $severity (optional)
      * @param  string|null $status Result of the event. (optional)
+     * @param  string|null $errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -481,9 +483,9 @@ class AdminAuditLogsApi
      * @throws \InvalidArgumentException
      * @return array of string, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminAuditLogsExportWithHttpInfo($orgId, $format = 'csv', $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsExport'][0])
+    public function adminAuditLogsExportWithHttpInfo($orgId, $format = 'csv', $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $errorCode = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsExport'][0])
     {
-        $request = $this->adminAuditLogsExportRequest($orgId, $format, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to, $contentType);
+        $request = $this->adminAuditLogsExportRequest($orgId, $format, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $errorCode, $ipAddress, $search, $traceId, $from, $to, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -564,6 +566,7 @@ class AdminAuditLogsApi
      * @param  string|null $targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param  string|null $severity (optional)
      * @param  string|null $status Result of the event. (optional)
+     * @param  string|null $errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -574,9 +577,9 @@ class AdminAuditLogsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminAuditLogsExportAsync($orgId, $format = 'csv', $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsExport'][0])
+    public function adminAuditLogsExportAsync($orgId, $format = 'csv', $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $errorCode = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsExport'][0])
     {
-        return $this->adminAuditLogsExportAsyncWithHttpInfo($orgId, $format, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to, $contentType)
+        return $this->adminAuditLogsExportAsyncWithHttpInfo($orgId, $format, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $errorCode, $ipAddress, $search, $traceId, $from, $to, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -598,6 +601,7 @@ class AdminAuditLogsApi
      * @param  string|null $targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param  string|null $severity (optional)
      * @param  string|null $status Result of the event. (optional)
+     * @param  string|null $errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -608,10 +612,10 @@ class AdminAuditLogsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminAuditLogsExportAsyncWithHttpInfo($orgId, $format = 'csv', $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsExport'][0])
+    public function adminAuditLogsExportAsyncWithHttpInfo($orgId, $format = 'csv', $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $errorCode = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsExport'][0])
     {
         $returnType = 'string';
-        $request = $this->adminAuditLogsExportRequest($orgId, $format, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to, $contentType);
+        $request = $this->adminAuditLogsExportRequest($orgId, $format, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $errorCode, $ipAddress, $search, $traceId, $from, $to, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -666,6 +670,7 @@ class AdminAuditLogsApi
      * @param  string|null $targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param  string|null $severity (optional)
      * @param  string|null $status Result of the event. (optional)
+     * @param  string|null $errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -676,7 +681,7 @@ class AdminAuditLogsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminAuditLogsExportRequest($orgId, $format = 'csv', $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsExport'][0])
+    public function adminAuditLogsExportRequest($orgId, $format = 'csv', $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $errorCode = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsExport'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -685,6 +690,7 @@ class AdminAuditLogsApi
                 'Missing the required parameter $orgId when calling adminAuditLogsExport'
             );
         }
+
 
 
 
@@ -777,6 +783,15 @@ class AdminAuditLogsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $status,
             'status', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $errorCode,
+            'errorCode', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -1217,6 +1232,7 @@ class AdminAuditLogsApi
      * @param  string|null $targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param  string|null $severity severity (optional)
      * @param  string|null $status Result of the event. (optional)
+     * @param  string|null $errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param  string|null $ipAddress ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -1228,9 +1244,9 @@ class AdminAuditLogsApi
      * @throws \InvalidArgumentException
      * @return \LumoAuth\ApiClient\Model\AdminAuditLogsListResponse
      */
-    public function adminAuditLogsList($orgId, $page = 1, $limit = 25, $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsList'][0])
+    public function adminAuditLogsList($orgId, $page = 1, $limit = 25, $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $errorCode = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsList'][0])
     {
-        list($response) = $this->adminAuditLogsListWithHttpInfo($orgId, $page, $limit, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to, $contentType);
+        list($response) = $this->adminAuditLogsListWithHttpInfo($orgId, $page, $limit, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $errorCode, $ipAddress, $search, $traceId, $from, $to, $contentType);
         return $response;
     }
 
@@ -1249,6 +1265,7 @@ class AdminAuditLogsApi
      * @param  string|null $targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param  string|null $severity (optional)
      * @param  string|null $status Result of the event. (optional)
+     * @param  string|null $errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -1260,9 +1277,9 @@ class AdminAuditLogsApi
      * @throws \InvalidArgumentException
      * @return array of \LumoAuth\ApiClient\Model\AdminAuditLogsListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function adminAuditLogsListWithHttpInfo($orgId, $page = 1, $limit = 25, $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsList'][0])
+    public function adminAuditLogsListWithHttpInfo($orgId, $page = 1, $limit = 25, $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $errorCode = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsList'][0])
     {
-        $request = $this->adminAuditLogsListRequest($orgId, $page, $limit, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to, $contentType);
+        $request = $this->adminAuditLogsListRequest($orgId, $page, $limit, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $errorCode, $ipAddress, $search, $traceId, $from, $to, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1344,6 +1361,7 @@ class AdminAuditLogsApi
      * @param  string|null $targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param  string|null $severity (optional)
      * @param  string|null $status Result of the event. (optional)
+     * @param  string|null $errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -1354,9 +1372,9 @@ class AdminAuditLogsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminAuditLogsListAsync($orgId, $page = 1, $limit = 25, $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsList'][0])
+    public function adminAuditLogsListAsync($orgId, $page = 1, $limit = 25, $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $errorCode = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsList'][0])
     {
-        return $this->adminAuditLogsListAsyncWithHttpInfo($orgId, $page, $limit, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to, $contentType)
+        return $this->adminAuditLogsListAsyncWithHttpInfo($orgId, $page, $limit, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $errorCode, $ipAddress, $search, $traceId, $from, $to, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1379,6 +1397,7 @@ class AdminAuditLogsApi
      * @param  string|null $targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param  string|null $severity (optional)
      * @param  string|null $status Result of the event. (optional)
+     * @param  string|null $errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -1389,10 +1408,10 @@ class AdminAuditLogsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function adminAuditLogsListAsyncWithHttpInfo($orgId, $page = 1, $limit = 25, $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsList'][0])
+    public function adminAuditLogsListAsyncWithHttpInfo($orgId, $page = 1, $limit = 25, $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $errorCode = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsList'][0])
     {
         $returnType = '\LumoAuth\ApiClient\Model\AdminAuditLogsListResponse';
-        $request = $this->adminAuditLogsListRequest($orgId, $page, $limit, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to, $contentType);
+        $request = $this->adminAuditLogsListRequest($orgId, $page, $limit, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $errorCode, $ipAddress, $search, $traceId, $from, $to, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1448,6 +1467,7 @@ class AdminAuditLogsApi
      * @param  string|null $targetId The subject of the event, for example the user of a login.failed entry. (optional)
      * @param  string|null $severity (optional)
      * @param  string|null $status Result of the event. (optional)
+     * @param  string|null $errorCode Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      * @param  string|null $ipAddress (optional)
      * @param  string|null $search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      * @param  string|null $traceId Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -1458,7 +1478,7 @@ class AdminAuditLogsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function adminAuditLogsListRequest($orgId, $page = 1, $limit = 25, $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsList'][0])
+    public function adminAuditLogsListRequest($orgId, $page = 1, $limit = 25, $eventType = null, $action = null, $actorId = null, $targetType = null, $targetId = null, $severity = null, $status = null, $errorCode = null, $ipAddress = null, $search = null, $traceId = null, $from = null, $to = null, string $contentType = self::contentTypes['adminAuditLogsList'][0])
     {
 
         // verify the required parameter 'orgId' is set
@@ -1479,6 +1499,7 @@ class AdminAuditLogsApi
             throw new \InvalidArgumentException('invalid value for "$limit" when calling AdminAuditLogsApi.adminAuditLogsList, must be bigger than or equal to 1.');
         }
         
+
 
 
 
@@ -1578,6 +1599,15 @@ class AdminAuditLogsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $status,
             'status', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $errorCode,
+            'errorCode', // param base name
             'string', // openApiType
             'form', // style
             true, // explode

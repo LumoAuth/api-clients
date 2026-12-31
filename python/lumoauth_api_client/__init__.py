@@ -28,6 +28,7 @@ __all__ = [
     "AdminCrossAppAccessApi",
     "AdminEmailApi",
     "AdminGroupsApi",
+    "AdminGuidanceApi",
     "AdminIdentityProvidersApi",
     "AdminLumoTetherApi",
     "AdminMcpApi",
@@ -202,6 +203,9 @@ __all__ = [
     "AdminInitialAccessTokensCreateResponseData",
     "AdminInitialAccessTokensListResponse",
     "AdminInitialAccessTokensListResponseDataItem",
+    "AdminMcpLocalServersReadyRequest",
+    "AdminMcpLocalServersReadyResponse",
+    "AdminMcpLocalServersReadyResponseData",
     "AdminMcpServersCreateResponse",
     "AdminMcpServersGetResponse",
     "AdminMcpServersGrantsListResponse",
@@ -371,6 +375,11 @@ __all__ = [
     "ApproveRequestResponse",
     "AskRequest",
     "AskResponse",
+    "AttentionFinding",
+    "AttentionFindingFactsInner",
+    "AttentionFindingRemediesInner",
+    "AttentionFindingRemediesInnerApi",
+    "AttentionFindingSubject",
     "AttestRequest",
     "AttestRequestScope",
     "AttestResponse",
@@ -460,6 +469,11 @@ __all__ = [
     "GetAgentCardResponseSkillsItem",
     "GetApprovalStatusResponse",
     "GetApprovalStatusResponseApprovedBy",
+    "GetAttentionFindingResponse",
+    "GetAttentionSummaryResponse",
+    "GetAttentionSummaryResponseData",
+    "GetAttentionSummaryResponseDataOpen",
+    "GetAttentionSummaryResponseDataRaiseItem",
     "GetAuthorizationDetailsTypeResponse",
     "GetClientResponse",
     "GetConnectionTokenRequest",
@@ -475,6 +489,8 @@ __all__ = [
     "GetMfaPolicyResponse",
     "GetMyAttributesResponse",
     "GetMyAttributesResponseAttributes",
+    "GetNextStepsResponse",
+    "GetNextStepsResponseData",
     "GetPoppySessionStatusResponse",
     "GetProtectedResourceMetadataRoot200Response",
     "GetProtectedResourceMetadataRootResponse1ResourcesItem",
@@ -510,6 +526,7 @@ __all__ = [
     "JitRedeemResponse",
     "JsonWebKeySet",
     "JwksResponse",
+    "ListAttentionFindingsResponse",
     "ListAttributeDefinitionsResponse",
     "ListAuthorizationDetailsTypesResponse",
     "ListAuthorizationDetailsTypesResponseMeta",
@@ -562,6 +579,11 @@ __all__ = [
     "MfaChallengeAuthenticator",
     "MfaCoverageReport",
     "MfaPolicy",
+    "NextStepCard",
+    "NextStepCardAction",
+    "NextStepCardFactsInner",
+    "NextStepCardSecondaryAction",
+    "NextStepCardSubject",
     "OAuthAccessToken",
     "OAuthClient",
     "OAuthClientSecretIssued",
@@ -728,6 +750,7 @@ from lumoauth_api_client.api.admin_audit_logs_api import AdminAuditLogsApi as Ad
 from lumoauth_api_client.api.admin_cross_app_access_api import AdminCrossAppAccessApi as AdminCrossAppAccessApi
 from lumoauth_api_client.api.admin_email_api import AdminEmailApi as AdminEmailApi
 from lumoauth_api_client.api.admin_groups_api import AdminGroupsApi as AdminGroupsApi
+from lumoauth_api_client.api.admin_guidance_api import AdminGuidanceApi as AdminGuidanceApi
 from lumoauth_api_client.api.admin_identity_providers_api import AdminIdentityProvidersApi as AdminIdentityProvidersApi
 from lumoauth_api_client.api.admin_lumo_tether_api import AdminLumoTetherApi as AdminLumoTetherApi
 from lumoauth_api_client.api.admin_mcp_api import AdminMcpApi as AdminMcpApi
@@ -906,6 +929,9 @@ from lumoauth_api_client.models.admin_initial_access_tokens_create_response impo
 from lumoauth_api_client.models.admin_initial_access_tokens_create_response_data import AdminInitialAccessTokensCreateResponseData as AdminInitialAccessTokensCreateResponseData
 from lumoauth_api_client.models.admin_initial_access_tokens_list_response import AdminInitialAccessTokensListResponse as AdminInitialAccessTokensListResponse
 from lumoauth_api_client.models.admin_initial_access_tokens_list_response_data_item import AdminInitialAccessTokensListResponseDataItem as AdminInitialAccessTokensListResponseDataItem
+from lumoauth_api_client.models.admin_mcp_local_servers_ready_request import AdminMcpLocalServersReadyRequest as AdminMcpLocalServersReadyRequest
+from lumoauth_api_client.models.admin_mcp_local_servers_ready_response import AdminMcpLocalServersReadyResponse as AdminMcpLocalServersReadyResponse
+from lumoauth_api_client.models.admin_mcp_local_servers_ready_response_data import AdminMcpLocalServersReadyResponseData as AdminMcpLocalServersReadyResponseData
 from lumoauth_api_client.models.admin_mcp_servers_create_response import AdminMcpServersCreateResponse as AdminMcpServersCreateResponse
 from lumoauth_api_client.models.admin_mcp_servers_get_response import AdminMcpServersGetResponse as AdminMcpServersGetResponse
 from lumoauth_api_client.models.admin_mcp_servers_grants_list_response import AdminMcpServersGrantsListResponse as AdminMcpServersGrantsListResponse
@@ -1075,6 +1101,11 @@ from lumoauth_api_client.models.approve_request_request import ApproveRequestReq
 from lumoauth_api_client.models.approve_request_response import ApproveRequestResponse as ApproveRequestResponse
 from lumoauth_api_client.models.ask_request import AskRequest as AskRequest
 from lumoauth_api_client.models.ask_response import AskResponse as AskResponse
+from lumoauth_api_client.models.attention_finding import AttentionFinding as AttentionFinding
+from lumoauth_api_client.models.attention_finding_facts_inner import AttentionFindingFactsInner as AttentionFindingFactsInner
+from lumoauth_api_client.models.attention_finding_remedies_inner import AttentionFindingRemediesInner as AttentionFindingRemediesInner
+from lumoauth_api_client.models.attention_finding_remedies_inner_api import AttentionFindingRemediesInnerApi as AttentionFindingRemediesInnerApi
+from lumoauth_api_client.models.attention_finding_subject import AttentionFindingSubject as AttentionFindingSubject
 from lumoauth_api_client.models.attest_request import AttestRequest as AttestRequest
 from lumoauth_api_client.models.attest_request_scope import AttestRequestScope as AttestRequestScope
 from lumoauth_api_client.models.attest_response import AttestResponse as AttestResponse
@@ -1164,6 +1195,11 @@ from lumoauth_api_client.models.get_agent_card_response_signatures_item import G
 from lumoauth_api_client.models.get_agent_card_response_skills_item import GetAgentCardResponseSkillsItem as GetAgentCardResponseSkillsItem
 from lumoauth_api_client.models.get_approval_status_response import GetApprovalStatusResponse as GetApprovalStatusResponse
 from lumoauth_api_client.models.get_approval_status_response_approved_by import GetApprovalStatusResponseApprovedBy as GetApprovalStatusResponseApprovedBy
+from lumoauth_api_client.models.get_attention_finding_response import GetAttentionFindingResponse as GetAttentionFindingResponse
+from lumoauth_api_client.models.get_attention_summary_response import GetAttentionSummaryResponse as GetAttentionSummaryResponse
+from lumoauth_api_client.models.get_attention_summary_response_data import GetAttentionSummaryResponseData as GetAttentionSummaryResponseData
+from lumoauth_api_client.models.get_attention_summary_response_data_open import GetAttentionSummaryResponseDataOpen as GetAttentionSummaryResponseDataOpen
+from lumoauth_api_client.models.get_attention_summary_response_data_raise_item import GetAttentionSummaryResponseDataRaiseItem as GetAttentionSummaryResponseDataRaiseItem
 from lumoauth_api_client.models.get_authorization_details_type_response import GetAuthorizationDetailsTypeResponse as GetAuthorizationDetailsTypeResponse
 from lumoauth_api_client.models.get_client_response import GetClientResponse as GetClientResponse
 from lumoauth_api_client.models.get_connection_token_request import GetConnectionTokenRequest as GetConnectionTokenRequest
@@ -1179,6 +1215,8 @@ from lumoauth_api_client.models.get_mfa_coverage_report_response import GetMfaCo
 from lumoauth_api_client.models.get_mfa_policy_response import GetMfaPolicyResponse as GetMfaPolicyResponse
 from lumoauth_api_client.models.get_my_attributes_response import GetMyAttributesResponse as GetMyAttributesResponse
 from lumoauth_api_client.models.get_my_attributes_response_attributes import GetMyAttributesResponseAttributes as GetMyAttributesResponseAttributes
+from lumoauth_api_client.models.get_next_steps_response import GetNextStepsResponse as GetNextStepsResponse
+from lumoauth_api_client.models.get_next_steps_response_data import GetNextStepsResponseData as GetNextStepsResponseData
 from lumoauth_api_client.models.get_poppy_session_status_response import GetPoppySessionStatusResponse as GetPoppySessionStatusResponse
 from lumoauth_api_client.models.get_protected_resource_metadata_root200_response import GetProtectedResourceMetadataRoot200Response as GetProtectedResourceMetadataRoot200Response
 from lumoauth_api_client.models.get_protected_resource_metadata_root_response1_resources_item import GetProtectedResourceMetadataRootResponse1ResourcesItem as GetProtectedResourceMetadataRootResponse1ResourcesItem
@@ -1214,6 +1252,7 @@ from lumoauth_api_client.models.jit_redeem_request import JitRedeemRequest as Ji
 from lumoauth_api_client.models.jit_redeem_response import JitRedeemResponse as JitRedeemResponse
 from lumoauth_api_client.models.json_web_key_set import JsonWebKeySet as JsonWebKeySet
 from lumoauth_api_client.models.jwks_response import JwksResponse as JwksResponse
+from lumoauth_api_client.models.list_attention_findings_response import ListAttentionFindingsResponse as ListAttentionFindingsResponse
 from lumoauth_api_client.models.list_attribute_definitions_response import ListAttributeDefinitionsResponse as ListAttributeDefinitionsResponse
 from lumoauth_api_client.models.list_authorization_details_types_response import ListAuthorizationDetailsTypesResponse as ListAuthorizationDetailsTypesResponse
 from lumoauth_api_client.models.list_authorization_details_types_response_meta import ListAuthorizationDetailsTypesResponseMeta as ListAuthorizationDetailsTypesResponseMeta
@@ -1266,6 +1305,11 @@ from lumoauth_api_client.models.mfa_challenge_alternatives_inner import MfaChall
 from lumoauth_api_client.models.mfa_challenge_authenticator import MfaChallengeAuthenticator as MfaChallengeAuthenticator
 from lumoauth_api_client.models.mfa_coverage_report import MfaCoverageReport as MfaCoverageReport
 from lumoauth_api_client.models.mfa_policy import MfaPolicy as MfaPolicy
+from lumoauth_api_client.models.next_step_card import NextStepCard as NextStepCard
+from lumoauth_api_client.models.next_step_card_action import NextStepCardAction as NextStepCardAction
+from lumoauth_api_client.models.next_step_card_facts_inner import NextStepCardFactsInner as NextStepCardFactsInner
+from lumoauth_api_client.models.next_step_card_secondary_action import NextStepCardSecondaryAction as NextStepCardSecondaryAction
+from lumoauth_api_client.models.next_step_card_subject import NextStepCardSubject as NextStepCardSubject
 from lumoauth_api_client.models.o_auth_access_token import OAuthAccessToken as OAuthAccessToken
 from lumoauth_api_client.models.o_auth_client import OAuthClient as OAuthClient
 from lumoauth_api_client.models.o_auth_client_secret_issued import OAuthClientSecretIssued as OAuthClientSecretIssued

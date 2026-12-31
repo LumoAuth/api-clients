@@ -80,7 +80,7 @@ try {
 ## `adminAuditLogsExport()`
 
 ```php
-adminAuditLogsExport($orgId, $format, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to): string
+adminAuditLogsExport($orgId, $format, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $errorCode, $ipAddress, $search, $traceId, $from, $to): string
 ```
 
 Export audit logs as CSV (default) or JSON
@@ -118,6 +118,7 @@ $targetType = 'targetType_example'; // string | Kind of the subject of the event
 $targetId = 'targetId_example'; // string | The subject of the event, for example the user of a login.failed entry.
 $severity = 'severity_example'; // string
 $status = 'status_example'; // string | Result of the event.
+$errorCode = 'errorCode_example'; // string | Exact cause code of a refused request, for example redirect_uri_mismatch.
 $ipAddress = 'ipAddress_example'; // string
 $search = 'search_example'; // string | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
 $traceId = 'traceId_example'; // string | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
@@ -125,7 +126,7 @@ $from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Entries at or
 $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
 
 try {
-    $result = $apiInstance->adminAuditLogsExport($orgId, $format, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to);
+    $result = $apiInstance->adminAuditLogsExport($orgId, $format, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $errorCode, $ipAddress, $search, $traceId, $from, $to);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminAuditLogsApi->adminAuditLogsExport: ', $e->getMessage(), PHP_EOL;
@@ -145,6 +146,7 @@ try {
 | **targetId** | **string**| The subject of the event, for example the user of a login.failed entry. | [optional] |
 | **severity** | **string**|  | [optional] |
 | **status** | **string**| Result of the event. | [optional] |
+| **errorCode** | **string**| Exact cause code of a refused request, for example redirect_uri_mismatch. | [optional] |
 | **ipAddress** | **string**|  | [optional] |
 | **search** | **string**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **traceId** | **string**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |
@@ -236,7 +238,7 @@ try {
 ## `adminAuditLogsList()`
 
 ```php
-adminAuditLogsList($orgId, $page, $limit, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to): \LumoAuth\ApiClient\Model\AdminAuditLogsListResponse
+adminAuditLogsList($orgId, $page, $limit, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $errorCode, $ipAddress, $search, $traceId, $from, $to): \LumoAuth\ApiClient\Model\AdminAuditLogsListResponse
 ```
 
 List audit log entries
@@ -273,6 +275,7 @@ $targetType = 'targetType_example'; // string | Kind of the subject of the event
 $targetId = 'targetId_example'; // string | The subject of the event, for example the user of a login.failed entry.
 $severity = 'severity_example'; // string
 $status = 'status_example'; // string | Result of the event.
+$errorCode = 'errorCode_example'; // string | Exact cause code of a refused request, for example redirect_uri_mismatch.
 $ipAddress = 'ipAddress_example'; // string
 $search = 'search_example'; // string | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
 $traceId = 'traceId_example'; // string | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
@@ -280,7 +283,7 @@ $from = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Entries at or
 $to = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
 
 try {
-    $result = $apiInstance->adminAuditLogsList($orgId, $page, $limit, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $ipAddress, $search, $traceId, $from, $to);
+    $result = $apiInstance->adminAuditLogsList($orgId, $page, $limit, $eventType, $action, $actorId, $targetType, $targetId, $severity, $status, $errorCode, $ipAddress, $search, $traceId, $from, $to);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdminAuditLogsApi->adminAuditLogsList: ', $e->getMessage(), PHP_EOL;
@@ -301,6 +304,7 @@ try {
 | **targetId** | **string**| The subject of the event, for example the user of a login.failed entry. | [optional] |
 | **severity** | **string**|  | [optional] |
 | **status** | **string**| Result of the event. | [optional] |
+| **errorCode** | **string**| Exact cause code of a refused request, for example redirect_uri_mismatch. | [optional] |
 | **ipAddress** | **string**|  | [optional] |
 | **search** | **string**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **traceId** | **string**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |

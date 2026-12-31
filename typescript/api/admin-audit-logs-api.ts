@@ -94,6 +94,7 @@ export const AdminAuditLogsApiAxiosParamCreator = function (configuration?: Conf
          * @param {string} [targetId] The subject of the event, for example the user of a login.failed entry.
          * @param {AdminAuditLogsExportSeverity} [severity] 
          * @param {AdminAuditLogsExportStatus} [status] Result of the event.
+         * @param {string} [errorCode] Exact cause code of a refused request, for example redirect_uri_mismatch.
          * @param {string} [ipAddress] 
          * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
          * @param {string} [traceId] Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
@@ -102,7 +103,7 @@ export const AdminAuditLogsApiAxiosParamCreator = function (configuration?: Conf
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminAuditLogsExport: async (orgId: string, format?: AdminAuditLogsExportFormat, eventType?: string, action?: string, actorId?: string, targetType?: string, targetId?: string, severity?: AdminAuditLogsExportSeverity, status?: AdminAuditLogsExportStatus, ipAddress?: string, search?: string, traceId?: string, from?: string, to?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminAuditLogsExport: async (orgId: string, format?: AdminAuditLogsExportFormat, eventType?: string, action?: string, actorId?: string, targetType?: string, targetId?: string, severity?: AdminAuditLogsExportSeverity, status?: AdminAuditLogsExportStatus, errorCode?: string, ipAddress?: string, search?: string, traceId?: string, from?: string, to?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminAuditLogsExport', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/audit-logs/export`
@@ -155,6 +156,10 @@ export const AdminAuditLogsApiAxiosParamCreator = function (configuration?: Conf
 
             if (status !== undefined) {
                 localVarQueryParameter['status'] = status;
+            }
+
+            if (errorCode !== undefined) {
+                localVarQueryParameter['errorCode'] = errorCode;
             }
 
             if (ipAddress !== undefined) {
@@ -250,6 +255,7 @@ export const AdminAuditLogsApiAxiosParamCreator = function (configuration?: Conf
          * @param {string} [targetId] The subject of the event, for example the user of a login.failed entry.
          * @param {AdminAuditLogsListSeverity} [severity] 
          * @param {AdminAuditLogsListStatus} [status] Result of the event.
+         * @param {string} [errorCode] Exact cause code of a refused request, for example redirect_uri_mismatch.
          * @param {string} [ipAddress] 
          * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
          * @param {string} [traceId] Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
@@ -258,7 +264,7 @@ export const AdminAuditLogsApiAxiosParamCreator = function (configuration?: Conf
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        adminAuditLogsList: async (orgId: string, page?: number, limit?: number, eventType?: string, action?: string, actorId?: string, targetType?: string, targetId?: string, severity?: AdminAuditLogsListSeverity, status?: AdminAuditLogsListStatus, ipAddress?: string, search?: string, traceId?: string, from?: string, to?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        adminAuditLogsList: async (orgId: string, page?: number, limit?: number, eventType?: string, action?: string, actorId?: string, targetType?: string, targetId?: string, severity?: AdminAuditLogsListSeverity, status?: AdminAuditLogsListStatus, errorCode?: string, ipAddress?: string, search?: string, traceId?: string, from?: string, to?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'orgId' is not null or undefined
             assertParamExists('adminAuditLogsList', 'orgId', orgId)
             const localVarPath = `/orgs/{orgId}/api/v1/admin/audit-logs`
@@ -315,6 +321,10 @@ export const AdminAuditLogsApiAxiosParamCreator = function (configuration?: Conf
 
             if (status !== undefined) {
                 localVarQueryParameter['status'] = status;
+            }
+
+            if (errorCode !== undefined) {
+                localVarQueryParameter['errorCode'] = errorCode;
             }
 
             if (ipAddress !== undefined) {
@@ -563,6 +573,7 @@ export const AdminAuditLogsApiFp = function(configuration?: Configuration) {
          * @param {string} [targetId] The subject of the event, for example the user of a login.failed entry.
          * @param {AdminAuditLogsExportSeverity} [severity] 
          * @param {AdminAuditLogsExportStatus} [status] Result of the event.
+         * @param {string} [errorCode] Exact cause code of a refused request, for example redirect_uri_mismatch.
          * @param {string} [ipAddress] 
          * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
          * @param {string} [traceId] Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
@@ -571,8 +582,8 @@ export const AdminAuditLogsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminAuditLogsExport(orgId: string, format?: AdminAuditLogsExportFormat, eventType?: string, action?: string, actorId?: string, targetType?: string, targetId?: string, severity?: AdminAuditLogsExportSeverity, status?: AdminAuditLogsExportStatus, ipAddress?: string, search?: string, traceId?: string, from?: string, to?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminAuditLogsExport(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to, options);
+        async adminAuditLogsExport(orgId: string, format?: AdminAuditLogsExportFormat, eventType?: string, action?: string, actorId?: string, targetType?: string, targetId?: string, severity?: AdminAuditLogsExportSeverity, status?: AdminAuditLogsExportStatus, errorCode?: string, ipAddress?: string, search?: string, traceId?: string, from?: string, to?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminAuditLogsExport(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminAuditLogsApi.adminAuditLogsExport']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -604,6 +615,7 @@ export const AdminAuditLogsApiFp = function(configuration?: Configuration) {
          * @param {string} [targetId] The subject of the event, for example the user of a login.failed entry.
          * @param {AdminAuditLogsListSeverity} [severity] 
          * @param {AdminAuditLogsListStatus} [status] Result of the event.
+         * @param {string} [errorCode] Exact cause code of a refused request, for example redirect_uri_mismatch.
          * @param {string} [ipAddress] 
          * @param {string} [search] Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
          * @param {string} [traceId] Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
@@ -612,8 +624,8 @@ export const AdminAuditLogsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async adminAuditLogsList(orgId: string, page?: number, limit?: number, eventType?: string, action?: string, actorId?: string, targetType?: string, targetId?: string, severity?: AdminAuditLogsListSeverity, status?: AdminAuditLogsListStatus, ipAddress?: string, search?: string, traceId?: string, from?: string, to?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminAuditLogsListResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.adminAuditLogsList(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to, options);
+        async adminAuditLogsList(orgId: string, page?: number, limit?: number, eventType?: string, action?: string, actorId?: string, targetType?: string, targetId?: string, severity?: AdminAuditLogsListSeverity, status?: AdminAuditLogsListStatus, errorCode?: string, ipAddress?: string, search?: string, traceId?: string, from?: string, to?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AdminAuditLogsListResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.adminAuditLogsList(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AdminAuditLogsApi.adminAuditLogsList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -700,7 +712,7 @@ export const AdminAuditLogsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         adminAuditLogsExport(requestParameters: AdminAuditLogsApiAdminAuditLogsExportRequest, options?: RawAxiosRequestConfig): AxiosPromise<string> {
-            return localVarFp.adminAuditLogsExport(requestParameters.orgId, requestParameters.format, requestParameters.eventType, requestParameters.action, requestParameters.actorId, requestParameters.targetType, requestParameters.targetId, requestParameters.severity, requestParameters.status, requestParameters.ipAddress, requestParameters.search, requestParameters.traceId, requestParameters.from, requestParameters.to, options).then((request) => request(axios, basePath));
+            return localVarFp.adminAuditLogsExport(requestParameters.orgId, requestParameters.format, requestParameters.eventType, requestParameters.action, requestParameters.actorId, requestParameters.targetType, requestParameters.targetId, requestParameters.severity, requestParameters.status, requestParameters.errorCode, requestParameters.ipAddress, requestParameters.search, requestParameters.traceId, requestParameters.from, requestParameters.to, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -720,7 +732,7 @@ export const AdminAuditLogsApiFactory = function (configuration?: Configuration,
          * @throws {RequiredError}
          */
         adminAuditLogsList(requestParameters: AdminAuditLogsApiAdminAuditLogsListRequest, options?: RawAxiosRequestConfig): AxiosPromise<AdminAuditLogsListResponse> {
-            return localVarFp.adminAuditLogsList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.eventType, requestParameters.action, requestParameters.actorId, requestParameters.targetType, requestParameters.targetId, requestParameters.severity, requestParameters.status, requestParameters.ipAddress, requestParameters.search, requestParameters.traceId, requestParameters.from, requestParameters.to, options).then((request) => request(axios, basePath));
+            return localVarFp.adminAuditLogsList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.eventType, requestParameters.action, requestParameters.actorId, requestParameters.targetType, requestParameters.targetId, requestParameters.severity, requestParameters.status, requestParameters.errorCode, requestParameters.ipAddress, requestParameters.search, requestParameters.traceId, requestParameters.from, requestParameters.to, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -937,6 +949,13 @@ export interface AdminAuditLogsApiAdminAuditLogsExportRequest {
     readonly status?: AdminAuditLogsExportStatus
 
     /**
+     * Exact cause code of a refused request, for example redirect_uri_mismatch.
+     * @type {string}
+     * @memberof AdminAuditLogsApiAdminAuditLogsExport
+     */
+    readonly errorCode?: string
+
+    /**
      * 
      * @type {string}
      * @memberof AdminAuditLogsApiAdminAuditLogsExport
@@ -1068,6 +1087,13 @@ export interface AdminAuditLogsApiAdminAuditLogsListRequest {
      * @memberof AdminAuditLogsApiAdminAuditLogsList
      */
     readonly status?: AdminAuditLogsListStatus
+
+    /**
+     * Exact cause code of a refused request, for example redirect_uri_mismatch.
+     * @type {string}
+     * @memberof AdminAuditLogsApiAdminAuditLogsList
+     */
+    readonly errorCode?: string
 
     /**
      * 
@@ -1203,7 +1229,7 @@ export class AdminAuditLogsApi extends BaseAPI implements AdminAuditLogsApiInter
      * @memberof AdminAuditLogsApi
      */
     public adminAuditLogsExport(requestParameters: AdminAuditLogsApiAdminAuditLogsExportRequest, options?: RawAxiosRequestConfig) {
-        return AdminAuditLogsApiFp(this.configuration).adminAuditLogsExport(requestParameters.orgId, requestParameters.format, requestParameters.eventType, requestParameters.action, requestParameters.actorId, requestParameters.targetType, requestParameters.targetId, requestParameters.severity, requestParameters.status, requestParameters.ipAddress, requestParameters.search, requestParameters.traceId, requestParameters.from, requestParameters.to, options).then((request) => request(this.axios, this.basePath));
+        return AdminAuditLogsApiFp(this.configuration).adminAuditLogsExport(requestParameters.orgId, requestParameters.format, requestParameters.eventType, requestParameters.action, requestParameters.actorId, requestParameters.targetType, requestParameters.targetId, requestParameters.severity, requestParameters.status, requestParameters.errorCode, requestParameters.ipAddress, requestParameters.search, requestParameters.traceId, requestParameters.from, requestParameters.to, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1227,7 +1253,7 @@ export class AdminAuditLogsApi extends BaseAPI implements AdminAuditLogsApiInter
      * @memberof AdminAuditLogsApi
      */
     public adminAuditLogsList(requestParameters: AdminAuditLogsApiAdminAuditLogsListRequest, options?: RawAxiosRequestConfig) {
-        return AdminAuditLogsApiFp(this.configuration).adminAuditLogsList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.eventType, requestParameters.action, requestParameters.actorId, requestParameters.targetType, requestParameters.targetId, requestParameters.severity, requestParameters.status, requestParameters.ipAddress, requestParameters.search, requestParameters.traceId, requestParameters.from, requestParameters.to, options).then((request) => request(this.axios, this.basePath));
+        return AdminAuditLogsApiFp(this.configuration).adminAuditLogsList(requestParameters.orgId, requestParameters.page, requestParameters.limit, requestParameters.eventType, requestParameters.action, requestParameters.actorId, requestParameters.targetType, requestParameters.targetId, requestParameters.severity, requestParameters.status, requestParameters.errorCode, requestParameters.ipAddress, requestParameters.search, requestParameters.traceId, requestParameters.from, requestParameters.to, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

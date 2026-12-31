@@ -159,6 +159,12 @@ Class | Method | HTTP request | Description
 *AdminGroupsAPI* | [**adminGroupsUpdateRoles**](docs/AdminGroupsAPI.md#admingroupsupdateroles) | **PUT** /orgs/{orgId}/api/v1/admin/groups/{groupId}/roles | Update group roles (replaces all existing roles)
 *AdminGroupsAPI* | [**patchAdminGroupsUpdate**](docs/AdminGroupsAPI.md#patchadmingroupsupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/groups/{groupId} | Update an existing group
 *AdminGroupsAPI* | [**putAdminGroupsUpdate**](docs/AdminGroupsAPI.md#putadmingroupsupdate) | **PUT** /orgs/{orgId}/api/v1/admin/groups/{groupId} | Update an existing group
+*AdminGuidanceAPI* | [**getAttentionFinding**](docs/AdminGuidanceAPI.md#getattentionfinding) | **GET** /orgs/{orgId}/api/v1/admin/attention/findings/{findingId} | Get one finding
+*AdminGuidanceAPI* | [**getAttentionSummary**](docs/AdminGuidanceAPI.md#getattentionsummary) | **GET** /orgs/{orgId}/api/v1/admin/attention/summary | Get the summary of \&quot;Needs attention\&quot;
+*AdminGuidanceAPI* | [**getNextSteps**](docs/AdminGuidanceAPI.md#getnextsteps) | **GET** /orgs/{orgId}/api/v1/admin/next-steps | Get the next steps
+*AdminGuidanceAPI* | [**listAttentionFindings**](docs/AdminGuidanceAPI.md#listattentionfindings) | **GET** /orgs/{orgId}/api/v1/admin/attention/findings | List the findings of \&quot;Needs attention\&quot;
+*AdminGuidanceAPI* | [**markAttentionFindingExpected**](docs/AdminGuidanceAPI.md#markattentionfindingexpected) | **POST** /orgs/{orgId}/api/v1/admin/attention/findings/{findingId}/expected | Answer a finding with \&quot;This was expected\&quot;
+*AdminGuidanceAPI* | [**resolveAttentionFinding**](docs/AdminGuidanceAPI.md#resolveattentionfinding) | **POST** /orgs/{orgId}/api/v1/admin/attention/findings/{findingId}/resolve | Answer a finding with \&quot;Mark as handled\&quot;
 *AdminIdentityProvidersAPI* | [**adminSocialProvidersAvailable**](docs/AdminIdentityProvidersAPI.md#adminsocialprovidersavailable) | **GET** /orgs/{orgId}/api/v1/admin/social-providers/available | List the available social login provider types
 *AdminIdentityProvidersAPI* | [**adminSocialProvidersCallbackUrls**](docs/AdminIdentityProvidersAPI.md#adminsocialproviderscallbackurls) | **GET** /orgs/{orgId}/api/v1/admin/social-providers/callback-urls | Get the OAuth callback URL of every configured provider
 *AdminIdentityProvidersAPI* | [**adminSocialProvidersCreate**](docs/AdminIdentityProvidersAPI.md#adminsocialproviderscreate) | **POST** /orgs/{orgId}/api/v1/admin/social-providers | Create a social login provider
@@ -192,6 +198,7 @@ Class | Method | HTTP request | Description
 *AdminLumoTetherAPI* | [**adminTetherTokensDelete**](docs/AdminLumoTetherAPI.md#admintethertokensdelete) | **DELETE** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token
 *AdminLumoTetherAPI* | [**adminTetherTokensList**](docs/AdminLumoTetherAPI.md#admintethertokenslist) | **GET** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens
 *AdminLumoTetherAPI* | [**adminTetherTokensRevoke**](docs/AdminLumoTetherAPI.md#admintethertokensrevoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token
+*AdminMcpAPI* | [**adminMcpLocalServersReady**](docs/AdminMcpAPI.md#adminmcplocalserversready) | **POST** /orgs/{orgId}/api/v1/admin/mcp/local-servers | Register an MCP server on localhost, or get a new key for it
 *AdminMcpAPI* | [**adminMcpServersCreate**](docs/AdminMcpAPI.md#adminmcpserverscreate) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server
 *AdminMcpAPI* | [**adminMcpServersDelete**](docs/AdminMcpAPI.md#adminmcpserversdelete) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Delete an MCP server
 *AdminMcpAPI* | [**adminMcpServersGet**](docs/AdminMcpAPI.md#adminmcpserversget) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Get an MCP server
@@ -637,6 +644,9 @@ Class | Method | HTTP request | Description
  - [AdminInitialAccessTokensCreateResponseData](docs/AdminInitialAccessTokensCreateResponseData.md)
  - [AdminInitialAccessTokensListResponse](docs/AdminInitialAccessTokensListResponse.md)
  - [AdminInitialAccessTokensListResponseDataItem](docs/AdminInitialAccessTokensListResponseDataItem.md)
+ - [AdminMcpLocalServersReadyRequest](docs/AdminMcpLocalServersReadyRequest.md)
+ - [AdminMcpLocalServersReadyResponse](docs/AdminMcpLocalServersReadyResponse.md)
+ - [AdminMcpLocalServersReadyResponseData](docs/AdminMcpLocalServersReadyResponseData.md)
  - [AdminMcpServersCreateResponse](docs/AdminMcpServersCreateResponse.md)
  - [AdminMcpServersGetResponse](docs/AdminMcpServersGetResponse.md)
  - [AdminMcpServersGrantsListResponse](docs/AdminMcpServersGrantsListResponse.md)
@@ -806,6 +816,11 @@ Class | Method | HTTP request | Description
  - [ApproveRequestResponse](docs/ApproveRequestResponse.md)
  - [AskRequest](docs/AskRequest.md)
  - [AskResponse](docs/AskResponse.md)
+ - [AttentionFinding](docs/AttentionFinding.md)
+ - [AttentionFindingFactsInner](docs/AttentionFindingFactsInner.md)
+ - [AttentionFindingRemediesInner](docs/AttentionFindingRemediesInner.md)
+ - [AttentionFindingRemediesInnerApi](docs/AttentionFindingRemediesInnerApi.md)
+ - [AttentionFindingSubject](docs/AttentionFindingSubject.md)
  - [AttestRequest](docs/AttestRequest.md)
  - [AttestRequestScope](docs/AttestRequestScope.md)
  - [AttestResponse](docs/AttestResponse.md)
@@ -895,6 +910,11 @@ Class | Method | HTTP request | Description
  - [GetAgentCardResponseSkillsItem](docs/GetAgentCardResponseSkillsItem.md)
  - [GetApprovalStatusResponse](docs/GetApprovalStatusResponse.md)
  - [GetApprovalStatusResponseApprovedBy](docs/GetApprovalStatusResponseApprovedBy.md)
+ - [GetAttentionFindingResponse](docs/GetAttentionFindingResponse.md)
+ - [GetAttentionSummaryResponse](docs/GetAttentionSummaryResponse.md)
+ - [GetAttentionSummaryResponseData](docs/GetAttentionSummaryResponseData.md)
+ - [GetAttentionSummaryResponseDataOpen](docs/GetAttentionSummaryResponseDataOpen.md)
+ - [GetAttentionSummaryResponseDataRaiseItem](docs/GetAttentionSummaryResponseDataRaiseItem.md)
  - [GetAuthorizationDetailsTypeResponse](docs/GetAuthorizationDetailsTypeResponse.md)
  - [GetClientResponse](docs/GetClientResponse.md)
  - [GetConnectionTokenRequest](docs/GetConnectionTokenRequest.md)
@@ -910,6 +930,8 @@ Class | Method | HTTP request | Description
  - [GetMfaPolicyResponse](docs/GetMfaPolicyResponse.md)
  - [GetMyAttributesResponse](docs/GetMyAttributesResponse.md)
  - [GetMyAttributesResponseAttributes](docs/GetMyAttributesResponseAttributes.md)
+ - [GetNextStepsResponse](docs/GetNextStepsResponse.md)
+ - [GetNextStepsResponseData](docs/GetNextStepsResponseData.md)
  - [GetPoppySessionStatusResponse](docs/GetPoppySessionStatusResponse.md)
  - [GetProtectedResourceMetadataRoot200Response](docs/GetProtectedResourceMetadataRoot200Response.md)
  - [GetProtectedResourceMetadataRootResponse1ResourcesItem](docs/GetProtectedResourceMetadataRootResponse1ResourcesItem.md)
@@ -945,6 +967,7 @@ Class | Method | HTTP request | Description
  - [JitRedeemResponse](docs/JitRedeemResponse.md)
  - [JsonWebKeySet](docs/JsonWebKeySet.md)
  - [JwksResponse](docs/JwksResponse.md)
+ - [ListAttentionFindingsResponse](docs/ListAttentionFindingsResponse.md)
  - [ListAttributeDefinitionsResponse](docs/ListAttributeDefinitionsResponse.md)
  - [ListAuthorizationDetailsTypesResponse](docs/ListAuthorizationDetailsTypesResponse.md)
  - [ListAuthorizationDetailsTypesResponseMeta](docs/ListAuthorizationDetailsTypesResponseMeta.md)
@@ -997,6 +1020,11 @@ Class | Method | HTTP request | Description
  - [MfaChallengeAuthenticator](docs/MfaChallengeAuthenticator.md)
  - [MfaCoverageReport](docs/MfaCoverageReport.md)
  - [MfaPolicy](docs/MfaPolicy.md)
+ - [NextStepCard](docs/NextStepCard.md)
+ - [NextStepCardAction](docs/NextStepCardAction.md)
+ - [NextStepCardFactsInner](docs/NextStepCardFactsInner.md)
+ - [NextStepCardSecondaryAction](docs/NextStepCardSecondaryAction.md)
+ - [NextStepCardSubject](docs/NextStepCardSubject.md)
  - [OAuthAccessToken](docs/OAuthAccessToken.md)
  - [OAuthClient](docs/OAuthClient.md)
  - [OAuthClientSecretIssued](docs/OAuthClientSecretIssued.md)

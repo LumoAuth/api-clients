@@ -14,6 +14,8 @@
 package io.lumoauth.client.api;
 
 import io.lumoauth.client.ApiException;
+import io.lumoauth.client.model.AdminMcpLocalServersReadyRequest;
+import io.lumoauth.client.model.AdminMcpLocalServersReadyResponse;
 import io.lumoauth.client.model.AdminMcpServersCreateResponse;
 import io.lumoauth.client.model.AdminMcpServersGetResponse;
 import io.lumoauth.client.model.AdminMcpServersGrantsListResponse;
@@ -47,6 +49,21 @@ import java.util.Map;
 public class AdminMcpApiTest {
 
     private final AdminMcpApi api = new AdminMcpApi();
+
+    /**
+     * Register an MCP server on localhost, or get a new key for it
+     *
+     * Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. &#x60;npx lumoauth dev&#x60; uses this call. A public address is registered with POST /admin/mcp/servers.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void adminMcpLocalServersReadyTest() throws ApiException {
+        String orgId = null;
+        AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest = null;
+        AdminMcpLocalServersReadyResponse response = api.adminMcpLocalServersReady(orgId, adminMcpLocalServersReadyRequest);
+        // TODO: test validations
+    }
 
     /**
      * Register an MCP server

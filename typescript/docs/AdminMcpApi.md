@@ -4,6 +4,7 @@ All URIs are relative to *https://app.lumoauth.dev*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**adminMcpLocalServersReady**](#adminmcplocalserversready) | **POST** /orgs/{orgId}/api/v1/admin/mcp/local-servers | Register an MCP server on localhost, or get a new key for it|
 |[**adminMcpServersCreate**](#adminmcpserverscreate) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server|
 |[**adminMcpServersDelete**](#adminmcpserversdelete) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Delete an MCP server|
 |[**adminMcpServersGet**](#adminmcpserversget) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Get an MCP server|
@@ -21,6 +22,64 @@ All URIs are relative to *https://app.lumoauth.dev*
 |[**adminMcpServersUserGrantsSet**](#adminmcpserversusergrantsset) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId}/grants/users/{userId} | Set the tools of an MCP server that a user may call|
 |[**patchAdminMcpServersUpdate**](#patchadminmcpserversupdate) | **PATCH** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server|
 |[**putAdminMcpServersUpdate**](#putadminmcpserversupdate) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server (same as PATCH: only the fields that are sent change)|
+
+# **adminMcpLocalServersReady**
+> AdminMcpLocalServersReadyResponse adminMcpLocalServersReady(adminMcpLocalServersReadyRequest)
+
+Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. `npx lumoauth dev` uses this call. A public address is registered with POST /admin/mcp/servers.
+
+### Example
+
+```typescript
+import {
+    AdminMcpApi,
+    Configuration,
+    AdminMcpLocalServersReadyRequest
+} from '@lumoauth/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AdminMcpApi(configuration);
+
+let orgId: string; // (default to undefined)
+let adminMcpLocalServersReadyRequest: AdminMcpLocalServersReadyRequest; //
+
+const { status, data } = await apiInstance.adminMcpLocalServersReady(
+    orgId,
+    adminMcpLocalServersReadyRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **adminMcpLocalServersReadyRequest** | **AdminMcpLocalServersReadyRequest**|  | |
+| **orgId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**AdminMcpLocalServersReadyResponse**
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | The server existed; new key |  -  |
+|**201** | Server registered |  -  |
+|**400** | resource_uri is not a loopback address, or an unknown preset |  -  |
+|**409** | The address belongs to a server that is not in local development mode |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **adminMcpServersCreate**
 > AdminMcpServersCreateResponse adminMcpServersCreate(mcpServerWrite)

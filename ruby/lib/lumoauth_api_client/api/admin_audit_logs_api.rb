@@ -92,6 +92,7 @@ module LumoAuthApiClient
     # @option opts [String] :target_id The subject of the event, for example the user of a login.failed entry.
     # @option opts [String] :severity 
     # @option opts [String] :status Result of the event.
+    # @option opts [String] :error_code Exact cause code of a refused request, for example redirect_uri_mismatch.
     # @option opts [String] :ip_address 
     # @option opts [String] :search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     # @option opts [String] :trace_id Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
@@ -115,6 +116,7 @@ module LumoAuthApiClient
     # @option opts [String] :target_id The subject of the event, for example the user of a login.failed entry.
     # @option opts [String] :severity 
     # @option opts [String] :status Result of the event.
+    # @option opts [String] :error_code Exact cause code of a refused request, for example redirect_uri_mismatch.
     # @option opts [String] :ip_address 
     # @option opts [String] :search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     # @option opts [String] :trace_id Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
@@ -159,6 +161,7 @@ module LumoAuthApiClient
       query_params[:'targetId'] = opts[:'target_id'] if !opts[:'target_id'].nil?
       query_params[:'severity'] = opts[:'severity'] if !opts[:'severity'].nil?
       query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'errorCode'] = opts[:'error_code'] if !opts[:'error_code'].nil?
       query_params[:'ipAddress'] = opts[:'ip_address'] if !opts[:'ip_address'].nil?
       query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
       query_params[:'traceId'] = opts[:'trace_id'] if !opts[:'trace_id'].nil?
@@ -283,6 +286,7 @@ module LumoAuthApiClient
     # @option opts [String] :target_id The subject of the event, for example the user of a login.failed entry.
     # @option opts [String] :severity 
     # @option opts [String] :status Result of the event.
+    # @option opts [String] :error_code Exact cause code of a refused request, for example redirect_uri_mismatch.
     # @option opts [String] :ip_address 
     # @option opts [String] :search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     # @option opts [String] :trace_id Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
@@ -306,6 +310,7 @@ module LumoAuthApiClient
     # @option opts [String] :target_id The subject of the event, for example the user of a login.failed entry.
     # @option opts [String] :severity 
     # @option opts [String] :status Result of the event.
+    # @option opts [String] :error_code Exact cause code of a refused request, for example redirect_uri_mismatch.
     # @option opts [String] :ip_address 
     # @option opts [String] :search Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     # @option opts [String] :trace_id Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
@@ -359,6 +364,7 @@ module LumoAuthApiClient
       query_params[:'targetId'] = opts[:'target_id'] if !opts[:'target_id'].nil?
       query_params[:'severity'] = opts[:'severity'] if !opts[:'severity'].nil?
       query_params[:'status'] = opts[:'status'] if !opts[:'status'].nil?
+      query_params[:'errorCode'] = opts[:'error_code'] if !opts[:'error_code'].nil?
       query_params[:'ipAddress'] = opts[:'ip_address'] if !opts[:'ip_address'].nil?
       query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
       query_params[:'traceId'] = opts[:'trace_id'] if !opts[:'trace_id'].nil?

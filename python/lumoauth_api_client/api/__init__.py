@@ -10,6 +10,7 @@ from lumoauth_api_client.api.admin_audit_logs_api import AdminAuditLogsApi
 from lumoauth_api_client.api.admin_cross_app_access_api import AdminCrossAppAccessApi
 from lumoauth_api_client.api.admin_email_api import AdminEmailApi
 from lumoauth_api_client.api.admin_groups_api import AdminGroupsApi
+from lumoauth_api_client.api.admin_guidance_api import AdminGuidanceApi
 from lumoauth_api_client.api.admin_identity_providers_api import AdminIdentityProvidersApi
 from lumoauth_api_client.api.admin_lumo_tether_api import AdminLumoTetherApi
 from lumoauth_api_client.api.admin_mcp_api import AdminMcpApi

@@ -10,6 +10,7 @@ docs/Api/AdminAuditLogsApi.md
 docs/Api/AdminCrossAppAccessApi.md
 docs/Api/AdminEmailApi.md
 docs/Api/AdminGroupsApi.md
+docs/Api/AdminGuidanceApi.md
 docs/Api/AdminIdentityProvidersApi.md
 docs/Api/AdminLumoTetherApi.md
 docs/Api/AdminMcpApi.md
@@ -175,6 +176,9 @@ docs/Model/AdminInitialAccessTokensCreateResponse.md
 docs/Model/AdminInitialAccessTokensCreateResponseData.md
 docs/Model/AdminInitialAccessTokensListResponse.md
 docs/Model/AdminInitialAccessTokensListResponseDataItem.md
+docs/Model/AdminMcpLocalServersReadyRequest.md
+docs/Model/AdminMcpLocalServersReadyResponse.md
+docs/Model/AdminMcpLocalServersReadyResponseData.md
 docs/Model/AdminMcpServersCreateResponse.md
 docs/Model/AdminMcpServersGetResponse.md
 docs/Model/AdminMcpServersGrantsListResponse.md
@@ -344,6 +348,11 @@ docs/Model/ApproveRequestRequest.md
 docs/Model/ApproveRequestResponse.md
 docs/Model/AskRequest.md
 docs/Model/AskResponse.md
+docs/Model/AttentionFinding.md
+docs/Model/AttentionFindingFactsInner.md
+docs/Model/AttentionFindingRemediesInner.md
+docs/Model/AttentionFindingRemediesInnerApi.md
+docs/Model/AttentionFindingSubject.md
 docs/Model/AttestRequest.md
 docs/Model/AttestRequestScope.md
 docs/Model/AttestResponse.md
@@ -433,6 +442,11 @@ docs/Model/GetAgentCardResponseSignaturesItem.md
 docs/Model/GetAgentCardResponseSkillsItem.md
 docs/Model/GetApprovalStatusResponse.md
 docs/Model/GetApprovalStatusResponseApprovedBy.md
+docs/Model/GetAttentionFindingResponse.md
+docs/Model/GetAttentionSummaryResponse.md
+docs/Model/GetAttentionSummaryResponseData.md
+docs/Model/GetAttentionSummaryResponseDataOpen.md
+docs/Model/GetAttentionSummaryResponseDataRaiseItem.md
 docs/Model/GetAuthorizationDetailsTypeResponse.md
 docs/Model/GetClientResponse.md
 docs/Model/GetConnectionTokenRequest.md
@@ -448,6 +462,8 @@ docs/Model/GetMfaCoverageReportResponse.md
 docs/Model/GetMfaPolicyResponse.md
 docs/Model/GetMyAttributesResponse.md
 docs/Model/GetMyAttributesResponseAttributes.md
+docs/Model/GetNextStepsResponse.md
+docs/Model/GetNextStepsResponseData.md
 docs/Model/GetPoppySessionStatusResponse.md
 docs/Model/GetProtectedResourceMetadataRoot200Response.md
 docs/Model/GetProtectedResourceMetadataRootResponse1ResourcesItem.md
@@ -483,6 +499,7 @@ docs/Model/JitRedeemRequest.md
 docs/Model/JitRedeemResponse.md
 docs/Model/JsonWebKeySet.md
 docs/Model/JwksResponse.md
+docs/Model/ListAttentionFindingsResponse.md
 docs/Model/ListAttributeDefinitionsResponse.md
 docs/Model/ListAuthorizationDetailsTypesResponse.md
 docs/Model/ListAuthorizationDetailsTypesResponseMeta.md
@@ -535,6 +552,11 @@ docs/Model/MfaChallengeAlternativesInner.md
 docs/Model/MfaChallengeAuthenticator.md
 docs/Model/MfaCoverageReport.md
 docs/Model/MfaPolicy.md
+docs/Model/NextStepCard.md
+docs/Model/NextStepCardAction.md
+docs/Model/NextStepCardFactsInner.md
+docs/Model/NextStepCardSecondaryAction.md
+docs/Model/NextStepCardSubject.md
 docs/Model/OAuthAccessToken.md
 docs/Model/OAuthClient.md
 docs/Model/OAuthClientSecretIssued.md
@@ -698,6 +720,7 @@ lib/Api/AdminAuditLogsApi.php
 lib/Api/AdminCrossAppAccessApi.php
 lib/Api/AdminEmailApi.php
 lib/Api/AdminGroupsApi.php
+lib/Api/AdminGuidanceApi.php
 lib/Api/AdminIdentityProvidersApi.php
 lib/Api/AdminLumoTetherApi.php
 lib/Api/AdminMcpApi.php
@@ -867,6 +890,9 @@ lib/Model/AdminInitialAccessTokensCreateResponse.php
 lib/Model/AdminInitialAccessTokensCreateResponseData.php
 lib/Model/AdminInitialAccessTokensListResponse.php
 lib/Model/AdminInitialAccessTokensListResponseDataItem.php
+lib/Model/AdminMcpLocalServersReadyRequest.php
+lib/Model/AdminMcpLocalServersReadyResponse.php
+lib/Model/AdminMcpLocalServersReadyResponseData.php
 lib/Model/AdminMcpServersCreateResponse.php
 lib/Model/AdminMcpServersGetResponse.php
 lib/Model/AdminMcpServersGrantsListResponse.php
@@ -1036,6 +1062,11 @@ lib/Model/ApproveRequestRequest.php
 lib/Model/ApproveRequestResponse.php
 lib/Model/AskRequest.php
 lib/Model/AskResponse.php
+lib/Model/AttentionFinding.php
+lib/Model/AttentionFindingFactsInner.php
+lib/Model/AttentionFindingRemediesInner.php
+lib/Model/AttentionFindingRemediesInnerApi.php
+lib/Model/AttentionFindingSubject.php
 lib/Model/AttestRequest.php
 lib/Model/AttestRequestScope.php
 lib/Model/AttestResponse.php
@@ -1125,6 +1156,11 @@ lib/Model/GetAgentCardResponseSignaturesItem.php
 lib/Model/GetAgentCardResponseSkillsItem.php
 lib/Model/GetApprovalStatusResponse.php
 lib/Model/GetApprovalStatusResponseApprovedBy.php
+lib/Model/GetAttentionFindingResponse.php
+lib/Model/GetAttentionSummaryResponse.php
+lib/Model/GetAttentionSummaryResponseData.php
+lib/Model/GetAttentionSummaryResponseDataOpen.php
+lib/Model/GetAttentionSummaryResponseDataRaiseItem.php
 lib/Model/GetAuthorizationDetailsTypeResponse.php
 lib/Model/GetClientResponse.php
 lib/Model/GetConnectionTokenRequest.php
@@ -1140,6 +1176,8 @@ lib/Model/GetMfaCoverageReportResponse.php
 lib/Model/GetMfaPolicyResponse.php
 lib/Model/GetMyAttributesResponse.php
 lib/Model/GetMyAttributesResponseAttributes.php
+lib/Model/GetNextStepsResponse.php
+lib/Model/GetNextStepsResponseData.php
 lib/Model/GetPoppySessionStatusResponse.php
 lib/Model/GetProtectedResourceMetadataRoot200Response.php
 lib/Model/GetProtectedResourceMetadataRootResponse1ResourcesItem.php
@@ -1175,6 +1213,7 @@ lib/Model/JitRedeemRequest.php
 lib/Model/JitRedeemResponse.php
 lib/Model/JsonWebKeySet.php
 lib/Model/JwksResponse.php
+lib/Model/ListAttentionFindingsResponse.php
 lib/Model/ListAttributeDefinitionsResponse.php
 lib/Model/ListAuthorizationDetailsTypesResponse.php
 lib/Model/ListAuthorizationDetailsTypesResponseMeta.php
@@ -1228,6 +1267,11 @@ lib/Model/MfaChallengeAuthenticator.php
 lib/Model/MfaCoverageReport.php
 lib/Model/MfaPolicy.php
 lib/Model/ModelInterface.php
+lib/Model/NextStepCard.php
+lib/Model/NextStepCardAction.php
+lib/Model/NextStepCardFactsInner.php
+lib/Model/NextStepCardSecondaryAction.php
+lib/Model/NextStepCardSubject.php
 lib/Model/OAuthAccessToken.php
 lib/Model/OAuthClient.php
 lib/Model/OAuthClientSecretIssued.php

@@ -136,6 +136,7 @@ docs/AdminGroupsGroupsGetRolesResponse.md
 docs/AdminGroupsGroupsGetRolesResponseDataItem.md
 docs/AdminGroupsListResponse.md
 docs/AdminGroupsUpdateRolesRequest.md
+docs/AdminGuidanceApi.md
 docs/AdminIdentitiesLegacySamlRelinkRequest.md
 docs/AdminIdentitiesLegacySamlRelinkResponse.md
 docs/AdminIdentitiesLegacySamlRelinkResponseData.md
@@ -153,6 +154,9 @@ docs/AdminInitialAccessTokensListResponse.md
 docs/AdminInitialAccessTokensListResponseDataItem.md
 docs/AdminLumoTetherApi.md
 docs/AdminMcpApi.md
+docs/AdminMcpLocalServersReadyRequest.md
+docs/AdminMcpLocalServersReadyResponse.md
+docs/AdminMcpLocalServersReadyResponseData.md
 docs/AdminMcpServersCreateResponse.md
 docs/AdminMcpServersGetResponse.md
 docs/AdminMcpServersGrantsListResponse.md
@@ -334,6 +338,11 @@ docs/ApproveRequestRequest.md
 docs/ApproveRequestResponse.md
 docs/AskRequest.md
 docs/AskResponse.md
+docs/AttentionFinding.md
+docs/AttentionFindingFactsInner.md
+docs/AttentionFindingRemediesInner.md
+docs/AttentionFindingRemediesInnerApi.md
+docs/AttentionFindingSubject.md
 docs/AttestRequest.md
 docs/AttestRequestScope.md
 docs/AttestResponse.md
@@ -424,6 +433,11 @@ docs/GetAgentCardResponseSignaturesItem.md
 docs/GetAgentCardResponseSkillsItem.md
 docs/GetApprovalStatusResponse.md
 docs/GetApprovalStatusResponseApprovedBy.md
+docs/GetAttentionFindingResponse.md
+docs/GetAttentionSummaryResponse.md
+docs/GetAttentionSummaryResponseData.md
+docs/GetAttentionSummaryResponseDataOpen.md
+docs/GetAttentionSummaryResponseDataRaiseItem.md
 docs/GetAuthorizationDetailsTypeResponse.md
 docs/GetClientResponse.md
 docs/GetConnectionTokenRequest.md
@@ -439,6 +453,8 @@ docs/GetMfaCoverageReportResponse.md
 docs/GetMfaPolicyResponse.md
 docs/GetMyAttributesResponse.md
 docs/GetMyAttributesResponseAttributes.md
+docs/GetNextStepsResponse.md
+docs/GetNextStepsResponseData.md
 docs/GetPoppySessionStatusResponse.md
 docs/GetProtectedResourceMetadataRoot200Response.md
 docs/GetProtectedResourceMetadataRootResponse1ResourcesItem.md
@@ -476,6 +492,7 @@ docs/JitRedeemRequest.md
 docs/JitRedeemResponse.md
 docs/JsonWebKeySet.md
 docs/JwksResponse.md
+docs/ListAttentionFindingsResponse.md
 docs/ListAttributeDefinitionsResponse.md
 docs/ListAuthorizationDetailsTypesResponse.md
 docs/ListAuthorizationDetailsTypesResponseMeta.md
@@ -530,6 +547,11 @@ docs/MfaChallengeAlternativesInner.md
 docs/MfaChallengeAuthenticator.md
 docs/MfaCoverageReport.md
 docs/MfaPolicy.md
+docs/NextStepCard.md
+docs/NextStepCardAction.md
+docs/NextStepCardFactsInner.md
+docs/NextStepCardSecondaryAction.md
+docs/NextStepCardSubject.md
 docs/OAuthAccessToken.md
 docs/OAuthApi.md
 docs/OAuthClient.md
@@ -699,6 +721,7 @@ src/LumoAuth.ApiClient.Test/Api/AdminAuditLogsApiTests.cs
 src/LumoAuth.ApiClient.Test/Api/AdminCrossAppAccessApiTests.cs
 src/LumoAuth.ApiClient.Test/Api/AdminEmailApiTests.cs
 src/LumoAuth.ApiClient.Test/Api/AdminGroupsApiTests.cs
+src/LumoAuth.ApiClient.Test/Api/AdminGuidanceApiTests.cs
 src/LumoAuth.ApiClient.Test/Api/AdminIdentityProvidersApiTests.cs
 src/LumoAuth.ApiClient.Test/Api/AdminLumoTetherApiTests.cs
 src/LumoAuth.ApiClient.Test/Api/AdminMcpApiTests.cs
@@ -865,6 +888,9 @@ src/LumoAuth.ApiClient.Test/Model/AdminInitialAccessTokensCreateResponseDataTest
 src/LumoAuth.ApiClient.Test/Model/AdminInitialAccessTokensCreateResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/AdminInitialAccessTokensListResponseDataItemTests.cs
 src/LumoAuth.ApiClient.Test/Model/AdminInitialAccessTokensListResponseTests.cs
+src/LumoAuth.ApiClient.Test/Model/AdminMcpLocalServersReadyRequestTests.cs
+src/LumoAuth.ApiClient.Test/Model/AdminMcpLocalServersReadyResponseDataTests.cs
+src/LumoAuth.ApiClient.Test/Model/AdminMcpLocalServersReadyResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/AdminMcpServersCreateResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/AdminMcpServersGetResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/AdminMcpServersGrantsListResponseDataItemTests.cs
@@ -1034,6 +1060,11 @@ src/LumoAuth.ApiClient.Test/Model/ApproveRequestRequestTests.cs
 src/LumoAuth.ApiClient.Test/Model/ApproveRequestResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/AskRequestTests.cs
 src/LumoAuth.ApiClient.Test/Model/AskResponseTests.cs
+src/LumoAuth.ApiClient.Test/Model/AttentionFindingFactsInnerTests.cs
+src/LumoAuth.ApiClient.Test/Model/AttentionFindingRemediesInnerApiTests.cs
+src/LumoAuth.ApiClient.Test/Model/AttentionFindingRemediesInnerTests.cs
+src/LumoAuth.ApiClient.Test/Model/AttentionFindingSubjectTests.cs
+src/LumoAuth.ApiClient.Test/Model/AttentionFindingTests.cs
 src/LumoAuth.ApiClient.Test/Model/AttestRequestScopeTests.cs
 src/LumoAuth.ApiClient.Test/Model/AttestRequestTests.cs
 src/LumoAuth.ApiClient.Test/Model/AttestResponseIdentityTests.cs
@@ -1123,6 +1154,11 @@ src/LumoAuth.ApiClient.Test/Model/GetAgentCardResponseSignaturesItemTests.cs
 src/LumoAuth.ApiClient.Test/Model/GetAgentCardResponseSkillsItemTests.cs
 src/LumoAuth.ApiClient.Test/Model/GetApprovalStatusResponseApprovedByTests.cs
 src/LumoAuth.ApiClient.Test/Model/GetApprovalStatusResponseTests.cs
+src/LumoAuth.ApiClient.Test/Model/GetAttentionFindingResponseTests.cs
+src/LumoAuth.ApiClient.Test/Model/GetAttentionSummaryResponseDataOpenTests.cs
+src/LumoAuth.ApiClient.Test/Model/GetAttentionSummaryResponseDataRaiseItemTests.cs
+src/LumoAuth.ApiClient.Test/Model/GetAttentionSummaryResponseDataTests.cs
+src/LumoAuth.ApiClient.Test/Model/GetAttentionSummaryResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/GetAuthorizationDetailsTypeResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/GetClientResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/GetConnectionTokenRequestTests.cs
@@ -1138,6 +1174,8 @@ src/LumoAuth.ApiClient.Test/Model/GetMfaCoverageReportResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/GetMfaPolicyResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/GetMyAttributesResponseAttributesTests.cs
 src/LumoAuth.ApiClient.Test/Model/GetMyAttributesResponseTests.cs
+src/LumoAuth.ApiClient.Test/Model/GetNextStepsResponseDataTests.cs
+src/LumoAuth.ApiClient.Test/Model/GetNextStepsResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/GetPoppySessionStatusResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/GetProtectedResourceMetadataRoot200ResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/GetProtectedResourceMetadataRootResponse1ResourcesItemTests.cs
@@ -1173,6 +1211,7 @@ src/LumoAuth.ApiClient.Test/Model/JitRedeemRequestTests.cs
 src/LumoAuth.ApiClient.Test/Model/JitRedeemResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/JsonWebKeySetTests.cs
 src/LumoAuth.ApiClient.Test/Model/JwksResponseTests.cs
+src/LumoAuth.ApiClient.Test/Model/ListAttentionFindingsResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/ListAttributeDefinitionsResponseTests.cs
 src/LumoAuth.ApiClient.Test/Model/ListAuthorizationDetailsTypesResponseMetaTests.cs
 src/LumoAuth.ApiClient.Test/Model/ListAuthorizationDetailsTypesResponseTests.cs
@@ -1225,6 +1264,11 @@ src/LumoAuth.ApiClient.Test/Model/MfaChallengeAuthenticatorTests.cs
 src/LumoAuth.ApiClient.Test/Model/MfaChallengeTests.cs
 src/LumoAuth.ApiClient.Test/Model/MfaCoverageReportTests.cs
 src/LumoAuth.ApiClient.Test/Model/MfaPolicyTests.cs
+src/LumoAuth.ApiClient.Test/Model/NextStepCardActionTests.cs
+src/LumoAuth.ApiClient.Test/Model/NextStepCardFactsInnerTests.cs
+src/LumoAuth.ApiClient.Test/Model/NextStepCardSecondaryActionTests.cs
+src/LumoAuth.ApiClient.Test/Model/NextStepCardSubjectTests.cs
+src/LumoAuth.ApiClient.Test/Model/NextStepCardTests.cs
 src/LumoAuth.ApiClient.Test/Model/OAuthAccessTokenTests.cs
 src/LumoAuth.ApiClient.Test/Model/OAuthClientSecretIssuedTests.cs
 src/LumoAuth.ApiClient.Test/Model/OAuthClientTests.cs
@@ -1388,6 +1432,7 @@ src/LumoAuth.ApiClient/Api/AdminAuditLogsApi.cs
 src/LumoAuth.ApiClient/Api/AdminCrossAppAccessApi.cs
 src/LumoAuth.ApiClient/Api/AdminEmailApi.cs
 src/LumoAuth.ApiClient/Api/AdminGroupsApi.cs
+src/LumoAuth.ApiClient/Api/AdminGuidanceApi.cs
 src/LumoAuth.ApiClient/Api/AdminIdentityProvidersApi.cs
 src/LumoAuth.ApiClient/Api/AdminLumoTetherApi.cs
 src/LumoAuth.ApiClient/Api/AdminMcpApi.cs
@@ -1572,6 +1617,9 @@ src/LumoAuth.ApiClient/Model/AdminInitialAccessTokensCreateResponse.cs
 src/LumoAuth.ApiClient/Model/AdminInitialAccessTokensCreateResponseData.cs
 src/LumoAuth.ApiClient/Model/AdminInitialAccessTokensListResponse.cs
 src/LumoAuth.ApiClient/Model/AdminInitialAccessTokensListResponseDataItem.cs
+src/LumoAuth.ApiClient/Model/AdminMcpLocalServersReadyRequest.cs
+src/LumoAuth.ApiClient/Model/AdminMcpLocalServersReadyResponse.cs
+src/LumoAuth.ApiClient/Model/AdminMcpLocalServersReadyResponseData.cs
 src/LumoAuth.ApiClient/Model/AdminMcpServersCreateResponse.cs
 src/LumoAuth.ApiClient/Model/AdminMcpServersGetResponse.cs
 src/LumoAuth.ApiClient/Model/AdminMcpServersGrantsListResponse.cs
@@ -1741,6 +1789,11 @@ src/LumoAuth.ApiClient/Model/ApproveRequestRequest.cs
 src/LumoAuth.ApiClient/Model/ApproveRequestResponse.cs
 src/LumoAuth.ApiClient/Model/AskRequest.cs
 src/LumoAuth.ApiClient/Model/AskResponse.cs
+src/LumoAuth.ApiClient/Model/AttentionFinding.cs
+src/LumoAuth.ApiClient/Model/AttentionFindingFactsInner.cs
+src/LumoAuth.ApiClient/Model/AttentionFindingRemediesInner.cs
+src/LumoAuth.ApiClient/Model/AttentionFindingRemediesInnerApi.cs
+src/LumoAuth.ApiClient/Model/AttentionFindingSubject.cs
 src/LumoAuth.ApiClient/Model/AttestRequest.cs
 src/LumoAuth.ApiClient/Model/AttestRequestScope.cs
 src/LumoAuth.ApiClient/Model/AttestResponse.cs
@@ -1830,6 +1883,11 @@ src/LumoAuth.ApiClient/Model/GetAgentCardResponseSignaturesItem.cs
 src/LumoAuth.ApiClient/Model/GetAgentCardResponseSkillsItem.cs
 src/LumoAuth.ApiClient/Model/GetApprovalStatusResponse.cs
 src/LumoAuth.ApiClient/Model/GetApprovalStatusResponseApprovedBy.cs
+src/LumoAuth.ApiClient/Model/GetAttentionFindingResponse.cs
+src/LumoAuth.ApiClient/Model/GetAttentionSummaryResponse.cs
+src/LumoAuth.ApiClient/Model/GetAttentionSummaryResponseData.cs
+src/LumoAuth.ApiClient/Model/GetAttentionSummaryResponseDataOpen.cs
+src/LumoAuth.ApiClient/Model/GetAttentionSummaryResponseDataRaiseItem.cs
 src/LumoAuth.ApiClient/Model/GetAuthorizationDetailsTypeResponse.cs
 src/LumoAuth.ApiClient/Model/GetClientResponse.cs
 src/LumoAuth.ApiClient/Model/GetConnectionTokenRequest.cs
@@ -1845,6 +1903,8 @@ src/LumoAuth.ApiClient/Model/GetMfaCoverageReportResponse.cs
 src/LumoAuth.ApiClient/Model/GetMfaPolicyResponse.cs
 src/LumoAuth.ApiClient/Model/GetMyAttributesResponse.cs
 src/LumoAuth.ApiClient/Model/GetMyAttributesResponseAttributes.cs
+src/LumoAuth.ApiClient/Model/GetNextStepsResponse.cs
+src/LumoAuth.ApiClient/Model/GetNextStepsResponseData.cs
 src/LumoAuth.ApiClient/Model/GetPoppySessionStatusResponse.cs
 src/LumoAuth.ApiClient/Model/GetProtectedResourceMetadataRoot200Response.cs
 src/LumoAuth.ApiClient/Model/GetProtectedResourceMetadataRootResponse1ResourcesItem.cs
@@ -1880,6 +1940,7 @@ src/LumoAuth.ApiClient/Model/JitRedeemRequest.cs
 src/LumoAuth.ApiClient/Model/JitRedeemResponse.cs
 src/LumoAuth.ApiClient/Model/JsonWebKeySet.cs
 src/LumoAuth.ApiClient/Model/JwksResponse.cs
+src/LumoAuth.ApiClient/Model/ListAttentionFindingsResponse.cs
 src/LumoAuth.ApiClient/Model/ListAttributeDefinitionsResponse.cs
 src/LumoAuth.ApiClient/Model/ListAuthorizationDetailsTypesResponse.cs
 src/LumoAuth.ApiClient/Model/ListAuthorizationDetailsTypesResponseMeta.cs
@@ -1932,6 +1993,11 @@ src/LumoAuth.ApiClient/Model/MfaChallengeAlternativesInner.cs
 src/LumoAuth.ApiClient/Model/MfaChallengeAuthenticator.cs
 src/LumoAuth.ApiClient/Model/MfaCoverageReport.cs
 src/LumoAuth.ApiClient/Model/MfaPolicy.cs
+src/LumoAuth.ApiClient/Model/NextStepCard.cs
+src/LumoAuth.ApiClient/Model/NextStepCardAction.cs
+src/LumoAuth.ApiClient/Model/NextStepCardFactsInner.cs
+src/LumoAuth.ApiClient/Model/NextStepCardSecondaryAction.cs
+src/LumoAuth.ApiClient/Model/NextStepCardSubject.cs
 src/LumoAuth.ApiClient/Model/OAuthAccessToken.cs
 src/LumoAuth.ApiClient/Model/OAuthClient.cs
 src/LumoAuth.ApiClient/Model/OAuthClientSecretIssued.cs

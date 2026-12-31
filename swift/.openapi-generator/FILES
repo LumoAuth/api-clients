@@ -15,6 +15,7 @@ Sources/LumoAuthAPIClient/APIs/AdminAuditLogsAPI.swift
 Sources/LumoAuthAPIClient/APIs/AdminCrossAppAccessAPI.swift
 Sources/LumoAuthAPIClient/APIs/AdminEmailAPI.swift
 Sources/LumoAuthAPIClient/APIs/AdminGroupsAPI.swift
+Sources/LumoAuthAPIClient/APIs/AdminGuidanceAPI.swift
 Sources/LumoAuthAPIClient/APIs/AdminIdentityProvidersAPI.swift
 Sources/LumoAuthAPIClient/APIs/AdminLumoTetherAPI.swift
 Sources/LumoAuthAPIClient/APIs/AdminMcpAPI.swift
@@ -186,6 +187,9 @@ Sources/LumoAuthAPIClient/Models/AdminInitialAccessTokensCreateResponse.swift
 Sources/LumoAuthAPIClient/Models/AdminInitialAccessTokensCreateResponseData.swift
 Sources/LumoAuthAPIClient/Models/AdminInitialAccessTokensListResponse.swift
 Sources/LumoAuthAPIClient/Models/AdminInitialAccessTokensListResponseDataItem.swift
+Sources/LumoAuthAPIClient/Models/AdminMcpLocalServersReadyRequest.swift
+Sources/LumoAuthAPIClient/Models/AdminMcpLocalServersReadyResponse.swift
+Sources/LumoAuthAPIClient/Models/AdminMcpLocalServersReadyResponseData.swift
 Sources/LumoAuthAPIClient/Models/AdminMcpServersCreateResponse.swift
 Sources/LumoAuthAPIClient/Models/AdminMcpServersGetResponse.swift
 Sources/LumoAuthAPIClient/Models/AdminMcpServersGrantsListResponse.swift
@@ -355,6 +359,11 @@ Sources/LumoAuthAPIClient/Models/ApproveRequestRequest.swift
 Sources/LumoAuthAPIClient/Models/ApproveRequestResponse.swift
 Sources/LumoAuthAPIClient/Models/AskRequest.swift
 Sources/LumoAuthAPIClient/Models/AskResponse.swift
+Sources/LumoAuthAPIClient/Models/AttentionFinding.swift
+Sources/LumoAuthAPIClient/Models/AttentionFindingFactsInner.swift
+Sources/LumoAuthAPIClient/Models/AttentionFindingRemediesInner.swift
+Sources/LumoAuthAPIClient/Models/AttentionFindingRemediesInnerApi.swift
+Sources/LumoAuthAPIClient/Models/AttentionFindingSubject.swift
 Sources/LumoAuthAPIClient/Models/AttestRequest.swift
 Sources/LumoAuthAPIClient/Models/AttestRequestScope.swift
 Sources/LumoAuthAPIClient/Models/AttestResponse.swift
@@ -444,6 +453,11 @@ Sources/LumoAuthAPIClient/Models/GetAgentCardResponseSignaturesItem.swift
 Sources/LumoAuthAPIClient/Models/GetAgentCardResponseSkillsItem.swift
 Sources/LumoAuthAPIClient/Models/GetApprovalStatusResponse.swift
 Sources/LumoAuthAPIClient/Models/GetApprovalStatusResponseApprovedBy.swift
+Sources/LumoAuthAPIClient/Models/GetAttentionFindingResponse.swift
+Sources/LumoAuthAPIClient/Models/GetAttentionSummaryResponse.swift
+Sources/LumoAuthAPIClient/Models/GetAttentionSummaryResponseData.swift
+Sources/LumoAuthAPIClient/Models/GetAttentionSummaryResponseDataOpen.swift
+Sources/LumoAuthAPIClient/Models/GetAttentionSummaryResponseDataRaiseItem.swift
 Sources/LumoAuthAPIClient/Models/GetAuthorizationDetailsTypeResponse.swift
 Sources/LumoAuthAPIClient/Models/GetClientResponse.swift
 Sources/LumoAuthAPIClient/Models/GetConnectionTokenRequest.swift
@@ -459,6 +473,8 @@ Sources/LumoAuthAPIClient/Models/GetMfaCoverageReportResponse.swift
 Sources/LumoAuthAPIClient/Models/GetMfaPolicyResponse.swift
 Sources/LumoAuthAPIClient/Models/GetMyAttributesResponse.swift
 Sources/LumoAuthAPIClient/Models/GetMyAttributesResponseAttributes.swift
+Sources/LumoAuthAPIClient/Models/GetNextStepsResponse.swift
+Sources/LumoAuthAPIClient/Models/GetNextStepsResponseData.swift
 Sources/LumoAuthAPIClient/Models/GetPoppySessionStatusResponse.swift
 Sources/LumoAuthAPIClient/Models/GetProtectedResourceMetadataRoot200Response.swift
 Sources/LumoAuthAPIClient/Models/GetProtectedResourceMetadataRootResponse1ResourcesItem.swift
@@ -494,6 +510,7 @@ Sources/LumoAuthAPIClient/Models/JitRedeemRequest.swift
 Sources/LumoAuthAPIClient/Models/JitRedeemResponse.swift
 Sources/LumoAuthAPIClient/Models/JsonWebKeySet.swift
 Sources/LumoAuthAPIClient/Models/JwksResponse.swift
+Sources/LumoAuthAPIClient/Models/ListAttentionFindingsResponse.swift
 Sources/LumoAuthAPIClient/Models/ListAttributeDefinitionsResponse.swift
 Sources/LumoAuthAPIClient/Models/ListAuthorizationDetailsTypesResponse.swift
 Sources/LumoAuthAPIClient/Models/ListAuthorizationDetailsTypesResponseMeta.swift
@@ -546,6 +563,11 @@ Sources/LumoAuthAPIClient/Models/MfaChallengeAlternativesInner.swift
 Sources/LumoAuthAPIClient/Models/MfaChallengeAuthenticator.swift
 Sources/LumoAuthAPIClient/Models/MfaCoverageReport.swift
 Sources/LumoAuthAPIClient/Models/MfaPolicy.swift
+Sources/LumoAuthAPIClient/Models/NextStepCard.swift
+Sources/LumoAuthAPIClient/Models/NextStepCardAction.swift
+Sources/LumoAuthAPIClient/Models/NextStepCardFactsInner.swift
+Sources/LumoAuthAPIClient/Models/NextStepCardSecondaryAction.swift
+Sources/LumoAuthAPIClient/Models/NextStepCardSubject.swift
 Sources/LumoAuthAPIClient/Models/OAuthAccessToken.swift
 Sources/LumoAuthAPIClient/Models/OAuthClient.swift
 Sources/LumoAuthAPIClient/Models/OAuthClientSecretIssued.swift
@@ -838,6 +860,7 @@ docs/AdminGroupsGroupsGetRolesResponse.md
 docs/AdminGroupsGroupsGetRolesResponseDataItem.md
 docs/AdminGroupsListResponse.md
 docs/AdminGroupsUpdateRolesRequest.md
+docs/AdminGuidanceAPI.md
 docs/AdminIdentitiesLegacySamlRelinkRequest.md
 docs/AdminIdentitiesLegacySamlRelinkResponse.md
 docs/AdminIdentitiesLegacySamlRelinkResponseData.md
@@ -855,6 +878,9 @@ docs/AdminInitialAccessTokensListResponse.md
 docs/AdminInitialAccessTokensListResponseDataItem.md
 docs/AdminLumoTetherAPI.md
 docs/AdminMcpAPI.md
+docs/AdminMcpLocalServersReadyRequest.md
+docs/AdminMcpLocalServersReadyResponse.md
+docs/AdminMcpLocalServersReadyResponseData.md
 docs/AdminMcpServersCreateResponse.md
 docs/AdminMcpServersGetResponse.md
 docs/AdminMcpServersGrantsListResponse.md
@@ -1036,6 +1062,11 @@ docs/ApproveRequestRequest.md
 docs/ApproveRequestResponse.md
 docs/AskRequest.md
 docs/AskResponse.md
+docs/AttentionFinding.md
+docs/AttentionFindingFactsInner.md
+docs/AttentionFindingRemediesInner.md
+docs/AttentionFindingRemediesInnerApi.md
+docs/AttentionFindingSubject.md
 docs/AttestRequest.md
 docs/AttestRequestScope.md
 docs/AttestResponse.md
@@ -1126,6 +1157,11 @@ docs/GetAgentCardResponseSignaturesItem.md
 docs/GetAgentCardResponseSkillsItem.md
 docs/GetApprovalStatusResponse.md
 docs/GetApprovalStatusResponseApprovedBy.md
+docs/GetAttentionFindingResponse.md
+docs/GetAttentionSummaryResponse.md
+docs/GetAttentionSummaryResponseData.md
+docs/GetAttentionSummaryResponseDataOpen.md
+docs/GetAttentionSummaryResponseDataRaiseItem.md
 docs/GetAuthorizationDetailsTypeResponse.md
 docs/GetClientResponse.md
 docs/GetConnectionTokenRequest.md
@@ -1141,6 +1177,8 @@ docs/GetMfaCoverageReportResponse.md
 docs/GetMfaPolicyResponse.md
 docs/GetMyAttributesResponse.md
 docs/GetMyAttributesResponseAttributes.md
+docs/GetNextStepsResponse.md
+docs/GetNextStepsResponseData.md
 docs/GetPoppySessionStatusResponse.md
 docs/GetProtectedResourceMetadataRoot200Response.md
 docs/GetProtectedResourceMetadataRootResponse1ResourcesItem.md
@@ -1178,6 +1216,7 @@ docs/JitRedeemRequest.md
 docs/JitRedeemResponse.md
 docs/JsonWebKeySet.md
 docs/JwksResponse.md
+docs/ListAttentionFindingsResponse.md
 docs/ListAttributeDefinitionsResponse.md
 docs/ListAuthorizationDetailsTypesResponse.md
 docs/ListAuthorizationDetailsTypesResponseMeta.md
@@ -1232,6 +1271,11 @@ docs/MfaChallengeAlternativesInner.md
 docs/MfaChallengeAuthenticator.md
 docs/MfaCoverageReport.md
 docs/MfaPolicy.md
+docs/NextStepCard.md
+docs/NextStepCardAction.md
+docs/NextStepCardFactsInner.md
+docs/NextStepCardSecondaryAction.md
+docs/NextStepCardSubject.md
 docs/OAuthAPI.md
 docs/OAuthAccessToken.md
 docs/OAuthClient.md

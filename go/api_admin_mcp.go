@@ -24,6 +24,21 @@ import (
 type AdminMcpAPI interface {
 
 	/*
+	AdminMcpLocalServersReady Register an MCP server on localhost, or get a new key for it
+
+	Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. `npx lumoauth dev` uses this call. A public address is registered with POST /admin/mcp/servers.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param orgId
+	@return ApiAdminMcpLocalServersReadyRequest
+	*/
+	AdminMcpLocalServersReady(ctx context.Context, orgId string) ApiAdminMcpLocalServersReadyRequest
+
+	// AdminMcpLocalServersReadyExecute executes the request
+	//  @return AdminMcpLocalServersReadyResponse
+	AdminMcpLocalServersReadyExecute(r ApiAdminMcpLocalServersReadyRequest) (*AdminMcpLocalServersReadyResponse, *http.Response, error)
+
+	/*
 	AdminMcpServersCreate Register an MCP server
 
 	The `resource_uri` is stored and returned in canonical form: lower-case scheme and host, no default port, no trailing slash, no dot segments. Token requests match it in any equivalent spelling.
@@ -284,6 +299,137 @@ type AdminMcpAPI interface {
 
 // AdminMcpAPIService AdminMcpAPI service
 type AdminMcpAPIService service
+
+type ApiAdminMcpLocalServersReadyRequest struct {
+	ctx context.Context
+	ApiService AdminMcpAPI
+	orgId string
+	adminMcpLocalServersReadyRequest *AdminMcpLocalServersReadyRequest
+}
+
+func (r ApiAdminMcpLocalServersReadyRequest) AdminMcpLocalServersReadyRequest(adminMcpLocalServersReadyRequest AdminMcpLocalServersReadyRequest) ApiAdminMcpLocalServersReadyRequest {
+	r.adminMcpLocalServersReadyRequest = &adminMcpLocalServersReadyRequest
+	return r
+}
+
+func (r ApiAdminMcpLocalServersReadyRequest) Execute() (*AdminMcpLocalServersReadyResponse, *http.Response, error) {
+	return r.ApiService.AdminMcpLocalServersReadyExecute(r)
+}
+
+/*
+AdminMcpLocalServersReady Register an MCP server on localhost, or get a new key for it
+
+Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. `npx lumoauth dev` uses this call. A public address is registered with POST /admin/mcp/servers.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param orgId
+ @return ApiAdminMcpLocalServersReadyRequest
+*/
+func (a *AdminMcpAPIService) AdminMcpLocalServersReady(ctx context.Context, orgId string) ApiAdminMcpLocalServersReadyRequest {
+	return ApiAdminMcpLocalServersReadyRequest{
+		ApiService: a,
+		ctx: ctx,
+		orgId: orgId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminMcpLocalServersReadyResponse
+func (a *AdminMcpAPIService) AdminMcpLocalServersReadyExecute(r ApiAdminMcpLocalServersReadyRequest) (*AdminMcpLocalServersReadyResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminMcpLocalServersReadyResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AdminMcpAPIService.AdminMcpLocalServersReady")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/orgs/{orgId}/api/v1/admin/mcp/local-servers"
+	if err = checkPathParameter(r.orgId, "orgId"); err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+	localVarPath = strings.Replace(localVarPath, "{"+"orgId"+"}", url.PathEscape(parameterValueToString(r.orgId, "orgId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.adminMcpLocalServersReadyRequest == nil {
+		return localVarReturnValue, nil, reportError("adminMcpLocalServersReadyRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.adminMcpLocalServersReadyRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-API-Key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type ApiAdminMcpServersCreateRequest struct {
 	ctx context.Context

@@ -28,6 +28,7 @@
 | **session_id** | **String** | Detailed responses only | [optional] |
 | **request_id** | **String** | Detailed responses only | [optional] |
 | **status** | **String** | Result of the event: success, failure, pending or partial | [optional] |
+| **error_code** | **String** | Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none | [optional] |
 | **status_reason** | **String** | Detailed responses only | [optional] |
 | **old_value** | **Hash&lt;String, Object&gt;** | Detailed responses only | [optional] |
 | **new_value** | **Hash&lt;String, Object&gt;** | Detailed responses only | [optional] |
@@ -64,6 +65,7 @@ instance = LumoAuthApiClient::AuditLogEntry.new(
   session_id: null,
   request_id: null,
   status: null,
+  error_code: null,
   status_reason: null,
   old_value: null,
   new_value: null,

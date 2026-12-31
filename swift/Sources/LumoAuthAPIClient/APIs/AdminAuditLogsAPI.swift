@@ -97,6 +97,7 @@ open class AdminAuditLogsAPI {
      - parameter targetId: (query) The subject of the event, for example the user of a login.failed entry. (optional)
      - parameter severity: (query)  (optional)
      - parameter status: (query) Result of the event. (optional)
+     - parameter errorCode: (query) Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      - parameter ipAddress: (query)  (optional)
      - parameter search: (query) Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      - parameter traceId: (query) Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -105,8 +106,8 @@ open class AdminAuditLogsAPI {
      - returns: String
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminAuditLogsExport(orgId: String, format: Format_adminAuditLogsExport? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsExport? = nil, status: Status_adminAuditLogsExport? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) async throws -> String {
-        return try await adminAuditLogsExportWithRequestBuilder(orgId: orgId, format: format, eventType: eventType, action: action, actorId: actorId, targetType: targetType, targetId: targetId, severity: severity, status: status, ipAddress: ipAddress, search: search, traceId: traceId, from: from, to: to).execute().body
+    open class func adminAuditLogsExport(orgId: String, format: Format_adminAuditLogsExport? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsExport? = nil, status: Status_adminAuditLogsExport? = nil, errorCode: String? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) async throws -> String {
+        return try await adminAuditLogsExportWithRequestBuilder(orgId: orgId, format: format, eventType: eventType, action: action, actorId: actorId, targetType: targetType, targetId: targetId, severity: severity, status: status, errorCode: errorCode, ipAddress: ipAddress, search: search, traceId: traceId, from: from, to: to).execute().body
     }
 
     /**
@@ -129,6 +130,7 @@ open class AdminAuditLogsAPI {
      - parameter targetId: (query) The subject of the event, for example the user of a login.failed entry. (optional)
      - parameter severity: (query)  (optional)
      - parameter status: (query) Result of the event. (optional)
+     - parameter errorCode: (query) Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      - parameter ipAddress: (query)  (optional)
      - parameter search: (query) Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      - parameter traceId: (query) Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -136,7 +138,7 @@ open class AdminAuditLogsAPI {
      - parameter to: (query) Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      - returns: RequestBuilder<String> 
      */
-    open class func adminAuditLogsExportWithRequestBuilder(orgId: String, format: Format_adminAuditLogsExport? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsExport? = nil, status: Status_adminAuditLogsExport? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) throws -> RequestBuilder<String> {
+    open class func adminAuditLogsExportWithRequestBuilder(orgId: String, format: Format_adminAuditLogsExport? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsExport? = nil, status: Status_adminAuditLogsExport? = nil, errorCode: String? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) throws -> RequestBuilder<String> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/audit-logs/export"
         let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
@@ -153,6 +155,7 @@ open class AdminAuditLogsAPI {
             "targetId": (wrappedValue: targetId?.encodeToJSON(), isExplode: true),
             "severity": (wrappedValue: severity?.encodeToJSON(), isExplode: true),
             "status": (wrappedValue: status?.encodeToJSON(), isExplode: true),
+            "errorCode": (wrappedValue: errorCode?.encodeToJSON(), isExplode: true),
             "ipAddress": (wrappedValue: ipAddress?.encodeToJSON(), isExplode: true),
             "search": (wrappedValue: search?.encodeToJSON(), isExplode: true),
             "traceId": (wrappedValue: traceId?.encodeToJSON(), isExplode: true),
@@ -253,6 +256,7 @@ open class AdminAuditLogsAPI {
      - parameter targetId: (query) The subject of the event, for example the user of a login.failed entry. (optional)
      - parameter severity: (query)  (optional)
      - parameter status: (query) Result of the event. (optional)
+     - parameter errorCode: (query) Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      - parameter ipAddress: (query)  (optional)
      - parameter search: (query) Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      - parameter traceId: (query) Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -261,8 +265,8 @@ open class AdminAuditLogsAPI {
      - returns: AdminAuditLogsListResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func adminAuditLogsList(orgId: String, page: Int? = nil, limit: Int? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsList? = nil, status: Status_adminAuditLogsList? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) async throws -> AdminAuditLogsListResponse {
-        return try await adminAuditLogsListWithRequestBuilder(orgId: orgId, page: page, limit: limit, eventType: eventType, action: action, actorId: actorId, targetType: targetType, targetId: targetId, severity: severity, status: status, ipAddress: ipAddress, search: search, traceId: traceId, from: from, to: to).execute().body
+    open class func adminAuditLogsList(orgId: String, page: Int? = nil, limit: Int? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsList? = nil, status: Status_adminAuditLogsList? = nil, errorCode: String? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) async throws -> AdminAuditLogsListResponse {
+        return try await adminAuditLogsListWithRequestBuilder(orgId: orgId, page: page, limit: limit, eventType: eventType, action: action, actorId: actorId, targetType: targetType, targetId: targetId, severity: severity, status: status, errorCode: errorCode, ipAddress: ipAddress, search: search, traceId: traceId, from: from, to: to).execute().body
     }
 
     /**
@@ -284,6 +288,7 @@ open class AdminAuditLogsAPI {
      - parameter targetId: (query) The subject of the event, for example the user of a login.failed entry. (optional)
      - parameter severity: (query)  (optional)
      - parameter status: (query) Result of the event. (optional)
+     - parameter errorCode: (query) Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
      - parameter ipAddress: (query)  (optional)
      - parameter search: (query) Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
      - parameter traceId: (query) Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -291,7 +296,7 @@ open class AdminAuditLogsAPI {
      - parameter to: (query) Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate. (optional)
      - returns: RequestBuilder<AdminAuditLogsListResponse> 
      */
-    open class func adminAuditLogsListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsList? = nil, status: Status_adminAuditLogsList? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) throws -> RequestBuilder<AdminAuditLogsListResponse> {
+    open class func adminAuditLogsListWithRequestBuilder(orgId: String, page: Int? = nil, limit: Int? = nil, eventType: String? = nil, action: String? = nil, actorId: String? = nil, targetType: String? = nil, targetId: String? = nil, severity: Severity_adminAuditLogsList? = nil, status: Status_adminAuditLogsList? = nil, errorCode: String? = nil, ipAddress: String? = nil, search: String? = nil, traceId: String? = nil, from: Date? = nil, to: Date? = nil) throws -> RequestBuilder<AdminAuditLogsListResponse> {
         var localVariablePath = "/orgs/{orgId}/api/v1/admin/audit-logs"
         let orgIdPostEscape = try APIHelper.escapePathParameter("orgId", orgId)
         localVariablePath = localVariablePath.replacingOccurrences(of: "{orgId}", with: orgIdPostEscape, options: .literal, range: nil)
@@ -309,6 +314,7 @@ open class AdminAuditLogsAPI {
             "targetId": (wrappedValue: targetId?.encodeToJSON(), isExplode: true),
             "severity": (wrappedValue: severity?.encodeToJSON(), isExplode: true),
             "status": (wrappedValue: status?.encodeToJSON(), isExplode: true),
+            "errorCode": (wrappedValue: errorCode?.encodeToJSON(), isExplode: true),
             "ipAddress": (wrappedValue: ipAddress?.encodeToJSON(), isExplode: true),
             "search": (wrappedValue: search?.encodeToJSON(), isExplode: true),
             "traceId": (wrappedValue: traceId?.encodeToJSON(), isExplode: true),

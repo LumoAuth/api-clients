@@ -23,6 +23,7 @@ export * from './api/admin-audit-logs-api';
 export * from './api/admin-cross-app-access-api';
 export * from './api/admin-email-api';
 export * from './api/admin-groups-api';
+export * from './api/admin-guidance-api';
 export * from './api/admin-identity-providers-api';
 export * from './api/admin-lumo-tether-api';
 export * from './api/admin-mcp-api';

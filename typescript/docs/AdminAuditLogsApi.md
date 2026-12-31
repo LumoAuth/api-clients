@@ -88,6 +88,7 @@ let targetType: string; //Kind of the subject of the event. Also accepted as res
 let targetId: string; //The subject of the event, for example the user of a login.failed entry. (optional) (default to undefined)
 let severity: 'debug' | 'info' | 'notice' | 'warning' | 'error' | 'critical'; // (optional) (default to undefined)
 let status: 'success' | 'failure' | 'pending' | 'partial'; //Result of the event. (optional) (default to undefined)
+let errorCode: string; //Exact cause code of a refused request, for example redirect_uri_mismatch. (optional) (default to undefined)
 let ipAddress: string; // (optional) (default to undefined)
 let search: string; //Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional) (default to undefined)
 let traceId: string; //Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional) (default to undefined)
@@ -104,6 +105,7 @@ const { status, data } = await apiInstance.adminAuditLogsExport(
     targetId,
     severity,
     status,
+    errorCode,
     ipAddress,
     search,
     traceId,
@@ -125,6 +127,7 @@ const { status, data } = await apiInstance.adminAuditLogsExport(
 | **targetId** | [**string**] | The subject of the event, for example the user of a login.failed entry. | (optional) defaults to undefined|
 | **severity** | [**&#39;debug&#39; | &#39;info&#39; | &#39;notice&#39; | &#39;warning&#39; | &#39;error&#39; | &#39;critical&#39;**]**Array<&#39;debug&#39; &#124; &#39;info&#39; &#124; &#39;notice&#39; &#124; &#39;warning&#39; &#124; &#39;error&#39; &#124; &#39;critical&#39;>** |  | (optional) defaults to undefined|
 | **status** | [**&#39;success&#39; | &#39;failure&#39; | &#39;pending&#39; | &#39;partial&#39;**]**Array<&#39;success&#39; &#124; &#39;failure&#39; &#124; &#39;pending&#39; &#124; &#39;partial&#39;>** | Result of the event. | (optional) defaults to undefined|
+| **errorCode** | [**string**] | Exact cause code of a refused request, for example redirect_uri_mismatch. | (optional) defaults to undefined|
 | **ipAddress** | [**string**] |  | (optional) defaults to undefined|
 | **search** | [**string**] | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | (optional) defaults to undefined|
 | **traceId** | [**string**] | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | (optional) defaults to undefined|
@@ -232,6 +235,7 @@ let targetType: string; //Kind of the subject of the event. Also accepted as res
 let targetId: string; //The subject of the event, for example the user of a login.failed entry. (optional) (default to undefined)
 let severity: 'debug' | 'info' | 'notice' | 'warning' | 'error' | 'critical'; // (optional) (default to undefined)
 let status: 'success' | 'failure' | 'pending' | 'partial'; //Result of the event. (optional) (default to undefined)
+let errorCode: string; //Exact cause code of a refused request, for example redirect_uri_mismatch. (optional) (default to undefined)
 let ipAddress: string; // (optional) (default to undefined)
 let search: string; //Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional) (default to undefined)
 let traceId: string; //Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional) (default to undefined)
@@ -249,6 +253,7 @@ const { status, data } = await apiInstance.adminAuditLogsList(
     targetId,
     severity,
     status,
+    errorCode,
     ipAddress,
     search,
     traceId,
@@ -271,6 +276,7 @@ const { status, data } = await apiInstance.adminAuditLogsList(
 | **targetId** | [**string**] | The subject of the event, for example the user of a login.failed entry. | (optional) defaults to undefined|
 | **severity** | [**&#39;debug&#39; | &#39;info&#39; | &#39;notice&#39; | &#39;warning&#39; | &#39;error&#39; | &#39;critical&#39;**]**Array<&#39;debug&#39; &#124; &#39;info&#39; &#124; &#39;notice&#39; &#124; &#39;warning&#39; &#124; &#39;error&#39; &#124; &#39;critical&#39;>** |  | (optional) defaults to undefined|
 | **status** | [**&#39;success&#39; | &#39;failure&#39; | &#39;pending&#39; | &#39;partial&#39;**]**Array<&#39;success&#39; &#124; &#39;failure&#39; &#124; &#39;pending&#39; &#124; &#39;partial&#39;>** | Result of the event. | (optional) defaults to undefined|
+| **errorCode** | [**string**] | Exact cause code of a refused request, for example redirect_uri_mismatch. | (optional) defaults to undefined|
 | **ipAddress** | [**string**] |  | (optional) defaults to undefined|
 | **search** | [**string**] | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | (optional) defaults to undefined|
 | **traceId** | [**string**] | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | (optional) defaults to undefined|

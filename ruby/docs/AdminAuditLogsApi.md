@@ -121,6 +121,7 @@ opts = {
   target_id: 'target_id_example', # String | The subject of the event, for example the user of a login.failed entry.
   severity: 'debug', # String | 
   status: 'success', # String | Result of the event.
+  error_code: 'error_code_example', # String | Exact cause code of a refused request, for example redirect_uri_mismatch.
   ip_address: 'ip_address_example', # String | 
   search: 'search_example', # String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
   trace_id: 'trace_id_example', # String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
@@ -168,6 +169,7 @@ end
 | **target_id** | **String** | The subject of the event, for example the user of a login.failed entry. | [optional] |
 | **severity** | **String** |  | [optional] |
 | **status** | **String** | Result of the event. | [optional] |
+| **error_code** | **String** | Exact cause code of a refused request, for example redirect_uri_mismatch. | [optional] |
 | **ip_address** | **String** |  | [optional] |
 | **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **trace_id** | **String** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |
@@ -296,6 +298,7 @@ opts = {
   target_id: 'target_id_example', # String | The subject of the event, for example the user of a login.failed entry.
   severity: 'debug', # String | 
   status: 'success', # String | Result of the event.
+  error_code: 'error_code_example', # String | Exact cause code of a refused request, for example redirect_uri_mismatch.
   ip_address: 'ip_address_example', # String | 
   search: 'search_example', # String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
   trace_id: 'trace_id_example', # String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
@@ -344,6 +347,7 @@ end
 | **target_id** | **String** | The subject of the event, for example the user of a login.failed entry. | [optional] |
 | **severity** | **String** |  | [optional] |
 | **status** | **String** | Result of the event. | [optional] |
+| **error_code** | **String** | Exact cause code of a refused request, for example redirect_uri_mismatch. | [optional] |
 | **ip_address** | **String** |  | [optional] |
 | **search** | **String** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **trace_id** | **String** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |

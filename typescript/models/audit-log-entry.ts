@@ -165,6 +165,12 @@ export interface AuditLogEntry {
      */
     'status'?: string | null;
     /**
+     * Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none
+     * @type {string}
+     * @memberof AuditLogEntry
+     */
+    'errorCode'?: string | null;
+    /**
      * Detailed responses only
      * @type {string}
      * @memberof AuditLogEntry
