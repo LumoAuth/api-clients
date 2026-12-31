@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **sessionId** | **string** | Detailed responses only | [optional]
 **requestId** | **string** | Detailed responses only | [optional]
 **status** | **string** | Result of the event: success, failure, pending or partial | [optional]
+**errorCode** | **string** | Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none | [optional]
 **statusReason** | **string** | Detailed responses only | [optional]
 **oldValue** | **array<string,mixed>** | Detailed responses only | [optional]
 **newValue** | **array<string,mixed>** | Detailed responses only | [optional]

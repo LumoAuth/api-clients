@@ -4,6 +4,7 @@ All URIs are relative to https://app.lumoauth.dev, except if the operation defin
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**adminMcpLocalServersReady()**](AdminMcpApi.md#adminMcpLocalServersReady) | **POST** /orgs/{orgId}/api/v1/admin/mcp/local-servers | Register an MCP server on localhost, or get a new key for it |
 | [**adminMcpServersCreate()**](AdminMcpApi.md#adminMcpServersCreate) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server |
 | [**adminMcpServersDelete()**](AdminMcpApi.md#adminMcpServersDelete) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Delete an MCP server |
 | [**adminMcpServersGet()**](AdminMcpApi.md#adminMcpServersGet) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Get an MCP server |
@@ -22,6 +23,73 @@ All URIs are relative to https://app.lumoauth.dev, except if the operation defin
 | [**patchAdminMcpServersUpdate()**](AdminMcpApi.md#patchAdminMcpServersUpdate) | **PATCH** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server |
 | [**putAdminMcpServersUpdate()**](AdminMcpApi.md#putAdminMcpServersUpdate) | **PUT** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Update an MCP server (same as PATCH: only the fields that are sent change) |
 
+
+## `adminMcpLocalServersReady()`
+
+```php
+adminMcpLocalServersReady($orgId, $adminMcpLocalServersReadyRequest): \LumoAuth\ApiClient\Model\AdminMcpLocalServersReadyResponse
+```
+
+Register an MCP server on localhost, or get a new key for it
+
+Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. `npx lumoauth dev` uses this call. A public address is registered with POST /admin/mcp/servers.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKeyAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure Bearer (JWT) authorization: BearerAuth
+$config = LumoAuth\ApiClient\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new LumoAuth\ApiClient\Api\AdminMcpApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$orgId = 'orgId_example'; // string
+$adminMcpLocalServersReadyRequest = new \LumoAuth\ApiClient\Model\AdminMcpLocalServersReadyRequest(); // \LumoAuth\ApiClient\Model\AdminMcpLocalServersReadyRequest
+
+try {
+    $result = $apiInstance->adminMcpLocalServersReady($orgId, $adminMcpLocalServersReadyRequest);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AdminMcpApi->adminMcpLocalServersReady: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **orgId** | **string**|  | |
+| **adminMcpLocalServersReadyRequest** | [**\LumoAuth\ApiClient\Model\AdminMcpLocalServersReadyRequest**](../Model/AdminMcpLocalServersReadyRequest.md)|  | |
+
+### Return type
+
+[**\LumoAuth\ApiClient\Model\AdminMcpLocalServersReadyResponse**](../Model/AdminMcpLocalServersReadyResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../../README.md#ApiKeyAuth), [BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
 
 ## `adminMcpServersCreate()`
 

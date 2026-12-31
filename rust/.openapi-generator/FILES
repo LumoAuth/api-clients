@@ -135,6 +135,7 @@ docs/AdminGroupsGroupsGetRolesResponse.md
 docs/AdminGroupsGroupsGetRolesResponseDataItem.md
 docs/AdminGroupsListResponse.md
 docs/AdminGroupsUpdateRolesRequest.md
+docs/AdminGuidanceApi.md
 docs/AdminIdentitiesLegacySamlRelinkRequest.md
 docs/AdminIdentitiesLegacySamlRelinkResponse.md
 docs/AdminIdentitiesLegacySamlRelinkResponseData.md
@@ -152,6 +153,9 @@ docs/AdminInitialAccessTokensListResponse.md
 docs/AdminInitialAccessTokensListResponseDataItem.md
 docs/AdminLumoTetherApi.md
 docs/AdminMcpApi.md
+docs/AdminMcpLocalServersReadyRequest.md
+docs/AdminMcpLocalServersReadyResponse.md
+docs/AdminMcpLocalServersReadyResponseData.md
 docs/AdminMcpServersCreateResponse.md
 docs/AdminMcpServersGetResponse.md
 docs/AdminMcpServersGrantsListResponse.md
@@ -333,6 +337,11 @@ docs/ApproveRequestRequest.md
 docs/ApproveRequestResponse.md
 docs/AskRequest.md
 docs/AskResponse.md
+docs/AttentionFinding.md
+docs/AttentionFindingFactsInner.md
+docs/AttentionFindingRemediesInner.md
+docs/AttentionFindingRemediesInnerApi.md
+docs/AttentionFindingSubject.md
 docs/AttestRequest.md
 docs/AttestRequestScope.md
 docs/AttestResponse.md
@@ -423,6 +432,11 @@ docs/GetAgentCardResponseSignaturesItem.md
 docs/GetAgentCardResponseSkillsItem.md
 docs/GetApprovalStatusResponse.md
 docs/GetApprovalStatusResponseApprovedBy.md
+docs/GetAttentionFindingResponse.md
+docs/GetAttentionSummaryResponse.md
+docs/GetAttentionSummaryResponseData.md
+docs/GetAttentionSummaryResponseDataOpen.md
+docs/GetAttentionSummaryResponseDataRaiseItem.md
 docs/GetAuthorizationDetailsTypeResponse.md
 docs/GetClientResponse.md
 docs/GetConnectionTokenRequest.md
@@ -438,6 +452,8 @@ docs/GetMfaCoverageReportResponse.md
 docs/GetMfaPolicyResponse.md
 docs/GetMyAttributesResponse.md
 docs/GetMyAttributesResponseAttributes.md
+docs/GetNextStepsResponse.md
+docs/GetNextStepsResponseData.md
 docs/GetPoppySessionStatusResponse.md
 docs/GetProtectedResourceMetadataRoot200Response.md
 docs/GetProtectedResourceMetadataRootResponse1ResourcesItem.md
@@ -475,6 +491,7 @@ docs/JitRedeemRequest.md
 docs/JitRedeemResponse.md
 docs/JsonWebKeySet.md
 docs/JwksResponse.md
+docs/ListAttentionFindingsResponse.md
 docs/ListAttributeDefinitionsResponse.md
 docs/ListAuthorizationDetailsTypesResponse.md
 docs/ListAuthorizationDetailsTypesResponseMeta.md
@@ -529,6 +546,11 @@ docs/MfaChallengeAlternativesInner.md
 docs/MfaChallengeAuthenticator.md
 docs/MfaCoverageReport.md
 docs/MfaPolicy.md
+docs/NextStepCard.md
+docs/NextStepCardAction.md
+docs/NextStepCardFactsInner.md
+docs/NextStepCardSecondaryAction.md
+docs/NextStepCardSubject.md
 docs/OAuthAccessToken.md
 docs/OAuthApi.md
 docs/OAuthClient.md
@@ -698,6 +720,7 @@ src/apis/admin_audit_logs_api.rs
 src/apis/admin_cross_app_access_api.rs
 src/apis/admin_email_api.rs
 src/apis/admin_groups_api.rs
+src/apis/admin_guidance_api.rs
 src/apis/admin_identity_providers_api.rs
 src/apis/admin_lumo_tether_api.rs
 src/apis/admin_mcp_api.rs
@@ -866,6 +889,9 @@ src/models/admin_initial_access_tokens_create_response.rs
 src/models/admin_initial_access_tokens_create_response_data.rs
 src/models/admin_initial_access_tokens_list_response.rs
 src/models/admin_initial_access_tokens_list_response_data_item.rs
+src/models/admin_mcp_local_servers_ready_request.rs
+src/models/admin_mcp_local_servers_ready_response.rs
+src/models/admin_mcp_local_servers_ready_response_data.rs
 src/models/admin_mcp_servers_create_response.rs
 src/models/admin_mcp_servers_get_response.rs
 src/models/admin_mcp_servers_grants_list_response.rs
@@ -1035,6 +1061,11 @@ src/models/approve_request_request.rs
 src/models/approve_request_response.rs
 src/models/ask_request.rs
 src/models/ask_response.rs
+src/models/attention_finding.rs
+src/models/attention_finding_facts_inner.rs
+src/models/attention_finding_remedies_inner.rs
+src/models/attention_finding_remedies_inner_api.rs
+src/models/attention_finding_subject.rs
 src/models/attest_request.rs
 src/models/attest_request_scope.rs
 src/models/attest_response.rs
@@ -1124,6 +1155,11 @@ src/models/get_agent_card_response_signatures_item.rs
 src/models/get_agent_card_response_skills_item.rs
 src/models/get_approval_status_response.rs
 src/models/get_approval_status_response_approved_by.rs
+src/models/get_attention_finding_response.rs
+src/models/get_attention_summary_response.rs
+src/models/get_attention_summary_response_data.rs
+src/models/get_attention_summary_response_data_open.rs
+src/models/get_attention_summary_response_data_raise_item.rs
 src/models/get_authorization_details_type_response.rs
 src/models/get_client_response.rs
 src/models/get_connection_token_request.rs
@@ -1139,6 +1175,8 @@ src/models/get_mfa_coverage_report_response.rs
 src/models/get_mfa_policy_response.rs
 src/models/get_my_attributes_response.rs
 src/models/get_my_attributes_response_attributes.rs
+src/models/get_next_steps_response.rs
+src/models/get_next_steps_response_data.rs
 src/models/get_poppy_session_status_response.rs
 src/models/get_protected_resource_metadata_root_200_response.rs
 src/models/get_protected_resource_metadata_root_response1_resources_item.rs
@@ -1174,6 +1212,7 @@ src/models/jit_redeem_request.rs
 src/models/jit_redeem_response.rs
 src/models/json_web_key_set.rs
 src/models/jwks_response.rs
+src/models/list_attention_findings_response.rs
 src/models/list_attribute_definitions_response.rs
 src/models/list_authorization_details_types_response.rs
 src/models/list_authorization_details_types_response_meta.rs
@@ -1227,6 +1266,11 @@ src/models/mfa_challenge_authenticator.rs
 src/models/mfa_coverage_report.rs
 src/models/mfa_policy.rs
 src/models/mod.rs
+src/models/next_step_card.rs
+src/models/next_step_card_action.rs
+src/models/next_step_card_facts_inner.rs
+src/models/next_step_card_secondary_action.rs
+src/models/next_step_card_subject.rs
 src/models/o_auth_access_token.rs
 src/models/o_auth_client.rs
 src/models/o_auth_client_secret_issued.rs

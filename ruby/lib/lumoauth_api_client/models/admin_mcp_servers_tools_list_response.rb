@@ -148,7 +148,7 @@ module LumoAuthApiClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      pinning_mode_validator = EnumAttributeValidator.new('String', ["enforce", "record"])
+      pinning_mode_validator = EnumAttributeValidator.new('String', ["enforce", "record", "develop"])
       return false unless pinning_mode_validator.valid?(@pinning_mode)
       true
     end

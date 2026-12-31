@@ -68,12 +68,13 @@ public class AdminAuditLogsApiTest {
         String targetId = null;
         String severity = null;
         String status = null;
+        String errorCode = null;
         String ipAddress = null;
         String search = null;
         String traceId = null;
         OffsetDateTime from = null;
         OffsetDateTime to = null;
-        String response = api.adminAuditLogsExport(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
+        String response = api.adminAuditLogsExport(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to);
         // TODO: test validations
     }
 
@@ -107,12 +108,13 @@ public class AdminAuditLogsApiTest {
         String targetId = null;
         String severity = null;
         String status = null;
+        String errorCode = null;
         String ipAddress = null;
         String search = null;
         String traceId = null;
         OffsetDateTime from = null;
         OffsetDateTime to = null;
-        AdminAuditLogsListResponse response = api.adminAuditLogsList(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
+        AdminAuditLogsListResponse response = api.adminAuditLogsList(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to);
         // TODO: test validations
     }
 

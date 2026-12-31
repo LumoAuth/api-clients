@@ -137,6 +137,7 @@ docs/AdminGroupsGroupsGetRolesResponse.md
 docs/AdminGroupsGroupsGetRolesResponseDataItem.md
 docs/AdminGroupsListResponse.md
 docs/AdminGroupsUpdateRolesRequest.md
+docs/AdminGuidanceApi.md
 docs/AdminIdentitiesLegacySamlRelinkRequest.md
 docs/AdminIdentitiesLegacySamlRelinkResponse.md
 docs/AdminIdentitiesLegacySamlRelinkResponseData.md
@@ -154,6 +155,9 @@ docs/AdminInitialAccessTokensListResponse.md
 docs/AdminInitialAccessTokensListResponseDataItem.md
 docs/AdminLumoTetherApi.md
 docs/AdminMcpApi.md
+docs/AdminMcpLocalServersReadyRequest.md
+docs/AdminMcpLocalServersReadyResponse.md
+docs/AdminMcpLocalServersReadyResponseData.md
 docs/AdminMcpServersCreateResponse.md
 docs/AdminMcpServersGetResponse.md
 docs/AdminMcpServersGrantsListResponse.md
@@ -335,6 +339,11 @@ docs/ApproveRequestRequest.md
 docs/ApproveRequestResponse.md
 docs/AskRequest.md
 docs/AskResponse.md
+docs/AttentionFinding.md
+docs/AttentionFindingFactsInner.md
+docs/AttentionFindingRemediesInner.md
+docs/AttentionFindingRemediesInnerApi.md
+docs/AttentionFindingSubject.md
 docs/AttestRequest.md
 docs/AttestRequestScope.md
 docs/AttestResponse.md
@@ -425,6 +434,11 @@ docs/GetAgentCardResponseSignaturesItem.md
 docs/GetAgentCardResponseSkillsItem.md
 docs/GetApprovalStatusResponse.md
 docs/GetApprovalStatusResponseApprovedBy.md
+docs/GetAttentionFindingResponse.md
+docs/GetAttentionSummaryResponse.md
+docs/GetAttentionSummaryResponseData.md
+docs/GetAttentionSummaryResponseDataOpen.md
+docs/GetAttentionSummaryResponseDataRaiseItem.md
 docs/GetAuthorizationDetailsTypeResponse.md
 docs/GetClientResponse.md
 docs/GetConnectionTokenRequest.md
@@ -440,6 +454,8 @@ docs/GetMfaCoverageReportResponse.md
 docs/GetMfaPolicyResponse.md
 docs/GetMyAttributesResponse.md
 docs/GetMyAttributesResponseAttributes.md
+docs/GetNextStepsResponse.md
+docs/GetNextStepsResponseData.md
 docs/GetPoppySessionStatusResponse.md
 docs/GetProtectedResourceMetadataRoot200Response.md
 docs/GetProtectedResourceMetadataRootResponse1ResourcesItem.md
@@ -477,6 +493,7 @@ docs/JitRedeemRequest.md
 docs/JitRedeemResponse.md
 docs/JsonWebKeySet.md
 docs/JwksResponse.md
+docs/ListAttentionFindingsResponse.md
 docs/ListAttributeDefinitionsResponse.md
 docs/ListAuthorizationDetailsTypesResponse.md
 docs/ListAuthorizationDetailsTypesResponseMeta.md
@@ -531,6 +548,11 @@ docs/MfaChallengeAlternativesInner.md
 docs/MfaChallengeAuthenticator.md
 docs/MfaCoverageReport.md
 docs/MfaPolicy.md
+docs/NextStepCard.md
+docs/NextStepCardAction.md
+docs/NextStepCardFactsInner.md
+docs/NextStepCardSecondaryAction.md
+docs/NextStepCardSubject.md
 docs/OAuthAccessToken.md
 docs/OAuthApi.md
 docs/OAuthClient.md
@@ -721,6 +743,7 @@ src/main/java/io/lumoauth/client/api/AdminAuditLogsApi.java
 src/main/java/io/lumoauth/client/api/AdminCrossAppAccessApi.java
 src/main/java/io/lumoauth/client/api/AdminEmailApi.java
 src/main/java/io/lumoauth/client/api/AdminGroupsApi.java
+src/main/java/io/lumoauth/client/api/AdminGuidanceApi.java
 src/main/java/io/lumoauth/client/api/AdminIdentityProvidersApi.java
 src/main/java/io/lumoauth/client/api/AdminLumoTetherApi.java
 src/main/java/io/lumoauth/client/api/AdminMcpApi.java
@@ -891,6 +914,9 @@ src/main/java/io/lumoauth/client/model/AdminInitialAccessTokensCreateResponse.ja
 src/main/java/io/lumoauth/client/model/AdminInitialAccessTokensCreateResponseData.java
 src/main/java/io/lumoauth/client/model/AdminInitialAccessTokensListResponse.java
 src/main/java/io/lumoauth/client/model/AdminInitialAccessTokensListResponseDataItem.java
+src/main/java/io/lumoauth/client/model/AdminMcpLocalServersReadyRequest.java
+src/main/java/io/lumoauth/client/model/AdminMcpLocalServersReadyResponse.java
+src/main/java/io/lumoauth/client/model/AdminMcpLocalServersReadyResponseData.java
 src/main/java/io/lumoauth/client/model/AdminMcpServersCreateResponse.java
 src/main/java/io/lumoauth/client/model/AdminMcpServersGetResponse.java
 src/main/java/io/lumoauth/client/model/AdminMcpServersGrantsListResponse.java
@@ -1060,6 +1086,11 @@ src/main/java/io/lumoauth/client/model/ApproveRequestRequest.java
 src/main/java/io/lumoauth/client/model/ApproveRequestResponse.java
 src/main/java/io/lumoauth/client/model/AskRequest.java
 src/main/java/io/lumoauth/client/model/AskResponse.java
+src/main/java/io/lumoauth/client/model/AttentionFinding.java
+src/main/java/io/lumoauth/client/model/AttentionFindingFactsInner.java
+src/main/java/io/lumoauth/client/model/AttentionFindingRemediesInner.java
+src/main/java/io/lumoauth/client/model/AttentionFindingRemediesInnerApi.java
+src/main/java/io/lumoauth/client/model/AttentionFindingSubject.java
 src/main/java/io/lumoauth/client/model/AttestRequest.java
 src/main/java/io/lumoauth/client/model/AttestRequestScope.java
 src/main/java/io/lumoauth/client/model/AttestResponse.java
@@ -1149,6 +1180,11 @@ src/main/java/io/lumoauth/client/model/GetAgentCardResponseSignaturesItem.java
 src/main/java/io/lumoauth/client/model/GetAgentCardResponseSkillsItem.java
 src/main/java/io/lumoauth/client/model/GetApprovalStatusResponse.java
 src/main/java/io/lumoauth/client/model/GetApprovalStatusResponseApprovedBy.java
+src/main/java/io/lumoauth/client/model/GetAttentionFindingResponse.java
+src/main/java/io/lumoauth/client/model/GetAttentionSummaryResponse.java
+src/main/java/io/lumoauth/client/model/GetAttentionSummaryResponseData.java
+src/main/java/io/lumoauth/client/model/GetAttentionSummaryResponseDataOpen.java
+src/main/java/io/lumoauth/client/model/GetAttentionSummaryResponseDataRaiseItem.java
 src/main/java/io/lumoauth/client/model/GetAuthorizationDetailsTypeResponse.java
 src/main/java/io/lumoauth/client/model/GetClientResponse.java
 src/main/java/io/lumoauth/client/model/GetConnectionTokenRequest.java
@@ -1164,6 +1200,8 @@ src/main/java/io/lumoauth/client/model/GetMfaCoverageReportResponse.java
 src/main/java/io/lumoauth/client/model/GetMfaPolicyResponse.java
 src/main/java/io/lumoauth/client/model/GetMyAttributesResponse.java
 src/main/java/io/lumoauth/client/model/GetMyAttributesResponseAttributes.java
+src/main/java/io/lumoauth/client/model/GetNextStepsResponse.java
+src/main/java/io/lumoauth/client/model/GetNextStepsResponseData.java
 src/main/java/io/lumoauth/client/model/GetPoppySessionStatusResponse.java
 src/main/java/io/lumoauth/client/model/GetProtectedResourceMetadataRoot200Response.java
 src/main/java/io/lumoauth/client/model/GetProtectedResourceMetadataRootResponse1ResourcesItem.java
@@ -1199,6 +1237,7 @@ src/main/java/io/lumoauth/client/model/JitRedeemRequest.java
 src/main/java/io/lumoauth/client/model/JitRedeemResponse.java
 src/main/java/io/lumoauth/client/model/JsonWebKeySet.java
 src/main/java/io/lumoauth/client/model/JwksResponse.java
+src/main/java/io/lumoauth/client/model/ListAttentionFindingsResponse.java
 src/main/java/io/lumoauth/client/model/ListAttributeDefinitionsResponse.java
 src/main/java/io/lumoauth/client/model/ListAuthorizationDetailsTypesResponse.java
 src/main/java/io/lumoauth/client/model/ListAuthorizationDetailsTypesResponseMeta.java
@@ -1251,6 +1290,11 @@ src/main/java/io/lumoauth/client/model/MfaChallengeAlternativesInner.java
 src/main/java/io/lumoauth/client/model/MfaChallengeAuthenticator.java
 src/main/java/io/lumoauth/client/model/MfaCoverageReport.java
 src/main/java/io/lumoauth/client/model/MfaPolicy.java
+src/main/java/io/lumoauth/client/model/NextStepCard.java
+src/main/java/io/lumoauth/client/model/NextStepCardAction.java
+src/main/java/io/lumoauth/client/model/NextStepCardFactsInner.java
+src/main/java/io/lumoauth/client/model/NextStepCardSecondaryAction.java
+src/main/java/io/lumoauth/client/model/NextStepCardSubject.java
 src/main/java/io/lumoauth/client/model/OAuthAccessToken.java
 src/main/java/io/lumoauth/client/model/OAuthClient.java
 src/main/java/io/lumoauth/client/model/OAuthClientSecretIssued.java
@@ -1414,6 +1458,7 @@ src/test/java/io/lumoauth/client/api/AdminAuditLogsApiTest.java
 src/test/java/io/lumoauth/client/api/AdminCrossAppAccessApiTest.java
 src/test/java/io/lumoauth/client/api/AdminEmailApiTest.java
 src/test/java/io/lumoauth/client/api/AdminGroupsApiTest.java
+src/test/java/io/lumoauth/client/api/AdminGuidanceApiTest.java
 src/test/java/io/lumoauth/client/api/AdminIdentityProvidersApiTest.java
 src/test/java/io/lumoauth/client/api/AdminLumoTetherApiTest.java
 src/test/java/io/lumoauth/client/api/AdminMcpApiTest.java
@@ -1579,6 +1624,9 @@ src/test/java/io/lumoauth/client/model/AdminInitialAccessTokensCreateResponseDat
 src/test/java/io/lumoauth/client/model/AdminInitialAccessTokensCreateResponseTest.java
 src/test/java/io/lumoauth/client/model/AdminInitialAccessTokensListResponseDataItemTest.java
 src/test/java/io/lumoauth/client/model/AdminInitialAccessTokensListResponseTest.java
+src/test/java/io/lumoauth/client/model/AdminMcpLocalServersReadyRequestTest.java
+src/test/java/io/lumoauth/client/model/AdminMcpLocalServersReadyResponseDataTest.java
+src/test/java/io/lumoauth/client/model/AdminMcpLocalServersReadyResponseTest.java
 src/test/java/io/lumoauth/client/model/AdminMcpServersCreateResponseTest.java
 src/test/java/io/lumoauth/client/model/AdminMcpServersGetResponseTest.java
 src/test/java/io/lumoauth/client/model/AdminMcpServersGrantsListResponseDataItemTest.java
@@ -1748,6 +1796,11 @@ src/test/java/io/lumoauth/client/model/ApproveRequestRequestTest.java
 src/test/java/io/lumoauth/client/model/ApproveRequestResponseTest.java
 src/test/java/io/lumoauth/client/model/AskRequestTest.java
 src/test/java/io/lumoauth/client/model/AskResponseTest.java
+src/test/java/io/lumoauth/client/model/AttentionFindingFactsInnerTest.java
+src/test/java/io/lumoauth/client/model/AttentionFindingRemediesInnerApiTest.java
+src/test/java/io/lumoauth/client/model/AttentionFindingRemediesInnerTest.java
+src/test/java/io/lumoauth/client/model/AttentionFindingSubjectTest.java
+src/test/java/io/lumoauth/client/model/AttentionFindingTest.java
 src/test/java/io/lumoauth/client/model/AttestRequestScopeTest.java
 src/test/java/io/lumoauth/client/model/AttestRequestTest.java
 src/test/java/io/lumoauth/client/model/AttestResponseIdentityTest.java
@@ -1837,6 +1890,11 @@ src/test/java/io/lumoauth/client/model/GetAgentCardResponseSignaturesItemTest.ja
 src/test/java/io/lumoauth/client/model/GetAgentCardResponseSkillsItemTest.java
 src/test/java/io/lumoauth/client/model/GetApprovalStatusResponseApprovedByTest.java
 src/test/java/io/lumoauth/client/model/GetApprovalStatusResponseTest.java
+src/test/java/io/lumoauth/client/model/GetAttentionFindingResponseTest.java
+src/test/java/io/lumoauth/client/model/GetAttentionSummaryResponseDataOpenTest.java
+src/test/java/io/lumoauth/client/model/GetAttentionSummaryResponseDataRaiseItemTest.java
+src/test/java/io/lumoauth/client/model/GetAttentionSummaryResponseDataTest.java
+src/test/java/io/lumoauth/client/model/GetAttentionSummaryResponseTest.java
 src/test/java/io/lumoauth/client/model/GetAuthorizationDetailsTypeResponseTest.java
 src/test/java/io/lumoauth/client/model/GetClientResponseTest.java
 src/test/java/io/lumoauth/client/model/GetConnectionTokenRequestTest.java
@@ -1852,6 +1910,8 @@ src/test/java/io/lumoauth/client/model/GetMfaCoverageReportResponseTest.java
 src/test/java/io/lumoauth/client/model/GetMfaPolicyResponseTest.java
 src/test/java/io/lumoauth/client/model/GetMyAttributesResponseAttributesTest.java
 src/test/java/io/lumoauth/client/model/GetMyAttributesResponseTest.java
+src/test/java/io/lumoauth/client/model/GetNextStepsResponseDataTest.java
+src/test/java/io/lumoauth/client/model/GetNextStepsResponseTest.java
 src/test/java/io/lumoauth/client/model/GetPoppySessionStatusResponseTest.java
 src/test/java/io/lumoauth/client/model/GetProtectedResourceMetadataRoot200ResponseTest.java
 src/test/java/io/lumoauth/client/model/GetProtectedResourceMetadataRootResponse1ResourcesItemTest.java
@@ -1887,6 +1947,7 @@ src/test/java/io/lumoauth/client/model/JitRedeemRequestTest.java
 src/test/java/io/lumoauth/client/model/JitRedeemResponseTest.java
 src/test/java/io/lumoauth/client/model/JsonWebKeySetTest.java
 src/test/java/io/lumoauth/client/model/JwksResponseTest.java
+src/test/java/io/lumoauth/client/model/ListAttentionFindingsResponseTest.java
 src/test/java/io/lumoauth/client/model/ListAttributeDefinitionsResponseTest.java
 src/test/java/io/lumoauth/client/model/ListAuthorizationDetailsTypesResponseMetaTest.java
 src/test/java/io/lumoauth/client/model/ListAuthorizationDetailsTypesResponseTest.java
@@ -1939,6 +2000,11 @@ src/test/java/io/lumoauth/client/model/MfaChallengeAuthenticatorTest.java
 src/test/java/io/lumoauth/client/model/MfaChallengeTest.java
 src/test/java/io/lumoauth/client/model/MfaCoverageReportTest.java
 src/test/java/io/lumoauth/client/model/MfaPolicyTest.java
+src/test/java/io/lumoauth/client/model/NextStepCardActionTest.java
+src/test/java/io/lumoauth/client/model/NextStepCardFactsInnerTest.java
+src/test/java/io/lumoauth/client/model/NextStepCardSecondaryActionTest.java
+src/test/java/io/lumoauth/client/model/NextStepCardSubjectTest.java
+src/test/java/io/lumoauth/client/model/NextStepCardTest.java
 src/test/java/io/lumoauth/client/model/OAuthAccessTokenTest.java
 src/test/java/io/lumoauth/client/model/OAuthClientSecretIssuedTest.java
 src/test/java/io/lumoauth/client/model/OAuthClientTest.java

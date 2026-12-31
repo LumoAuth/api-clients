@@ -68,6 +68,8 @@ type APIClient struct {
 
 	AdminGroupsAPI AdminGroupsAPI
 
+	AdminGuidanceAPI AdminGuidanceAPI
+
 	AdminIdentityProvidersAPI AdminIdentityProvidersAPI
 
 	AdminLumoTetherAPI AdminLumoTetherAPI
@@ -146,6 +148,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.AdminCrossAppAccessAPI = (*AdminCrossAppAccessAPIService)(&c.common)
 	c.AdminEmailAPI = (*AdminEmailAPIService)(&c.common)
 	c.AdminGroupsAPI = (*AdminGroupsAPIService)(&c.common)
+	c.AdminGuidanceAPI = (*AdminGuidanceAPIService)(&c.common)
 	c.AdminIdentityProvidersAPI = (*AdminIdentityProvidersAPIService)(&c.common)
 	c.AdminLumoTetherAPI = (*AdminLumoTetherAPIService)(&c.common)
 	c.AdminMcpAPI = (*AdminMcpAPIService)(&c.common)

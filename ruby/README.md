@@ -212,6 +212,12 @@ Class | Method | HTTP request | Description
 *LumoAuthApiClient::AdminGroupsApi* | [**admin_groups_update_roles**](docs/AdminGroupsApi.md#admin_groups_update_roles) | **PUT** /orgs/{orgId}/api/v1/admin/groups/{groupId}/roles | Update group roles (replaces all existing roles)
 *LumoAuthApiClient::AdminGroupsApi* | [**patch_admin_groups_update**](docs/AdminGroupsApi.md#patch_admin_groups_update) | **PATCH** /orgs/{orgId}/api/v1/admin/groups/{groupId} | Update an existing group
 *LumoAuthApiClient::AdminGroupsApi* | [**put_admin_groups_update**](docs/AdminGroupsApi.md#put_admin_groups_update) | **PUT** /orgs/{orgId}/api/v1/admin/groups/{groupId} | Update an existing group
+*LumoAuthApiClient::AdminGuidanceApi* | [**get_attention_finding**](docs/AdminGuidanceApi.md#get_attention_finding) | **GET** /orgs/{orgId}/api/v1/admin/attention/findings/{findingId} | Get one finding
+*LumoAuthApiClient::AdminGuidanceApi* | [**get_attention_summary**](docs/AdminGuidanceApi.md#get_attention_summary) | **GET** /orgs/{orgId}/api/v1/admin/attention/summary | Get the summary of \"Needs attention\"
+*LumoAuthApiClient::AdminGuidanceApi* | [**get_next_steps**](docs/AdminGuidanceApi.md#get_next_steps) | **GET** /orgs/{orgId}/api/v1/admin/next-steps | Get the next steps
+*LumoAuthApiClient::AdminGuidanceApi* | [**list_attention_findings**](docs/AdminGuidanceApi.md#list_attention_findings) | **GET** /orgs/{orgId}/api/v1/admin/attention/findings | List the findings of \"Needs attention\"
+*LumoAuthApiClient::AdminGuidanceApi* | [**mark_attention_finding_expected**](docs/AdminGuidanceApi.md#mark_attention_finding_expected) | **POST** /orgs/{orgId}/api/v1/admin/attention/findings/{findingId}/expected | Answer a finding with \"This was expected\"
+*LumoAuthApiClient::AdminGuidanceApi* | [**resolve_attention_finding**](docs/AdminGuidanceApi.md#resolve_attention_finding) | **POST** /orgs/{orgId}/api/v1/admin/attention/findings/{findingId}/resolve | Answer a finding with \"Mark as handled\"
 *LumoAuthApiClient::AdminIdentityProvidersApi* | [**admin_social_providers_available**](docs/AdminIdentityProvidersApi.md#admin_social_providers_available) | **GET** /orgs/{orgId}/api/v1/admin/social-providers/available | List the available social login provider types
 *LumoAuthApiClient::AdminIdentityProvidersApi* | [**admin_social_providers_callback_urls**](docs/AdminIdentityProvidersApi.md#admin_social_providers_callback_urls) | **GET** /orgs/{orgId}/api/v1/admin/social-providers/callback-urls | Get the OAuth callback URL of every configured provider
 *LumoAuthApiClient::AdminIdentityProvidersApi* | [**admin_social_providers_create**](docs/AdminIdentityProvidersApi.md#admin_social_providers_create) | **POST** /orgs/{orgId}/api/v1/admin/social-providers | Create a social login provider
@@ -245,6 +251,7 @@ Class | Method | HTTP request | Description
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_tokens_delete**](docs/AdminLumoTetherApi.md#admin_tether_tokens_delete) | **DELETE** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_tokens_list**](docs/AdminLumoTetherApi.md#admin_tether_tokens_list) | **GET** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens
 *LumoAuthApiClient::AdminLumoTetherApi* | [**admin_tether_tokens_revoke**](docs/AdminLumoTetherApi.md#admin_tether_tokens_revoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token
+*LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_local_servers_ready**](docs/AdminMcpApi.md#admin_mcp_local_servers_ready) | **POST** /orgs/{orgId}/api/v1/admin/mcp/local-servers | Register an MCP server on localhost, or get a new key for it
 *LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_create**](docs/AdminMcpApi.md#admin_mcp_servers_create) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server
 *LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_delete**](docs/AdminMcpApi.md#admin_mcp_servers_delete) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Delete an MCP server
 *LumoAuthApiClient::AdminMcpApi* | [**admin_mcp_servers_get**](docs/AdminMcpApi.md#admin_mcp_servers_get) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Get an MCP server
@@ -690,6 +697,9 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::AdminInitialAccessTokensCreateResponseData](docs/AdminInitialAccessTokensCreateResponseData.md)
  - [LumoAuthApiClient::AdminInitialAccessTokensListResponse](docs/AdminInitialAccessTokensListResponse.md)
  - [LumoAuthApiClient::AdminInitialAccessTokensListResponseDataItem](docs/AdminInitialAccessTokensListResponseDataItem.md)
+ - [LumoAuthApiClient::AdminMcpLocalServersReadyRequest](docs/AdminMcpLocalServersReadyRequest.md)
+ - [LumoAuthApiClient::AdminMcpLocalServersReadyResponse](docs/AdminMcpLocalServersReadyResponse.md)
+ - [LumoAuthApiClient::AdminMcpLocalServersReadyResponseData](docs/AdminMcpLocalServersReadyResponseData.md)
  - [LumoAuthApiClient::AdminMcpServersCreateResponse](docs/AdminMcpServersCreateResponse.md)
  - [LumoAuthApiClient::AdminMcpServersGetResponse](docs/AdminMcpServersGetResponse.md)
  - [LumoAuthApiClient::AdminMcpServersGrantsListResponse](docs/AdminMcpServersGrantsListResponse.md)
@@ -859,6 +869,11 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::ApproveRequestResponse](docs/ApproveRequestResponse.md)
  - [LumoAuthApiClient::AskRequest](docs/AskRequest.md)
  - [LumoAuthApiClient::AskResponse](docs/AskResponse.md)
+ - [LumoAuthApiClient::AttentionFinding](docs/AttentionFinding.md)
+ - [LumoAuthApiClient::AttentionFindingFactsInner](docs/AttentionFindingFactsInner.md)
+ - [LumoAuthApiClient::AttentionFindingRemediesInner](docs/AttentionFindingRemediesInner.md)
+ - [LumoAuthApiClient::AttentionFindingRemediesInnerApi](docs/AttentionFindingRemediesInnerApi.md)
+ - [LumoAuthApiClient::AttentionFindingSubject](docs/AttentionFindingSubject.md)
  - [LumoAuthApiClient::AttestRequest](docs/AttestRequest.md)
  - [LumoAuthApiClient::AttestRequestScope](docs/AttestRequestScope.md)
  - [LumoAuthApiClient::AttestResponse](docs/AttestResponse.md)
@@ -948,6 +963,11 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::GetAgentCardResponseSkillsItem](docs/GetAgentCardResponseSkillsItem.md)
  - [LumoAuthApiClient::GetApprovalStatusResponse](docs/GetApprovalStatusResponse.md)
  - [LumoAuthApiClient::GetApprovalStatusResponseApprovedBy](docs/GetApprovalStatusResponseApprovedBy.md)
+ - [LumoAuthApiClient::GetAttentionFindingResponse](docs/GetAttentionFindingResponse.md)
+ - [LumoAuthApiClient::GetAttentionSummaryResponse](docs/GetAttentionSummaryResponse.md)
+ - [LumoAuthApiClient::GetAttentionSummaryResponseData](docs/GetAttentionSummaryResponseData.md)
+ - [LumoAuthApiClient::GetAttentionSummaryResponseDataOpen](docs/GetAttentionSummaryResponseDataOpen.md)
+ - [LumoAuthApiClient::GetAttentionSummaryResponseDataRaiseItem](docs/GetAttentionSummaryResponseDataRaiseItem.md)
  - [LumoAuthApiClient::GetAuthorizationDetailsTypeResponse](docs/GetAuthorizationDetailsTypeResponse.md)
  - [LumoAuthApiClient::GetClientResponse](docs/GetClientResponse.md)
  - [LumoAuthApiClient::GetConnectionTokenRequest](docs/GetConnectionTokenRequest.md)
@@ -963,6 +983,8 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::GetMfaPolicyResponse](docs/GetMfaPolicyResponse.md)
  - [LumoAuthApiClient::GetMyAttributesResponse](docs/GetMyAttributesResponse.md)
  - [LumoAuthApiClient::GetMyAttributesResponseAttributes](docs/GetMyAttributesResponseAttributes.md)
+ - [LumoAuthApiClient::GetNextStepsResponse](docs/GetNextStepsResponse.md)
+ - [LumoAuthApiClient::GetNextStepsResponseData](docs/GetNextStepsResponseData.md)
  - [LumoAuthApiClient::GetPoppySessionStatusResponse](docs/GetPoppySessionStatusResponse.md)
  - [LumoAuthApiClient::GetProtectedResourceMetadataRoot200Response](docs/GetProtectedResourceMetadataRoot200Response.md)
  - [LumoAuthApiClient::GetProtectedResourceMetadataRootResponse1ResourcesItem](docs/GetProtectedResourceMetadataRootResponse1ResourcesItem.md)
@@ -998,6 +1020,7 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::JitRedeemResponse](docs/JitRedeemResponse.md)
  - [LumoAuthApiClient::JsonWebKeySet](docs/JsonWebKeySet.md)
  - [LumoAuthApiClient::JwksResponse](docs/JwksResponse.md)
+ - [LumoAuthApiClient::ListAttentionFindingsResponse](docs/ListAttentionFindingsResponse.md)
  - [LumoAuthApiClient::ListAttributeDefinitionsResponse](docs/ListAttributeDefinitionsResponse.md)
  - [LumoAuthApiClient::ListAuthorizationDetailsTypesResponse](docs/ListAuthorizationDetailsTypesResponse.md)
  - [LumoAuthApiClient::ListAuthorizationDetailsTypesResponseMeta](docs/ListAuthorizationDetailsTypesResponseMeta.md)
@@ -1050,6 +1073,11 @@ Class | Method | HTTP request | Description
  - [LumoAuthApiClient::MfaChallengeAuthenticator](docs/MfaChallengeAuthenticator.md)
  - [LumoAuthApiClient::MfaCoverageReport](docs/MfaCoverageReport.md)
  - [LumoAuthApiClient::MfaPolicy](docs/MfaPolicy.md)
+ - [LumoAuthApiClient::NextStepCard](docs/NextStepCard.md)
+ - [LumoAuthApiClient::NextStepCardAction](docs/NextStepCardAction.md)
+ - [LumoAuthApiClient::NextStepCardFactsInner](docs/NextStepCardFactsInner.md)
+ - [LumoAuthApiClient::NextStepCardSecondaryAction](docs/NextStepCardSecondaryAction.md)
+ - [LumoAuthApiClient::NextStepCardSubject](docs/NextStepCardSubject.md)
  - [LumoAuthApiClient::OAuthAccessToken](docs/OAuthAccessToken.md)
  - [LumoAuthApiClient::OAuthClient](docs/OAuthClient.md)
  - [LumoAuthApiClient::OAuthClientSecretIssued](docs/OAuthClientSecretIssued.md)

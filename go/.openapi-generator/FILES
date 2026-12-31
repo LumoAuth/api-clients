@@ -10,6 +10,7 @@ api_admin_audit_logs.go
 api_admin_cross_app_access.go
 api_admin_email.go
 api_admin_groups.go
+api_admin_guidance.go
 api_admin_identity_providers.go
 api_admin_lumo_tether.go
 api_admin_mcp.go
@@ -172,6 +173,7 @@ docs/AdminGroupsGroupsGetRolesResponse.md
 docs/AdminGroupsGroupsGetRolesResponseDataItem.md
 docs/AdminGroupsListResponse.md
 docs/AdminGroupsUpdateRolesRequest.md
+docs/AdminGuidanceAPI.md
 docs/AdminIdentitiesLegacySamlRelinkRequest.md
 docs/AdminIdentitiesLegacySamlRelinkResponse.md
 docs/AdminIdentitiesLegacySamlRelinkResponseData.md
@@ -189,6 +191,9 @@ docs/AdminInitialAccessTokensListResponse.md
 docs/AdminInitialAccessTokensListResponseDataItem.md
 docs/AdminLumoTetherAPI.md
 docs/AdminMcpAPI.md
+docs/AdminMcpLocalServersReadyRequest.md
+docs/AdminMcpLocalServersReadyResponse.md
+docs/AdminMcpLocalServersReadyResponseData.md
 docs/AdminMcpServersCreateResponse.md
 docs/AdminMcpServersGetResponse.md
 docs/AdminMcpServersGrantsListResponse.md
@@ -370,6 +375,11 @@ docs/ApproveRequestRequest.md
 docs/ApproveRequestResponse.md
 docs/AskRequest.md
 docs/AskResponse.md
+docs/AttentionFinding.md
+docs/AttentionFindingFactsInner.md
+docs/AttentionFindingRemediesInner.md
+docs/AttentionFindingRemediesInnerApi.md
+docs/AttentionFindingSubject.md
 docs/AttestRequest.md
 docs/AttestRequestScope.md
 docs/AttestResponse.md
@@ -460,6 +470,11 @@ docs/GetAgentCardResponseSignaturesItem.md
 docs/GetAgentCardResponseSkillsItem.md
 docs/GetApprovalStatusResponse.md
 docs/GetApprovalStatusResponseApprovedBy.md
+docs/GetAttentionFindingResponse.md
+docs/GetAttentionSummaryResponse.md
+docs/GetAttentionSummaryResponseData.md
+docs/GetAttentionSummaryResponseDataOpen.md
+docs/GetAttentionSummaryResponseDataRaiseItem.md
 docs/GetAuthorizationDetailsTypeResponse.md
 docs/GetClientResponse.md
 docs/GetConnectionTokenRequest.md
@@ -475,6 +490,8 @@ docs/GetMfaCoverageReportResponse.md
 docs/GetMfaPolicyResponse.md
 docs/GetMyAttributesResponse.md
 docs/GetMyAttributesResponseAttributes.md
+docs/GetNextStepsResponse.md
+docs/GetNextStepsResponseData.md
 docs/GetPoppySessionStatusResponse.md
 docs/GetProtectedResourceMetadataRoot200Response.md
 docs/GetProtectedResourceMetadataRootResponse1ResourcesItem.md
@@ -512,6 +529,7 @@ docs/JitRedeemRequest.md
 docs/JitRedeemResponse.md
 docs/JsonWebKeySet.md
 docs/JwksResponse.md
+docs/ListAttentionFindingsResponse.md
 docs/ListAttributeDefinitionsResponse.md
 docs/ListAuthorizationDetailsTypesResponse.md
 docs/ListAuthorizationDetailsTypesResponseMeta.md
@@ -566,6 +584,11 @@ docs/MfaChallengeAlternativesInner.md
 docs/MfaChallengeAuthenticator.md
 docs/MfaCoverageReport.md
 docs/MfaPolicy.md
+docs/NextStepCard.md
+docs/NextStepCardAction.md
+docs/NextStepCardFactsInner.md
+docs/NextStepCardSecondaryAction.md
+docs/NextStepCardSubject.md
 docs/OAuthAPI.md
 docs/OAuthAccessToken.md
 docs/OAuthClient.md
@@ -867,6 +890,9 @@ model_admin_initial_access_tokens_create_response.go
 model_admin_initial_access_tokens_create_response_data.go
 model_admin_initial_access_tokens_list_response.go
 model_admin_initial_access_tokens_list_response_data_item.go
+model_admin_mcp_local_servers_ready_request.go
+model_admin_mcp_local_servers_ready_response.go
+model_admin_mcp_local_servers_ready_response_data.go
 model_admin_mcp_servers_create_response.go
 model_admin_mcp_servers_get_response.go
 model_admin_mcp_servers_grants_list_response.go
@@ -1036,6 +1062,11 @@ model_approve_request_request.go
 model_approve_request_response.go
 model_ask_request.go
 model_ask_response.go
+model_attention_finding.go
+model_attention_finding_facts_inner.go
+model_attention_finding_remedies_inner.go
+model_attention_finding_remedies_inner_api.go
+model_attention_finding_subject.go
 model_attest_request.go
 model_attest_request_scope.go
 model_attest_response.go
@@ -1125,6 +1156,11 @@ model_get_agent_card_response_signatures_item.go
 model_get_agent_card_response_skills_item.go
 model_get_approval_status_response.go
 model_get_approval_status_response_approved_by.go
+model_get_attention_finding_response.go
+model_get_attention_summary_response.go
+model_get_attention_summary_response_data.go
+model_get_attention_summary_response_data_open.go
+model_get_attention_summary_response_data_raise_item.go
 model_get_authorization_details_type_response.go
 model_get_client_response.go
 model_get_connection_token_request.go
@@ -1140,6 +1176,8 @@ model_get_mfa_coverage_report_response.go
 model_get_mfa_policy_response.go
 model_get_my_attributes_response.go
 model_get_my_attributes_response_attributes.go
+model_get_next_steps_response.go
+model_get_next_steps_response_data.go
 model_get_poppy_session_status_response.go
 model_get_protected_resource_metadata_root_200_response.go
 model_get_protected_resource_metadata_root_response1_resources_item.go
@@ -1175,6 +1213,7 @@ model_jit_redeem_request.go
 model_jit_redeem_response.go
 model_json_web_key_set.go
 model_jwks_response.go
+model_list_attention_findings_response.go
 model_list_attribute_definitions_response.go
 model_list_authorization_details_types_response.go
 model_list_authorization_details_types_response_meta.go
@@ -1227,6 +1266,11 @@ model_mfa_challenge_alternatives_inner.go
 model_mfa_challenge_authenticator.go
 model_mfa_coverage_report.go
 model_mfa_policy.go
+model_next_step_card.go
+model_next_step_card_action.go
+model_next_step_card_facts_inner.go
+model_next_step_card_secondary_action.go
+model_next_step_card_subject.go
 model_o_auth_access_token.go
 model_o_auth_client.go
 model_o_auth_client_secret_issued.go
@@ -1391,6 +1435,7 @@ test/api_admin_audit_logs_test.go
 test/api_admin_cross_app_access_test.go
 test/api_admin_email_test.go
 test/api_admin_groups_test.go
+test/api_admin_guidance_test.go
 test/api_admin_identity_providers_test.go
 test/api_admin_lumo_tether_test.go
 test/api_admin_mcp_test.go

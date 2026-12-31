@@ -45,7 +45,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_audit_logs_export
 
-> String admin_audit_logs_export(org_id, format, event_type, action, actor_id, target_type, target_id, severity, status, ip_address, search, trace_id, from, to)
+> String admin_audit_logs_export(org_id, format, event_type, action, actor_id, target_type, target_id, severity, status, error_code, ip_address, search, trace_id, from, to)
 Export audit logs as CSV (default) or JSON
 
 Needs `audit.export` and `audit.view`, as the export on the portal's audit log page does.
@@ -64,6 +64,7 @@ Name | Type | Description  | Required | Notes
 **target_id** | Option<**String**> | The subject of the event, for example the user of a login.failed entry. |  |
 **severity** | Option<**String**> |  |  |
 **status** | Option<**String**> | Result of the event. |  |
+**error_code** | Option<**String**> | Exact cause code of a refused request, for example redirect_uri_mismatch. |  |
 **ip_address** | Option<**String**> |  |  |
 **search** | Option<**String**> | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. |  |
 **trace_id** | Option<**String**> | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). |  |
@@ -117,7 +118,7 @@ Name | Type | Description  | Required | Notes
 
 ## admin_audit_logs_list
 
-> models::AdminAuditLogsListResponse admin_audit_logs_list(org_id, page, limit, event_type, action, actor_id, target_type, target_id, severity, status, ip_address, search, trace_id, from, to)
+> models::AdminAuditLogsListResponse admin_audit_logs_list(org_id, page, limit, event_type, action, actor_id, target_type, target_id, severity, status, error_code, ip_address, search, trace_id, from, to)
 List audit log entries
 
 ### Parameters
@@ -135,6 +136,7 @@ Name | Type | Description  | Required | Notes
 **target_id** | Option<**String**> | The subject of the event, for example the user of a login.failed entry. |  |
 **severity** | Option<**String**> |  |  |
 **status** | Option<**String**> | Result of the event. |  |
+**error_code** | Option<**String**> | Exact cause code of a refused request, for example redirect_uri_mismatch. |  |
 **ip_address** | Option<**String**> |  |  |
 **search** | Option<**String**> | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. |  |
 **trace_id** | Option<**String**> | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). |  |

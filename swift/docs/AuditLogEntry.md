@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **sessionId** | **String** | Detailed responses only | [optional] 
 **requestId** | **String** | Detailed responses only | [optional] 
 **status** | **String** | Result of the event: success, failure, pending or partial | [optional] 
+**errorCode** | **String** | Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none | [optional] 
 **statusReason** | **String** | Detailed responses only | [optional] 
 **oldValue** | **[String: AnyCodable]** | Detailed responses only | [optional] 
 **newValue** | **[String: AnyCodable]** | Detailed responses only | [optional] 

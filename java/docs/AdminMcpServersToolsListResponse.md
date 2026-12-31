@@ -22,6 +22,7 @@
 |---- | -----|
 | ENFORCE | &quot;enforce&quot; |
 | RECORD | &quot;record&quot; |
+| DEVELOP | &quot;develop&quot; |
 | UNKNOWN_DEFAULT_OPEN_API | &quot;unknown_default_open_api&quot; |
 
 

@@ -55,6 +55,19 @@ namespace LumoAuth.ApiClient.Test.Api
         }
 
         /// <summary>
+        /// Test AdminMcpLocalServersReady
+        /// </summary>
+        [Fact]
+        public void AdminMcpLocalServersReadyTest()
+        {
+            // TODO uncomment below to test the method and replace null with proper value
+            //string orgId = null;
+            //AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest = null;
+            //var response = instance.AdminMcpLocalServersReady(orgId, adminMcpLocalServersReadyRequest);
+            //Assert.IsType<AdminMcpLocalServersReadyResponse>(response);
+        }
+
+        /// <summary>
         /// Test AdminMcpServersCreate
         /// </summary>
         [Fact]

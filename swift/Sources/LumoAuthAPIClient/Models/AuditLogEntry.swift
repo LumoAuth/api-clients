@@ -46,6 +46,8 @@ public struct AuditLogEntry: Codable, JSONEncodable, Hashable {
     public var requestId: String?
     /** Result of the event: success, failure, pending or partial */
     public var status: String?
+    /** Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none */
+    public var errorCode: String?
     /** Detailed responses only */
     public var statusReason: String?
     /** Detailed responses only */
@@ -57,7 +59,7 @@ public struct AuditLogEntry: Codable, JSONEncodable, Hashable {
     /** Detailed responses only */
     public var context: [String: AnyCodable]?
 
-    public init(id: Int, createdAt: Date, eventType: String? = nil, action: String? = nil, severity: String? = nil, message: String? = nil, actorId: String? = nil, actorName: String? = nil, actorType: String? = nil, authMethod: String? = nil, targetType: String? = nil, targetId: String? = nil, targetName: String? = nil, ipAddress: String? = nil, traceId: String? = nil, eventTime: Date? = nil, durationMs: Int? = nil, initiatedBy: String? = nil, clientId: String? = nil, userAgent: String? = nil, geoLocation: [String: AnyCodable]? = nil, sessionId: String? = nil, requestId: String? = nil, status: String? = nil, statusReason: String? = nil, oldValue: [String: AnyCodable]? = nil, newValue: [String: AnyCodable]? = nil, changes: [String: AnyCodable]? = nil, context: [String: AnyCodable]? = nil) {
+    public init(id: Int, createdAt: Date, eventType: String? = nil, action: String? = nil, severity: String? = nil, message: String? = nil, actorId: String? = nil, actorName: String? = nil, actorType: String? = nil, authMethod: String? = nil, targetType: String? = nil, targetId: String? = nil, targetName: String? = nil, ipAddress: String? = nil, traceId: String? = nil, eventTime: Date? = nil, durationMs: Int? = nil, initiatedBy: String? = nil, clientId: String? = nil, userAgent: String? = nil, geoLocation: [String: AnyCodable]? = nil, sessionId: String? = nil, requestId: String? = nil, status: String? = nil, errorCode: String? = nil, statusReason: String? = nil, oldValue: [String: AnyCodable]? = nil, newValue: [String: AnyCodable]? = nil, changes: [String: AnyCodable]? = nil, context: [String: AnyCodable]? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.eventType = eventType
@@ -82,6 +84,7 @@ public struct AuditLogEntry: Codable, JSONEncodable, Hashable {
         self.sessionId = sessionId
         self.requestId = requestId
         self.status = status
+        self.errorCode = errorCode
         self.statusReason = statusReason
         self.oldValue = oldValue
         self.newValue = newValue
@@ -114,6 +117,7 @@ public struct AuditLogEntry: Codable, JSONEncodable, Hashable {
         case sessionId
         case requestId
         case status
+        case errorCode
         case statusReason
         case oldValue
         case newValue
@@ -149,6 +153,7 @@ public struct AuditLogEntry: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(sessionId, forKey: .sessionId)
         try container.encodeIfPresent(requestId, forKey: .requestId)
         try container.encodeIfPresent(status, forKey: .status)
+        try container.encodeIfPresent(errorCode, forKey: .errorCode)
         try container.encodeIfPresent(statusReason, forKey: .statusReason)
         try container.encodeIfPresent(oldValue, forKey: .oldValue)
         try container.encodeIfPresent(newValue, forKey: .newValue)

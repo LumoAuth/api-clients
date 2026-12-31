@@ -134,6 +134,7 @@ docs/AdminGroupsGroupsGetRolesResponse.md
 docs/AdminGroupsGroupsGetRolesResponseDataItem.md
 docs/AdminGroupsListResponse.md
 docs/AdminGroupsUpdateRolesRequest.md
+docs/AdminGuidanceApi.md
 docs/AdminIdentitiesLegacySamlRelinkRequest.md
 docs/AdminIdentitiesLegacySamlRelinkResponse.md
 docs/AdminIdentitiesLegacySamlRelinkResponseData.md
@@ -151,6 +152,9 @@ docs/AdminInitialAccessTokensListResponse.md
 docs/AdminInitialAccessTokensListResponseDataItem.md
 docs/AdminLumoTetherApi.md
 docs/AdminMcpApi.md
+docs/AdminMcpLocalServersReadyRequest.md
+docs/AdminMcpLocalServersReadyResponse.md
+docs/AdminMcpLocalServersReadyResponseData.md
 docs/AdminMcpServersCreateResponse.md
 docs/AdminMcpServersGetResponse.md
 docs/AdminMcpServersGrantsListResponse.md
@@ -332,6 +336,11 @@ docs/ApproveRequestRequest.md
 docs/ApproveRequestResponse.md
 docs/AskRequest.md
 docs/AskResponse.md
+docs/AttentionFinding.md
+docs/AttentionFindingFactsInner.md
+docs/AttentionFindingRemediesInner.md
+docs/AttentionFindingRemediesInnerApi.md
+docs/AttentionFindingSubject.md
 docs/AttestRequest.md
 docs/AttestRequestScope.md
 docs/AttestResponse.md
@@ -422,6 +431,11 @@ docs/GetAgentCardResponseSignaturesItem.md
 docs/GetAgentCardResponseSkillsItem.md
 docs/GetApprovalStatusResponse.md
 docs/GetApprovalStatusResponseApprovedBy.md
+docs/GetAttentionFindingResponse.md
+docs/GetAttentionSummaryResponse.md
+docs/GetAttentionSummaryResponseData.md
+docs/GetAttentionSummaryResponseDataOpen.md
+docs/GetAttentionSummaryResponseDataRaiseItem.md
 docs/GetAuthorizationDetailsTypeResponse.md
 docs/GetClientResponse.md
 docs/GetConnectionTokenRequest.md
@@ -437,6 +451,8 @@ docs/GetMfaCoverageReportResponse.md
 docs/GetMfaPolicyResponse.md
 docs/GetMyAttributesResponse.md
 docs/GetMyAttributesResponseAttributes.md
+docs/GetNextStepsResponse.md
+docs/GetNextStepsResponseData.md
 docs/GetPoppySessionStatusResponse.md
 docs/GetProtectedResourceMetadataRoot200Response.md
 docs/GetProtectedResourceMetadataRootResponse1ResourcesItem.md
@@ -474,6 +490,7 @@ docs/JitRedeemRequest.md
 docs/JitRedeemResponse.md
 docs/JsonWebKeySet.md
 docs/JwksResponse.md
+docs/ListAttentionFindingsResponse.md
 docs/ListAttributeDefinitionsResponse.md
 docs/ListAuthorizationDetailsTypesResponse.md
 docs/ListAuthorizationDetailsTypesResponseMeta.md
@@ -528,6 +545,11 @@ docs/MfaChallengeAlternativesInner.md
 docs/MfaChallengeAuthenticator.md
 docs/MfaCoverageReport.md
 docs/MfaPolicy.md
+docs/NextStepCard.md
+docs/NextStepCardAction.md
+docs/NextStepCardFactsInner.md
+docs/NextStepCardSecondaryAction.md
+docs/NextStepCardSubject.md
 docs/OAuthAccessToken.md
 docs/OAuthApi.md
 docs/OAuthClient.md
@@ -699,6 +721,7 @@ lumoauth_api_client/api/admin_audit_logs_api.py
 lumoauth_api_client/api/admin_cross_app_access_api.py
 lumoauth_api_client/api/admin_email_api.py
 lumoauth_api_client/api/admin_groups_api.py
+lumoauth_api_client/api/admin_guidance_api.py
 lumoauth_api_client/api/admin_identity_providers_api.py
 lumoauth_api_client/api/admin_lumo_tether_api.py
 lumoauth_api_client/api/admin_mcp_api.py
@@ -869,6 +892,9 @@ lumoauth_api_client/models/admin_initial_access_tokens_create_response.py
 lumoauth_api_client/models/admin_initial_access_tokens_create_response_data.py
 lumoauth_api_client/models/admin_initial_access_tokens_list_response.py
 lumoauth_api_client/models/admin_initial_access_tokens_list_response_data_item.py
+lumoauth_api_client/models/admin_mcp_local_servers_ready_request.py
+lumoauth_api_client/models/admin_mcp_local_servers_ready_response.py
+lumoauth_api_client/models/admin_mcp_local_servers_ready_response_data.py
 lumoauth_api_client/models/admin_mcp_servers_create_response.py
 lumoauth_api_client/models/admin_mcp_servers_get_response.py
 lumoauth_api_client/models/admin_mcp_servers_grants_list_response.py
@@ -1038,6 +1064,11 @@ lumoauth_api_client/models/approve_request_request.py
 lumoauth_api_client/models/approve_request_response.py
 lumoauth_api_client/models/ask_request.py
 lumoauth_api_client/models/ask_response.py
+lumoauth_api_client/models/attention_finding.py
+lumoauth_api_client/models/attention_finding_facts_inner.py
+lumoauth_api_client/models/attention_finding_remedies_inner.py
+lumoauth_api_client/models/attention_finding_remedies_inner_api.py
+lumoauth_api_client/models/attention_finding_subject.py
 lumoauth_api_client/models/attest_request.py
 lumoauth_api_client/models/attest_request_scope.py
 lumoauth_api_client/models/attest_response.py
@@ -1127,6 +1158,11 @@ lumoauth_api_client/models/get_agent_card_response_signatures_item.py
 lumoauth_api_client/models/get_agent_card_response_skills_item.py
 lumoauth_api_client/models/get_approval_status_response.py
 lumoauth_api_client/models/get_approval_status_response_approved_by.py
+lumoauth_api_client/models/get_attention_finding_response.py
+lumoauth_api_client/models/get_attention_summary_response.py
+lumoauth_api_client/models/get_attention_summary_response_data.py
+lumoauth_api_client/models/get_attention_summary_response_data_open.py
+lumoauth_api_client/models/get_attention_summary_response_data_raise_item.py
 lumoauth_api_client/models/get_authorization_details_type_response.py
 lumoauth_api_client/models/get_client_response.py
 lumoauth_api_client/models/get_connection_token_request.py
@@ -1142,6 +1178,8 @@ lumoauth_api_client/models/get_mfa_coverage_report_response.py
 lumoauth_api_client/models/get_mfa_policy_response.py
 lumoauth_api_client/models/get_my_attributes_response.py
 lumoauth_api_client/models/get_my_attributes_response_attributes.py
+lumoauth_api_client/models/get_next_steps_response.py
+lumoauth_api_client/models/get_next_steps_response_data.py
 lumoauth_api_client/models/get_poppy_session_status_response.py
 lumoauth_api_client/models/get_protected_resource_metadata_root200_response.py
 lumoauth_api_client/models/get_protected_resource_metadata_root_response1_resources_item.py
@@ -1177,6 +1215,7 @@ lumoauth_api_client/models/jit_redeem_request.py
 lumoauth_api_client/models/jit_redeem_response.py
 lumoauth_api_client/models/json_web_key_set.py
 lumoauth_api_client/models/jwks_response.py
+lumoauth_api_client/models/list_attention_findings_response.py
 lumoauth_api_client/models/list_attribute_definitions_response.py
 lumoauth_api_client/models/list_authorization_details_types_response.py
 lumoauth_api_client/models/list_authorization_details_types_response_meta.py
@@ -1229,6 +1268,11 @@ lumoauth_api_client/models/mfa_challenge_alternatives_inner.py
 lumoauth_api_client/models/mfa_challenge_authenticator.py
 lumoauth_api_client/models/mfa_coverage_report.py
 lumoauth_api_client/models/mfa_policy.py
+lumoauth_api_client/models/next_step_card.py
+lumoauth_api_client/models/next_step_card_action.py
+lumoauth_api_client/models/next_step_card_facts_inner.py
+lumoauth_api_client/models/next_step_card_secondary_action.py
+lumoauth_api_client/models/next_step_card_subject.py
 lumoauth_api_client/models/o_auth_access_token.py
 lumoauth_api_client/models/o_auth_client.py
 lumoauth_api_client/models/o_auth_client_secret_issued.py

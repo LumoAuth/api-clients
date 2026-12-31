@@ -87,7 +87,7 @@ public class Example {
 
 <a id="adminAuditLogsExport"></a>
 # **adminAuditLogsExport**
-> String adminAuditLogsExport(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to)
+> String adminAuditLogsExport(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to)
 
 Export audit logs as CSV (default) or JSON
 
@@ -128,13 +128,14 @@ public class Example {
     String targetId = "targetId_example"; // String | The subject of the event, for example the user of a login.failed entry.
     String severity = "debug"; // String | 
     String status = "success"; // String | Result of the event.
+    String errorCode = "errorCode_example"; // String | Exact cause code of a refused request, for example redirect_uri_mismatch.
     String ipAddress = "ipAddress_example"; // String | 
     String search = "search_example"; // String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     String traceId = "traceId_example"; // String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
     OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
     OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
     try {
-      String result = apiInstance.adminAuditLogsExport(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
+      String result = apiInstance.adminAuditLogsExport(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminAuditLogsApi#adminAuditLogsExport");
@@ -160,6 +161,7 @@ public class Example {
 | **targetId** | **String**| The subject of the event, for example the user of a login.failed entry. | [optional] |
 | **severity** | **String**|  | [optional] [enum: debug, info, notice, warning, error, critical] |
 | **status** | **String**| Result of the event. | [optional] [enum: success, failure, pending, partial] |
+| **errorCode** | **String**| Exact cause code of a refused request, for example redirect_uri_mismatch. | [optional] |
 | **ipAddress** | **String**|  | [optional] |
 | **search** | **String**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **traceId** | **String**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |
@@ -260,7 +262,7 @@ public class Example {
 
 <a id="adminAuditLogsList"></a>
 # **adminAuditLogsList**
-> AdminAuditLogsListResponse adminAuditLogsList(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to)
+> AdminAuditLogsListResponse adminAuditLogsList(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to)
 
 List audit log entries
 
@@ -300,13 +302,14 @@ public class Example {
     String targetId = "targetId_example"; // String | The subject of the event, for example the user of a login.failed entry.
     String severity = "debug"; // String | 
     String status = "success"; // String | Result of the event.
+    String errorCode = "errorCode_example"; // String | Exact cause code of a refused request, for example redirect_uri_mismatch.
     String ipAddress = "ipAddress_example"; // String | 
     String search = "search_example"; // String | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
     String traceId = "traceId_example"; // String | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).
     OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | Entries at or after this time (ISO 8601). A value that is not a date answers 400. Also accepted as startDate.
     OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | Entries at or before this time (ISO 8601). A value that is not a date answers 400. Also accepted as endDate.
     try {
-      AdminAuditLogsListResponse result = apiInstance.adminAuditLogsList(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
+      AdminAuditLogsListResponse result = apiInstance.adminAuditLogsList(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AdminAuditLogsApi#adminAuditLogsList");
@@ -333,6 +336,7 @@ public class Example {
 | **targetId** | **String**| The subject of the event, for example the user of a login.failed entry. | [optional] |
 | **severity** | **String**|  | [optional] [enum: debug, info, notice, warning, error, critical] |
 | **status** | **String**| Result of the event. | [optional] [enum: success, failure, pending, partial] |
+| **errorCode** | **String**| Exact cause code of a refused request, for example redirect_uri_mismatch. | [optional] |
 | **ipAddress** | **String**|  | [optional] |
 | **search** | **String**| Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional] |
 | **traceId** | **String**| Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional] |

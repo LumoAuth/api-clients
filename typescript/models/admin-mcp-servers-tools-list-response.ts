@@ -70,7 +70,8 @@ export interface AdminMcpServersToolsListResponse {
     */
 export enum AdminMcpServersToolsListResponsePinningMode {
     ENFORCE = 'enforce',
-    RECORD = 'record'
+    RECORD = 'record',
+    DEVELOP = 'develop'
 }
 
 

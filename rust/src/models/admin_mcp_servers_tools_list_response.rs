@@ -47,6 +47,8 @@ pub enum PinningMode {
     Enforce,
     #[serde(rename = "record")]
     Record,
+    #[serde(rename = "develop")]
+    Develop,
     /// A value that this version of the client does not know: a newer server sent it.
     #[serde(rename = "unknown_default_open_api", other)]
     UnknownDefaultOpenApi,
