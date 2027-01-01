@@ -10,7 +10,9 @@ api/admin-agents-api.ts
 api/admin-audit-logs-api.ts
 api/admin-cross-app-access-api.ts
 api/admin-email-api.ts
+api/admin-external-user-issuers-api.ts
 api/admin-groups-api.ts
+api/admin-guidance-api.ts
 api/admin-identity-providers-api.ts
 api/admin-lumo-tether-api.ts
 api/admin-mcp-api.ts
@@ -162,6 +164,7 @@ docs/AdminEmailTemplatesPreviewRequest.md
 docs/AdminEmailTemplatesPreviewResponse.md
 docs/AdminEmailTemplatesUpsertRequest.md
 docs/AdminEmailTemplatesVariablesResponse.md
+docs/AdminExternalUserIssuersApi.md
 docs/AdminGroupsAddMembersRequest.md
 docs/AdminGroupsAddRoleRequest.md
 docs/AdminGroupsApi.md
@@ -174,6 +177,7 @@ docs/AdminGroupsGroupsGetRolesResponse.md
 docs/AdminGroupsGroupsGetRolesResponseDataItem.md
 docs/AdminGroupsListResponse.md
 docs/AdminGroupsUpdateRolesRequest.md
+docs/AdminGuidanceApi.md
 docs/AdminIdentitiesLegacySamlRelinkRequest.md
 docs/AdminIdentitiesLegacySamlRelinkResponse.md
 docs/AdminIdentitiesLegacySamlRelinkResponseData.md
@@ -191,6 +195,9 @@ docs/AdminInitialAccessTokensListResponse.md
 docs/AdminInitialAccessTokensListResponseDataItem.md
 docs/AdminLumoTetherApi.md
 docs/AdminMcpApi.md
+docs/AdminMcpLocalServersReadyRequest.md
+docs/AdminMcpLocalServersReadyResponse.md
+docs/AdminMcpLocalServersReadyResponseData.md
 docs/AdminMcpServersCreateResponse.md
 docs/AdminMcpServersGetResponse.md
 docs/AdminMcpServersGrantsListResponse.md
@@ -372,6 +379,11 @@ docs/ApproveRequestRequest.md
 docs/ApproveRequestResponse.md
 docs/AskRequest.md
 docs/AskResponse.md
+docs/AttentionFinding.md
+docs/AttentionFindingFactsInner.md
+docs/AttentionFindingRemediesInner.md
+docs/AttentionFindingRemediesInnerApi.md
+docs/AttentionFindingSubject.md
 docs/AttestRequest.md
 docs/AttestRequestScope.md
 docs/AttestResponse.md
@@ -403,6 +415,7 @@ docs/CheckAbacResponseMatchedPoliciesItem.md
 docs/CheckAnyPermissionResponse.md
 docs/CheckEmailFirstRequest.md
 docs/CheckEmailFirstResponse.md
+docs/CheckExternalUserTokenRequest.md
 docs/CheckPermissionRequest.md
 docs/CheckPermissionResponse.md
 docs/CheckPermissionsBulkRequest.md
@@ -423,6 +436,9 @@ docs/CreateApprovalResponse202.md
 docs/CreateAuthorizationDetailsTypeResponse.md
 docs/CreateClientResponse.md
 docs/CreateClientResponseData.md
+docs/CreateExternalUserIssuerRequest.md
+docs/CreateExternalUserIssuerRequestRequiredClaimsItem.md
+docs/CreateExternalUserIssuerResponse.md
 docs/CreateMfaChallengeRequest.md
 docs/CreateStreamConfigRequest.md
 docs/CreateTaskRequest.md
@@ -435,6 +451,7 @@ docs/CrossAppAccessIssuer.md
 docs/CrossAppAccessIssuerWrite.md
 docs/CrossAppAccessPolicy.md
 docs/CrossAppAccessPolicyWrite.md
+docs/DeleteExternalUserIssuerResponse.md
 docs/DeleteUserAuthenticatorResponse.md
 docs/DeleteUserResponse.md
 docs/DenyRequestRequest.md
@@ -464,6 +481,11 @@ docs/GetAgentCardResponseSignaturesItem.md
 docs/GetAgentCardResponseSkillsItem.md
 docs/GetApprovalStatusResponse.md
 docs/GetApprovalStatusResponseApprovedBy.md
+docs/GetAttentionFindingResponse.md
+docs/GetAttentionSummaryResponse.md
+docs/GetAttentionSummaryResponseData.md
+docs/GetAttentionSummaryResponseDataOpen.md
+docs/GetAttentionSummaryResponseDataRaiseItem.md
 docs/GetAuthorizationDetailsTypeResponse.md
 docs/GetClientResponse.md
 docs/GetConnectionTokenRequest.md
@@ -479,6 +501,8 @@ docs/GetMfaCoverageReportResponse.md
 docs/GetMfaPolicyResponse.md
 docs/GetMyAttributesResponse.md
 docs/GetMyAttributesResponseAttributes.md
+docs/GetNextStepsResponse.md
+docs/GetNextStepsResponseData.md
 docs/GetPoppySessionStatusResponse.md
 docs/GetProtectedResourceMetadataRoot200Response.md
 docs/GetProtectedResourceMetadataRootResponse1ResourcesItem.md
@@ -500,6 +524,7 @@ docs/IdentityApi.md
 docs/IntrospectRequest.md
 docs/IntrospectResponse.md
 docs/IntrospectResponseAud.md
+docs/IntrospectResponseSubjectOrigin.md
 docs/IssueAgentTokenRequest.md
 docs/IssueAgentTokenResponse.md
 docs/IssueDelegateTokenRequest.md
@@ -517,6 +542,7 @@ docs/JitRedeemRequest.md
 docs/JitRedeemResponse.md
 docs/JsonWebKeySet.md
 docs/JwksResponse.md
+docs/ListAttentionFindingsResponse.md
 docs/ListAttributeDefinitionsResponse.md
 docs/ListAuthorizationDetailsTypesResponse.md
 docs/ListAuthorizationDetailsTypesResponseMeta.md
@@ -524,6 +550,7 @@ docs/ListClientScopesResponse.md
 docs/ListClientsResponse.md
 docs/ListConnectionsResponse.md
 docs/ListConnectionsResponseAgent.md
+docs/ListExternalUserIssuersResponse.md
 docs/ListMyAuthenticatorsResponse.md
 docs/ListMyAuthenticatorsResponseRecoveryCodes.md
 docs/ListPendingRequestsResponse.md
@@ -571,6 +598,11 @@ docs/MfaChallengeAlternativesInner.md
 docs/MfaChallengeAuthenticator.md
 docs/MfaCoverageReport.md
 docs/MfaPolicy.md
+docs/NextStepCard.md
+docs/NextStepCardAction.md
+docs/NextStepCardFactsInner.md
+docs/NextStepCardSecondaryAction.md
+docs/NextStepCardSubject.md
 docs/OAuthAccessToken.md
 docs/OAuthApi.md
 docs/OAuthClient.md
@@ -709,6 +741,8 @@ docs/TriggerUserPasswordResetResponse.md
 docs/UnblockUserResponse.md
 docs/UpdateAuthenticatorRequest.md
 docs/UpdateClientResponse.md
+docs/UpdateExternalUserIssuerRequest.md
+docs/UpdateExternalUserIssuerResponse.md
 docs/UpdateMfaPolicyResponse.md
 docs/UpdateUserGroupsRequest.md
 docs/UpdateUserGroupsResponse.md
@@ -874,6 +908,9 @@ models/admin-initial-access-tokens-create-response-data.ts
 models/admin-initial-access-tokens-create-response.ts
 models/admin-initial-access-tokens-list-response-data-item.ts
 models/admin-initial-access-tokens-list-response.ts
+models/admin-mcp-local-servers-ready-request.ts
+models/admin-mcp-local-servers-ready-response-data.ts
+models/admin-mcp-local-servers-ready-response.ts
 models/admin-mcp-servers-create-response.ts
 models/admin-mcp-servers-get-response.ts
 models/admin-mcp-servers-grants-list-response-data-item.ts
@@ -1043,6 +1080,11 @@ models/approve-request-request.ts
 models/approve-request-response.ts
 models/ask-request.ts
 models/ask-response.ts
+models/attention-finding-facts-inner.ts
+models/attention-finding-remedies-inner-api.ts
+models/attention-finding-remedies-inner.ts
+models/attention-finding-subject.ts
+models/attention-finding.ts
 models/attest-request-scope.ts
 models/attest-request.ts
 models/attest-response-identity.ts
@@ -1073,6 +1115,7 @@ models/check-abac-response.ts
 models/check-any-permission-response.ts
 models/check-email-first-request.ts
 models/check-email-first-response.ts
+models/check-external-user-token-request.ts
 models/check-permission-request.ts
 models/check-permission-response.ts
 models/check-permissions-bulk-request.ts
@@ -1093,6 +1136,9 @@ models/create-approval-response202.ts
 models/create-authorization-details-type-response.ts
 models/create-client-response-data.ts
 models/create-client-response.ts
+models/create-external-user-issuer-request-required-claims-item.ts
+models/create-external-user-issuer-request.ts
+models/create-external-user-issuer-response.ts
 models/create-mfa-challenge-request.ts
 models/create-stream-config-request.ts
 models/create-task-request.ts
@@ -1105,6 +1151,7 @@ models/cross-app-access-issuer-write.ts
 models/cross-app-access-issuer.ts
 models/cross-app-access-policy-write.ts
 models/cross-app-access-policy.ts
+models/delete-external-user-issuer-response.ts
 models/delete-user-authenticator-response.ts
 models/delete-user-response.ts
 models/deny-request-request.ts
@@ -1134,6 +1181,11 @@ models/get-agent-card-response-signatures-item.ts
 models/get-agent-card-response-skills-item.ts
 models/get-approval-status-response-approved-by.ts
 models/get-approval-status-response.ts
+models/get-attention-finding-response.ts
+models/get-attention-summary-response-data-open.ts
+models/get-attention-summary-response-data-raise-item.ts
+models/get-attention-summary-response-data.ts
+models/get-attention-summary-response.ts
 models/get-authorization-details-type-response.ts
 models/get-client-response.ts
 models/get-connection-token-request.ts
@@ -1149,6 +1201,8 @@ models/get-mfa-coverage-report-response.ts
 models/get-mfa-policy-response.ts
 models/get-my-attributes-response-attributes.ts
 models/get-my-attributes-response.ts
+models/get-next-steps-response-data.ts
+models/get-next-steps-response.ts
 models/get-poppy-session-status-response.ts
 models/get-protected-resource-metadata-root-response1-resources-item.ts
 models/get-protected-resource-metadata-root200-response.ts
@@ -1169,6 +1223,7 @@ models/group.ts
 models/index.ts
 models/introspect-request.ts
 models/introspect-response-aud.ts
+models/introspect-response-subject-origin.ts
 models/introspect-response.ts
 models/issue-agent-token-request.ts
 models/issue-agent-token-response.ts
@@ -1186,6 +1241,7 @@ models/jit-redeem-request.ts
 models/jit-redeem-response.ts
 models/json-web-key-set.ts
 models/jwks-response.ts
+models/list-attention-findings-response.ts
 models/list-attribute-definitions-response.ts
 models/list-authorization-details-types-response-meta.ts
 models/list-authorization-details-types-response.ts
@@ -1193,6 +1249,7 @@ models/list-client-scopes-response.ts
 models/list-clients-response.ts
 models/list-connections-response-agent.ts
 models/list-connections-response.ts
+models/list-external-user-issuers-response.ts
 models/list-my-authenticators-response-recovery-codes.ts
 models/list-my-authenticators-response.ts
 models/list-pending-requests-response.ts
@@ -1238,6 +1295,11 @@ models/mfa-challenge-authenticator.ts
 models/mfa-challenge.ts
 models/mfa-coverage-report.ts
 models/mfa-policy.ts
+models/next-step-card-action.ts
+models/next-step-card-facts-inner.ts
+models/next-step-card-secondary-action.ts
+models/next-step-card-subject.ts
+models/next-step-card.ts
 models/oauth-access-token.ts
 models/oauth-cli-client-metadata-response.ts
 models/oauth-client-secret-issued.ts
@@ -1371,6 +1433,8 @@ models/trigger-user-password-reset-response.ts
 models/unblock-user-response.ts
 models/update-authenticator-request.ts
 models/update-client-response.ts
+models/update-external-user-issuer-request.ts
+models/update-external-user-issuer-response.ts
 models/update-mfa-policy-response.ts
 models/update-user-groups-request.ts
 models/update-user-groups-response.ts

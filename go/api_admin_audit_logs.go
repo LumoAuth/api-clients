@@ -269,6 +269,7 @@ type ApiAdminAuditLogsExportRequest struct {
 	targetId *string
 	severity *string
 	status *string
+	errorCode *string
 	ipAddress *string
 	search *string
 	traceId *string
@@ -320,6 +321,12 @@ func (r ApiAdminAuditLogsExportRequest) Severity(severity string) ApiAdminAuditL
 // Result of the event.
 func (r ApiAdminAuditLogsExportRequest) Status(status string) ApiAdminAuditLogsExportRequest {
 	r.status = &status
+	return r
+}
+
+// Exact cause code of a refused request, for example redirect_uri_mismatch.
+func (r ApiAdminAuditLogsExportRequest) ErrorCode(errorCode string) ApiAdminAuditLogsExportRequest {
+	r.errorCode = &errorCode
 	return r
 }
 
@@ -424,6 +431,9 @@ func (a *AdminAuditLogsAPIService) AdminAuditLogsExportExecute(r ApiAdminAuditLo
 	}
 	if r.status != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "status", r.status, "form", "")
+	}
+	if r.errorCode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "errorCode", r.errorCode, "form", "")
 	}
 	if r.ipAddress != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "ipAddress", r.ipAddress, "form", "")
@@ -646,6 +656,7 @@ type ApiAdminAuditLogsListRequest struct {
 	targetId *string
 	severity *string
 	status *string
+	errorCode *string
 	ipAddress *string
 	search *string
 	traceId *string
@@ -701,6 +712,12 @@ func (r ApiAdminAuditLogsListRequest) Severity(severity string) ApiAdminAuditLog
 // Result of the event.
 func (r ApiAdminAuditLogsListRequest) Status(status string) ApiAdminAuditLogsListRequest {
 	r.status = &status
+	return r
+}
+
+// Exact cause code of a refused request, for example redirect_uri_mismatch.
+func (r ApiAdminAuditLogsListRequest) ErrorCode(errorCode string) ApiAdminAuditLogsListRequest {
+	r.errorCode = &errorCode
 	return r
 }
 
@@ -809,6 +826,9 @@ func (a *AdminAuditLogsAPIService) AdminAuditLogsListExecute(r ApiAdminAuditLogs
 	}
 	if r.status != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "status", r.status, "form", "")
+	}
+	if r.errorCode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "errorCode", r.errorCode, "form", "")
 	}
 	if r.ipAddress != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "ipAddress", r.ipAddress, "form", "")

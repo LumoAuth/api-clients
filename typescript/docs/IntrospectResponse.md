@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **aud** | [**IntrospectResponseAud**](IntrospectResponseAud.md) |  | [optional] [default to undefined]
 **jti** | **string** | JWT id (JWT tokens only). | [optional] [default to undefined]
 **act** | **object** | RFC 8693 actor of a delegated access token (token exchange, or a redeemed identity assertion), with earlier actors nested under &#x60;act&#x60;. JWT and opaque tokens. | [optional] [default to undefined]
+**subject_origin** | [**IntrospectResponseSubjectOrigin**](IntrospectResponseSubjectOrigin.md) |  | [optional] [default to undefined]
 **authorization_details** | **Array&lt;{ [key: string]: any; }&gt;** | RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent\&#39;s just-in-time token. JWT and opaque tokens. | [optional] [default to undefined]
 
 ## Example
@@ -39,6 +40,7 @@ const instance: IntrospectResponse = {
     aud,
     jti,
     act,
+    subject_origin,
     authorization_details,
 };
 ```

@@ -317,6 +317,7 @@ class AdminAuditLogsApi:
         target_id: Annotated[Optional[StrictStr], Field(description="The subject of the event, for example the user of a login.failed entry.")] = None,
         severity: Optional[StrictStr] = None,
         status: Annotated[Optional[StrictStr], Field(description="Result of the event.")] = None,
+        error_code: Annotated[Optional[StrictStr], Field(description="Exact cause code of a refused request, for example redirect_uri_mismatch.")] = None,
         ip_address: Optional[StrictStr] = None,
         search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
@@ -357,6 +358,8 @@ class AdminAuditLogsApi:
         :type severity: str
         :param status: Result of the event.
         :type status: str
+        :param error_code: Exact cause code of a refused request, for example redirect_uri_mismatch.
+        :type error_code: str
         :param ip_address:
         :type ip_address: str
         :param search: Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
@@ -399,6 +402,7 @@ class AdminAuditLogsApi:
             target_id=target_id,
             severity=severity,
             status=status,
+            error_code=error_code,
             ip_address=ip_address,
             search=search,
             trace_id=trace_id,
@@ -436,6 +440,7 @@ class AdminAuditLogsApi:
         target_id: Annotated[Optional[StrictStr], Field(description="The subject of the event, for example the user of a login.failed entry.")] = None,
         severity: Optional[StrictStr] = None,
         status: Annotated[Optional[StrictStr], Field(description="Result of the event.")] = None,
+        error_code: Annotated[Optional[StrictStr], Field(description="Exact cause code of a refused request, for example redirect_uri_mismatch.")] = None,
         ip_address: Optional[StrictStr] = None,
         search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
@@ -476,6 +481,8 @@ class AdminAuditLogsApi:
         :type severity: str
         :param status: Result of the event.
         :type status: str
+        :param error_code: Exact cause code of a refused request, for example redirect_uri_mismatch.
+        :type error_code: str
         :param ip_address:
         :type ip_address: str
         :param search: Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
@@ -518,6 +525,7 @@ class AdminAuditLogsApi:
             target_id=target_id,
             severity=severity,
             status=status,
+            error_code=error_code,
             ip_address=ip_address,
             search=search,
             trace_id=trace_id,
@@ -555,6 +563,7 @@ class AdminAuditLogsApi:
         target_id: Annotated[Optional[StrictStr], Field(description="The subject of the event, for example the user of a login.failed entry.")] = None,
         severity: Optional[StrictStr] = None,
         status: Annotated[Optional[StrictStr], Field(description="Result of the event.")] = None,
+        error_code: Annotated[Optional[StrictStr], Field(description="Exact cause code of a refused request, for example redirect_uri_mismatch.")] = None,
         ip_address: Optional[StrictStr] = None,
         search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
@@ -595,6 +604,8 @@ class AdminAuditLogsApi:
         :type severity: str
         :param status: Result of the event.
         :type status: str
+        :param error_code: Exact cause code of a refused request, for example redirect_uri_mismatch.
+        :type error_code: str
         :param ip_address:
         :type ip_address: str
         :param search: Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
@@ -637,6 +648,7 @@ class AdminAuditLogsApi:
             target_id=target_id,
             severity=severity,
             status=status,
+            error_code=error_code,
             ip_address=ip_address,
             search=search,
             trace_id=trace_id,
@@ -669,6 +681,7 @@ class AdminAuditLogsApi:
         target_id,
         severity,
         status,
+        error_code,
         ip_address,
         search,
         trace_id,
@@ -729,6 +742,10 @@ class AdminAuditLogsApi:
         if status is not None:
             
             _query_params.append(('status', status))
+            
+        if error_code is not None:
+            
+            _query_params.append(('errorCode', error_code))
             
         if ip_address is not None:
             
@@ -1097,6 +1114,7 @@ class AdminAuditLogsApi:
         target_id: Annotated[Optional[StrictStr], Field(description="The subject of the event, for example the user of a login.failed entry.")] = None,
         severity: Optional[StrictStr] = None,
         status: Annotated[Optional[StrictStr], Field(description="Result of the event.")] = None,
+        error_code: Annotated[Optional[StrictStr], Field(description="Exact cause code of a refused request, for example redirect_uri_mismatch.")] = None,
         ip_address: Optional[StrictStr] = None,
         search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
@@ -1138,6 +1156,8 @@ class AdminAuditLogsApi:
         :type severity: str
         :param status: Result of the event.
         :type status: str
+        :param error_code: Exact cause code of a refused request, for example redirect_uri_mismatch.
+        :type error_code: str
         :param ip_address:
         :type ip_address: str
         :param search: Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
@@ -1181,6 +1201,7 @@ class AdminAuditLogsApi:
             target_id=target_id,
             severity=severity,
             status=status,
+            error_code=error_code,
             ip_address=ip_address,
             search=search,
             trace_id=trace_id,
@@ -1219,6 +1240,7 @@ class AdminAuditLogsApi:
         target_id: Annotated[Optional[StrictStr], Field(description="The subject of the event, for example the user of a login.failed entry.")] = None,
         severity: Optional[StrictStr] = None,
         status: Annotated[Optional[StrictStr], Field(description="Result of the event.")] = None,
+        error_code: Annotated[Optional[StrictStr], Field(description="Exact cause code of a refused request, for example redirect_uri_mismatch.")] = None,
         ip_address: Optional[StrictStr] = None,
         search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
@@ -1260,6 +1282,8 @@ class AdminAuditLogsApi:
         :type severity: str
         :param status: Result of the event.
         :type status: str
+        :param error_code: Exact cause code of a refused request, for example redirect_uri_mismatch.
+        :type error_code: str
         :param ip_address:
         :type ip_address: str
         :param search: Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
@@ -1303,6 +1327,7 @@ class AdminAuditLogsApi:
             target_id=target_id,
             severity=severity,
             status=status,
+            error_code=error_code,
             ip_address=ip_address,
             search=search,
             trace_id=trace_id,
@@ -1341,6 +1366,7 @@ class AdminAuditLogsApi:
         target_id: Annotated[Optional[StrictStr], Field(description="The subject of the event, for example the user of a login.failed entry.")] = None,
         severity: Optional[StrictStr] = None,
         status: Annotated[Optional[StrictStr], Field(description="Result of the event.")] = None,
+        error_code: Annotated[Optional[StrictStr], Field(description="Exact cause code of a refused request, for example redirect_uri_mismatch.")] = None,
         ip_address: Optional[StrictStr] = None,
         search: Annotated[Optional[StrictStr], Field(description="Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.")] = None,
         trace_id: Annotated[Optional[Annotated[str, Field(strict=True)]], Field(description="Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header).")] = None,
@@ -1382,6 +1408,8 @@ class AdminAuditLogsApi:
         :type severity: str
         :param status: Result of the event.
         :type status: str
+        :param error_code: Exact cause code of a refused request, for example redirect_uri_mismatch.
+        :type error_code: str
         :param ip_address:
         :type ip_address: str
         :param search: Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer.
@@ -1425,6 +1453,7 @@ class AdminAuditLogsApi:
             target_id=target_id,
             severity=severity,
             status=status,
+            error_code=error_code,
             ip_address=ip_address,
             search=search,
             trace_id=trace_id,
@@ -1458,6 +1487,7 @@ class AdminAuditLogsApi:
         target_id,
         severity,
         status,
+        error_code,
         ip_address,
         search,
         trace_id,
@@ -1522,6 +1552,10 @@ class AdminAuditLogsApi:
         if status is not None:
             
             _query_params.append(('status', status))
+            
+        if error_code is not None:
+            
+            _query_params.append(('errorCode', error_code))
             
         if ip_address is not None:
             

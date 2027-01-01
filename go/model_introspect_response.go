@@ -45,6 +45,7 @@ type IntrospectResponse struct {
 	Jti *string `json:"jti,omitempty"`
 	// RFC 8693 actor of a delegated access token (token exchange, or a redeemed identity assertion), with earlier actors nested under `act`. JWT and opaque tokens.
 	Act map[string]interface{} `json:"act,omitempty"`
+	SubjectOrigin *IntrospectResponseSubjectOrigin `json:"subject_origin,omitempty"`
 	// RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent's just-in-time token. JWT and opaque tokens.
 	AuthorizationDetails []map[string]interface{} `json:"authorization_details,omitempty"`
 }
@@ -487,6 +488,38 @@ func (o *IntrospectResponse) SetAct(v map[string]interface{}) {
 	o.Act = v
 }
 
+// GetSubjectOrigin returns the SubjectOrigin field value if set, zero value otherwise.
+func (o *IntrospectResponse) GetSubjectOrigin() IntrospectResponseSubjectOrigin {
+	if o == nil || IsNil(o.SubjectOrigin) {
+		var ret IntrospectResponseSubjectOrigin
+		return ret
+	}
+	return *o.SubjectOrigin
+}
+
+// GetSubjectOriginOk returns a tuple with the SubjectOrigin field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IntrospectResponse) GetSubjectOriginOk() (*IntrospectResponseSubjectOrigin, bool) {
+	if o == nil || IsNil(o.SubjectOrigin) {
+		return nil, false
+	}
+	return o.SubjectOrigin, true
+}
+
+// HasSubjectOrigin returns a boolean if a field has been set.
+func (o *IntrospectResponse) HasSubjectOrigin() bool {
+	if o != nil && !IsNil(o.SubjectOrigin) {
+		return true
+	}
+
+	return false
+}
+
+// SetSubjectOrigin gets a reference to the given IntrospectResponseSubjectOrigin and assigns it to the SubjectOrigin field.
+func (o *IntrospectResponse) SetSubjectOrigin(v IntrospectResponseSubjectOrigin) {
+	o.SubjectOrigin = &v
+}
+
 // GetAuthorizationDetails returns the AuthorizationDetails field value if set, zero value otherwise.
 func (o *IntrospectResponse) GetAuthorizationDetails() []map[string]interface{} {
 	if o == nil || IsNil(o.AuthorizationDetails) {
@@ -565,6 +598,9 @@ func (o IntrospectResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Act) {
 		toSerialize["act"] = o.Act
+	}
+	if !IsNil(o.SubjectOrigin) {
+		toSerialize["subject_origin"] = o.SubjectOrigin
 	}
 	if !IsNil(o.AuthorizationDetails) {
 		toSerialize["authorization_details"] = o.AuthorizationDetails

@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **Aud** | Pointer to [**IntrospectResponseAud**](IntrospectResponseAud.md) |  | [optional] 
 **Jti** | Pointer to **string** | JWT id (JWT tokens only). | [optional] 
 **Act** | Pointer to **map[string]interface{}** | RFC 8693 actor of a delegated access token (token exchange, or a redeemed identity assertion), with earlier actors nested under &#x60;act&#x60;. JWT and opaque tokens. | [optional] 
+**SubjectOrigin** | Pointer to [**IntrospectResponseSubjectOrigin**](IntrospectResponseSubjectOrigin.md) |  | [optional] 
 **AuthorizationDetails** | Pointer to **[]map[string]interface{}** | RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent&#39;s just-in-time token. JWT and opaque tokens. | [optional] 
 
 ## Methods
@@ -367,6 +368,31 @@ SetAct sets Act field to given value.
 `func (o *IntrospectResponse) HasAct() bool`
 
 HasAct returns a boolean if a field has been set.
+
+### GetSubjectOrigin
+
+`func (o *IntrospectResponse) GetSubjectOrigin() IntrospectResponseSubjectOrigin`
+
+GetSubjectOrigin returns the SubjectOrigin field if non-nil, zero value otherwise.
+
+### GetSubjectOriginOk
+
+`func (o *IntrospectResponse) GetSubjectOriginOk() (*IntrospectResponseSubjectOrigin, bool)`
+
+GetSubjectOriginOk returns a tuple with the SubjectOrigin field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSubjectOrigin
+
+`func (o *IntrospectResponse) SetSubjectOrigin(v IntrospectResponseSubjectOrigin)`
+
+SetSubjectOrigin sets SubjectOrigin field to given value.
+
+### HasSubjectOrigin
+
+`func (o *IntrospectResponse) HasSubjectOrigin() bool`
+
+HasSubjectOrigin returns a boolean if a field has been set.
 
 ### GetAuthorizationDetails
 

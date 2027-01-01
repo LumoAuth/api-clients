@@ -55,7 +55,13 @@ namespace LumoAuth.ApiClient.Model
             /// Enum Record for value: record
             /// </summary>
             [EnumMember(Value = "record")]
-            Record = 2
+            Record = 2,
+
+            /// <summary>
+            /// Enum Develop for value: develop
+            /// </summary>
+            [EnumMember(Value = "develop")]
+            Develop = 3
         }
 
 

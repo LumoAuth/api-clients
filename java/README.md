@@ -12,7 +12,7 @@
 
 LumoAuth API
 - API version: 1.0.0
-  - Build date: 2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]
+  - Build date: 2027-01-01T21:16:21.682041724Z[Etc/UTC]
   - Generator version: 7.14.0
 
 LumoAuth REST API — authentication, authorization, agent registry,
@@ -233,6 +233,12 @@ Class | Method | HTTP request | Description
 *AdminEmailApi* | [**adminEmailTemplatesPreview**](docs/AdminEmailApi.md#adminEmailTemplatesPreview) | **POST** /orgs/{orgId}/api/v1/admin/email-templates/{type}/preview | Render an email template with sample data
 *AdminEmailApi* | [**adminEmailTemplatesUpsert**](docs/AdminEmailApi.md#adminEmailTemplatesUpsert) | **PUT** /orgs/{orgId}/api/v1/admin/email-templates/{type} | Create or replace the custom email template for a type
 *AdminEmailApi* | [**adminEmailTemplatesVariables**](docs/AdminEmailApi.md#adminEmailTemplatesVariables) | **GET** /orgs/{orgId}/api/v1/admin/email-templates/{type}/variables | List the placeholders available to an email template type
+*AdminExternalUserIssuersApi* | [**checkExternalUserToken**](docs/AdminExternalUserIssuersApi.md#checkExternalUserToken) | **POST** /orgs/{orgId}/api/v1/admin/external-user-issuers/check | Check a token of an identity provider
+*AdminExternalUserIssuersApi* | [**createExternalUserIssuer**](docs/AdminExternalUserIssuersApi.md#createExternalUserIssuer) | **POST** /orgs/{orgId}/api/v1/admin/external-user-issuers | Register an identity provider for users
+*AdminExternalUserIssuersApi* | [**deleteExternalUserIssuer**](docs/AdminExternalUserIssuersApi.md#deleteExternalUserIssuer) | **DELETE** /orgs/{orgId}/api/v1/admin/external-user-issuers/{id} | Remove a registered identity provider for users
+*AdminExternalUserIssuersApi* | [**getExternalUserIssuer**](docs/AdminExternalUserIssuersApi.md#getExternalUserIssuer) | **GET** /orgs/{orgId}/api/v1/admin/external-user-issuers/{id} | Get a registered identity provider for users
+*AdminExternalUserIssuersApi* | [**listExternalUserIssuers**](docs/AdminExternalUserIssuersApi.md#listExternalUserIssuers) | **GET** /orgs/{orgId}/api/v1/admin/external-user-issuers | List the registered identity providers for users
+*AdminExternalUserIssuersApi* | [**updateExternalUserIssuer**](docs/AdminExternalUserIssuersApi.md#updateExternalUserIssuer) | **PATCH** /orgs/{orgId}/api/v1/admin/external-user-issuers/{id} | Change a registered identity provider for users
 *AdminGroupsApi* | [**adminGroupsAddMembers**](docs/AdminGroupsApi.md#adminGroupsAddMembers) | **POST** /orgs/{orgId}/api/v1/admin/groups/{groupId}/members | Add member(s) to group
 *AdminGroupsApi* | [**adminGroupsAddRole**](docs/AdminGroupsApi.md#adminGroupsAddRole) | **POST** /orgs/{orgId}/api/v1/admin/groups/{groupId}/roles | Add a single role to a group
 *AdminGroupsApi* | [**adminGroupsCreate**](docs/AdminGroupsApi.md#adminGroupsCreate) | **POST** /orgs/{orgId}/api/v1/admin/groups | Create a new group
@@ -246,6 +252,12 @@ Class | Method | HTTP request | Description
 *AdminGroupsApi* | [**adminGroupsUpdateRoles**](docs/AdminGroupsApi.md#adminGroupsUpdateRoles) | **PUT** /orgs/{orgId}/api/v1/admin/groups/{groupId}/roles | Update group roles (replaces all existing roles)
 *AdminGroupsApi* | [**patchAdminGroupsUpdate**](docs/AdminGroupsApi.md#patchAdminGroupsUpdate) | **PATCH** /orgs/{orgId}/api/v1/admin/groups/{groupId} | Update an existing group
 *AdminGroupsApi* | [**putAdminGroupsUpdate**](docs/AdminGroupsApi.md#putAdminGroupsUpdate) | **PUT** /orgs/{orgId}/api/v1/admin/groups/{groupId} | Update an existing group
+*AdminGuidanceApi* | [**getAttentionFinding**](docs/AdminGuidanceApi.md#getAttentionFinding) | **GET** /orgs/{orgId}/api/v1/admin/attention/findings/{findingId} | Get one finding
+*AdminGuidanceApi* | [**getAttentionSummary**](docs/AdminGuidanceApi.md#getAttentionSummary) | **GET** /orgs/{orgId}/api/v1/admin/attention/summary | Get the summary of \&quot;Needs attention\&quot;
+*AdminGuidanceApi* | [**getNextSteps**](docs/AdminGuidanceApi.md#getNextSteps) | **GET** /orgs/{orgId}/api/v1/admin/next-steps | Get the next steps
+*AdminGuidanceApi* | [**listAttentionFindings**](docs/AdminGuidanceApi.md#listAttentionFindings) | **GET** /orgs/{orgId}/api/v1/admin/attention/findings | List the findings of \&quot;Needs attention\&quot;
+*AdminGuidanceApi* | [**markAttentionFindingExpected**](docs/AdminGuidanceApi.md#markAttentionFindingExpected) | **POST** /orgs/{orgId}/api/v1/admin/attention/findings/{findingId}/expected | Answer a finding with \&quot;This was expected\&quot;
+*AdminGuidanceApi* | [**resolveAttentionFinding**](docs/AdminGuidanceApi.md#resolveAttentionFinding) | **POST** /orgs/{orgId}/api/v1/admin/attention/findings/{findingId}/resolve | Answer a finding with \&quot;Mark as handled\&quot;
 *AdminIdentityProvidersApi* | [**adminSocialProvidersAvailable**](docs/AdminIdentityProvidersApi.md#adminSocialProvidersAvailable) | **GET** /orgs/{orgId}/api/v1/admin/social-providers/available | List the available social login provider types
 *AdminIdentityProvidersApi* | [**adminSocialProvidersCallbackUrls**](docs/AdminIdentityProvidersApi.md#adminSocialProvidersCallbackUrls) | **GET** /orgs/{orgId}/api/v1/admin/social-providers/callback-urls | Get the OAuth callback URL of every configured provider
 *AdminIdentityProvidersApi* | [**adminSocialProvidersCreate**](docs/AdminIdentityProvidersApi.md#adminSocialProvidersCreate) | **POST** /orgs/{orgId}/api/v1/admin/social-providers | Create a social login provider
@@ -279,6 +291,7 @@ Class | Method | HTTP request | Description
 *AdminLumoTetherApi* | [**adminTetherTokensDelete**](docs/AdminLumoTetherApi.md#adminTetherTokensDelete) | **DELETE** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id} | Delete a Lumo Tether enrollment token
 *AdminLumoTetherApi* | [**adminTetherTokensList**](docs/AdminLumoTetherApi.md#adminTetherTokensList) | **GET** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens | List Lumo Tether enrollment tokens
 *AdminLumoTetherApi* | [**adminTetherTokensRevoke**](docs/AdminLumoTetherApi.md#adminTetherTokensRevoke) | **POST** /orgs/{orgId}/api/v1/admin/tether/enrollment-tokens/{id}/revoke | Revoke a Lumo Tether enrollment token
+*AdminMcpApi* | [**adminMcpLocalServersReady**](docs/AdminMcpApi.md#adminMcpLocalServersReady) | **POST** /orgs/{orgId}/api/v1/admin/mcp/local-servers | Register an MCP server on localhost, or get a new key for it
 *AdminMcpApi* | [**adminMcpServersCreate**](docs/AdminMcpApi.md#adminMcpServersCreate) | **POST** /orgs/{orgId}/api/v1/admin/mcp/servers | Register an MCP server
 *AdminMcpApi* | [**adminMcpServersDelete**](docs/AdminMcpApi.md#adminMcpServersDelete) | **DELETE** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Delete an MCP server
 *AdminMcpApi* | [**adminMcpServersGet**](docs/AdminMcpApi.md#adminMcpServersGet) | **GET** /orgs/{orgId}/api/v1/admin/mcp/servers/{serverId} | Get an MCP server
@@ -724,6 +737,9 @@ Class | Method | HTTP request | Description
  - [AdminInitialAccessTokensCreateResponseData](docs/AdminInitialAccessTokensCreateResponseData.md)
  - [AdminInitialAccessTokensListResponse](docs/AdminInitialAccessTokensListResponse.md)
  - [AdminInitialAccessTokensListResponseDataItem](docs/AdminInitialAccessTokensListResponseDataItem.md)
+ - [AdminMcpLocalServersReadyRequest](docs/AdminMcpLocalServersReadyRequest.md)
+ - [AdminMcpLocalServersReadyResponse](docs/AdminMcpLocalServersReadyResponse.md)
+ - [AdminMcpLocalServersReadyResponseData](docs/AdminMcpLocalServersReadyResponseData.md)
  - [AdminMcpServersCreateResponse](docs/AdminMcpServersCreateResponse.md)
  - [AdminMcpServersGetResponse](docs/AdminMcpServersGetResponse.md)
  - [AdminMcpServersGrantsListResponse](docs/AdminMcpServersGrantsListResponse.md)
@@ -893,6 +909,11 @@ Class | Method | HTTP request | Description
  - [ApproveRequestResponse](docs/ApproveRequestResponse.md)
  - [AskRequest](docs/AskRequest.md)
  - [AskResponse](docs/AskResponse.md)
+ - [AttentionFinding](docs/AttentionFinding.md)
+ - [AttentionFindingFactsInner](docs/AttentionFindingFactsInner.md)
+ - [AttentionFindingRemediesInner](docs/AttentionFindingRemediesInner.md)
+ - [AttentionFindingRemediesInnerApi](docs/AttentionFindingRemediesInnerApi.md)
+ - [AttentionFindingSubject](docs/AttentionFindingSubject.md)
  - [AttestRequest](docs/AttestRequest.md)
  - [AttestRequestScope](docs/AttestRequestScope.md)
  - [AttestResponse](docs/AttestResponse.md)
@@ -922,6 +943,7 @@ Class | Method | HTTP request | Description
  - [CheckAnyPermissionResponse](docs/CheckAnyPermissionResponse.md)
  - [CheckEmailFirstRequest](docs/CheckEmailFirstRequest.md)
  - [CheckEmailFirstResponse](docs/CheckEmailFirstResponse.md)
+ - [CheckExternalUserTokenRequest](docs/CheckExternalUserTokenRequest.md)
  - [CheckPermissionRequest](docs/CheckPermissionRequest.md)
  - [CheckPermissionResponse](docs/CheckPermissionResponse.md)
  - [CheckPermissionsBulkRequest](docs/CheckPermissionsBulkRequest.md)
@@ -942,6 +964,9 @@ Class | Method | HTTP request | Description
  - [CreateAuthorizationDetailsTypeResponse](docs/CreateAuthorizationDetailsTypeResponse.md)
  - [CreateClientResponse](docs/CreateClientResponse.md)
  - [CreateClientResponseData](docs/CreateClientResponseData.md)
+ - [CreateExternalUserIssuerRequest](docs/CreateExternalUserIssuerRequest.md)
+ - [CreateExternalUserIssuerRequestRequiredClaimsItem](docs/CreateExternalUserIssuerRequestRequiredClaimsItem.md)
+ - [CreateExternalUserIssuerResponse](docs/CreateExternalUserIssuerResponse.md)
  - [CreateMfaChallengeRequest](docs/CreateMfaChallengeRequest.md)
  - [CreateStreamConfigRequest](docs/CreateStreamConfigRequest.md)
  - [CreateTaskRequest](docs/CreateTaskRequest.md)
@@ -954,6 +979,7 @@ Class | Method | HTTP request | Description
  - [CrossAppAccessIssuerWrite](docs/CrossAppAccessIssuerWrite.md)
  - [CrossAppAccessPolicy](docs/CrossAppAccessPolicy.md)
  - [CrossAppAccessPolicyWrite](docs/CrossAppAccessPolicyWrite.md)
+ - [DeleteExternalUserIssuerResponse](docs/DeleteExternalUserIssuerResponse.md)
  - [DeleteUserAuthenticatorResponse](docs/DeleteUserAuthenticatorResponse.md)
  - [DeleteUserResponse](docs/DeleteUserResponse.md)
  - [DenyRequestRequest](docs/DenyRequestRequest.md)
@@ -982,6 +1008,11 @@ Class | Method | HTTP request | Description
  - [GetAgentCardResponseSkillsItem](docs/GetAgentCardResponseSkillsItem.md)
  - [GetApprovalStatusResponse](docs/GetApprovalStatusResponse.md)
  - [GetApprovalStatusResponseApprovedBy](docs/GetApprovalStatusResponseApprovedBy.md)
+ - [GetAttentionFindingResponse](docs/GetAttentionFindingResponse.md)
+ - [GetAttentionSummaryResponse](docs/GetAttentionSummaryResponse.md)
+ - [GetAttentionSummaryResponseData](docs/GetAttentionSummaryResponseData.md)
+ - [GetAttentionSummaryResponseDataOpen](docs/GetAttentionSummaryResponseDataOpen.md)
+ - [GetAttentionSummaryResponseDataRaiseItem](docs/GetAttentionSummaryResponseDataRaiseItem.md)
  - [GetAuthorizationDetailsTypeResponse](docs/GetAuthorizationDetailsTypeResponse.md)
  - [GetClientResponse](docs/GetClientResponse.md)
  - [GetConnectionTokenRequest](docs/GetConnectionTokenRequest.md)
@@ -997,6 +1028,8 @@ Class | Method | HTTP request | Description
  - [GetMfaPolicyResponse](docs/GetMfaPolicyResponse.md)
  - [GetMyAttributesResponse](docs/GetMyAttributesResponse.md)
  - [GetMyAttributesResponseAttributes](docs/GetMyAttributesResponseAttributes.md)
+ - [GetNextStepsResponse](docs/GetNextStepsResponse.md)
+ - [GetNextStepsResponseData](docs/GetNextStepsResponseData.md)
  - [GetPoppySessionStatusResponse](docs/GetPoppySessionStatusResponse.md)
  - [GetProtectedResourceMetadataRoot200Response](docs/GetProtectedResourceMetadataRoot200Response.md)
  - [GetProtectedResourceMetadataRootResponse1ResourcesItem](docs/GetProtectedResourceMetadataRootResponse1ResourcesItem.md)
@@ -1016,6 +1049,7 @@ Class | Method | HTTP request | Description
  - [GroupRef](docs/GroupRef.md)
  - [IntrospectResponse](docs/IntrospectResponse.md)
  - [IntrospectResponseAud](docs/IntrospectResponseAud.md)
+ - [IntrospectResponseSubjectOrigin](docs/IntrospectResponseSubjectOrigin.md)
  - [IssueAgentTokenRequest](docs/IssueAgentTokenRequest.md)
  - [IssueAgentTokenResponse](docs/IssueAgentTokenResponse.md)
  - [IssueDelegateTokenRequest](docs/IssueDelegateTokenRequest.md)
@@ -1032,6 +1066,7 @@ Class | Method | HTTP request | Description
  - [JitRedeemResponse](docs/JitRedeemResponse.md)
  - [JsonWebKeySet](docs/JsonWebKeySet.md)
  - [JwksResponse](docs/JwksResponse.md)
+ - [ListAttentionFindingsResponse](docs/ListAttentionFindingsResponse.md)
  - [ListAttributeDefinitionsResponse](docs/ListAttributeDefinitionsResponse.md)
  - [ListAuthorizationDetailsTypesResponse](docs/ListAuthorizationDetailsTypesResponse.md)
  - [ListAuthorizationDetailsTypesResponseMeta](docs/ListAuthorizationDetailsTypesResponseMeta.md)
@@ -1039,6 +1074,7 @@ Class | Method | HTTP request | Description
  - [ListClientsResponse](docs/ListClientsResponse.md)
  - [ListConnectionsResponse](docs/ListConnectionsResponse.md)
  - [ListConnectionsResponseAgent](docs/ListConnectionsResponseAgent.md)
+ - [ListExternalUserIssuersResponse](docs/ListExternalUserIssuersResponse.md)
  - [ListMyAuthenticatorsResponse](docs/ListMyAuthenticatorsResponse.md)
  - [ListMyAuthenticatorsResponseRecoveryCodes](docs/ListMyAuthenticatorsResponseRecoveryCodes.md)
  - [ListPendingRequestsResponse](docs/ListPendingRequestsResponse.md)
@@ -1084,6 +1120,11 @@ Class | Method | HTTP request | Description
  - [MfaChallengeAuthenticator](docs/MfaChallengeAuthenticator.md)
  - [MfaCoverageReport](docs/MfaCoverageReport.md)
  - [MfaPolicy](docs/MfaPolicy.md)
+ - [NextStepCard](docs/NextStepCard.md)
+ - [NextStepCardAction](docs/NextStepCardAction.md)
+ - [NextStepCardFactsInner](docs/NextStepCardFactsInner.md)
+ - [NextStepCardSecondaryAction](docs/NextStepCardSecondaryAction.md)
+ - [NextStepCardSubject](docs/NextStepCardSubject.md)
  - [OAuthAccessToken](docs/OAuthAccessToken.md)
  - [OAuthClient](docs/OAuthClient.md)
  - [OAuthClientSecretIssued](docs/OAuthClientSecretIssued.md)
@@ -1214,6 +1255,8 @@ Class | Method | HTTP request | Description
  - [UnblockUserResponse](docs/UnblockUserResponse.md)
  - [UpdateAuthenticatorRequest](docs/UpdateAuthenticatorRequest.md)
  - [UpdateClientResponse](docs/UpdateClientResponse.md)
+ - [UpdateExternalUserIssuerRequest](docs/UpdateExternalUserIssuerRequest.md)
+ - [UpdateExternalUserIssuerResponse](docs/UpdateExternalUserIssuerResponse.md)
  - [UpdateMfaPolicyResponse](docs/UpdateMfaPolicyResponse.md)
  - [UpdateUserGroupsRequest](docs/UpdateUserGroupsRequest.md)
  - [UpdateUserGroupsResponse](docs/UpdateUserGroupsResponse.md)

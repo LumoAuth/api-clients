@@ -16,6 +16,9 @@
 // May contain unused imports in some cases
 // @ts-ignore
 import type { IntrospectResponseAud } from './introspect-response-aud';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { IntrospectResponseSubjectOrigin } from './introspect-response-subject-origin';
 
 /**
  * 
@@ -101,6 +104,12 @@ export interface IntrospectResponse {
      * @memberof IntrospectResponse
      */
     'act'?: object;
+    /**
+     * 
+     * @type {IntrospectResponseSubjectOrigin}
+     * @memberof IntrospectResponse
+     */
+    'subject_origin'?: IntrospectResponseSubjectOrigin;
     /**
      * RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent\'s just-in-time token. JWT and opaque tokens.
      * @type {Array<{ [key: string]: any; }>}

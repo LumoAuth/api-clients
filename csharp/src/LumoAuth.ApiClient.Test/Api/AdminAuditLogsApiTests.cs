@@ -82,12 +82,13 @@ namespace LumoAuth.ApiClient.Test.Api
             //string? targetId = null;
             //string? severity = null;
             //string? status = null;
+            //string? errorCode = null;
             //string? ipAddress = null;
             //string? search = null;
             //string? traceId = null;
             //DateTime? from = null;
             //DateTime? to = null;
-            //var response = instance.AdminAuditLogsExport(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
+            //var response = instance.AdminAuditLogsExport(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to);
             //Assert.IsType<string>(response);
         }
 
@@ -121,12 +122,13 @@ namespace LumoAuth.ApiClient.Test.Api
             //string? targetId = null;
             //string? severity = null;
             //string? status = null;
+            //string? errorCode = null;
             //string? ipAddress = null;
             //string? search = null;
             //string? traceId = null;
             //DateTime? from = null;
             //DateTime? to = null;
-            //var response = instance.AdminAuditLogsList(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
+            //var response = instance.AdminAuditLogsList(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to);
             //Assert.IsType<AdminAuditLogsListResponse>(response);
         }
 

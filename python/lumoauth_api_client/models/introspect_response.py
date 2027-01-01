@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from lumoauth_api_client.models.introspect_response_aud import IntrospectResponseAud
+from lumoauth_api_client.models.introspect_response_subject_origin import IntrospectResponseSubjectOrigin
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -41,8 +42,9 @@ class IntrospectResponse(BaseModel):
     aud: Optional[IntrospectResponseAud] = None
     jti: Optional[StrictStr] = Field(default=None, description="JWT id (JWT tokens only).")
     act: Optional[Dict[str, Any]] = Field(default=None, description="RFC 8693 actor of a delegated access token (token exchange, or a redeemed identity assertion), with earlier actors nested under `act`. JWT and opaque tokens.")
+    subject_origin: Optional[IntrospectResponseSubjectOrigin] = None
     authorization_details: Optional[List[Dict[str, Any]]] = Field(default=None, description="RFC 9396 §9.2: the authorization details of the token, when it has any: what the person approved in a user sign-in (for a refresh token, the whole grant; for an access token, what its token request asked for), or the approved request of an agent's just-in-time token. JWT and opaque tokens.")
-    __properties: ClassVar[List[str]] = ["active", "token_type", "scope", "client_id", "sub", "username", "exp", "iat", "nbf", "iss", "aud", "jti", "act", "authorization_details"]
+    __properties: ClassVar[List[str]] = ["active", "token_type", "scope", "client_id", "sub", "username", "exp", "iat", "nbf", "iss", "aud", "jti", "act", "subject_origin", "authorization_details"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -86,6 +88,9 @@ class IntrospectResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of aud
         if self.aud:
             _dict['aud'] = self.aud.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of subject_origin
+        if self.subject_origin:
+            _dict['subject_origin'] = self.subject_origin.to_dict()
         # set to None if client_id (nullable) is None
         # and model_fields_set contains the field
         if self.client_id is None and "client_id" in self.model_fields_set:
@@ -116,6 +121,7 @@ class IntrospectResponse(BaseModel):
             "aud": IntrospectResponseAud.from_dict(obj["aud"]) if obj.get("aud") is not None else None,
             "jti": obj.get("jti"),
             "act": obj.get("act"),
+            "subject_origin": IntrospectResponseSubjectOrigin.from_dict(obj["subject_origin"]) if obj.get("subject_origin") is not None else None,
             "authorization_details": obj.get("authorization_details")
         })
         return _obj

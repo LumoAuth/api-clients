@@ -57,6 +57,8 @@ type AuditLogEntry struct {
 	RequestId NullableString `json:"requestId,omitempty"`
 	// Result of the event: success, failure, pending or partial
 	Status NullableString `json:"status,omitempty"`
+	// Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none
+	ErrorCode NullableString `json:"errorCode,omitempty"`
 	// Detailed responses only
 	StatusReason NullableString `json:"statusReason,omitempty"`
 	// Detailed responses only
@@ -1053,6 +1055,48 @@ func (o *AuditLogEntry) UnsetStatus() {
 	o.Status.Unset()
 }
 
+// GetErrorCode returns the ErrorCode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AuditLogEntry) GetErrorCode() string {
+	if o == nil || IsNil(o.ErrorCode.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ErrorCode.Get()
+}
+
+// GetErrorCodeOk returns a tuple with the ErrorCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AuditLogEntry) GetErrorCodeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ErrorCode.Get(), o.ErrorCode.IsSet()
+}
+
+// HasErrorCode returns a boolean if a field has been set.
+func (o *AuditLogEntry) HasErrorCode() bool {
+	if o != nil && o.ErrorCode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetErrorCode gets a reference to the given NullableString and assigns it to the ErrorCode field.
+func (o *AuditLogEntry) SetErrorCode(v string) {
+	o.ErrorCode.Set(&v)
+}
+// SetErrorCodeNil sets the value for ErrorCode to be an explicit nil
+func (o *AuditLogEntry) SetErrorCodeNil() {
+	o.ErrorCode.Set(nil)
+}
+
+// UnsetErrorCode ensures that no value is present for ErrorCode, not even an explicit nil
+func (o *AuditLogEntry) UnsetErrorCode() {
+	o.ErrorCode.Unset()
+}
+
 // GetStatusReason returns the StatusReason field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AuditLogEntry) GetStatusReason() string {
 	if o == nil || IsNil(o.StatusReason.Get()) {
@@ -1304,6 +1348,9 @@ func (o AuditLogEntry) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Status.IsSet() {
 		toSerialize["status"] = o.Status.Get()
+	}
+	if o.ErrorCode.IsSet() {
+		toSerialize["errorCode"] = o.ErrorCode.Get()
 	}
 	if o.StatusReason.IsSet() {
 		toSerialize["statusReason"] = o.StatusReason.Get()

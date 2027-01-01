@@ -234,6 +234,14 @@ public class AuditLogEntryTest {
     }
 
     /**
+     * Test the property 'errorCode'
+     */
+    @Test
+    public void errorCodeTest() {
+        // TODO: test errorCode
+    }
+
+    /**
      * Test the property 'statusReason'
      */
     @Test
