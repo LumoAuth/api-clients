@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **SessionId** | Pointer to **NullableString** | Detailed responses only | [optional] 
 **RequestId** | Pointer to **NullableString** | Detailed responses only | [optional] 
 **Status** | Pointer to **NullableString** | Result of the event: success, failure, pending or partial | [optional] 
+**ErrorCode** | Pointer to **NullableString** | Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none | [optional] 
 **StatusReason** | Pointer to **NullableString** | Detailed responses only | [optional] 
 **OldValue** | Pointer to **map[string]interface{}** | Detailed responses only | [optional] 
 **NewValue** | Pointer to **map[string]interface{}** | Detailed responses only | [optional] 
@@ -863,6 +864,41 @@ HasStatus returns a boolean if a field has been set.
 `func (o *AuditLogEntry) UnsetStatus()`
 
 UnsetStatus ensures that no value is present for Status, not even an explicit nil
+### GetErrorCode
+
+`func (o *AuditLogEntry) GetErrorCode() string`
+
+GetErrorCode returns the ErrorCode field if non-nil, zero value otherwise.
+
+### GetErrorCodeOk
+
+`func (o *AuditLogEntry) GetErrorCodeOk() (*string, bool)`
+
+GetErrorCodeOk returns a tuple with the ErrorCode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetErrorCode
+
+`func (o *AuditLogEntry) SetErrorCode(v string)`
+
+SetErrorCode sets ErrorCode field to given value.
+
+### HasErrorCode
+
+`func (o *AuditLogEntry) HasErrorCode() bool`
+
+HasErrorCode returns a boolean if a field has been set.
+
+### SetErrorCodeNil
+
+`func (o *AuditLogEntry) SetErrorCodeNil(b bool)`
+
+ SetErrorCodeNil sets the value for ErrorCode to be an explicit nil
+
+### UnsetErrorCode
+`func (o *AuditLogEntry) UnsetErrorCode()`
+
+UnsetErrorCode ensures that no value is present for ErrorCode, not even an explicit nil
 ### GetStatusReason
 
 `func (o *AuditLogEntry) GetStatusReason() string`

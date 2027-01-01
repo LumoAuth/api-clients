@@ -115,7 +115,7 @@ catch (ApiException e)
 
 <a id="adminauditlogsexport"></a>
 # **AdminAuditLogsExport**
-> string AdminAuditLogsExport (string orgId, string? format = null, string? eventType = null, string? action = null, string? actorId = null, string? targetType = null, string? targetId = null, string? severity = null, string? status = null, string? ipAddress = null, string? search = null, string? traceId = null, DateTime? from = null, DateTime? to = null)
+> string AdminAuditLogsExport (string orgId, string? format = null, string? eventType = null, string? action = null, string? actorId = null, string? targetType = null, string? targetId = null, string? severity = null, string? status = null, string? errorCode = null, string? ipAddress = null, string? search = null, string? traceId = null, DateTime? from = null, DateTime? to = null)
 
 Export audit logs as CSV (default) or JSON
 
@@ -158,6 +158,7 @@ namespace Example
             var targetId = "targetId_example";  // string? | The subject of the event, for example the user of a login.failed entry. (optional) 
             var severity = "debug";  // string? |  (optional) 
             var status = "success";  // string? | Result of the event. (optional) 
+            var errorCode = "errorCode_example";  // string? | Exact cause code of a refused request, for example redirect_uri_mismatch. (optional) 
             var ipAddress = "ipAddress_example";  // string? |  (optional) 
             var search = "search_example";  // string? | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional) 
             var traceId = "traceId_example";  // string? | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional) 
@@ -167,7 +168,7 @@ namespace Example
             try
             {
                 // Export audit logs as CSV (default) or JSON
-                string result = apiInstance.AdminAuditLogsExport(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
+                string result = apiInstance.AdminAuditLogsExport(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -188,7 +189,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Export audit logs as CSV (default) or JSON
-    ApiResponse<string> response = apiInstance.AdminAuditLogsExportWithHttpInfo(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
+    ApiResponse<string> response = apiInstance.AdminAuditLogsExportWithHttpInfo(orgId, format, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -214,6 +215,7 @@ catch (ApiException e)
 | **targetId** | **string?** | The subject of the event, for example the user of a login.failed entry. | [optional]  |
 | **severity** | **string?** |  | [optional]  |
 | **status** | **string?** | Result of the event. | [optional]  |
+| **errorCode** | **string?** | Exact cause code of a refused request, for example redirect_uri_mismatch. | [optional]  |
 | **ipAddress** | **string?** |  | [optional]  |
 | **search** | **string?** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional]  |
 | **traceId** | **string?** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional]  |
@@ -346,7 +348,7 @@ catch (ApiException e)
 
 <a id="adminauditlogslist"></a>
 # **AdminAuditLogsList**
-> AdminAuditLogsListResponse AdminAuditLogsList (string orgId, int? page = null, int? limit = null, string? eventType = null, string? action = null, string? actorId = null, string? targetType = null, string? targetId = null, string? severity = null, string? status = null, string? ipAddress = null, string? search = null, string? traceId = null, DateTime? from = null, DateTime? to = null)
+> AdminAuditLogsListResponse AdminAuditLogsList (string orgId, int? page = null, int? limit = null, string? eventType = null, string? action = null, string? actorId = null, string? targetType = null, string? targetId = null, string? severity = null, string? status = null, string? errorCode = null, string? ipAddress = null, string? search = null, string? traceId = null, DateTime? from = null, DateTime? to = null)
 
 List audit log entries
 
@@ -388,6 +390,7 @@ namespace Example
             var targetId = "targetId_example";  // string? | The subject of the event, for example the user of a login.failed entry. (optional) 
             var severity = "debug";  // string? |  (optional) 
             var status = "success";  // string? | Result of the event. (optional) 
+            var errorCode = "errorCode_example";  // string? | Exact cause code of a refused request, for example redirect_uri_mismatch. (optional) 
             var ipAddress = "ipAddress_example";  // string? |  (optional) 
             var search = "search_example";  // string? | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional) 
             var traceId = "traceId_example";  // string? | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional) 
@@ -397,7 +400,7 @@ namespace Example
             try
             {
                 // List audit log entries
-                AdminAuditLogsListResponse result = apiInstance.AdminAuditLogsList(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
+                AdminAuditLogsListResponse result = apiInstance.AdminAuditLogsList(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -418,7 +421,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // List audit log entries
-    ApiResponse<AdminAuditLogsListResponse> response = apiInstance.AdminAuditLogsListWithHttpInfo(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, ipAddress, search, traceId, from, to);
+    ApiResponse<AdminAuditLogsListResponse> response = apiInstance.AdminAuditLogsListWithHttpInfo(orgId, page, limit, eventType, action, actorId, targetType, targetId, severity, status, errorCode, ipAddress, search, traceId, from, to);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -445,6 +448,7 @@ catch (ApiException e)
 | **targetId** | **string?** | The subject of the event, for example the user of a login.failed entry. | [optional]  |
 | **severity** | **string?** |  | [optional]  |
 | **status** | **string?** | Result of the event. | [optional]  |
+| **errorCode** | **string?** | Exact cause code of a refused request, for example redirect_uri_mismatch. | [optional]  |
 | **ipAddress** | **string?** |  | [optional]  |
 | **search** | **string?** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | [optional]  |
 | **traceId** | **string?** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | [optional]  |

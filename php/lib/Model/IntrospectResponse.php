@@ -71,6 +71,7 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'aud' => '\LumoAuth\ApiClient\Model\IntrospectResponseAud',
         'jti' => 'string',
         'act' => 'object',
+        'subjectOrigin' => '\LumoAuth\ApiClient\Model\IntrospectResponseSubjectOrigin',
         'authorizationDetails' => 'array<string,mixed>[]'
     ];
 
@@ -95,6 +96,7 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'aud' => null,
         'jti' => null,
         'act' => null,
+        'subjectOrigin' => null,
         'authorizationDetails' => null
     ];
 
@@ -117,6 +119,7 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'aud' => false,
         'jti' => false,
         'act' => false,
+        'subjectOrigin' => false,
         'authorizationDetails' => false
     ];
 
@@ -219,6 +222,7 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'aud' => 'aud',
         'jti' => 'jti',
         'act' => 'act',
+        'subjectOrigin' => 'subject_origin',
         'authorizationDetails' => 'authorization_details'
     ];
 
@@ -241,6 +245,7 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'aud' => 'setAud',
         'jti' => 'setJti',
         'act' => 'setAct',
+        'subjectOrigin' => 'setSubjectOrigin',
         'authorizationDetails' => 'setAuthorizationDetails'
     ];
 
@@ -263,6 +268,7 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'aud' => 'getAud',
         'jti' => 'getJti',
         'act' => 'getAct',
+        'subjectOrigin' => 'getSubjectOrigin',
         'authorizationDetails' => 'getAuthorizationDetails'
     ];
 
@@ -336,6 +342,7 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('aud', $data ?? [], null);
         $this->setIfExists('jti', $data ?? [], null);
         $this->setIfExists('act', $data ?? [], null);
+        $this->setIfExists('subjectOrigin', $data ?? [], null);
         $this->setIfExists('authorizationDetails', $data ?? [], null);
     }
 
@@ -738,6 +745,33 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable act cannot be null');
         }
         $this->container['act'] = $act;
+
+        return $this;
+    }
+
+    /**
+     * Gets subjectOrigin
+     *
+     * @return \LumoAuth\ApiClient\Model\IntrospectResponseSubjectOrigin|null
+     */
+    public function getSubjectOrigin()
+    {
+        return $this->container['subjectOrigin'];
+    }
+
+    /**
+     * Sets subjectOrigin
+     *
+     * @param \LumoAuth\ApiClient\Model\IntrospectResponseSubjectOrigin|null $subjectOrigin subjectOrigin
+     *
+     * @return self
+     */
+    public function setSubjectOrigin($subjectOrigin)
+    {
+        if (is_null($subjectOrigin)) {
+            throw new \InvalidArgumentException('non-nullable subjectOrigin cannot be null');
+        }
+        $this->container['subjectOrigin'] = $subjectOrigin;
 
         return $this;
     }

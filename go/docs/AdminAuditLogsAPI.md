@@ -85,7 +85,7 @@ Name | Type | Description  | Notes
 
 ## AdminAuditLogsExport
 
-> string AdminAuditLogsExport(ctx, orgId).Format(format).EventType(eventType).Action(action).ActorId(actorId).TargetType(targetType).TargetId(targetId).Severity(severity).Status(status).IpAddress(ipAddress).Search(search).TraceId(traceId).From(from).To(to).Execute()
+> string AdminAuditLogsExport(ctx, orgId).Format(format).EventType(eventType).Action(action).ActorId(actorId).TargetType(targetType).TargetId(targetId).Severity(severity).Status(status).ErrorCode(errorCode).IpAddress(ipAddress).Search(search).TraceId(traceId).From(from).To(to).Execute()
 
 Export audit logs as CSV (default) or JSON
 
@@ -114,6 +114,7 @@ func main() {
 	targetId := "targetId_example" // string | The subject of the event, for example the user of a login.failed entry. (optional)
 	severity := "severity_example" // string |  (optional)
 	status := "status_example" // string | Result of the event. (optional)
+	errorCode := "errorCode_example" // string | Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
 	ipAddress := "ipAddress_example" // string |  (optional)
 	search := "search_example" // string | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
 	traceId := "traceId_example" // string | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -122,7 +123,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminAuditLogsAPI.AdminAuditLogsExport(context.Background(), orgId).Format(format).EventType(eventType).Action(action).ActorId(actorId).TargetType(targetType).TargetId(targetId).Severity(severity).Status(status).IpAddress(ipAddress).Search(search).TraceId(traceId).From(from).To(to).Execute()
+	resp, r, err := apiClient.AdminAuditLogsAPI.AdminAuditLogsExport(context.Background(), orgId).Format(format).EventType(eventType).Action(action).ActorId(actorId).TargetType(targetType).TargetId(targetId).Severity(severity).Status(status).ErrorCode(errorCode).IpAddress(ipAddress).Search(search).TraceId(traceId).From(from).To(to).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminAuditLogsAPI.AdminAuditLogsExport``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -156,6 +157,7 @@ Name | Type | Description  | Notes
  **targetId** | **string** | The subject of the event, for example the user of a login.failed entry. | 
  **severity** | **string** |  | 
  **status** | **string** | Result of the event. | 
+ **errorCode** | **string** | Exact cause code of a refused request, for example redirect_uri_mismatch. | 
  **ipAddress** | **string** |  | 
  **search** | **string** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | 
  **traceId** | **string** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | 
@@ -253,7 +255,7 @@ Name | Type | Description  | Notes
 
 ## AdminAuditLogsList
 
-> AdminAuditLogsListResponse AdminAuditLogsList(ctx, orgId).Page(page).Limit(limit).EventType(eventType).Action(action).ActorId(actorId).TargetType(targetType).TargetId(targetId).Severity(severity).Status(status).IpAddress(ipAddress).Search(search).TraceId(traceId).From(from).To(to).Execute()
+> AdminAuditLogsListResponse AdminAuditLogsList(ctx, orgId).Page(page).Limit(limit).EventType(eventType).Action(action).ActorId(actorId).TargetType(targetType).TargetId(targetId).Severity(severity).Status(status).ErrorCode(errorCode).IpAddress(ipAddress).Search(search).TraceId(traceId).From(from).To(to).Execute()
 
 List audit log entries
 
@@ -281,6 +283,7 @@ func main() {
 	targetId := "targetId_example" // string | The subject of the event, for example the user of a login.failed entry. (optional)
 	severity := "severity_example" // string |  (optional)
 	status := "status_example" // string | Result of the event. (optional)
+	errorCode := "errorCode_example" // string | Exact cause code of a refused request, for example redirect_uri_mismatch. (optional)
 	ipAddress := "ipAddress_example" // string |  (optional)
 	search := "search_example" // string | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. (optional)
 	traceId := "traceId_example" // string | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). (optional)
@@ -289,7 +292,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AdminAuditLogsAPI.AdminAuditLogsList(context.Background(), orgId).Page(page).Limit(limit).EventType(eventType).Action(action).ActorId(actorId).TargetType(targetType).TargetId(targetId).Severity(severity).Status(status).IpAddress(ipAddress).Search(search).TraceId(traceId).From(from).To(to).Execute()
+	resp, r, err := apiClient.AdminAuditLogsAPI.AdminAuditLogsList(context.Background(), orgId).Page(page).Limit(limit).EventType(eventType).Action(action).ActorId(actorId).TargetType(targetType).TargetId(targetId).Severity(severity).Status(status).ErrorCode(errorCode).IpAddress(ipAddress).Search(search).TraceId(traceId).From(from).To(to).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AdminAuditLogsAPI.AdminAuditLogsList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -324,6 +327,7 @@ Name | Type | Description  | Notes
  **targetId** | **string** | The subject of the event, for example the user of a login.failed entry. | 
  **severity** | **string** |  | 
  **status** | **string** | Result of the event. | 
+ **errorCode** | **string** | Exact cause code of a refused request, for example redirect_uri_mismatch. | 
  **ipAddress** | **string** |  | 
  **search** | **string** | Text in the message, error message, event type, actor id or name, target name, client id, trace ID, or the audit_id of an Ask API answer. | 
  **traceId** | **string** | Entries written by requests of this W3C trace (the 32 hex characters of a traceparent header). | 

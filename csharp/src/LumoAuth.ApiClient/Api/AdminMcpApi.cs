@@ -29,6 +29,29 @@ namespace LumoAuth.ApiClient.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Register an MCP server on localhost, or get a new key for it
+        /// </summary>
+        /// <remarks>
+        /// Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. &#x60;npx lumoauth dev&#x60; uses this call. A public address is registered with POST /admin/mcp/servers.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminMcpLocalServersReadyRequest"></param>
+        /// <returns>AdminMcpLocalServersReadyResponse</returns>
+        AdminMcpLocalServersReadyResponse AdminMcpLocalServersReady(string orgId, AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest);
+
+        /// <summary>
+        /// Register an MCP server on localhost, or get a new key for it
+        /// </summary>
+        /// <remarks>
+        /// Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. &#x60;npx lumoauth dev&#x60; uses this call. A public address is registered with POST /admin/mcp/servers.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminMcpLocalServersReadyRequest"></param>
+        /// <returns>ApiResponse of AdminMcpLocalServersReadyResponse</returns>
+        ApiResponse<AdminMcpLocalServersReadyResponse> AdminMcpLocalServersReadyWithHttpInfo(string orgId, AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest);
+        /// <summary>
         /// Register an MCP server
         /// </summary>
         /// <remarks>
@@ -436,6 +459,31 @@ namespace LumoAuth.ApiClient.Api
     public interface IAdminMcpApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Register an MCP server on localhost, or get a new key for it
+        /// </summary>
+        /// <remarks>
+        /// Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. &#x60;npx lumoauth dev&#x60; uses this call. A public address is registered with POST /admin/mcp/servers.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminMcpLocalServersReadyRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpLocalServersReadyResponse</returns>
+        System.Threading.Tasks.Task<AdminMcpLocalServersReadyResponse> AdminMcpLocalServersReadyAsync(string orgId, AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Register an MCP server on localhost, or get a new key for it
+        /// </summary>
+        /// <remarks>
+        /// Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. &#x60;npx lumoauth dev&#x60; uses this call. A public address is registered with POST /admin/mcp/servers.
+        /// </remarks>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminMcpLocalServersReadyRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpLocalServersReadyResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AdminMcpLocalServersReadyResponse>> AdminMcpLocalServersReadyWithHttpInfoAsync(string orgId, AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Register an MCP server
         /// </summary>
@@ -1104,6 +1152,159 @@ namespace LumoAuth.ApiClient.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// Register an MCP server on localhost, or get a new key for it Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. &#x60;npx lumoauth dev&#x60; uses this call. A public address is registered with POST /admin/mcp/servers.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminMcpLocalServersReadyRequest"></param>
+        /// <returns>AdminMcpLocalServersReadyResponse</returns>
+        public AdminMcpLocalServersReadyResponse AdminMcpLocalServersReady(string orgId, AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpLocalServersReadyResponse> localVarResponse = AdminMcpLocalServersReadyWithHttpInfo(orgId, adminMcpLocalServersReadyRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Register an MCP server on localhost, or get a new key for it Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. &#x60;npx lumoauth dev&#x60; uses this call. A public address is registered with POST /admin/mcp/servers.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminMcpLocalServersReadyRequest"></param>
+        /// <returns>ApiResponse of AdminMcpLocalServersReadyResponse</returns>
+        public LumoAuth.ApiClient.Client.ApiResponse<AdminMcpLocalServersReadyResponse> AdminMcpLocalServersReadyWithHttpInfo(string orgId, AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpLocalServersReady");
+
+            // verify the required parameter 'adminMcpLocalServersReadyRequest' is set
+            if (adminMcpLocalServersReadyRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminMcpLocalServersReadyRequest' when calling AdminMcpApi->AdminMcpLocalServersReady");
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.Data = adminMcpLocalServersReadyRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<AdminMcpLocalServersReadyResponse>("/orgs/{orgId}/api/v1/admin/mcp/local-servers", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpLocalServersReady", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Register an MCP server on localhost, or get a new key for it Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. &#x60;npx lumoauth dev&#x60; uses this call. A public address is registered with POST /admin/mcp/servers.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminMcpLocalServersReadyRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AdminMcpLocalServersReadyResponse</returns>
+        public async System.Threading.Tasks.Task<AdminMcpLocalServersReadyResponse> AdminMcpLocalServersReadyAsync(string orgId, AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            LumoAuth.ApiClient.Client.ApiResponse<AdminMcpLocalServersReadyResponse> localVarResponse = await AdminMcpLocalServersReadyWithHttpInfoAsync(orgId, adminMcpLocalServersReadyRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Register an MCP server on localhost, or get a new key for it Registers an MCP server whose Resource URI is a loopback address in local development mode, and returns its server key once. When the address is registered already and the server is in local development mode, the call changes no setting and returns a new key; the earlier key stays valid for 24 hours. &#x60;npx lumoauth dev&#x60; uses this call. A public address is registered with POST /admin/mcp/servers.
+        /// </summary>
+        /// <exception cref="LumoAuth.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="orgId"></param>
+        /// <param name="adminMcpLocalServersReadyRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AdminMcpLocalServersReadyResponse)</returns>
+        public async System.Threading.Tasks.Task<LumoAuth.ApiClient.Client.ApiResponse<AdminMcpLocalServersReadyResponse>> AdminMcpLocalServersReadyWithHttpInfoAsync(string orgId, AdminMcpLocalServersReadyRequest adminMcpLocalServersReadyRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'orgId' is set
+            if (orgId == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'orgId' when calling AdminMcpApi->AdminMcpLocalServersReady");
+
+            // verify the required parameter 'adminMcpLocalServersReadyRequest' is set
+            if (adminMcpLocalServersReadyRequest == null)
+                throw new LumoAuth.ApiClient.Client.ApiException(400, "Missing required parameter 'adminMcpLocalServersReadyRequest' when calling AdminMcpApi->AdminMcpLocalServersReady");
+
+
+            LumoAuth.ApiClient.Client.RequestOptions localVarRequestOptions = new LumoAuth.ApiClient.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = LumoAuth.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("orgId", LumoAuth.ApiClient.Client.ClientUtils.ParameterToString(orgId)); // path parameter
+            localVarRequestOptions.Data = adminMcpLocalServersReadyRequest;
+
+            // authentication (ApiKeyAuth) required
+            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("X-API-Key")))
+            {
+                localVarRequestOptions.HeaderParameters.Add("X-API-Key", this.Configuration.GetApiKeyWithPrefix("X-API-Key"));
+            }
+            // authentication (BearerAuth) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AdminMcpLocalServersReadyResponse>("/orgs/{orgId}/api/v1/admin/mcp/local-servers", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AdminMcpLocalServersReady", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

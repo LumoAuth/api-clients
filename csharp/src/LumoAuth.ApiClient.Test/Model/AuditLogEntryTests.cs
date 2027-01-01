@@ -272,6 +272,15 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'ErrorCode'
+        /// </summary>
+        [Fact]
+        public void ErrorCodeTest()
+        {
+            // TODO unit test for the property 'ErrorCode'
+        }
+
+        /// <summary>
         /// Test the property 'StatusReason'
         /// </summary>
         [Fact]

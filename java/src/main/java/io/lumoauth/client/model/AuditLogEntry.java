@@ -52,7 +52,7 @@ import io.lumoauth.client.JSON;
 /**
  * AuditLogEntry
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:16:21.682041724Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class AuditLogEntry {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -173,6 +173,11 @@ public class AuditLogEntry {
   @SerializedName(SERIALIZED_NAME_STATUS)
   @javax.annotation.Nullable
   private String status;
+
+  public static final String SERIALIZED_NAME_ERROR_CODE = "errorCode";
+  @SerializedName(SERIALIZED_NAME_ERROR_CODE)
+  @javax.annotation.Nullable
+  private String errorCode;
 
   public static final String SERIALIZED_NAME_STATUS_REASON = "statusReason";
   @SerializedName(SERIALIZED_NAME_STATUS_REASON)
@@ -666,6 +671,25 @@ public class AuditLogEntry {
   }
 
 
+  public AuditLogEntry errorCode(@javax.annotation.Nullable String errorCode) {
+    this.errorCode = errorCode;
+    return this;
+  }
+
+  /**
+   * Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none
+   * @return errorCode
+   */
+  @javax.annotation.Nullable
+  public String getErrorCode() {
+    return errorCode;
+  }
+
+  public void setErrorCode(@javax.annotation.Nullable String errorCode) {
+    this.errorCode = errorCode;
+  }
+
+
   public AuditLogEntry statusReason(@javax.annotation.Nullable String statusReason) {
     this.statusReason = statusReason;
     return this;
@@ -827,6 +851,7 @@ public class AuditLogEntry {
         Objects.equals(this.sessionId, auditLogEntry.sessionId) &&
         Objects.equals(this.requestId, auditLogEntry.requestId) &&
         Objects.equals(this.status, auditLogEntry.status) &&
+        Objects.equals(this.errorCode, auditLogEntry.errorCode) &&
         Objects.equals(this.statusReason, auditLogEntry.statusReason) &&
         Objects.equals(this.oldValue, auditLogEntry.oldValue) &&
         Objects.equals(this.newValue, auditLogEntry.newValue) &&
@@ -840,7 +865,7 @@ public class AuditLogEntry {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdAt, eventType, action, severity, message, actorId, actorName, actorType, authMethod, targetType, targetId, targetName, ipAddress, traceId, eventTime, durationMs, initiatedBy, clientId, userAgent, geoLocation, sessionId, requestId, status, statusReason, oldValue, newValue, changes, context);
+    return Objects.hash(id, createdAt, eventType, action, severity, message, actorId, actorName, actorType, authMethod, targetType, targetId, targetName, ipAddress, traceId, eventTime, durationMs, initiatedBy, clientId, userAgent, geoLocation, sessionId, requestId, status, errorCode, statusReason, oldValue, newValue, changes, context);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -878,6 +903,7 @@ public class AuditLogEntry {
     sb.append("    sessionId: ").append(toIndentedString(sessionId)).append("\n");
     sb.append("    requestId: ").append(toIndentedString(requestId)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    errorCode: ").append(toIndentedString(errorCode)).append("\n");
     sb.append("    statusReason: ").append(toIndentedString(statusReason)).append("\n");
     sb.append("    oldValue: ").append(toIndentedString(oldValue)).append("\n");
     sb.append("    newValue: ").append(toIndentedString(newValue)).append("\n");
@@ -904,7 +930,7 @@ public class AuditLogEntry {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "createdAt", "eventType", "action", "severity", "message", "actorId", "actorName", "actorType", "authMethod", "targetType", "targetId", "targetName", "ipAddress", "traceId", "eventTime", "durationMs", "initiatedBy", "clientId", "userAgent", "geoLocation", "sessionId", "requestId", "status", "statusReason", "oldValue", "newValue", "changes", "context"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "createdAt", "eventType", "action", "severity", "message", "actorId", "actorName", "actorType", "authMethod", "targetType", "targetId", "targetName", "ipAddress", "traceId", "eventTime", "durationMs", "initiatedBy", "clientId", "userAgent", "geoLocation", "sessionId", "requestId", "status", "errorCode", "statusReason", "oldValue", "newValue", "changes", "context"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "createdAt"));
@@ -989,6 +1015,9 @@ public class AuditLogEntry {
       }
       if ((jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) && !jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
+      }
+      if ((jsonObj.get("errorCode") != null && !jsonObj.get("errorCode").isJsonNull()) && !jsonObj.get("errorCode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `errorCode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("errorCode").toString()));
       }
       if ((jsonObj.get("statusReason") != null && !jsonObj.get("statusReason").isJsonNull()) && !jsonObj.get("statusReason").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `statusReason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("statusReason").toString()));

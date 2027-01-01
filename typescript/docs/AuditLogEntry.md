@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **sessionId** | **string** | Detailed responses only | [optional] [default to undefined]
 **requestId** | **string** | Detailed responses only | [optional] [default to undefined]
 **status** | **string** | Result of the event: success, failure, pending or partial | [optional] [default to undefined]
+**errorCode** | **string** | Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none | [optional] [default to undefined]
 **statusReason** | **string** | Detailed responses only | [optional] [default to undefined]
 **oldValue** | **{ [key: string]: any; }** | Detailed responses only | [optional] [default to undefined]
 **newValue** | **{ [key: string]: any; }** | Detailed responses only | [optional] [default to undefined]
@@ -65,6 +66,7 @@ const instance: AuditLogEntry = {
     sessionId,
     requestId,
     status,
+    errorCode,
     statusReason,
     oldValue,
     newValue,

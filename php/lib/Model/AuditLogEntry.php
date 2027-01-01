@@ -82,6 +82,7 @@ class AuditLogEntry implements ModelInterface, ArrayAccess, \JsonSerializable
         'sessionId' => 'string',
         'requestId' => 'string',
         'status' => 'string',
+        'errorCode' => 'string',
         'statusReason' => 'string',
         'oldValue' => 'array<string,mixed>',
         'newValue' => 'array<string,mixed>',
@@ -121,6 +122,7 @@ class AuditLogEntry implements ModelInterface, ArrayAccess, \JsonSerializable
         'sessionId' => null,
         'requestId' => null,
         'status' => null,
+        'errorCode' => null,
         'statusReason' => null,
         'oldValue' => null,
         'newValue' => null,
@@ -158,6 +160,7 @@ class AuditLogEntry implements ModelInterface, ArrayAccess, \JsonSerializable
         'sessionId' => true,
         'requestId' => true,
         'status' => true,
+        'errorCode' => true,
         'statusReason' => true,
         'oldValue' => true,
         'newValue' => true,
@@ -275,6 +278,7 @@ class AuditLogEntry implements ModelInterface, ArrayAccess, \JsonSerializable
         'sessionId' => 'sessionId',
         'requestId' => 'requestId',
         'status' => 'status',
+        'errorCode' => 'errorCode',
         'statusReason' => 'statusReason',
         'oldValue' => 'oldValue',
         'newValue' => 'newValue',
@@ -312,6 +316,7 @@ class AuditLogEntry implements ModelInterface, ArrayAccess, \JsonSerializable
         'sessionId' => 'setSessionId',
         'requestId' => 'setRequestId',
         'status' => 'setStatus',
+        'errorCode' => 'setErrorCode',
         'statusReason' => 'setStatusReason',
         'oldValue' => 'setOldValue',
         'newValue' => 'setNewValue',
@@ -349,6 +354,7 @@ class AuditLogEntry implements ModelInterface, ArrayAccess, \JsonSerializable
         'sessionId' => 'getSessionId',
         'requestId' => 'getRequestId',
         'status' => 'getStatus',
+        'errorCode' => 'getErrorCode',
         'statusReason' => 'getStatusReason',
         'oldValue' => 'getOldValue',
         'newValue' => 'getNewValue',
@@ -437,6 +443,7 @@ class AuditLogEntry implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('sessionId', $data ?? [], null);
         $this->setIfExists('requestId', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('errorCode', $data ?? [], null);
         $this->setIfExists('statusReason', $data ?? [], null);
         $this->setIfExists('oldValue', $data ?? [], null);
         $this->setIfExists('newValue', $data ?? [], null);
@@ -1290,6 +1297,40 @@ class AuditLogEntry implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets errorCode
+     *
+     * @return string|null
+     */
+    public function getErrorCode()
+    {
+        return $this->container['errorCode'];
+    }
+
+    /**
+     * Sets errorCode
+     *
+     * @param string|null $errorCode Cause code of a refused request, for example redirect_uri_mismatch; null when the entry has none
+     *
+     * @return self
+     */
+    public function setErrorCode($errorCode)
+    {
+        if (is_null($errorCode)) {
+            array_push($this->openAPINullablesSetToNull, 'errorCode');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('errorCode', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['errorCode'] = $errorCode;
 
         return $this;
     }

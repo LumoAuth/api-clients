@@ -173,6 +173,15 @@ namespace LumoAuth.ApiClient.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'SubjectOrigin'
+        /// </summary>
+        [Fact]
+        public void SubjectOriginTest()
+        {
+            // TODO unit test for the property 'SubjectOrigin'
+        }
+
+        /// <summary>
         /// Test the property 'AuthorizationDetails'
         /// </summary>
         [Fact]

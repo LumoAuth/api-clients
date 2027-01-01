@@ -20,6 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import io.lumoauth.client.model.IntrospectResponseAud;
+import io.lumoauth.client.model.IntrospectResponseSubjectOrigin;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -53,7 +54,7 @@ import io.lumoauth.client.JSON;
 /**
  * IntrospectResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T09:56:46.100600792-08:00[America/Los_Angeles]", comments = "Generator version: 7.14.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:16:21.682041724Z[Etc/UTC]", comments = "Generator version: 7.14.0")
 public class IntrospectResponse {
   public static final String SERIALIZED_NAME_ACTIVE = "active";
   @SerializedName(SERIALIZED_NAME_ACTIVE)
@@ -119,6 +120,11 @@ public class IntrospectResponse {
   @SerializedName(SERIALIZED_NAME_ACT)
   @javax.annotation.Nullable
   private Object act;
+
+  public static final String SERIALIZED_NAME_SUBJECT_ORIGIN = "subject_origin";
+  @SerializedName(SERIALIZED_NAME_SUBJECT_ORIGIN)
+  @javax.annotation.Nullable
+  private IntrospectResponseSubjectOrigin subjectOrigin;
 
   public static final String SERIALIZED_NAME_AUTHORIZATION_DETAILS = "authorization_details";
   @SerializedName(SERIALIZED_NAME_AUTHORIZATION_DETAILS)
@@ -375,6 +381,25 @@ public class IntrospectResponse {
   }
 
 
+  public IntrospectResponse subjectOrigin(@javax.annotation.Nullable IntrospectResponseSubjectOrigin subjectOrigin) {
+    this.subjectOrigin = subjectOrigin;
+    return this;
+  }
+
+  /**
+   * Get subjectOrigin
+   * @return subjectOrigin
+   */
+  @javax.annotation.Nullable
+  public IntrospectResponseSubjectOrigin getSubjectOrigin() {
+    return subjectOrigin;
+  }
+
+  public void setSubjectOrigin(@javax.annotation.Nullable IntrospectResponseSubjectOrigin subjectOrigin) {
+    this.subjectOrigin = subjectOrigin;
+  }
+
+
   public IntrospectResponse authorizationDetails(@javax.annotation.Nullable List<Map<String, Object>> authorizationDetails) {
     this.authorizationDetails = authorizationDetails;
     return this;
@@ -425,6 +450,7 @@ public class IntrospectResponse {
         Objects.equals(this.aud, introspectResponse.aud) &&
         Objects.equals(this.jti, introspectResponse.jti) &&
         Objects.equals(this.act, introspectResponse.act) &&
+        Objects.equals(this.subjectOrigin, introspectResponse.subjectOrigin) &&
         Objects.equals(this.authorizationDetails, introspectResponse.authorizationDetails);
   }
 
@@ -434,7 +460,7 @@ public class IntrospectResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(active, tokenType, scope, clientId, sub, username, exp, iat, nbf, iss, aud, jti, act, authorizationDetails);
+    return Objects.hash(active, tokenType, scope, clientId, sub, username, exp, iat, nbf, iss, aud, jti, act, subjectOrigin, authorizationDetails);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -461,6 +487,7 @@ public class IntrospectResponse {
     sb.append("    aud: ").append(toIndentedString(aud)).append("\n");
     sb.append("    jti: ").append(toIndentedString(jti)).append("\n");
     sb.append("    act: ").append(toIndentedString(act)).append("\n");
+    sb.append("    subjectOrigin: ").append(toIndentedString(subjectOrigin)).append("\n");
     sb.append("    authorizationDetails: ").append(toIndentedString(authorizationDetails)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -483,7 +510,7 @@ public class IntrospectResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("active", "token_type", "scope", "client_id", "sub", "username", "exp", "iat", "nbf", "iss", "aud", "jti", "act", "authorization_details"));
+    openapiFields = new HashSet<String>(Arrays.asList("active", "token_type", "scope", "client_id", "sub", "username", "exp", "iat", "nbf", "iss", "aud", "jti", "act", "subject_origin", "authorization_details"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("active"));
@@ -536,6 +563,10 @@ public class IntrospectResponse {
       }
       if ((jsonObj.get("jti") != null && !jsonObj.get("jti").isJsonNull()) && !jsonObj.get("jti").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `jti` to be a primitive type in the JSON string but got `%s`", jsonObj.get("jti").toString()));
+      }
+      // validate the optional field `subject_origin`
+      if (jsonObj.get("subject_origin") != null && !jsonObj.get("subject_origin").isJsonNull()) {
+        IntrospectResponseSubjectOrigin.validateJsonElement(jsonObj.get("subject_origin"));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("authorization_details") != null && !jsonObj.get("authorization_details").isJsonNull() && !jsonObj.get("authorization_details").isJsonArray()) {
